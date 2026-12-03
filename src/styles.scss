@@ -4579,3 +4579,26 @@ letter-spacing: 0%;
 @media (max-width: 600px) {
   .ad-inarticle { margin: 24px auto; }
 }
+
+// Fit the visible 1026 x 1122 artwork inside the desktop column. The PNG has transparent margins of 207 px left and 99 px top.
+@media (min-width: 1201px) {
+  .seventh-block .right-37 .money-tree {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 342 / 374;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  .seventh-block .right-37 .money-tree > img[src="/assets/redesignArapovTrade/img/1.png"] {
+    position: absolute;
+    display: block;
+    width: 140.350877%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    left: -20.175439%;
+    top: -8.823529%;
+    border-radius: 0;
+  }
+}
