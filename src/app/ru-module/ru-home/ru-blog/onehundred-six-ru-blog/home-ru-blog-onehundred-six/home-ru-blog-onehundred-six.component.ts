@@ -33,7 +33,7 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
   ) {}
   flagshipVideos = [
     {
-      id: 'Y4WZAl34jbc',
+      id: 'DkEHZrMlzBg',
       title: 'Как Устроена Биржа: Ордера, Фьючерсы, Шорт и Торговые Сессии',
       description:
         'Механика биржи с нуля: как формируется цена, чем лимитный ордер отличается от рыночного, что такое шорт-позиция и когда лучше торговать.',
