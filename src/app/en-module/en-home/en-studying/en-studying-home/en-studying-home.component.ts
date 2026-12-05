@@ -334,7 +334,7 @@ this.meta.updateTag({
           '@id': 'https://arapovtrade.com/en/studying#course',
           name: 'Professional Trading Course',
           description:
-            'Individual trading education from scratch under the guidance of an experienced trader. Wyckoff Method, Volume Analysis, practice on live accounts.',
+            'Individual trading education from scratch under the guidance of an experienced trader. Wyckoff Method, Volume Analysis, practice on a demo account with virtual funds.',
           url: 'https://arapovtrade.com/en/studying',
           inLanguage: 'en',
           author: {
