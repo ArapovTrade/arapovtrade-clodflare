@@ -110,7 +110,7 @@ export class PsychologiyaTreydingaUkComponent
 
   downloadFile() {
     const link = document.createElement('a');
-    link.href = '/assets/documents/Cover_Psihologiya_Ukrainian.jpg'; // путь к вашему файлу
+    link.href = '/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg'; // путь к вашему файлу
     link.download = 'Cover_Psihologiya_Ukrainian.jpg'; // имя файла для скачивания
     link.click();
   }
