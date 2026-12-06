@@ -50,13 +50,13 @@ export class MainpageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.removeExistingWebPageSchema();
 
     this.titleService.setTitle(
-      'Безкоштовне навчання трейдингу та фінансовим ринкам | ArapovTrade'
+      'Навчання трейдингу та основ фінансових ринків | ArapovTrade'
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Безкоштовна освітня екосистема про фінансові ринки: покроковий курс, статті, відео та книги з трейдингу, аналізу ринку й управління ризиками.',
+        'Навчання трейдингу з нуля. Безкоштовний курс із 32 розділів, статті, відео та книги',
     });
 
     this.meta.updateTag({

@@ -118,7 +118,7 @@ export class RuBlogHomepageComponent implements OnInit {
     this.paginator.itemsPerPageLabel = '';
 
     this.titleService.setTitle(
-      'Обучение трейдингу бесплатно с нуля | Игорь Арапов',
+      'Обучение трейдингу бесплатно | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
 
@@ -130,7 +130,7 @@ export class RuBlogHomepageComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Бесплатное обучение трейдингу с нуля: пошаговый курс, 60 статей, технический и объёмный анализ, риск-менеджмент, криптовалюты и торговые стратегии.',
+        'Бесплатное обучение трейдингу с нуля: пошаговый курс, библиотека статей, технический и объёмный анализ, риск-менеджмент, криптовалюты и торговые стратегии',
     });
 
 

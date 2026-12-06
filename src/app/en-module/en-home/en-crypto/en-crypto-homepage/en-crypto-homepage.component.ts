@@ -51,12 +51,12 @@ export class EnCryptoHomepageComponent
   ngOnInit() {
     this.removeExistingWebPageSchema();
 
-    this.titleService.setTitle('Free Trading & Financial Markets Education | ArapovTrade');
+    this.titleService.setTitle('Trading and Financial Markets Education | ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Explore free trading courses, articles, videos and books on market analysis, risk management and psychology. Choose a learning path for your level.',
+        'Learn to trade from scratch. A free 32-section course, articles, videos, and books',
     });
 
     this.meta.updateTag({

@@ -80,7 +80,7 @@ export class RuStudyingHomeComponent
 
     this.lang.setNumber(2);
     this.titleService.setTitle(
-      'Курсы трейдинга онлайн с наставником | Игорь Арапов',
+      'Обучение трейдингу с наставником | Игорь Арапов',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-30' });
@@ -89,7 +89,7 @@ export class RuStudyingHomeComponent
     this.meta.updateTag({
       name: 'description',
       content:
-        'Обучение трейдингу онлайн с наставником: торговая система, технический и объёмный анализ, метод Вайкоффа, риск-менеджмент и практика.',
+        'Обучение трейдингу онлайн с наставником: торговая система, технический и объёмный анализ, метод Вайкоффа, риск-менеджмент и практика',
     });
     this.meta.updateTag({
       name: 'keywords',

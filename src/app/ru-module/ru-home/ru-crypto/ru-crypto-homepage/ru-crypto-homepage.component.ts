@@ -43,13 +43,13 @@ export class RuCryptoHomepageComponent
     this.removeExistingWebPageSchema();
 
     this.titleService.setTitle(
-      'Бесплатное обучение трейдингу и финансовым рынкам | ArapovTrade',
+      'Обучение трейдингу и финансовым рынкам | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Бесплатная образовательная платформа: пошаговый курс, статьи, видео и книги по анализу финансовых рынков, торговой системе и управлению рисками.',
+        'Обучение трейдингу с нуля. Бесплатный курс из 32 разделов, статьи, видео и книги',
     });
     this.meta.updateTag({
       name: 'keywords',
