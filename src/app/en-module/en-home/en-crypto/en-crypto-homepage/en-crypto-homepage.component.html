@@ -309,7 +309,7 @@
           class="open-ecosystem_text"
           [ngStyle]="{ color: isDark ? '#94a3b8' : '#0C263A' }"
         >
-         Free educational platform for trading and financial markets
+         Learn about trading and financial markets
         </div>
       </div>
 
@@ -2533,43 +2533,29 @@
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                ArapovTrade is a free educational platform for trading and
-                financial markets: technical and volume analysis, the Wyckoff
-                method, trading psychology, risk management, fundamental
-                analysis, cryptocurrencies, Forex, and other instruments, all in
-                one consistent system rather than a pile of scattered articles .
+                ArapovTrade is a free education platform for trading and financial
+                markets. Here you can learn how exchanges work, what a price chart
+                shows, and how to plan a trade.
               </p>
               <p
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                Materials are available in three languages, English, Russian,
-                and Ukrainian, and the YouTube channel has full-length training
-                videos to go with the articles.
+                The free course has 32 sections you can work through in order at your
+                own pace. The library lets you study specific topics such as stocks,
+                cryptocurrencies, technical analysis, and risk management. There are
+                also video lessons and books.
               </p>
               <p
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                You don't have to read everything in order. Figure out your
-                level first: beginners start with the basics, active traders
-                start with market structure and trading systems, and if you're
-                after a specific market, jump straight to that section.
+                Choose a starting point that suits your experience. If you’re new to
+                trading, start with the basics. If you already trade, start with
+                market structure and trading systems. If you’re interested in a
+                particular market, go straight to that section.
               </p>
                
-              <p
-                [ngStyle]="{
-                  'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-                }"
-                [ngClass]="{
-                  'text-decor': true,
-                  'gradient-orange': isDark,
-                  'gradient-blue': !isDark,
-                }"
-              >
-                Next step: pick your learning path: "Beginner" "Already
-                trading".
-              </p>
               <div class="authot_button_block">
                 <div   (click)="scrollToFragment('choseTheWay')"
                   [ngClass]="{
@@ -2802,7 +2788,6 @@
               </div>
             </div>
           </div>
-          <div *ngIf="isDark" class="mask-gradient"></div>
 
           <div
             class="image"
@@ -2818,7 +2803,10 @@
     
 
     <!-- <div class="bg-shapes-34"></div> -->
-    <div *ngIf="!isDark" class="bg-shape-1"></div></div>
+    <div class="intro-decoration" [class.intro-decoration--mask]="isDark" aria-hidden="true">
+      <div *ngIf="isDark" class="mask-gradient"></div>
+      <div *ngIf="!isDark" class="bg-shape-1"></div>
+    </div></div>
   </div>
 
   <div class="flex-row-ba" id="choseTheWay">
@@ -2827,26 +2815,13 @@
       <div class="left">
         <!-- Заглушка картинки -->
         <div class="image-wrapper">
-          <div class="author-photo">
+          <div class="author-photo workplace-photo">
             <img
-              src="/assets/images/fajl-38.jpg"
-              srcset="
-                /assets/images/fajl-38-200x300.jpg   200w,
-                /assets/images/fajl-38-681x1024.jpg  681w,
-                /assets/images/fajl-38-768x1154.jpg  768w,
-                /assets/images/fajl-38.jpg          1000w
-              "
-              sizes="(max-width: 1000px) 100vw, 1000px"
+              src="/assets/redesignArapovTrade/img/six-block-main-img.svg"
               fetchpriority="high"
               loading="eager"
-              fetchpriority="high"
-              alt="Igor Arapov"
-              style="
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center top;
-              "
+              alt="Desk with price charts on a monitor and a laptop"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: center;"
             />
           </div>
         </div>
@@ -2879,17 +2854,13 @@
             class="learning-materials lato-regular"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
-            There's no single starting point for a trader. Beginners need the
-            basics: exchanges, orders, charts, trading styles, risk. If you
-            already trade, it's more useful to check your system against the
-            fundamentals: structure, volume, entries and exits, risk management.
-            If you came for a specific market, open that section directly:
-            crypto alone has 17 articles, and there's Forex, futures, and bonds
-            too.
+            There's no single starting point for a trader. Beginners need the basics: exchanges,
+orders, charts, trading styles, risk. If you already trade, it's more useful to check
+your system against the fundamentals: structure, volume, entries and exits, risk
+management.
             <br /><br />
-            This route saves time: instead of trying to learn everything at
-            once, you get a clear sequence: basics → analysis → system → risk →
-            practice.
+            This path saves time. Work through the topics in order: basics → analysis → system →
+risk → practice.
             <br /><br />
 
             Where next: if you're a beginner, move on to the basic course; if
@@ -2902,7 +2873,7 @@
           class="buttons-row"
           style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
         >
-          <div (click)="scrollToFragment('newTrader')"
+          <div
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
@@ -2911,7 +2882,7 @@
           >
             <a
               [ngStyle]="{ cursor: 'pointer' }"
-              (click)="scrollToFragment('newTrader')"
+              routerLink="/en/freestudying/freeeducation"
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
@@ -2919,7 +2890,7 @@
             </a>
           </div>
 
-          <div  (click)="scrollToFragment('proTrader')"
+          <div
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
@@ -2928,7 +2899,7 @@
           >
             <a
               [ngStyle]="{ cursor: 'pointer' }"
-              (click)="scrollToFragment('proTrader')"
+              routerLink="/en/freestudying/practic"
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
@@ -2936,882 +2907,6 @@
             </a>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="about" style="margin-bottom: 50px">
-    <div class="left-text">
-      <span
-        [ngClass]="{
-          'author-header': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-        >The author behind the platform</span
-      >
-
-      <div class="text_second-block lato-regular">
-        <span
-          class="learning-materials lato-regular"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-        >
-          Igor Arapov, author and founder of ArapovTrade, has traded for over
-          13 years, actively since 2013. The platform brings together articles,
-          videos, and books into one educational system covering trading, volume
-          analysis, and the Wyckoff method.
-          <br /><br />
-          Beyond active trading, Igor is an independent researcher in the
-          psychology of investment decisions and behavioral finance: author of 3
-          trading books published in three languages (9 editions) with
-          international ISBNs through Bowker USA, and co-author of a
-          peer-reviewed academic paper.
-          <br /><br />
-
-          Igor's track record isn't just something to take on faith: on
-          TradingView, he's published 267 market breakdowns since 2021, followed
-          by 370 subscribers, with the full history of ideas open and dated,
-          including the ones that didn't pan out.
-        </span>
-      </div>
-
-      <div
-        class="quote-block"
-        [ngStyle]="{
-          background: isDark
-            ? 'rgba(255, 255, 255, 0.08)'
-            : 'rgba(230, 237, 251, 0.7)',
-        }"
-      >
-        <div class="quote">
-          <span
-            class="quote-text"
-            [ngStyle]="{
-              color: isDark ? '#ffffff' : '#0C263A',
-              'border-left': isDark ? '5px solid #ffcd29' : '5px solid #0082CC',
-            }"
-            >"Success in the market isn't the result of superhuman effort, but
-            the outcome of the right system. Every professional was once in your
-            shoes, but the ones who reached consistency are the ones who traded
-            emotional chaos for cold math." — I. Arapov (13+ years of
-            experience, platform author)
-          </span>
-
-          <span
-            class="features-list"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >I. Arapov</span
-          >
-        </div>
-      </div>
-      <p
-        [ngStyle]="{
-          'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-        }"
-        [ngClass]="{
-          'text-decor': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-          Where next: the full biography, publications, and methodology are
-        on a separate page.
-
-      </p>
-
-      <div class="authot_button_block">
-        <div (click)="$event.preventDefault(); navigateTo('en')"
-          [ngClass]="{
-            'btn-section-one': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
-        >
-          <a
-            href="https://arapovtrade.com/en
-            "
-            ><span
-              class="pochaty-navchannya"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >About the author</span
-            ></a
-          >
-        </div>
-      </div>
-
-       </div>
-    <div class="shapes">
-      <div
-        [ngClass]="{
-          articles: true,
-          'articles-dark': isDark,
-          'articles-light': !isDark,
-        }"
-      ></div>
-      <div
-        class="articles-text"
-        [ngStyle]="{
-          background: isDark
-            ? 'rgba(255, 255, 255, 0.08)'
-            : 'rgba(0, 136, 255, 0.08)',
-          border: isDark
-            ? '2px solid rgba(230, 237, 251, 0.16)'
-            : '2px solid rgba(0, 136, 255, 0.16)',
-        }"
-      >
-        <div class="articles-count">
-          <span class="articles-recommendations"
-            >50+  training articles<br /></span
-          ><span class="graphics">with practical recommendations</span>
-        </div>
-      </div>
-      <div class="mask-group"><div class="reviews-block"></div></div>
-      <div
-        class="frame-e"
-        [ngStyle]="{
-          background: isDark
-            ? 'rgba(255, 255, 255, 0.08)'
-            : 'rgba(0, 136, 255, 0.08)',
-          border: isDark
-            ? '2px solid rgba(230, 237, 251, 0.16)'
-            : '2px solid rgba(0, 136, 255, 0.16)',
-        }"
-      >
-        <div class="positive-reviews">
-          <span class="positive-reviews-percent">70+ </span
-          ><span class="positive-reviews-text">video lessons on YouTube</span>
-        </div>
-        <div class="frame-f"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="flex-row">
-    <div class="background-shape"></div>
-
-    <div class="base">
-      <div
-        [ngClass]="{
-          'background-10': true,
-          'background-10-dark': isDark,
-          'background-10-light': !isDark,
-        }"
-      ></div>
-      <div class="up-block">
-        <div
-          [ngClass]="{
-            'arrow-11': true,
-            'arrow-11-dark': isDark,
-            'arrow-11-light': !isDark,
-          }"
-        ></div>
-        <div
-          class="trading-definition"
-          [ngStyle]="{
-            background: isDark
-              ? 'rgba(255, 255, 255, 0.08)'
-              : 'rgba(0, 131, 205, 0.08)',
-            border: isDark
-              ? '2px solid rgba(230, 237, 251, 0.16)'
-              : '2px solid #E6EDFB',
-          }"
-        >
-          <div class="flex-row-12">
-            <div class="info-icon">
-              <div
-                [ngClass]="{
-                  'group-13': true,
-                  'group-13-dark': isDark,
-                  'group-13-light': !isDark,
-                }"
-              ></div>
-            </div>
-            <h2
-              id="newTrader"
-              [ngClass]="{
-                'trading-definition-title': true,
-                'gradient-orange': isDark,
-                'gradient-blue': !isDark,
-              }"
-            >
-              What is trading: in short
-
-            </h2>
-          </div>
-          <span
-            class="trading-definition-text"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >Trading means buying and selling financial assets (stocks,
-            currencies, crypto, commodities) to profit from price changes
-            over a short or medium timeframe, anywhere from a few minutes
-            to a few weeks. That's what sets trading apart from investing:
-            an investor buys an asset to hold it for years and earn from
-            business growth or dividends, while a trader profits from the
-            price movement itself, whether the asset is rising or
-            falling.
-</span
-          >
-        </div>
-      </div>
-
-      <div class="fifth-content_block">
-        <div class="left-content">
-          <div class="heading-support-text">
-            <h2
-              [ngClass]="{
-                'osnovi-treidingu': true,
-                'gradient-orange': isDark,
-                'gradient-blue': !isDark,
-              }"
-            >
-                 Trading basics
-
-            </h2>
-
-            <p
-              class="osnovi-treidingu-14"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              The mechanics stay the same either way: a trader analyzes the
-              chart and volume, works out a likely price scenario, enters
-              the trade under preset conditions, sets a stop-loss right
-              away in case the scenario doesn't play out, and closes the
-              position for profit or loss according to plan rather than
-              in-the-moment mood.
-
-            </p>
-            <p
-              class="osnovi-treidingu-14"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-               Example: a stock trades at $100, the trader expects it to
-              rise to $105 and decides in advance to exit if it drops to
-              $97. If the price reaches $105, the trade closes with a 5%
-              profit. If it drops to $97, the trader takes the loss
-              they'd already accepted instead of trying to "ride out" the
-              drawdown hoping for a reversal.
-
-            </p>
-            <p
-              [ngStyle]="{
-                'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-              }"
-              [ngClass]="{
-                'text-decor': true,
-                'text-decor-forth-block': true,
-                'gradient-orange': isDark,
-                'gradient-blue': !isDark,
-              }"
-            >
-               Next in order: where to start and how to move forward step
-              by step.
-
-            </p>
-
-            <div class="authot_button_block">
-              <div   (click)="scrollToFragment('newTraderWay')"
-                [ngClass]="{
-                  'btn-section-one': true,
-                  'gradient-block-orange': isDark,
-                  'gradient-block-blue': !isDark,
-                }"
-              >
-                <a
-                  [ngStyle]="{ cursor: 'pointer' }"
-                  (click)="scrollToFragment('newTraderWay')"
-                  ><span
-                    class="pochaty-navchannya"
-                    [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-                    >Follow the beginner's path</span
-                  ></a
-                >
-              </div>
-            </div>
-          </div>
-           </div>
-        <div class="right-content_fifth">
-          <img
-            *ngIf="isDark"
-            src="assets/redesignArapovTrade/img/fifth-block-main-image.svg"
-            alt="main"
-          />
-          <img
-            *ngIf="!isDark"
-            src="assets/redesignArapovTrade/img/fifth-block-main-image-light.svg"
-            alt="main"
-          />
-          <div
-            [ngClass]="{
-              'arrow_fifth-block-rigth': true,
-              'arrow_fifth-block-rigth-dark': isDark,
-              'arrow_fifth-block-rigth-light': !isDark,
-            }"
-          ></div>
-          <div
-            [ngClass]="{
-              'streamline-sharp_pie-chart-remix': true,
-              'streamline-sharp_pie-chart-remix-dark': isDark,
-              'streamline-sharp_pie-chart-remix-light': !isDark,
-            }"
-          ></div>
-          <div
-            [ngClass]="{
-              'BG-shape-fifth_block': true,
-              'BG-shape-fifth_block-dark': isDark,
-              'BG-shape-fifth_block-light': !isDark,
-            }"
-          ></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="six_block">
-    <div class="six_block-left">
-      <div
-        [ngClass]="{
-          'six-block-graph-img': true,
-          'six-block-graph-img-dark': isDark,
-          'six-block-graph-img-light': !isDark,
-        }"
-      ></div>
-      <div
-        [ngClass]="{
-          'bg-16': true,
-          'bg-16-dark': isDark,
-          'bg-16-light': !isDark,
-        }"
-      ></div>
-      <div class="six-block-main-img"></div>
-      <div
-        [ngClass]="{
-          'flex-row-ca': true,
-          'flex-row-ca-dark': isDark,
-          'flex-row-ca-light': !isDark,
-        }"
-      ></div>
-    </div>
-    <div class="six_block-right">
-      <h2
-        class="material-symbols-show-chart-rounded"
-        [ngClass]="{
-          'material-symbols-show-chart-rounded': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Opportunities and risks
-      </h2>
-      <p
-        class="flex-row-fc"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-         Trading gives you a way to profit from price movement, but it
-        comes with a real risk of losing capital: most beginners blow
-        their account not from lack of knowledge, but from lack of
-        discipline and risk management.
-
-      </p>
-      <p
-        class="flex-row-fc"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-          The typical reasons for blowing an account are almost always the
-        same: entering a trade without calculating the risk beforehand,
-        trying to win back a loss, sizing up a position on emotion,
-        skipping the stop-loss, and trading without a clear exit plan.
-        None of them come down to a lack of strategies, they're all about
-        discipline.
-
-      </p>
-      <div
-        class="satisfied-customer"
-        [ngStyle]="{
-          background: isDark
-            ? 'rgba(255, 255, 255, 0.08)'
-            : 'rgba(230, 237, 251, 0.7)',
-        }"
-      >
-        <div
-          class="naygolovnishe"
-          [ngStyle]="{
-            'border-left': isDark ? '5px solid #ffcd29' : '5px solid #0082CC',
-          }"
-        >
-          <p [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-             Risk management is a separate, mandatory part of the training,
-            not an add-on to a strategy: in practice that means a 1:3
-            risk-to-reward ratio and calculating a trade's expected value,
-            say 60/40, rather than the vague advice to "manage your
-            risk."
-
-          </p>
-        </div>
-      </div>
-      <p
-        [ngStyle]="{
-          'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-        }"
-        [ngClass]="{
-          'text-decor': true,
-          'text-decor-forth-block': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Where next: the full breakdown is in the "Risk Management"
-        section.
-
-      </p>
-
-      <div class="authot_button_block">
-        <div (click)="$event.preventDefault(); navigateTo('en/freestudying/risk-management')"
-          [ngClass]="{
-            'btn-section-one': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
-        >
-          <a href="https://arapovtrade.com/en/freestudying/risk-management"
-            ><span
-              class="pochaty-navchannya"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >Go to risk management</span
-            ></a
-          >
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="flex-row-ba left-sixth" id="section1">
-    <div class="row" data-aos="fade-up" data-aos-delay="300">
-      <div class="left">
-        <div class="bg-figure">
-          <div
-            [ngClass]="{
-              arrows: true,
-              'arrows-dark': isDark,
-              'arrows-light': !isDark,
-            }"
-          ></div>
-          <div
-            [ngClass]="{
-              bg: true,
-              'bg-dark': isDark,
-              'bg-light': !isDark,
-            }"
-          ></div>
-        </div>
-        <div class="img"></div>
-        <div
-          class="igor-info"
-          [ngStyle]="{
-            border: isDark ? '2px solid #52493b' : '2px solid #4D5460',
-          }"
-        >
-          <div class="avatar"></div>
-          <div class="name">
-            <span class="name-4">Igor Arapov</span>
-            <span class="designation">Practicing trader</span>
-          </div>
-        </div>
-      </div>
-      <div class="right">
-        <div class="dorogiy-chitachu" id="newTraderWay">
-          <span
-            [ngClass]="{
-              dorogiy: true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-            >For beginners: </span
-          ><span
-            [ngClass]="{
-              chitachu: true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-          >
-               where to start and where to go</span
-          >
-        </div>
-        <div class="text_second-block lato-regular">
-          <p
-            class="learning-materials lato-regular"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-            If this is your first time looking at a chart and indicators,
-            don't go hunting for a "working strategy" right away — first
-            figure out how the market works and how to read price.
-
-          </p>
-          
-          <p
-            class="learning-materials lato-regular"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-            The order goes like this: introduction and exchange structure
-            → technical analysis → volume analysis → trading system with
-            risk management → the Wyckoff method and Smart Money →
-            practice and patterns on a demo account. Each block builds on
-            the one before it instead of jumping around.
-
-          </p>
-          <p
-            class="learning-materials lato-regular"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-               All of this is packed into one complete course:
-
-            <span
-              class="youtube-kanali"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-              >32 sections</span
-            >
-            across seven sequential blocks. At one section a day, that's
-            roughly a month until your first deliberate trade.
-
-          </p>
-          <p
-            class="learning-materials lato-regular"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-            Each block in the path leads to a separate topic on the
-            platform that you can dig into once you get there: "Trading
-            for Beginners" alone has 8 articles, "Technical Analysis" has
-            16.
-
-          </p>
-          <p
-            [ngStyle]="{
-              'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-            }"
-            [ngClass]="{
-              'text-decor': true,
-              'text-decor-forth-block': true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-          >
-              Beginner's path: Introduction → Exchange structure →
-            Technical analysis → Volume analysis → Trading system →
-            Wyckoff method and Smart Money → Practice and patterns.
-
-          </p>
-        </div>
-        <div (click)="$event.preventDefault(); navigateTo('en/freestudying/freeeducation')"
-          [ngClass]="{
-            'youtube-channel': true,
-            'youtube-channel-btn': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
-        >
-          <a
-            href="https://arapovtrade.com/en/freestudying/freeeducation"
-            class="primary-button"
-            [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-            >Follow the beginner's path</a
-          >
-        </div>
-      </div>
-    </div>
-    <div
-      [ngClass]="{
-        background: true,
-        'background-dark': isDark,
-        'background-light': !isDark,
-      }"
-    ></div>
-    <div class="about-bg" *ngIf="isDark"></div>
-  </div>
-
-  <div class="seventh-block">
-    <div class="bg-36">
-      <div class="seventh-block_left">
-        <div class="flex-column">
-          <h2
-            id="proTrader"
-            [ngClass]="{
-              'opportunities-risks': true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-          >
-              Market structure, volume, and the Wyckoff method
-
-          </h2>
-          <p
-            class="opportunities-risks-38"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-            Once the basics click, the next step is learning to read the
-            market as the behavior of its participants, not as a random
-            string of candles. That's where market structure, volume
-            analysis, and the Wyckoff method come in, the platform's
-            signature approach.
-
-          </p>
-
-          <p
-            class="opportunities-risks-38"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-             The method was developed back in the early 20th century by
-            Richard Wyckoff, one of the founders of technical analysis,
-            and its logic hasn't aged: price and volume together show
-            whether a large player is building a position (accumulation)
-            or unloading one (distribution), long before that becomes
-            obvious from price alone.
-
-          </p>
-          <p
-            class="opportunities-risks-38"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-              At this same level, the platform also covers Smart Money
-            Concepts and related topics: order blocks, liquidity pools,
-            imbalance/FVG, these are additional models for reading
-            liquidity, not guaranteed signals.
-
-          </p>
-          <p
-            [ngStyle]="{
-              'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-            }"
-            [ngClass]="{
-              'text-decor': true,
-              'text-decor-forth-block': true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-          >
-             Next route: "Volume Analysis" (3 articles) → "Wyckoff Method"
-            → "Market Structure" → "Smart Money Concept" (4 articles).
-
-          </p>
-
-          <div
-            class="buttons-row"
-            style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
-          >
-            <div (click)="$event.preventDefault(); navigateTo('en/freestudying/wyckoff-method')"
-              [ngClass]="{
-                'youtube-channel': true,
-                'gradient-block-orange': isDark,
-                'gradient-block-blue': !isDark,
-              }"
-            >
-              <a
-                href="https://arapovtrade.com/en/freestudying/wyckoff-method"
-                class="primary-button"
-                [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >
-                  Wyckoff method
-
-              </a>
-            </div>
-
-            <div  (click)="scrollToFragment('tradingSystem')"
-              [ngClass]="{
-                'youtube-channel': true,
-                'gradient-block-orange': isDark,
-                'gradient-block-blue': !isDark,
-              }"
-            >
-              <a
-                [ngStyle]="{ cursor: 'pointer' }"
-                (click)="scrollToFragment('tradingSystem')"
-                class="primary-button"
-                [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >
-               trading system
-              </a>
-            </div>
-          </div>
-             </div>
-        </div>
-      <div class="seventh-block_rigth">
-        <div class="right-37">
-          <div class="money-tree">
-            <img src="/assets/redesignArapovTrade/img/1.png" alt="tree" />
-          </div>
-          <div
-            [ngClass]="{
-              chart: true,
-              'chart-dark': isDark,
-              'chart-light': !isDark,
-            }"
-          ></div>
-          <div
-            [ngClass]="{
-              'chart-arc': true,
-              'chart-arc-dark': isDark,
-              'chart-arc-light': !isDark,
-            }"
-          ></div>
-        </div>
-      </div>
-    </div>
-    <div
-      [ngClass]="{
-        bg_seventh: true,
-        'bg_seventh-dark': isDark,
-        'bg_seventh-light': !isDark,
-      }"
-    ></div>
-  </div>
-
-  <div class="eighth-block">
-    <div class="eighth-block_main" data-aos="fade-up" data-aos-delay="300">
-      <div class="eighth-block_main-left">
-        <div class="img-18"></div>
-        <div
-          [ngClass]="{
-            'img-19': true,
-            'img-19-dark': isDark,
-            'img-19-light': !isDark,
-          }"
-        ></div>
-      </div>
-      <div class="reighth-block_main-right" id="tradingSystem">
-        <h2
-          [ngClass]="{
-            'opportunities-risks': true,
-            'gradient-orange': isDark,
-            'gradient-blue': !isDark,
-          }"
-        >
-             For experienced traders: turn knowledge into a system
-
-        </h2>
-        <div class="start-trading-recommendation">
-          <p [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-             If you already trade, the platform is useful not as a
-            beginner course, but as a tool for auditing your own system:
-            market context, entry and exit rules, risk management, a
-            trade journal, and psychology should all add up to one
-            coherent model.
-
-          </p>
-          <p [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-            "Trading System," "Trade Management," and "Trading
-            Psychology" (2 articles) help close exactly the gaps that are
-            usually invisible from inside your own trading.
-
-          </p>
-          <p [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-             For more examples, check the training videos on YouTube
-          </p>
-        </div>
-        <p
-          [ngStyle]="{
-            'text-shadow': isDark ? '0 0 #fcdb35' : '0 0 #0176b7',
-          }"
-          [ngClass]="{
-            'text-decor': true,
-            'text-decor-forth-block': true,
-            'gradient-orange': isDark,
-            'gradient-blue': !isDark,
-          }"
-        >
-             Where next: "Trading System" → "Trade Management" → "Trading
-          Psychology."
-
-        </p>
-
-        <div class="authot_button_block">
-          <div (click)="$event.preventDefault(); navigateTo('en/freestudying/practic')"
-            [ngClass]="{
-              'btn-section-one': true,
-              'gradient-block-orange': isDark,
-              'gradient-block-blue': !isDark,
-            }"
-          >
-            <a href="https://arapovtrade.com/en/freestudying/practic"
-              ><span
-                class="pochaty-navchannya"
-                [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-                >Go to trading system</span
-              ></a
-            >
-          </div>
-
-          <div
-            class="podrobnee phone"
-            [ngClass]="{
-              'podrobnee-dark': isDark,
-              'podrobnee-light': !isDark,
-            }"
-          >
-            <span class="text-p"
-              ><a href="https://www.youtube.com/@ArapovTrade" target="_blank"
-                >Videos on YouTube</a
-              >
-            </span>
-          </div>
-        </div>
-       </div>
-    </div>
-
-   
-    <div class="eighth-block_bottom-block">
-      <div class="notice-block">
-        <div
-          class="name-1a"
-          [ngStyle]="{
-            background: isDark
-              ? 'rgba(255, 255, 255, 0.08)'
-              : 'rgba(230, 237, 251, 0.7)',
-          }"
-        >
-          <div class=" ">
-            <span
-              class="quote-text-eight-block"
-              [ngStyle]="{
-                color: isDark ? '#ffffff' : '#0C263A',
-                'border-left': isDark
-                  ? '5px solid #ffcd29'
-                  : '5px solid #0082CC',
-              }"
-              >Most importantly, you'll be able to master a trading
-              strategy that helps you feel confident in the market and
-              avoid the mistakes most beginners make.<br />Trading is a
-              real profession that demands effort, self-discipline, and
-              analytical thinking. If you're willing to put in the time
-              and work on yourself, the financial markets offer real
-              opportunities for anyone who approaches trading
-              systematically.
-</span
-            >
-          </div>
-        </div>
-      </div>
-
-      <div class="author-speach-block" data-aos="fade-up" data-aos-delay="300">
-        <div class="line"></div>
-        <div class="speach_text-block">
-          <span
-            class="speach-text"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >Wishing you success in your studies and your first steps
-            toward professional trading!
-<br /><br /></span
-          ><span
-            class="speach-text-quote"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >Best regards,<br />
-              Author of the course "Trading From Scratch" — Igor
-            Arapov
-</span
-          >
-        </div>
-        <span
-          class="features-list ph"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >I. Arapov</span
-        >
       </div>
     </div>
   </div>

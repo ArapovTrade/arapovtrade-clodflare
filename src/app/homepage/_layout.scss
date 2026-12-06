@@ -1,0 +1,58 @@
+@media (min-width: 1201px) {
+  #choseTheWay {
+    container-type: inline-size;
+  }
+
+  #choseTheWay > .row {
+    --intro-width: calc((100cqw - 40px) * .8126);
+    --intro-gap: calc(var(--intro-width) - 678px - 377px);
+    --original-row-gap: calc(1166px - 480.9px - 633px);
+    --available-shift: calc((100cqw - 1166px) / 2 - 10px);
+    --desk-shift: clamp(0px, calc(var(--intro-gap) - var(--original-row-gap)), var(--available-shift));
+
+    width: var(--intro-width);
+    justify-content: flex-start;
+    column-gap: calc(var(--original-row-gap) + var(--desk-shift));
+  }
+
+  #choseTheWay > .row > .left {
+    width: min(480.9px, 46%);
+  }
+
+  #choseTheWay > .row > .right {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+#choseTheWay .workplace-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.what-is-arapov-trade > .intro-decoration {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-100vmax -100vmax 0);
+  pointer-events: none;
+  z-index: 206;
+}
+
+.what-is-arapov-trade > .intro-decoration--mask {
+  z-index: 211;
+}
+
+.what-is-arapov-trade .image.shadow-dark::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 76%,
+    rgb(0 0 0 / .45) 78%,
+    rgb(0 0 0 / .9) 80.5%,
+    #000 84%
+  );
+}

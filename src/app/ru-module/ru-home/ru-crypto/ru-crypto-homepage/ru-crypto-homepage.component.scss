@@ -1,3 +1,5 @@
+@use "../../../../homepage/layout";
+
 //ecosystem
 .open-ecosystem {
   display: flex;
@@ -597,6 +599,8 @@
     margin-bottom: 330px;
   }
   .open-ecosystem_title-block {
+    // Keep the original mobile title width with the shorter subtitle.
+    width: min(100%, 649.45px);
     margin-top:70px;
   }
   .open-ecosystem_label {
