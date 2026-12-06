@@ -29,6 +29,12 @@
   aspect-ratio: 4 / 3;
 }
 
+@media (max-width: 766px) {
+  #choseTheWay {
+    padding-bottom: 30px;
+  }
+}
+
 .what-is-arapov-trade > .intro-decoration {
   position: absolute;
   inset: 0;
