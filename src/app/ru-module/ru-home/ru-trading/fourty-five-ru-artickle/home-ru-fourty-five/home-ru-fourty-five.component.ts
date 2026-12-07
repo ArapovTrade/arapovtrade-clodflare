@@ -94,22 +94,23 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     });
   }
   scrollToFragment(fragment: string) {
-    // requestAnimationFrame надёжнее чем setTimeout
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const element = this.document.getElementById(fragment);
-        if (element) {
-          const offset = 80;
-          const top =
-            element.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 400);
+    this.document.defaultView?.requestAnimationFrame(() => {
+      this.document.getElementById(fragment)?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      });
     });
   }
 
   // Вызывай этот метод при клике на ссылку
-  navigateTo(fragment: string) {
+  navigateTo(fragment: string, event?: MouseEvent) {
+    if (
+      event &&
+      (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+    ) {
+      return;
+    }
+    event?.preventDefault();
     this.router
       .navigate([], {
         fragment,
