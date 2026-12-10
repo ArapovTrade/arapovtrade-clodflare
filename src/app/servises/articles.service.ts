@@ -170,7 +170,7 @@ export class ArticlesService {
       linkUkr: 'prop-trading',
       imgUkr: '/assets/img/content/prop-trading.jpeg',
       titleRus: 'Проп-трейдинг: что это и как пройти челлендж',
-      titleEn: 'Prop Trading: What It Is and How to Pass a Challenge',
+      titleEn: 'Prop Trading: How Challenges and Loss Limits Work',
       descrUkr:
         'Що таке проп-трейдинг, як влаштований челендж проп-фірми, її правила, виплати та підводні камені торгівлі на чужому капіталі.',
       descrEn:
@@ -1000,7 +1000,7 @@ export class ArticlesService {
       linkUkr: 'memecoins',
       imgUkr: '/assets/img/content/memecoins.jpeg',
       titleRus: 'Мемкоины: что это и почему это казино',
-      titleEn: 'Memecoins: What They Are and Why It’s a Casino',
+      titleEn: 'Memecoins: How They Work and Why Losses Happen',
       descrUkr:
         'Що таке мемкоїни, на чому тримається їхня ціна, чому це чиста спекуляція на хайпі і як не лишитися зі знеціненим токеном на руках.',
       descrEn:
