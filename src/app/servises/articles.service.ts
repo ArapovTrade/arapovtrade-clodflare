@@ -899,7 +899,7 @@ export class ArticlesService {
       linkUkr: 'xrp-ripple',
       imgUkr: '/assets/img/content/XRP2.jpg',
       titleRus: 'XRP (Ripple): что это и как работает',
-      titleEn: 'XRP (Ripple): What It Is and How It Works',
+      titleEn: 'What XRP Is and How It Differs From Ripple',
       descrUkr:
         'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
       descrEn:
@@ -908,7 +908,7 @@ export class ArticlesService {
         'Что такое XRP и сеть Ripple, как работают трансграничные платежи, влияние судебного дела SEC и риски для трейдеров.',
       realTitleRus: 'XRP (Ripple): что это и как работает | ArapovTrade',
       realTitleUkr: 'XRP (Ripple): що це і як працює | ArapovTrade',
-      realTitleEn: 'XRP (Ripple): What It Is and How It Works | ArapovTrade',
+      realTitleEn: 'What XRP Is and How It Differs From Ripple | ArapovTrade',
       groupsRus: ['Криптовалюта'],
       groupsUkr: ['Криптовалюта'],
       groupsEng: ['Cryptocurrency'],
