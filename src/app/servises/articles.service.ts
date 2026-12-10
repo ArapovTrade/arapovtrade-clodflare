@@ -170,7 +170,7 @@ export class ArticlesService {
       linkUkr: 'prop-trading',
       imgUkr: '/assets/img/content/prop-trading.jpeg',
       titleRus: 'Проп-трейдинг: что это и как пройти челлендж',
-      titleEn: 'Prop Trading: How Challenges and Loss Limits Work',
+      titleEn: 'Prop Trading: What It Is and How to Pass a Challenge',
       descrUkr:
         'Що таке проп-трейдинг, як влаштований челендж проп-фірми, її правила, виплати та підводні камені торгівлі на чужому капіталі.',
       descrEn:
@@ -899,7 +899,7 @@ export class ArticlesService {
       linkUkr: 'xrp-ripple',
       imgUkr: '/assets/img/content/XRP2.jpg',
       titleRus: 'XRP (Ripple): что это и как работает',
-      titleEn: 'What XRP Is and How It Differs From Ripple',
+      titleEn: 'XRP (Ripple): What It Is and How It Works',
       descrUkr:
         'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
       descrEn:
@@ -908,7 +908,7 @@ export class ArticlesService {
         'Что такое XRP и сеть Ripple, как работают трансграничные платежи, влияние судебного дела SEC и риски для трейдеров.',
       realTitleRus: 'XRP (Ripple): что это и как работает | ArapovTrade',
       realTitleUkr: 'XRP (Ripple): що це і як працює | ArapovTrade',
-      realTitleEn: 'What XRP Is and How It Differs From Ripple | ArapovTrade',
+      realTitleEn: 'XRP (Ripple): What It Is and How It Works | ArapovTrade',
       groupsRus: ['Криптовалюта'],
       groupsUkr: ['Криптовалюта'],
       groupsEng: ['Cryptocurrency'],
@@ -1000,7 +1000,7 @@ export class ArticlesService {
       linkUkr: 'memecoins',
       imgUkr: '/assets/img/content/memecoins.jpeg',
       titleRus: 'Мемкоины: что это и почему это казино',
-      titleEn: 'Memecoins: How They Work and Why Losses Happen',
+      titleEn: 'Memecoins: What They Are and Why It’s a Casino',
       descrUkr:
         'Що таке мемкоїни, на чому тримається їхня ціна, чому це чиста спекуляція на хайпі і як не лишитися зі знеціненим токеном на руках.',
       descrEn:
