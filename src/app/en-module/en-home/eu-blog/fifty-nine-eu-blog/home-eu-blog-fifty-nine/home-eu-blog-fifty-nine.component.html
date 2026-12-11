@@ -27,7 +27,7 @@
 <p>Define the forecast before evaluating it. Tomorrow's closing price, the direction of the next candle and the chance of a large move are different tasks. Correct direction does not establish the size of the move or a profit after costs. Compare the model with a simple starting rule to see whether it adds useful information.</p>
 <!-- Added English explanatory diagram: ai-forecast-task-en.webp -->
 
-<p>Unexpected news and changes in market participants or trading conditions can weaken patterns found in past data. This does not make every model useless. It means performance needs monitoring in the market and conditions where the model is used, rather than transferring an advertised result to any trade.</p>
+<p>Unexpected news and changes in market participants or trading conditions can weaken patterns found in past data. Monitor the model’s performance in the market and conditions where you use it before relying on its advertised results.</p>
 <p>A percentage typed into a chat answer is not automatically a measured probability. You need a defined event, a calculation method and evidence that predictions correspond to actual outcomes. Without those checks, treat the statement as an idea to investigate.</p>
 <!-- Added English explanatory diagram: ai-probability-checks-en.webp -->
 
@@ -57,7 +57,7 @@
 <p>Fit the rules on earlier data and check them on later data without using future results in the earlier decisions. If you change the rules after examining the test, that period becomes part of the selection process; another independent check is needed. Where inputs or forecast outcomes span overlapping periods, a calendar split alone may not prevent information from crossing the boundary.</p>
 <!-- Added English explanatory diagram: ai-independent-test-en.webp -->
 <img src="/assets/img/content/ai-independent-test-en.webp" alt="Fit on earlier data and test on later data; changing rules after reviewing the test requires a new independent check, and overlapping periods can cross the boundary." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
-<p>Check money gained and lost, not just the percentage of correct calls. In a hypothetical set of ten closed trades measured in US dollars, six gain $10 each and four lose $20 each. The result before costs is 6 × $10 − 4 × $20 = −$20, despite a majority of winning trades. Commissions make it worse. These numbers illustrate arithmetic, not my results or a tested AI model.</p>
+<p>Check money gained and lost, not just the percentage of correct calls. In a hypothetical set of ten closed trades measured in US dollars, six gain $10 each and four lose $20 each. The result before costs is 6 × $10 − 4 × $20 = −$20, despite a majority of winning trades. Commissions make it worse.</p>
 <!-- Added English explanatory diagram: ai-winning-trades-math-en.webp -->
 <img src="/assets/img/content/ai-winning-trades-math-en.webp" alt="Hypothetical ten-trade arithmetic in USD: six gains of10 and four losses of20 produce a20-dollar loss before costs." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 <p>Check execution assumptions too. A chart price used to create a signal may not have been available for an immediate trade. Include the difference between buying and selling prices, commissions and slippage, the difference between expected and actual execution price. Then observe the tool on new data and in a demo environment using virtual funds. Successful simulated execution does not establish the same fills in a real account.</p>
@@ -74,8 +74,8 @@
 </section>
 <section><h2 id="topic-06" style="margin:36px 0 16px">Connecting AI assistance to a trading method</h2>
 <p>My course builds decisions around observable chart conditions and rules chosen before the trade, rather than an assurance of predicting every price. The <a href="https://arapovtrade.com/en/freestudying/wyckoff-method">Wyckoff method</a> explains the price-and-volume approach in more detail. AI can help organise observations, but a relationship it finds still needs checking against the actual data.</p>
-<p>In the <a href="https://arapovtrade.com/en/freestudying/freeeducation#math">course section on expected value</a>, I compare hypothetical trade series with specified loss exits and profit targets. The practical task is to evaluate the series rather than one successful trade. This helps frame the evaluation of an idea; it is neither an AI programming lesson nor evidence of future profitability.</p>
-<p>The optional <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=1725s">Price forecasting limits</a> chapter discusses choosing a trading task instead of expecting an exact future price. It does not test a specific AI model or rule out forecasts expressed as probabilities. The written checks in this article can be followed without watching the video.</p>
+<p>In the <a href="https://arapovtrade.com/en/freestudying/freeeducation#math">course section on expected value</a>, I compare hypothetical trade series with specified loss exits and profit targets. The practical task is to evaluate the series rather than one successful trade.</p>
+<p>The optional <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=1725s">Price forecasting limits</a> chapter discusses choosing a trading task instead of expecting an exact future price. It does not test a specific AI model or rule out forecasts expressed as probabilities.</p>
 <p>As with trading indicators, a model's output needs clear conditions of use. Write down the task, data source and timestamp, what counts as a correct answer and what you will do when it is wrong. If you cannot reproduce and check the result, it is not enough evidence for a trade.</p>
 <!-- Added English explanatory diagram: ai-output-conditions-en.webp -->
 
@@ -88,7 +88,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can an AI model predict the exact price?</mat-panel-title></mat-expansion-panel-header><p>An AI model can forecast a defined outcome for a market and timeframe, with no guarantee of the exact future price. Test the result on new data and compare it with a simple starting rule. One model's performance does not establish how all AI models perform.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Can an AI model predict the exact price?</mat-panel-title></mat-expansion-panel-header><p>An AI model can forecast a defined outcome for a market and timeframe, with no guarantee of the exact future price. Test it on new data and compare it with a simple starting rule. Use the result to assess the specific model and conditions you tested.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
