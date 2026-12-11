@@ -75,28 +75,17 @@
 <h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує індикатор ADX?</mat-panel-title></mat-expansion-panel-header><p>Силу спрямованості за згладженим відносним розривом +DI та −DI. Високе значення можливе під час зростання й падіння. Воно не вибирає сторону угоди та не показує ймовірності прибутку.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що показує індикатор ADX?</mat-panel-title></mat-expansion-panel-header><p>ADX вимірює силу спрямованості за згладженим відносним розривом +DI та −DI. Високе значення можливе під час зростання й падіння. Воно не вибирає сторону угоди та не показує ймовірності прибутку.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи показує ADX напрямок ціни?</mat-panel-title></mat-expansion-panel-header><p>Ні. Напрямок перевіряють за взаємним положенням +DI та −DI й самим графіком. Зростання ADX може супроводжувати посилення падіння ціни.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Чи показує ADX напрямок ціни?</mat-panel-title></mat-expansion-panel-header><p>ADX не визначає напрямку ціни. Напрямок перевіряють за взаємним положенням +DI та −DI й самим графіком. Зростання ADX може супроводжувати посилення падіння ціни.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Чи можна входити в угоду лише за ADX?</mat-panel-title></mat-expansion-panel-header><p>Одне значення не задає готової угоди. ADX може бути умовою відбору обстановки, але ціну входу, вихід і кількість одиниць для угоди визначають окремими правилами.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>З чим поєднувати ADX?</mat-panel-title></mat-expansion-panel-header><p>З перевіркою напрямку та цінових рівнів, областей попередніх зупинок руху, або ковзною середньою, що згладжує вибрані ціни. Користь поєднання перевіряють на повних правилах: додавання ADX не гарантує усунення помилкових сигналів.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке +DI та −DI?</mat-panel-title></mat-expansion-panel-header><p>Це індекси зі згладжених змін максимумів і мінімумів з урахуванням істинного діапазону, що охоплює також відстань від попереднього закриття. +DI вище за −DI означає переважання руху вгору в розрахунку, зворотне положення вниз. Вони не вимірюють грошей учасників.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер з 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

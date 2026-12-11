@@ -128,34 +128,17 @@
 <h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке технічний аналіз?</mat-panel-title></mat-expansion-panel-header><p>Це вивчення ціни й доступних даних торгівлі для оцінки напрямку, меж і умов угоди. Аналіз формує перевірювану ідею, але не гарантує наступного руху.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як читати свічковий графік?</mat-panel-title></mat-expansion-panel-header><p>Свічковий графік показує відкриття, закриття, максимум і мінімум ціни за кожний період. Тіло свічки з’єднує відкриття й закриття, тіні доходять до максимуму та мінімуму, а напрямок визначають за відкриттям і закриттям з урахуванням налаштувань кольору. Порівнюйте послідовність максимумів і мінімумів в одному таймфреймі.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Бар і свічка показують різні дані?</mat-panel-title></mat-expansion-panel-header><p>Стандартний бар OHLC і звичайна свічка показують ті самі відкриття, максимум, мінімум і закриття. Різняться риски бара та тіло й тіні свічки. Бари HLC без відкриття є іншим варіантом.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке таймфрейм?</mat-panel-title></mat-expansion-panel-header><p>Таймфрейм — інтервал однієї часової свічки чи бара: наприклад H1 означає годину, D1 торговий день. Склад денного періоду залежить від розкладу та налаштувань сесії.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке таймфрейм?</mat-panel-title></mat-expansion-panel-header><p>Це інтервал однієї часової свічки чи бара: наприклад H1 означає годину, D1 торговий день. Склад денного періоду залежить від розкладу та налаштувань сесії.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Навіщо дивитися кілька таймфреймів?</mat-panel-title></mat-expansion-panel-header><p>На більшому видно загальний рух і межі, на меншому видно деталі. Локальне зниження може бути відкатом усередині ширшого зростання. Один масштаб не керує іншим.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чому рівень на графіку є зоною?</mat-panel-title></mat-expansion-panel-header><p>Попередні зупинки можуть бути біля близьких, але різних цін. Зона об’єднує ці реакції; її межі фіксують до наступної перевірки. Нове торкання не гарантує відскоку.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке канал на графіку?</mat-panel-title></mat-expansion-panel-header><p>Це область між приблизно паралельними межами руху. Висхідний будують за вищими мінімумами, низхідний за нижчими максимумами. Вихід за лінію потребує перевірки структури й не означає автоматичного розвороту.</p></mat-expansion-panel>
-<!-- FAQ UPDATE 2026-10-20 START --><mat-expansion-panel class="highlight-box owl_link-box"><mat-expansion-panel-header><mat-panel-title>Що пояснює теорія Доу?</mat-panel-title></mat-expansion-panel-header><p style="margin:0 0 24px;">Теорія Доу пояснює основний рух ринку, вторинні корекції та малі коливання. Напрямок оцінюють за значущими вершинами й западинами; у класичному підході також зіставляють промисловий і транспортний індекси та враховують обсяг.</p><p class="faq-source"><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/chart-reading#dow-theory">Докладний розбір: Теорія Доу: основний рух, корекції та підтвердження тренду</a></p></mat-expansion-panel><mat-expansion-panel class="highlight-box owl_link-box"><mat-expansion-panel-header><mat-panel-title>Чи обов’язково ціновий геп закривається?</mat-panel-title></mat-expansion-panel-header><p style="margin:0 0 24px;">Ні, повернення до попередніх цін не гарантоване, а його строк заздалегідь невідомий. Спочатку уточнюють орієнтир заповнення: попереднє закриття для розриву відкриття або найближчу межу попереднього діапазону для повного гепа.</p><p class="faq-source"><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/chart-reading#price-gaps">Докладний розбір: Цінові гепи: розрив відкриття та розрив між діапазонами</a></p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion></section>
+                   ><mat-expansion-panel-header><mat-panel-title>Чому рівень на графіку є зоною?</mat-panel-title></mat-expansion-panel-header><p>Попередні зупинки можуть бути біля близьких, але різних цін. Зона об’єднує ці реакції; її межі фіксують до наступної перевірки. Нове торкання не гарантує відскоку.</p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion></section>
 <section><h2 id="topic-09" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, трейдер-практик із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 

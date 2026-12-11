@@ -68,8 +68,7 @@
 <section class="faq-section"><h2 id="topic-08">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What is market microstructure?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>It is the way orders interact and trades are executed. It explains where available prices come from and why an execution can differ from the price expected from a chart.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What is market microstructure?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Market microstructure describes the way orders interact and trades are executed. It explains where available prices come from and why an execution can differ from the price expected from a chart.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -79,22 +78,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Why does the spread matter?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Buying at the ask and selling at the bid with unchanged quotes loses their difference before fees. That difference can consume a large part of a small price target. Fees must be checked separately.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Why can one order trade at several prices?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>There may be too little opposing quantity at the first price. A market order can then trade against the next levels, where permitted. A limit restricts acceptable prices but may leave quantity unexecuted.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I trust a large order-book row?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>It shows visible offered quantity at that moment. Orders can be cancelled and some quantity can be hidden. Check subsequent trades and replenishment before judging whether the level will hold.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does a market maker target my stop?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>A market maker quotes prices and manages its own open trades. Your stop triggering does not establish personal targeting. First check the trigger price, available quantity and order conditions.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-09">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

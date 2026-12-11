@@ -74,33 +74,17 @@
 <h2 id="topic-06" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем имбаланс отличается от FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Имбаланс описывает дисбаланс, а FVG является конкретной трёхсвечной разметкой. Она не измеряет все заявки рынка и не доказывает, что в отмеченной области не было сделок.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Чем FVG отличается от имбаланса?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Имбаланс в биржевой механике может означать перевес заявок одной стороны, а в Smart Money так часто называют область резкого движения. FVG — конкретная трёхсвечная разметка с промежутком между диапазонами первой и третьей свечей. По нему нельзя измерить перевес заявок в стакане.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как найти бычий FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">После закрытия трёх соседних свечей сравните максимум первой и минимум третьей. Если минимум третьей выше, область между этими ценами является бычьим FVG. При равенстве цен ширины у области нет.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как найти медвежий FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Максимум третьей завершённой свечи должен быть ниже минимума первой. Между этими ценами отмечают область. Учитываются тени свечей, а не только тела.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Цена всегда закрывает FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Нет. Она может не вернуться, пройти только часть области или пройти её насквозь. Заранее задайте, называете ли заполнением касание, частичный возврат или достижение дальней границы.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как найти FVG на графике?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Сравните максимумы и минимумы первой и третьей из трёх соседних завершённых свечей, учитывая тени. Бычий FVG находится между максимумом первой и минимумом третьей, если третья целиком выше первой. Медвежий находится между максимумом третьей и минимумом первой, если третья целиком ниже первой.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Можно ли входить при первом касании FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Касание показывает только достижение области. В моей логике нужна последующая реакция и подтверждение предполагаемого движения. Если цена проходит область без остановки, ожидание отбоя нужно пересмотреть.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>FVG вместе с ордер-блоком гарантирует вход?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Нет. Эти отметки могут описывать один импульс, поэтому не являются двумя независимыми доказательствами. Проверьте место, торговую активность и дальнейшую реакцию, а не только совпадение прямоугольников.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

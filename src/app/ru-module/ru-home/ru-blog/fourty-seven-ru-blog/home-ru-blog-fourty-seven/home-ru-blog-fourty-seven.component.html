@@ -57,13 +57,7 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает MACD?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Разницу двух сглаженных средних цены. Сигнальная линия сглаживает MACD, гистограмма показывает разность между ними. Расчёт описывает движение, но не раскрывает намерения участников.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что означает переход MACD через ноль?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Быстрая средняя прошла медленную. Это другое событие, чем пересечение основной линии с сигнальной. MACD может пересечь сигнальную вверх, оставаясь ниже нуля.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что такое MACD и что он показывает?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>MACD — индикатор разницы между быстрой и медленной экспоненциальными средними цены. Сигнальная линия сглаживает эту разницу, а гистограмма показывает расстояние между основной и сигнальной линиями с учётом знака.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -73,12 +67,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Дивергенция MACD означает разворот?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Нет. Это расхождение поворотных точек цены и индикатора. Оно может показать ослабление движения, однако тренд способен продолжиться. Сам график требует отдельной проверки.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему MACD и стохастик дают разные сигналы?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Они по-разному обрабатывают цену: MACD сравнивает средние, стохастик закрытие с диапазоном. Их показания не обязаны совпадать; совпадение тоже не гарантирует успешную сделку.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать показания MACD?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Пересечение сигнальной линии меняет знак гистограммы, а пересечение нуля основной линией означает пересечение быстрой и медленной средних. У столбиков смотрите, по какую сторону нуля они находятся и растёт ли расстояние до него. Одно пересечение само по себе не подтверждает разворот.</p></div></mat-expansion-panel>
 </mat-accordion>
 <h2 id="topic-07">Об авторе</h2>
 <p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p>

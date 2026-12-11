@@ -62,33 +62,17 @@
 <h2 id="topic-04">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Що таке торгова стратегія?</mat-panel-title></mat-expansion-panel-header><p>Торгова стратегія визначає умови входу, виходу, кількості та допустимої втрати. На цих графіках автор показує її застосування біля рівня. Розмітка є планом, а не підтвердженням виконання всіх угод.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чому трейдинг без стратегії призводить до збитків?</mat-panel-title></mat-expansion-panel-header><p>Без заданих правил складно перевірити підставу входу, допустиму втрату та підсумок однакової серії. Витрати й незаплановане збільшення кількості можуть погіршувати результат. Але відсутність чи наявність стратегії сама по собі не задає гарантованого збитку або прибутку.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що означає співвідношення прибутку до ризику?</mat-panel-title></mat-expansion-panel-header><p>Співвідношення прибутку до ризику порівнює запланований прибуток до цілі з допустимою втратою до стопа. За співвідношення 3:1 плановий прибуток утричі більший за ризик.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке правило 3:1 у трейдингу?</mat-panel-title></mat-expansion-panel-header><p>Для цих прикладів це плановий фільтр: відстань до цілі щонайменше утричі більша за відстань до захисного виходу за однакової кількості до витрат. Ціль може не бути досягнута, а вихід може відбутися за іншою ціною; прибутковості серії фільтр не доводить.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке хибний пробій рівня?</mat-panel-title></mat-expansion-panel-header><p>Це вихід за заздалегідь обрану межу з поверненням, коли ціна не втрималася за нею. Під час першого виходу результат ще невідомий. У цих прикладах автор чекає наступного руху в бік можливої угоди; особу учасника за одним проколом установити не можна.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Який WinRate вважається робочим для торгової системи?</mat-panel-title></mat-expansion-panel-header><p>Універсального достатнього вінрейту немає. Частка прибуткових угод має розглядатися разом із величиною фактичних прибутків, втрат та витрат. Спостережувані 63,27% у цьому звіті не є нормою для будь-якої системи або ймовірністю наступного входу.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим Profit Factor відрізняється від вінрейту?</mat-panel-title></mat-expansion-panel-header><p>Вінрейт описує частку прибуткових угод, а Profit Factor співвідношення суми їх прибутків до абсолютної суми втрат збиткових. Високий вінрейт може поєднуватися з великими втратами. Обидва показники стосуються вибраного звіту, а не гарантованого майбутнього результату.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Від чого залежить потрібний відсоток прибуткових угод?</mat-panel-title></mat-expansion-panel-header><p>Потрібний відсоток прибуткових угод залежить від величини фактичних прибутків, втрат і витрат. Вінрейту, достатнього для всіх систем, немає. Частка прибуткових угод у минулій серії не означає такої самої ймовірності для наступного входу.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-05">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер з 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

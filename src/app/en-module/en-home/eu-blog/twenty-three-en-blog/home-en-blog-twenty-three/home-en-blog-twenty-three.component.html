@@ -95,33 +95,17 @@
 <section class="faq-section"><h2 id="topic-09">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What does volume on a chart show?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Exchange volume shows the quantity traded during a period, such as shares or futures contracts. The number of transactions is a different measure. Check the source: tick volume counts quote updates rather than contract quantity.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What is volume analysis in trading?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Volume analysis compares the quantity traded with how far price moves during that activity. It helps you see where trading concentrated and whether price advanced or stalled despite an increase in activity.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What does effort versus result mean?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Wyckoff's approach compares volume with price progress. High activity with limited progress is a reason to examine whether movement is stalling. One candle cannot confirm a reversal or identify a particular participant's intentions.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you analyse trading volume on a price chart?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Check what your source counts, then compare completed bars on the same instrument at comparable times. Note the range, closing position and the next price move. High volume with little progress near an important level can suggest that a move is stalling, so check the subsequent reaction.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Does high volume confirm a breakout?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>High exchange volume shows active trading during the breakout, not guaranteed continuation. Tick volume instead records quote updates, so check the data source. Check whether price holds beyond the area and what happens on a return. In my approach, the sequence of reactions matters more than the column alone.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is POC in a volume profile?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>POC is the price row with the greatest volume in the selected profile. Its position depends on the data, period and row size. It marks past activity, not a compulsory destination for the next move.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I use volume on Forex?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>You can examine activity in the available Forex feed, but first identify the measure. Retail tick volume counts quote updates; it is not the combined transaction volume of the global currency market.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I enter a trade on volume alone?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Not in my approach. I compare volume with location, price progress and the subsequent reaction. Without those conditions, a high or low column does not determine a trade's direction.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-10">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

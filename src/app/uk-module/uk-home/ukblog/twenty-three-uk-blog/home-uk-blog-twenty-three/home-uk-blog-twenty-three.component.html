@@ -592,7 +592,6 @@
                   <mat-accordion>
                     <mat-expansion-panel
                       class="highlight-box owl_link-box"
-                      [expanded]="true"
                       ><mat-expansion-panel-header
                         ><mat-panel-title
                           >Що показує обсяг на графіку?</mat-panel-title
@@ -637,69 +636,7 @@
                         ></mat-expansion-panel-header
                       >
                       <div class="highlight-box owl_link-box">
-                        <p>
-                          Він показує активну торгівлю в даних цього періоду.
-                          Щоб перевірити продовження, спостерігайте утримання
-                          ціни за обраною межею й реакцію при поверненні. Сам
-                          стовпчик не гарантує наступного руху.
-                        </p>
-                      </div></mat-expansion-panel
-                    >
-                    <mat-expansion-panel
-                      class="highlight-box owl_link-box"
-                      (opened)="panelOpenState.set(true)"
-                      (closed)="panelOpenState.set(false)"
-                      ><mat-expansion-panel-header
-                        ><mat-panel-title
-                          >Що таке POC у профілі обсягу?</mat-panel-title
-                        ></mat-expansion-panel-header
-                      >
-                      <div class="highlight-box owl_link-box">
-                        <p>
-                          Це рядок із найбільшим обсягом за вибраний період.
-                          Його положення залежить від даних, годин і розміру
-                          цінових рядків. Він описує минулу активність, а не
-                          обов’язкову ціль наступного руху.
-                        </p>
-                      </div></mat-expansion-panel
-                    >
-                    <mat-expansion-panel
-                      class="highlight-box owl_link-box"
-                      (opened)="panelOpenState.set(true)"
-                      (closed)="panelOpenState.set(false)"
-                      ><mat-expansion-panel-header
-                        ><mat-panel-title
-                          >Як читати обсяг на валютному
-                          графіку?</mat-panel-title
-                        ></mat-expansion-panel-header
-                      >
-                      <div class="highlight-box owl_link-box">
-                        <p>
-                          Спочатку з’ясуйте, що показує потік. Тиковий обсяг
-                          рахує оновлення котирувань і не є всім світовим
-                          валютним оборотом. Дані валютного ф’ючерса стосуються
-                          конкретного контракту й теж не охоплюють усіх валютних
-                          угод.
-                        </p>
-                      </div></mat-expansion-panel
-                    >
-                    <mat-expansion-panel
-                      class="highlight-box owl_link-box"
-                      (opened)="panelOpenState.set(true)"
-                      (closed)="panelOpenState.set(false)"
-                      ><mat-expansion-panel-header
-                        ><mat-panel-title
-                          >Чи достатньо обсягу для входу?</mat-panel-title
-                        ></mat-expansion-panel-header
-                      >
-                      <div class="highlight-box owl_link-box">
-                        <p>
-                          Потрібні місце на графіку, результат руху й наступна
-                          реакція. У курсовому прикладі Арапов чекає повернення
-                          до попередньої області та відновлення падіння, а вхід
-                          визначає після нового рівня. До власної угоди потрібні
-                          також умова помилки, вихід і допустима кількість.
-                        </p>
+                        <p>Високий обсяг показує активну торгівлю в даних цього періоду. Щоб перевірити продовження, спостерігайте утримання ціни за обраною межею й реакцію при поверненні. Сам стовпчик не гарантує наступного руху.</p>
                       </div></mat-expansion-panel
                     >
                   </mat-accordion>

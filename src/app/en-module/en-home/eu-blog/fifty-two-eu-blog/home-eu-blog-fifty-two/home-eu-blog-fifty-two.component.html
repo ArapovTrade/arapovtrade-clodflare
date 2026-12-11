@@ -56,28 +56,17 @@
 <h2 id="topic-07" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>What does ADX show?</mat-panel-title></mat-expansion-panel-header><p>ADX describes how strong directional price movement has been in the selected data. It does not choose the side of a trade or measure the probability of profit. High readings can occur during both rising and falling prices.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does ADX show price direction?</mat-panel-title></mat-expansion-panel-header><p>No. Compare +DI and −DI and read the price chart for direction. A rising ADX can accompany a strengthening fall in price.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What do the directional lines in ADX show?</mat-panel-title></mat-expansion-panel-header><p>+DI and −DI compare smoothed changes in highs and lows with a range measure that includes gaps from the previous close. +DI above −DI means upward movement dominates the calculation; the opposite relationship means downward movement dominates. Neither line measures participants’ money.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I enter a trade using ADX alone?</mat-panel-title></mat-expansion-panel-header><p>One reading is not a complete entry rule. ADX can restrict the conditions in which you consider a trade, but entry, exit and the quantity to trade still require separate rules.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What should I compare with ADX?</mat-panel-title></mat-expansion-panel-header><p>Compare it with price direction and levels, using the chart itself or a moving average if that is part of the rule. Test the combination: adding ADX does not guarantee that false signals will disappear.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What are +DI and −DI?</mat-panel-title></mat-expansion-panel-header><p>They compare smoothed changes in highs and lows with a range measure that includes gaps from the previous close. +DI above −DI means upward movement dominates the calculation; the opposite relationship means downward movement dominates. Neither line measures participants’ money.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you read ADX alongside price action?</mat-panel-title></mat-expansion-panel-header><p>Compare it with price direction and levels, using the chart itself or a moving average if that is part of the rule. Test the combination: adding ADX does not guarantee that false signals will disappear.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

@@ -97,7 +97,6 @@
 <section><h2 id="topic-09" style="margin: 32px 0 24px;">Частые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    >
 <mat-expansion-panel-header><mat-panel-title>Что такое торговая система простыми словами?</mat-panel-title></mat-expansion-panel-header>
 <p style="margin: 0 0 24px;">Это заранее записанные правила: в каких условиях входить, где и как выходить и сколько можно потерять. Они позволяют повторять один метод и проверять результат. Наличие правил не гарантирует прибыль.</p>
@@ -116,31 +115,7 @@
                      (closed)="panelOpenState.set(false)"
                    >
 <mat-expansion-panel-header><mat-panel-title>Как проверить торговую систему перед реальными деньгами?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Проверьте правила на истории с учётом расходов, затем на отдельном периоде без перенастройки и на новых данных, например на демосчёте. Сохраняйте причину каждой сделки и отмечайте нарушения. Минимум 100 демосделок в курсе является учебным ориентиром, а не доказательством прибыльности.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Что такое переоптимизация в бэктесте?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Это настройка правил под уже известные результаты, которая улучшает исторический тест, но может не работать на новых данных. Оставьте отдельный период для проверки и не меняйте правила по его результатам без нового независимого теста.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Зачем нужен дневник трейдера?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Он связывает правила с фактическими действиями. Записывайте основание входа, плановые и фактические параметры, расходы, результат и нарушения. Это помогает отделить недостаток метода от ошибки его выполнения.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Какая торговая система лучше?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Та, условия которой понятны и подходят выбранному рынку, а результат проверен после расходов. В моём подходе важно, чтобы правила можно было последовательно выполнять. Ни сложность, ни простота сами по себе не доказывают преимущество.</p>
+<p style="margin: 0 0 24px;">Проверьте правила на истории с учётом расходов, затем на отдельном периоде без перенастройки. После этого проверьте их на новых данных, например на демосчёте. Записывайте причины сделок и отмечайте нарушения правил.</p>
 </mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-10" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>

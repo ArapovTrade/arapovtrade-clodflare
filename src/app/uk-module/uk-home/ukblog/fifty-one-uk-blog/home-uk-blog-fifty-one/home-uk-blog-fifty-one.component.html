@@ -93,8 +93,7 @@
 
 <section><h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує ATR?</mat-panel-title></mat-expansion-panel-header><p>Усереднений істинний діапазон недавніх барів, зокрема відстані від попереднього закриття. Він вимірює розмір коливань в одиницях ціни та не визначає майбутнього напрямку.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке ATR?</mat-panel-title></mat-expansion-panel-header><p>Усереднений істинний діапазон недавніх барів, зокрема відстані від попереднього закриття. Він вимірює розмір коливань в одиницях ціни та не визначає майбутнього напрямку.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
@@ -102,23 +101,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як застосовувати ATR до стоп-лосу?</mat-panel-title></mat-expansion-panel-header><p>Спочатку визначають зміну ціни, яка скасовує ідею, потім порівнюють відстань з ATR. За ширшої відстані та незмінного грошового ліміту кількість зменшують. Множник ATR не гарантує захисту від спрацювання.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи означає високий ATR розворот?</mat-panel-title></mat-expansion-panel-header><p>Ні. Великі діапазони можуть супроводжувати продовження, протилежний рух або широкі коливання. Рішення про вихід перевіряють за вибраним правилом і фактичною ціною, а не лише за піком показника.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що означає зростання ATR після низьких значень?</mat-panel-title></mat-expansion-panel-header><p>Згладжений розмір коливань збільшився. Напрямок та утримання виходу оцінюють за ціною: сам ATR не розрізняє продовження й швидке повернення.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке ATR у процентах?</mat-panel-title></mat-expansion-panel-header><p>Це ATR, поділений на додатну ціну закриття та помножений на 100. Він дозволяє порівнювати відносний розмах за однакових налаштувань, але не є ймовірністю чи дохідністю.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як Chandelier Exit пов’язаний з ATR?</mat-panel-title></mat-expansion-panel-header><p>Для купівлі його лінія розташована нижче максимуму періоду на кілька ATR, для продажу вище мінімуму. Перетин оцінюють за умовою виходу. Розрахункова лінія та фактичний захисний наказ потребують окремих правил.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Як використовувати ATR для оцінки відстані до стоп-лосу?</mat-panel-title></mat-expansion-panel-header><p>Спочатку визначають зміну ціни, яка скасовує ідею, потім порівнюють відстань з ATR. За ширшої відстані та незмінного грошового ліміту кількість зменшують. Множник ATR не гарантує захисту від спрацювання.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

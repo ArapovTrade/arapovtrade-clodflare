@@ -87,23 +87,12 @@
 <h2 id="topic-10" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What does VWAP show?</mat-panel-title></mat-expansion-panel-header><p>It shows an average from a specified start, giving greater weight to prices associated with larger traded quantities. It does not show fair value, the most-traded price or the remaining holdings of a particular fund.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How does VWAP work?</mat-panel-title></mat-expansion-panel-header><p>VWAP is the average price over a defined period, weighted by trading volume. Multiply each trade’s price by its quantity, add the results and divide by the total quantity. A session VWAP resets when the trading session starts, and a bar-based VWAP approximates the trade-by-trade calculation.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How does VWAP differ from a moving average?</mat-panel-title></mat-expansion-panel-header><p>Session VWAP accumulates price and volume from a session’s start. A simple moving average usually covers a fixed recent window. A volume-weighted moving average (VWMA) also weights prices by volume but normally uses a rolling window.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Which markets and chart intervals can use VWAP?</mat-panel-title></mat-expansion-panel-header><p>Use it where suitable volume data are available, and identify their source. A session VWAP used to study movement within the day needs an intraday chart. An anchored calculation can cover a longer period. Neither is a market-wide average unless the underlying data actually cover that market.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can VWAP be used alone to trade?</mat-panel-title></mat-expansion-panel-header><p>An average alone does not specify a complete trade. Above or below the line is not a ready-made signal. Define the reaction, entry, exit and permitted loss before testing a rule.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Which markets and timeframes is VWAP useful for?</mat-panel-title></mat-expansion-panel-header><p>Use it where suitable volume data are available, and identify their source. A session VWAP used to study movement within the day needs an intraday chart. An anchored calculation can cover a longer period. Neither is a market-wide average unless the underlying data actually cover that market.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"

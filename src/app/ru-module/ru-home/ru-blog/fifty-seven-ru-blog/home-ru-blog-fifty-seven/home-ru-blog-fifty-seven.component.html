@@ -62,28 +62,17 @@
 <h2 id="topic-10">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает VWAP простыми словами?</mat-panel-title></mat-expansion-panel-header><p>Среднюю цену с учётом объёма от выбранного начала. Он не показывает справедливую стоимость или позиции конкретного фонда.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что показывает VWAP?</mat-panel-title></mat-expansion-panel-header><p>Среднюю цену с учётом объёма от выбранного начала. Он не показывает справедливую стоимость или позиции конкретного фонда.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем VWAP отличается от скользящей средней?</mat-panel-title></mat-expansion-panel-header><p>Сессионный VWAP накапливает цену и объём от начала сессии. Простая скользящая средняя усредняет цены за фиксированное окно. VWMA также учитывает объём, но обычно использует скользящее окно.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как рассчитать VWAP?</mat-panel-title></mat-expansion-panel-header><p>Умножьте цену каждой сделки на её объём, сложите произведения и разделите на общий объём за выбранный отрезок. На свечном графике используют приближение: цену сделки заменяют средней из максимума, минимума и закрытия свечи и взвешивают её по объёму этой свечи.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>На каких рынках и таймфреймах работает VWAP?</mat-panel-title></mat-expansion-panel-header><p>Там, где доступны подходящие данные объёма. Значение относится к конкретному источнику и началу расчёта. Сессионный VWAP для анализа внутри дня используют на внутридневном графике; привязанный может охватывать более длинный отрезок.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли торговать только по VWAP?</mat-panel-title></mat-expansion-panel-header><p>Одна средняя не задаёт полный план сделки. Цена выше или ниже неё не является готовым сигналом. Нужно заранее определить условие реакции, вход, выход и допустимую потерю.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем Anchored VWAP отличается от обычного VWAP?</mat-panel-title></mat-expansion-panel-header><p>Началом накопления. Привязанный VWAP считают от выбранной точки без обязательного ежедневного сброса; сессионный начинает расчёт заново с новой сессией.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как использовать VWAP при анализе графика?</mat-panel-title></mat-expansion-panel-header><p>Сравните текущую цену с VWAP за выбранный отрезок и посмотрите, как она ведёт себя возле линии: останавливается, возвращается после пересечения или продолжает движение. Оценивайте эту реакцию вместе со структурой и уровнями цены. Одного положения относительно линии недостаточно для входа.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-11">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

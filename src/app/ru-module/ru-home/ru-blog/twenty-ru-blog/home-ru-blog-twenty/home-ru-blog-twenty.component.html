@@ -68,13 +68,7 @@
 <h2 id="topic-07" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Чем горячий кошелёк отличается от холодного?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В горячем кошельке ключи используются в подключённой к интернету среде. Холодное хранение отделяет секрет от такой среды. Баланс при этом можно просматривать онлайн. Способ хранения не отменяет риска раскрытия резервной копии или ошибочной подписи.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что защищает аппаратный кошелёк?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Он позволяет хранить ключи и подписывать операции внутри устройства. Но не исправляет вредоносное разрешение, которое владелец подтвердил, и не защищает после раскрытия данных восстановления. Проверяйте сведения на доверенном экране.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -85,21 +79,6 @@
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Можно ли использовать один кошелёк для всего?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Технически часто можно, но назначение средств и риск разрешений различаются. Отдельные независимо созданные кошельки позволяют разделить эти риски. Разные адреса из одной общей фразы не защищают от её раскрытия.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Коды из приложения безопаснее SMS?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Они уменьшают зависимость от SIM-карты и перехвата номера. Однако ручной ввод одноразового кода на поддельном сайте остаётся риском. Проверяйте адрес сервиса и сохраняйте предусмотренные средства восстановления аккаунта.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое address poisoning?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В истории операций появляется подставной адрес, похожий на знакомый. Из-за сходства его можно принять за правильный адрес перевода. Не копируйте случайную строку истории: получите адрес из проверенного источника и сравните его полностью после вставки.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое мультиподпись?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это подтверждение операций несколькими ключами по заданному порогу, например двумя из трёх. Потеря допустимого количества ключей не блокирует доступ, если оставшихся хватает. Настройка требует резервных данных и проверки восстановления.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

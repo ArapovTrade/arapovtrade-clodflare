@@ -119,18 +119,7 @@
 <h2 id="topic-08" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое технический анализ?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это изучение графика цены и доступных данных торговли для оценки направления, границ и условий сделки. Анализ строит проверяемую идею, но не гарантирует цену следующего движения.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Бар и свеча показывают разные данные?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Стандартный бар OHLC и обычная свеча показывают одинаковые открытие, максимум, минимум и закрытие. Отличается изображение: засечки у бара, тело и тени у свечи. Существуют и бары HLC без открытия.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое таймфрейм?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это интервал, за который строится одна временная свеча или бар. Например, H1 показывает час, D1 — торговый день. Состав дневного периода зависит от расписания площадки.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать график цены в трейдинге?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Уточните таймфрейм и посмотрите на последовательность максимумов и минимумов, чтобы различить тренд и диапазон. Отметьте области прежних остановок и разворотов. Если есть данные объёма, сравните активность с продвижением цены и её дальнейшей реакцией.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -140,13 +129,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему уровень на графике является зоной?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Прежние остановки могут находиться возле близких, но разных цен. Область объединяет эти реакции. Её границы фиксируют заранее, а следующее касание проверяют, не считая гарантированным отбоем.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое канал на графике?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это область между примерно параллельными границами движения. Восходящий канал строят от повышающихся минимумов, нисходящий от понижающихся максимумов. Выход за линию требует проверки всей структуры и сам по себе не означает разворот.</p></mat-expansion-panel>
-<!-- FAQ UPDATE 2026-10-20 START --><mat-expansion-panel class="highlight-box owl_link-box"><mat-expansion-panel-header><mat-panel-title>Что объясняет теория Доу?</mat-panel-title></mat-expansion-panel-header><p style="margin:0 0 24px;">Теория Доу объясняет основное движение рынка, вторичные коррекции и малые колебания. Направление оценивают по значимым вершинам и впадинам; в классическом подходе также сопоставляют промышленный и транспортный индексы и учитывают объём.</p><p class="faq-source"><a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/chart-reading#dow-theory">Подробный разбор: Теория Доу: основное движение, коррекции и подтверждение тренда</a></p></mat-expansion-panel><mat-expansion-panel class="highlight-box owl_link-box"><mat-expansion-panel-header><mat-panel-title>Обязательно ли ценовой гэп закрывается?</mat-panel-title></mat-expansion-panel-header><p style="margin:0 0 24px;">Нет, возврат к прежним ценам не гарантирован, а его срок заранее неизвестен. Сначала уточняют ориентир заполнения: предыдущее закрытие для разрыва открытия или ближайшую границу прежнего диапазона для полного гэпа.</p><p class="faq-source"><a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/chart-reading#price-gaps">Подробный разбор: Ценовые гэпы: разрыв открытия и разрыв между диапазонами</a></p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion></section>
+                   ><mat-expansion-panel-header><mat-panel-title>Почему уровень на графике является зоной?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Прежние остановки могут находиться возле близких, но разных цен. Область объединяет эти реакции. Её границы фиксируют заранее, а следующее касание проверяют, не считая гарантированным отбоем.</p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion></section>
 <section><h2 id="topic-09" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 

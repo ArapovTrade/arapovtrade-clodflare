@@ -79,7 +79,6 @@
 
 <section><h2 id="topic-08" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>What does ATR measure?</mat-panel-title></mat-expansion-panel-header><p>ATR averages recent true ranges, including gaps relative to the previous close. It expresses the size of fluctuations in price units, not the direction of the next move.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -88,23 +87,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How can ATR help with a stop-loss?</mat-panel-title></mat-expansion-panel-header><p>First define the price change that invalidates the trade, then compare the exit distance with ATR. If a wider distance is necessary before entry, reduce quantity to fit the same money risk. No multiplier guarantees that the stop will stay untouched.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does high ATR predict a reversal?</mat-panel-title></mat-expansion-panel-header><p>No. Large ranges can accompany continuation, a reversal or broad sideways fluctuations. In my approach, an extreme reading prompts a review of the exit; it is not a ready-made instruction to trade against the trend.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What does rising ATR after a quiet period mean?</mat-panel-title></mat-expansion-panel-header><p>It means the smoothed true range is increasing. Judge the direction and whether a breakout holds from price itself: ATR cannot distinguish a lasting breakout from a failed one.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is ATR percent?</mat-panel-title></mat-expansion-panel-header><p>It is ATR divided by the closing price and multiplied by 100. With consistent settings, this helps compare ranges relative to price. It is not a probability or promised return.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How does Chandelier Exit use ATR?</mat-panel-title></mat-expansion-panel-header><p>Chandelier Exit places a calculated line a multiple of ATR below a period high for a buying position or above a period low for a position opened to benefit from a fall. The line can move in either direction; the actual protective order needs separately defined update and execution rules.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>How can ATR help with a stop-loss?</mat-panel-title></mat-expansion-panel-header><p>First define the price change that invalidates the trade, then compare the exit distance with ATR. If a wider distance is necessary before entry, reduce quantity to fit the same money risk. No multiplier guarantees that the stop will stay untouched.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

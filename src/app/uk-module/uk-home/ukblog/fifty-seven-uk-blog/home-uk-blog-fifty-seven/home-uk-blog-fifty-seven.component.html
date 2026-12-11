@@ -100,8 +100,7 @@
 <h2 id="topic-10" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує VWAP?</mat-panel-title></mat-expansion-panel-header><p>Середню ціну від вибраного початку з урахуванням обсягу. Він не визначає ціни, за якою проторговано найбільшу кількість одиниць інструмента, справедливої вартості чи позицій окремого учасника.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке VWAP?</mat-panel-title></mat-expansion-panel-header><p>VWAP — середня ціна від вибраного початку, зважена за торговим обсягом. Сесійний VWAP починає розрахунок заново з кожною сесією. VWAP не визначає ціну, за якою проторговано найбільше одиниць, справедливу вартість чи позиції окремого учасника.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -111,17 +110,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Для яких ринків та інтервалів придатний VWAP?</mat-panel-title></mat-expansion-panel-header><p>Для тих, де є відповідні дані обсягу. Показання стосується конкретного джерела й початку розрахунку. Сесійну лінію всередині дня спостерігають на внутрішньоденному графіку; прив’язана може накопичувати довший відрізок.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Чи можна торгувати лише за VWAP?</mat-panel-title></mat-expansion-panel-header><p>Сама середня не задає всього плану. Ціна вище чи нижче не є завершеною умовою входу. Потрібні наперед визначені реакція, вхід, вихід, кількість та допустима втрата.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим Anchored VWAP відрізняється від сесійного?</mat-panel-title></mat-expansion-panel-header><p>Початком накопичення: прив’язаний рахують від вибраної точки без обов’язкового щоденного скидання, сесійний починає заново з новою сесією.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-11" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

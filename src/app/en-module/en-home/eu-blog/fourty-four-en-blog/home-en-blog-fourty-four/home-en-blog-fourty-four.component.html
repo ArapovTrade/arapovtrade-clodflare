@@ -89,28 +89,17 @@
 <section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What does stochastic show?</mat-panel-title></mat-expansion-panel-header><p>It compares a close with the selected bars' high-low range. High raw readings place it near the top and low readings near the bottom. Smoothed lines also incorporate previous readings, so they are not the current close's exact position or a probability of the next move.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What does the stochastic oscillator measure?</mat-panel-title></mat-expansion-panel-header><p>The stochastic oscillator shows whether a candle closed closer to the highest or lowest price of the past few candles.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What do the settings 14, 3, 3 mean?</mat-panel-title></mat-expansion-panel-header><p>In a common version, they mean a 14-bar range and two three-period smoothing stages. Check each platform's field names and formula: the parameter order and smoothing method can differ.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you set up the stochastic oscillator?</mat-panel-title></mat-expansion-panel-header><p>Start with 14 candles for the stochastic calculation and two smoothing periods of 3 candles each.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Must I sell when stochastic is above 80?</mat-panel-title></mat-expansion-panel-header><p>No. A high reading describes the calculated position toward the range's upper end. It can persist during continued price growth, and smoothing includes earlier readings. The threshold alone does not confirm a reversal.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What does a %K and %D crossing mean?</mat-panel-title></mat-expansion-panel-header><p>It changes the main line's position relative to its signal line. An upward crossing is often called bullish and a downward one bearish, but neither requires the next price move to follow it. A crossing on an open bar can disappear before the close.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How does stochastic differ from RSI and a moving average?</mat-panel-title></mat-expansion-panel-header><p>Stochastic compares a close with a range, RSI compares averaged positive and negative price changes, and a moving average smooths price itself. Different readings reflect different formulas; the tools do not have to agree, and agreement is not independent proof of a trade.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you read stochastic signals?</mat-panel-title></mat-expansion-panel-header><p>Look at the stochastic zones and line crossings. Above 80 is the overbought zone, and below 20 is the oversold zone. The main line crossing above the signal line is considered bullish, while crossing below it is considered bearish.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

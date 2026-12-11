@@ -49,33 +49,17 @@
 <h2 id="topic-06">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке ордер-блок у трейдингу?</mat-panel-title></mat-expansion-panel-header><p>Це позначена за певним правилом зона перед спрямованим рухом. Поширений варіант бере останню протилежну свічку. При поверненні перевіряють реакцію; графік не доводить, що в зоні залишилися заявки банку.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке ордер-блок у трейдингу?</mat-panel-title></mat-expansion-panel-header><p>Ордер-блок — позначена за певним правилом зона перед спрямованим рухом. Поширений варіант бере останню протилежну свічку. При поверненні перевіряють реакцію; графік не доводить, що в зоні залишилися заявки банку.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як визначити бичачий ордер-блок?</mat-panel-title></mat-expansion-panel-header><p>Знайдіть останню спадну свічку перед зростанням, яке пройшло вище заздалегідь обраного максимуму. За правилом цієї статті межі проходять через максимум і мінімум свічки, включаючи тіні. Так отримують кандидата на зону, а не готову угоду.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як знайти ордер-блок на графіку?</mat-panel-title></mat-expansion-panel-header><p>Ордер-блок за правилом цієї статті позначають після руху за заздалегідь обраний максимум або мінімум. Після пробою максимуму шукають останню спадну свічку перед початком руху, а після пробою мінімуму — останню висхідну. Межі зони проводять за максимумом і мінімумом цієї свічки з урахуванням тіней.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим ордер-блок відрізняється від підтримки?</mat-panel-title></mat-expansion-panel-header><p>Підтримку виділяють як область можливої зупинки падіння. Ордер-блок будують за обраною свічкою перед імпульсом. Обидві конструкції можуть бути зонами й збігатися, але жодна не гарантує зупинки ціни.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим ордер-блок відрізняється від FVG?</mat-panel-title></mat-expansion-panel-header><p>Блок розмічають за свічкою перед рухом. Для FVG перевіряють зазор між крайніми цінами першої та третьої свічок певної послідовності. Це різні правила побудови; зони можуть перетинатися.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Де ставити стоп під час торгівлі від блока?</mat-panel-title></mat-expansion-panel-header><p>За ділянкою, вихід через яку порушує обраний сценарій. Для навчальної купівлі це нижче блока, але відстань перевіряють разом із кількістю акцій і витратами. Спрацювання стопа не гарантує виконання точно за заданою ціною.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке мітигація та брейкер-блок?</mat-panel-title></mat-expansion-panel-header><p>Мітигацією звичайного блока тут називають повернення до його зони для перевірки реакції. Брейкером можуть назвати пробитий блок, який перевіряють у протилежній ролі. Нова роль потребує окремого тесту, а повернення не доводить виконання всіх чужих заявок.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як визначити місце для стоп-лосу в угоді за ордер-блоком?</mat-panel-title></mat-expansion-panel-header><p>Стоп-лос ставлять за ділянкою, вихід через яку порушує обраний сценарій. Для навчальної купівлі це нижче блока, але відстань перевіряють разом із кількістю акцій і витратами. Спрацювання стопа не гарантує виконання точно за заданою ціною.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-07">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, трейдер-практик із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

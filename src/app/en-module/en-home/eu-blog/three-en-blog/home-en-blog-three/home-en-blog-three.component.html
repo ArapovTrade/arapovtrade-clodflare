@@ -56,8 +56,7 @@
 <h2 id="topic-06">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What is an order block in trading?</mat-panel-title></mat-expansion-panel-header><p>It is an area before a directional move, commonly marked from the last opposite-direction candle. On a return, check the price reaction. The marking convention does not prove that bank orders remain inside the area.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What is an order block in trading?</mat-panel-title></mat-expansion-panel-header><p>An order block is an area before a directional move, commonly marked from the last opposite-direction candle. On a return, check the price reaction. The marking convention does not prove that bank orders remain inside the area.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -67,22 +66,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How does an order block differ from support?</mat-panel-title></mat-expansion-panel-header><p>Support is identified through meaningful price reactions. An order block is marked from the selected candle before a directional move. Both can cover an area, overlap and fail to produce the expected reaction; neither reveals orders merely because it has been drawn.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How does an order block differ from an FVG?</mat-panel-title></mat-expansion-panel-header><p>The block uses the chosen candle at the move's base. An FVG uses the non-overlap between the first and third candles of a particular sequence. They can overlap, but they are different constructions and do not guarantee a return.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Where should the stop go for an order-block trade?</mat-panel-title></mat-expansion-panel-header><p>Place the planned exit beyond the area whose breach would invalidate the selected scenario. In the buying example, the stop is below the block, and its distance is assessed together with the number of shares. The execution price and actual loss are not guaranteed.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What do mitigation and breaker block mean?</mat-panel-title></mat-expansion-panel-header><p>Mitigation of an ordinary block describes a return to the area. A breaker is a broken block examined in an opposite role. The return does not confirm that all remaining orders were executed, and the new role requires a fresh price reaction.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do traders use order blocks in a trade setup?</mat-panel-title></mat-expansion-panel-header><p>Mark the order block before price returns and look for a reaction that supports the expected direction. In a bullish block, look for the decline to stop and an advance to resume, and reverse the check for a bearish block. Decide what would invalidate the setup and check the potential loss before entering.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-07">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

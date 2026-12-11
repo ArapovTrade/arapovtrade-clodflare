@@ -85,33 +85,17 @@
 <section class="faq-section"><h2 id="topic-08" style="margin-top: 32px; margin-bottom: 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое паттерн в трейдинге?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Паттерн является повторяющимся сочетанием движения и остановок цены. Графическая фигура описывает несколько волн, а свечной паттерн форму одной или нескольких свечей. Сходство с рисунком не гарантирует результат.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Какие бывают фигуры технического анализа?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Фигуры разворота описывают возможную смену направления, а фигуры продолжения — паузу в тренде. Примеры первых — голова и плечи, двойная вершина и двойное дно, вторых — флаг и вымпел. Для оценки фигуры важны предшествующий тренд и последующая реакция цены.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Когда голова и плечи считается завершённой?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>В обычном варианте после роста проверяют выход вниз за линию шеи, соединяющую две промежуточные впадины. До выхода это предполагаемая фигура. Дальнейший возврат выше линии может опровергнуть медвежий сценарий.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Когда считается завершённой фигура «голова и плечи»?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>В обычном варианте после роста проверяют выход вниз за линию шеи, соединяющую две промежуточные впадины. До выхода это предполагаемая фигура. Дальнейший возврат выше линии может опровергнуть медвежий сценарий.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем клин отличается от треугольника?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>У клина обе сходящиеся границы наклонены в одну сторону. В симметричном треугольнике верхняя линия идёт вниз, нижняя вверх; в восходящем и нисходящем одна граница примерно горизонтальна. Сторону сделки проверяют по фактическому выходу.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем флаг отличается от вымпела?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Оба предполагают короткую паузу после резкого движения. У флага границы примерно параллельны, у вымпела сходятся. Без первоначального импульса название этих моделей не соответствует их основному условию.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли купить в точке 3 паттерна 1-2-3?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Такой вход возможен как заранее заданный ранний сценарий с условием отмены, но он ещё не подтверждён выходом за точку 2. Меньшая дистанция до стопа сама по себе не доказывает преимущество метода.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Фигуры работают с вероятностью 50 процентов?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Единой проверенной доли для всех фигур нет. Моя оценка «50/50» относится к недостаточности одного рисунка для решения. Результат выбранного метода проверяют на заданном инструменте и периоде с одинаковыми правилами, включая неудачные случаи.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как распознать фигуру «флаг» на графике?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Флаг начинается с резкого направленного движения, после которого цена ненадолго останавливается или откатывается между примерно параллельными границами. Если откат становится сопоставим с исходным импульсом или сильнее него, основание считать его слабой паузой исчезает.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-09" style="margin-top: 32px; margin-bottom: 24px;">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

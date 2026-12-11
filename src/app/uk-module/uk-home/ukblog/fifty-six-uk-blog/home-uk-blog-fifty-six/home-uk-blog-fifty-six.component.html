@@ -75,8 +75,7 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке пробій рівня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Це вихід за заздалегідь позначену підтримку або опір. Підтримка є областю попередніх зупинок падіння, опір зростання. Короткий вихід крайніх цін і закриття свічки за областю є різними критеріями; обраний критерій фіксують до результату.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке пробій рівня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Пробій рівня — вихід за заздалегідь позначену підтримку або опір. Підтримка є областю попередніх зупинок падіння, опір зростання. Короткий вихід крайніх цін і закриття свічки за областю є різними критеріями; обраний критерій фіксують до результату.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -86,17 +85,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чому під час пробою можуть спрацювати стопи?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>За межею можуть знаходитися захисні заявки та заявки на вхід. Активація додає купівлі або продажі залежно від їхнього напрямку. Один вихід не доводить, що конкретний учасник навмисно організував цей рух.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке ретест рівня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Це повторний підхід до пройденої області. Для входу перевіряють її утримання з нового боку й відновлення очікуваного руху. Повернення можливе, але не обов’язкове після кожного пробою.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Де ставити стоп після пробою?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Біля умови, виконання якої скасує вибрану ідею, з урахуванням входу й меж реакції. Мету вибирають за наступною значущою областю. Стоп із ринковим виконанням не гарантує ціну активації; його фактична ціна може відрізнятися.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Де ставити стоп після пробою?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Стоп ставлять біля цінової межі, перетин якої скасує ідею угоди. Вибираючи її, враховуйте місце входу та межі цінової реакції після пробою. Мету вибирають за наступною значущою областю. Стоп із ринковим виконанням не гарантує ціну активації; його фактична ціна може відрізнятися.</p></div></mat-expansion-panel>
 </mat-accordion>
 <h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Про автора</h2>
 <p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, трейдер-практик з 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p>

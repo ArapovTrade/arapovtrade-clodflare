@@ -64,33 +64,17 @@
 <h2 id="topic-06">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>How does imbalance differ from an FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Imbalance describes an imbalance between buying and selling interest, while an FVG is a specific three-candle construction. The rectangle does not measure all market orders or prove that no transactions occurred inside the area.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How do I find a bullish FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>After three neighbouring candles close, compare the first high and third low. If the third low is higher, mark the area between them as a bullish FVG. Equal prices leave no positive-width area.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you spot a fair value gap on a chart?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>A fair value gap is the space between the price ranges of the first and third candles in a three-candle move. Once the third candle closes, compare both candles’ highs and lows, including any wicks. A bullish gap sits between the first candle’s high and the higher low of the third candle. A bearish gap sits between the third candle’s high and the higher low of the first candle.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How do I find a bearish FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>The third completed candle's high must be below the first candle's low. Mark the area between those prices. Use the full high-low ranges, including shadows, rather than just candle bodies.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does price always fill an FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>No. Price can remain away, enter only part of the area or cross it completely. Define whether fill means a touch, partial entry or reaching the far boundary before counting the results.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I enter at the first touch?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>A touch records reaching the area, not a completed entry condition. In my approach, the later response must confirm the intended movement. A continued move through the area weakens the expected bounce and requires reassessment.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does an FVG with an order block guarantee entry?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>No. Both markings may describe the same directional move, so they are not automatically independent evidence. Check the location, trading activity and subsequent response rather than entering from overlapping rectangles alone.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do traders use fair value gaps in a trade setup?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Traders mark a fair value gap and watch what price does if it returns. Look for the pullback to stall and price to resume in the expected direction. Before entering, define what would invalidate the setup and make sure your position size keeps the loss at that exit within your budget.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

@@ -84,13 +84,7 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує MACD?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Основна лінія показує різницю двох середніх ціни. Сигнальна згладжує MACD, а звичайна гістограма показує MACD мінус сигнал. Це опис розрахунків, а не намірів учасників.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що означає перехід MACD через нуль?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Швидка середня пройшла повільну. Це відрізняється від перетину основної й сигнальної ліній. MACD може пройти сигнал угору, залишаючись нижче нуля.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як працює індикатор MACD?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Основна лінія показує різницю двох середніх ціни. Сигнальна згладжує MACD, а звичайна гістограма показує MACD мінус сигнал. Це опис розрахунків, а не намірів учасників.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -100,12 +94,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи гарантує дивергенція MACD розворот?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Ні. Дивергенція є розбіжністю відповідних поворотів ціни та індикатора. Рух може тривати після неї. Потрібно окремо перевірити зміну самої ціни.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чому MACD і стохастик показують різне?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>MACD порівнює середні ціни, стохастик порівнює закриття з межами недавнього діапазону. Різні формули не зобов’язані давати однакові події; їхній збіг теж не гарантує вдалої угоди.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Чи гарантує дивергенція MACD розворот?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Дивергенція MACD не гарантує розвороту. Дивергенція є розбіжністю відповідних поворотів ціни та індикатора. Рух може тривати після неї. Потрібно окремо перевірити зміну самої ціни.</p></div></mat-expansion-panel>
 </mat-accordion>
 <h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Про автора</h2>
 <p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>

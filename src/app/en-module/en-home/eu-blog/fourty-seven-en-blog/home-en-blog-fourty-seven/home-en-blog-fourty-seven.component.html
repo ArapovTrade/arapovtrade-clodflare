@@ -88,28 +88,17 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>What does MACD show?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>It shows the difference between two smoothed price averages. The signal line smooths MACD, and the usual histogram shows their difference. These readings describe the selected price data, not participants' intentions.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What does MACD show?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>MACD shows the difference between two smoothed price averages. The signal line smooths MACD, and the usual histogram shows their difference. These readings describe the selected price data, not participants' intentions.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What does MACD crossing zero mean?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>The fast price average has crossed the slow one. This differs from the main MACD crossing its signal line. MACD can cross the signal upward while remaining below zero.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you set up MACD?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>A common MACD setup uses 12 bars for the fast average, 26 for the slow average and nine for the signal line. Check the price source and averaging methods, since the same numbers can produce different readings. Test the settings with a fixed rule on your chosen timeframe.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Which MACD settings should I use?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>The common starting lengths are 12, 26 and 9, but no set is universally best. Check average types, price source, chart period and bar-reading time too. The same lengths can produce different platform displays or calculations.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Does MACD divergence mean a reversal?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>No. Divergence compares corresponding price and indicator turning points. It can draw attention to weaker movement, but the trend may continue. Price itself still needs a separate check before an entry.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Why can MACD and stochastic disagree?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>They process price differently: MACD compares averages, while stochastic places a close within a range. Their readings need not agree. Even agreement does not guarantee a successful trade or supply independent information about market participants.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do traders read MACD on a price chart?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Read MACD alongside price direction and levels. The main line above zero means the fast average is above the slow one, while a crossing of the signal line compares MACD with its own smoothed value. Compare corresponding highs and lows in price and MACD, with separate rules for entry and exit.</p></div></mat-expansion-panel>
 </mat-accordion>
 <h2 id="topic-07" style="margin:36px 0 16px">About the author</h2>
 <p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>

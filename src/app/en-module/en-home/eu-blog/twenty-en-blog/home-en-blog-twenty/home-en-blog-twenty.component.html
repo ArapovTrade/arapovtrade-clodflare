@@ -70,38 +70,17 @@
 <h2 id="topic-07" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>How is a hot wallet different from cold storage?</mat-panel-title></mat-expansion-panel-header><p>A hot wallet uses keys in an internet-connected environment. Cold storage separates the secret from that environment, while the balance can still be viewed online. Neither arrangement removes the risk of exposing a backup or approving a harmful transaction.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What does a hardware wallet protect?</mat-panel-title></mat-expansion-panel-header><p>It can hold keys and sign transactions inside the device. It does not undo a harmful permission you approve or protect a disclosed recovery phrase. Check transaction information on the trusted device screen before confirming.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What does a hardware wallet protect?</mat-panel-title></mat-expansion-panel-header><p>A hardware wallet can hold keys and sign transactions inside the device. It does not undo a harmful permission you approve or protect a disclosed recovery phrase. Check transaction information on the trusted device screen before confirming.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Can I keep a recovery phrase in the cloud?</mat-panel-title></mat-expansion-panel-header><p>A cloud copy creates another place from which recovery information can be disclosed. Record the information accurately on a protected medium outside internet synchronisation. Check that backup with the wallet's official procedure.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can I use one wallet for everything?</mat-panel-title></mat-expansion-panel-header><p>Often you can, but transaction funds and application permissions have different risks. Independently created wallets can separate those risks. Different addresses derived from one phrase do not protect against disclosure of that phrase.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Are authenticator-app codes safer than text messages?</mat-panel-title></mat-expansion-panel-header><p>They reduce dependence on the phone's SIM card and number. However, manually entered codes can still be stolen or relayed through a fake website. Verify the service address and keep the account's supported recovery methods.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is address poisoning?</mat-panel-title></mat-expansion-panel-header><p>It is an attempt to mislead you with a similar-looking address in transaction history. Obtain the recipient address from a verified source and compare the full address after pasting it. Do not rely only on its first and last characters.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is a multisignature wallet?</mat-panel-title></mat-expansion-panel-header><p>It uses multiple signing keys under a chosen rule, such as requiring two signatures out of three. Losing a key need not prevent access if enough other keys remain available. The wallet's configuration and recovery information must also be retained.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

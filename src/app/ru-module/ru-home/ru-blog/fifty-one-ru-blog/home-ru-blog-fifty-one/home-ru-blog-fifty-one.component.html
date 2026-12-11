@@ -57,32 +57,15 @@
 
 <section><h2 id="topic-08" style="margin:36px 0 16px;">Часто задаваемые вопросы</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что показывает ATR?</mat-panel-title></mat-expansion-panel-header><p>Средний истинный диапазон недавних баров, включая разрывы относительно предыдущего закрытия. Он измеряет размер колебаний в единицах цены, а не направление будущего движения.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему ATR учитывает предыдущее закрытие?</mat-panel-title></mat-expansion-panel-header><p>Максимум и минимум текущего бара могут пропустить скачок между периодами. TR выбирает наибольшее из текущего диапазона и двух расстояний от прежнего закрытия до новых крайних цен.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Как рассчитать ATR?</mat-panel-title></mat-expansion-panel-header><p>Истинный диапазон TR для бара — наибольшее из трёх расстояний: между максимумом и минимумом, от предыдущего закрытия до максимума и от предыдущего закрытия до минимума. Первый ATR по Уайлдеру равен среднему TR за первые n баров, где n — период расчёта. Затем новый ATR = (предыдущий ATR × (n − 1) + текущий TR) / n.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как использовать ATR для стоп-лосса?</mat-panel-title></mat-expansion-panel-header><p>Сначала определяют изменение цены, которое отменит идею, затем проверяют дистанцию относительно ATR. При более широкой дистанции уменьшают размер позиции, если денежный риск остаётся прежним. Множитель не гарантирует защиту от срабатывания.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Высокий ATR означает разворот?</mat-panel-title></mat-expansion-panel-header><p>Нет. Большие диапазоны могут сопровождать продолжение, обратное движение или широкие колебания. В авторском подходе крайние значения являются поводом проверить выход, а не готовым сигналом против тренда.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что означает рост ATR после низких значений?</mat-panel-title></mat-expansion-panel-header><p>Сглаженный размер колебаний увеличивается. Направление и устойчивость выхода оценивают по цене: ATR не различает истинный пробой и ложный.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое ATR в процентах?</mat-panel-title></mat-expansion-panel-header><p>ATR, разделённый на цену закрытия и умноженный на 100. Такой показатель помогает сравнивать относительный размер диапазонов при одинаковых настройках; он не задаёт вероятность или доходность.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как связан Chandelier Exit с ATR?</mat-panel-title></mat-expansion-panel-header><p>Он размещает расчётную линию ниже максимума периода для покупки или выше минимума для продажи на несколько ATR. Пересечение оценивается по правилам выхода, а не как доказательство разворота. Линия и фактический защитный ордер имеют разные правила.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Как применять ATR при планировании сделки?</mat-panel-title></mat-expansion-panel-header><p>Сначала определите, какое движение отменит идею сделки, и сравните расстояние до защитного выхода с недавним диапазоном колебаний по ATR. Универсального множителя ATR для стопа нет. Если стоп нужен дальше, уменьшите позицию, чтобы сохранить прежний денежный риск.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

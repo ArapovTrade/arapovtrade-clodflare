@@ -128,8 +128,7 @@
 <h2 id="topic-09" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает японская свеча?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Открытие, закрытие, максимум и минимум цены за выбранный период. Тело соединяет открытие и закрытие, тени показывают крайние цены. Четыре значения не раскрывают весь порядок движения внутри периода.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать японские свечи на графике?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Тело свечи соединяет цены открытия и закрытия, а тени доходят до максимума и минимума за выбранный период. Если закрытие выше открытия, свеча растущая, если ниже — падающая. Цвет зависит от настроек графика.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -139,23 +138,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем пин-бар отличается от поглощения?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Пин-бар состоит из одной свечи с небольшим телом и длинной тенью. Поглощение состоит из двух свечей, где тело второй перекрывает тело первой, а направления свечей противоположны. Обе модели оценивают в контексте движения.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает доджи?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Открытие и закрытие находятся близко друг к другу. Итоговый сдвиг небольшой, хотя внутри свечи цена могла сильно колебаться. Доджи сам по себе не указывает направление следующего движения.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли входить только по свечному паттерну?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В подходе Игоря сначала проверяют уровень, предыдущее движение, объём и дальнейшую реакцию. До входа определяют выход при ошибке. Одна форма свечи не заменяет эти условия.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем харами отличается от внутреннего бара?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">У харами тело второй свечи находится внутри тела первой. У внутреннего бара внутри предыдущего диапазона находятся также максимум и минимум. Поэтому одинаковая проверка для этих моделей не подходит.</p></mat-expansion-panel>
-<!-- FAQ UPDATE 2026-10-20 START --><mat-expansion-panel class="highlight-box owl_link-box"><mat-expansion-panel-header><mat-panel-title>Чем внутренний бар отличается от внешнего?</mat-panel-title></mat-expansion-panel-header><p style="margin:0 0 24px;">У внутреннего бара максимум ниже, а минимум выше соответствующих экстремумов предыдущего бара. У внешнего бара максимум выше и минимум ниже; сравнивают полный диапазон с тенями, а не только тела свечей.</p><p class="faq-source"><a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/candlestick-patterns#inside-outside-bars">Подробный разбор: Внутренний и внешний бар: сравниваем весь диапазон</a></p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion><h2 id="topic-10" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
+                   ><mat-expansion-panel-header><mat-panel-title>Можно ли входить только по свечному паттерну?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В подходе Игоря сначала проверяют уровень, предыдущее движение, объём и дальнейшую реакцию. До входа определяют выход при ошибке. Одна форма свечи не заменяет эти условия.</p></mat-expansion-panel><!-- FAQ UPDATE 2026-10-20 END --></mat-accordion><h2 id="topic-10" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 
 

@@ -73,28 +73,17 @@
 <section><h2 id="topic-06" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что такое усреднение в трейдинге?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это добавление к позиции по другой цене, после которого меняются её общий объём и средняя цена входа. При докупке дешевле средняя цена снижается, но убыток от прежней покупки не исчезает.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
+                   ><mat-expansion-panel-header><mat-panel-title>Как работает мартингейл?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В классическом мартингейле после каждого проигрыша ставку удваивают в расчёте на то, что первый выигрыш покроет прошлые потери. Это срабатывает в модели, где выигрыш равен ставке, а проигрыш забирает её полностью. В реальных сделках такое соотношение выплат не задано.</p></mat-expansion-panel>
+<mat-expansion-panel
+                     class="highlight-box owl_link-box"
+                     (opened)="panelOpenState.set(true)"
+                     (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Почему усреднение против падающего рынка опасно?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">После докупки то же дальнейшее падение цены приносит больший денежный убыток, потому что актива стало больше. Если рынок не возвращается, счёт может исчерпать доступные деньги или обеспечение раньше ожидаемого разворота.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое мартингейл?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это увеличение ставки после проигрыша, в классической схеме вдвое: 1, 2, 4, 8. Длинная серия требует быстро растущих сумм. Удвоение само по себе не улучшает качество входа и не гарантирует возврата потерь.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему хочется докупать убыточную позицию?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Докупка снижает среднюю цену и делает ожидаемый выход в ноль ближе. Поэтому она может казаться способом избежать признания ошибки. Но надежда вернуть деньги не заменяет основания для новой покупки и расчёта общего риска.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли добавлять к позиции по плану?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Плановый набор частями возможен, если условия и общий предел риска определены заранее. Перед добавлением нужно пересчитать возможную потерю всей позиции и проверить основание входа. Наличие плана не гарантирует прибыли или точного исполнения защитного выхода.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 

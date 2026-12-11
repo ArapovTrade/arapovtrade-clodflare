@@ -84,33 +84,17 @@
 <section><h2 id="topic-09" style="margin-top: 32px; margin-bottom: 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>На чём основан метод Вайкоффа?</mat-panel-title></mat-expansion-panel-header><p><a class="linkrefinto" href="https://cmtassociation.org/technically_speaking/technically-speaking-september-2015/" target="_blank" rel="noopener noreferrer">На сопоставлении спроса и предложения, причины и следствия, усилия и результата</a>. Цена и объём помогают проверить состояние рынка и развитие диапазона. Их наблюдение не раскрывает владельцев всех позиций и не гарантирует будущего движения.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>В чём суть метода Вайкоффа?</mat-panel-title></mat-expansion-panel-header><p>Метод Вайкоффа сопоставляет цену, объём и последовательность движений, чтобы понять состояние рынка. По поведению цены в диапазоне и при выходе из него проверяют гипотезу о накоплении или распределении, не приписывая отдельные сделки конкретным участникам.</p></mat-expansion-panel>
+<mat-expansion-panel
+                     class="highlight-box owl_link-box"
+                     (opened)="panelOpenState.set(true)"
+                     (closed)="panelOpenState.set(false)"
+                   ><mat-expansion-panel-header><mat-panel-title>Какие законы лежат в основе метода Вайкоффа?</mat-panel-title></mat-expansion-panel-header><p>В основе метода Вайкоффа три закона — спроса и предложения, причины и следствия, усилия и результата.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Какие фазы есть у Вайкоффа?</mat-panel-title></mat-expansion-panel-header><p>Общий цикл включает накопление, рост, распределение и снижение. Буквы A–E описывают этапы развития диапазона, а не пять дополнительных стадий цикла. Реальный график может отличаться от учебной схемы.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как найти накопление по Вайкоффу?</mat-panel-title></mat-expansion-panel-header><p>Наблюдайте остановку падения, диапазон и повторные проверки поддержки. Возможный спринг нужно сопоставить с последующим проявлением силы и выходом из диапазона. Накопление бывает без спринга, а боковик сам по себе его не подтверждает.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем Spring отличается от UTAD?</mat-panel-title></mat-expansion-panel-header><p>Spring рассматривают как выход ниже поддержки с возвратом в предполагаемом накоплении. UTAD относится к поздней проверке спроса выше сопротивления в предполагаемом распределении. Направление и контекст разные; оба события нуждаются в последующей проверке и не обязательны для каждой схемы.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое SOS и LPS?</mat-panel-title></mat-expansion-panel-header><p>SOS является признаком силы: цена заметно продвигается вверх. LPS обозначает последующий откат к поддержке. Это движение и его проверка на возврате, а не два одинаковых сигнала покупки. Их смысл зависит от развития диапазона.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли применять Вайкоффа к Forex и криптовалютам?</mat-panel-title></mat-expansion-panel-header><p>Можно сопоставлять цену и активность, проверив источник данных. Тиковый объём валютного графика не равен объёму всего Forex. Фьючерс и отдельная криптобиржа показывают собственные торги. Форма схемы не устраняет ограничения данных и исполнения.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-10" style="margin-top: 32px; margin-bottom: 24px;">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 

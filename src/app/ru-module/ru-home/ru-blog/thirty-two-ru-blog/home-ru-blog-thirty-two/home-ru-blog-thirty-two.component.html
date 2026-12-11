@@ -105,9 +105,8 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    >
-<mat-expansion-panel-header><mat-panel-title>Как устроена биржа и зачем нужен брокер?</mat-panel-title></mat-expansion-panel-header>
+<mat-expansion-panel-header><mat-panel-title>Как устроена биржа и какую роль выполняет брокер?</mat-panel-title></mat-expansion-panel-header>
 <div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Биржа организует торговлю и сопоставляет встречные заявки по своим правилам. Брокер обслуживает счёт клиента и передаёт либо исполняет его распоряжения. По условиям счёта нужно проверить, на какой площадке и с какой стороной заключается сделка.</p></div>
 </mat-expansion-panel>
 <mat-expansion-panel
@@ -125,30 +124,6 @@
                    >
 <mat-expansion-panel-header><mat-panel-title>Чем стакан отличается от ленты сделок?</mat-panel-title></mat-expansion-panel-header>
 <div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Стакан показывает отображаемые заявки, лента показывает уже исполненные сделки. Заявку могут изменить или отменить. Доступная глубина стакана зависит от потока данных; скрытые части заявок в нём не видны как полный объём.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Что делает клиринговая палата?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Клиринговая организация определяет обязательства по заключённым сделкам. При центральном клиринге она становится контрагентом участников и применяет защитные механизмы, снижающие риск неисполнения. Рыночные убытки и все операционные риски при этом не исчезают.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Что такое акция?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Акция является ценной бумагой, подтверждающей участие в капитале компании. Права владельца определяются видом акции и правилами выпуска. Рыночная цена меняется в ходе торгов, а дивиденды не гарантированы.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Когда лучше торговать на бирже?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Универсального часа для всех инструментов нет. Проверьте расписание площадки и текущие условия: спред, доступные заявки и активность торгов. Название сессии само по себе не гарантирует удобное исполнение.</p></div>
 </mat-expansion-panel>
 </mat-accordion>
 </section>

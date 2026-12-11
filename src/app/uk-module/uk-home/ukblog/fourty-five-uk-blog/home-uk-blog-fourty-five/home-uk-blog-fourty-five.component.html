@@ -82,13 +82,7 @@
 <h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує RSI простими словами?</mat-panel-title></mat-expansion-panel-header><p>RSI порівнює згладжені прирости та зниження ціни на шкалі від 0 до 100. Він не рахує учасників і не показує ймовірності прибутку.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як обчислюють RSI?</mat-panel-title></mat-expansion-panel-header><p>Окремо згладжують додатні зміни закриттів і величини знижень, включно з нулями відповідного ряду. За ненульового середнього зниження RS є відношенням цих середніх; RSI = 100 − 100 / (1 + RS). Якщо середнє зниження дорівнює нулю, а приріст додатний, RSI приймає значення 100. За двох нульових середніх перевірте спосіб обробки цього випадку на платформі.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що показує індикатор RSI?</mat-panel-title></mat-expansion-panel-header><p>RSI порівнює згладжені прирости та зниження ціни на шкалі від 0 до 100. Він не рахує учасників і не показує ймовірності прибутку.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -99,16 +93,6 @@
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Який період RSI вибрати?</mat-panel-title></mat-expansion-panel-header><p>14 є типовим початковим налаштуванням. Коротший період чутливіший до свіжих змін, довший більше згладжує їх. Потрібно перевіряти конкретне правило; універсального найкращого числа немає.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи впливає таймфрейм на RSI?</mat-panel-title></mat-expansion-panel-header><p>Так. Таймфрейм є тривалістю свічки: годинні й денні закриття утворюють різні ряди, тому однаковий період може дати різні значення. Правило зіставлення графіків задають до перевірки.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи визначає дивергенція RSI розворот?</mat-panel-title></mat-expansion-panel-header><p>Дивергенція є розбіжністю відповідних поворотів ціни й RSI. Вона спонукає перевірити рух, але не призначає його зміну в часі. Ціна може продовжити попередній напрямок; потрібна окрема умова самої ціни.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-09" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

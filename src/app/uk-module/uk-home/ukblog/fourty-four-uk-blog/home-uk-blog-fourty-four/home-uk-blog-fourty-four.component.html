@@ -90,28 +90,17 @@
 <section><h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Що показує стохастик?</mat-panel-title></mat-expansion-panel-header><p>Початковий розрахунок порівнює закриття з максимумом і мінімумом вибраних барів. Після згладжування лінії також враховують попередні показання. Це положення в розрахунковому діапазоні, а не ймовірність майбутнього руху.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що показує стохастик?</mat-panel-title></mat-expansion-panel-header><p>Стохастик показує, де закрилася свічка — ближче до найвищої чи до найнижчої ціни за кілька останніх свічок.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що означає набір 14, 3, 3?</mat-panel-title></mat-expansion-panel-header><p>У поширеному варіанті це вікно 14 барів та два усереднення по три. Звірте назви полів, їхній порядок і формулу конкретної платформи: однаковий підпис не гарантує однакового розрахунку.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як налаштувати стохастик?</mat-panel-title></mat-expansion-panel-header><p>Для стохастика почніть із 14 свічок для розрахунку та двох періодів згладжування по 3 свічки.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи потрібно продавати за стохастика вище 80?</mat-panel-title></mat-expansion-panel-header><p>Ні. Високе показання описує верхню область розрахунку. Під час сильного зростання воно може зберігатися, поки ціна піднімається далі. Сам поріг не доводить розвороту.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що означає перетин %K та %D?</mat-panel-title></mat-expansion-panel-header><p>Основна лінія змінила положення відносно сигнальної. Перетин угору називають бичачим, униз ведмежим, але ці назви не гарантують напряму ціни. На незавершеній свічці подія може зникнути.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим стохастик відрізняється від RSI та середньої?</mat-panel-title></mat-expansion-panel-header><p>Стохастик порівнює закриття з діапазоном, RSI порівнює згладжені прирости й зниження, середня згладжує саму ціну. Різні показання можуть бути правильними одночасно: вони описують різні співвідношення.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Як читати сигнали стохастика?</mat-panel-title></mat-expansion-panel-header><p>Дивіться на зони й перетини ліній стохастика. Вище 80 — зона перекупленості, нижче 20 — перепроданості. Перетин основної лінії із сигнальною знизу вгору вважають бичачим сигналом, згори вниз — ведмежим.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

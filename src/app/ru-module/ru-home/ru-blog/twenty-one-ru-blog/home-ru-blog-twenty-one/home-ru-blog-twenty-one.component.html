@@ -58,24 +58,11 @@
 </section>
 <section><h2 id="topic-06" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что такое Solana и SOL?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Solana является сетью для переводов и приложений. SOL служит её собственной монетой для оплаты операций и участия в защите сети. Токены приложений отличаются от SOL.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое Proof of History?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">В первоначальной архитектуре Solana это была проверяемая последовательность вычислений для упорядочивания событий. После перехода основной сети на Alpenglow выпуск блоков больше не задаётся тактами PoH.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Всегда ли перевод Solana дешёвый и мгновенный?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Нет. Расход зависит от операции, приложения и выбранной доплаты, а результат от нагрузки и подтверждения. Отправленный запрос ещё не означает завершённый перевод.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему много транзакций не гарантирует рост SOL?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Исторические показатели могли включать голоса валидаторов. После перехода на Alpenglow голоса перестали входить в число транзакций в блоках, но автоматические операции по-прежнему возможны. Активность сети не равна количеству покупателей монеты или прибыли её держателя.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как проверять новости об обновлении Solana?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Отделяйте предложение и тестирование от фактического включения изменения. Уточните, что изменилось для пользователя и работает ли нужное приложение по новым правилам.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>От чего зависят комиссия и время перевода в Solana?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Комиссия зависит от операции, приложения и выбранной доплаты. Время перевода зависит от нагрузки и подтверждения сети, поэтому отправленный запрос ещё не означает, что перевод завершён.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"

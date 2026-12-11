@@ -53,28 +53,17 @@
 <h2 id="topic-07" style="margin:36px 0 16px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что такое уровни Фибоначчи простыми словами?</mat-panel-title></mat-expansion-panel-header><p>Это отметки долей выбранного движения цены. Коррекция 61,8% означает возврат 61,8% его размаха, а не падение стоимости актива на столько же. Отметка не гарантирует разворот.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Какой уровень Фибоначчи самый важный?</mat-panel-title></mat-expansion-panel-header><p>Единственного лучшего уровня нет. 38,2%, 50% и 61,8% обозначают разные глубины отката; 50% является серединой движения, а не отношением чисел Фибоначчи. Пользу уровня проверяют вместе с конкретным условием по цене.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как построить сетку Фибоначчи на графике?</mat-panel-title></mat-expansion-panel-header><p>Выберите начало и конец одного движения: минимум и максимум для роста, максимум и минимум для снижения. Проверьте цены опорных точек, направление процентов и метод расчёта. Не переставляйте точки после результата ради совпадения.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как правильно построить сетку Фибоначчи?</mat-panel-title></mat-expansion-panel-header><p>Выберите начало и конец одного движения: минимум и максимум для роста, максимум и минимум для снижения. Проверьте цены опорных точек, направление процентов и метод расчёта. Не переставляйте точки после результата ради совпадения.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли торговать только по уровням Фибоначчи?</mat-panel-title></mat-expansion-panel-header><p>Сетка не задаёт полный план сделки. Она отмечает цены для наблюдения; условие входа, выход и отмена идеи требуют отдельных правил. Касание линии не является доказательством разворота.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему уровни Фибоначчи иногда работают?</mat-panel-title></mat-expansion-panel-header><p>Возле рассчитанной цены может возникнуть встречный спрос или предложение. Но сам коэффициент их не измеряет, а совпадение разворота с линией не доказывает его причину. Для проверки учитывают и реакции, и проходы без остановки.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как применять уровни Фибоначчи в трейдинге?</mat-panel-title></mat-expansion-panel-header><p>Отметьте по сетке область возможной реакции и следите, останавливается ли там цена, возвращается ли после выхода за границу и как меняется объём. Высокого объёма без соответствующего движения цены недостаточно для вывода о развороте.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

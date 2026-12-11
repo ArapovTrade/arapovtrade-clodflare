@@ -64,24 +64,15 @@
 </section>
 <section><h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке індикатори в трейдингу?</mat-panel-title></mat-expansion-panel-header><p>Індикатори в трейдингу перетворюють ринкові дані на лінії, стовпчики або числа. Формула може згладжувати ціну, порівнювати її зміни чи вимірювати коливання. Показання індикатора саме по собі не визначає умов входу, виходу й допустимого збитку.</p></mat-expansion-panel><mat-expansion-panel
+                     class="highlight-box owl_link-box"
+                     (opened)="panelOpenState.set(true)"
+                     (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Чому індикатори запізнюються?</mat-panel-title></mat-expansion-panel-header><p>Розрахунок використовує вже доступні зміни цін, а згладжування додає затримку. Поточне показання може оновлюватися до завершення свічки. Це особливість обробки даних, а не знання майбутнього.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи можна входити лише за сигналом індикатора?</mat-panel-title></mat-expansion-panel-header><p>Сигнал описує подію за формулою, але не повний план угоди. У підході Арапова додатково перевіряють ціну, реакцію біля області, обсяг і допустимий ризик. Умови входу та виходу визначають до угоди.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Що таке дивергенція?</mat-panel-title></mat-expansion-panel-header><p>Розбіжність відповідних точок ціни й показника. Наприклад, ціна робить вищий максимум, а осцилятор нижчий. Вона спонукає перевірити подальшу реакцію й не гарантує розвороту.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чому дивергенція може не спрацювати?</mat-panel-title></mat-expansion-panel-header><p>Рух може тривати після ослаблення показання. До перевірки визначте потрібну реакцію самої ціни й умову скасування. Якщо їх немає, одна розбіжність не підтверджує угоди.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим обсяг відрізняється від ATR?</mat-panel-title></mat-expansion-panel-header><p>Обсяг вимірює кількість проторгованих одиниць. ATR вимірює усереднений істинний діапазон в одиницях ціни з урахуванням відстаней до попереднього закриття. Перший описує активність, другий коливання; обидва не розкривають власників угод.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk">Ігор Арапов</a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Чи можна входити лише за сигналом індикатора?</mat-panel-title></mat-expansion-panel-header><p>Сигнал описує подію за формулою, але не повний план угоди. У підході Арапова додатково перевіряють ціну, реакцію біля області, обсяг і допустимий ризик. Умови входу та виходу визначають до угоди.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk">Ігор Арапов</a>, практикуючий трейдер із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

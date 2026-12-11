@@ -79,25 +79,16 @@
 <section><h2 id="topic-06" style="margin: 32px 0 24px;">Частые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    >
 <mat-expansion-panel-header><mat-panel-title>Что такое риск-менеджмент в трейдинге простыми словами?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Это правила ограничения возможных потерь. До сделки определяют допустимый убыток, выбирают стоп и рассчитывают объём. Дополнительно проверяют риск всех открытых позиций и предел потерь за день.</p>
+<p style="margin: 0 0 24px;">Риск-менеджмент — это правила, по которым трейдер заранее определяет допустимый убыток по одной сделке и общий лимит потерь по счёту.</p>
 </mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    >
-<mat-expansion-panel-header><mat-panel-title>Сколько процентов счёта можно рисковать в одной сделке?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Ориентир 1–2% не гарантирует безопасность. Процент выбирают с учётом допустимого снижения капитала, последствий убыточной серии и остальных открытых сделок. Денежный риск пересчитывают от текущего капитала.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Как рассчитать размер позиции и лот под риск?</mat-panel-title></mat-expansion-panel-header>
+<mat-expansion-panel-header><mat-panel-title>Как рассчитать размер позиции с учётом риска?</mat-panel-title></mat-expansion-panel-header>
 <p style="margin: 0 0 24px;">Из допустимой потери вычитают поправку на расходы и исполнение, затем делят остаток на потерю одной единицы инструмента до стопа. Для лотов используют расстояние в пунктах и стоимость пункта одного лота в той же валюте. Объём округляют вниз до разрешённого значения.</p>
 </mat-expansion-panel>
 <mat-expansion-panel
@@ -107,22 +98,6 @@
                    >
 <mat-expansion-panel-header><mat-panel-title>Как учитывать риск нескольких открытых сделок?</mat-panel-title></mat-expansion-panel-header>
 <p style="margin: 0 0 24px;">Сложите возможные дополнительные потери от текущих цен до стопов с расходами и оценкой ухудшения исполнения. Добавьте риск новой сделки и сравните сумму с общим лимитом. Убыток, уже учтённый в текущем капитале, второй раз не прибавляют.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Зачем нужен стоп-лосс, если он фиксирует убыток?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Стоп задаёт защитный выход, когда основание для сделки больше не действует. Место стопа нужно для расчёта объёма под допустимую потерю. Фактическая цена исполнения может отличаться от заданной.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Что важнее: точный вход или защита капитала?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">В моём подходе ограничение риска обязательно даже при уверенности во входе. Плановый убыток допустим при соблюдении правил. Прибыль не оправдывает превышения лимита.</p>
 </mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>

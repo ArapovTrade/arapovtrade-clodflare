@@ -93,50 +93,25 @@
 <section><h2 id="topic-10" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    >
-<mat-expansion-panel-header><mat-panel-title>Чем рыночный ордер отличается от лимитного?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Рыночный ордер использует лучшие доступные встречные цены без заданного лимита. Лимитный разрешает покупку не дороже или продажу не дешевле выбранной цены, но может исполниться частично или не исполниться. Немедленное исполнение рыночного тоже зависит от наличия встречных заявок и режима торгов.</p>
+<mat-expansion-panel-header><mat-panel-title>Какие бывают биржевые ордера?</mat-panel-title></mat-expansion-panel-header>
+<p style="margin: 0 0 24px;">Основные типы — рыночные, лимитные и стоп-ордера. Рыночный использует доступные встречные цены, лимитный ограничивает цену исполнения, а стоп-ордер срабатывает при заданном условии. После активации стоп-маркет выставляет рыночную заявку, стоп-лимит — лимитную.</p>
 </mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    >
-<mat-expansion-panel-header><mat-panel-title>Как работают Buy Stop и Sell Stop?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Buy Stop обычно активируется после роста цены до выбранного уровня, Sell Stop после снижения. У стоп-маркета активация запускает рыночную заявку. Стоп-цена не обещает цену сделки; условия активации уточняют у площадки.</p>
+<mat-expansion-panel-header><mat-panel-title>Чем лимитный ордер отличается от рыночного?</mat-panel-title></mat-expansion-panel-header>
+<p style="margin: 0 0 24px;">Лимитный ордер задаёт максимальную цену покупки или минимальную цену продажи. Рыночный ордер отправляется на исполнение по лучшим доступным ценам без такого ограничения.</p>
 </mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    >
-<mat-expansion-panel-header><mat-panel-title>Как работает стоп-лосс?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Это заявка для защитного выхода при неблагоприятном движении. Механизм зависит от настроек: после активации может отправляться рыночная либо лимитная заявка. Фактическое закрытие и его цена зависят от доступного встречного объёма и правил площадки.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Чем стоп-лимит отличается от стоп-маркета?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">После активации стоп-лимит выставляет лимитную заявку и не исполнится хуже её цены, но может оставить позицию открытой. Стоп-маркет отправляет рыночную заявку без заданного лимита цены; его исполнение также зависит от состояния торгов и встречных заявок.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Почему стоп может сработать перед разворотом?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Кратковременного движения до условия активации достаточно, даже если цена затем возвращается. Стоп выполняет заданную команду, а не определяет будущее направление. Такой выход сам по себе не доказывает, что рынок намеренно выбивал конкретного трейдера.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Что показывает айсберг-ордер?</mat-panel-title></mat-expansion-panel-header>
-<p style="margin: 0 0 24px;">Видимая часть айсберга показывает только долю общего объёма заявки. Остаток скрыт и используется для пополнения по правилам площадки. Обычный график не раскрывает полный размер и владельца; повторное появление объёма не доказывает наличие единственного крупного участника.</p>
+<mat-expansion-panel-header><mat-panel-title>Чем Sell Limit отличается от Sell Stop?</mat-panel-title></mat-expansion-panel-header>
+<p style="margin: 0 0 24px;">Sell Limit разрешает продать по заданной цене или дороже. Sell Stop обычно ставят ниже текущей цены: при снижении до заданной отметки он запускает продажу. У стоп-маркета отметка срабатывания не фиксирует цену исполнения.</p>
 </mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-11" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>

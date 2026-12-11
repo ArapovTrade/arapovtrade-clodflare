@@ -97,13 +97,7 @@
 <section class="faq-section"><h2 id="topic-09">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает объём на графике?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Биржевой объём показывает количество проторгованных единиц за период: например, акций или фьючерсных контрактов. Число сделок является другим показателем. Проверьте источник: тиковый объём считает обновления котировки, а не количество контрактов.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что значит усилие и результат?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>В подходе Вайкоффа объём сопоставляют с продвижением цены. Высокая активность при слабом продвижении требует проверки остановки движения. По одной свече нельзя подтвердить разворот или установить намерения конкретного участника.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать торговый объём на графике?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Уточните, показано ли число проторгованных единиц или число обновлений котировок. Сравнивайте завершённые свечи одного инструмента по одному источнику и с одинаковым интервалом. Сопоставляйте активность с продвижением и последующей реакцией цены.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -113,17 +107,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое POC в профиле объёма?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>POC является строкой с максимальным объёмом за выбранный период. Его положение зависит от данных, периода и размера ценовых строк. Это область прошлой активности, а не обязательная цель будущего движения.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли использовать объём на Forex?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Можно наблюдать активность доступного потока, но сначала уточните показатель. Тиковый объём розничного графика считает обновления котировки и не является суммарным торговым объёмом всего валютного рынка.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли входить только по объёму?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>В моём подходе одного объёма недостаточно. Я сопоставляю его с местом на графике, результатом цены и дальнейшей реакцией. Без этих условий высокий или низкий столбик не определяет направление сделки.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что показывает уровень наибольшего объёма в профиле?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Уровень наибольшего объёма, или POC, показывает, в какой ценовой области прошло больше всего торгов за выбранный период.</p></div></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-10">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

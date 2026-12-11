@@ -72,28 +72,17 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что такое пробой уровня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Это выход цены за заранее отмеченную поддержку или сопротивление. Краткий выход тени и закрытие свечи за зоной являются разными наблюдениями; критерий выбирают до результата.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как понять, что пробой ложный?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">После выхода цена возвращается внутрь прежней области или диапазона. В правилах нужно заранее определить, какой возврат учитывается. Высокий объём сам по себе не отличает продолжение от неудачного выхода.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как распознать ложный пробой уровня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">После выхода цена возвращается внутрь прежней области или диапазона. В правилах нужно заранее определить, какой возврат учитывается. Высокий объём сам по себе не отличает продолжение от неудачного выхода.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему при пробое срабатывают стопы?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">За границей могут находиться защитные стопы и заявки на вход. Их активация создаёт дополнительный поток покупок или продаж. Однако один выход не доказывает, что рынок специально двигал конкретный участник.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое ретест уровня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Это возврат к пройденной границе. Для сделки проверяют, удерживается ли цена за пробитой границей и возобновляется ли ожидаемое движение. Ретест не обязателен после каждого пробоя.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Где ставить стоп после пробоя?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Возле границы, проход которой отменяет выбранный сценарий, с учётом реакции и условий инструмента. Цель выбирают по следующей значимой области. Цена исполнения стопа может отличаться от цены активации.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как торговать при пробое уровня?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Заранее определите уровень, условие входа и границу, за которой идея перестанет работать. При входе сразу на пробое учитывайте риск быстрого возврата. Если план предусматривает ретест, дождитесь возврата к уровню и проверьте, удерживается ли цена и возобновляется ли движение.</p></div></mat-expansion-panel>
 </mat-accordion>
 <h2 id="topic-08" style="margin: 32px 0 24px;">Об авторе</h2>
 <p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p>

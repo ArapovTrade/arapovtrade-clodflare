@@ -62,28 +62,15 @@
 </section>
 <section><h2 id="topic-07" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое дериватив?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Это контракт, стоимость и выплаты по которому связаны с активом или показателем. Условия могут различаться; фьючерс, опцион, форвард и своп являются разными видами таких договоров.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Что такое фьючерс и когда он истекает?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Фьючерс — биржевой контракт с заранее установленными условиями и сроком. Дату окончания и способ завершения, денежный расчёт или поставку, указывают в спецификации. Позицию можно закрыть раньше встречной сделкой.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое фьючерс и экспирация?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Фьючерс имеет стандартные биржевые условия и обязательства сторон. Экспирация завершает срок; денежный расчёт или поставка определяются спецификацией. Позицию можно закрыть раньше встречной сделкой.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Чем спот отличается от фьючерсов?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">При полностью оплаченной спотовой покупке приобретают актив. Фьючерс создаёт обязательства и требует обеспечения. Спот с заимствованием тоже может иметь маржинальные требования, поэтому условия нужно проверять.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем спот отличается от фьючерса?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">При полностью оплаченной спотовой покупке приобретают актив. Фьючерс создаёт обязательства и требует обеспечения. Спот с заимствованием тоже может иметь маржинальные требования, поэтому условия нужно проверять.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему маленький залог не означает маленький риск?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Результат зависит от всей позиции, а не только от обеспечения. Падение стоимости может сильно уменьшить средства относительно залога. Внесённая маржа не является гарантированным пределом потери.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем опцион отличается от фьючерса?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Покупатель опциона получает право, которое может не использовать, и обычно платит премию. Продавец принимает обязательство. У фьючерса предусмотрены обязательства обеих сторон; конкретные условия исполнения различаются.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Может ли спотовая покупка привести к ликвидации?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Без заимствования и маржинальных обязательств по этой покупке не нужно поддерживать обеспечение. Если используются заёмные средства, возможно принудительное закрытие. Риск падения цены и хранения остаётся в обоих случаях.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-08" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Почему маленький залог не означает маленький риск?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Результат зависит от всей позиции, а не только от обеспечения. Падение стоимости может сильно уменьшить средства относительно залога. Внесённая маржа не является гарантированным пределом потери.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-08" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

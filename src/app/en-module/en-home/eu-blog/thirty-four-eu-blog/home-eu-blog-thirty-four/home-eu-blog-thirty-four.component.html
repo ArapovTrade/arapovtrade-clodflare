@@ -115,7 +115,6 @@
 <section><h2 id="topic-10" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    >
 <mat-expansion-panel-header><mat-panel-title>What is the difference between a market order and a limit order?</mat-panel-title></mat-expansion-panel-header>
 <p>A market order seeks a fill at available prices without a trader-defined limit. A limit order permits a purchase at its limit or below, or a sale at its limit or above. A limit may fill partly or not at all; immediate market execution also depends on available opposing orders and trading conditions.</p>
@@ -133,32 +132,8 @@
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    >
-<mat-expansion-panel-header><mat-panel-title>How does a stop-loss work?</mat-panel-title></mat-expansion-panel-header>
-<p>It is an instruction intended to exit when the price moves against a trade. The platform may use a market or limit order after activation. Whether it closes the position, and at what price, depends on the available opposing quantity and the order rules.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
 <mat-expansion-panel-header><mat-panel-title>What is the difference between stop-market and stop-limit?</mat-panel-title></mat-expansion-panel-header>
 <p>A stop-market releases a market order after activation, without a trader-defined limit price. A stop-limit releases a limit order and may leave the position open if acceptable opposing prices are unavailable. Neither guarantees an immediate exit under every market condition.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Why can a stop trigger just before the price reverses?</mat-panel-title></mat-expansion-panel-header>
-<p>A temporary move can meet the activation condition even if the price later returns. A stop carries out an instruction; it does not predict the next direction. Such an exit alone does not show that someone deliberately targeted your order.</p>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>What does an iceberg order reveal?</mat-panel-title></mat-expansion-panel-header>
-<p>Its displayed quantity is only part of the total order. The hidden remainder replenishes it under the venue's rules. A normal chart does not reveal the full size or owner; repeated quantity at a price does not prove that one institution is behind it.</p>
 </mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-11" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section>

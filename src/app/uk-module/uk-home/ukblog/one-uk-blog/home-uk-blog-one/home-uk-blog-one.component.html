@@ -62,33 +62,17 @@
 <h2 id="topic-06">Часті запитання</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Чим імбаланс відрізняється від FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Дисбаланс може описувати різницю кількості заявок за певних умов. FVG є конкретною трисвічковою розміткою. Вона не вимірює всі заявки й не доводить відсутності угод усередині області.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>FVG, або Fair Value Gap, — проміжок між діапазонами першої й третьої з трьох сусідніх завершених свічок, якщо ці діапазони не перекриваються. Для бичачого FVG мінімум третьої свічки вищий за максимум першої, для ведмежого максимум третьої нижчий за мінімум першої. Усередині проміжку могли відбуватися угоди.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як знайти бичачий FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Після закриття трьох сусідніх свічок порівняйте максимум першої з мінімумом третьої, включаючи тіні. Якщо мінімум третьої вищий, область між цими цінами є бичачим FVG. За рівності цін ширина дорівнює нулю.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Що таке імбаланс у трейдингу?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>У біржовій механіці імбаланс — різниця між кількістю заявок на купівлю й продаж за визначених умов. У Smart Money так також називають область різкого руху ціни, а FVG є одним зі способів її розмітки. За FVG не можна виміряти кількість заявок кожної сторони.</p></div></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Як знайти ведмежий FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Максимум третьої завершеної свічки має бути нижчим за мінімум першої. Між цими цінами позначають область; крайні ціни враховують разом із тінями, а не лише за тілом.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи завжди ціна заповнює FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Ні. Вона може не повернутися, пройти частину області або всю зону. Заздалегідь визначте, чи називаєте заповненням торкання, частковий прохід або досягнення дальньої межі. Повний прохід не гарантує відбою.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи можна входити під час першого торкання FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Торкання показує досягнення області. Авторський порядок перевірки вимагає подальшої реакції й відновлення очікуваного руху. Якщо область проходиться без зупинки, потрібне підтвердження не отримане; до угоди визначають вихід і допустиму кількість.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чи гарантує поєднання FVG з ордер-блоком успішний вхід?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Ні. Ці позначки можуть описувати один імпульс, тому не стають двома незалежними доказами. Перевіряють місце, торгову активність, наступну реакцію й умову відмови, а не лише збіг прямокутників.</p></div></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Чи завжди ціна заповнює FVG?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Ціна не завжди заповнює FVG. Вона може не повернутися, пройти частину області або всю зону. Заздалегідь визначте, чи називаєте заповненням торкання, частковий прохід або досягнення дальньої межі. Повний прохід не гарантує відбою.</p></div></mat-expansion-panel>
 </mat-accordion></section><section><h2 id="topic-07">Про автора</h2><p><a class="linkrefinto" href="https://arapovtrade.com/uk"><strong><em>Ігор Арапов</em></strong></a>, трейдер-практик із 2013 року, автор бібліотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>
 

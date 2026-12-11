@@ -83,13 +83,7 @@
 <h2 id="topic-08" style="margin-top: 32px; margin-bottom: 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что такое пул ликвидности в Smart Money?</mat-panel-title></mat-expansion-panel-header><p>Это предполагаемая область скопления стопов и заявок на вход возле заметной цены. Её ищут по границам движения. Обычный график не показывает все такие заявки напрямую.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое снятие ликвидности?</mat-panel-title></mat-expansion-panel-header><p>Так называют выход цены за максимум или минимум, возле которого могли сработать заявки. После выхода нужно проверить возврат либо продолжение. Сам прокол не доказывает разворот или намерение конкретного участника.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
@@ -99,12 +93,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли входить сразу после прокола уровня?</mat-panel-title></mat-expansion-panel-header><p>В подходе Игоря сначала проверяют дальнейшую реакцию: вернулась ли цена, удержала ли границу и возобновила ли движение. До входа нужны условие выхода при ошибке и допустимый размер сделки.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем внутренняя ликвидность отличается от внешней?</mat-panel-title></mat-expansion-panel-header><p>Внешнюю предполагают за крайними границами выбранного диапазона. При описании расположения заявок внутренние ориентиры ищут возле локальных вершин и минимумов внутри диапазона. Это следует отличать от IRL в словаре ICT, где термин связывают с внутренними областями неэффективности, в том числе FVG. Названия зависят от выбранного диапазона и методики.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что такое снятие ликвидности?</mat-panel-title></mat-expansion-panel-header><p>Так называют выход цены за максимум или минимум, возле которого могли сработать заявки. После выхода нужно проверить возврат либо продолжение. Сам прокол не доказывает разворот или намерение конкретного участника.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-09" style="margin-top: 32px; margin-bottom: 24px;">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 

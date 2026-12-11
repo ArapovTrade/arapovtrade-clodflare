@@ -88,7 +88,14 @@
 <mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
+                   >
+<mat-expansion-panel-header><mat-panel-title>How does a financial exchange work?</mat-panel-title></mat-expansion-panel-header>
+<div class="highlight-box owl_link-box"><p>A financial exchange brings buy and sell orders together under common trading rules. It matches compatible orders by price and the venue’s rules for allocating available quantity. Clearing establishes what the parties owe after a trade executes.</p></div>
+</mat-expansion-panel>
+<mat-expansion-panel
+                     class="highlight-box owl_link-box"
+                     (opened)="panelOpenState.set(true)"
+                     (closed)="panelOpenState.set(false)"
                    >
 <mat-expansion-panel-header><mat-panel-title>How is an exchange different from a broker?</mat-panel-title></mat-expansion-panel-header>
 <div class="highlight-box owl_link-box"><p>The exchange operates a trading venue and sets its rules. The broker serves the account holder and handles instructions. Check the account terms to establish where and with whom your trade executes.</p></div>
@@ -98,40 +105,8 @@
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    >
-<mat-expansion-panel-header><mat-panel-title>What does the price on a chart mean?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>If the chart uses Last, it shows completed trade prices. Bid and Ask are buying and selling quotes and can differ from Last. Check the selected price type and data source.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
 <mat-expansion-panel-header><mat-panel-title>How is an order book different from a trade tape?</mat-panel-title></mat-expansion-panel-header>
 <div class="highlight-box owl_link-box"><p>The book displays buying and selling instructions; the tape records completed trades. Instructions can be withdrawn, and some quantity is hidden. A displayed book depends on the data available to your platform.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>What does a clearing house do?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>It organises trade obligations and manages risks between participants. In central clearing it takes the other side of trades for participants using that service. Clearing does not prevent market losses or eliminate every operational risk.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>What is a share?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>A share represents part ownership of a company. Its rights depend on its class and issue terms. Its traded price can change, and dividends are not guaranteed.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>When is the best time to trade on an exchange?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>There is no universal hour for every product. Check its trading schedule and the current spread, available quantity and activity. A session name alone does not ensure a good execution price.</p></div>
 </mat-expansion-panel>
 </mat-accordion>
 </section>

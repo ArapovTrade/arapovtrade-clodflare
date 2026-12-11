@@ -59,28 +59,17 @@
 <section><h2 id="topic-06" style="margin:36px 0 16px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает стохастик?</mat-panel-title></mat-expansion-panel-header><p>Он сравнивает закрытие с диапазоном максимумов и минимумов выбранных баров. Высокое значение соответствует верхней части диапазона, низкое нижней. Сглаженные линии учитывают также предыдущие показания; это не вероятность будущего движения.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что показывает стохастик?</mat-panel-title></mat-expansion-panel-header><p>Стохастик показывает, где закрылась свеча — ближе к самой высокой или к самой низкой цене за последние несколько свечей.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что означают настройки 14, 3, 3?</mat-panel-title></mat-expansion-panel-header><p>В распространённом варианте это окно расчёта 14 баров и два сглаживания по три бара. Проверяйте названия полей и формулы конкретной платформы: порядок параметров и способ сглаживания могут различаться.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как настроить стохастик?</mat-panel-title></mat-expansion-panel-header><p>Для стохастика начните с 14 свечей для расчёта и двух периодов сглаживания по 3 свечи.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Нужно ли продавать, если стохастик выше 80?</mat-panel-title></mat-expansion-panel-header><p>Нет. Высокое значение описывает положение цены и сглаженных расчётов возле верхней части диапазона. При сильном росте оно может сохраняться, пока цена продолжает расти. Порог сам по себе не подтверждает разворот.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что означает пересечение %K и %D?</mat-panel-title></mat-expansion-panel-header><p>Оно означает изменение положения основной линии относительно сигнальной. Пересечение вверх рассматривают как бычий сигнал, вниз как медвежий, но будущий ход цены из него не следует. На незакрытой свече пересечение может исчезнуть.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Чем стохастик отличается от RSI и средней?</mat-panel-title></mat-expansion-panel-header><p>Стохастик сравнивает закрытие с диапазоном, RSI сглаженные положительные и отрицательные изменения цены, средняя сглаживает саму цену. Разные показания отражают разные формулы; обязательного согласия между инструментами нет.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать сигналы стохастика?</mat-panel-title></mat-expansion-panel-header><p>Смотрите на зоны и пересечения линий стохастика. Выше 80 — зона перекупленности, ниже 20 — перепроданности. Пересечение основной линии с сигнальной снизу вверх считают бычьим сигналом, сверху вниз — медвежьим.</p></mat-expansion-panel>
 </mat-accordion></section>
 <section><h2 id="topic-07">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>

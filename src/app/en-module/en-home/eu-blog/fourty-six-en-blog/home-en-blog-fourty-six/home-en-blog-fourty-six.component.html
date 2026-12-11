@@ -54,28 +54,15 @@
 <p>For your own test, choose one MA function and record the type, length and source. Reveal new bars in sequence without looking at the future. Keep late crossings, repeated returns and missed moves in the record as well as useful cases. If you cannot express the line's role as a simple rule, clarify the rule before adding another average.</p>
 </section><section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
+                   ><mat-expansion-panel-header><mat-panel-title>What is a moving average in trading?</mat-panel-title></mat-expansion-panel-header><p>A moving average smooths a series of prices into a line that updates as new data arrive. It makes the broader movement easier to see by reducing the effect of individual price jumps.</p></mat-expansion-panel><mat-expansion-panel
+                     class="highlight-box owl_link-box"
+                     (opened)="panelOpenState.set(true)"
+                     (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>How does SMA differ from EMA?</mat-panel-title></mat-expansion-panel-header><p>SMA gives equal weight to prices inside its current window. EMA gives more weight to the newest price while retaining a diminishing influence from earlier calculations. At the same length, EMA generally responds more quickly to recent changes.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Why does a moving average lag?</mat-panel-title></mat-expansion-panel-header><p>The average uses price data already received. A turn or crossing follows a change in those data rather than announcing a future move. A shorter length can increase responsiveness, but it does not turn the calculation into a forecast.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Can an MA act as support?</mat-panel-title></mat-expansion-panel-header><p>Price can react near an average during a trend, but the line does not display pending orders. Check the actual reaction rather than assume the MA caused it. Arapov's course treats indicators as supplementary to price structure, levels and volume.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is a moving-average ribbon for?</mat-panel-title></mat-expansion-panel-header><p>A ribbon compares smoothed prices over several lengths. Its line order and spacing describe the calculations, but the lines still use the same source: price. More lines do not mean more independent confirmations.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What is the 200-day average used for?</mat-panel-title></mat-expansion-panel-header><p>On a daily chart, it provides a reference for longer-term price movement. Price relative to the line can be a filter condition, but that position alone neither chooses an entry nor guarantees trend continuation.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>What are a golden cross and death cross?</mat-panel-title></mat-expansion-panel-header><p>A golden cross is a shorter average crossing above a longer one. A death cross is the reverse. <a class="linkrefinto" href="https://www.nasdaq.com/articles/some-historical-perspective-on-the-sp-500-index-death-cross" target="_blank" rel="noopener noreferrer">A common daily version uses 50 and 200 days</a>; both crossings follow changes in price data that have already occurred.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Why does a moving average lag?</mat-panel-title></mat-expansion-panel-header><p>The average uses price data already received. A turn or crossing follows a change in those data rather than announcing a future move. A shorter length can increase responsiveness, but it does not turn the calculation into a forecast.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07" style="margin:36px 0 16px">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

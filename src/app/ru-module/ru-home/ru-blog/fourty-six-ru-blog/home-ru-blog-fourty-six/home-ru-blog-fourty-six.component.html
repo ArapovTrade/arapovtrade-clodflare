@@ -55,28 +55,15 @@
 <p>Причину запаздывания я объясняю в видео <a class="linkrefinto" href="https://youtu.be/cwTS-V00I_o?t=2456">«Запаздывание индикаторов»</a>. Глава посвящена общему ограничению индикаторов, рассчитанных по прошлым ценам; это не отдельная торговая система на SMA или EMA.</p>
 <p>Для самостоятельной проверки выберите одну функцию MA, зафиксируйте период и источник цены, затем последовательно открывайте новые бары без просмотра будущего. Отмечайте не только удобные примеры, но и поздние пересечения, возвраты и пропущенные движения. Если применение линии нельзя объяснить простым правилом, сначала уточните правило, а не добавляйте ещё одну среднюю.</p></section><section><h2 id="topic-06">Часто задаваемые вопросы</h2><mat-accordion><mat-expansion-panel
                     class="highlight-box owl_link-box"
-                    [expanded]="true"
-                  ><mat-expansion-panel-header><mat-panel-title>Чем SMA отличается от EMA?</mat-panel-title></mat-expansion-panel-header><p>SMA даёт одинаковый вес ценам внутри выбранного окна. EMA придаёт больший вес свежей цене и сохраняет влияние более старых расчётов. При одинаковом периоде EMA обычно чувствительнее к недавним изменениям.</p></mat-expansion-panel><mat-expansion-panel
+                  ><mat-expansion-panel-header><mat-panel-title>Что показывает скользящая средняя?</mat-panel-title></mat-expansion-panel-header><p>Скользящая средняя показывает сглаженную цену за выбранный период. Наклон говорит о том, растёт ли само среднее, а положение цены относительно линии показывает, выше она или ниже этого значения.</p></mat-expansion-panel><mat-expansion-panel
                     class="highlight-box owl_link-box"
                     (opened)="panelOpenState.set(true)"
                     (closed)="panelOpenState.set(false)"
-                  ><mat-expansion-panel-header><mat-panel-title>Почему средняя запаздывает?</mat-panel-title></mat-expansion-panel-header><p>Она рассчитывается по уже поступившим ценам. Поворот линии или пересечение появляются после изменения данных, а не до будущего движения. Более короткий период повышает чувствительность, но не превращает MA в прогноз.</p></mat-expansion-panel><mat-expansion-panel
+                  ><mat-expansion-panel-header><mat-panel-title>Как рассчитать скользящую среднюю?</mat-panel-title></mat-expansion-panel-header><p>Для SMA сложите цены за выбранное число баров и разделите сумму на это число. Для EMA умножьте свежую цену на коэффициент α, а предыдущую EMA — на (1 − α), затем сложите результаты. Обычно α = 2 / (n + 1), где n — период в барах, а первым значением EMA может служить SMA.</p></mat-expansion-panel><mat-expansion-panel
                     class="highlight-box owl_link-box"
                     (opened)="panelOpenState.set(true)"
                     (closed)="panelOpenState.set(false)"
-                  ><mat-expansion-panel-header><mat-panel-title>Может ли MA служить поддержкой?</mat-panel-title></mat-expansion-panel-header><p>В тренде цена иногда реагирует возле её линии. Это наблюдаемая область реакции, а не видимый объём заявок. В авторском подходе сначала оценивают уровни, цену и объём, затем пользу дополнительного условия MA.</p></mat-expansion-panel><mat-expansion-panel
-                    class="highlight-box owl_link-box"
-                    (opened)="panelOpenState.set(true)"
-                    (closed)="panelOpenState.set(false)"
-                  ><mat-expansion-panel-header><mat-panel-title>Зачем нужна лента средних?</mat-panel-title></mat-expansion-panel-header><p>Она сравнивает сглаженную цену за разные периоды. Порядок и расстояние линий помогают описать движение, но все линии используют один источник, цену. Количество линий не означает количество независимых подтверждений.</p></mat-expansion-panel><mat-expansion-panel
-                    class="highlight-box owl_link-box"
-                    (opened)="panelOpenState.set(true)"
-                    (closed)="panelOpenState.set(false)"
-                  ><mat-expansion-panel-header><mat-panel-title>Зачем нужна 200-дневная средняя?</mat-panel-title></mat-expansion-panel-header><p>Она даёт ориентир длительного движения на дневном графике. Положение цены относительно линии может быть условием фильтра, но не выбирает точку входа само по себе и не гарантирует продолжение тренда.</p></mat-expansion-panel><mat-expansion-panel
-                    class="highlight-box owl_link-box"
-                    (opened)="panelOpenState.set(true)"
-                    (closed)="panelOpenState.set(false)"
-                  ><mat-expansion-panel-header><mat-panel-title>Что такое золотой крест и крест смерти?</mat-panel-title></mat-expansion-panel-header><p>Золотой крест означает пересечение короткой средней над длинной снизу вверх. Крест смерти означает обратное пересечение. Распространённый дневной вариант использует периоды 50 и 200; оба сигнала рассчитаны по уже произошедшему движению.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                  ><mat-expansion-panel-header><mat-panel-title>Как период влияет на скользящую среднюю?</mat-panel-title></mat-expansion-panel-header><p>Период задаёт число баров в расчёте. Короткий период быстрее реагирует на новые цены, длинный сильнее сглаживает колебания и дольше сохраняет влияние прежних данных.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-07">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
 

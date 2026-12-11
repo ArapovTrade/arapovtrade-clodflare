@@ -49,28 +49,15 @@
 <p>Для проверки зафиксируйте период, источник, множитель и момент чтения бара. Выберите одно условие: например, сжатие относительно собственной истории или описанную последовательность W-дно. Открывайте график поэтапно без будущих свечей и отмечайте как подтверждения, так и несостоявшиеся модели. Если вывод получается только после смены настроек или выбора других точек задним числом, перепроверьте само правило.</p></section>
 <section><h2 id="topic-08">Часто задаваемые вопросы</h2><mat-accordion><mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывают полосы Боллинджера?</mat-panel-title></mat-expansion-panel-header><p>Среднюю цену, разброс цен вокруг неё и положение относительно внешних границ. Ширина увеличивается при большем стандартном отклонении, но не показывает направление будущего движения.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Что такое полосы Боллинджера?</mat-panel-title></mat-expansion-panel-header><p>Полосы Боллинджера — индикатор из скользящей средней и двух полос вокруг неё. Он показывает положение цены относительно средней, а ширина полос отражает разброс цен.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Нужно ли продавать при касании верхней полосы?</mat-panel-title></mat-expansion-panel-header><p>Нет. В сильном росте цена может долго идти вдоль верхнего края. Касание описывает относительное положение, а не подтверждённый разворот.</p></mat-expansion-panel><mat-expansion-panel
+                   ><mat-expansion-panel-header><mat-panel-title>Как выбрать параметры полос Боллинджера?</mat-panel-title></mat-expansion-panel-header><p>Обычная отправная настройка — простая скользящая средняя по 20 барам и отступ в два стандартных отклонения. Период влияет на среднюю и разброс цен, а увеличение множителя при тех же данных расширяет полосы. Сверьте источник цены и способ расчёта в терминале.</p></mat-expansion-panel><mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что означает сжатие полос?</mat-panel-title></mat-expansion-panel-header><p>Разброс цен выбранного окна уменьшился. Необычность сжатия оценивают по собственной истории инструмента. Оно не назначает время, направление или обязательную силу будущего выхода.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое W-дно и M-вершина?</mat-panel-title></mat-expansion-panel-header><p>Это последовательности двух спадов или подъёмов с разным положением относительно полос. Последующее прохождение промежуточного сопротивления или поддержки проверяет предполагаемый поворот; одних двух экстремумов недостаточно.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывают %B и BandWidth?</mat-panel-title></mat-expansion-panel-header><p>%B показывает долю пути от нижней полосы к верхней и может выйти за диапазон 0–1. BandWidth показывает относительную ширину, иногда в процентах. Это характеристики расчёта, а не вероятность прибыльной сделки.</p></mat-expansion-panel><mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Зачем смотреть объём вместе с полосами?</mat-panel-title></mat-expansion-panel-header><p>Объём добавляет сведения об активности, а реакция цены показывает, удержался ли выход или сменился возвратом. Большой объём сам по себе не подтверждает продолжение и не раскрывает участников.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать полосы Боллинджера на графике?</mat-panel-title></mat-expansion-panel-header><p>Сначала определите, движется цена в тренде или в диапазоне, затем сравните её положение относительно полос и их ширину с предыдущими значениями. В тренде цена может долго двигаться вдоль одной полосы. После выхода за неё посмотрите, удерживается ли цена снаружи или возвращается внутрь.</p></mat-expansion-panel></mat-accordion></section><section><h2 id="topic-09">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p></section></article>
 
 
              <div

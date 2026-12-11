@@ -50,28 +50,17 @@
 <h2 id="topic-07">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
                    ><mat-expansion-panel-header><mat-panel-title>Что показывает индикатор ADX?</mat-panel-title></mat-expansion-panel-header><p>Силу направленного движения по сглаженному разрыву между +DI и −DI. Он не выбирает сторону сделки и не показывает вероятность прибыли. Высокое значение возможно как при росте, так и при падении.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Показывает ли ADX направление цены?</mat-panel-title></mat-expansion-panel-header><p>Нет. Для направления сравнивают +DI и −DI и читают сам график. Рост линии ADX может сопровождать усиливающееся падение цены.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать показания ADX?</mat-panel-title></mat-expansion-panel-header><p>Смотрите отдельно на уровень ADX и его изменение: ниже 20 тренд обычно слабый, выше 25 — выраженный. Снижение ADX говорит об ослаблении направленности и само по себе не означает разворот. Направление оценивают по цене и линиям +DI и −DI.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
                    ><mat-expansion-panel-header><mat-panel-title>Можно ли входить в сделку по ADX?</mat-panel-title></mat-expansion-panel-header><p>Одно значение не определяет готовый вход. ADX можно использовать как условие отбора рыночной обстановки, но правила входа, выхода и размера позиции задаются отдельно.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>С чем сочетать ADX?</mat-panel-title></mat-expansion-panel-header><p>С анализом направления и уровней, например по самому графику или скользящим средним. Сочетание требует проверки: добавление ADX не гарантирует устранения ложных сигналов.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что такое +DI и −DI?</mat-panel-title></mat-expansion-panel-header><p>Это индексы, полученные из сглаженных изменений максимумов и минимумов с учётом истинного диапазона. +DI выше −DI означает преобладание движения вверх в расчёте, обратное положение вниз. Они не измеряют деньги участников.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-08">Об авторе</h2><p><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 

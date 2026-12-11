@@ -73,33 +73,17 @@
 <h2 id="topic-08" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                     [expanded]="true"
-                   ><mat-expansion-panel-header><mat-panel-title>Что показывает индикатор RSI простыми словами?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Соотношение средних величин роста и снижения цены на шкале от 0 до 100. Он не считает покупателей и продавцов и не показывает вероятность прибыли.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Что показывает RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Соотношение средних величин роста и снижения цены на шкале от 0 до 100. Он не считает покупателей и продавцов и не показывает вероятность прибыли.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Как рассчитывается RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Отдельно сглаживают положительные изменения закрытий и величины отрицательных изменений, включая нули. Отношение средних RS переводят в шкалу: RSI = 100 − 100 / (1 + RS).</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как выбрать период RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">14 является обычной отправной настройкой. Короткий период реагирует быстрее, длинный сглаживает сильнее. Универсального лучшего значения нет: настройку проверяют вместе с правилами применения.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Что значит перекупленность и перепроданность по RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Значения выше 70 и ниже 30 традиционно обозначают крайние соотношения изменений. Это не обязательный разворот и не оценка справедливой стоимости. В тренде крайняя зона может сохраняться.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Какой период RSI лучше ставить?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">14 является обычной отправной настройкой. Короткий период реагирует быстрее, длинный сглаживает сильнее. Универсального лучшего значения нет: настройку проверяют вместе с правилами применения.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Влияет ли таймфрейм на сигналы RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Да. Часовые и дневные закрытия образуют разные последовательности, поэтому одинаковый период RSI может дать разные значения. Это не ошибка; порядок сопоставления графиков задаёт торговая система.</p></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Можно ли определить разворот по дивергенции RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Можно заметить расхождение ценовых экстремумов и индикатора. Но оно не задаёт время разворота и способно повторяться, пока тренд продолжается. Требуется отдельное условие по цене.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как читать показания RSI?</mat-panel-title></mat-expansion-panel-header><p style="margin: 0 0 24px;">Значения RSI выше 70 обычно называют перекупленностью, ниже 30 — перепроданностью. В сильном тренде крайние значения могут сохраняться долго и сами по себе не подтверждают разворот. Сопоставляйте RSI с движением цены и уровнями на выбранном таймфрейме.</p></mat-expansion-panel>
 </mat-accordion><h2 id="topic-09" style="margin: 32px 0 24px;">Об авторе</h2><p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://arapovtrade.com/ru"><strong><em>Игорь Арапов</em></strong></a>, практикующий трейдер с 2013 года, автор библиотеки ArapovTrade. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X">ORCID: 0009-0003-0430-778X</a>.</p>
 </article>
 
