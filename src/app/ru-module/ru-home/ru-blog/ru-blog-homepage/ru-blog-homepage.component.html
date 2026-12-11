@@ -575,7 +575,7 @@
                 itemprop="url"
               >
                 <img
-                  [src]="article.imgUkr"
+                  [src]="article.linkUkr === 'imbalance-fvg' ? '/assets/img/content/imbalanceandfvg-ru.png' : article.imgUkr"
                   [alt]="article.titleRus"
                   itemprop="image"
                   loading="lazy"

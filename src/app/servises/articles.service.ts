@@ -898,7 +898,7 @@ export class ArticlesService {
       titleUkr: 'XRP (Ripple): що це і як працює',
       linkUkr: 'xrp-ripple',
       imgUkr: '/assets/img/content/XRP2.jpg',
-      titleRus: 'XRP (Ripple): что это и как работает',
+      titleRus: 'Что такое XRP и чем он отличается от Ripple',
       titleEn: 'XRP (Ripple): What It Is and How It Works',
       descrUkr:
         'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
