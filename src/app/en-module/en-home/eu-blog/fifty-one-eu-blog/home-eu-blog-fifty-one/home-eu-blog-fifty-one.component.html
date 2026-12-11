@@ -34,7 +34,7 @@
 <p>Consider a hypothetical daily share chart with prices in US dollars. The previous close was 100; the current high is 105, low 102 and close 104. The high-low range is 105 minus 102, or 3 dollars. The gap from the previous close means that this is not the full true range.</p>
 <p>The three distances are 3, 5 and 2 dollars, so TR is 5. Suppose the previous ATR(14), already calculated using Wilder's method, was 3 dollars. The updated ATR is (3 × 13 + 5) / 14 = 3.142857, or about 3.14 dollars. This updates an existing average rather than calculating its initial value.</p>
 <!-- English educational illustration: atr-wilder-example-en.webp -->
-<img loading="lazy" src="/assets/img/content/atr-wilder-example-en.webp" alt="The article’s daily share example gives TR5USD and an updated Wilder ATR14 of about3.14USD." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
+<img loading="lazy" src="/assets/img/content/atr-wilder-example-en.webp" alt="The daily example gives a true range of $5 and updates Wilder’s 14-bar ATR from $3 to approximately $3.14." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <p>A single true range of 5 has not made the average equal 5. Keep precision inside the formula and round for display at the end. A shorter history or different initialization can produce a small difference from the platform even when the update formula is correct.</p>
 <h2 id="topic-04" style="margin:36px 0 16px">Choosing a length and comparing values</h2>
@@ -43,7 +43,7 @@
 <p>ATR percent, also called ATRP, expresses the range relative to price: ATR% = ATR / closing price × 100. Using the same example, 3.142857 / 104 × 100 is about 3.02%. This changes the units from dollars to a percentage of the close. Keep the timeframe, length and smoothing method consistent when comparing instruments.</p>
 <p>That 3.02% is not the probability of a move, an expected return, or a limit on the next day's range. It describes recent true ranges relative to the current closing price. Normalizing the value makes the scale easier to compare.</p>
 <!-- English educational illustration: atr-percent-example-en.webp -->
-<img loading="lazy" src="/assets/img/content/atr-percent-example-en.webp" alt="ATR percent in the source example is about3.02percent of the closing price and is not a forecast." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
+<img loading="lazy" src="/assets/img/content/atr-percent-example-en.webp" alt="In the example, $3.142857 of ATR divided by the $104 closing price gives about 3.02%. This percentage describes recent ranges." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <h2 id="topic-05" style="margin:36px 0 16px">What rising and falling ATR mean</h2>
 <p>Rising ATR means that new true ranges are increasing the smoothed value. After a quiet stretch, it can help you notice wider fluctuations. Those wider ranges may accompany a continuing trend, a sharp move against it, or broad movement with no lasting direction.</p>
@@ -52,7 +52,7 @@
 <!-- English educational illustration: atr-changing-range-en.webp -->
 
 
-<p>In my optional <a class="linkrefinto" href="https://youtu.be/cwTS-V00I_o?t=2502" target="_blank" rel="noopener noreferrer">video on ATR and exit preparation</a>, I discuss unusually high readings as a reason to pay closer attention to exiting a trend trade or a possible period of sideways movement. I explicitly distinguish this from a reversal indicator. This is a guide in my approach, not a universal rule that price must turn when ATR peaks.</p>
+<p>In my optional <a class="linkrefinto" href="https://youtu.be/cwTS-V00I_o?t=2502" target="_blank" rel="noopener noreferrer">video on ATR and exit preparation</a>, I discuss unusually high readings as a reason to pay closer attention to exiting a trend trade or a possible period of sideways movement. I explicitly distinguish this from a reversal indicator.</p>
 <p>The high and low of an unfinished bar can still change, so its TR and the current ATR can change too. If your rule compares completed bars, wait for that period to close. Testing the final historical value and acting on a changing live value are different conditions.</p>
 <h2 id="topic-06" style="margin:36px 0 16px">Using ATR with a stop-loss</h2>
 <p>A protective stop is an instruction intended to close a position when its trigger condition is met. ATR can help you check whether the planned distance is tight relative to recent fluctuations. First identify the price change that would invalidate the trade, then compare that boundary with the range. A conveniently small loss distance does not make the boundary suitable.</p>

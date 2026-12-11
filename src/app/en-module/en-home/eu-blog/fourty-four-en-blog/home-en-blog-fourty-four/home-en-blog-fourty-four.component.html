@@ -23,7 +23,7 @@
 
 <p>For one illustrative share quoted in US dollars, suppose the window's lowest low is USD 90, its highest high USD 110 and the latest close USD 105. Raw %K = (105 − 90) / (110 − 90) × 100 = 75. The close is three quarters of the way from the lower end to the upper end. The reading is neither a 75% return nor a 75% chance of a rise.</p>
 <!-- English educational illustration: stochastic-dollar-example-en.webp -->
-<img loading="lazy" src="/assets/img/content/stochastic-dollar-example-en.webp" alt="The article&#x27;s USD90–110 window and USD105 close yield raw %K75, not a return or rise probability." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
+<img loading="lazy" src="/assets/img/content/stochastic-dollar-example-en.webp" alt="A price range of USD 90 to USD 110 and a close of USD 105 give a raw %K of 75. The close is three quarters of the way up the range. This is neither a return nor a probability of a price rise." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <p>A close at the highest high produces a raw reading of 100; at the lowest low it produces 0. If the highest high equals the lowest low, the denominator is zero and this formula is undefined. Programs can handle that situation differently; any displayed fallback number is not the result of ordinary division by the range.</p>
 <p>Smoothing averages several consecutive readings. It reduces some quick fluctuations but introduces delay. A smoothed %K therefore need not match the latest close's exact location in the current range. After a sharp price change, it still incorporates earlier readings.</p>
@@ -36,7 +36,7 @@
 <p>In the common <a class="linkrefinto" href="https://ta-lib.org/functions/stochf.html" target="_blank" rel="noopener noreferrer">Fast Stochastic version</a>, %K uses the raw calculation and %D is its three-period <a href="https://arapovtrade.com/en/freestudying/moving-averages#topic-01">simple moving average</a>, or SMA: the sum of those values divided by three. Slow Stochastic first smooths %K, then calculates %D from the smoothed main line. <a class="linkrefinto" href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochastic-oscillator-fast-slow-and-full" target="_blank" rel="noopener noreferrer">Full Stochastic lets you choose the original window and both smoothing lengths separately</a>.</p>
 <p><a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502332-stochastic-stoch/" target="_blank" rel="noopener noreferrer">TradingView's standard STOCH defaults</a> to a 14-bar range, three-period smoothing of %K and a three-period %D. It averages the raw readings for the displayed main line, then averages that main line for the signal. The value 75 in our example is only the raw reading; those defaults require previous readings before you can calculate the displayed smoothed lines.</p>
 <!-- English educational illustration: stochastic-fast-slow-en.webp -->
-<img loading="lazy" src="/assets/img/content/stochastic-fast-slow-en.webp" alt="Fast Stochastic averages raw %K for %D, while Slow smooths the main line first; standard STOCH14/3/3 needs earlier readings." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
+<img loading="lazy" src="/assets/img/content/stochastic-fast-slow-en.webp" alt="Fast Stochastic averages raw %K to calculate %D. Slow Stochastic smooths %K first, then averages the smoothed %K to calculate %D. The standard STOCH settings of 14, 3, 3 require earlier readings." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <p>Do not transfer a setting written as 14, 3, 3 between platforms without checking the fields. MetaTrader distinguishes %K length, %D length, slowing, the average method and price inputs. Some implementations also smooth the components of the ratio rather than simply averaging successive ratios. Check the program's formula as well as the three numbers.</p>
 <!-- English educational illustration: stochastic-platform-fields-en.webp -->
@@ -54,7 +54,7 @@
 <p>During sustained growth, closes can repeatedly occur near the tops of successive ranges, keeping stochastic high. The opposite can happen during a decline. Selling solely because the reading exceeds 80, or buying solely below 20, may mean trading against a movement that is still continuing.</p>
 <p>Leaving a zone and crossing the other line are different events. %K falling below 80 changes its relationship with a chosen threshold. %K crossing below %D changes its relationship with a smoothed signal. Either can occur without the other happening on the same bar.</p>
 <!-- English educational illustration: stochastic-zone-crossing-en.webp -->
-<img loading="lazy" src="/assets/img/content/stochastic-zone-crossing-en.webp" alt="%K falling below80 and crossing below%D are different events and need not occur on the same bar." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
+<img loading="lazy" src="/assets/img/content/stochastic-zone-crossing-en.webp" alt="%K crossing below %D and %K falling below 80 are separate conditions. In this example %K is already below %D on bar 2 and first falls below 80 on bar 3." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <p>A %K crossing above %D is often called bullish; crossing below is called bearish. Those names describe the proposed interpretation, not a required next price move. Specify which crossing you are checking, its bar and its other conditions before evaluating an outcome.</p>
 <p>When price moves sideways between boundaries, a return in stochastic can accompany a return in price. But that range can end in a breakout. The indicator guarantees neither a boundary holding nor the next return succeeding. Compare it with the actual price movement rather than assume that a range makes trading safe.</p>
@@ -72,7 +72,7 @@
 <div class="flex"><img src="/assets/img/content/stochastic2.jpg" alt="Stochastic divergence on a price chart" class="pictureImg" loading="lazy" /></div>
 </section>
 <section><h2 id="topic-05" style="margin:36px 0 16px">Using stochastic without adding needless signals</h2>
-<p>Stochastic and the Relative Strength Index, RSI, use different calculations. Stochastic places a close within a range; the <a href="https://arapovtrade.com/en/freestudying/rsi-indicator#topic-02">RSI guide</a> explains its comparison of averaged positive and negative price changes. Both process price, but their readings need not agree and are not independent evidence about market participants.</p>
+<p>Stochastic and the Relative Strength Index, RSI, use different calculations. Stochastic places a close within a range; the <a href="https://arapovtrade.com/en/freestudying/rsi-indicator#topic-02">RSI guide</a> explains its comparison of averaged positive and negative price changes. Both use price data, so their readings can differ, and agreement alone does not give independent confirmation.</p>
 <p>Ordinary stochastic also differs from Stochastic RSI. The latter applies the range comparison to RSI values instead of directly to price. The similar names do not make the formulas or settings interchangeable.</p>
 <p>A moving average describes smoothed price in the instrument's quote units, while stochastic describes a relative position. A low stochastic alongside a falling average is not a calculation error: price can be near the low end of a falling market's range.</p>
 <!-- English educational illustration: stochastic-other-formulas-en.webp -->
@@ -94,7 +94,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How do you set up the stochastic oscillator?</mat-panel-title></mat-expansion-panel-header><p>Start with 14 candles for the stochastic calculation and two smoothing periods of 3 candles each.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How do you set up the stochastic oscillator?</mat-panel-title></mat-expansion-panel-header><p>A common slow-stochastic starting point is a 14-bar range, three bars of %K smoothing and a three-bar %D average. Check the field names and averaging method on your platform before applying those settings.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"

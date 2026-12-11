@@ -11,6 +11,7 @@ export interface artickle {
   realTitleEn: string;
   linkUkr: string;
   imgUkr: string;
+  imgEn?: string;
   groupsUkr: string[];
   groupsRus: string[];
   groupsEng: string[];
@@ -899,7 +900,7 @@ export class ArticlesService {
       linkUkr: 'xrp-ripple',
       imgUkr: '/assets/img/content/XRP2.jpg',
       titleRus: 'Что такое XRP и чем он отличается от Ripple',
-      titleEn: 'XRP (Ripple): What It Is and How It Works',
+      titleEn: 'What is XRP, and how does it differ from Ripple?',
       descrUkr:
         'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
       descrEn:
@@ -1201,7 +1202,7 @@ export class ArticlesService {
       linkUkr: 'smart-money-guide',
       imgUkr: '/assets/img/content/smartmoneyconceptsguide.webp',
       titleRus: 'Концепция Smart Money (SMC)',
-      titleEn: 'Smart Money Concept (SMC)',
+      titleEn: 'Smart Money Concepts (SMC)',
       descrUkr:
         'Що таке Smart Money Concept: структура ринку, ліквідність, Order Blocks і FVG. Як торгують великі гравці і як читати їхні сліди.',
       descrEn:
@@ -1220,6 +1221,7 @@ export class ArticlesService {
       titleUkr: 'Імбаланс і FVG (Fair Value Gap)',
       linkUkr: 'imbalance-fvg',
       imgUkr: '/assets/img/content/imbalanceandfvg.png',
+      imgEn: '/assets/img/content/imbalanceandfvg-en.png',
       titleRus: 'Имбаланс и FVG (Fair Value Gap)',
       titleEn: 'Imbalance and FVG (Fair Value Gap)',
       descrUkr:

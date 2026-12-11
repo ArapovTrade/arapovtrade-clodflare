@@ -25,7 +25,7 @@
 <img src="/assets/img/content/tradingview_3-en.png" alt="TradingView chart interface" class="pictureImg" loading="lazy" />
 <p>For the course exercises, keep the price chart, the levels you are studying and the relevant volume display. A timeframe is the period represented by one bar or candle. Use a consistent period so you can compare observations. The <a href="https://arapovtrade.com/en/freestudying/chart-reading#topic-02">chart-reading article</a> explains how opening, high, low and closing prices form each bar; changing its visual style does not create new price information.</p>
 <p>Identify what the volume display measures. Exchange volume can count traded shares or contracts; tick volume counts quote updates. They cannot be treated as interchangeable. Adding another indicator cannot restore trades absent from the feed. The <a href="https://arapovtrade.com/en/freestudying/volume-analysis#topic-02">volume-analysis article</a> explains how to interpret the available measurement.</p>
-<img src="/assets/img/content/tradingview_4-en.png" alt="TradingView indicators and analysis tools" class="pictureImg" loading="lazy" />
+<img src="/assets/img/content/tradingview_4-en.png" alt="TradingView drawing toolbar: cursor, lines, drawing, text, ruler and delete controls." class="pictureImg" loading="lazy" />
 <p>A price alert sends a notification when its configured condition occurs. Check the symbol, condition, expiry and delivery method. <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000595315-how-to-set-up-alerts/" target="_blank" rel="noopener noreferrer">An ordinary alert does not place or close a trade</a>. Any separate automated order mechanism must be deliberately configured; reaching a level alone does not supply a trading decision.</p>
 </section>
 <section><h2 id="topic-03">How to practise on a demo account</h2>
@@ -50,7 +50,7 @@
 <p>Before funding, establish the account’s product range, execution terms, charges and withdrawal process. Read the permitted withdrawal methods, processing times, restrictions and costs. A register entry does not fill a gap in those terms. Compare providers for the same product and planned operation, rather than comparing unrelated promotional rates.</p></section>
 <section><h2 id="topic-05">Compare the costs and account terms</h2>
 <p>Ask for the full cost schedule: buying and selling commissions, the <a href="https://arapovtrade.com/en/freestudying/market-microstructure#topic-01">bid-ask spread</a>, data or account fees, overnight funding and currency conversion where applicable. The spread is the difference between the best quoted buying and selling prices. Zero commission for one action does not make the whole account free. On a crypto venue, fees may depend on whether your executed quantity adds waiting liquidity or trades against available orders. Check the percentage’s calculation base and both entry and exit.</p>
-<p>For a hypothetical tariff, buying costs $1, selling costs $1 and account service for the period costs $3. Those three charges total $5: 1 + 1 + 3. That is not the complete trading result. The price change, spread and any other applicable charges must still be included. Compare the whole operation, not merely a free entry.</p>
+<p>In this hypothetical tariff, buying costs $1, selling costs $1, and account service for the period costs $3. Those three charges total $5: 1 + 1 + 3. If the buy commission were zero, the sale and account service would still cost $4. Include the price change, spread and any other applicable charges when calculating the full result.</p>
 <!-- English educational illustration: platform-whole-cost-en.webp -->
 <img loading="lazy" src="/assets/img/content/platform-whole-cost-en.webp" alt="Three charges are not the whole trading result" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;">
 
@@ -70,7 +70,7 @@
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How can I practise trading without risking real money?</mat-panel-title></mat-expansion-panel-header><p>Use a demo account to practise placing, managing and closing orders with virtual money. Confirm the active account is a demo before sending an order. Live execution and results can differ from the simulation.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>How can I practise trading without risking real money?</mat-panel-title></mat-expansion-panel-header><p>Use a demo account with virtual money. Confirm that it is the active account before submitting an order. Practise placing orders, changing or cancelling unfilled orders, and separately closing any position opened by a fill. Live execution and results can differ from the simulation.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"

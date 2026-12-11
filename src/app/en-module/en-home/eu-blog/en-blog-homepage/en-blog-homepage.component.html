@@ -300,7 +300,7 @@
          'gradient-blue': !isDark,
        }"
      >
-       How   library is organized
+       How the library is organized
      </h2>
    </div>
    <p
@@ -314,15 +314,9 @@
        class="linkrefinto"
        >The library</span
      >
-     is divided into nine thematic sections. Every article is tied to one
-     of the nine topics in the filter on the left: click the section you need
-     instead of scrolling through everything. Here articles are grouped not by
-     experience level, but by categories of trading theory. This structure makes
-     sense: it's rare for a single article to be enough to fully understand a
-     topic. "Technical analysis" isn't one article but a large number of
-     topics: reading charts, breaking down patterns, and working with
-     indicators. A single article can only show part of the picture: the whole
-     section reveals the topic in full.
+     is divided into nine topics. Use the category filter to jump to the one
+     you need. The topics are grouped by subject. “Technical analysis” covers
+     chart reading, patterns and indicators.
 
      <span
        [ngStyle]="{
@@ -330,13 +324,11 @@
        }"
        class="linkrefinto"
      >
-       "Trading for beginners"</span
+       “Trading for beginners”</span
      >
-     works on the same principle, as a sequence: from the question "what is
-     trading" to choosing a broker and your first trading styles, step by step,
-     rather than one overview text. If you need a "path from scratch" rather
-     than looking up specific topics, go to the structured course for
-     beginners.
+     starts with what trading is, then guides you through choosing a broker
+     and an initial trading style. For a step-by-step path from scratch, go to
+     the structured course for beginners.
    </p>
  </div>
 </div>
@@ -575,7 +567,7 @@
                 itemprop="url"
               >
                 <img
-                  [src]="article.imgUkr"
+                  [src]="article.imgEn ?? article.imgUkr"
                   [alt]="article.titleEn"
                   itemprop="image"
                   loading="lazy"
@@ -744,7 +736,7 @@
                 "
               >
                 <a [routerLink]="['/en/freestudying', article.linkUkr]">
-                  <img [src]="article.imgUkr" [alt]="article.titleEn" />
+                  <img [src]="article.imgEn ?? article.imgUkr" [alt]="article.titleEn" />
                   <div class="title-wrapper">
                     <span
                       [ngClass]="{
@@ -853,7 +845,7 @@
               class="article-link"
             >
               <img
-                [src]="article.imgUkr"
+                [src]="article.imgEn ?? article.imgUkr"
                 [alt]="article.titleEn"
                 loading="lazy"
                 class="article-img"
