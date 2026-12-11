@@ -61,12 +61,12 @@
 <h2 id="topic-04">Часто задаваемые вопросы</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                   ><mat-expansion-panel-header><mat-panel-title>Как строится торговый сценарий от уровня?</mat-panel-title></mat-expansion-panel-header><p>В примерах Игорь Арапов сначала отмечает значимый уровень и ждёт подтверждения по реакции цены. Затем определяет условие входа, защитный стоп и цель. Если до ближайшей цели слишком мало места относительно стопа, он пропускает сделку.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Как строится торговый сценарий от уровня?</mat-panel-title></mat-expansion-panel-header><p>В примерах я сначала отмечаю значимый уровень и жду подтверждения по реакции цены. Затем определяю условие входа, защитный стоп и цель. Если до ближайшей цели слишком мало места относительно стопа, я пропускаю сделку.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
                      (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Почему сделку с двойной вершиной можно пропустить?</mat-panel-title></mat-expansion-panel-header><p>Если до ближайшей цели недостаточно расстояния относительно стопа, сценарий не соответствует фильтру автора. Последующее движение не меняет условия, доступные перед входом.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>Почему сделку с двойной вершиной можно пропустить?</mat-panel-title></mat-expansion-panel-header><p>Если до ближайшей цели недостаточно расстояния относительно стопа, я пропускаю сделку по своим правилам. Последующее движение не меняет условий, которые были видны перед входом.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
