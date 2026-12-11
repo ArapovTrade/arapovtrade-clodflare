@@ -74,7 +74,7 @@
 <section><h2 id="topic-05" style="margin:36px 0 16px">Using stochastic without adding needless signals</h2>
 <p>Stochastic and the Relative Strength Index, RSI, use different calculations. Stochastic places a close within a range; the <a href="https://arapovtrade.com/en/freestudying/rsi-indicator#topic-02">RSI guide</a> explains its comparison of averaged positive and negative price changes. Both process price, but their readings need not agree and are not independent evidence about market participants.</p>
 <p>Ordinary stochastic also differs from Stochastic RSI. The latter applies the range comparison to RSI values instead of directly to price. The similar names do not make the formulas or settings interchangeable.</p>
-<p>A moving average describes smoothed price in the instrument's quote units, while stochastic describes a relative position. A low stochastic alongside a falling average is not a calculation error: price can be near the low end of a falling market's range. The readings answer different questions.</p>
+<p>A moving average describes smoothed price in the instrument's quote units, while stochastic describes a relative position. A low stochastic alongside a falling average is not a calculation error: price can be near the low end of a falling market's range.</p>
 <!-- English educational illustration: stochastic-other-formulas-en.webp -->
 <img loading="lazy" src="/assets/img/content/stochastic-other-formulas-en.webp" alt="Stochastic, RSI, Stochastic RSI and moving averages transform price or indicator data differently." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
@@ -89,7 +89,7 @@
 <section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><mat-accordion>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
-                   ><mat-expansion-panel-header><mat-panel-title>What does the stochastic oscillator measure?</mat-panel-title></mat-expansion-panel-header><p>The stochastic oscillator shows whether a candle closed closer to the highest or lowest price of the past few candles.</p></mat-expansion-panel>
+                   ><mat-expansion-panel-header><mat-panel-title>What does the stochastic oscillator measure?</mat-panel-title></mat-expansion-panel-header><p>Raw %K shows where the latest close sits between the highest and lowest prices in the selected window, which includes the current candle. With smoothing, the displayed lines also reflect earlier readings.</p></mat-expansion-panel>
 <mat-expansion-panel
                      class="highlight-box owl_link-box"
                      (opened)="panelOpenState.set(true)"
