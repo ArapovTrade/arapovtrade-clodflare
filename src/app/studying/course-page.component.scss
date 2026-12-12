@@ -466,6 +466,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   #next a { font-size: 16px; line-height: 1.45; letter-spacing: 0; padding: 12px 16px; }
 }
 
+@media (max-width: 766px) {
+  .author-page_main-block h1 { font-weight: 600; }
+}
+
 @media (max-width: 600px) {
   .course-formats > span {
     display: flex;
