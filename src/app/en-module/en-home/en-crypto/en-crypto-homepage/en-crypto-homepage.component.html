@@ -2509,12 +2509,12 @@
       
 
       <div class="hero-section-main">
-        <div class="flex-row-e">
+        <div class="flex-row-e" [class.chart-intro]="!isDark">
           <div class="flex-row-f">
             <div class="coins"></div>
-            <div class="text-block_one-block" id="what-is-arapov-trade">
+            <div class="text-block_one-block">
               <div class="rectangle"></div>
-              <h1 class="zagolovok">
+              <h1 class="zagolovok" id="what-is-arapov-trade">
                 <span
                   class="navchannya-treidzingu-z-nulya"
                   [ngStyle]="{ color: isDark ? '#ffffff' : '#03314B' }"
@@ -2789,15 +2789,17 @@
             </div>
           </div>
 
-          <div
-            class="image"
-            [ngClass]="{ 'shadow-dark': isDark, 'shadow-light': !isDark }"
-            [ngStyle]="{
-              background: isDark
-                ? 'url(assets/redesignArapovTrade/img/imageAuthor.png) no-repeat center'
-                : 'url(assets/redesignArapovTrade/img/imageAuthor-light.png) no-repeat center',
-            }"
-          ></div>
+          <div *ngIf="isDark" class="image shadow-dark"></div>
+          <img
+            *ngIf="!isDark"
+            class="hero-photo"
+            src="assets/redesignArapovTrade/img/igor-arapov-chart.jpg"
+            width="2100"
+            height="1397"
+            loading="lazy"
+            decoding="async"
+            alt="Igor Arapov points to a price movement on a trading chart"
+          />
         </div>
       </div>
     

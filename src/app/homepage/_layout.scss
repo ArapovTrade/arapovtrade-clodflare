@@ -61,6 +61,10 @@
   z-index: 211;
 }
 
+.what-is-arapov-trade .image.shadow-dark {
+  background: url(/assets/redesignArapovTrade/img/imageAuthor.png) no-repeat center;
+}
+
 .what-is-arapov-trade .image.shadow-dark::after {
   content: "";
   display: block;
@@ -70,9 +74,147 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    transparent 76%,
-    rgb(0 0 0 / .45) 78%,
-    rgb(0 0 0 / .9) 80.5%,
-    #000 84%
+    transparent 73%,
+    rgb(0 0 0 / .45) 76%,
+    rgb(0 0 0 / .9) 78.5%,
+    #000 80%
   );
+}
+
+.chart-intro {
+  .hero-photo {
+    display: block;
+    position: relative;
+    z-index: 210;
+    flex-shrink: 0;
+    align-self: center;
+    width: 424px;
+    height: auto;
+    aspect-ratio: 424 / 485;
+    object-fit: cover;
+    object-position: 61.5% center;
+    border-radius: 20px;
+    background-color: #122232;
+    box-shadow: 0 14px 36px -12px rgb(4 51 84 / 24%), 0 2px 7px rgb(4 51 84 / 8%);
+  }
+
+  @media (min-width: 1201px) {
+    &.flex-row-e {
+      width: clamp(1150px, 81.26%, 1240px);
+    }
+
+    .hero-photo {
+      top: -6px;
+    }
+  }
+
+  @media (min-width: 767px) and (max-width: 1200px) {
+    .hero-photo {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-38%);
+      right: 40px;
+      width: clamp(260px, 29.5vw, 348px);
+    }
+
+    .tekst-opisanye {
+      width: min(74%, calc(100vw - 388px));
+    }
+
+    .authot_button_block {
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 766px) {
+    &.flex-row-e {
+      position: relative;
+      align-items: stretch;
+      justify-content: flex-start;
+    }
+
+    // Place the photo immediately after the introductory paragraph on phones.
+    .flex-row-f,
+    .text-block_one-block {
+      display: contents;
+    }
+
+    .rectangle {
+      top: 50px;
+    }
+
+    .hero-photo {
+      order: 1;
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 1.145;
+      object-position: 68% center;
+      border-radius: 18px;
+      margin: 8px auto 3px;
+    }
+
+    .tekst-opisanye ~ .tekst-opisanye,
+    .authot_button_block,
+    .follow-us-block {
+      order: 2;
+    }
+
+    .authot_button_block {
+      margin: 14px 0 0;
+    }
+
+    .follow-us-block {
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (min-width: 767px) and (max-width: 895px) {
+  .what-is-arapov-trade .authot_button_block {
+    flex-direction: column;
+    width: min(100%, 360px);
+    height: auto;
+    gap: 12px;
+
+    > div {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0;
+      min-height: 42px;
+    }
+  }
+}
+
+@media (max-width: 766px) {
+  .what-is-arapov-trade .follow-us-block {
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .what-is-arapov-trade .icons {
+    margin-inline: 0;
+    width: auto;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 389px) {
+  .what-is-arapov-trade .follow-us-block {
+    height: auto;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .what-is-arapov-trade .icons {
+    justify-content: space-between;
+    width: 100%;
+  }
 }
