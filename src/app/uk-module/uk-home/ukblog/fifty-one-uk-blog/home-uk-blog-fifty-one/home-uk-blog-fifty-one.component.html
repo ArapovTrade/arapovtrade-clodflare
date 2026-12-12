@@ -8,7 +8,7 @@
            <main lang="uk">
 <header><h1>Індикатор ATR: істинний діапазон, розрахунок та захисний вихід</h1></header><article><p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="ATR (Average True Range)">ATR</dfn>, або середній істинний діапазон, вимірює розмір недавніх коливань ціни з урахуванням стрибків між інтервалами.</strong> Він допомагає порівняти розмах руху та відстань до захисного виходу. Показник не визначає, купувати чи продавати, і не встановлює ціни наступного розвороту.</p>
 <!-- Ukrainian educational illustration: atr-intro-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-intro-uk.webp" alt="Розмір недавніх коливань; Стрибки між інтервалами враховано; ATR не визначає напрямку" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-intro-uk.webp" width="2300" height="1294" alt="Розмір недавніх коливань; Стрибки між інтервалами враховано; ATR не визначає напрямку" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Що показує ATR</h2>
 <p>Волатильність є мінливістю ціни. ATR оцінює її через діапазони барів, відстані між цінами за вибрані інтервали. Бар або свічка об’єднує ціни одного інтервалу, закриттям називають його останню ціну. Веллс Вайлдер представив індикатор у книзі «<a class="linkrefinto" href="https://archive.org/details/newconceptsintec00wild" target="_blank" rel="noopener noreferrer">Нові концепції технічних торгових систем</a>» 1978 року.</p>
 <p>ATR має ті самі одиниці, що котирування інструмента. Для акції, частки компанії, з ціною в доларах показник теж виражений у доларах. Це не відсоток і не втрата всього рахунку. Грошовий результат залежить також від кількості придбаних одиниць, тобто розміру позиції.</p>
@@ -18,7 +18,7 @@
 <!-- Ukrainian educational illustration: atr-timeframe-uk.webp -->
 
 <p>ATR може зростати під час підвищення та падіння ціни: він враховує розмір відстаней, а не знак руху. Напрямок і попередні крайні точки перевіряють на самому графіку; основи цього порівняння пояснює <a href="https://arapovtrade.com/uk/freestudying/chart-reading#topic-04">читання графіка</a>.</p>
-<div class="flex"><img src="https://arapovtrade.com/assets/img/content/atrindicator333-uk.png" alt="Два навчальні приклади ATR: під час зростання й падіння ціни істинний діапазон становить 5 $, тому ATR(14) зростає з 3 $ приблизно до 3,14 $." loading="lazy"></div>
+<div class="flex"><img src="https://arapovtrade.com/assets/img/content/atrindicator333-uk.png" width="4000" height="1800" alt="Два навчальні приклади ATR: під час зростання й падіння ціни істинний діапазон становить 5 $, тому ATR(14) зростає з 3 $ приблизно до 3,14 $." loading="lazy"></div>
 <h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Як обчислюють ATR</h2>
 <p>Спочатку для кожного бара визначають істинний діапазон, True Range, або TR. Різниця максимуму та мінімуму може пропустити стрибок від попереднього закриття. TR охоплює як відстань усередині поточного бара, так і відстані від попереднього закриття до його крайніх цін.</p>
 <p>Позначимо максимум поточного бара H, мінімум L, попереднє закриття Cprev. Вертикальні риски позначають модуль: відстань беруть без від’ємного знака. Формула <strong>TR = max(H − L, |H − Cprev|, |L − Cprev|)</strong> вибирає найбільше із трьох значень.</p>
@@ -26,7 +26,7 @@
 
 <p>Якщо попереднє закриття всередині поточного діапазону, його ширина H − L є найбільшою з цих відстаней. Якщо закриття поза межами, більшим буде шлях до одного з нових крайніх значень. Так формула враховує розрив між інтервалами, який не видно з висоти поточної свічки.</p>
 <!-- Ukrainian educational illustration: atr-gap-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-gap-uk.webp" alt="Ліворуч попереднє закриття всередині діапазону: TR = H − L. Праворуч попереднє закриття нижче мінімуму: TR = H − Cprev. TR враховує ціновий розрив між інтервалами." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-gap-uk.webp" width="1600" height="900" alt="Ліворуч попереднє закриття всередині діапазону: TR = H − L. Праворуч попереднє закриття нижче мінімуму: TR = H − Cprev. TR враховує ціновий розрив між інтервалами." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <p>У способі Вайлдера n означає кількість барів вибраного періоду. Початковий ATR є простою середньою перших n значень TR: їх додають і ділять суму на n. Далі згладжують кожне нове значення: <strong>новий ATR = (попередній ATR × (n − 1) + поточний TR) / n.</strong> Згладжування змінює середню поступово; вона не зобов’язана дорівнювати діапазону останнього бара.</p>
 <!-- Ukrainian educational illustration: atr-smoothing-uk.webp -->
 
@@ -37,9 +37,9 @@
 <p>На навчальному денному графіку акції ціни наведені в доларах. Попереднє закриття становить 100, поточний максимум 105, мінімум 102, закриття 104. Відстань усередині дня дорівнює 105 − 102 = 3 доларам, але шлях від попереднього закриття більший.</p>
 <p>Три відстані дорівнюють 3, 5 і 2 доларам, тому TR становить 5. Нехай попередній ATR(14), уже обчислений за Вайлдером, дорівнює 3 доларам. Новий ATR = (3 × 13 + 5) / 14 = 3,142857, приблизно <strong>3,14 долара</strong>.</p>
 <!-- Ukrainian educational illustration: atr-example-tr-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-example-tr-uk.webp" alt="Навчальні ціни: USD; Cprev 100; H 105; L 102; закриття 104; 105 − 102 = 3; |105 − 100| = 5; |102 − 100| = 2; TR = max(3, 5, 2) = 5 USD" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-example-tr-uk.webp" width="1600" height="684" alt="Навчальні ціни: USD; Cprev 100; H 105; L 102; закриття 104; 105 − 102 = 3; |105 − 100| = 5; |102 − 100| = 2; TR = max(3, 5, 2) = 5 USD" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <!-- Ukrainian educational illustration: atr-example-update-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-example-update-uk.webp" alt="Попередній ATR(14): 3 USD; (3 × 13 + 5) ÷ 14 ≈ 3,142857 USD; Новий ATR ≈ 3,14 USD; TR 5 не зробив середню рівною 5" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-example-update-uk.webp" width="2300" height="1294" alt="Попередній ATR(14): 3 USD; (3 × 13 + 5) ÷ 14 ≈ 3,142857 USD; Новий ATR ≈ 3,14 USD; TR 5 не зробив середню рівною 5" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <p>Новий істинний діапазон 5 не зробив середню рівною 5: його вплив усереднений із попереднім значенням. Усередині формули зберігайте точність, округлюйте для показу результату. Раннє округлення та інша початкова історія можуть пояснити невеликі відмінності з платформою.</p>
 <!-- Ukrainian educational illustration: atr-precision-uk.webp -->
 
@@ -52,7 +52,7 @@
 
 <p>Для відносного масштабу використовують ATR у процентах, ATRP: <strong>ATR% = ATR / ціна закриття × 100.</strong> У тому самому випадку 3,142857 / 104 × 100 дає приблизно 3,02 відсотка. Для порівняння зберігайте однакові часовий масштаб, період і метод.</p>
 <!-- Ukrainian educational illustration: atr-relative-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-relative-uk.webp" alt="ATR% = ATR ÷ ціна закриття × 100; Навчально: 3,142857 ÷ 104 × 100 ≈ 3,02%; Ті самі масштаб, період і метод" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-relative-uk.webp" width="1800" height="1013" alt="ATR% = ATR ÷ ціна закриття × 100; Навчально: 3,142857 ÷ 104 × 100 ≈ 3,02%; Ті самі масштаб, період і метод" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <p>ATR% не є ймовірністю руху на 3,02 відсотка чи обіцяною дохідністю. Він виражає спостережений розмах відносно ціни. Для цієї формули потрібне ненульове закриття; звичайне порівняння додатної відносної величини передбачає додатну ціну.</p>
 <!-- Ukrainian educational illustration: atr-relative-conditions-uk.webp -->
 
@@ -78,10 +78,10 @@
 
 <p>За ширшої відстані та незмінної кількості розрахункова втрата зростає. Тому підвищення ATR після входу саме не дозволяє відсунути захист, залишивши попередню позицію. Обмеження грошового ризику та виконання пояснює <a href="https://arapovtrade.com/uk/freestudying/risk-management#topic-02">ризик-менеджмент</a>.</p>
 <!-- Ukrainian educational illustration: atr-wider-risk-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-wider-risk-uk.webp" alt="Ширша відстань + та сама кількість; Розрахункова втрата зростає; Зростання ATR не дозволяє саме відсунути захист" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-wider-risk-uk.webp" width="2300" height="1102" alt="Ширша відстань + та сама кількість; Розрахункова втрата зростає; Зростання ATR не дозволяє саме відсунути захист" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <p>Chandelier Exit є способом побудувати розрахункову лінію виходу з ATR. Для довгої позиції її розміщують нижче максимуму вибраного періоду на кілька ATR, для короткої — вище мінімуму. Перетин оцінюють за правилом виходу, а не як доказ розвороту. Крайні ціни та ATR змінюються, тому лінія може рухатися в обидва боки; порядок перенесення фактичного захисного наказу задають окремо.</p>
 <!-- Ukrainian educational illustration: atr-chandelier-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-chandelier-uk.webp" alt="Chandelier Exit: розрахункова лінія. Для довгої позиції вона нижча за максимум на кілька ATR, для короткої вища за мінімум на кілька ATR. Перетин оцінюють за правилом виходу, а не як доказ розвороту." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-chandelier-uk.webp" width="2300" height="1102" alt="Chandelier Exit: розрахункова лінія. Для довгої позиції вона нижча за максимум на кілька ATR, для короткої вища за мінімум на кілька ATR. Перетин оцінюють за правилом виходу, а не як доказ розвороту." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <!-- Ukrainian educational illustration: atr-chandelier-rules-uk.webp -->
 
 <h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування ATR</h2>

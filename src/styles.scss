@@ -332,6 +332,10 @@ img {
   object-position: bottom;
 }
 
+.free-courses_main-container main img[width][height] {
+  height: auto;
+}
+
 input,
 textarea,
 [contenteditable] {

@@ -10,24 +10,24 @@
 <article>
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">VWAP</span></dfn> показує середню ціну торгів від вибраного початку з урахуванням обсягу, кількості проторгованих одиниць інструмента. Ціна угоди з більшою кількістю отримує більшу вагу. Лінія дозволяє порівняти поточну ціну із середньою за цей відрізок, але не визначає справедливої вартості.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-intro-uk.webp" alt="Навчальний розрахунок VWAP: 100 акцій по 100 доларів і 300 акцій по 102 долари дають (10 000 + 30 600) ÷ 400 = 101,50 долара. Більша кількість акцій надає ціні 102 долари більшу вагу." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-intro-uk.webp" width="2400" height="1150" alt="Навчальний розрахунок VWAP: 100 акцій по 100 доларів і 300 акцій по 102 долари дають (10 000 + 30 600) ÷ 400 = 101,50 долара. Більша кількість акцій надає ціні 102 долари більшу вагу." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Що показує VWAP</h2>
 <p>Назва означає Volume Weighted Average Price, середню ціну, зважену за обсягом. Торгова сесія є визначеним відрізком роботи ринку. Сесійний VWAP починає накопичення заново з новою сесією. Інші параметри можуть рахувати від початку тижня, місяця чи вибраної події. Спочатку з’ясуйте, звідки побудована лінія.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-session-uk.webp" alt="Сесійний VWAP починає накопичення заново з новою сесією; інші режими мають інший початок" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-session-uk.webp" width="2200" height="1054" alt="Сесійний VWAP починає накопичення заново з новою сесією; інші режими мають інший початок" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Середня не обов’язково є ціною, за якою проторговано найбільшу кількість одиниць інструмента. Угоди могли зосередитися на двох віддалених рівнях, а середня опинитися між ними. Лінія також не показує, кому належали угоди та яку кількість інструмента учасник досі утримує. Розподіл обсягу за цінами потребує окремих даних.</p>
-<img src="/assets/img/content/vwap2-uk.png" alt="Схема VWAP: обирають дані й початок розрахунку, ділять суму ціни, помноженої на обсяг, на сумарний обсяг і порівнюють із поточною ціною" class="pictureImg" loading="lazy">
+<img src="/assets/img/content/vwap2-uk.png" width="800" height="601" alt="Схема VWAP: обирають дані й початок розрахунку, ділять суму ціни, помноженої на обсяг, на сумарний обсяг і порівнюють із поточною ціною" class="pictureImg" loading="lazy">
 <h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Як обчислюють VWAP</h2>
 <p>За наявності окремих угод ціну кожної множать на її обсяг. Добутки додають і ділять суму на загальну кількість проторгованих одиниць: <strong>VWAP = сума (ціна × обсяг) / сумарний обсяг</strong>. Усі угоди належать одному вибраному відрізку. Обсяг не є кількістю учасників або кількістю угод.</p>
 <!-- UK educational illustration -->
 
 <p>Бар чи свічка об’єднує ціни одного інтервалу; закриттям називають його останню ціну. На свічковому графіку часто використовують наближення: <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/" target="_blank" rel="noopener noreferrer">типову ціну HLC3 отримують, додавши максимум, мінімум і закриття та поділивши суму на три</a>. Її множать на весь обсяг бара. HLC3 не зберігає розподілу цін окремих угод, тому результат може відрізнятися від точного торгового VWAP. Зміна таймфрейму, тривалості одного бара, також може змінити таке наближення.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-hlc3-uk.webp" alt="HLC3 усереднює максимум, мінімум і закриття бара; зважування всім обсягом бара є наближенням" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-hlc3-uk.webp" width="2600" height="1251" alt="HLC3 усереднює максимум, мінімум і закриття бара; зважування всім обсягом бара є наближенням" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>У навчальному випадку акція, частка компанії, має дві угоди: 100 акцій по 100 доларів та 300 по 102 долари. Загальна кількість становить 400 акцій, сума добутків ціни й кількості 40 600 доларів. VWAP = 40 600 / 400 = 101,50 долара.</p>
 <p> Проста середня двох цін дорівнює 101 долару. VWAP ближчий до 102, бо за цією ціною проторговано більше акцій. Ці умовні дані використано в розрахунку на початковій ілюстрації.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-example-uk.webp" alt="Навчальні 100 акцій по 100 USD і 300 по 102 дають VWAP 101,50 USD, ближчий до ціни більшого обсягу" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-example-uk.webp" width="2200" height="1056" alt="Навчальні 100 акцій по 100 USD і 300 по 102 дають VWAP 101,50 USD, ближчий до ціни більшого обсягу" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Кожна наступна угода додає дані до накопичених сум. Що більший уже накопичений обсяг, то менше зміниться VWAP за однакового обсягу нової угоди й однакової відстані її ціни від попереднього VWAP. Значний новий обсяг здатний і далі зсунути середню. За нульового сумарного обсягу ділення невизначене. Самої ціни без даних про обсяг для розрахунку недостатньо.</p>
 <!-- UK educational illustration -->
 
@@ -37,7 +37,7 @@
 
 <p>VWMA, ковзна середня зі зважуванням за обсягом, зазвичай використовує вікно вибраної кількості барів: новий входить, старий виходить. Anchored VWAP, прив’язаний VWAP, накопичує від вибраної точки. Подібний вигляд не означає однакових даних; звірте назву, джерело ціни та початок розрахунку.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-vwma-uk.webp" alt="VWMA використовує рухоме вікно барів, а Anchored VWAP накопичує від вибраної точки" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-vwma-uk.webp" width="2600" height="1252" alt="VWMA використовує рухоме вікно барів, а Anchored VWAP накопичує від вибраної точки" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Чому VWAP залежить від джерела та сесії</h2>
 <p>Розрахунок використовує доступні дані. Ф’ючерс зобов’язує купити або продати базовий актив у визначений майбутній строк за погодженою ціною або здійснити передбачений контрактом грошовий розрахунок. Його дані можуть охоплювати угоди конкретного контракту на вибраній біржі. Для акції постачальник може надавати окремий майданчик або об’єднані дані. Спочатку з’ясуйте склад потоку угод, замість вважати кожну стрічку обсягом усього ринку.</p>
 <!-- UK educational illustration -->
@@ -47,14 +47,14 @@
 
 <p>Для деяких валютних пар та контрактів на різницю цін, CFD, джерело дає тиковий обсяг: кількість оновлень котирувань замість проторгованих одиниць. Середня з такою вагою описує іншу величину. Відмінність потоків пояснює <a href="https://arapovtrade.com/uk/freestudying/volume-analysis#topic-02">об’ємний аналіз</a>. За відсутності даних обсягу сама ціна не дає потрібних ваг.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-ticks-uk.webp" alt="Проторговані одиниці й кількість оновлень котирувань є різними вагами для середньої" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-ticks-uk.webp" width="3548" height="1774" alt="Проторговані одиниці й кількість оновлень котирувань є різними вагами для середньої" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Для сесійної лінії важливо, чи включено торги до та після основної сесії. Звірте інструмент, постачальника, склад сесії, джерело ціни та часовий масштаб. На незавершеному барі крайні ціни, поточне закриття й обсяг оновлюються, тому змінюється й лінія.</p>
 <!-- UK educational illustration -->
 
 <h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Навіщо порівнювати виконання з VWAP</h2>
 <p>VWAP може бути орієнтиром ціни виконання за погоджений період. Середня ціна купівлі, з урахуванням придбаної кількості, нижча за порівнянний VWAP означає дешевше виконання щодо цього орієнтира. Для продажу порівняння зворотне. Потрібні узгоджені часові межі та дані; це не оцінка майбутнього прибутку угоди.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-execution-uk.webp" alt="Ціну виконання порівнюють із VWAP за узгодженими періодом і даними; це не прогноз прибутку" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-execution-uk.webp" width="3548" height="1774" alt="Ціну виконання порівнюють із VWAP за узгодженими періодом і даними; це не прогноз прибутку" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Алгоритм виконання є програмою, яка розподіляє заявку в часі за визначеними правилами. Вона може намагатися наблизити середню ціну до VWAP. Interactive Brokers прямо називає відповідний <a class="linkrefinto" href="https://www.interactivebrokers.com/docs/tws-api/order-types/algorithmic-orders/ib-algorithms/vwap" target="_blank" rel="noopener noreferrer">алгоритм best efforts</a>: прагнення до орієнтира не гарантує повного виконання чи збігу з ним. Розрахункова лінія та алгоритмічна заявка є різними інструментами.</p>
 <!-- UK educational illustration -->
 
@@ -71,11 +71,11 @@
 <p>У боковому русі ціна коливається між помітними межами й може багато разів перетинати середню. У тренді, стійкому просуванні за напрямком, може віддалитися та не повернутися до кінця періоду. До перевірки виберіть умову реакції: повернення чи продовження, та момент її оцінки. Не підміняйте одну іншою після результату.</p>
 <!-- UK educational illustration -->
 
-<img src="/assets/img/content/vwap3-uk.png" alt="Схематичні свічки, центральна лінія VWAP та зовнішні смуги без вихідних цін чи прогнозу" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;">
+<img src="/assets/img/content/vwap3-uk.png" width="1120" height="560" alt="Схематичні свічки, центральна лінія VWAP та зовнішні смуги без вихідних цін чи прогнозу" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;">
 <h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Що показують смуги VWAP Bands</h2>
 <p>Смуги розміщують вище та нижче середньої на вибраній відстані. У TradingView можна вибрати стандартне відхилення, міру розкиду даних, або відсоток від лінії. Конкретну формулу відхилення та її дані звірте в реалізації. Однаковий множник у різних режимах не означає однакової ширини.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-band-modes-uk.webp" alt="Режими відхилення й відсотка задають різні смуги; формулу та ширину перевіряють у програмі" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-band-modes-uk.webp" width="2400" height="1150" alt="Режими відхилення й відсотка задають різні смуги; формулу та ширину перевіряють у програмі" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Торкання смуги показує положення відносно цього розрахунку, а не обов’язкову переоцінку чи недооцінку. Дві смуги не визначають сталої ймовірності перебування ціни всередині та не гарантують повернення після виходу. За спрямованого руху ціна може довго йти вздовж зовнішньої межі.</p>
 <!-- UK educational illustration -->
 
@@ -85,7 +85,7 @@
 
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Anchored VWAP</span></dfn> починає накопичення з вибраної точки, наприклад події чи помітної крайньої ціни. За незмінної прив’язки наступні дані додаються до тих самих сум, без обов’язкового щоденного скидання. Зміна якоря змінює відрізок торгів, середню якого ви спостерігаєте.</p>
 <!-- UK educational illustration -->
-<div class="flex"><img src="/assets/img/content/vwap-anchor-uk.webp" alt="Anchored VWAP накопичує з незмінного якоря без обов’язкового щоденного скидання" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
+<div class="flex"><img src="/assets/img/content/vwap-anchor-uk.webp" width="2400" height="1150" alt="Anchored VWAP накопичує з незмінного якоря без обов’язкового щоденного скидання" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></div>
 <p>Ручний якір вибирайте за наперед визначеною підставою. Якщо мінімум стало можливо визначити лише після наступних свічок, у перевірці не приписуйте це знання попереднім барам. <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000652199-vwap-auto-anchored/" target="_blank" rel="noopener noreferrer">VWAP Auto Anchored може змінювати початок</a> за новою крайньою ціною або максимумом обсягу; відрізняйте його правила від незмінного ручного якоря.</p>
 <!-- UK educational illustration -->
 
