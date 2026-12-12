@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,7 +11,7 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ArticlesService } from '../../../../../servises/articles.service';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -20,6 +21,8 @@ import { Meta, Title } from '@angular/platform-browser';
   styleUrl: './home-en-blog-sixty-four.component.scss',
 })
 export class HomeEnBlogSixtyFourComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeEnBlogSixtyFourComponent {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -81,14 +80,6 @@ export class HomeEnBlogSixtyFourComponent {
       link: 'https://arapovtrade.com/en/freestudying/freeeducation',
     },
   ];
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-    this.router.navigate(['/en/freestudying'], {
-      queryParams: { group: value },
-    });
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -165,39 +156,6 @@ export class HomeEnBlogSixtyFourComponent {
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
-  }
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
   }
 
   private removeSelectedSchemas(): void {
@@ -279,240 +237,12 @@ export class HomeEnBlogSixtyFourComponent {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/prakticuk.jpg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Trade Examples',
           keywords: 'trading strategy',
           inLanguage: 'en',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Independent researcher',
-        'trader',
-        'author and founder of ArapovTrade',
-      ],
-      description:
-        'Independent researcher, practising trader, author of trading books and scientific publications. Specialises in trading psychology and cognitive biases in financial markets.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: 'en',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is a trading strategy?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "A trading strategy is a pre-built set of clear rules that govern a trader's actions at every stage, from entering a trade to exiting it. It removes improvisation, emotional swings and subjectivity.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Why does trading without a strategy lead to losses?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Because without rules, trading becomes a game of chance: commissions, the spread and emotional decisions constantly work against you, and unchecked risk eats the account. The majority of traders without a system and risk control lose their account.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the 3-to-1 rule in trading?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'It means that for every 1 dollar of risk you build in a potential of at least 3 dollars of profit, so the distance to the target is three times the distance to the stop-loss. If a setup does not offer that ratio, the trade is skipped.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is a false breakout of a level?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'It is an attempt to push price beyond a level that fails and quickly returns, often on raised volume, knocking out stops and pulling in breakout orders. It frequently marks the point where Smart Money grabs liquidity before a move in the opposite direction.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What WinRate is considered workable for a trading system?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'A win rate around 60 to 63 percent is classic when working with levels, but the figure alone means little. What matters is the win rate together with the profit factor, about 1.8 to 2 or higher after commissions, which gives a positive expectation over the long run.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      inLanguage: 'en',
-      name: 'How to Find a Trade Entry with the Trading System',
-      description:
-        'A step-by-step algorithm for defining a sell entry at a resistance level by the rules of Price Action and Smart Money.',
-      step: [
-        {
-          '@type': 'HowToStep',
-          name: 'Define the level',
-          text: 'Draw the resistance range from the higher (x4) timeframe and mark it as the zone of interest.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Wait for a pin bar',
-          text: 'In the range of the level, wait for a pin bar as the first sign of buyer weakness and a shortage of demand.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Identify the false breakout',
-          text: 'Recognise an attempt to break the level on raised volume that gets no continuation and grabs liquidity.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Enter on a bearish engulfing',
-          text: 'Open a sell trade on a break of the low of the false-breakout bar, by the bearish engulfing pattern.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Place the stop-loss',
-          text: 'Place a protective order beyond the top of the false-breakout bar, plus a couple of points for the exchange or broker commission.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Set the target and check 3-to-1',
-          text: 'The target sits at the opposite impulse level; take the trade only if the potential profit is at least three times the risk.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/en/freestudying/practic#terms',
-      inLanguage: 'en',
-      name: 'Trading strategy terms',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Trading strategy',
-          description:
-            'A pre-built set of clear rules for entry, exit and risk control that replaces improvisation and emotion with logic and statistics.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'False breakout',
-          description:
-            'An attempt to push price beyond a support or resistance level with no continuation, often on raised volume.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Bearish engulfing',
-          description:
-            'A Price Action pattern showing seller dominance; an entry signal for a sell on a break of the false-breakout bar low.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: '3-to-1 rule',
-          description:
-            'A condition where for every dollar of risk you build in a potential of at least 3 dollars of profit.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Win rate',
-          description:
-            'The share of winning trades in a trading system; when working with levels it is usually around 60 to 65 percent.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Profit factor',
-          description:
-            'The ratio of total profit to total loss; a minimally sufficient figure is 1.8 to 2 once commissions are accounted for.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Maximal drawdown',
-          description:
-            'The deepest fall of the account over a period; a stop-loss limits its depth but does not cancel it.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Money management',
-          description:
-            'Capital management: what percentage of the account to use in a trade and how to carry risk from trade to trade.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/en/freestudying/practic#terms',
         },
       ],
     };

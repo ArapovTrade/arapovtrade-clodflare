@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
 import { Routes } from '@angular/router';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { CoverEnComponent } from './cover-en/cover-en.component';
-import { SearchblockEnComponent } from '../../../searchblock/searchblock-en/searchblock-en.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 const routes: Routes = [
   {
@@ -1729,7 +1728,6 @@ const routes: Routes = [
   declarations: [
     EnBlogHomepageComponent,
     CoverEnComponent,
-    SearchblockEnComponent,
   ],
   imports: [
     CommonModule,

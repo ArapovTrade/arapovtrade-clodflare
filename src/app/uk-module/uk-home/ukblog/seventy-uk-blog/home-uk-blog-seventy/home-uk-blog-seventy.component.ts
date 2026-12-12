@@ -1,16 +1,16 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
   ChangeDetectorRef,
   Inject,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';import { ActivatedRoute } from '@angular/router';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -20,6 +20,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
   styleUrl: './home-uk-blog-seventy.component.scss',
 })
 export class HomeUkBlogSeventyComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -27,7 +29,6 @@ export class HomeUkBlogSeventyComponent {
     private router: Router,
     private themeService: ThemeservService,
     private artickleServ: ArticlesService,
-    private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
@@ -41,11 +42,6 @@ export class HomeUkBlogSeventyComponent {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -118,17 +114,6 @@ export class HomeUkBlogSeventyComponent {
     },
      
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -217,43 +202,6 @@ export class HomeUkBlogSeventyComponent {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -287,253 +235,5 @@ export class HomeUkBlogSeventyComponent {
         /* ignore invalid */
       }
     });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
-
-  // ============================================================
-  //  ARTICLE
-  // ============================================================
-  private setArticleSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: 'Метод Вайкоффа: аналіз обсягів та ринкових циклів',
-          description:
-            'Концепція Річарда Вайкоффа: фази ринку, аналіз попиту та пропозиції, патерни хибних пробоїв',
-          image: 'https://arapovtrade.com/assets/img/content/Wyckoff.jpg',
-          author: {
-            '@id': 'https://arapovtrade.com/uk#person',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'ArapovTrade',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-            },
-          },
-          datePublished: '2025-04-15T00:00:00Z',
-          dateModified: '2026-04-15T00:00:00Z',
-
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/uk#person',
-      name: 'Ігор Арапов',
-      alternateName: [
-        'Igor Arapov',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Игорь Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/uk',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade'
-      ],
-       jobTitle: ['Незалежний дослідник', 'трейдер', 'автор і засновник ArapovTrade'],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке метод Вайкоффа?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Підхід до аналізу ринку через попит і пропозицію, обсяги та поведінку великих гравців. Чотири фази: накопичення, зростання, розподіл, падіння.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке Спрінг?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Хибний пробій підтримки з швидким розворотом вгору. Smart Money збирають ліквідність і починають зростання.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке Аптраст?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Хибний пробій опору з розворотом вниз. Великі гравці завершують розподіл позицій.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як визначити фазу накопичення?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Бокове руху після падіння, зростання обсягів на мінімумах, Спрінг, потім пробій опору на високому обсязі.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому метод актуальний сьогодні?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Психологія ринку не змінилася. Великі гравці досі маніпулюють ліквідністю та накопичують позиції.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: 'Як торгувати за методом Вайкоффа',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Визначте фазу ринку',
-          text: 'Накопичення, зростання, розподіл чи падіння визначає напрямок торгівлі.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Знайдіть ключові точки',
-          text: 'SC, AR, ST, LPS, SOS показують структуру фази.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Аналізуйте обсяги',
-          text: 'Зростання обсягів на пробої підтверджує рух.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Шукайте Спрінг або Аптраст',
-          text: 'Хибні пробої — найкращі точки входу.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Входьте після підтвердження',
-          text: 'Дочекайтеся повернення ціни та підтвердження обсягом.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Термінологія методу Вайкоффа',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Накопичення',
-          description:
-            'Фаза бокового руху після падіння, де великі гравці збирають позиції',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Розподіл',
-          description:
-            'Фаза бокового руху після зростання, де великі гравці фіксують прибуток',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Спрінг',
-          description: 'Хибний пробій підтримки з подальшим розворотом вгору',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Аптраст',
-          description: 'Хибний пробій опору з подальшим розворотом вниз',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'SC',
-          description: 'Selling Climax — кульмінація продажів',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'AR',
-          description:
-            'Automatic Rally — автоматичний відскок після кульмінації',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'ST',
-          description: 'Secondary Test — вторинний тест мінімуму',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'LPS',
-          description: 'Last Point of Support — остання точка підтримки',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'SOS',
-          description: 'Sign of Strength — ознака сили, пробій опору',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Smart Money',
-          description: 'Великі інституційні гравці, що формують ринкові тренди',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

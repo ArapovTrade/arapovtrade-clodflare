@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fourty-two',
   templateUrl: './home-uk-blog-fourty-two.component.html',
-  styleUrl: './home-uk-blog-fourty-two.component.scss',
+  styleUrl: '../../../../../styles/articles/trading-styles.scss',
 })
 export class HomeUkBlogFourtyTwoComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFourtyTwoComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -87,17 +86,6 @@ export class HomeUkBlogFourtyTwoComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -186,43 +174,6 @@ export class HomeUkBlogFourtyTwoComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -303,205 +254,12 @@ export class HomeUkBlogFourtyTwoComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/trading-styles.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Трейдинг для початківців',
           keywords: 'стилі торгівлі, скальпінг, дейтрейдинг, свінг-трейдинг',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Який стиль торгівлі обрати початківцю?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "За моїм досвідом спокійніше почати зі середньострокового свінгу. Рішення приймаються без поспіху, не треба весь день сидіти біля екрана, а емоцій менше. Швидкий темп б'є по ще не закріпленій дисципліні, і початківець легко скочується в імпульсивну торгівлю. До дейтрейдингу і тим паче скальпінгу розумніше прийти вже підготовленим.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим скальпінг відрізняється від дейтрейдингу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Темпом і розміром руху. Скальпер сидить на секундах і хвилинах і робить десятки угод заради мікрорухів у пунктах. Дейтрейдер тримає угоду годинами, ловить рух більший і здійснює від однієї до кількох угод на день, але до закриття виходить з усіх позицій.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке свінг-трейдинг простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це стиль, за якого позицію тримають від кількох днів до кількох тижнів і забирають цілий розмах руху, а не кожне дрібне коливання. Працюють на старших таймфреймах, частіше на денному і чотиригодинному графіку, де видно картину, а не шум. Стиль спокійний і підходить зайнятим людям, але потребує терпіння.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому комісія така небезпечна при скальпінгу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Тому що комісія і спред сидять у кожній угоді, а на дрібному русі забирають величезну частку прибутку, аж до половини. Помножте на десятки угод на день, і математичне очікування йде в мінус. Без витрат шанси були б приблизно 50 на 50, але саме вони найчастіше і зливають рахунок скальпера.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'У чому головний плюс дейтрейдингу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'У відсутності нічних ризиків: раз усі позиції закриваються до кінця дня, трейдера не зачіпають нічні розриви ціни і новини, що виходять, поки ринок закритий. Мінус же це високе навантаження на увагу і психіку, бо рішення доводиться приймати швидко і часто протягом усього дня.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим позиційна торгівля відрізняється від свінгу та інвестицій?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Горизонтом і опорою. Свінг це дні й тижні на технічному аналізі, а позиційна торгівля це місяці й роки передусім на фундаменталі. Від інвестицій її відрізняє активність: позиційний трейдер виходить, коли ламається ідея угоди, а не тримає актив безстроково. Часу вона потребує найменше з усіх стилів, але надовго заморожує капітал.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/trading-styles#howto',
-      name: 'Як розібратися в стилях торгівлі і обрати свій',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Розберіться, які бувають стилі торгівлі',
-          text: 'Стилі різняться передусім горизонтом угоди: від секунд у скальпінгу до тижнів у свінгу.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: "Зрозумійте, чому скальпінг з'їдає комісія",
-          text: 'На дрібному русі фіксована комісія і спред забирають величезну частку результату, утягуючи очікування нижче нуля.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Порівняйте дейтрейдинг і свінг за навантаженням і часом',
-          text: 'Дейтрейдинг закриває день без нічних ризиків, але вантажить психіку, а свінг спокійніший, але потребує терпіння.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Виберіть стиль під себе, почавши зі спокійного',
-          text: 'Початківцю спокійніше стартувати зі середньострокового свінгу і прийти до швидкого темпу вже з дисципліною.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Скальпінг',
-          description:
-            'Стиль торгівлі, за якого угода живе секунди або хвилини, а трейдер забирає зовсім дрібний рух ціни в пунктах, здійснюючи за день десятки, а то й сотні угод.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Дейтрейдинг',
-          description:
-            'Стиль внутрішньоденної торгівлі, за якого трейдер відкриває і закриває всі позиції протягом одного торгового дня, не лишаючи їх на ніч.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Свінг-трейдинг',
-          description:
-            'Стиль торгівлі, за якого трейдер утримує позиції від кількох днів до кількох тижнів, прагнучи забрати середньостроковий рух ринку від одного розвороту до іншого.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Позиційна торгівля',
-          description:
-            'Стиль торгівлі з утриманням позицій від кількох місяців до кількох років, що спирається передусім на фундаментал і потребує мінімум часу біля екрана.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Алготрейдинг',
-          description:
-            'Торгівля за правилами, зашитими в програму, яка виконує угоди автоматично; визначається не горизонтом угоди, а способом виконання.',
         },
       ],
     };

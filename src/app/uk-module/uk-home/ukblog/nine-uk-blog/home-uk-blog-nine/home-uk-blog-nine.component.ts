@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-nine',
   templateUrl: './home-uk-blog-nine.component.html',
-  styleUrl: './home-uk-blog-nine.component.scss',
+  styleUrl: '../../../../../styles/articles/bitcoin-halving.scss',
 })
 export class HomeUkBlogNineComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeUkBlogNineComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -83,17 +82,6 @@ export class HomeUkBlogNineComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -183,43 +171,6 @@ export class HomeUkBlogNineComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -299,165 +250,12 @@ export class HomeUkBlogNineComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/halving.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'халвінг біткоїна',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке халвінг біткоїна простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це закладена в код подія, за якої винагорода майнерам за блок зменшується вдвічі приблизно раз на чотири роки. Так уповільнюється випуск нових монет і підтримується дефіцит при загальній межі в 21 мільйон біткоїнів.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Коли були й будуть халвінги біткоїна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Халвінги вже минули у 2012, 2016, 2020 і у квітні 2024 року. Винагорода знижувалася з 50 до 25, потім до 12,5, до 6,25 і до 3,125 монети за блок. Наступний очікують приблизно у 2028 році зі зниженням до 1,5625 монети.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи гарантує халвінг зростання ціни біткоїна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ні. Після минулих халвінгів біткоїн зростав, але сила руху з кожним циклом слабшає, а збіг у часі не доводить причину. Минуле не гарантує майбутнє, тому торгувати на одному наративі ризиковано.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи варто купувати біткоїн перед халвінгом?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Дата відома заздалегідь, тому ринок часто закладає зростання в ціну до події, і покупка на хайпі нерідко припадає на локальну вершину. З мого досвіду розумніше ухвалювати рішення за графіком і об'ємом, а не за календарем.",
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/bitcoin-halving#howto',
-      name: 'Як розібратися й застосувати: халвінг біткоїна і як він впливає на ціну',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке халвінг біткоїна та його історія',
-          text: 'Халвінг це закладена в код біткоїна подія, за якої винагорода майнерам за здобутий блок зменшується рівно вдвічі, що вповільнює появу нових монет.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Як халвінг впливає на курс біткоїна в минулих циклах',
-          text: 'Логіка тут проста: пропозиція нових монет падає, попит лишається або зростає, і це тисне ціну вгору.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Халвінг 2024: що сталося з ціною',
-          text: 'Четвертий халвінг стався у квітні 2024 року на блоці 840 тисяч: винагорода знизилася з 6,25 до 3,125 монети, а щоденний випуск нових біткоїнів упав приблизно з 900 до 450 штук.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Торгівля на халвінгу: міфи й реальність',
-          text: 'Головний міф звучить так: купи перед халвінгом і розбагатієш.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Халвінг',
-          description:
-            'Халвінг це закладена в код біткоїна подія, за якої винагорода майнерам за здобутий блок зменшується рівно вдвічі, що вповільнює появу нових монет.',
         },
       ],
     };

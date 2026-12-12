@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fourty-seven',
   templateUrl: './home-uk-blog-fourty-seven.component.html',
-  styleUrl: './home-uk-blog-fourty-seven.component.scss',
+  styleUrl: '../../../../../styles/articles/macd-indicator.scss',
 })
 export class HomeUkBlogFourtySevenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -87,17 +86,6 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -187,43 +175,6 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -303,185 +254,12 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/macdindicator.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords: 'macd',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Як працює індикатор MACD простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'MACD порівнює швидку й повільну ковзні середні. Коли швидка обганяє повільну, лінія росте, коли відстає, падає. Перетин лінії MACD і сигнальної лінії вважають сигналом на купівлю або продаж.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Які налаштування MACD стандартні?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Класичні параметри це 12, 26 і 9. Їх запропонував автор індикатора. Менші періоди роблять MACD чутливішим і галасливішим, більші згладжують сигнали. Новачку немає сенсу гнатися за особливим налаштуванням.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому MACD дає хибні сигнали?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Бо він рахується з минулих цін і тому запізнюється. На розвороті й у флеті він часто малює перетин уже після руху, і сигнал виявляється хибним. Це властивість формули, а не помилка налаштування.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що краще використовувати замість MACD?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "За моїм досвідом перевагу дає робота з рівнями попиту й пропозиції, об'ємами та price action. Ці інструменти показують причину руху, а не його слід, і MACD за такого підходу потрібен щонайбільше для фону.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке дивергенція MACD?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Це розходження між ціною та індикатором. Ведмежа дивергенція коли ціна оновлює максимум, а MACD ні, натякаючи на послаблення зростання; бича коли ціна оновлює мінімум, а MACD ні. Її вважають одним із найкорисніших сигналів, бо вона з'являється до розвороту, але й вона не гарантія: без підтвердження обсягом і рівнем я за нею не входжу.",
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/macd-indicator#howto',
-      name: 'Як розібратися й застосовувати: індикатор MACD і чому він працює гірше за очікування',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке індикатор MACD і як він розраховується',
-          text: 'MACD — це індикатор сходження й розходження ковзних середніх, який показує різницю між швидкою й повільною середніми.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Сигнали MACD: перетин ліній, гістограма, нуль і дивергенція',
-          text: 'Чотири базові сигнали: перетин лінії MACD і сигнальної, гістограма, перетин нуля і дивергенція між ціною та індикатором.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'MACD і стохастик: парадокс суперечливих сигналів',
-          text: 'Далі з моєї практики, і це моя позиція.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Чому MACD запізнюється і що ефективніше використовувати',
-          text: 'Причина запізнення в самій конструкції.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'MACD',
-          description:
-            'Індикатор сходження й розходження ковзних середніх, який показує різницю між швидкою й повільною середніми.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Гістограма MACD',
-          description:
-            'Гістограма MACD це різниця між лінією MACD і сигнальною лінією: зростаючі стовпчики показують посилення імпульсу, стискаючись його послаблення.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Дивергенція MACD',
-          description:
-            'Дивергенція MACD це розходження між ціною та індикатором: ціна оновлює екстремум, а MACD ні, що вважають раннім натяком на послаблення імпульсу.',
         },
       ],
     };

@@ -5,7 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-disclaimerua',
   templateUrl: './disclaimerua.component.html',
-  styleUrl: './disclaimerua.component.scss',
+  styleUrl: '../../../../styles/disclaimer.scss',
 })
 export class DisclaimeruaComponent {
   constructor(private meta: Meta,

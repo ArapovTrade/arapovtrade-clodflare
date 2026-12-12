@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,7 +11,7 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
@@ -20,6 +21,8 @@ import { ActivatedRoute } from '@angular/router';
   styleUrl: './home-ru-blog-sixty-four.component.scss',
 })
 export class HomeRuBlogSixtyFourComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -43,10 +46,6 @@ export class HomeRuBlogSixtyFourComponent {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -112,17 +111,6 @@ export class HomeRuBlogSixtyFourComponent {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -212,43 +200,6 @@ export class HomeRuBlogSixtyFourComponent {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -328,240 +279,12 @@ export class HomeRuBlogSixtyFourComponent {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/prakticuk.jpg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Примеры сделок',
           keywords: 'торговая стратегия',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      inLanguage: 'ru',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое торговая стратегия?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Торговая стратегия это заранее разработанный набор чётких правил, регулирующих действия трейдера на всех этапах: от входа в сделку до выхода. Она устраняет импровизацию, эмоциональные колебания и субъективность.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Почему трейдинг без стратегии приводит к убыткам?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Без рабочей стратегии трейдинг превращается в азартную игру, где шансы резко против вас. Комиссии, спред, эмоции и несдержанный риск работают в минус, поэтому подавляющее большинство трейдеров без системы теряют депозит.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое правило 3:1 в трейдинге?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Правило 3:1 означает, что на каждый доллар риска потенциальная прибыль должна составлять минимум 3 доллара. Расстояние до цели в пунктах должно быть в 3 раза больше, чем расстояние до стоп-лосса.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое ложный пробой уровня?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ложный пробой это попытка поднять или опустить цену за уровень поддержки или сопротивления, которая не получает продолжения. Часто происходит на повышенных объёмах и используется Smart Money для набора позиций и сбора ликвидности.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какой WinRate считается рабочим для торговой системы?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'При работе с уровнями нормальным считается WinRate около 60-65%, то есть примерно 63 прибыльные сделки из 100. Сам по себе он ничего не гарантирует: важна связка с правилом 3:1 и контролем риска на дистанции.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      inLanguage: 'ru',
-      name: 'Как найти точку входа по торговой системе',
-      description:
-        'Пошаговый алгоритм определения точки входа в сделку на продажу от уровня сопротивления по правилам Price Action и Smart Money.',
-      step: [
-        {
-          '@type': 'HowToStep',
-          name: 'Определить уровень',
-          text: 'Провести диапазон сопротивления по старшему таймфрейму (×4) и отметить его как зону интереса.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Дождаться пин-бар',
-          text: 'В диапазоне уровня дождаться пин-бар как первый признак слабости покупателей и дефицита спроса.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Идентифицировать ложный пробой',
-          text: 'Распознать попытку пробить уровень на повышенном объёме, которая не получает продолжения и собирает ликвидность.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Войти на медвежьем поглощении',
-          text: 'Открыть сделку в продажу при пробое минимума бара ложного пробоя по паттерну медвежье поглощение.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Выставить стоп-лосс',
-          text: 'Поставить защитный ордер за макушку бара ложного пробоя плюс пара пунктов на комиссию биржи или брокера.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Определить цель и проверить 3:1',
-          text: 'Цель ставится на противоположный импульсный уровень; сделка берётся только если потенциальная прибыль минимум втрое превышает риск.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/ru/freestudying/practic#terms',
-      inLanguage: 'ru',
-      name: 'Термины торговой стратегии',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Торговая стратегия',
-          description:
-            'Заранее разработанный набор чётких правил входа, выхода и контроля риска, заменяющий импровизацию и эмоции логикой и статистикой.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ложный пробой',
-          description:
-            'Попытка вывести цену за уровень поддержки или сопротивления без продолжения движения, часто на повышенном объёме.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Медвежье поглощение',
-          description:
-            'Паттерн Price Action, указывающий на преобладание продавцов; сигнал входа в продажу при пробое минимума бара ложного пробоя.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Правило 3:1',
-          description:
-            'Условие, при котором на каждый доллар риска закладывается минимум 3 доллара потенциальной прибыли.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'WinRate',
-          description:
-            'Доля прибыльных сделок в торговой системе; при работе с уровнями обычно около 60-65%.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Profit Factor',
-          description:
-            'Отношение суммарной прибыли к суммарному убытку; минимально достаточным считается 1.8-2 с учётом комиссий.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Maximal DrawDown',
-          description:
-            'Максимальная просадка депозита за период; стоп-лосс ограничивает её глубину, но не отменяет.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Мани-менеджмент',
-          description:
-            'Управление капиталом: какой процент депозита использовать в сделке и как переносить риск из сделки в сделку.',
-          inDefinedTermSet:
-            'https://arapovtrade.com/ru/freestudying/practic#terms',
         },
       ],
     };

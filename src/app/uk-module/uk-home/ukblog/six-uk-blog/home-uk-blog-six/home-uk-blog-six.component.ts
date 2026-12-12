@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-six',
   templateUrl: './home-uk-blog-six.component.html',
-  styleUrl: './home-uk-blog-six.component.scss',
+  styleUrl: '../../../../../styles/articles/bitcoin-dominance.scss',
 })
 export class HomeUkBlogSixComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogSixComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -84,17 +83,6 @@ export class HomeUkBlogSixComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -183,43 +171,6 @@ export class HomeUkBlogSixComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -300,159 +251,12 @@ export class HomeUkBlogSixComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/bitcoin_dominance_1.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'домінація біткоїна',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке домінація біткоїна простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це частка біткоїна в усій капіталізації крипторинку, у відсотках. Вона показує, де зараз зосереджені гроші: у біткоїні чи в альткоїнах. Це не ціна біткоїна, а його ринкова частка, у червні 2026 близько 57 відсотків.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що означає зростання домінації біткоїна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Найчастіше те, що капітал іде з альткоїнів у біткоїн, а самі альти слабшають. Це свідчить про обережний настрій ринку. Падіння домінації навпаки вказує на можливий альтсезон.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи можна торгувати за домінацією біткоїна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'З мого досвіду ні, як за окремим сигналом. Це контекст, а не точка входу. Цифру викривляють стейблкоїни та нові токени, і вона запізнюється. Вхід я шукаю за рівнями та обсягом на конкретному інструменті.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Яка домінація біткоїна вважається нормальною?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Єдиного правильного значення немає, важливіший напрямок. Історично вона опускалася приблизно до третини ринку й піднімалася до району ста відсотків у ранні роки. Дивитися варто на тренд домінації, а не на одну застиглу цифру.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/bitcoin-dominance#howto',
-      name: 'Як розібратися і застосувати: Домінація біткоїна (BTC.D)',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке домінація біткоїна на крипторинку',
-          text: 'Домінація біткоїна — це відсоткова частка біткоїна в загальній капіталізації всього крипторинку.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Як читати BTC.D: зростання домінації та альтсезон',
-          text: 'Домінацію я пропоную читати як звичайний графік: за трендом і рівнями, а не за гаданням.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Домінація BTC і торгові стратегії: практичне застосування',
-          text: 'Головне правило, яке я тримаю в голові: домінація це контекст, а не сигнал на вхід.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Домінація біткоїна',
-          description:
-            'Домінація біткоїна це відсоткова частка біткоїна в загальній капіталізації всього крипторинку.',
         },
       ],
     };

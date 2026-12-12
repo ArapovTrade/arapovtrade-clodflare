@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-sixty',
   templateUrl: './home-uk-blog-sixty.component.html',
-  styleUrl: './home-uk-blog-sixty.component.scss',
+  styleUrl: '../../../../../styles/articles/trading-indicators.scss',
 })
 export class HomeUkBlogSixtyComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogSixtyComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -86,17 +85,6 @@ export class HomeUkBlogSixtyComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -185,43 +173,6 @@ export class HomeUkBlogSixtyComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -302,192 +253,13 @@ export class HomeUkBlogSixtyComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/trading-indicators.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords:
             'торгові індикатори, стохастик, MACD, RSI, дивергенція, осцилятор, обʼємний аналіз, ATR, запізнення індикаторів',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Чому індикатори в трейдингу запізнюються?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Тому що будь-який індикатор рахується з уже закритих свічок, тобто з минулих цін. Він за своєю природою показує те, що ринок уже зробив, а не те, що буде. Запізнення це не дефект налаштування, а властивість самого інструмента, і його стеля це опис минулого.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи працюють сигнали стохастика, MACD і ковзних?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'На перших угодах перетини часто здаються робочими, але на дистанції в сотні угод результат у них приблизно як у монетки: стійкого перевісу немає, а спред і комісія повільно підточують депозит. Я не будую на них вхід, а дивлюся на рівень і обсяг.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке дивергенція простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це розбіжність між ціною й індикатором: ціна оновлює екстремум, а індикатор уже ні. Бичача зʼявляється на падінні і натякає на розворот угору, ведмежа дзеркальна. Але це тільки натяк на слабкість імпульсу, а не готова точка входу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому дивергенція на індикаторі часто обманює?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Тому що на індикаторі вона запізнюється і в сильному тренді дає серію хибних сигналів: ціна спокійно йде далі і вибиває ранніх покупців. Чесніше дивитися розбіжність ціни й обсягу, а рішення ухвалювати за сильним рівнем і розворотною свічею.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Які індикатори реально корисні?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За моїм досвідом корисні обʼємні індикатори і вимірювачі волатильності на кшталт ATR, бо вони показують причину руху, а не слід ціни. Запізнілі осцилятори як генератор сигналів я у своїй торгівлі не використовую, лишив тільки обсяг.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/trading-indicators#howto',
-      name: 'Як ставитися до торгових індикаторів',
-      description:
-        'Покроковий розбір того, як влаштовані індикатори, чому вони запізнюються і що використовувати замість їхніх сигналів',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Зрозумійте, що індикатор рахується з минулих цін і запізнюється',
-          text: 'Торговий індикатор це формула, яка бере минулі ціни й обсяги за вибраний період і перетворює їх на лінію, гістограму або цифру на графіку.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Перевірте сигнали стохастика, MACD і ковзних на дистанції',
-          text: 'Візьмемо три найходовіші інструменти, через які проходить майже кожен новачок.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Розберіться, що таке дивергенція і що вона показує',
-          text: 'Дивергенція це розбіжність між рухом ціни і показаннями індикатора, коли ціна оновлює максимум або мінімум, а індикатор цей екстремум уже не підтверджує.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Не торгуйте дивергенцію наосліп, чекайте рівень і обсяг',
-          text: 'Дивергенція показує тільки слабкість поточного руху, а не точку входу, і в цьому її тонке місце.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Спирайтеся на обсяг і волатильність, а не на сигнали осциляторів',
-          text: 'То що ж з усього цього зоопарку я лишив?',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Торговий індикатор',
-          description:
-            'Формула, яка бере минулі ціни й обсяги за вибраний період і перетворює їх на лінію, гістограму або цифру на графіку.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Осцилятор',
-          description:
-            'Тип індикатора, який міряє не саму ціну, а швидкість її зміни, і шукає крайні стани перекупленості та перепроданості.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Дивергенція',
-          description:
-            'Розбіжність між рухом ціни і показаннями індикатора, коли ціна оновлює екстремум, а індикатор його вже не підтверджує.',
         },
       ],
     };

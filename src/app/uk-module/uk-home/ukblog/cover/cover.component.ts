@@ -1,3 +1,5 @@
+import { translatedFragment } from '../../../../servises/library-fragments';
+import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
   ChangeDetectorRef,
   Component,
@@ -39,7 +41,7 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
 
   jsonLd: any; // Объект для JSON-LD
 
-  constructor(
+  constructor( readonly contactDialog: ContactDialogService,
     private router: Router,
     private route: ActivatedRoute,
     private lan: LangService,
@@ -72,6 +74,10 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }, 300);
      
+  }
+
+  languageFragment(lang: string): string | undefined {
+    return translatedFragment(this.route.snapshot.fragment, 'uk', lang);
   }
 
   languagePath(lang: string): string {

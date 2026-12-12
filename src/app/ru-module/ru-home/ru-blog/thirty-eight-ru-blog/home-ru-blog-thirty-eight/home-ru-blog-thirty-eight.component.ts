@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-thirty-eight',
   templateUrl: './home-ru-blog-thirty-eight.component.html',
-  styleUrl: './home-ru-blog-thirty-eight.component.scss',
+  styleUrl: '../../../../../styles/articles/prop-trading.scss',
 })
 export class HomeRuBlogThirtyEightComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogThirtyEightComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -90,17 +89,6 @@ export class HomeRuBlogThirtyEightComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -190,43 +178,6 @@ export class HomeRuBlogThirtyEightComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -307,185 +258,12 @@ export class HomeRuBlogThirtyEightComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/prop-trading.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Трейдинг для начинающих',
           keywords: 'проп-трейдинг, проп-фирма, проп-челлендж, funded-аккаунт',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое проп-трейдинг простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Вы ведёте сделки на капитал проп-фирмы, а не на свой, и делите с ней прибыль. Доступ к этому капиталу открывается после платного отбора, челленджа, где надо набрать целевую прибыль и не пробить лимиты просадки. Своя прибыльная система при этом всё равно обязательна: чужой капитал её не заменяет.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Сколько стоит челлендж проп-фирмы и можно ли пройти его бесплатно?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Участие платное, чаще всего это несколько сотен долларов за попытку в зависимости от размера счёта. Бесплатно пройти отбор у настоящих фирм нельзя: взнос и есть их фильтр и часть бизнес-модели. Если вам обещают капитал без всякой проверки, это повод насторожиться.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Почему большинство сливает челлендж?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Не из-за плохих входов, а из-за нарушения лимитов: пробивают дневную потерю или общую просадку, потому что повышают риск после прибыли и пытаются отыграться после убытка. Челлендж проходит дисциплина и контроль риска, а не угадывание рынка.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое funded-аккаунт и чем он отличается от челленджа?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Funded-аккаунт это счёт, который вы получаете уже после успешного челленджа и с которого можно выводить свою долю прибыли. Челлендж это экзамен, funded это работа: лимиты просадки никуда не деваются, и нарушение правил так же легко отбирает финансирование, как и на отборе.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Стоит ли новичку идти в проп или лучше торговать на своём депозите?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Если прибыльной системы ещё нет, проп ничего не решит: вы просто заплатите за челлендж и сольёте его теми же ошибками. Сначала имеет смысл выйти в плюс на небольшом своём счёте, а проп подключать как способ масштабировать уже работающий подход, а не как способ его найти.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/prop-trading#howto',
-      name: 'Как разобраться в проп-трейдинге и решить, идти ли в него',
-      description:
-        'Пошаговый разбор проп-трейдинга: что это, как устроен челлендж, что такое funded-аккаунт и что выбрать новичку',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Разберитесь, что такое проп-трейдинг и откуда у фирмы капитал',
-          text: 'Проп-трейдинг это модель, при которой трейдер торгует деньгами проп-фирмы, а прибыль они делят по заранее оговорённой доле.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Поймите правила челленджа: дневной лимит, общая просадка и риск на сделку',
-          text: 'Челлендж проходит не точность входов, а контроль риска: главное не пробить дневную потерю и общую просадку.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Узнайте, как работает funded-аккаунт, выплаты и сплит прибыли',
-          text: 'Funded-аккаунт это счёт после челленджа, с которого выводят долю прибыли, но лимиты просадки на нём остаются.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Решите, идти ли в проп или торговать на своём депозите',
-          text: 'Проп масштабирует уже работающую систему, но не создаёт её: без прибыльного подхода чужой капитал лишь ускоряет потери.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Проп-трейдинг',
-          description:
-            'Схема, в которой трейдер ведёт сделки на деньги проп-фирмы и делит с ней итоговую прибыль в заранее согласованной пропорции.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Проп-челлендж',
-          description:
-            'Платный отбор, на котором трейдер должен набрать целевую прибыль и не пробить установленные лимиты просадки, чтобы получить доступ к капиталу фирмы.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Funded-аккаунт',
-          description:
-            'Финансируемый счёт, который трейдер получает после успешного челленджа и с которого выводит свою долю прибыли при условии соблюдения правил риска.',
         },
       ],
     };

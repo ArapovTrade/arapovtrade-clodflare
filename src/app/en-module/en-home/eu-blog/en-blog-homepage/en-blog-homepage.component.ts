@@ -24,6 +24,7 @@ import { artickle } from '../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 @Component({
+  providers: [MatPaginatorIntl],
   selector: 'app-en-blog-homepage',
   templateUrl: './en-blog-homepage.component.html',
   styleUrl: './en-blog-homepage.component.scss',
@@ -87,6 +88,14 @@ export class EnBlogHomepageComponent implements OnInit {
     });
     this.metadata.show('en');
     this.paginator.itemsPerPageLabel = '';
+    this.paginator.previousPageLabel = 'Previous page';
+    this.paginator.nextPageLabel = 'Next page';
+    this.paginator.getRangeLabel = (page, size, total) => {
+      const start = page * size;
+      return total && size
+        ? `${start + 1} – ${Math.min(start + size, total)} of ${total}`
+        : `0 of ${total}`;
+    };
     this.lang.setNumber(3);
     this.enGroups = this.artickleServ.getEnglishGroups();
     this.activateRout.queryParamMap.subscribe(params => {
@@ -238,13 +247,20 @@ export class EnBlogHomepageComponent implements OnInit {
     }
   }
 
-  onBlur() {
-    setTimeout(() => {
-      this.isFocused = false;
-    }, 150); // таймаут чтобы клик по статье сработал
+  onSearchFocusOut(event: FocusEvent) {
+    const container = event.currentTarget as HTMLElement;
+    if (event.relatedTarget instanceof Node && container.contains(event.relatedTarget)) return;
+    this.isFocused = false;
+  }
+
+  dismissSearch(event: Event) {
+    const container = event.currentTarget as HTMLElement;
+    container.querySelector('input')?.focus();
+    this.isFocused = false;
   }
 
   onSearchChange() {
+    this.isFocused = true;
     // Логика асинхронного поиска
     const filtered = this.artickleServ.ukrArtickles.filter((a) =>
       a.titleEn.toLowerCase().includes(this.searchQuery.toLowerCase()),

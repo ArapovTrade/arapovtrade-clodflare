@@ -1,0 +1,28 @@
+import { inject } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ArticlesService } from './articles.service';
+
+/** One instance per article. The router activates a new component for each slug. */
+export function injectArticleNavigation() {
+  const router = inject(Router);
+  const articles = inject(ArticlesService).ukrArtickles;
+  const segments = inject(ActivatedRoute).snapshot.pathFromRoot
+    .flatMap(route => route.url.map(segment => segment.path));
+  const [language, , slug] = segments;
+  const library = `/${language ?? 'uk'}/freestudying`;
+  const index = articles.findIndex(article => article.linkUkr === slug);
+
+  // The course, about page and public record sit outside the circular reading list.
+  // From those pages, enter the list at its last or first article respectively.
+  const previous = index > 0 ? articles[index - 1] : articles.at(-1);
+  const next = articles[index + 1] ?? articles[0];
+
+  return {
+    previous: previous ? `${library}/${previous.linkUkr}` : library,
+    next: next ? `${library}/${next.linkUkr}` : library,
+    onGroupChange(event: Event) {
+      const { checked, value } = event.target as HTMLInputElement;
+      return router.navigate([library], { queryParams: { group: checked ? value : null } });
+    },
+  };
+}

@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-twenty-two',
   templateUrl: './home-ru-blog-twenty-two.component.html',
-  styleUrl: './home-ru-blog-twenty-two.component.scss',
+  styleUrl: '../../../../../styles/articles/defi.scss',
 })
 export class HomeRuBlogTwentyTwoComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogTwentyTwoComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -89,17 +88,6 @@ export class HomeRuBlogTwentyTwoComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -189,43 +177,6 @@ export class HomeRuBlogTwentyTwoComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -305,171 +256,12 @@ export class HomeRuBlogTwentyTwoComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/defi.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюты',
           keywords: 'defi, криптовалюты',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое DeFi простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это финансовые сервисы вроде обмена, кредитов и процентного дохода, работающие через смарт-контракты в блокчейне, без банков и посредников. Доступ даёт обычный криптокошелёк, а правила задаёт код.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что можно делать в DeFi?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Обменивать токены через децентрализованные биржи, брать кредиты под залог токенов или давать средства в долг под процент, а также участвовать в пулах ликвидности и стейкинге. У каждой возможности свой риск.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какой главный риск в DeFi?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Уязвимость смарт-контракта. Код публичен, и при наличии ошибки его взламывают, а средства уходят безвозвратно. Добавьте фейковые протоколы и личную ответственность за ключи: потеряли ключ, потеряли деньги.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое непостоянные потери в пуле?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это риск поставщика ликвидности: когда цена одного из активов в пуле резко меняется, механика пула перераспределяет ваши средства не в вашу пользу. В итоге простое удержание токенов могло бы оказаться выгоднее.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/defi#howto',
-      name: 'Как разобраться и применять: DeFi',
-      description:
-        'Пошаговый разбор темы и её практическое применение в торговле',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Что такое DeFi простыми словами',
-          text: 'DeFi — это децентрализованные финансы, то есть финансовые сервисы вроде обмена валют, кредитования и получения процентов, которые работают напрямую через смарт-контракты в блокчейне, без банков и других посредников.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Масштаб DeFi и метрика TVL: что цифры реально значат',
-          text: 'Чтобы оценить размер этого рынка, придумали метрику TVL, общую сумму средств, заблокированных во всех протоколах.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Что можно делать в DeFi: обмен, кредиты, пулы и стейкинг',
-          text: 'Возможностей в DeFi немало, и стоит понимать основные.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Доходность в DeFi: откуда берётся процент и почему он разный',
-          text: 'Раз уж речь зашла о процентах, стоит понять, откуда они вообще берутся.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Риски DeFi: смарт-контракты, взломы и ответственность',
-          text: 'Главный риск DeFi это уязвимость смарт-контракта.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'DeFi',
-          description:
-            'Это децентрализованные финансы, то есть финансовые сервисы вроде обмена валют, кредитования и получения процентов, которые работают напрямую через смарт-контракты в блокчейне, без банков и других посредников.',
         },
       ],
     };

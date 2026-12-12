@@ -1875,8 +1875,8 @@
                     : 'rgba(0, 130, 204, 0.15)',
                 }"
               >
-                <div
-                  (click)="goToPreviousPage()"
+                <a
+                  [routerLink]="navigation.previous" rel="prev"
                   [ngClass]="{
                     previous_page: true,
 
@@ -1911,9 +1911,9 @@
                   <span class="previous_page_text-block">
                     ПРЕДЫДУЩАЯ <span class="page_none_block">СТАТЬЯ</span>
                   </span>
-                </div>
-                <div
-                  (click)="goToNextPage()"
+                </a>
+                <a
+                  [routerLink]="navigation.next" rel="next"
                   [ngClass]="{
                     next_page: true,
 
@@ -1946,7 +1946,7 @@
                       stroke-linejoin="round"
                     />
                   </svg>
-                </div>
+                </a>
               </div>
             </main>
             <div class="free-courses_main-container_side-bar">
@@ -2000,7 +2000,7 @@
                           type="checkbox"
                           [checked]="this.grr.includes(group)"
                           [value]="group"
-                          (change)="onGroupChange($event)"
+                          (change)="navigation.onGroupChange($event)"
                           [class.checked-class]="checkedGroup.includes(group)"
                         />
                         <div class="group-name-with-count">
@@ -2207,7 +2207,7 @@
                       >
                     </div>
                     <div class="author-page_section-three-block_social-links">
-                      <a
+                      <a aria-label="Telegram"
                         href="https://telegram.me/+380506308200"
                         class="section-three-block_social-link"
                       >
@@ -2245,7 +2245,7 @@
                           </svg>
                         </div>
                       </a>
-                      <a
+                      <a aria-label="Viber"
                         href="viber://chat?number=+380506308200"
                         class="section-three-block_social-link"
                       >
@@ -2285,7 +2285,7 @@
                       </a>
 
 
-                      <a
+                      <a aria-label="WhatsApp"
                         href="https://wa.me/+380506308200"
                         class="section-three-block_social-link"
                       >
@@ -2333,7 +2333,7 @@
 
           <div class="img_title_block">
             <!-- <div class="img_title_wrapper">
-              <a href="https://youtube.com/@arapovtrade?si=Eddodrw6MNjwym69"
+              <a aria-label="YouTube" href="https://youtube.com/@arapovtrade?si=Eddodrw6MNjwym69"
                 ><img
                   class="img_title img_youtube"
                   src="assets/img/content/youtube.png"
@@ -2343,7 +2343,7 @@
               >
             </div>
             <div class="img_title_wrapper">
-              <a href="https://www.facebook.com/igor.arapov.75"
+              <a aria-label="Facebook" href="https://www.facebook.com/igor.arapov.75"
                 ><img
                   class="img_title img_facebook"
                   src="assets/img/content/facebook.png"
@@ -2351,7 +2351,7 @@
               ><a href="https://www.facebook.com/igor.arapov.75"> Facebook</a>
             </div>
             <div class="img_title_wrapper">
-              <a
+              <a aria-label="LinkedIn"
                 href="https://www.linkedin.com/in/arapovtrade?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
                 ><img
                   class="img_title img_linkedin"

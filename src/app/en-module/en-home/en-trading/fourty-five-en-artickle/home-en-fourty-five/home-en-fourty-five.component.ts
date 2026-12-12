@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
@@ -13,7 +14,7 @@ import { artickle } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
 
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -23,6 +24,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
   styleUrl: './home-en-fourty-five.component.scss',
 })
 export class HomeEnFourtyFiveComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -47,13 +50,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     this.removeSelectedSchemas();
     this.setCourseSchema();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
 
-    // this.setHowToSchema();
-    // this.setVideoObjectSchema();
-    // this.setGlossarySchema();
-    // this.setEducationalOccupationalProgramSchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -131,14 +128,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
       link: 'https://arapovtrade.com/en/freestudying/freeeducation',
     },
   ];
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-    this.router.navigate(['/en/freestudying'], {
-      queryParams: { group: value },
-    });
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -215,39 +204,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
-  }
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
   }
 
   private removeSelectedSchemas(): void {
@@ -332,127 +288,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
       ],
     });
   }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Арапов Игорь',
-        'I. Arapov',
-        'Игорь Арапов',
-        'І. В. Арапов',
-        'Арапов Ігор',
-        'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/en',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Independent researcher',
-        'trader',
-        'author and founder of ArapovTrade',
-      ], // ← убрал хвостовую запятую в первом элементе
-      description:
-        'Independent researcher, practicing trader, author of books on trading and scientific publications. Specializes in trading psychology and cognitive biases in financial markets.',
-    });
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Can I really learn trading without paying for courses?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Absolutely. This course contains 51+ articles and 78+ video lessons covering everything from basics to advanced Smart Money strategies. It's designed to give you a complete education without any paid upsells.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How long does it take to become a profitable trader?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Theory takes 3-4 weeks of dedicated study. Practice requires 100+ demo trades over 1-2 months. Total time to consistent profitability: approximately 3 months of systematic work. Most people fail because they skip steps or rush to real money too fast.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the 1:3 risk-to-reward ratio and why does it matter?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'It means your potential profit should be at least 3 times your risk. If your stop-loss is 10 pips, your target should be 30+ pips. This math allows you to be profitable even with only 40% winning trades because winners are 3x larger than losers.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who are Smart Money and why should I care?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Smart Money refers to institutional traders — banks, hedge funds, market makers. They have enough capital to move price. They don't guess — they engineer moves to trap retail traders. Understanding their playbook helps you trade with them, not against them.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Why do 90% of traders lose money?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Three main reasons: no trading system (negative expectancy), no risk management (overleveraging), and emotional trading (revenge trades, FOMO). A proven system with strict rules eliminates all three problems.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How much money do I need to start trading?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'For learning: zero — use a demo account. For live trading: depends on your broker and instrument, but the amount matters less than proper risk management. Never risk more than 1-2% per trade, regardless of account size.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is a Priority Change Level?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "It's the price zone where an impulse move started that broke previous highs or lows. This level shows where the dominant side (buyers or sellers) established control. When price returns to this zone, it often presents a high-probability entry point.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I identify a false breakout?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Signs of a false breakout: price pierces a level on high volume but fails to hold, forms a rejection candle (pin bar or engulfing), then reverses back into range and moves in the opposite direction. Smart Money uses these to trap retail traders.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
 // COURSE
 private setCourseSchema(): void {
   this.addJsonLdSchema({
@@ -536,219 +371,5 @@ private setCourseSchema(): void {
     ],
   });
 }
-
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#howto',
-      name: 'Complete Trading Education Roadmap',
-      description:
-        'Step-by-step path from complete beginner to consistent trader.',
-      totalTime: 'P3M',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Destroy the get-rich-quick illusion',
-          text: 'Start with the beginner section. Understand that trading is a skill-based business, not a lottery ticket. Most fail because they expect easy money.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Master chart reading',
-          text: 'Learn technical analysis fundamentals: market phases, support/resistance, trend structure, and priority change levels.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Add volume to your analysis',
-          text: 'Study Wyckoff method and effort-vs-result principle. Volume reveals what price alone cannot — the intentions of big players.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Decode institutional behavior',
-          text: 'Learn Smart Money concepts: false breakouts, liquidity grabs, stop hunts. Understand how institutions engineer price moves.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Build your risk management system',
-          text: 'Master position sizing, stop-loss placement, and the 1:3 rule. This is what keeps you in the game during losing streaks.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 6,
-          name: 'Execute 100+ demo trades',
-          text: 'Practice turns knowledge into skill. Keep a trading journal, analyze mistakes, track your statistics religiously.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 7,
-          name: 'Go live with minimal size',
-          text: 'When demo shows consistent profits, start trading real money with the smallest possible position size. Scale up gradually.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#terms',
-      name: 'Trading Glossary',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Trading',
-          description:
-            'Buying and selling financial instruments to profit from price movements.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Technical Analysis',
-          description:
-            'Forecasting price direction by studying charts, patterns, and price action.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Support Level',
-          description:
-            'Price zone where buying pressure stops a decline and pushes price up.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Resistance Level',
-          description:
-            'Price zone where selling pressure stops a rally and pushes price down.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Smart Money',
-          description:
-            'Institutional traders with enough capital to influence price movement.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'False Breakout',
-          description:
-            'Price move beyond a level that fails to hold and reverses.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Stop-Loss',
-          description:
-            'Protective order that automatically exits a losing trade at a set price.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Take-Profit',
-          description:
-            'Order that automatically locks in profit when price hits target.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Risk Management',
-          description:
-            'System of rules to protect trading capital from excessive losses.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Expectancy',
-          description:
-            'Average profit per trade that determines long-term profitability.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Win Rate',
-          description: 'Percentage of profitable trades in a trading system.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Price Action',
-          description:
-            'Trading method based on raw price movement without indicators.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  VIDEOOBJECT
-  // ============================================================
-  private setVideoObjectSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'VideoObject',
-          '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#video2',
-          name: 'Complete Trading Course for Beginners | From Theory to Your First Trade',
-          description:
-            'A free trading course for those who are just getting started with the market. No unnecessary theory — just the essentials, a trading system, and practice on a demo account. We cover everything from scratch: from the trading terminal to the entry point using the Wyckoff Method.',
-          thumbnailUrl: 'https://i.ytimg.com/vi/tmiHem6NOZs/maxresdefault.jpg',
-          uploadDate: '2026-05-29T00:00:00+02:00',
-          duration: 'PT45M2S',
-          contentUrl: 'https://www.youtube.com/watch?v=tmiHem6NOZs',
-          embedUrl:
-            'https://www.youtube.com/embed/tmiHem6NOZs?si=lMeQKyeWBPviIQPq',
-          author: { '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/en', },
-          publisher: { '@id': 'https://arapovtrade.com/#organization' },
-          isPartOf: {
-            '@type': 'CreativeWorkSeries',
-            name: 'Educational videos of ArapovTrade',
-            sameAs: 'https://www.wikidata.org/wiki/Q141063653',
-          },
-        },
-      ],
-    });
-  }
-
-  // ============================================================
-  //  EducationalOccupationalProgram
-  // ============================================================
-  private setEducationalOccupationalProgramSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOccupationalProgram',
-      '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#program',
-      name: 'Free trading course',
-      description:
-        'A complete trading training program from scratch: from basic concepts to a professional trading system',
-      provider: { '@id': 'https://arapovtrade.com/#person' },
-      timeToComplete: 'P3M',
-      occupationalCategory: 'Trader',
-      programType: 'Online course',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      hasCourse: {
-        '@type': 'Course',
-        '@id': 'https://arapovtrade.com/#free-course',
-        name: 'Training in trading from scratch',
-        description: 'Over 51+ articles and 78+ video tutorials on trading',
-        sameAs: ['https://www.wikidata.org/wiki/Q140750185'],
-        provider: { '@id': 'https://arapovtrade.com/#person' },
-      },
-    });
-  }
 
 }

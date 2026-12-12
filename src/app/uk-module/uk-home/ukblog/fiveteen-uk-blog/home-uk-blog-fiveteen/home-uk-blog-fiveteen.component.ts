@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fiveteen',
   templateUrl: './home-uk-blog-fiveteen.component.html',
-  styleUrl: './home-uk-blog-fiveteen.component.scss',
+  styleUrl: '../../../../../styles/articles/crypto-staking.scss',
 })
 export class HomeUkBlogFiveteenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFiveteenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -88,17 +87,6 @@ export class HomeUkBlogFiveteenComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -187,43 +175,6 @@ export class HomeUkBlogFiveteenComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -303,185 +254,12 @@ export class HomeUkBlogFiveteenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/cryptostaking.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'стейкінг',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке стейкінг криптовалюти простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це блокування монет у мережі на алгоритмі Proof of Stake, за яке мережа платить винагороду. Ви ніби вносите заставу надійності й допомагаєте підтверджувати транзакції, а натомість отримуєте відсоток, зазвичай у тій самій монеті.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Скільки можна заробити на стейкінгу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Дохідність залежить від мережі й постійно змінюється, зазвичай це кілька відсотків річних, у дрібних мереж буває вища. Гарантованою її вважати не можна: що більше учасників, то менший відсоток на кожного.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи безпечний стейкінг?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ні, це не безризиковий депозит. Головні ризики це падіння ціни самої монети, заморозка коштів на період розморозки та штрафи за нечесного валідатора. Банківської страховки тут нема.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що вигідніше: стейкінг чи просто тримати монету?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Залежить від ваших цілей. Стейкінг дає відсоток, але заморожує монети, і швидко вийти при падінні не вийде. З мого досвіду це має сенс лише для активу, який ви й так готові тримати вдовгу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Скільки триває період розморозки і чи можна вивести стейкінг одразу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Залежить від мережі. Гнучкий стейкінг на біржі часто дозволяє вийти швидко, а в багатьох мереж є період розморозки (анбондинг): у Cosmos близько 21 дня, у Polkadot до 28 днів, у Solana пара днів. Весь цей час монети не продати, а винагорода зазвичай не нараховується, тому умови краще перевірити до старту.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/crypto-staking#howto',
-      name: 'Як розібратися й застосувати: стейкінг криптовалют і наскільки це вигідно',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке стейкінг криптовалюти — визначення',
-          text: 'Стейкінг це блокування криптовалюти для підтримки роботи блокчейна в обмін на винагороду.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Як працює стейкінг і скільки можна заробити',
-          text: 'Брати участь можна двома шляхами.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Ризики стейкінгу: що потрібно знати перед початком',
-          text: 'Ось тут, як трейдер, я й загострюю увагу.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Блокування, розморозка (unbonding) і слешинг: ключова механіка',
-          text: 'Блокування це строк, поки монета застейкана; анбондинг це період розморозки при виведенні; слешинг це штраф за порушення валідатора.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Стейкінг',
-          description:
-            'Стейкінг це блокування криптовалюти для підтримки роботи блокчейна в обмін на винагороду.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Анбондинг',
-          description:
-            'Анбондинг (період розморозки) це час після запиту на виведення, коли застейкані монети ще не продати, а винагорода за них зазвичай не нараховується.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Слешинг',
-          description:
-            'Слешинг це списання частини застейканих монет за порушення валідатором правил мережі; при делегуванні штраф зачіпає й делегатора.',
         },
       ],
     };

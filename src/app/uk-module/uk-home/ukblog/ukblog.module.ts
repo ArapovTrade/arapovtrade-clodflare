@@ -6,7 +6,6 @@ import { Routes } from '@angular/router';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { CoverComponent } from './cover/cover.component';
-import { SearchblockComponent } from '../../../searchblock/searchblock.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const routes: Routes = [
@@ -1747,7 +1746,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [UkBlogHomepageComponent, CoverComponent, SearchblockComponent],
+  declarations: [UkBlogHomepageComponent, CoverComponent],
   imports: [
     CommonModule,
     MatExpansionModule,

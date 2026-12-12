@@ -1,3 +1,5 @@
+import { translatedFragment } from '../../../../servises/library-fragments';
+import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { ChangeDetectorRef, Component, Renderer2, RendererFactory2,
    
   Inject,   AfterViewInit, OnDestroy,OnInit } from '@angular/core';
@@ -34,7 +36,7 @@ dropdownOpen = false;
   
 
    
-  constructor( private router: Router,
+  constructor( readonly contactDialog: ContactDialogService, private router: Router,
       private route: ActivatedRoute,
       private lan: LangService,
       private cdr: ChangeDetectorRef,
@@ -83,6 +85,10 @@ if (!isPlatformBrowser(this.platformId)) {
 
   
 }
+
+  languageFragment(lang: string): string | undefined {
+    return translatedFragment(this.route.snapshot.fragment, 'ru', lang);
+  }
 
   languagePath(lang: string): string {
     return this.router.url.split(/[?#]/, 1)[0].replace(/^\/(uk|ru|en)\//, '/' + lang + '/');

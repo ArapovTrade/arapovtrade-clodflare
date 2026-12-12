@@ -7,7 +7,6 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 
 import { MatExpansionModule } from '@angular/material/expansion';
 import { CoverRuComponent } from './cover-ru/cover-ru.component';
-import { SearchblockRuComponent } from '../../../searchblock/searchblock-ru/searchblock-ru.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 const routes: Routes = [
   {
@@ -1752,7 +1751,6 @@ const routes: Routes = [
   declarations: [
     RuBlogHomepageComponent,
     CoverRuComponent,
-    SearchblockRuComponent,
   ],
   imports: [
     CommonModule,

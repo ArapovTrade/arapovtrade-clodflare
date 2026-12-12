@@ -1,3 +1,4 @@
+import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
 import { aboutMetadata } from './servises/about-metadata';
 import { library } from './servises/library-metadata.service';
@@ -11,6 +12,8 @@ import {
   AfterContentChecked,
   OnChanges,
   Inject,
+  Injector,
+  afterNextRender,
   HostListener,
   OnDestroy,
 } from '@angular/core';
@@ -67,6 +70,8 @@ export class AppComponent implements OnInit, OnDestroy {
     private metaTegServ: MetaservService,
     @Inject(DOCUMENT) private document: Document,
     private themeServ: ThemeservService,
+    private readonly contactDialog: ContactDialogService,
+    private readonly injector: Injector,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
   }
@@ -123,8 +128,14 @@ export class AppComponent implements OnInit, OnDestroy {
   registForm!: FormGroup;
   sending = false;
   sendFailed = false;
+  deliveryUnknown = false;
+  readonly helpLabels = ['', 'Потрібна допомога?', 'Нужна помощь?', 'Need help?'];
+  readonly topLabels = ['', 'На початок сторінки', 'В начало страницы', 'Back to top'];
+  private sendingTimeout?: ReturnType<typeof setTimeout>;
+  private requestId = 0;
 
   ngOnInit(): void {
+    this.contactDialog.openRequests.pipe(takeUntil(this.destroy$)).subscribe(() => this.openContact(true));
     this.themeSubscription = this.themeServ.getTheme().subscribe((data) => {
       this.isDark = data;
     });
@@ -549,6 +560,8 @@ export class AppComponent implements OnInit, OnDestroy {
       });
   }
   ngOnDestroy() {
+    clearTimeout(this.sendingTimeout);
+    this.requestId++;
     this.destroy$.next();
     this.destroy$.complete();
     if (this.routerSubscription) {
@@ -570,16 +583,33 @@ export class AppComponent implements OnInit, OnDestroy {
   //popup
   flag: boolean = false;
   flagTrue: boolean = true;
-  popuptoggle() {
-    this.flag = !this.flag;
-    this.flagTrue = !this.flag;
-    this.sendFailed = false;
+  private contactFromMenu = false;
+  openContact(fromMenu = false) {
+    this.contactFromMenu = fromMenu;
+    this.flag = true;
+    this.flagTrue = false;
+    afterNextRender(() => {
+      if (this.flag) this.document.querySelector<HTMLElement>('.popup_close-btn')?.focus({ preventScroll: true });
+    }, { injector: this.injector });
+  }
+
+  @HostListener('document:keydown.escape')
+  closeContactOnEscape() {
+    if (this.flag) this.close();
   }
 
   async onSubmit() {
     if (this.sending || this.registForm.invalid) return;
     const templateParams = this.registForm.value;
+    const id = ++this.requestId;
     this.sending = true;
+    this.deliveryUnknown = false;
+    // EmailJS cannot cancel an in-flight delivery. Never resend automatically.
+    this.sendingTimeout = setTimeout(() => {
+      this.requestId++;
+      this.sending = false;
+      this.deliveryUnknown = true;
+    }, 20000);
     this.sendFailed = false;
     try {
       await emailjs.send(
@@ -588,19 +618,29 @@ export class AppComponent implements OnInit, OnDestroy {
         templateParams,
         'zvCuOnVqiMJMycGQ0',
       );
-      this.close();
+      if (id !== this.requestId) return;
+      this.registForm.reset();
+      if (this.flag) this.close();
     } catch {
-      this.sendFailed = true;
+      if (id === this.requestId) this.sendFailed = true;
     } finally {
-      this.sending = false;
+      if (id === this.requestId) {
+        clearTimeout(this.sendingTimeout);
+        this.sending = false;
+      }
     }
   }
 
   close() {
-    this.registForm.reset();
-    this.sendFailed = false;
     this.flag = false;
     this.flagTrue = true;
+    afterNextRender(() => {
+      if (this.flag) return;
+      const trigger = this.document.querySelector<HTMLElement>(
+        this.contactFromMenu ? '.menu-btn' : '.contact-sign-popup button',
+      );
+      trigger?.focus({ preventScroll: true });
+    }, { injector: this.injector });
   }
 
   private updateHreflangTags() {
@@ -692,7 +732,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
       document.documentElement.scrollHeight - window.innerHeight;
     const scrollPercentage = Math.min(
       100,
-      (this.scrollPosition / maxScroll) * 100,
+      (this.scrollPosition / Math.max(1, maxScroll)) * 100,
     );
     this.updateProgressRing(scrollPercentage);
     this.toggleButtonVisibility();

@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fifty-eight',
   templateUrl: './home-uk-blog-fifty-eight.component.html',
-  styleUrl: './home-uk-blog-fifty-eight.component.scss',
+  styleUrl: '../../../../../styles/articles/ichimoku-cloud.scss',
 })
 export class HomeUkBlogFiftyEightComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -81,17 +80,6 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -180,43 +168,6 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -297,166 +248,13 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/ichimoku1.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords:
             'індикатор ішимоку, хмара ішимоку, як читати ішимоку, перетин тенкан кідзюн, налаштування ішимоку, ішимоку для новачків',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що показує індикатор Ішимоку простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Він видає одразу кілька речей: напрямок тренду, його силу й зони, де ціна зустрічала підтримку чи опір. Ключовий орієнтир тут хмара: над нею ринок схильний до зростання, під нею до зниження.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Які налаштування Ішимоку вважаються стандартними?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Класичні значення це 9, 26 і 52. Прийшли вони з японського шестиденного торгового тижня: 9 це близько півтора тижня, 26 приблизно місяць, 52 приблизно два місяці. Багато хто так і тримає їх за замовчуванням, дехто підганяє під п'ятиденний тиждень.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи підходить Ішимоку новачкові?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Освоєння дається легко, але стартувати новачкові я б із нього не став. Пʼятірка ліній народжує ілюзію глибини, тоді як під ними звичайні середні. Тренд і рівні простіше читати напряму, а до Ішимоку за бажання підійти пізніше.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи можна торгувати лише за хмарою Ішимоку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Як трендовий індикатор на старших таймфреймах хмара тримається непогано. А от єдиним вхідним інструментом вона запізнюється, адже кожна лінія виводиться з уже минулої ціни. Я б підтверджував картину обсягом і реальними рівнями, а не довірявся одній хмарі.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/ichimoku-cloud#howto',
-      name: 'Як розібратися й застосовувати індикатор Ішимоку в трейдингу',
-      description:
-        'Покроковий розбір індикатора та його практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Дізнайтеся, що таке індикатор Ішимоку і з чого він складається',
-          text: 'Ішимоку це індикатор технічного аналізу з пʼяти ліній, який на одному екрані видає напрямок тренду, його силу й зони підтримки та опору.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Читайте хмару Ішимоку для тренду й підтримки',
-          text: 'Хмара Кумо це зафарбована область між лініями Сенкоу А і Сенкоу Б, і це серце всього інструмента.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Читайте сигнали Ішимоку: перетин Тенкан і Кідзюн',
-          text: 'Головний сигнал звуть TK Cross, це перетин швидкої Тенкан і повільної Кідзюн.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Визначте, чи підходить Ішимоку новачкові',
-          text: 'Освоїти Ішимоку реально, зазвичай вистачає пари вечорів, щоб завчити пʼять ліній і правила хмари.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ішимоку',
-          description:
-            'Індикатор технічного аналізу з пʼяти ліній, який на одному екрані видає напрямок тренду, його силу й зони підтримки та опору.',
         },
       ],
     };

@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RuHomeComponent } from './ru-home/ru-home.component';
 import { Routes } from '@angular/router';
 import { RouterModule } from '@angular/router';
-import { RuHomePageComponent } from './ru-home/ru-home-page/ru-home-page.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DisclaimerComponent } from './ru-home/doc/disclaimer/disclaimer.component';
 import { PrivacyPolicyRuComponent } from './ru-home/doc/privacy-policy-ru/privacy-policy-ru.component';
@@ -53,7 +52,6 @@ const routes: Routes = [
 @NgModule({
   declarations: [
     RuHomeComponent,
-    RuHomePageComponent,
     DisclaimerComponent,
     PrivacyPolicyRuComponent,
   ],

@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-seven',
   templateUrl: './home-uk-blog-seven.component.html',
-  styleUrl: './home-uk-blog-seven.component.scss',
+  styleUrl: '../../../../../styles/articles/bitcoin-etf.scss',
 })
 export class HomeUkBlogSevenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogSevenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -85,17 +84,6 @@ export class HomeUkBlogSevenComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -185,43 +173,6 @@ export class HomeUkBlogSevenComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -301,159 +252,12 @@ export class HomeUkBlogSevenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/bitcoinetf.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'bitcoin etf',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке Bitcoin ETF простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це біржовий фонд, паї якого торгуються як акції, а їхня ціна привʼязана до біткоїна. Він дає доступ до BTC через звичайний брокерський рахунок, без купівлі та зберігання самої монети й приватних ключів.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим відрізняється спотовий і фʼючерсний Bitcoin ETF?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Спотовий фонд тримає реальні біткоїни, тому його ціна точно йде за курсом. Фʼючерсний відстежує ціну через похідні контракти й може відходити від реальної вартості активу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Коли схвалили спотові Bitcoin ETF?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Спотові біткоїн-фонди схвалили у США 10 січня 2024 року, торги почалися наступного дня. До цього понад десять років подібні заявки регулятор відхиляв.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як Bitcoin ETF впливає на курс біткоїна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Через попит: під припливи у фонди управителі купують реальні біткоїни, і цей тиск видно на ринку. Але відтоки й рішення регулятора тиснуть ціну вниз, тому ETF це тло попиту, а не гарантія зростання.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/bitcoin-etf#howto',
-      name: 'Як розібратись і застосувати: що таке Bitcoin ETF і як він впливає на ринок криптовалют',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке Bitcoin ETF і як він працює',
-          text: 'Bitcoin ETF — це біржовий інвестиційний фонд, паї якого торгуються на фондовій біржі, а їхня ціна привʼязана до вартості біткоїна.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Спотові Bitcoin ETF: які запустили і в яких обсягах',
-          text: 'Поворот стався 10 січня 2024 року, коли регулятор США схвалив одразу одинадцять заявок на спотові біткоїн-фонди, а торги стартували наступного дня.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Як Bitcoin ETF впливає на курс BTC та інституційний попит',
-          text: 'Головний вплив не в магії, а в попиті.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Bitcoin ETF',
-          description:
-            'Bitcoin ETF — це біржовий інвестиційний фонд, паї якого торгуються на фондовій біржі, а їхня ціна привʼязана до вартості біткоїна.',
         },
       ],
     };

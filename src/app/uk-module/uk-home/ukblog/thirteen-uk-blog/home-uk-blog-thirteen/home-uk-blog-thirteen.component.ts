@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-thirteen',
   templateUrl: './home-uk-blog-thirteen.component.html',
-  styleUrl: './home-uk-blog-thirteen.component.scss',
+  styleUrl: '../../../../../styles/articles/crypto-perpetuals-margin.scss',
 })
 export class HomeUkBlogThirteenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogThirteenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -86,17 +85,6 @@ export class HomeUkBlogThirteenComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -186,43 +174,6 @@ export class HomeUkBlogThirteenComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -304,187 +255,13 @@ export class HomeUkBlogThirteenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/crypto-perpetuals-margin.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords:
             'безстрокові фʼючерси, перпетуал, фандинг, кредитне плече, маржа, ліквідація, криптовалюти',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке безстроковий фʼючерс простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це контракт на ціну активу без дати експірації, який можна тримати скільки завгодно. У звичайного фʼючерса є строк, до якого його ціна сходиться зі спотом, а в безстрокового строку немає, і поряд зі спотом його тримає фандинг. Торгують такі контракти з плечем, тому головний ризик тут не сам інструмент, а розмір плеча.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке фандинг (funding rate)?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Фандинг це періодичні виплати між трейдерами, найчастіше кожні вісім годин. Коли перпетуал торгується дорожче спота, лонги платять шортам, коли дешевше, навпаки. Це не комісія біржі, а розрахунок між самими сторонами, який тримає ціну контракту поряд з ринком.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'За якою ціною настає ліквідація?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Залежить від плеча. Грубо, при плечі x100 вистачає руху близько одного відсотка проти вас, при x50 близько двох, при x20 близько пʼяти. Що вище плече, то ближче рівень ліквідації до ціни входу і то легше вибити позицію звичайною ринковою хитавицею.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим відрізняється ізольована і крос-маржа?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'При ізольованій маржі під ризиком тільки застава конкретної позиції, і ліквідація зачепить лише її. При крос-маржі заставою служить весь баланс рахунку, і одна невдала угода здатна потягти за собою все. Новачку безпечніша ізольована: вона обмежує втрату однією угодою.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Яке плече використовувати новачку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Що менше, то далі рівень ліквідації і то спокійніше переживаються звичайні коливання. Високе плече не підвищує шанс заробити, воно лише присуває ліквідацію впритул до входу. Я тримаю плече низьким і ризик на угоду невеликим, у районі одного-двох відсотків від депозиту, і завжди зі стопом.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id':
-        'https://arapovtrade.com/uk/freestudying/crypto-perpetuals-margin#howto',
-      name: 'Як розібратись і застосувати: безстрокові фʼючерси і маржа в крипті та як не зловити ліквідацію',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Зрозумійте, що таке безстроковий фʼючерс і чому в нього немає строку',
-          text: 'Безстроковий фʼючерс — це похідний контракт на актив без дати експірації, який трейдер може утримувати необмежений час.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Розберіться, як фандинг тримає ціну перпетуала поряд зі спотом',
-          text: 'Фандинг — це періодичні виплати між сторонами угоди, які біржа розраховує кілька разів на день, найчастіше кожні вісім годин, а на частині бірж і частіше.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Зрозумійте, як маржа і плече множать і прибуток, і збиток',
-          text: 'Маржинальна торгівля це угоди на позикові кошти біржі, де ваші власні гроші служать заставою, її й називають маржею.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Навчіться рахувати ліквідацію і тримати її на відстані',
-          text: 'Ліквідація — це примусове закриття позиції біржею, коли застави перестає вистачати для підтримання відкритої угоди з плечем.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Безстроковий фʼючерс',
-          description:
-            'Безстроковий фʼючерс — це похідний контракт на актив без дати експірації, який трейдер може утримувати необмежений час.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Фандинг',
-          description:
-            'Фандинг — це періодичні виплати між сторонами угоди, які біржа розраховує кілька разів на день, найчастіше кожні вісім годин.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ліквідація',
-          description:
-            'Ліквідація — це примусове закриття позиції біржею, коли застави перестає вистачати для підтримання відкритої угоди з плечем.',
         },
       ],
     };

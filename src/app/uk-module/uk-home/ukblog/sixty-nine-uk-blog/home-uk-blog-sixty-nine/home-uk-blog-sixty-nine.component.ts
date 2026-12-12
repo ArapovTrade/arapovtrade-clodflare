@@ -1,16 +1,16 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
   ChangeDetectorRef,
   Inject,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';import { ActivatedRoute } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -20,6 +20,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
   styleUrl: './home-uk-blog-sixty-nine.component.scss',
 })
 export class HomeUkBlogSixtyNineComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -27,7 +29,6 @@ export class HomeUkBlogSixtyNineComponent {
     private router: Router,
     private themeService: ThemeservService,
     private artickleServ: ArticlesService,   private route: ActivatedRoute,
-    private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
@@ -41,11 +42,6 @@ export class HomeUkBlogSixtyNineComponent {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -120,17 +116,6 @@ export class HomeUkBlogSixtyNineComponent {
     },
      
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -219,43 +204,6 @@ export class HomeUkBlogSixtyNineComponent {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -289,251 +237,5 @@ export class HomeUkBlogSixtyNineComponent {
         /* ignore invalid */
       }
     });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
-
-  // ============================================================
-  //  ARTICLE
-  // ============================================================
-  private setArticleSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: "Аналіз обсягів: акції vs ф'ючерси",
-          description:
-            "Порівняння об'ємного аналізу на фондовому та ф'ючерсному ринках: дані, методи та стратегії",
-          image:
-            'https://arapovtrade.com/assets/img/content/volumeandfuturesmarket1.png',
-          author: {
-            '@id': 'https://arapovtrade.com/uk#person',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'ArapovTrade',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-            },
-          },
-          datePublished: '2025-04-15T00:00:00Z',
-          dateModified: '2026-04-15T00:00:00Z',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/uk#person',
-      name: 'Ігор Арапов',
-      alternateName: [
-        'Igor Arapov',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Игорь Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/uk',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade'
-      ],
-       jobTitle: ['Незалежний дослідник', 'трейдер', 'автор і засновник ArapovTrade'],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: "Чим відрізняється обсяг на фондовому ринку від ф'ючерсного?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "На фондовому ринку частина угод проходить через темні пули і невидима. На ф'ючерсному всі угоди централізовані, плюс доступний Open Interest.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке Open Interest?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Open Interest — кількість відкритих ф'ючерсних контрактів. Зростання OI при зростанні ціни підтверджує тренд.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: "Чому на акціях об'ємний аналіз менш точний?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Значна частина обсягу проходить через Dark Pools. HFT-алгоритми створюють шум. Акції торгуються на кількох біржах.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Які інструменти потрібні для аналізу обсягів?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Volume Profile, Footprint Charts, Delta Volume та DOM — основний набір для аналізу ліквідності.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як обсяг допомагає фільтрувати хибні пробої?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Справжній пробій супроводжується сплеском обсягу. Хибний відбувається на низькому обсязі.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: 'Як аналізувати обсяги на різних ринках',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Визначте тип ринку',
-          text: "Фондовий чи ф'ючерсний ринок мають різну структуру даних.",
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Вивчіть доступні дані',
-          text: "На акціях: Trade Volume, VWAP. На ф'ючерсах: Volume, Open Interest, Delta.",
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Визначте зони ліквідності',
-          text: 'Volume Profile показує рівні з максимальним обсягом торгів.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Аналізуйте баланс сил',
-          text: 'Delta Volume показує домінування покупців чи продавців.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Підтверджуйте сигнали обсягом',
-          text: 'Пробій або розворот повинен супроводжуватися зміною обсягу.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: "Терміни об'ємного аналізу",
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Volume Profile',
-          description: 'Горизонтальний розподіл обсягів за ціновими рівнями',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Open Interest',
-          description: "Кількість відкритих ф'ючерсних контрактів",
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Delta Volume',
-          description: 'Різниця між обсягом покупок та продажів',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Footprint Chart',
-          description: 'Графік розподілу обсягів всередині кожної свічки',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'POC',
-          description:
-            'Point of Control — ціновий рівень з максимальним обсягом',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Dark Pool',
-          description: 'Позабіржова площадка для великих угод',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'DOM',
-          description: 'Depth of Market — біржовий стакан',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'VWAP',
-          description: 'Середньозважена за обсягом ціна',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Tick Volume',
-          description: 'Кількість змін ціни за період',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Cumulative Delta',
-          description: 'Накопичена дельта обсягів',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

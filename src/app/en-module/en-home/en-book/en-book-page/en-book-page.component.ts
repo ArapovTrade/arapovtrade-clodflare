@@ -17,7 +17,7 @@ import { DOCUMENT } from '@angular/common';
 @Component({
   selector: 'app-en-book-page',
   templateUrl: './en-book-page.component.html',
-  styleUrl: './en-book-page.component.scss',
+  styleUrl: '../../../../styles/books.scss',
 })
 export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
@@ -48,7 +48,6 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.addWebSiteSchema();
     this.addBookSchema();
-    // this.addPersonSchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -131,44 +130,6 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
         // Игнорируем некорректные JSON (например, из других источников)
       }
     });
-  }
-
-  private addPersonSchema() {
-    const exists = Array.from(
-      this.document.querySelectorAll('script[type="application/ld+json"]'),
-    ).some((script) => {
-      try {
-        const json = JSON.parse(script.textContent || '{}');
-        return (
-          json['@type'] === 'Person' &&
-          json['@id'] === 'https://arapovtrade.com/#person'
-        );
-      } catch {
-        return false;
-      }
-    });
-
-    // Если уже существует — выходим
-    if (exists) return;
-
-    // Создаем новый JSON-LD
-    const script = this.document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      url: 'https://arapovtrade.com/en',
-      jobTitle: 'Independent trader and researcher',
-      sameAs: [
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-      ],
-    });
-
-    this.document.head.appendChild(script);
   }
 
   private addWebSiteSchema() {

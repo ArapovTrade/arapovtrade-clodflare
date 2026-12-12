@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fourty-six',
   templateUrl: './home-uk-blog-fourty-six.component.html',
-  styleUrl: './home-uk-blog-fourty-six.component.scss',
+  styleUrl: '../../../../../styles/articles/moving-averages.scss',
 })
 export class HomeUkBlogFourtySixComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -84,17 +83,6 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -184,43 +172,6 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -301,8 +252,8 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/movingaverages.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords:
@@ -312,160 +263,6 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
       ],
     };
 
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке ковзна середня простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це лінія, яка усереднює ціну за обрану кількість свічок і згладжує ринковий шум, показуючи загальний напрямок тренду. З кожною новою свічкою вікно розрахунку зсувається, і середнє перераховується наново.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Яка різниця між SMA та EMA?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'SMA усереднює ціни порівну й дає найгладкішу, але повільну лінію. EMA надає більшу вагу свіжим цінам, тому реагує швидше. SMA зручніша для довгострокового тренду, EMA для коротких таймфреймів, але обидві запізнюються.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому ковзні середні погано працюють для активної торгівлі?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Через запізнення: лінія будується за минулими цінами й повідомляє про розворот уже після того, як він стався. А у флеті ціна постійно перетинає середню, породжуючи безліч хибних сигналів.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи надійні золотий хрест і хрест смерті?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це популярні сигнали перетину ковзних, але вони сильно запізнюються. На історії виглядають переконливо, а в реальному часі дають вхід уже після значної частини руху, тому покладатися на них поодинці не варто.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Де ковзні середні справді корисні?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'На довгих горизонтах. Двохсотденна SMA працює як грубий фільтр глобального тренду: ціна вище неї це бичачий режим, нижче ведмежий. Це допомагає відбирати акції в довгостроковий портфель, але не годиться як сигнал для входу в угоду.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/moving-averages#howto',
-      name: 'Як розібратися й застосовувати ковзні середні в трейдингу',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Дізнайтеся, що таке ковзна середня',
-          text: 'Ковзна середня це технічний індикатор, який усереднює ціну за обрану кількість періодів і згладжує коливання, допомагаючи побачити напрямок тренду.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Зрозумійте, чому ковзні середні не годяться для внутрішньоденної торгівлі',
-          text: 'Причина в ковзних середніх одна й фундаментальна: запізнення.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Побачте, де ковзні середні корисні: відбір акцій у довгостроковий портфель',
-          text: 'Було б нечесно сказати, що ковзні середні взагалі марні.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ковзна середня',
-          description:
-            'Технічний індикатор, який усереднює ціну за обрану кількість періодів і згладжує коливання, допомагаючи побачити напрямок тренду.',
-        },
-      ],
-    };
     this.addJsonLdSchema(data);
   }
 }

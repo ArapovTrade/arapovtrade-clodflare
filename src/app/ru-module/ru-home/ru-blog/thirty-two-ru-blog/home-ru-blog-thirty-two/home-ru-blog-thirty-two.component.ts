@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-thirty-two',
   templateUrl: './home-ru-blog-thirty-two.component.html',
-  styleUrl: './home-ru-blog-thirty-two.component.scss',
+  styleUrl: '../../../../../styles/articles/how-exchange-works.scss',
 })
 export class HomeRuBlogThirtyTwoComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogThirtyTwoComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -87,17 +86,6 @@ export class HomeRuBlogThirtyTwoComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -187,43 +175,6 @@ export class HomeRuBlogThirtyTwoComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -304,236 +255,13 @@ export class HomeRuBlogThirtyTwoComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/how-exchange-works.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Биржа',
           keywords:
             'биржа, брокер, биржевой стакан, клиринг, формирование цены, акция, торговые сессии',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Чем биржа отличается от брокера?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Биржа это сама торговая площадка, где сводятся сделки и формируется цена. Брокер это посредник, через которого частный трейдер получает к ней доступ. То есть торгуете вы на бирже, но через брокера.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Как формируется цена на бирже?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Цену определяет баланс спроса и предложения. Когда покупатели активнее, цена растёт, когда давят продавцы, падает. Текущая цена это цена последней сделки, в которой сошлись покупатель и продавец, а не назначенное кем-то число.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое биржевой стакан?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это таблица всех текущих заявок на покупку и продажу, карта спроса и предложения в реальном времени. Лимитные ордера стоят в стакане и ждут контрагента, а рыночные исполняются сразу и двигают цену, проедая ликвидность.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Зачем нужна клиринговая палата?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Она встаёт между покупателем и продавцом и гарантирует исполнение сделки, снимая риск, что вторая сторона не расплатится. Благодаря клирингу на регулируемой бирже виден честный объём, а сделки сводятся прозрачно.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое акция простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это ценная бумага, дающая владельцу долю в компании. Купив акцию, вы становитесь совладельцем бизнеса и получаете право на часть его прибыли и, как правило, право голоса на собрании акционеров.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'В какое время лучше торговать?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Самое ликвидное время это пересечение европейской и американской сессий, ближе к середине дня по Европе. Тогда в рынке максимум участников. В моменты выхода важных новостей входить новичку рискованно из-за хаотичных движений.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/how-exchange-works#howto',
-      name: 'Как разобраться в устройстве биржи',
-      description:
-        'Пошаговый разбор того, как устроен биржевой рынок и как это применять в торговле',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Различайте биржу и брокера',
-          text: 'Биржа это централизованная площадка, где сводятся сделки, а брокер это посредник, через которого частный трейдер получает к ней доступ.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Знайте участников: крупный капитал и толпа',
-          text: 'На бирже сходятся крупный капитал (банки и фонды) и розничная толпа, а доступ и ликвидность обеспечивают брокер, маркетмейкер и клиринговая палата; задача в том, чтобы по объёму видеть сторону крупного капитала.',
-          position: 2,
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Поймите, что такое акция',
-          text: 'Акция это базовый инструмент рынка, доля в компании, цену которой в моменте двигают спрос и предложение, а не качество бизнеса.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Разберитесь, какие активы торгуются и где',
-          text: 'Через биржу торгуют акции, облигации, фьючерсы, сырьё и валюту при одном устройстве рынка, поэтому начинайте с одного инструмента; часть рынка внебиржевая, как Форекс, где единого честного объёма нет.',
-          position: 4,
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Разберитесь, как рождается цена',
-          text: 'Биржевая цена это цена последней сделки, рождённая балансом спроса и предложения, а не назначенная сверху.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 6,
-          name: 'Читайте стакан и виды ордеров',
-          text: 'Биржевой стакан это карта спроса и предложения, где лимитные ордера ждут, а рыночные двигают цену, проедая ликвидность.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 7,
-          name: 'Поймите роль клиринга и объёма',
-          text: 'Клиринговая палата гарантирует расчёты, поэтому данным по объёму с регулируемой биржи можно доверять, и на этом строится объёмный анализ.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 8,
-          name: 'Выбирайте время для торговли',
-          text: 'Рынок живёт неравномерно в течение суток, и самое ликвидное окно это пересечение европейской и американской сессий.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Биржа',
-          description:
-            'Централизованная торговая площадка, где по единым правилам встречаются покупатели и продавцы, а цена формируется открыто через аукцион заявок в стакане.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Акция',
-          description:
-            'Ценная бумага, которая закрепляет за владельцем долю в компании и право на часть её прибыли и имущества.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Биржевая цена',
-          description:
-            'Цена последней сделки, в которой сошлись покупатель и продавец; она рождается из баланса спроса и предложения, а не назначается сверху.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Клиринговая палата',
-          description:
-            'Посредник, который встаёт между покупателем и продавцом и гарантирует, что обе стороны исполнят обязательства по сделке.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'институциональные инвесторы',
-          description:
-            'Крупный профессиональный участник рынка, такой как банк или фонд, с большим капиталом, аналитикой и дисциплиной; в отличие от розничной толпы способен заметно влиять на цену.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Внебиржевой рынок',
-          description:
-            'Сделки напрямую между участниками без единой централизованной площадки и общего стакана; пример это валютный рынок Форекс, где единого честного объёма по всему рынку нет.',
         },
       ],
     };

@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-en-blog-fourty-five',
   templateUrl: './home-en-blog-fourty-five.component.html',
-  styleUrl: './home-en-blog-fourty-five.component.scss',
+  styleUrl: '../../../../../styles/articles/rsi-indicator.scss',
 })
 export class HomeEnBlogFourtyFiveComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeEnBlogFourtyFiveComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -82,14 +81,6 @@ export class HomeEnBlogFourtyFiveComponent implements OnInit {
       link: 'https://arapovtrade.com/en/freestudying/freeeducation',
     },
   ];
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-    this.router.navigate(['/en/freestudying'], {
-      queryParams: { group: value },
-    });
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -166,39 +157,6 @@ export class HomeEnBlogFourtyFiveComponent implements OnInit {
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
-  }
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
   }
 
   private removeSelectedSchemas(): void {
@@ -281,199 +239,12 @@ export class HomeEnBlogFourtyFiveComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/rsiindex1.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Technical analysis',
           keywords: 'rsi (relative strength index)',
           inLanguage: 'en',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Independent researcher',
-        'Trader',
-        'Author and founder of ArapovTrade',
-      ],
-      description:
-        'Independent researcher, practising trader, author of trading books and scientific publications. Specialises in trading psychology and cognitive biases in financial markets.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What does the RSI indicator show in simple terms?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'With a number from 0 to 100 it shows who is pushing harder on the market right now, buyers or sellers. The higher the value, the more aggressively buying ran over the last stretch; the lower it is, the harder sellers leaned on price.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What do overbought and oversold mean on the RSI?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'A value above 70 is called overbought, below 30 oversold. It does not command a trade. In a strong trend RSI hangs in the extreme zone for a long while, so trading against the trend by it is risky.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Does overbought mean it is time to sell?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No, and this is the costliest beginner mistake. Overbought only means upward momentum is stretched, not that a reversal is due. In a strong uptrend RSI can hold above 70 for weeks while price keeps climbing, so shorting purely because of an extreme reading is a fast way to lose money against the trend.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What RSI period is best to set?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The standard is 14, recommended by the author himself. A shorter period spawns more signals and noise, a longer one smooths the picture out. A beginner is calmer starting with the default 14 and not chasing a magic setting.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How should you use RSI in a trend versus a range?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "In a range the 70 and 30 extremes make sense for a mean-reversion read, ideally only where they line up with a level. In a trend the extremes mislead, so the 50 line is the honest tool: while RSI holds above 50 buyers control the tape and you look for continuation, below 50 it is the sellers' side. The actual entry still comes from a level and volume.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can you spot a reversal from RSI divergence?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Divergence hints at a fading move, but as a sole signal it is unreliable and can drag on for a long time. In my experience it is worth taking only in tandem with a level and volume.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/en/freestudying/rsi-indicator#howto',
-      name: 'How to understand and apply: the RSI indicator, overbought and oversold',
-      description:
-        'A step-by-step breakdown of the topic and its practical use in trading',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'What the RSI (Relative Strength Index) is',
-          text: 'RSI is an oscillator that compares the average rise and the average fall of price over a chosen period and converts them into a number from 0 to 100.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'RSI signals: overbought above 70 and oversold below 30',
-          text: 'The classic reading goes like this: above 70 the asset is overbought and supposedly time to sell, below 30 oversold and time to buy.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'RSI divergence: how to use it to spot a reversal',
-          text: 'Divergence is a disagreement between price and the indicator.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'RSI limitations: why the indicator gives false signals',
-          text: 'The root of all the false signals is one.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'How to actually use RSI: settings, the 50-line, and combinations',
-          text: 'Start at 14, widen the bands in strong trends, mean-revert from extremes only in a range, and lean on the 50 line for trend continuation.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 6,
-          name: 'My experience',
-          text: 'By my observations, RSI does the most harm to beginners, since it looks like a ready answer, which it is not at all.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Glossary of terms used in the article',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'RSI (Relative Strength Index)',
-          description:
-            'An oscillator that compares the average rise and the average fall of price over a chosen period and converts them into a number from 0 to 100.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'divergence',
-          description:
-            'A divergence is a disagreement between price and the RSI: price sets a new extreme while the indicator does not, which hints that the current move is losing momentum.',
         },
       ],
     };

@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-en-blog-ten',
   templateUrl: './home-en-blog-ten.component.html',
-  styleUrl: './home-en-blog-ten.component.scss',
+  styleUrl: '../../../../../styles/articles/crypto-arbitrage.scss',
 })
 export class HomeEnBlogTenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeEnBlogTenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -80,14 +79,6 @@ export class HomeEnBlogTenComponent implements OnInit {
       link: 'https://arapovtrade.com/en/freestudying/freeeducation',
     },
   ];
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-    this.router.navigate(['/en/freestudying'], {
-      queryParams: { group: value },
-    });
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -164,39 +155,6 @@ export class HomeEnBlogTenComponent implements OnInit {
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
-  }
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
   }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
@@ -278,173 +236,12 @@ export class HomeEnBlogTenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/cryptoarbitrage.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Cryptocurrency',
           keywords: 'crypto arbitrage',
           inLanguage: 'en',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Independent researcher',
-        'Trader',
-        'Author and founder of ArapovTrade',
-      ],
-      description:
-        'Independent researcher, practising trader, author of trading books and scientific publications. Specialises in trading psychology and cognitive biases in financial markets.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is crypto arbitrage in simple terms?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'It is profit from the price gap of one coin across venues: take it where it is cheaper and give it where it is dearer. The gap is born from exchanges being out of sync and lasts a fraction of a second, then quotes converge again.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What types of crypto arbitrage are there?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Mainly two. Inter-exchange: the coin is taken on one exchange and given on another. Triangular: within a single exchange you play on the desync of a triple of pairs. Inter-exchange always drags on time and the fee for moving between venues.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is crypto arbitrage profitable for a retail trader?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'In my view, no. The gap is taken in a fraction of a second by the high-frequency algorithms of large firms, and the rest is eaten from a private trader by fees, taxes, and the coin transfer. Over the distance the result is more often negative.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Is crypto arbitrage really risk-free?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The risk-free label here is deceptive. There is no getting rid of fees, stuck transfers, and failures, and under the mask of arbitrage beginners are often handed a scam with a promise of guaranteed income. A reason to be wary.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What other types of crypto arbitrage exist?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Beyond inter-exchange and triangular, the common ones are statistical arbitrage (an algorithm betting on prices reverting to their average), funding-rate arbitrage (a delta-neutral position on perpetual futures that collects the funding payment), and DEX arbitrage (price gaps between decentralized exchanges). Each leans even harder on capital, code and speed.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/en/freestudying/crypto-arbitrage#howto',
-      name: "How to understand and apply: what crypto arbitrage is and why it doesn't work for beginners",
-      description:
-        'A step-by-step breakdown of the topic and its practical use in trading',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'What is crypto arbitrage?',
-          text: 'Crypto arbitrage is extracting profit from the gap in the price of one and the same coin on different venues in the very same second.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Types of crypto arbitrage: inter-exchange and triangular',
-          text: 'There are several forms, but a beginner only needs a couple.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Other types of crypto arbitrage: statistical, funding-rate and DEX',
-          text: 'Beyond inter-exchange and triangular there are statistical, funding-rate and DEX arbitrage, each leaning even harder on algorithms, capital and infrastructure.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: "Why crypto arbitrage doesn't work for retail traders: speed and fees",
-          text: 'The core of it is simple: arbitrage is not about reading the market, it is about speed and hardware.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Glossary of article terms',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Crypto arbitrage',
-          description:
-            'Crypto arbitrage is extracting profit from the gap in the price of one and the same coin on different venues in the very same second.',
         },
       ],
     };

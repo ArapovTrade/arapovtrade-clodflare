@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-privacy-policy-ua',
   templateUrl: './privacy-policy-ua.component.html',
-  styleUrl: './privacy-policy-ua.component.scss'
+  styleUrl: '../../../../styles/privacy-policy.scss'
 })
 export class PrivacyPolicyUaComponent {
 constructor(private meta: Meta,

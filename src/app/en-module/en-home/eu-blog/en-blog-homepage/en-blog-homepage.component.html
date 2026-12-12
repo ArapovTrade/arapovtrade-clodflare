@@ -35,11 +35,8 @@
           }"
         >
           <a
-            href="/en/freestudying/freeeducation"
-            (click)="
-              $event.preventDefault();
-              navigateTo('en/freestudying/freeeducation')
-            "
+            routerLink="/en/freestudying/freeeducation"
+            (click)="menuOpen = false"
             ><span
               class="author-page_main-block_btn-text"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
@@ -57,8 +54,8 @@
         >
           <span class="text-p"
             ><a
-              href="/en/books"
-              (click)="$event.preventDefault(); navigateTo('en/books')"
+              routerLink="/en/books"
+              (click)="menuOpen = false"
               >Trading books</a
             >
           </span>
@@ -81,7 +78,7 @@
                 'links-light': !isDark,
               }"
             >
-              <a rel="me nofollow" href="https://www.facebook.com/ArapovTrade/">
+              <a aria-label="Facebook" rel="me nofollow" href="https://www.facebook.com/ArapovTrade/">
                 <svg
                   width="24"
                   height="24"
@@ -104,7 +101,7 @@
                 'links-light': !isDark,
               }"
             >
-              <a rel="me nofollow"
+              <a aria-label="LinkedIn" rel="me nofollow"
                 href="https://www.linkedin.com/in/arapovtrade/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
               >
                 <svg
@@ -129,7 +126,7 @@
                 'links-light': !isDark,
               }"
             >
-              <a rel="me nofollow" href="https://ru.tradingview.com/u/Igor_Arapov/">
+              <a aria-label="TradingView" rel="me nofollow" href="https://ru.tradingview.com/u/Igor_Arapov/">
                 <svg
                   width="24"
                   height="24"
@@ -153,7 +150,7 @@
                 'links-light-special': !isDark,
               }"
             >
-              <a rel="me nofollow" href="https://www.youtube.com/@ArapovTrade">
+              <a aria-label="YouTube" rel="me nofollow" href="https://www.youtube.com/@ArapovTrade">
                 <svg
                   width="24"
                   height="24"
@@ -185,7 +182,7 @@
                 'links-light-special': !isDark,
               }"
             >
-              <a rel="nofollow"  href="https://telegram.me/+380506308200">
+              <a aria-label="Telegram" rel="nofollow"  href="https://telegram.me/+380506308200">
                 <svg
                   width="24"
                   height="24"
@@ -212,7 +209,7 @@
                 'links-light': !isDark,
               }"
             >
-              <a  rel="me nofollow" href="https://www.instagram.com/arapovtrade/">
+              <a aria-label="Instagram"  rel="me nofollow" href="https://www.instagram.com/arapovtrade/">
                 <svg
                   width="24"
                   height="24"
@@ -309,7 +306,7 @@
    >
      <span
        [ngStyle]="{
-         color: isDark ? '#fdff8b' : '#0074e6',
+         color: isDark ? '#fdff8b' : '#005eac',
        }"
        class="linkrefinto"
        >The library</span
@@ -320,7 +317,7 @@
 
      <span
        [ngStyle]="{
-         color: isDark ? '#fdff8b' : '#0074e6',
+         color: isDark ? '#fdff8b' : '#005eac',
        }"
        class="linkrefinto"
      >
@@ -363,7 +360,7 @@
       />
     </div>
 
-    <div (click)="$event.stopPropagation()">
+    <div (click)="$event.stopPropagation()" (focusout)="onSearchFocusOut($event)" (keydown.escape)="dismissSearch($event)">
       <!-- Инпут с лупой -->
       <div
         [ngClass]="{
@@ -377,7 +374,7 @@
           type="text"
           placeholder="Enter query"
           (focus)="onFocus()"
-          (blur)="onBlur()"
+          (click)="isFocused = true"
           [(ngModel)]="searchQuery"
           (input)="onSearchChange()"
         />
@@ -397,7 +394,7 @@
         [ngClass]="{
           'search-results': true,
         }"
-        *ngIf="isFocused && displayedArticles.length > 0"
+        *ngIf="isFocused"
         [ngStyle]="{
           background: isDark ? '#1A1A1A' : '#ffffff',
           border: isDark
@@ -408,6 +405,7 @@
             : '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(0, 130, 204, 0.5)',
         }"
       >
+        <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="isDark ? '#fff' : '#0C263A'">No results found</div>
         <div
           *ngFor="let article of displayedArticles"
           class="search-result-item"
@@ -490,13 +488,6 @@
       </div>
 
       <!-- Блок с результатами -->
-      <div
-        class="search-results"
-        *ngIf="isFocused && displayedArticles.length > 0"
-        [ngStyle]="{
-          background: isDark ? '#1A1A1A' : '#ffffff',
-        }"
-      ></div>
     </div>
     <!-- Список групп -->
     <div
@@ -579,7 +570,7 @@
               [ngStyle]="{
                 background: isDark
                   ? 'rgba(255, 205, 41, 1)'
-                  : 'rgba(0, 130, 204, 1)',
+                  : '#006399',
                 color: isDark ? '#0C263A' : '#ffffff',
               }"
             >
@@ -684,7 +675,7 @@
             />
           </div>
 
-          <div (click)="$event.stopPropagation()">
+          <div (click)="$event.stopPropagation()" (focusout)="onSearchFocusOut($event)" (keydown.escape)="dismissSearch($event)">
             <!-- Инпут с лупой -->
             <div
               [ngClass]="{
@@ -698,7 +689,7 @@
                 type="text"
                 placeholder="Enter query"
                 (focus)="onFocus()"
-                (blur)="onBlur()"
+                (click)="isFocused = true"
                 [(ngModel)]="searchQuery"
                 (input)="onSearchChange()"
               />
@@ -721,11 +712,12 @@
                 'shadow-box-dark': isDark,
                 'shadow-box-light': !isDark,
               }"
-              *ngIf="isFocused && displayedArticles.length > 0"
+              *ngIf="isFocused"
               [ngStyle]="{
                 background: isDark ? '#1A1A1A' : '#ffffff',
               }"
             >
+              <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="isDark ? '#fff' : '#0C263A'">No results found</div>
               <div
                 *ngFor="let article of displayedArticles"
                 class="search-result-item"
@@ -962,7 +954,7 @@
           </div>
 
           <div class="author-page_section-three-block_social-links">
-            <a rel="nofollow"
+            <a aria-label="Telegram" rel="nofollow"
               href="https://telegram.me/+380506308200"
               class="section-three-block_social-link"
             >
@@ -1000,7 +992,7 @@
                 </svg>
               </div>
             </a>
-            <a rel="nofollow"
+            <a aria-label="Viber" rel="nofollow"
               href="viber://chat?number=+380506308200"
               class="section-three-block_social-link"
             >
@@ -1039,7 +1031,7 @@
               </div>
             </a>
 
-            <a rel="nofollow"
+            <a aria-label="WhatsApp" rel="nofollow"
               href="https://wa.me/+380506308200"
               class="section-three-block_social-link"
             >

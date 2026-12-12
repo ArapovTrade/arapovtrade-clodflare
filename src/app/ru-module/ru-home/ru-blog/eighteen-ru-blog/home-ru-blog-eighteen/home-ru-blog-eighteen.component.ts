@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-eighteen',
   templateUrl: './home-ru-blog-eighteen.component.html',
-  styleUrl: './home-ru-blog-eighteen.component.scss',
+  styleUrl: '../../../../../styles/articles/stablecoins-tether.scss',
 })
 export class HomeRuBlogEighteenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogEighteenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -85,17 +84,6 @@ export class HomeRuBlogEighteenComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -185,43 +173,6 @@ export class HomeRuBlogEighteenComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -302,180 +253,13 @@ export class HomeRuBlogEighteenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/stablecoins.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюты',
           keywords:
             'стейблкоин, USDT, Tether, USDC, DAI, привязка к доллару, депег',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое стейблкоин простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это криптомонета, которую намеренно держат у стабильной отметки, обычно у доллара в пропорции один к одному. Нужна она, чтобы хранить и гонять стоимость внутри крипты без биткоиновых качелей, а трейдеру служит и кошельком для пауз, и парой для расчётов.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чем USDT отличается от USDC и DAI?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'USDT крупнее и ликвиднее всех и держится на резервах своего эмитента. USDC выпускает Circle, он тоже долларовый, но берёт открытостью отчётов и ежемесячным аудитом. DAI стоит особняком: он децентрализован и опирается не на доллары в банке, а на криптозалог в смарт-контрактах.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чем обеспечен USDT и безопасен ли он?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За ним стоят живые активы эмитента, и больше восьмидесяти процентов из них это короткие гособлигации США, а оставшееся золото, биткоин и прочее. Но Tether публикует не полный аудит, а заверение, прямой выкуп доступен только крупным клиентам, страховки как у вклада нет, поэтому разумно держать в USDT лишь ту долю, расстаться с которой не страшно.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Может ли обеспеченный стейблкоин потерять привязку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Да. В марте 2023 года USDC просел примерно до 0,87 доллара, когда часть его резервов застряла в рухнувшем банке SVB, а выкуп на выходные встал. Привязку вернули за пару дней, но это показало: даже полностью обеспеченная монета зависит от банковских каналов и не является безрисковой.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что случилось с UST и Terra в 2022 году?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Весной 2022 года алгоритмический UST сорвался с доллара. Держатели разом побежали к выходу, раскрутилась петля: токен сжигали, связанная LUNA пухла в объёме, и за несколько суток обе монеты осели почти в ноль. Это хрестоматийный провал алгоритмической схемы.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/stablecoins-tether#howto',
-      name: 'Как разобраться в стейблкоинах и Tether',
-      description:
-        'Пошаговый разбор: что держит привязку, чем отличаются виды стейблкоинов, чем обеспечен USDT и в чём его риски',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Поймите, что держит привязку стейблкоина к доллару',
-          text: 'Стейблкоин — это криптовалюта, чья цена привязана к стабильному активу, чаще всего к доллару США по курсу один к одному.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Сравните USDT, USDC и DAI',
-          text: 'Разберём тройку, которую трейдер встречает чаще всего, потому что именно в них он держит кэш и считает сделки.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Разберитесь, чем обеспечен Tether в 2026 году',
-          text: 'USDT — это стейблкоин компании Tether с привязкой к доллару один к одному, выпущенный ещё в 2014 году и со временем ставший крупнейшим в мире.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Учитывайте риск депега и держите осознанную долю',
-          text: 'Слово стабильный усыпляет бдительность, а зря, и лучший урок тут дал крах TerraUSD в мае 2022 года.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Стейблкоин',
-          description:
-            'Это криптовалюта, чья цена привязана к стабильному активу, чаще всего к доллару США по курсу один к одному; задача такой монеты не скакать, как биткоин, а спокойно стоять около доллара.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'USDT',
-          description:
-            'Это стейблкоин компании Tether с привязкой к доллару один к одному, выпущенный в 2014 году и ставший крупнейшим стейблкоином в мире.',
         },
       ],
     };

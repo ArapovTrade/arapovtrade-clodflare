@@ -2825,7 +2825,6 @@ button {
   margin: 0 auto;
   background-color: #141500;
   overflow: hidden; 
-  transition: background-color 1.5s ease ;
 }
 .header-new_block {
   height: 64px;
@@ -3481,7 +3480,7 @@ border: 2.667px solid rgba(0, 130, 204, 0.08);
    }
 }
 .podrobnee-light .text-p a{
-  color: #0082CC;
+  color: #006399;
 }
 .podrobnee-dark .text-p a{
   color: #FCDB35;
@@ -3585,7 +3584,7 @@ box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 
 }
 .custom-paginator-light .mat-mdc-paginator-container{
   background: #ffffff;
-  color: #0082CC;
+  color: #006399;
     box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 48px 0px rgba(6, 35, 63, 0.15);
   .mat-mdc-icon-button[disabled] .mat-mdc-paginator-icon {
     fill: #44474e;
@@ -4525,34 +4524,13 @@ letter-spacing: 0%;
   font-size: 23px !important;
 }
 
-.hero-section-new{
-  width: 100% !important;     /* растягиваем на всю ширину */
+.hero-section-new {
+  display: block;
+  width: 100%;
   height: auto;
-  object-fit: fill;          /* самое важное — обрезает по центру красиво */
-  object-position: center;
-  padding:  0;
- }
- @media (min-width: 700px) {
-    .hero-section-new{
-    height: 400px;
-  }
+  object-fit: contain;
+  padding: 0;
 }
-
-@media (min-width: 900px) {
-   
-
-    .hero-section-new {
-    height: 500px;
-  }
-}
-@media (min-width: 1100px) {
-    .hero-section-new{
-    height: 600px;
-  }
-}
-
-
-
 
 // реклама
 // .ad-inarticle{
@@ -4655,7 +4633,8 @@ body:has(.popup-mainBlock) {
       border-top: 1px solid rgb(127 152 168 / 20%);
     }
 
-    a {
+    a,
+    .library-help {
       display: flex;
       align-items: center;
       min-height: 48px;
@@ -4709,5 +4688,148 @@ body:has(.popup-mainBlock) {
 @media (min-width: 767px) and (max-width: 1200px) {
   .authot_button_block a.btn-section-one[download] > .pochaty-navchannya {
     padding-block: 8px;
+  }
+}
+
+// The library header is shared by catalog and article pages.
+.mask_drop-menu .menu-dropdown .library-help {
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.mask_drop-menu .menu-dropdown :is(a, .library-help):focus-visible,
+.contact-dock :is(button, .scroll-to-top):focus-visible,
+.header-new_block :is(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+// Match the width of the banner to the file without cropping the artwork.
+.hero-content > .m-right.hero-section {
+  height: auto;
+  aspect-ratio: var(--article-cover-ratio, 8 / 3);
+  background-size: contain;
+  background-position: center;
+}
+
+.free-courses_main-container main .next-page-block {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  height: auto;
+
+  > a {
+    width: auto;
+    height: auto;
+    min-height: 50px;
+    min-width: 0;
+    padding: 10px 12px;
+    gap: 8px;
+    text-decoration: none;
+    text-underline-offset: .2em;
+    color: #075b8d;
+
+    &.shadow-box-dark {
+      color: #ffda58;
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -4px;
+    }
+
+    .previous_page_text-block {
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 0 .35em;
+      overflow-wrap: anywhere;
+      color: inherit;
+    }
+
+    .previous_page_svg {
+      flex: 0 0 16px;
+
+      path {
+        stroke: currentColor;
+      }
+    }
+  }
+
+  @media (max-width: 766px) {
+    > a .previous_page_text-block {
+      font-size: 1rem;
+    }
+  }
+}
+
+// Keep all sections reachable even when the desktop sidebar exceeds the window.
+@media (min-width: 1201px) {
+  .free-courses_main-container_side-bar > .main-container_side-bar_groups {
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+    width: auto;
+    margin-inline: -14px;
+    padding: 4px 12px;
+    scroll-padding-block: 12px;
+  }
+}
+
+// Keep the controls clear of article text and home page cards.
+@media (max-width: 1200px) {
+  app-root:has(.next-page-block, .open-ecosystem_cards) {
+    .footer:has(.component-1f) {
+      padding-bottom: 16px;
+    }
+
+    .contact-dock {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: #0c263a;
+
+      .popup-button,
+      .scroll-to-top {
+        position: static;
+        transform: scale(.8);
+        transform-origin: center;
+      }
+
+      .popup-button {
+        position: relative;
+        inset: auto;
+      }
+
+      .scroll-to-top {
+        background: white;
+        border-radius: 50%;
+      }
+
+      .help_message {
+        display: none;
+      }
+    }
+  }
+
+  app-root:has(.dark-theme-main-cont .next-page-block, .open-ecosystem-dark .open-ecosystem_cards) .contact-dock {
+    background: #000;
+
+    .scroll-to-top {
+      background: #212205;
+    }
   }
 }

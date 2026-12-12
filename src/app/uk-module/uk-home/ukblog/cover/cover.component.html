@@ -32,31 +32,31 @@
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
         >
           <li>
-            <a href="/" (click)="$event.preventDefault(); navigateTo('')">
+            <a routerLink="/" (click)="menuOpen = false">
               Головна
             </a>
           </li>
 
           <li>
             <a
-              href="/uk/freestudying"
-              (click)="$event.preventDefault(); navigateTo('uk/freestudying')"
-              [ngStyle]="{ color: isDark ? '#FFCD29' : '#0082CC' }"
+              routerLink="/uk/freestudying"
+              (click)="menuOpen = false"
+              [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
             >
               безкоштовнi курси
             </a>
           </li>
 
           <li>
-            <a href="/uk" (click)="$event.preventDefault(); navigateTo('uk')">
+            <a routerLink="/uk" (click)="menuOpen = false">
               Про автора
             </a>
           </li>
 
           <li>
             <a
-              href="/uk/studying"
-              (click)="$event.preventDefault(); navigateTo('uk/studying')"
+              routerLink="/uk/studying"
+              (click)="menuOpen = false"
             >
               Професiйнi курси
             </a>
@@ -66,7 +66,7 @@
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
-          <button
+          <button aria-label="Мова" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="toggleDropdown()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
@@ -111,7 +111,7 @@
               <a
                 [routerLink]="languagePath('ru')"
                 queryParamsHandling="preserve"
-                [preserveFragment]="true"
+                [fragment]="languageFragment('ru')"
                 routerLinkActive="active"
                 hreflang="ru"
                 [routerLinkActiveOptions]="{ exact: true }"
@@ -123,7 +123,7 @@
               <a
                 [routerLink]="languagePath('uk')"
                 queryParamsHandling="preserve"
-                [preserveFragment]="true"
+                [fragment]="languageFragment('uk')"
                 routerLinkActive="active"
                 hreflang="uk"
                 [routerLinkActiveOptions]="{ exact: true }"
@@ -136,7 +136,7 @@
               <a
                 [routerLink]="languagePath('en')"
                 queryParamsHandling="preserve"
-                [preserveFragment]="true"
+                [fragment]="languageFragment('en')"
                 routerLinkActive="active"
                 hreflang="en"
                 [routerLinkActiveOptions]="{ exact: true }"
@@ -151,7 +151,7 @@
           [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
           [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
         >
-          <button *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
+          <button aria-label="Змінити тему" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
             <div>
               <img
                 src="assets/redesignArapovTrade/img/LightMode_dark.png"
@@ -166,7 +166,7 @@
               />
             </div>
           </button>
-          <button *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
+          <button aria-label="Змінити тему" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
             <div
               style="
                 background-color: #fcdb35;
@@ -194,34 +194,26 @@
         </div>
 
         <div class="menu-switcher" [class.open]="menuOpen">
-          <button
+          <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
           >
             <span class="icon flex" *ngIf="!menuOpen">
               <img
-                *ngIf="isDark"
-                src="assets/redesignArapovTrade/img/menu-button.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
-                src="assets/redesignArapovTrade/img/menu-button-light.svg"
-                alt="menu_icon"
+                [src]="isDark
+                  ? '/assets/redesignArapovTrade/img/menu-button.svg'
+                  : '/assets/redesignArapovTrade/img/menu-button-light.svg'"
+                alt=""
               />
             </span>
 
             <span class="icon flex cross" *ngIf="menuOpen">
               <img
-                *ngIf="isDark"
-                src="assets/redesignArapovTrade/img/menu-button-cross.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
-                src="assets/redesignArapovTrade/img/menu-button-cross-light.svg"
-                alt="menu_icon"
+                [src]="isDark
+                  ? '/assets/redesignArapovTrade/img/menu-button-cross.svg'
+                  : '/assets/redesignArapovTrade/img/menu-button-cross-light.svg'"
+                alt=""
               />
             </span>
           </button>
@@ -241,7 +233,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a href="/" (click)="$event.preventDefault(); navigateTo('')">
+          <a routerLink="/" (click)="menuOpen = false">
             ГОЛОВНА
           </a>
         </li>
@@ -251,8 +243,8 @@
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
           <a
-            href="/uk/freestudying"
-            (click)="$event.preventDefault(); navigateTo('uk/freestudying')"
+            routerLink="/uk/freestudying"
+            (click)="menuOpen = false"
           >
             БЕЗКОШТОВНІ КУРСИ
           </a>
@@ -262,7 +254,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a href="/uk" (click)="$event.preventDefault(); navigateTo('uk')">
+          <a routerLink="/uk" (click)="menuOpen = false">
             ПРО АВТОРА
           </a>
         </li>
@@ -272,8 +264,8 @@
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
           <a
-            href="/uk/studying"
-            (click)="$event.preventDefault(); navigateTo('uk/studying')"
+            routerLink="/uk/studying"
+            (click)="menuOpen = false"
           >
             ПРОФЕСІЙНІ КУРСИ
           </a>
@@ -284,11 +276,17 @@
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
           <a
-            href="/uk/books"
-            (click)="$event.preventDefault(); navigateTo('uk/books')"
+            routerLink="/uk/books"
+            (click)="menuOpen = false"
           >
             МОЇ КНИГИ
           </a>
+        </li>
+        <li
+          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+        >
+          <button type="button" class="library-help" (click)="menuOpen = false; contactDialog.open()">Допомога</button>
         </li>
       </ul>
     </div>
@@ -339,8 +337,8 @@
           <!-- <span class="menu-title">Меню</span> -->
           <div class="menu-title-block">
             <a
-              href="/"
-              (click)="$event.preventDefault(); navigateTo('')"
+              routerLink="/"
+              (click)="menuOpen = false"
               class="menu-title_text"
             >
               Головна
@@ -349,8 +347,8 @@
 
           <div class="menu-title-block">
             <a
-              href="/uk"
-              (click)="$event.preventDefault(); navigateTo('uk')"
+              routerLink="/uk"
+              (click)="menuOpen = false"
               class="menu-title_text"
             >
               Про автора курсу
@@ -368,8 +366,8 @@
 
           <div class="menu-title-block">
             <a
-              href="/uk/freestudying"
-              (click)="$event.preventDefault(); navigateTo('uk/freestudying')"
+              routerLink="/uk/freestudying"
+              (click)="menuOpen = false"
               class="menu-title_text"
             >
               Безкоштовне навчання трейдингу
@@ -380,38 +378,26 @@
           <!-- <span class="menu-title">Ссылки</span> -->
 
           <a
-            href="/uk/freestudying/wyckoff-method"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/wyckoff-method')
-            "
+            routerLink="/uk/freestudying/wyckoff-method"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Метод Вайкоффа</a
           >
            <a
-            href="/uk/freestudying/crypto-basics"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/crypto-basics')
-            "
+            routerLink="/uk/freestudying/crypto-basics"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Криптовалюта з нуля</a
           >
            <a
-            href="/uk/freestudying/trading-indicators"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/trading-indicators')
-            "
+            routerLink="/uk/freestudying/trading-indicators"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Індикатори для трейдингу</a
           >
           <a
-            href="/uk/freestudying/trading-faq"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/trading-faq')
-            "
+            routerLink="/uk/freestudying/trading-faq"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Питання та відповіді</a
           >
@@ -422,38 +408,26 @@
         <div class="menu">
          
             <a
-            href="/uk/freestudying/trading-for-beginners"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/trading-for-beginners')
-            "
+            routerLink="/uk/freestudying/trading-for-beginners"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Трейдинг з нуля</a
           >
            <a
-            href="/uk/freestudying/smart-money-guide"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/smart-money-guide')
-            "
+            routerLink="/uk/freestudying/smart-money-guide"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Smart Money</a
           >
            <a
-            href="/uk/freestudying/freeeducation"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/freeeducation')
-            "
+            routerLink="/uk/freestudying/freeeducation"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Безкоштовний курс з трейдингу</a
           >
             <a
-            href="/uk/freestudying/library-knowledge-map"
-            (click)="
-              $event.preventDefault();
-              navigateTo('uk/freestudying/library-knowledge-map')
-            "
+            routerLink="/uk/freestudying/library-knowledge-map"
+            (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Карта знань</a
           >

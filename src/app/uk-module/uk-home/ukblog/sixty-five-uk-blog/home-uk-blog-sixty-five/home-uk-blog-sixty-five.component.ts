@@ -1,16 +1,16 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
   ChangeDetectorRef,
   Inject,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';import { ActivatedRoute } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -20,6 +20,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
   styleUrl: './home-uk-blog-sixty-five.component.scss',
 })
 export class HomeUkBlogSixtyFiveComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -27,7 +29,6 @@ export class HomeUkBlogSixtyFiveComponent {
     private router: Router,
     private themeService: ThemeservService,
     private artickleServ: ArticlesService, private route: ActivatedRoute,
-    private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
@@ -41,11 +42,6 @@ export class HomeUkBlogSixtyFiveComponent {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -118,17 +114,6 @@ export class HomeUkBlogSixtyFiveComponent {
     },
      
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -217,43 +202,6 @@ export class HomeUkBlogSixtyFiveComponent {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -287,261 +235,5 @@ export class HomeUkBlogSixtyFiveComponent {
         /* ignore invalid */
       }
     });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
-
-  // ============================================================
-  //  ARTICLE
-  // ============================================================
-  private setArticleSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          '@id': 'https://arapovtrade.com/uk/freestudying/stockorderbook#article',
-          headline:
-            'Біржовий Стакан та Стрічка Принтів: Як Читати Order Book і Time & Sales',
-          description:
-            'Повний посібник з аналізу біржового стакана та стрічки принтів для визначення намірів великих гравців.',
-          image: {
-            '@type': 'ImageObject',
-            url: 'https://arapovtrade.com/assets/img/content/stockorderbook1.png',
-            width: 1200,
-            height: 630,
-          },
-          author: { '@id': 'https://arapovtrade.com/uk#person' },
-          publisher: {
-            '@type': 'Organization',
-            '@id': 'https://arapovtrade.com/#organization',
-          },
-          datePublished: '2025-04-15T00:00:00Z',
-          dateModified: '2026-04-15T00:00:00Z',
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': 'https://arapovtrade.com/uk/freestudying/stockorderbook',
-          },
-          articleSection: 'Навчання трейдингу',
-          inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/uk#person',
-      name: 'Ігор Арапов',
-      alternateName: [
-        'Igor Arapov',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Игорь Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/uk',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade'
-      ],
-       jobTitle: ['Незалежний дослідник', 'трейдер', 'автор і засновник ArapovTrade'],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': 'https://arapovtrade.com/uk/freestudying/stockorderbook#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке біржовий стакан простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Біржовий стакан (Order Book) — це таблиця всіх активних лімітних заявок на купівлю та продаж активу. Заявки на купівлю (Bid) розташовані нижче поточної ціни, заявки на продаж (Ask) — вище. Стакан показує, скільки контрактів готові купити або продати на кожному ціновому рівні.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим стрічка принтів відрізняється від стакана?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Стакан показує заявки, що очікують виконання — наміри учасників. Стрічка принтів (Time & Sales) показує вже здійснені угоди — реальні дії. Стакан відповідає на питання «хто готовий торгувати», стрічка — «хто вже торгує».',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке спуфінг у біржовому стакані?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Спуфінг — це маніпулятивна тактика, при якій великі гравці виставляють великі лімітні заявки без наміру їх виконувати. Мета — створити ілюзію попиту або пропозиції, спровокувати рух ціни, а потім швидко скасувати заявки.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке айсберг-ордер?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Айсберг-ордер (Iceberg Order) — це прихована лімітна заявка, яка розбивається на багато дрібних частин. У стакані видно лише малу частину, а повний обсяг прихований. Це дозволяє великим гравцям входити в позицію непомітно.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як визначити маніпуляцію в стакані?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Ознаки маніпуляції: великі заявки раптово зникають перед виконанням, ордери з'являються та скасовуються з високою частотою, обсяг у стакані не відповідає реальним угодам у стрічці принтів.",
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/stockorderbook#howto',
-      name: 'Як аналізувати біржовий стакан та стрічку принтів',
-      description:
-        'Покрокова інструкція з читання Order Book і Time & Sales для пошуку точок входу',
-      totalTime: 'PT25M',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Відкрийте біржовий стакан',
-          text: 'Налаштуйте відображення Order Book на вашій торговій платформі. Оберіть потрібну глибину — зазвичай 10-20 рівнів достатньо.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Визначте великі заявки',
-          text: 'Знайдіть рівні з аномально високим обсягом заявок. Це потенційні зони підтримки (великі Bid) або опору (великі Ask).',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Відкрийте стрічку принтів',
-          text: 'Додайте вікно Time & Sales поруч зі стаканом. Налаштуйте фільтр для відображення лише великих угод.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Порівняйте стакан і стрічку',
-          text: 'Перевірте, чи виконуються великі заявки зі стакана. Якщо заявки стоять, але угод немає — можлива маніпуляція.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Шукайте патерни активності',
-          text: 'Слідкуйте за поглинанням, айсберг-ордерами та кластерами великих угод. Це сигнали присутності інституційних гравців.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/uk/freestudying/stockorderbook#glossary',
-      name: 'Глосарій біржового стакана',
-      inLanguage: 'uk',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Order Book',
-          description:
-            'Біржовий стакан — таблиця активних лімітних заявок на купівлю та продаж.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Time & Sales',
-          description:
-            'Стрічка принтів — потік даних про виконані ринкові угоди в реальному часі.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Bid',
-          description:
-            'Лімітна заявка на купівлю, розташована нижче поточної ринкової ціни.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ask',
-          description:
-            'Лімітна заявка на продаж, розташована вище поточної ринкової ціни.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Spread',
-          description:
-            'Спред — різниця між найкращою ціною купівлі (Bid) та продажу (Ask).',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Spoofing',
-          description:
-            'Спуфінг — маніпулятивна тактика з фіктивними заявками для створення хибного попиту.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Iceberg Order',
-          description:
-            'Айсберг-ордер — прихована заявка, розбита на дрібні частини для маскування обсягу.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Absorption',
-          description:
-            'Поглинання — ситуація, коли лімітні ордери поглинають ринкові без руху ціни.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

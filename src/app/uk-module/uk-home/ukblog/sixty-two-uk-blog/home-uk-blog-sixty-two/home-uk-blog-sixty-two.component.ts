@@ -1,16 +1,16 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
   ChangeDetectorRef,
   Inject,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs'; import { ActivatedRoute } from '@angular/router';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ArticlesService } from '../../../../../servises/articles.service';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -20,6 +20,8 @@ import { Meta, Title } from '@angular/platform-browser';
   styleUrl: './home-uk-blog-sixty-two.component.scss',
 })
 export class HomeUkBlogSixtyTwoComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -27,7 +29,6 @@ export class HomeUkBlogSixtyTwoComponent {
     private router: Router,
     private themeService: ThemeservService,
     private artickleServ: ArticlesService, private route: ActivatedRoute,
-    private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
@@ -41,11 +42,6 @@ export class HomeUkBlogSixtyTwoComponent {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -118,17 +114,6 @@ export class HomeUkBlogSixtyTwoComponent {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -218,43 +203,6 @@ export class HomeUkBlogSixtyTwoComponent {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -288,306 +236,5 @@ export class HomeUkBlogSixtyTwoComponent {
         /* ignore invalid */
       }
     });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
-
-  // ============================================================
-  //  ARTICLE
-  // ============================================================
-  private setArticleSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          '@id':
-            'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#article',
-          headline:
-            'Стратегія Smart Money: як знаходити точки входу в трейдингу',
-          description:
-            'Повний посібник зі стратегій Smart Money: Order Blocks, Fair Value Gaps, Break of Structure та аналіз ліквідності для пошуку точних точок входу',
-          image: {
-            '@type': 'ImageObject',
-            url: 'https://arapovtrade.com/assets/img/content/smartmoneystrategies1.webp',
-            width: 1200,
-            height: 630,
-          },
-          author: {
-            '@id': 'https://arapovtrade.com/uk#person',
-          },
-          publisher: {
-            '@type': 'Organization',
-            '@id': 'https://arapovtrade.com/#organization',
-            name: 'ArapovTrade',
-            url: 'https://arapovtrade.com',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-              width: 200,
-              height: 60,
-            },
-          },
-          datePublished: '2026-03-15T00:00:00Z',
-          dateModified: '2026-04-15T00:00:00Z',
-
-          mainEntityOfPage: {
-            '@type': 'WebPage',
-            '@id': 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies',
-          },
-          articleSection: 'Трейдинг',
-          keywords: [
-            'Smart Money',
-            'Order Blocks',
-            'Fair Value Gaps',
-            'Break of Structure',
-            'ліквідність',
-            'точки входу',
-            'трейдинг',
-          ],
-          wordCount: 1321,
-          inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/uk#person',
-      name: 'Ігор Арапов',
-      alternateName: [
-        'Igor Arapov',
-        'Арапов Игорь',
-        'I. Arapov',
-        'Игорь Арапов',
-        'І. В. Арапов',
-        'Арапов Ігор',
-        'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/uk',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade'
-      ],
-       jobTitle: ['Незалежний дослідник', 'трейдер', 'автор і засновник ArapovTrade'],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке Smart Money у трейдингу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Smart Money — це великі інституційні учасники ринку: інвестиційні банки, хедж-фонди, пенсійні фонди та маркет-мейкери. Вони володіють значним капіталом та аналітичними ресурсами, формуючи основні ринкові тенденції через накопичення та розподіл позицій.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як знаходити Order Blocks на графіку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Order Block — це остання свічка перед сильним імпульсним рухом. Бичачий Order Block формується останньою ведмежою свічкою перед зростанням, ведмежий — останньою бичачою свічкою перед падінням. Важливе підтвердження підвищеними об'ємами та повернення ціни до цієї зони.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке Fair Value Gap і як його використовувати?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Fair Value Gap (FVG) — це незаповнений ціновий розрив, що утворюється при швидкому русі ціни. Він показує дисбаланс між покупцями та продавцями. Ціна прагне повернутися до цих зон, що створює торгові можливості для входу в позицію.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим відрізняється Break of Structure від Change of Character?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Break of Structure (BOS) підтверджує продовження поточного тренду через пробій ключового рівня. Change of Character (CHoCH) сигналізує про можливу зміну тренду, коли ціна припиняє формувати нові екстремуми у попередньому напрямку та пробиває протилежний рівень.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Який ризик-менеджмент використовувати при торгівлі за Smart Money?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Оптимальний ризик на угоду складає 1-2% від капіталу. Стоп-лос розміщується за зонами ліквідності. Мінімальне співвідношення ризику до прибутку — 1:2. Рекомендується часткове закриття позиції на ключових рівнях та використання трейлінг-стопу у трендових рухах.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#howto',
-      name: 'Як знаходити точки входу за Smart Money Concepts',
-      description:
-        'Покрокова методика пошуку високоймовірних точок входу з використанням інституційних концепцій трейдингу',
-      totalTime: 'PT30M',
-      estimatedCost: {
-        '@type': 'MonetaryAmount',
-        currency: 'USD',
-        value: '0',
-      },
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Визначення ринкової структури',
-          text: 'Проаналізуйте поточний тренд, визначте ключові максимуми та мінімуми. Виявіть зони накопичення та розподілу на графіку.',
-          url: 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#structure',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Пошук зон ліквідності',
-          text: 'Знайдіть області скупчення стоп-ордерів: за рівнями підтримки та опору, біля денних та тижневих екстремумів, на круглих психологічних рівнях.',
-          url: 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#liquidity',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Ідентифікація Order Blocks та FVG',
-          text: 'Визначте Order Blocks — останні свічки перед імпульсом. Знайдіть Fair Value Gaps — незаповнені розриви після різких рухів. Відмітьте ці зони на графіку.',
-          url: 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#orderblocks',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Очікування підтверджуючих сигналів',
-          text: "Дочекайтеся повернення ціни до зони інтересу. Шукайте підтвердження: свічкові патерни, збільшення об'ємів, Break of Structure або Change of Character.",
-          url: 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#confirmation',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Вхід та управління позицією',
-          text: 'Відкрийте позицію за наявності підтвердження. Розмістіть стоп-лос за зоною ліквідності. Визначте тейк-профіт біля наступної значимої зони. Використовуйте співвідношення ризику до прибутку мінімум 1:2.',
-          url: 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#entry',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/uk/freestudying/smartmoneystrategies#terms',
-      name: 'Глосарій термінів Smart Money Concepts',
-      description:
-        'Ключові терміни та визначення методології Smart Money у трейдингу',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Smart Money',
-          description:
-            'Великі інституційні учасники ринку — банки, хедж-фонди, маркет-мейкери, — що володіють значним капіталом та впливають на ринкові рухи',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Order Block',
-          description:
-            'Зона на графіку, де інституційні гравці накопичували позиції перед значним ціновим рухом; остання свічка перед імпульсом',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Fair Value Gap',
-          description:
-            'Незаповнений ціновий розрив, що утворюється при швидкому русі ціни; зона дисбалансу між попитом та пропозицією',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Break of Structure',
-          description:
-            'Пробій ключового максимуму або мінімуму, що підтверджує продовження поточного тренду',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Change of Character',
-          description:
-            'Сигнал потенційної зміни тренду; пробій рівня у напрямку, протилежному поточному тренду',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Liquidity Sweep',
-          description:
-            'Процес вибивання стоп-ордерів роздрібних трейдерів перед розворотом ціни; маніпуляція ліквідністю',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Stop Hunting',
-          description:
-            'Тактика великих гравців з руху ціни до зон скупчення стоп-ордерів для збору ліквідності',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ліквідність',
-          description:
-            'Скупчення ордерів на певних цінових рівнях; ресурс, необхідний інституційним гравцям для відкриття великих позицій',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Маркет-мейкер',
-          description:
-            'Учасник ринку, що забезпечує ліквідність шляхом виставлення котирувань на купівлю та продаж; великий інституційний гравець',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ризик-менеджмент',
-          description:
-            'Система управління ризиками у торгівлі, що включає визначення розміру позиції, рівнів стоп-лосу та співвідношення ризику до прибутку',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

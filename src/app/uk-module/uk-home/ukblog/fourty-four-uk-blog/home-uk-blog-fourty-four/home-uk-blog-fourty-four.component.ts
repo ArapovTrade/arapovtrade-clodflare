@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fourty-four',
   templateUrl: './home-uk-blog-fourty-four.component.html',
-  styleUrl: './home-uk-blog-fourty-four.component.scss',
+  styleUrl: '../../../../../styles/articles/stochastic-oscillator.scss',
 })
 export class HomeUkBlogFourtyFourComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFourtyFourComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -84,17 +83,6 @@ export class HomeUkBlogFourtyFourComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -184,43 +172,6 @@ export class HomeUkBlogFourtyFourComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -300,166 +251,13 @@ export class HomeUkBlogFourtyFourComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/stochastic1.jpg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords:
             'стохастик, стохастичний осцилятор, перекупленість перепроданість, %K %D, дивергенція стохастика, налаштування стохастика, стохастик у тренді',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що показує індикатор стохастик простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Він показує, ближче до верху чи до низу свого недавнього діапазону закрилася ціна. Біля верху значення високе, біля низу низьке. По суті це вимірювач імпульсу, а не передбачувач майбутнього.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Які налаштування стохастика вважаються стандартними?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Найчастіше за замовчуванням ставлять період 14 і згладжування сигнальної лінії на 3, а зони 80 і 20. Це відправні значення, їх підлаштовують під інструмент і таймфрейм. Універсальних цифр немає.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чому стохастик дає хибні сигнали в тренді?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Бо в сильному тренді ціна довго тримається біля одного краю діапазону. Індикатор залипає вище 80 або нижче 20 і подає сигнал за сигналом проти руху. У флеті цієї проблеми майже немає, там він осмисленіший.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи можна торгувати лише за стохастиком?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За моїм досвідом ні. Він запізнюється й похідний від ціни, тому поодинці часто обманює. Якщо вже користуватися, то як допоміжним інструментом у флеті, а основу рішення я будую на обсязі й рівнях.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/stochastic-oscillator#howto',
-      name: 'Як розібратися й застосовувати стохастик у трейдингу',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Дізнайтеся, що таке індикатор стохастик',
-          text: 'Стохастик це індикатор імпульсу, який порівнює ціну закриття з діапазоном максимумів і мінімумів за обраний період і малює результат двома лініями на шкалі від 0 до 100.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Читайте сигнали стохастика: перетин ліній і зона перекупленості',
-          text: 'Сигналів у стохастика три.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Стохастик у флеті проти тренду: де працює, а де ні',
-          text: 'Ось тут і криється головна пастка індикатора.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Стохастик і ковзна середня разом: чому вони суперечать одне одному',
-          text: 'Часто новачки вішають на графік одразу кілька індикаторів у надії на точність.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Стохастик',
-          description:
-            'Індикатор імпульсу, який порівнює ціну закриття з діапазоном максимумів і мінімумів за обраний період і малює результат двома лініями на шкалі від 0 до 100.',
         },
       ],
     };

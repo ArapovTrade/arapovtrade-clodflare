@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-eleven',
   templateUrl: './home-ru-blog-eleven.component.html',
-  styleUrl: './home-ru-blog-eleven.component.scss',
+  styleUrl: '../../../../../styles/articles/crypto-basics.scss',
 })
 export class HomeRuBlogElevenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogElevenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -88,17 +87,6 @@ export class HomeRuBlogElevenComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -187,43 +175,6 @@ export class HomeRuBlogElevenComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -304,212 +255,13 @@ export class HomeRuBlogElevenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/cryptocurrencybasics44.png',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords:
             'криптовалюта, блокчейн, децентрализация, криптобиржа, как начать торговать криптой, риски крипты, демосчёт',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое криптовалюта простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это цифровой актив, который выпускает не банк, а компьютерная сеть на основе блокчейна. Им можно обмениваться напрямую между людьми, но за ним не стоит государство, поэтому ценность большинства монет держится только на спросе.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое блокчейн и децентрализация?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Блокчейн это общий реестр записей о переводах, копия которого хранится у множества участников сети. Децентрализация означает, что нет единого центра контроля, поэтому запись почти невозможно подделать, но и привычной защиты тоже нет.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чем криптовалюта отличается от обычных денег?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За обычными деньгами стоит государство как гарант, за криптой только сеть и спрос. Крипта не регулируется единым органом и гораздо волатильнее, а ошибочный перевод никто не отменит.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какие риски важно знать новичку в крипте?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Высокая волатильность, отсутствие регулятора и обилие мем-коинов и скам-проектов, которые разгоняют и затем удаляют с бирж. Поэтому стоит держаться крупных активов и входить только теми средствами, которые не страшно потерять.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Как выбрать криптобиржу новичку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Смотрите на надёжность и репутацию, наличие регуляции, ликвидность и размер комиссий. Реклама и бонусы это последнее, на что стоит ориентироваться. И не держите все средства на бирже, крупные суммы выводите в кошелёк.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'С демосчёта или сразу с реального счёта лучше начать?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'По моему опыту только с демосчёта. На нём вы обкатаете метод без риска для денег. Переходить на реальный счёт стоит после стабильного плюса на демо, и начинать с минимальных сумм.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/crypto-basics#howto',
-      name: 'Как разобраться в криптовалюте и начать с нуля',
-      description:
-        'Пошаговый разбор: что такое крипта, чем она рискованна и как сделать первый шаг без слива депозита',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Поймите, что такое криптовалюта',
-          text: 'Криптовалюта это цифровой актив без госгаранта; ценность большинства монет держится на спросе, исключение биткоин с лимитом 21 миллион.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Разберитесь в блокчейне',
-          text: 'Блокчейн это общий реестр у множества узлов: запись не подделать, но и привычной защиты нет, ошибочный перевод никто не отменит.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Разберитесь в видах криптовалют',
-          text: 'Монеты делятся на биткоин как цифровое золото, эфир как платформу, альткоины разного качества и стейблкоины; стейблкоин привязан к доллару один к одному и служит тихой гаванью и торговой парой.',
-          position: 3,
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Оцените риски крипты',
-          text: 'Нет единого регулятора, высокая волатильность и обилие скам-проектов; основы крипты на девяносто процентов про риск, а не про технологию.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Выберите биржу и кошелёк',
-          text: 'Биржу выбирают по надёжности, регуляции, ликвидности и комиссиям, а крупные суммы держат не на бирже, а в отдельном кошельке.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 6,
-          name: 'Откройте первую сделку по плану',
-          text: 'Вход по уровню с заранее определённым стопом и лимитным ордером вместо спешки по рынку, на крупном понятном активе.',
-        },
-        {
-          '@type': 'HowToStep',
-          name: 'Научитесь читать крипторынок',
-          text: 'Крипторынок читается по уровням и объёму плюс своя сторона предложения: эмиссия, халвинги и потоки китов; доминация биткоина это фон, а не сигнал, а манипуляции и арбитраж это ловушки новичка.',
-          position: 7,
-        },
-        {
-          '@type': 'HowToStep',
-          position: 8,
-          name: 'Начните с демосчёта',
-          text: 'Сначала метод, потом демо до стабильного плюса, и только затем небольшой реальный счёт со стопом.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Криптовалюта',
-          description:
-            'Цифровой актив, который выпускается и хранится не банком, а компьютерной сетью на основе блокчейна, и которым можно обмениваться напрямую между участниками.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Криптобиржа',
-          description:
-            'Площадка, где покупают и продают криптовалюты; выбирают её в первую очередь по надёжности и регуляции, а не по рекламе и бонусам.',
         },
       ],
     };

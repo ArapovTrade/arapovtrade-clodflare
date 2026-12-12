@@ -12,6 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../servises/themeserv.service';
+import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { DOCUMENT } from '@angular/common';
@@ -24,6 +25,7 @@ export class RuCryptoHomepageComponent
   implements OnInit, AfterViewInit, OnDestroy
 {
   constructor(
+    readonly contactDialog: ContactDialogService,
     private meta: Meta,
     private titleService: Title,
     private router: Router,

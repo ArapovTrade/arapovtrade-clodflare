@@ -17,7 +17,7 @@ import { DOCUMENT } from '@angular/common';
 @Component({
   selector: 'app-psychologiya-treydinga-uk',
   templateUrl: './psychologiya-treydinga-uk.component.html',
-  styleUrl: './psychologiya-treydinga-uk.component.scss',
+  styleUrl: '../../../../../styles/book.scss',
 })
 export class PsychologiyaTreydingaUkComponent
   implements OnInit, AfterViewInit, OnDestroy
@@ -290,56 +290,6 @@ export class PsychologiyaTreydingaUkComponent
       //     },
       //   ],
       // },
-    };
-  }
-
-  private faqSchema() {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      name: "Питання та відповіді щодо книги 'Психологія трейдингу'",
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Книжка справді безкоштовна?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Так, книга «Психологія трейдингу» доступна для завантаження абсолютно безкоштовно у форматі EPUB. Автор надає її як частину безкоштовної освітньої програми на платформі arapovtrade.com.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Для кого ця книга?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Книга призначена для початкових трейдерів, які хочуть зрозуміти основи фінансових ринків, а також для інвесторів, які бажають розібратися в біржовій торгівлі. Досвід у трейдингу не потрібен.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'В якому форматі доступна книга?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Книга доступна в форматі EPUB, який підтримується більшістю електронних книг та програм для читання.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Хто автор книги?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Автор книги – Ігор Арапов, практикуючий трейдер з 2013 року. Творець освітньої платформи arapovtrade.com із 51+ статтями та YouTube каналу @ArapovTrade із 78+ відеоуроками з трейдингу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Який ISBN у книги?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'ISBN книги: 979-8-90243-504-4. Це міжнародний стандартний книжковий номер, зареєстрований у Bowker Books in Print.',
-          },
-        },
-      ],
     };
   }
 }

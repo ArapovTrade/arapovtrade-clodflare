@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-twenty-seven',
   templateUrl: './home-ru-blog-twenty-seven.component.html',
-  styleUrl: './home-ru-blog-twenty-seven.component.scss',
+  styleUrl: '../../../../../styles/articles/assets-trading.scss',
 })
 export class HomeRuBlogTwentySevenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogTwentySevenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -90,17 +89,6 @@ export class HomeRuBlogTwentySevenComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -190,43 +178,6 @@ export class HomeRuBlogTwentySevenComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -307,186 +258,13 @@ export class HomeRuBlogTwentySevenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/goldtrading1.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Фундаментальный анализ',
           keywords:
             'торговля активами, торговля золотом, торговля нефтью, фондовые индексы, S&P 500',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое XAU/USD?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Так обозначают цену тройской унции золота в долларах США, главный тикер золотого рынка. Доступен он почти круглые сутки пять дней в неделю, а золото издавна служит убежищем для капитала в смутные времена.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чем WTI отличается от Brent?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'WTI это лёгкая малосернистая нефть США с поставкой в Кушинге на бирже NYMEX. Brent добывают в Северном море и торгуют на ICE, это мировой ориентир, к которому привязаны около двух третей контрактов; стоит он обычно чуть выше WTI, а разрыв между ними зовут спредом Brent-WTI.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое фондовый индекс простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Так называют корзину акций группы компаний, чью динамику передаёт одна цифра. Не приходится следить за сотней бумаг по отдельности: индекс сразу показывает, растёт рынок или падает, потому его и зовут барометром экономики.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чем NASDAQ отличается от S&P 500?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'У NASDAQ сильный технологический перекос и почти нет финансового сектора, оттого он подвижнее. S&P 500 устроен шире, держит пятьсот крупнейших компаний из всех отраслей и считается по капитализации, что делает его ровнее как индикатор.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какой риск держать на волатильных активах вроде золота и нефти?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ниже привычного. Золото и нефть ходят рывками, ход в несколько процентов за день для них норма, поэтому на сделку я отвожу около половины процента депозита и ставлю стоп с запасом под колебания; чересчур тесный стоп на таком активе вылетает на обычном шуме.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/assets-trading#howto',
-      name: 'Как подходить к торговле золотом, нефтью и индексами',
-      description:
-        'Разбор торговли волатильными активами: инструменты, различия марок и индексов и единый подход через объём и уровни',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Разберитесь в золоте XAU/USD и его драйверах',
-          text: 'XAU/USD это цена тройской унции золота в долларах, защитный актив, который сильнее всего реагирует на политику ФРС и реальные ставки.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Поймите инструменты нефти и разницу WTI и Brent',
-          text: 'Нефть торгуют фьючерсами CL на WTI на NYMEX и Brent на ICE, а разницу между марками называют спредом Brent-WTI.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Разберитесь, как устроены и как торгуются фондовые индексы',
-          text: 'Фондовый индекс это корзина акций, которую торгуют через ETF и фьючерсы, а способ взвешивания определяет, кто двигает индекс сильнее.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Применяйте единый метод и пониженный риск на волатильных активах',
-          text: 'Золото, нефть и индексы я читаю одинаково, по объёму и уровням, а риск из-за волатильности держу ниже обычного.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'XAU/USD',
-          description:
-            'Котировка одной тройской унции золота в долларах США, основной инструмент для торговли золотом.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Спред Brent-WTI',
-          description:
-            'Разница в цене между эталонными марками нефти Brent и WTI, отражающая региональные дисбалансы спроса и предложения.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Фондовый индекс',
-          description:
-            'Средневзвешенный показатель стоимости акций входящих в его состав компаний, отражающий динамику рынка одним числом.',
         },
       ],
     };

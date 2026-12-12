@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-three',
   templateUrl: './home-uk-blog-three.component.html',
-  styleUrl: './home-uk-blog-three.component.scss',
+  styleUrl: '../../../../../styles/articles/order-block.scss',
 })
 export class HomeUkBlogThreeComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogThreeComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -88,17 +87,6 @@ export class HomeUkBlogThreeComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -187,43 +175,6 @@ export class HomeUkBlogThreeComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -303,167 +254,12 @@ export class HomeUkBlogThreeComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/orderblockintrading.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Smart Money',
           keywords: 'ордер блок',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке ордер блок у трейдингу простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це цінова зона, де великий капітал набрав позицію перед сильним рухом, зазвичай остання протилежна свічка прямо перед імпульсом. По суті це слід розумних грошей на графіку. Ціна часто повертається до цієї зони, тому її беруть як орієнтир для входу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як визначити бичачий ордер блок на графіку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Знайдіть сильний рух угору, що зламав структуру, і позначте останню ведмежу свічку прямо перед цим ривком. Ця свічка і є бичачий ордер блок, зона попиту, куди ціна може повернутись. Краще, коли вона стоїть на сильному рівні й підкріплена обсягом.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим ордер блок відрізняється від рівня підтримки?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Звичайний рівень часто психологічний або історичний, це просто лінія на графіку. Ордер блок привʼязаний до реальної активності великого капіталу і є конкретною зоною, а не рискою. Тому він точніший за голий рівень, але потребує підтвердження обсягом.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чим ордер блок відрізняється від імбалансу (FVG)?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ордер блок це свічка або зона, де великий капітал набрав позицію. Імбаланс, або FVG, це ціновий розрив між свічками, який ринок зазвичай прагне заповнити. Їх часто беруть разом: блок показує зону інтересу, а імбаланс поруч підсилює її.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Де ставити стоп-лосс при торгівлі від ордер блоку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За дальню межу ордер блоку, за його екстремум. Якщо ціна туди дійшла, зона не втрималась і сценарій скасовано. Вхід усередині зони якраз і дає короткий стоп, а ціль ставлять на наступному рівні зі співвідношенням ризику до прибутку від 1:3.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/order-block#howto',
-      name: 'Як розібратись і застосувати: ордер блок у трейдингу',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке ордер блок у трейдингу',
-          text: 'Ордер блок — це цінова зона, де великий капітал, інституціонали та маркетмейкери, набрав значну позицію перед сильним імпульсним рухом.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Як знайти ордер блок на графіку',
-          text: 'Алгоритм простий, але потребує практики.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Як торгувати від ордер блоку: вхід, стоп-лосс і ціль',
-          text: 'Сама торгівля будується на поверненні.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ордер блок',
-          description:
-            'Ордер блок — це цінова зона, де великий капітал, інституціонали та маркетмейкери, набрав значну позицію перед сильним імпульсним рухом.',
         },
       ],
     };

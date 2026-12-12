@@ -570,7 +570,7 @@
 @media (max-width: 766px) {
   .open-ecosystem {
     padding: 0 20px;
-    margin-bottom: 330px;
+    margin-bottom: 72px;
   }
   .open-ecosystem_title-block {
     // Keep the original mobile title width with the shorter subtitle.
@@ -594,53 +594,9 @@
        width: 227px;
     margin: 45px auto 20px;
   }
- .open-ecosystem_cards{
-  margin-top: 35px;
- }
- .open-ecosystem_cards{
-  gap: 10px;
- }
- .open-ecosystem_card{
-  width: 162px;
-  height: 120px;
-  padding: 7px;
- }
  .youtube_ellipse-one,.youtube_ellipse-two,.youtube_ellipse-three,.youtube_ellipse-four,.youtube_ellipse-five{
   width: 60px;
   height: 60px;
- }
- .open-ecosystem_card_frame{
-  width: 135px;
-  height: 67px;
-  gap: 2px;
- }
- .frame_block{
-  width: 28px;
-  height: 28px;
-  position: relative;
-  border-radius: 9px;
-  svg{
-    width: 13px;
-    height: 13px;
-     position: absolute;
-    top: 9px;
-    left:9px;
-  }
- }
- .frame_block-title{
-  font-size: 10px;
- }
- .frame_block-text{
-  font-size: 8px;
- }
- .frame_block-link{
-  font-size: 8px;
-      height: 10px;
-    margin-top: 6px;
-    svg{
-      width: 9px;
-      height: 9px;
-    }
  }
  .youtube_ellipse-two{
   opacity: 0.35;
@@ -745,53 +701,6 @@ width: 90px;
   display: none;
 }
 }
-
-
-@media (min-width: 402px) and (max-width: 450px) {
-   .open-ecosystem_card{
-    width: 48%;
-    height: 140px;
-    padding: 12px;
-   }
-    .frame_block-title{
-      font-size: 11px;
-    }
-    .frame_block-text{
-      font-size: 8px;
-    }
-    .frame_block-link{
-      font-size: 10px;
-      margin-top: 10px;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .desc {

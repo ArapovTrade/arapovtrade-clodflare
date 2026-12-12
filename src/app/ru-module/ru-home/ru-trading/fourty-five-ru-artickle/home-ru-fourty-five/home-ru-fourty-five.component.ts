@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
@@ -16,7 +17,7 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-home-ru-fourty-five',
   templateUrl: './home-ru-fourty-five.component.html',
@@ -24,6 +25,8 @@ import { NavigationEnd, Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
+  readonly navigation = injectArticleNavigation();
+
   readonly panelOpenState = signal(false);
   constructor(
     private meta: Meta,
@@ -47,14 +50,8 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
     this.setCourseSchema();
 
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setVideoObjectSchema();
-    // this.setGlossarySchema();
-    // this.setEducationalOccupationalProgramSchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -142,17 +139,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -237,43 +223,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
   ngAfterViewInit() {
     // Затримка для забезпечення ініціалізації Angular Material
     setTimeout(() => {
@@ -320,41 +269,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     script.type = 'application/ld+json';
     script.text = JSON.stringify(data);
     this.renderer.appendChild(this.document.head, script);
-  }
-  // ============================================================
-  //  VIDEOOBJECT
-  // ============================================================
-  private setVideoObjectSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'VideoObject',
-          '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#video2',
-          name: 'Курс по трейдингу для начинающих | От теории до первой сделки',
-          description:
-            'Бесплатный курс по трейдингу для тех, кто только знакомится с рынком. Никакой лишней теории — только база, торговая система и практика на демосчёте. Разбираем всё с нуля: от торгового терминала до точки входа в сделку по методу Вайкоффа.',
-          thumbnailUrl: 'https://i.ytimg.com/vi/tmiHem6NOZs/maxresdefault.jpg',
-          uploadDate: '2026-05-29T00:00:00+02:00',
-          duration: 'PT45M2S',
-          contentUrl: 'https://www.youtube.com/watch?v=tmiHem6NOZs',
-          embedUrl:
-            'https://www.youtube.com/embed/tmiHem6NOZs?si=lMeQKyeWBPviIQPq',
-          author: {
-            '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/ru',
-          },
-          publisher: { '@id': 'https://arapovtrade.com/#organization' },
-          isPartOf: {
-            '@type': 'CreativeWorkSeries',
-            name: 'Educational videos of arapovtrade.com',
-            sameAs: 'https://www.wikidata.org/wiki/Q141063653',
-          },
-        },
-      ],
-    });
   }
 
   // COURSE
@@ -485,311 +399,5 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
         },
       ],
     });
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'I. Arapov',
-        'Ігор Арапов',
-        'І. В. Арапов',
-        'Арапов Ігор',
-        'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/ru',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    });
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Можно ли научиться трейдингу бесплатно?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Да, данный курс содержит более 51+ статей и 78+ видеоуроков, охватывающих всю необходимую теорию и практику. Материалы достаточны для самостоятельного освоения профессии без дополнительного платного обучения.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Сколько времени нужно на обучение трейдингу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Изучение теории занимает 2-4 недели при регулярных занятиях. После этого рекомендуется выполнить минимум 100 сделок на демо-счёте для отработки навыков. Полный цикл обучения до выхода на реальный счёт — 2-3 месяца.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое правило риск/прибыль 1 к 3?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это соотношение означает, что потенциальная прибыль в сделке должна быть минимум в 3 раза больше риска. Например, при стоп-лоссе 5 пунктов цель должна быть 15 пунктов. Это позволяет оставаться в прибыли даже при 40% успешных сделок.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое Smart Money в трейдинге?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Smart Money — это концепция, описывающая поведение крупных участников рынка (банков, фондов, маркет-мейкеров). Они создают движение цены, забирая ликвидность у розничных трейдеров через ложные пробои и манипуляции.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Почему большинство трейдеров теряют деньги?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Основные причины: торговля без системы (отрицательное математическое ожидание), отсутствие стоп-лоссов, эмоциональные решения, завышенные риски и непонимание манипуляций крупных игроков.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'С какой суммы можно начать торговать?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Рекомендуется начинать с демо-счёта для отработки навыков. Для реальной торговли минимальная сумма зависит от инструмента и брокера, но важнее не размер депозита, а соблюдение риск-менеджмента (1-2% риска на сделку).',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое уровень смены приоритета (УСП)?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'УСП — это динамическая зона на графике, откуда начинается импульсное движение, приводящее к обновлению ценовых экстремумов. Этот уровень указывает на активность доминирующей стороны — покупателей или продавцов.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Как определить ложный пробой уровня?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ложный пробой характеризуется: выходом цены за уровень на повышенном объёме, отсутствием продолжения движения, формированием пин-бара или поглощения, и возвратом цены обратно в диапазон с последующим движением в противоположную сторону.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#howto',
-      name: 'Как пройти бесплатный курс по трейдингу',
-      description:
-        'Пошаговый план прохождения курса от теории до практики на реальном счёте.',
-      totalTime: 'P3M',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Изучите раздел для начинающих',
-          text: 'Познакомьтесь с основами трейдинга, мифами о лёгком заработке и типичными ошибками новичков. Поймите, что трейдинг — это бизнес с чёткими правилами.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Освойте технический анализ',
-          text: 'Научитесь определять фазы рынка, строить уровни поддержки и сопротивления, находить тренды и уровни смены приоритета.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Изучите объёмный анализ',
-          text: 'Разберитесь в принципе усилие—результат, научитесь читать вертикальные объёмы и определять намерения крупных участников рынка.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Освойте концепцию Smart Money',
-          text: 'Изучите паттерны поведения крупных игроков, научитесь распознавать ложные пробои, захват ликвидности и манипуляции.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Проработайте психологию и риск-менеджмент',
-          text: 'Научитесь рассчитывать объём позиции, ставить стоп-лоссы и контролировать эмоции. Поймите правило 1 к 3.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 6,
-          name: 'Практикуйтесь на демо-счёте',
-          text: 'Выполните минимум 100 сделок на демонстрационном счёте, ведите журнал сделок и анализируйте результаты.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 7,
-          name: 'Переходите на реальный счёт',
-          text: 'При положительном математическом ожидании на демо начинайте торговать реальными деньгами с минимальными рисками.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-  // HLEBLIE KROHI
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#terms',
-      name: 'Глоссарий трейдинга',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Трейдинг',
-          description:
-            'Торговля финансовыми инструментами с целью извлечения прибыли из колебаний цен.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Технический анализ',
-          description:
-            'Метод прогнозирования цен на основе изучения графиков, паттернов и индикаторов.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Уровень поддержки',
-          description:
-            'Ценовая зона, где спрос достаточно силён, чтобы остановить падение цены.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Уровень сопротивления',
-          description:
-            'Ценовая зона, где предложение достаточно сильно, чтобы остановить рост цены.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Smart Money',
-          description:
-            'Концепция, описывающая действия крупных участников рынка и их влияние на цену.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Объёмный анализ',
-          description:
-            'Метод анализа рынка на основе торговых объёмов для определения намерений участников.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ложный пробой',
-          description:
-            'Выход цены за уровень с последующим возвратом и движением в противоположную сторону.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Стоп-лосс',
-          description:
-            'Защитный ордер для автоматического закрытия убыточной позиции.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Риск-менеджмент',
-          description:
-            'Система управления рисками для сохранения капитала и стабильной торговли.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Математическое ожидание',
-          description:
-            'Средний результат на сделку, определяющий прибыльность торговой системы на дистанции.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'WinRate',
-          description:
-            'Процент прибыльных сделок от общего количества сделок в системе.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Price Action',
-          description:
-            'Метод анализа на основе движения цены и свечных паттернов без индикаторов.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  EducationalOccupationalProgram
-  // ============================================================
-  private setEducationalOccupationalProgramSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOccupationalProgram',
-      '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#program',
-      name: 'Бесплатный курс по трейдингу',
-      description:
-        'Полная программа обучения трейдингу с нуля: от базовых понятий до профессиональной торговой системы',
-      provider: {
-        '@type': 'Person',
-        '@id': 'https://arapovtrade.com/#person',
-      },
-      timeToComplete: 'P3M',
-      occupationalCategory: 'Трейдер',
-      programType: 'Онлайн-курс',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-      hasCourse: {
-        '@type': 'Course',
-        '@id': 'https://arapovtrade.com/#free-course',
-        name: 'Обучение трейдингу с нуля',
-        description: 'Более 51+ статей и 78+ видеоуроков по трейдингу',
-        sameAs: ['https://www.wikidata.org/wiki/Q140750185'],
-        provider: { '@id': 'https://arapovtrade.com/#person' },
-      },
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

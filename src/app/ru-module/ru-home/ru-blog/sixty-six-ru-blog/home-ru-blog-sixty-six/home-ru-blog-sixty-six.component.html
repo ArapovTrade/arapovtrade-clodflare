@@ -30,8 +30,8 @@
                    : 'rgba(0, 130, 204, 0.15)',
                }"
              >
-               <div
-                 (click)="goToPreviousPage()"
+               <a
+                 [routerLink]="navigation.previous" rel="prev"
                  [ngClass]="{
                    previous_page: true,
 
@@ -66,9 +66,9 @@
                  <span class="previous_page_text-block">
                    ПРЕДЫДУЩАЯ <span class="page_none_block">СТАТЬЯ</span>
                  </span>
-               </div>
-               <div
-                 (click)="goToNextPage()"
+               </a>
+               <a
+                 [routerLink]="navigation.next" rel="next"
                  [ngClass]="{
                    next_page: true,
 
@@ -101,7 +101,7 @@
                      stroke-linejoin="round"
                    />
                  </svg>
-               </div>
+               </a>
              </div>
            </main>
            <div class="free-courses_main-container_side-bar">
@@ -159,7 +159,7 @@
                          type="checkbox"
                          [checked]="this.grr.includes(group)"
                          [value]="group"
-                         (change)="onGroupChange($event)"
+                         (change)="navigation.onGroupChange($event)"
                          [class.checked-class]="checkedGroup.includes(group)"
                        />
                        <div class="group-name-with-count">

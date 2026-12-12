@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-ru-blog-ten',
   templateUrl: './home-ru-blog-ten.component.html',
-  styleUrl: './home-ru-blog-ten.component.scss',
+  styleUrl: '../../../../../styles/articles/crypto-arbitrage.scss',
 })
 export class HomeRuBlogTenComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeRuBlogTenComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -87,17 +86,6 @@ export class HomeRuBlogTenComponent implements OnInit {
       link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -186,43 +174,6 @@ export class HomeRuBlogTenComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/ru/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -303,173 +254,12 @@ export class HomeRuBlogTenComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/cryptoarbitrage.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'криптоарбитраж',
           inLanguage: 'ru',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Независимый исследователь',
-        'трейдер',
-        'автор и основатель ArapovTrade',
-      ],
-      description:
-        'Независимый исследователь, практикующий трейдер, автор книг по трейдингу и научных публикаций. Специализируется на психологии трейдинга и когнитивных искажениях на финансовых рынках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Что такое криптоарбитраж простыми словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это доход на расхождении цены одной монеты между площадками: взять там, где дешевле, и отдать там, где дороже. Зазор рождается из несинхронности бирж и держится доли секунды, а затем котировки снова сходятся.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какие бывают виды криптоарбитража?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Главным образом два. Межбиржевой: монету берут на одной бирже, отдают на другой. Треугольный: в пределах одной биржи играют на рассинхроне тройки пар. Межбиржевой всегда тормозит о время и плату за перегон между площадками.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Можно ли реально заработать на арбитраже новичку?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'На мой взгляд нет. Зазор за доли секунды снимают высокочастотные алгоритмы крупных контор, а у частника остаток забирают комиссии, налоги и перегон монеты. На дистанции итог чаще отрицательный.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Безопасен ли арбитраж криптовалют?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ярлык безрисковый здесь обманчив. Никуда не деть комиссии, зависшие переводы и сбои, а под маской арбитража новичкам нередко подсовывают аферу с обещанием гарантированного дохода. Повод отнестись настороженно.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Что такое P2P-арбитраж и связки?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Это заработок на разнице курсов: купить криптовалюту дешевле у одного человека и продать дороже другому, а маршрут такой сделки называют связкой. Маржа обычно один-три процента за круг, поэтому нужен оборот и стартовый капитал, а сверху идут риск контрагента, блокировка счёта и налоги.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/ru/freestudying/crypto-arbitrage#howto',
-      name: 'Как разобраться и применять: Криптоарбитраж: что это и почему он не работает для новичков',
-      description:
-        'Пошаговый разбор темы и её практическое применение в торговле',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Что такое арбитраж на крипторынке',
-          text: 'Криптоарбитраж — это извлечение прибыли из расхождения в цене одной и той же монеты на разных площадках в одну и ту же секунду.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Виды криптоарбитража: межбиржевой и треугольный',
-          text: 'Форм наберётся несколько, но новичку хватит разобрать пару.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Почему арбитраж недоступен розничным трейдерам: скорость и комиссии',
-          text: 'Ядро вопроса простое: арбитраж не про чтение рынка, а про скорость и железо.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'P2P-арбитраж и связки: на чём здесь реально зарабатывают',
-          text: 'Чаще всего под арбитражом новичок имеет в виду P2P: купить криптовалюту дешевле у одного человека и продать дороже другому по связке, с маржой в один-три процента за круг.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глоссарий терминов статьи',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Криптоарбитраж',
-          description:
-            'Криптоарбитраж это извлечение прибыли из расхождения в цене одной и той же монеты на разных площадках в одну и ту же секунду.',
         },
       ],
     };

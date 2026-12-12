@@ -12,8 +12,8 @@
       <ul>
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
-            href="/en/main"
-            (click)="$event.preventDefault(); navigateTo('en/main')"
+            routerLink="/en/main"
+            (click)="menuOpen = false"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             Main
@@ -21,8 +21,8 @@
         </li>
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
-            href="/en/freestudying"
-            (click)="$event.preventDefault(); navigateTo('en/freestudying')"
+            routerLink="/en/freestudying"
+            (click)="menuOpen = false"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             free courses
@@ -30,8 +30,8 @@
         </li>
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
-            href="/en"
-            (click)="$event.preventDefault(); navigateTo('en')"
+            routerLink="/en"
+            (click)="menuOpen = false"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             About the author
@@ -39,8 +39,8 @@
         </li>
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
-            href="/en/studying"
-            (click)="$event.preventDefault(); navigateTo('en/studying')"
+            routerLink="/en/studying"
+            (click)="menuOpen = false"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             Professional courses
@@ -75,29 +75,29 @@
         >
           <li>
             <a
-              href="/en/main"
-              (click)="$event.preventDefault(); navigateTo('en/main')"
+              routerLink="/en/main"
+              (click)="menuOpen = false"
             >
               Main
             </a>
           </li>
           <li>
             <a
-              href="/en/freestudying"
-              (click)="$event.preventDefault(); navigateTo('en/freestudying')"
+              routerLink="/en/freestudying"
+              (click)="menuOpen = false"
             >
               free courses
             </a>
           </li>
           <li>
-            <a href="/en" (click)="$event.preventDefault(); navigateTo('en')">
+            <a routerLink="/en" (click)="menuOpen = false">
               About the author
             </a>
           </li>
           <li>
             <a
-              href="/en/studying"
-              (click)="$event.preventDefault(); navigateTo('en/studying')"
+              routerLink="/en/studying"
+              (click)="menuOpen = false"
             >
               Professional courses
             </a>
@@ -107,7 +107,7 @@
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
-          <button
+          <button aria-label="Language" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="toggleDropdown()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
@@ -150,36 +150,24 @@
           >
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                href="/uk/books"
-                (click)="
-                  $event.preventDefault();
-                  selectLang('ua');
-                  navigateTo('uk/books')
-                "
+                routerLink="/uk/books"
+                (click)="selectLang('ua'); menuOpen = false"
               >
                 UA
               </a>
             </li>
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                href="/ru/books"
-                (click)="
-                  $event.preventDefault();
-                  selectLang('ru');
-                  navigateTo('ru/books')
-                "
+                routerLink="/ru/books"
+                (click)="selectLang('ru'); menuOpen = false"
               >
                 RU
               </a>
             </li>
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                href="/en/books"
-                (click)="
-                  $event.preventDefault();
-                  selectLang('en');
-                  navigateTo('en/books')
-                "
+                routerLink="/en/books"
+                (click)="selectLang('en'); menuOpen = false"
               >
                 EN
               </a>
@@ -191,7 +179,7 @@
           [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
           [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
         >
-          <button *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
+          <button aria-label="Switch theme" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
             <div>
               <img
                 src="assets/redesignArapovTrade/img/LightMode_dark.png"
@@ -206,7 +194,7 @@
               />
             </div>
           </button>
-          <button *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
+          <button aria-label="Switch theme" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
             <div
               style="
                 background-color: #fcdb35;
@@ -234,7 +222,7 @@
         </div>
 
         <div class="menu-switcher" [class.open]="menuOpen">
-          <button
+          <button aria-label="Menu" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
@@ -600,8 +588,8 @@
         <div style="display: flex; flex-direction: row; ">
            <div class="menu-title-block" style="width: 25px !important; font-size: 14px!important;line-height: 2!important;">
           <a style="font-size: 14px !important; "
-            href="/uk/books"
-            (click)="$event.preventDefault(); navigateTo('uk/books')"
+            routerLink="/uk/books"
+            (click)="menuOpen = false"
             class="menu-title_text"
           >
             UA 
@@ -610,8 +598,8 @@
         <div><span style="color: gray; width: 25px; font-size: 25px; ">-</span></div>
         <div class="menu-title-block" style="width: 25px !important; margin-left: 5px; line-height: 2!important;font-size: 14px!important;">
           <a style="font-size: 14px !important; "
-            href="/ru/books"
-            (click)="$event.preventDefault(); navigateTo('ru/books')"
+            routerLink="/ru/books"
+            (click)="menuOpen = false"
             class="menu-title_text"
           >
             RU
@@ -625,27 +613,27 @@
           <span class="menu-title">Menu</span>
           <div class="menu-title-block">
             <a 
-              href="/en/main"
-              (click)="$event.preventDefault(); navigateTo('en/main')"
+              routerLink="/en/main"
+              (click)="menuOpen = false"
               class="menu-title_text"
               >Main page</a
             >
           </div>
           <div class="menu-title-block">
-            <a href="/en"
-              (click)="$event.preventDefault(); navigateTo('en')" class="menu-title_text"
+            <a routerLink="/en"
+              (click)="menuOpen = false" class="menu-title_text"
               >About the author of the course</a
             >
           </div>
           <div class="menu-title-block">
-            <a href="/en/studying"
-              (click)="$event.preventDefault(); navigateTo('en/studying')" class="menu-title_text"
+            <a routerLink="/en/studying"
+              (click)="menuOpen = false" class="menu-title_text"
               >Trading courses</a
             >
           </div>
           <div class="menu-title-block">
-            <a  href="/en/freestudying"
-              (click)="$event.preventDefault(); navigateTo('en/freestudying')" class="menu-title_text"
+            <a  routerLink="/en/freestudying"
+              (click)="menuOpen = false" class="menu-title_text"
               >Free Trading Education</a
             >
           </div>
@@ -655,12 +643,12 @@
           <span class="menu-title">Links</span>
            
           <a
-            href="/en/privacy-policy" (click)="$event.preventDefault(); navigateTo('en/privacy-policy')"
+            routerLink="/en/privacy-policy" (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Privacy Policy</a
           >
           <a
-            href="/en/disclaimer" (click)="$event.preventDefault(); navigateTo('en/disclaimer')"
+            routerLink="/en/disclaimer" (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >Disclaimer</a
           >
@@ -669,7 +657,7 @@
         <div class="menu">
           <span class="menu-title">Our Projects</span>
           <a
-            href="/en/freestudying/about" (click)="$event.preventDefault(); navigateTo('en/freestudying/about')"
+            routerLink="/en/freestudying/about" (click)="menuOpen = false"
             class="menu-title-block menu-title_text"
             >About ArapovTrade</a
           >

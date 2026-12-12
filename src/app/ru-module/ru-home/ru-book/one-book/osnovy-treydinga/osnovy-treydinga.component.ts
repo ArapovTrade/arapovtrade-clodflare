@@ -17,7 +17,7 @@ import { DOCUMENT } from '@angular/common';
 @Component({
   selector: 'app-osnovy-treydinga',
   templateUrl: './osnovy-treydinga.component.html',
-  styleUrl: './osnovy-treydinga.component.scss',
+  styleUrl: '../../../../../styles/book.scss',
 })
 export class OsnovyTreydingaComponent
   implements OnInit, AfterViewInit, OnDestroy
@@ -265,56 +265,6 @@ export class OsnovyTreydingaComponent
       //     },
       //   ],
       // },
-    };
-  }
-
-  private faqSchema() {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      name: 'Вопросы и ответы по книге "Основы трейдинга"',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Книга действительно бесплатная?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Да, книга «Основы трейдинга» доступна для скачивания абсолютно бесплатно в формате EPUB. Автор предоставляет её как часть бесплатной образовательной программы на платформе arapovtrade.com.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Для кого эта книга?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Книга предназначена для начинающих трейдеров, которые хотят понять основы финансовых рынков, а также для инвесторов, желающих разобраться в биржевой торговле. Опыт в трейдинге не требуется.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'В каком формате доступна книга?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Книга доступна в формате EPUB, который поддерживается большинством электронных книг и приложений для чтения.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Кто автор книги?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Автор книги — Игорь Арапов, практикующий трейдер с 2013 года. Создатель образовательной платформы aarapovtrade.com с 51+ статьями и YouTube канала @ArapovTrade с 78+ видеоуроками по трейдингу.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Какой ISBN у книги?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'ISBN книги: 979-8-90243-075-9. Это международный стандартный книжный номер, зарегистрированный в Bowker Books in Print.',
-          },
-        },
-      ],
     };
   }
 }

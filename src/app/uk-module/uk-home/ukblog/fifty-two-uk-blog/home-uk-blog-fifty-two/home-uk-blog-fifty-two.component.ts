@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fifty-two',
   templateUrl: './home-uk-blog-fifty-two.component.html',
-  styleUrl: './home-uk-blog-fifty-two.component.scss',
+  styleUrl: '../../../../../styles/articles/adx-indicator.scss',
 })
 export class HomeUkBlogFiftyTwoComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -84,17 +83,6 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -183,43 +171,6 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -299,179 +250,12 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/adx.jpeg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords: 'adx (average directional index), технічний аналіз',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що показує індикатор ADX?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Силу тренду, але не його напрям. Значення від нуля до ста: що вище, то сильніший рух, неважливо, вгору він чи вниз. Низькі значення говорять про слабкий ринок або боковик, високі про виражений тренд.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи показує ADX напрям ціни?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ні. ADX вимірює лише силу руху, але не його сторону. Високе значення буває і у висхідному, і в низхідному тренді. Напрям доводиться визначати іншими інструментами, наприклад за рівнями або за лініями +DI і -DI.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи можна входити в угоду за ADX?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Сам по собі ADX сигналу на вхід не дає. Він лише підтверджує наявність сильного тренду, але не вказує сторону і точку входу, а високе значення часто з'являється вже в розпалі руху. Це фільтр, а не сигнал.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'З чим поєднувати ADX?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'З інструментами, що показують напрям: наприклад із ковзними середніми або рівнями. ADX закриває їхнє слабке місце, відсіюючи боковик, де трендові стратегії не працюють, і підтверджуючи силу руху.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке +DI і -DI в ADX?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Це дві допоміжні лінії спрямованого руху всередині індикатора: +DI відображає силу покупців, -DI силу продавців. Коли +DI вище за -DI, перевага в зростання, і навпаки. Вони підказують сторону, але саму силу тренду показує лінія ADX, а точку входу я беру за рівнями і обсягом.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/adx-indicator#howto',
-      name: 'Як розібратися і застосувати ADX (Average Directional Index)',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Розберіться, що таке індикатор ADX',
-          text: 'ADX це індикатор сили спрямованого руху, який оцінює, наскільки виражений поточний тренд, але не вказує його сторону, вгору він чи вниз.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Дізнайтеся, як ADX вимірює силу тренду',
-          text: 'ADX працює через порівняння висхідного і низхідного тиску на ціну через дві лінії спрямованого руху, +DI і -DI.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Лінії +DI і -DI та рівні 20/25/40: як читати індикатор',
-          text: 'Лінії +DI і -DI показують сторону, а рівні ADX силу: нижче 20 флет, 20-25 зародження, вище 25 тренд, вище 40 сильний і часто перегрітий.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Зрозумійте, чому ADX це фільтр, а не сигнал на вхід',
-          text: 'Сам по собі ADX не каже, коли купувати чи продавати; він підтверджує наявність тренду, а напрям і вхід беруть за рівнями і обсягом.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'ADX (Average Directional Index)',
-          description:
-            'Індикатор сили спрямованого руху, який оцінює, наскільки виражений поточний тренд, але не вказує його сторону, вгору він чи вниз.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: '+DI і -DI',
-          description:
-            'Це дві лінії спрямованого руху всередині ADX: +DI відображає силу покупців, -DI силу продавців; їхнє взаємне положення показує сторону переваги, але не точку входу.',
         },
       ],
     };

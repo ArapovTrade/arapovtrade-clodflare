@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -13,14 +14,16 @@ import { ArticlesService } from '../../../../../servises/articles.service';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home-uk-blog-eight',
   templateUrl: './home-uk-blog-eight.component.html',
-  styleUrl: './home-uk-blog-eight.component.scss',
+  styleUrl: '../../../../../styles/articles/bitcoin-guide.scss',
 })
 export class HomeUkBlogEightComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -44,10 +47,6 @@ export class HomeUkBlogEightComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -91,17 +90,6 @@ export class HomeUkBlogEightComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -190,43 +178,6 @@ export class HomeUkBlogEightComponent implements OnInit {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -307,165 +258,12 @@ export class HomeUkBlogEightComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/bitcoin.webp',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Криптовалюта',
           keywords: 'біткоїн',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке біткоїн простими словами?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Біткоїн це перша й найбільша криптовалюта. Цифрові гроші без банку та держави, з жорстким лімітом у 21 мільйон монет. Перекази йдуть напряму між людьми й зберігаються в спільному ланцюжку блоків.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як аналізувати біткоїн для торгівлі?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Я дивлюся на нього як на звичайний актив: спершу ключові рівні, потім обсяги. Рівні показують, де ринок розвертався, а обсяги, хто за цим стоїть. Новини й хайп я майже не беру до уваги.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Де дивитися реальний обсяг по біткоїну?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Я дивлюся обсяг по ф'ючерсах CME, а не по крипто-біржах. На багатьох крипто-біржах обсяг тиковий і його легко завищити, а CME дає справжні дані по контрактах, куди приходить і великий капітал.",
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи варто торгувати біткоїн на халвінгу?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Сам халвінг як сигнал я не торгую. Минулі цикли не дають гарантії, а вхід лише через дату в календарі це і є торгівля наосліп. Я працюю за трендом і обсягами, які складаються вже після події.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/bitcoin-guide#howto',
-      name: 'Як розібратися і застосувати: Біткоїн у трейдингу у 2026 році',
-      description:
-        'Покроковий розбір теми та її практичне застосування в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке біткоїн і як він працює простими словами',
-          text: 'Біткоїн — це перша й найбільша криптовалюта, цифрові гроші без центрального банку та держави.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Рівні підтримки та опору біткоїна: як їх читати',
-          text: "Біткоїн я читаю тими самими очима, що ф'ючерс або золото.",
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: "Об'ємний аналіз BTC: як читати дії великих гравців",
-          text: 'Рівні показують де, а обсяги показують хто.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Біткоїн і халвінг: як цикл впливає на тренд',
-          text: 'Халвінг — це заплановане скорочення винагороди майнерам удвічі, яке відбувається приблизно раз на чотири роки.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Біткоїн',
-          description:
-            'Біткоїн це перша й найбільша криптовалюта, цифрові гроші без центрального банку та держави.',
         },
       ],
     };

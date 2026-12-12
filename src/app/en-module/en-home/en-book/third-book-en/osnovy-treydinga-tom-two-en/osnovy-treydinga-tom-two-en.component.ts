@@ -17,7 +17,7 @@ import { DOCUMENT } from '@angular/common';
 @Component({
   selector: 'app-osnovy-treydinga-tom-two-en',
   templateUrl: './osnovy-treydinga-tom-two-en.component.html',
-  styleUrl: './osnovy-treydinga-tom-two-en.component.scss',
+  styleUrl: '../../../../../styles/book.scss',
 })
 export class OsnovyTreydingaTomTwoEnComponent
   implements OnInit, AfterViewInit, OnDestroy
@@ -286,56 +286,6 @@ export class OsnovyTreydingaTomTwoEnComponent
       //     },
       //   ],
       // },
-    };
-  }
-
-  private faqSchema() {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      name: 'Trading Fundamentals. Volume 2: Practice – Free Book by Igor Arapov - FAQ',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Is the book really free?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes, the book "Trading Fundamentals. Volume 2: Practice" is available for download absolutely free of charge in EPUB format. The author provides it as part of a free educational program on the arapovtrade.com platform.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'For whom is this book?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The book is intended for beginners in trading who want to understand the basics of financial markets, as well as for investors who wish to learn about stock trading. No experience in trading is required.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'In what format is the book available?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The book is available in EPUB format, which is supported by most e-readers and reading applications.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Who is the author of the book?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The author of the book is Igor Arapov, a practicing trader since 2013. Creator of the educational platform arapovtrade.com with 51+ articles and a YouTube channel @ArapovTrade with 78+ video tutorials on trading.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the ISBN of the book?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "The book's ISBN is 979-8-90243-755-0. This is an International Standard Book Number registered with Bowker Books in Print.",
-          },
-        },
-      ],
     };
   }
 }

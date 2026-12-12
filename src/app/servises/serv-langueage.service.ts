@@ -29,21 +29,8 @@ export class ServLangueageService {
   }
 
   private detectLanguageCode(): number {
-    const path = this.router.url;
-
-    const segments = path.split('/').filter((segment) => segment);
-
-    const langSegment = segments[0];
-    switch (langSegment) {
-      case 'uk':   // тут надо добавить 2 новые страницы ЕН майн и ру мейн а так же пустую '' которая будет задавать укр
-        return 1;
-      case 'ru':
-        return 2;
-      case 'en':
-        return 3;
-      default:
-        return 1;
-    }
+    const langSegment = this.router.url.split(/[?#]/, 1)[0].split('/')[1];
+    return langSegment === 'ru' ? 2 : langSegment === 'en' ? 3 : 1;
   }
 
   getLanguageCode(): number {

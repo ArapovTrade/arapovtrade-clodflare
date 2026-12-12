@@ -1,16 +1,16 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
   ChangeDetectorRef,
   Inject,
-  Renderer2,
   signal,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';import { ActivatedRoute } from '@angular/router';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -20,6 +20,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
   styleUrl: './home-uk-blog-sixty-eight.component.scss',
 })
 export class HomeUkBlogSixtyEightComponent {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -27,7 +29,6 @@ export class HomeUkBlogSixtyEightComponent {
     private router: Router,
     private themeService: ThemeservService, private route: ActivatedRoute,
     private artickleServ: ArticlesService,
-    private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
@@ -41,11 +42,6 @@ export class HomeUkBlogSixtyEightComponent {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -117,17 +113,6 @@ export class HomeUkBlogSixtyEightComponent {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -216,43 +201,6 @@ export class HomeUkBlogSixtyEightComponent {
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -286,255 +234,5 @@ export class HomeUkBlogSixtyEightComponent {
         /* ignore invalid */
       }
     });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
-
-  // ============================================================
-  //  ARTICLE
-  // ============================================================
-  private setArticleSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: 'Ринковий аукціон та сентимент: механіка ціноутворення',
-          description:
-            'Теорія ринкового аукціону: фази балансу та дисбалансу, аналіз сентименту учасників, інструменти та практичне застосування',
-          image:
-            'https://arapovtrade.com/assets/img/content/marketauctiondevelops1.png',
-          author: {
-            '@id': 'https://arapovtrade.com/uk#person',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'ArapovTrade',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-            },
-          },
-          datePublished: '2026-03-15T00:00:00Z',
-          dateModified: '2026-04-15T00:00:00Z',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/uk#person',
-      name: 'Ігор Арапов',
-      alternateName: [
-        'Igor Arapov',
-        'Арапов Игорь',
-        'I. Arapov',
-        'Игорь Арапов',
-        'І. В. Арапов',
-        'Арапов Ігор',
-        'Arapov Igor',
-      ],
-      url: 'https://arapovtrade.com/uk',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що таке ринковий аукціон?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Механізм формування ціни через взаємодію попиту та пропозиції. Ціна рухається до рівнів рівноваги.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що таке баланс і дисбаланс?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Баланс — попит і пропозиція рівні, ціна в діапазоні. Дисбаланс — одна сторона домінує, формується тренд.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як використовувати Market Profile?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Знаходьте POC, VAH, VAL. Вихід за межі Value Area з обсягом — початок тренду.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Що показує Fear & Greed Index?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Переважні настрої: високі значення — жадібність, низькі — страх.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як маркет-мейкери використовують сентимент?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Бачать позиціонування натовпу і рухають ціну до зон стоп-ордерів.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      name: 'Як аналізувати ринковий аукціон',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Визначте поточну фазу',
-          text: 'Баланс чи дисбаланс визначає стратегію торгівлі.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Знайдіть ключові рівні',
-          text: 'POC, VAH, VAL показують зони інтересу учасників.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Оцініть сентимент',
-          text: 'Fear & Greed Index, Put/Call Ratio, співвідношення позицій.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Аналізуйте обсяги',
-          text: 'Зростання обсягів підтверджує рух.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Шукайте точки входу',
-          text: 'Вхід при виході з балансу або відскоку від POC.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Термінологія ринкового аукціону',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'Ринковий аукціон',
-          description: 'Механізм формування ціни через попит і пропозицію',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Баланс',
-          description: 'Фаза рівноваги попиту та пропозиції',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Дисбаланс',
-          description: 'Фаза домінування однієї сторони',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Market Profile',
-          description: 'Інструмент розподілу обсягів за рівнями',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'POC',
-          description: 'Point of Control — рівень максимального обсягу',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'VAH',
-          description: 'Value Area High — верхня межа зони вартості',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'VAL',
-          description: 'Value Area Low — нижня межа зони вартості',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Сентимент',
-          description: 'Сукупний настрій учасників ринку',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Fear & Greed Index',
-          description: 'Індекс страху та жадібності',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'Put/Call Ratio',
-          description:
-            'Співвідношення опціонів на продаж до опціонів на купівлю',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
   }
 }

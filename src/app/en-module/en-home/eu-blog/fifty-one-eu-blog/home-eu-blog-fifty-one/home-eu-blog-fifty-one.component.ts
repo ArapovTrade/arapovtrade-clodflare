@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-eu-blog-fifty-one',
   templateUrl: './home-eu-blog-fifty-one.component.html',
-  styleUrl: './home-eu-blog-fifty-one.component.scss',
+  styleUrl: '../../../../../styles/articles/atr-indicator.scss',
 })
 export class HomeEuBlogFiftyOneComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -41,10 +44,6 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -80,14 +79,6 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
       link: 'https://arapovtrade.com/en/freestudying/freeeducation',
     },
   ];
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-    this.router.navigate(['/en/freestudying'], {
-      queryParams: { group: value },
-    });
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -164,39 +155,6 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
-  }
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-    this.router.navigate(['/en/freestudying', nextpage]);
   }
 
   private removeSelectedSchemas(): void {
@@ -279,194 +237,12 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/atrindicator.jpg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Technical Analysis',
           keywords: 'atr (average true range)',
           inLanguage: 'en',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Independent researcher',
-        'Trader',
-        'Author and founder of ArapovTrade',
-      ],
-      description:
-        'Independent researcher, practising trader, author of trading books and scientific publications. Specialises in trading psychology and cognitive biases in financial markets.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What does the ATR indicator show?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The average range of price over a period, that is, volatility. It does not hint at the side of the move: an equally high value appears both in a rise and in a fall. It is a gauge of amplitude, not a signal to enter.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do you set a stop-loss with ATR?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Hide the stop beyond the current range of the move, not inside it. On a calm market it comes out tighter, on a volatile one wider. Because of that, ordinary noise sweeps it noticeably less often than a stop placed by eye.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What ATR multiplier should you use for the stop?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'A common frame is about 1.5 times ATR for fast intraday trades, 2 times for swing trades, and 3 times for position trades held longer: the shorter you hold, the tighter the multiple. None of these numbers is sacred; they are a starting point, and the real aim is only that the stop reflects how the asset moves rather than a round figure.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do you size a position with ATR?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Take the money you are willing to lose on the trade and divide it by the stop distance in ATR. A volatile instrument then gets fewer units and a calm one more, so the loss in money stays the same across both. That keeps one wild instrument from dominating your risk.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can ATR tell you a reversal?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Not directly; ATR is not a reversal indicator. But its high values often coincide with the climax of a move, and that is a reason to prepare to lock in or to wait for a shift into a flat, rather than a command to close this very second.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What ATR period should you choose?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Fourteen is the default. That period gives a smoothed read of the range and covers most tasks. It is worth changing only for a specific trading style, while a beginner does better staying on the standard value.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/en/freestudying/atr-indicator#howto',
-      name: 'How to understand and apply the ATR indicator in trading',
-      description:
-        'A step-by-step look at what ATR measures and how to apply it in trading',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'What ATR (Average True Range) is and how it is calculated',
-          text: 'ATR (Average True Range) is an indicator of the average true range; it shows how much price travels on average over a period.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'How to set a stop-loss with ATR',
-          text: 'ATR shows the live range right now, so the stop is logically hidden beyond that range rather than inside it.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'ATR multipliers, position size, and the trailing stop',
-          text: 'Set the stop at a multiple of ATR, let the same range fix the position size, and trail the stop a few ATRs below the high to let a winner run.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'ATR at its highs: a cue to take profit',
-          text: "ATR is not used to catch reversals, but its extreme readings hint the move's fuel is nearly burnt and it is time to prepare an exit.",
-        },
-        {
-          '@type': 'HowToStep',
-          position: 5,
-          name: 'Volatility compression and expansion: how ATR helps a trader',
-          text: 'The market breathes: compression, then expansion, then compression again, and ATR makes that rhythm visible to the eye.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Glossary of terms in this article',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'ATR (Average True Range)',
-          description:
-            'ATR (Average True Range) is an indicator of the average true range; it shows how much price travels on average over a period.',
-        },
-        {
-          '@type': 'DefinedTerm',
-          name: 'true range',
-          description:
-            "The true range of a candle is the largest of three distances: the candle's own high-to-low range, the gap from its high to the previous close, and from its low to that close, so it captures gaps between candles.",
         },
       ],
     };

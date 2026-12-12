@@ -1,3 +1,4 @@
+import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
   OnInit,
@@ -10,16 +11,18 @@ import { DOCUMENT } from '@angular/common';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
   selector: 'app-home-uk-blog-fifty-one',
   templateUrl: './home-uk-blog-fifty-one.component.html',
-  styleUrl: './home-uk-blog-fifty-one.component.scss',
+  styleUrl: '../../../../../styles/articles/atr-indicator.scss',
 })
 export class HomeUkBlogFiftyOneComponent implements OnInit {
+  readonly navigation = injectArticleNavigation();
+
   constructor(
     private meta: Meta,
     private titleService: Title,
@@ -42,10 +45,6 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
   ngOnInit(): void {
     this.removeSelectedSchemas();
     this.setArticleSchema();
-    // this.setPersonSchema();
-    // this.setFaqSchema();
-    // this.setHowToSchema();
-    // this.setGlossarySchema();
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -85,17 +84,6 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
       link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
     },
   ];
-
-  onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: value },
-    });
-
-    this.checkedGroup = this.artickleServ.selectedGroups;
-  }
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;
@@ -185,43 +173,6 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
     this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
-  goToNextPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (this.artickleServ.ukrArtickles.length - 1 == index) {
-      nextpage = this.artickleServ.ukrArtickles[0].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index + 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
-  goToPreviousPage() {
-    let nextpage: any;
-    const path: string =
-      this.router.url.split('/')[this.router.url.split('/').length - 1];
-    let index = this.artickleServ.ukrArtickles.findIndex(
-      (a) => a.linkUkr == path,
-    );
-
-    if (index == 1) {
-      nextpage =
-        this.artickleServ.ukrArtickles[
-          this.artickleServ.ukrArtickles.length - 1
-        ].linkUkr;
-    } else {
-      nextpage = this.artickleServ.ukrArtickles[index - 1].linkUkr;
-    }
-
-    this.router.navigate(['/uk/freestudying', nextpage]);
-  }
-
   private removeSelectedSchemas(): void {
     const typesToRemove = [
       'Article',
@@ -302,165 +253,12 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
           image: {
             '@type': 'ImageObject',
             url: 'https://arapovtrade.com/assets/img/content/atrindicator.jpg',
-            width: 1200,
-            height: 630,
+            width: 1600,
+            height: 600,
           },
           articleSection: 'Технічний аналіз',
           keywords: 'atr (average true range)',
           inLanguage: 'uk',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  PERSON
-  // ============================================================
-  private setPersonSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': 'https://arapovtrade.com/#person',
-      name: 'Igor Arapov',
-      alternateName: [
-        'Ігор Арапов',
-        'Игорь Арапов',
-        'Арапов Игорь',
-        'Арапов Ігор',
-        'Arapov Igor',
-        'I. Arapov',
-        'І. В. Арапов',
-      ],
-      url: 'https://arapovtrade.com/',
-      image:
-        'https://arapovtrade.com/assets/redesignArapovTrade/img/imageAuthor-light.png',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q137454477',
-        'https://scholar.google.com/citations?user=N440tWQAAAAJ',
-        'https://orcid.org/0009-0003-0430-778X',
-        'https://isni.org/isni/0000000529518564',
-        'https://www.amazon.com/stores/author/B0GBRFY457',
-        'https://github.com/ArapovTrade',
-        'https://ua.linkedin.com/in/arapovtrade',
-        'https://www.youtube.com/@ArapovTrade',
-        'https://t.me/ArapovTrade',
-      ],
-      jobTitle: [
-        'Незалежний дослідник',
-        'трейдер',
-        'автор і засновник ArapovTrade',
-      ],
-      description:
-        'Незалежний дослідник, практикуючий трейдер, автор книг з трейдингу та наукових публікацій. Спеціалізується на психології трейдингу та когнітивних упередженнях на фінансових ринках.',
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  FAQ
-  // ============================================================
-  private setFaqSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Що показує індикатор ATR?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Середній розмах ціни за період, тобто волатильність. Сторону руху він не підказує: однаково високе значення буває і в зростанні, і в падінні. Це вимірювач амплітуди, а не сигнал на вхід.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Як поставити стоп-лосс за ATR?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ховати стоп за поточний розмах руху, а не всередині нього. На спокійному ринку він вийде вужчим, на волатильному ширшим. За рахунок цього звичайний шум знімає його помітно рідше, ніж стоп, виставлений на око.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Чи можна за ATR визначити розворот?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Напряму ні, розворотним індикатором ATR не є. Але його високі значення часто збігаються з кульмінацією руху, і це привід готувати фіксацію або чекати переходу у флет, а не команда закриватися цієї ж миті.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Який період ATR обрати?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'За замовчуванням ставлять чотирнадцять. Такий період дає згладжену оцінку розмаху і закриває більшість задач. Міняти його варто лише під конкретний стиль торгівлі, а новачку простіше лишитися на стандартному значенні.',
-          },
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  HOWTO
-  // ============================================================
-  private setHowToSchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      '@id': 'https://arapovtrade.com/uk/freestudying/atr-indicator#howto',
-      name: 'Як розібратися й застосовувати індикатор ATR у трейдингу',
-      description:
-        'Покроковий розбір того, що міряє ATR і як застосовувати його в торгівлі',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Що таке ATR (Average True Range) і як він рахується',
-          text: 'ATR (Average True Range) це індикатор середнього істинного діапазону; він показує, на скільки в середньому гуляє ціна за період.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Як ставити стоп-лосс за ATR',
-          text: 'ATR показує живий розмах прямо зараз, тому стоп логічно ховати за цим розмахом, а не всередині нього.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'ATR на максимумі: сигнал зафіксувати позицію',
-          text: 'Розворот за ATR не ловлять, але його крайні значення натякають, що паливо руху майже вигоріло і час готувати вихід.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Фази стиснення та розширення волатильності: як ATR допомагає трейдеру',
-          text: 'Ринок дихає: стиснення, потім розширення, потім знову стиснення, і ATR робить цей ритм видимим оку.',
-        },
-      ],
-    };
-
-    this.addJsonLdSchema(data);
-  }
-
-  // ============================================================
-  //  GLOSSARY
-  // ============================================================
-  private setGlossarySchema(): void {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'DefinedTermSet',
-      name: 'Глосарій термінів статті',
-      hasDefinedTerm: [
-        {
-          '@type': 'DefinedTerm',
-          name: 'ATR (Average True Range)',
-          description:
-            'ATR (Average True Range) це індикатор середнього істинного діапазону; він показує, на скільки в середньому гуляє ціна за період.',
         },
       ],
     };
