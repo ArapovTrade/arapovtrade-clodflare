@@ -18,12 +18,12 @@
     z-index: -1;
 }
 .popup-button {
-    width: 60px;
   position: fixed;
-  top: 88%;
-    left: 5%;
-  z-index: 1111000;
-//    width: 80px !important;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: max(5%, env(safe-area-inset-left, 0px));
+  width: 60px;
+  height: 60px;
+  z-index: 111000;
 }
 .popup-button :hover{
     .help_message{
@@ -80,25 +80,6 @@ font-family: 'Lato';
  font-family: 'Lato' ;
  
   user-select: none;
-}
-
-@media (min-width: 600px) {
-  .popup-button {
-    position: fixed;
-        top: 87%;
-    left: 5%;
-    z-index: 111000; 
-    // width: 80px !important;
-  }
-}
-@media (min-width: 800px) {
-  .popup-button {
-    position: fixed;
-        top: 88%;
-    left: 5%;
-    z-index: 111000;
-    // width: 80px !important;
-  }
 }
 
 .displNone {
@@ -453,8 +434,8 @@ gap: 10px;
 
 .scroll-to-top {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   width: 60px;
   height: 60px;
   cursor: pointer;
@@ -632,21 +613,19 @@ gap: 10px;
 @media (max-width: 766px) {
   .popup-button,
   .scroll-to-top {
-    top: auto;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     transform: scale(.8);
   }
 
   .popup-button {
-    left: 16px;
-    height: 60px;
+    left: calc(16px + env(safe-area-inset-left, 0px));
     transform-origin: bottom left;
 
     button > svg { display: block; }
   }
 
   .scroll-to-top {
-    right: 16px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
     transform-origin: bottom right;
   }
 }

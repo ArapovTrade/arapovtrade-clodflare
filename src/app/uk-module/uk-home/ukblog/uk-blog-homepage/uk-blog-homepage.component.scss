@@ -1166,10 +1166,8 @@ border: 2px solid transparent;
     flex-shrink: 0;
   }
   .author-page_section-one {
-    // height: fit-content;
-    min-height: 690px;
     width: 100%;
-    padding: 0 20px;
+    padding: 0 20px 32px;
   }
   .author-page_main-block {
     width: 100%;
@@ -1224,14 +1222,6 @@ border: 2px solid transparent;
 left: 0;
     background-size: 427% 293% !important;
     
-  }
-  .follow-us-block{
-    width: 335px;
-        top: 545px;
-
-  }
-  .icons{
-    width: 200px;
   }
   .image_table_block{
     width: 100%;
@@ -1377,65 +1367,7 @@ display: flex
     
   }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width: 373px){
-.follow-us-block{
-          width: 315px;
-        top: 550px;
-}
-}
-
-@media (max-width: 342px){
-.follow-us-block{
-          width: 315px;
-        top: 550px;
-        display: none;
-}
-}
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* === Скрываем блок на десктопе (>1200px) === */
 @media (min-width: 1201px) {
@@ -1535,10 +1467,6 @@ display: flex
     width: 100%;
     margin-bottom: 25px;
   }
-  
-   
-
-   
 
   .groups_menu-wrapper {
     position: absolute;
@@ -1588,42 +1516,6 @@ display: flex
   height: 530px;
 }
 }
-
-
- 
-
- 
-@media (max-width: 440px){
-.follow-us-block{
-         flex-wrap: wrap;
-    gap: 0;
-    top: 600px;
-}
-}
-
-
-@media (max-width: 373px){
-.follow-us-block{
-          width: 315px;
-        top: 590px;
-}
-}
-
-@media (max-width: 359px){
-.follow-us-block{
-          width: 315px;
-        
-        display: none;
-}
-}
-
-
-
-
-
-
-
-
 
 // new block
 

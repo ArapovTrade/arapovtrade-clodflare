@@ -88,9 +88,43 @@
       flex: none;
     }
 
+    // Keep links in the text flow and clear of the floating controls.
+    .follow-us-block {
+      position: static;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      margin-top: 24px;
+      gap: 8px;
+    }
+
+    .follow-us-block .icons {
+      width: min(280px, calc(100vw - 136px));
+      margin: 0;
+      justify-content: space-between;
+      gap: 0;
+    }
+
+    .icons .fb {
+      --icon-size: clamp(26px, 8.4vw, 38px);
+      width: var(--icon-size);
+      height: var(--icon-size);
+      padding: 0;
+    }
+
+    .icons .fb a {
+      position: absolute;
+      inset: -2px;
+      align-items: center;
+      border-radius: 50%;
+    }
+
     .author-page_section-one .cube {
       left: auto;
       right: 0;
+      transform: scale(.55);
+      transform-origin: right center;
     }
 
     .artickle-block_item .free-courses_item_img {
