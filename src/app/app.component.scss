@@ -25,10 +25,10 @@
   height: 60px;
   z-index: 111000;
 }
-.popup-button :hover{
-    .help_message{
-        display: block;
-    }
+@media (hover: hover) and (pointer: fine) {
+  .popup-button button:hover .help_message {
+    display: block;
+  }
 }
 .contact-sign-popup {
   align-items: center;

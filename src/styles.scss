@@ -4788,33 +4788,27 @@ body:has(.popup-mainBlock) {
   }
 }
 
-// Keep the controls clear of article text and home page cards.
+// Keep the two fixed controls independent so the space between them stays tappable.
 @media (max-width: 1200px) {
   app-root:has(.next-page-block, .open-ecosystem_cards) {
     .footer:has(.component-1f) {
-      padding-bottom: 16px;
+      padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     }
 
     .contact-dock {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 20px calc(16px + env(safe-area-inset-bottom, 0px));
-      background: #0c263a;
-
       .popup-button,
       .scroll-to-top {
-        position: static;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
         transform: scale(.8);
         transform-origin: center;
       }
 
       .popup-button {
-        position: relative;
-        inset: auto;
+        left: calc(20px + env(safe-area-inset-left, 0px));
       }
 
       .scroll-to-top {
+        right: calc(20px + env(safe-area-inset-right, 0px));
         background: white;
         border-radius: 50%;
       }
@@ -4825,11 +4819,7 @@ body:has(.popup-mainBlock) {
     }
   }
 
-  app-root:has(.dark-theme-main-cont .next-page-block, .open-ecosystem-dark .open-ecosystem_cards) .contact-dock {
-    background: #000;
-
-    .scroll-to-top {
-      background: #212205;
-    }
+  app-root:has(.dark-theme-main-cont .next-page-block, .open-ecosystem-dark .open-ecosystem_cards) .contact-dock .scroll-to-top {
+    background: #212205;
   }
 }
