@@ -24,8 +24,9 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  // Mobile browser bars can move during scroll. Keep the first screen stable.
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh;
   color: var(--primary);
   background:
     url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) 0 0 / 100% 100% no-repeat,
@@ -62,7 +63,7 @@
 
 .author-page_main-block_image-block {
   width: min(41.5%, 66vh, 525px);
-  width: min(41.5%, 66dvh, 525px);
+  width: min(41.5%, 66svh, 525px);
   flex: none;
 
   img { width: 100%; height: auto; display: block; }
@@ -429,19 +430,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     width: 100%;
     flex-direction: column-reverse;
     justify-content: center;
-    padding: clamp(12px, 2.5vh, 28px) 20px;
-    gap: clamp(12px, 2.5vh, 24px);
+    padding: min(5vw, 28px) 20px;
+    gap: min(5vw, 24px);
   }
 
   .author-page_main-block_text-block { width: 100%; max-width: 630px; display: block; }
   .author-page_main-block_image-block {
     width: 100%;
     max-width: 480px;
-    img {
-      max-height: clamp(134px, 100vh - 492px, 350px);
-      max-height: clamp(134px, 100dvh - 492px, 350px);
-      object-fit: contain;
-    }
+    img { aspect-ratio: 337 / 254; }
   }
   .author-page_main-block h1 { font-size: clamp(29px, 9.3vw, 40px); }
   .coins { display: none; }
@@ -471,6 +468,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 600px) {
+  .author-page_main-block_image-block img {
+    aspect-ratio: 13 / 8;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+  }
   .course-formats > span {
     display: flex;
     flex-direction: column;
@@ -503,22 +506,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 @media (max-width: 365px) {
-  .author-page_main-block { padding-inline: 12px; }
-  .course-intro p { font-size: 15px; }
+  .author-page_main-block { padding: 10px 12px; gap: 10px; }
+  .author-page_main-block_image-block img { aspect-ratio: 2 / 1; }
+  .course-intro p { font-size: 15px; margin: 10px auto 12px; }
+  .course-formats { margin-bottom: 12px; }
+  .course-actions { row-gap: 2px; }
   :host([lang='ru']) .course-formats > span { padding-inline: 2px; }
   .course-formats > span { padding-inline: 5px; }
   .course-formats b, .course-formats small { font-size: 12px; }
   .answer-buttons button { font-size: 14px; }
   .work-demo, .syllabus { padding-inline: 14px; }
-}
-
-@media (max-width: 600px) and (max-height: 760px) and (orientation: portrait) {
-  .author-page_main-block_image-block img { object-fit: cover; border-radius: 16px; }
-}
-
-@media (max-width: 600px) and (max-height: 660px) {
-  .author-page_main-block { padding-block: 10px; gap: 10px; }
-  .course-intro p { margin: 10px auto 12px; }
-  .course-formats { margin-bottom: 12px; }
-  .course-actions { row-gap: 2px; }
 }
