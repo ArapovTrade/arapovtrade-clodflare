@@ -3462,6 +3462,10 @@ border: 2.667px solid rgba(0, 130, 204, 0.08);
 .gradient-block-orange:hover {
   background: linear-gradient(90deg, #FCFE8A, #D6BA01); /* Более тёмные оттенки */
 }
+// Match the light ISBN badge without changing the gradient on other buttons.
+.isbn-block.gradient-block-orange {
+  border: 2px solid transparent;
+}
 .podrobnee-dark:hover{
    background: linear-gradient(90deg, #FCFE8A, #D6BA01) !important; 
    .text-p a{
