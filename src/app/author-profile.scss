@@ -236,6 +236,13 @@
 }
 
 @media (max-width: 1200px) {
+  .up-block .arrow-11 { display: none; }
+
+  .up-block .trading-definition {
+    .info-icon { display: none; }
+    .trading-definition-title { text-wrap: balance; }
+  }
+
   #person {
     align-items: center;
 
@@ -285,6 +292,12 @@
 
   .up-block .trading-definition {
     > section, > p.trading-definition-text { width: calc(100% - 30px); }
+
+    .trading-definition-title {
+      margin: 16px 15px 24px;
+      font-size: clamp(24px, 7vw, 30px);
+      line-height: 1.25;
+    }
 
     p.trading-definition-text {
       font-size: 17px;
