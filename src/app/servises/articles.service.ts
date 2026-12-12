@@ -11,6 +11,7 @@ export interface artickle {
   realTitleEn: string;
   linkUkr: string;
   imgUkr: string;
+  imgUk?: string;
   imgEn?: string;
   groupsUkr: string[];
   groupsRus: string[];
@@ -997,7 +998,7 @@ export class ArticlesService {
     //   id: 43,
     // },
     {
-      titleUkr: 'Мемкоїни: що це і чому це казино',
+      titleUkr: 'Мемкоїни: випуск, продаж і ризик втрати коштів',
       linkUkr: 'memecoins',
       imgUkr: '/assets/img/content/memecoins.jpeg',
       titleRus: 'Мемкоины: что это и почему это казино',
@@ -1221,6 +1222,7 @@ export class ArticlesService {
       titleUkr: 'Імбаланс і FVG (Fair Value Gap)',
       linkUkr: 'imbalance-fvg',
       imgUkr: '/assets/img/content/imbalanceandfvg.png',
+      imgUk: '/assets/img/content/imbalanceandfvg-en.png',
       imgEn: '/assets/img/content/imbalanceandfvg-en.png',
       titleRus: 'Имбаланс и FVG (Fair Value Gap)',
       titleEn: 'Imbalance and FVG (Fair Value Gap)',

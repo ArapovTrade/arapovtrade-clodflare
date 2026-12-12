@@ -312,12 +312,10 @@
          color: isDark ? '#fdff8b' : '#0074e6',
        }"
        class="linkrefinto"
-       >У фільтрі зліва</span
+       >У фільтрі за категоріями</span
      >
-     можна вибрати один із дев’яти тематичних розділів бібліотеки й відразу перейти до статей за темою. Тут статті розділені не за рівнем досвіду, а за
-     категоріями теорії трейдингу.
-     «Технічний аналіз» — це не одна стаття, а велика кількість тем:
-     читання графіка, розбір патернів і робота з індикаторами. Матеріали розділу разом розкривають усю тему.
+     можна вибрати один із дев’яти тематичних розділів бібліотеки й одразу перейти до статей за темою. Категорії об’єднують матеріали за змістом для різних рівнів підготовки.
+     Наприклад, «Технічний аналіз» об’єднує статті про читання графіка, патерни та індикатори.
 
      <span
        [ngStyle]="{
@@ -327,9 +325,7 @@
      >
        «Трейдинг для початківців»</span
      >
-     працює за тим самим принципом у вигляді послідовності: від питання «що
-     таке трейдинг» до вибору брокера і перших торгових стилів крок за кроком. Якщо потрібен «шлях з нуля», а не точковий пошук
-     за темами, переходьте на структурований курс для початківців.
+     містить матеріали від основ до вибору брокера й торгового стилю. Якщо хочете пройти ці теми послідовно, відкрийте структурований курс для початківців.
    </p>
  </div>
 </div>
@@ -420,7 +416,7 @@
           "
         >
           <a [routerLink]="['/uk/freestudying', article.linkUkr]">
-            <img [src]="article.imgUkr" [alt]="article.titleUkr" />
+            <img [src]="article.imgUk ?? article.imgUkr" [alt]="article.titleUkr" />
             <div class="title-wrapper">
               <span
                 [ngClass]="{
@@ -454,7 +450,7 @@
       class="side-bar_groups-title"
       [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
     >
-      Фiльтр по категорiям
+      Фільтр за категоріями
       <hr
         [ngStyle]="{
           border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
@@ -571,7 +567,7 @@
                 itemprop="url"
               >
                 <img
-                  [src]="article.imgUkr"
+                  [src]="article.imgUk ?? article.imgUkr"
                   [alt]="article.titleUkr"
                   itemprop="image"
                   loading="lazy"
@@ -740,7 +736,7 @@
                 "
               >
                 <a [routerLink]="['/uk/freestudying', article.linkUkr]">
-                  <img [src]="article.imgUkr" [alt]="article.titleUkr" />
+                  <img [src]="article.imgUk ?? article.imgUkr" [alt]="article.titleUkr" />
                   <div class="title-wrapper">
                     <span
                       [ngClass]="{
@@ -773,7 +769,7 @@
             class="side-bar_groups-title"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
-            Фiльтр по категорiям
+            Фільтр за категоріями
             <hr
               [ngStyle]="{
                 border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
@@ -849,7 +845,7 @@
               class="article-link"
             >
               <img
-                [src]="article.imgUkr"
+                [src]="article.imgUk ?? article.imgUkr"
                 [alt]="article.titleUkr"
                 loading="lazy"
                 class="article-img"

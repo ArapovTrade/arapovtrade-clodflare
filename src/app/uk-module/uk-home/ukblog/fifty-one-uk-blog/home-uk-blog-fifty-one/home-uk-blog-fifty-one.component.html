@@ -26,7 +26,7 @@
 
 <p>Якщо попереднє закриття всередині поточного діапазону, його ширина H − L є найбільшою з цих відстаней. Якщо закриття поза межами, більшим буде шлях до одного з нових крайніх значень. Так формула враховує розрив між інтервалами, який не видно з висоти поточної свічки.</p>
 <!-- Ukrainian educational illustration: atr-gap-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-gap-uk.webp" alt="Попереднє закриття всередині: TR = H − L; Поза межами: більша відстань до крайньої ціни; TR враховує розрив між інтервалами" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-gap-uk.webp" alt="Ліворуч попереднє закриття всередині діапазону: TR = H − L. Праворуч попереднє закриття нижче мінімуму: TR = H − Cprev. TR враховує ціновий розрив між інтервалами." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <p>У способі Вайлдера n означає кількість барів вибраного періоду. Початковий ATR є простою середньою перших n значень TR: їх додають і ділять суму на n. Далі згладжують кожне нове значення: <strong>новий ATR = (попередній ATR × (n − 1) + поточний TR) / n.</strong> Згладжування змінює середню поступово; вона не зобов’язана дорівнювати діапазону останнього бара.</p>
 <!-- Ukrainian educational illustration: atr-smoothing-uk.webp -->
 
@@ -79,9 +79,9 @@
 <p>За ширшої відстані та незмінної кількості розрахункова втрата зростає. Тому підвищення ATR після входу саме не дозволяє відсунути захист, залишивши попередню позицію. Обмеження грошового ризику та виконання пояснює <a href="https://arapovtrade.com/uk/freestudying/risk-management#topic-02">ризик-менеджмент</a>.</p>
 <!-- Ukrainian educational illustration: atr-wider-risk-uk.webp -->
 <div class="flex"><img src="/assets/img/content/atr-wider-risk-uk.webp" alt="Ширша відстань + та сама кількість; Розрахункова втрата зростає; Зростання ATR не дозволяє саме відсунути захист" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
-<p>Chandelier Exit є способом побудувати розрахункову лінію виходу з ATR. Для купівлі її розміщують нижче максимуму вибраного періоду на кілька ATR, для продажу вище мінімуму. Перетин оцінюють за правилом виходу, а не як доказ розвороту. Крайні ціни та ATR змінюються, тому лінія може рухатися в обидва боки; порядок перенесення фактичного захисного наказу задають окремо.</p>
+<p>Chandelier Exit є способом побудувати розрахункову лінію виходу з ATR. Для довгої позиції її розміщують нижче максимуму вибраного періоду на кілька ATR, для короткої — вище мінімуму. Перетин оцінюють за правилом виходу, а не як доказ розвороту. Крайні ціни та ATR змінюються, тому лінія може рухатися в обидва боки; порядок перенесення фактичного захисного наказу задають окремо.</p>
 <!-- Ukrainian educational illustration: atr-chandelier-uk.webp -->
-<div class="flex"><img src="/assets/img/content/atr-chandelier-uk.webp" alt="Chandelier Exit: розрахункова лінія; Купівля: нижче максимуму на кілька ATR; Продаж: вище мінімуму на кілька ATR; Перетин — умова виходу, не доказ розвороту" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
+<div class="flex"><img src="/assets/img/content/atr-chandelier-uk.webp" alt="Chandelier Exit: розрахункова лінія. Для довгої позиції вона нижча за максимум на кілька ATR, для короткої вища за мінімум на кілька ATR. Перетин оцінюють за правилом виходу, а не як доказ розвороту." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></div>
 <!-- Ukrainian educational illustration: atr-chandelier-rules-uk.webp -->
 
 <h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування ATR</h2>
