@@ -35,7 +35,7 @@
             <li>
               <a
                 routerLink="/en/main"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
               >
                 Main
@@ -44,20 +44,20 @@
             <li>
               <a
                 routerLink="/en/freestudying"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
               >
                 free courses
               </a>
             </li>
             <li>
-              <a routerLink="/en" (click)="menuOpen = false">
+              <a routerLink="/en" (click)="closeNavigation()">
                 About the author
               </a>
             </li>
             <li>
               <a
                 routerLink="/en/studying"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
               >
                 Professional courses
               </a>
@@ -111,7 +111,7 @@
               <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
                 <a
                   routerLink="/"
-                  (click)="selectLang('ua'); menuOpen = false"
+                  (click)="selectLang('ua'); closeNavigation()"
                 >
                   UA
                 </a>
@@ -119,7 +119,7 @@
               <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
                 <a
                   routerLink="/ru/main"
-                  (click)="selectLang('ru'); menuOpen = false"
+                  (click)="selectLang('ru'); closeNavigation()"
                 >
                   RU
                 </a>
@@ -127,7 +127,7 @@
               <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
                 <a
                   routerLink="/en/main"
-                  (click)="selectLang('en'); menuOpen = false"
+                  (click)="selectLang('en'); closeNavigation()"
                 >
                   EN
                 </a>
@@ -228,7 +228,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/main"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
                 MAIN
@@ -237,7 +237,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/freestudying"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
                 FREE COURSES
@@ -246,7 +246,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
                 ABOUT THE AUTHOR
@@ -255,7 +255,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/studying"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
                 PROFESSIONAL COURSES
@@ -264,7 +264,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/books"
-                (click)="menuOpen = false"
+                (click)="closeNavigation()"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
                 MY BOOKS
@@ -2279,7 +2279,7 @@ risk → practice.
             <a
               style="font-size: 14px !important"
               routerLink="/ru/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               RU
@@ -2300,7 +2300,7 @@ risk → practice.
             <a
               style="font-size: 14px !important"
               routerLink="/"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               UA
@@ -2315,7 +2315,7 @@ risk → practice.
           <div class="menu-title-block">
             <a
               routerLink="/en/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Main page
@@ -2324,7 +2324,7 @@ risk → practice.
           <div class="menu-title-block">
             <a
               routerLink="/en"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               About the author of the course
@@ -2333,7 +2333,7 @@ risk → practice.
           <div class="menu-title-block">
             <a
               routerLink="/en/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Trading courses
@@ -2342,7 +2342,7 @@ risk → practice.
           <div class="menu-title-block">
             <a
               routerLink="/en/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Free Trading Education
@@ -2354,13 +2354,13 @@ risk → practice.
 
           <a
             routerLink="/en/privacy-policy"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Privacy Policy</a
           >
           <a
             routerLink="/en/disclaimer"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Disclaimer</a
           >
@@ -2370,14 +2370,14 @@ risk → practice.
           <span class="menu-title">Our Projects</span>
           <a
             routerLink="/en/freestudying/about"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >About ArapovTrade</a
           >
           <div class="menu-title-block">
             <a
               routerLink="/en/books"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >My books</a
             >

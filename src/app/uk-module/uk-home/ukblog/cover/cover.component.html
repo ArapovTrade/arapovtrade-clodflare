@@ -32,7 +32,7 @@
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
         >
           <li>
-            <a routerLink="/" (click)="menuOpen = false">
+            <a routerLink="/" (click)="closeNavigation()">
               Головна
             </a>
           </li>
@@ -40,7 +40,7 @@
           <li>
             <a
               routerLink="/uk/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
             >
               безкоштовнi курси
@@ -48,7 +48,7 @@
           </li>
 
           <li>
-            <a routerLink="/uk" (click)="menuOpen = false">
+            <a routerLink="/uk" (click)="closeNavigation()">
               Про автора
             </a>
           </li>
@@ -56,7 +56,7 @@
           <li>
             <a
               routerLink="/uk/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Професiйнi курси
             </a>
@@ -233,7 +233,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a routerLink="/" (click)="menuOpen = false">
+          <a routerLink="/" (click)="closeNavigation()">
             ГОЛОВНА
           </a>
         </li>
@@ -244,7 +244,7 @@
         >
           <a
             routerLink="/uk/freestudying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             БЕЗКОШТОВНІ КУРСИ
           </a>
@@ -254,7 +254,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a routerLink="/uk" (click)="menuOpen = false">
+          <a routerLink="/uk" (click)="closeNavigation()">
             ПРО АВТОРА
           </a>
         </li>
@@ -265,7 +265,7 @@
         >
           <a
             routerLink="/uk/studying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             ПРОФЕСІЙНІ КУРСИ
           </a>
@@ -277,7 +277,7 @@
         >
           <a
             routerLink="/uk/books"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             МОЇ КНИГИ
           </a>
@@ -338,7 +338,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Головна
@@ -348,7 +348,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/uk"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Про автора курсу
@@ -367,7 +367,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/uk/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Безкоштовне навчання трейдингу
@@ -379,25 +379,25 @@
 
           <a
             routerLink="/uk/freestudying/wyckoff-method"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Метод Вайкоффа</a
           >
            <a
             routerLink="/uk/freestudying/crypto-basics"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Криптовалюта з нуля</a
           >
            <a
             routerLink="/uk/freestudying/trading-indicators"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Індикатори для трейдингу</a
           >
           <a
             routerLink="/uk/freestudying/trading-faq"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Питання та відповіді</a
           >
@@ -409,25 +409,25 @@
          
             <a
             routerLink="/uk/freestudying/trading-for-beginners"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Трейдинг з нуля</a
           >
            <a
             routerLink="/uk/freestudying/smart-money-guide"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Smart Money</a
           >
            <a
             routerLink="/uk/freestudying/freeeducation"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Безкоштовний курс з трейдингу</a
           >
             <a
             routerLink="/uk/freestudying/library-knowledge-map"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Карта знань</a
           >

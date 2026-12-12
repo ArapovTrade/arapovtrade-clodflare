@@ -210,8 +210,8 @@ export class UkBlogHomepageComponent implements OnInit {
 
     this.dropdownOpen = false;
   }
-  navigateTo(path: string) {
-    this.router.navigate([path]);
+  closeNavigation(): void {
+    this.menuOpen = false;
   }
 
   articleCounts: { [key: string]: number } = {};

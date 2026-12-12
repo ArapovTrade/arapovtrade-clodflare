@@ -34,7 +34,7 @@
           <li>
             <a
               routerLink="/en/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Main
             </a>
@@ -42,21 +42,21 @@
           <li>
             <a
               routerLink="/en/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
             >
               free courses
             </a>
           </li>
           <li>
-            <a routerLink="/en" (click)="menuOpen = false">
+            <a routerLink="/en" (click)="closeNavigation()">
               About the author
             </a>
           </li>
           <li>
             <a
               routerLink="/en/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Professional courses
             </a>
@@ -235,7 +235,7 @@
         >
           <a
             routerLink="/en/main"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             MAIN
           </a>
@@ -247,7 +247,7 @@
         >
           <a
             routerLink="/en/freestudying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             FREE COURSES
           </a>
@@ -257,7 +257,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a routerLink="/en" (click)="menuOpen = false">
+          <a routerLink="/en" (click)="closeNavigation()">
             ABOUT THE AUTHOR
           </a>
         </li>
@@ -268,7 +268,7 @@
         >
           <a
             routerLink="/en/studying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             PROFESSIONAL COURSES
           </a>
@@ -280,7 +280,7 @@
         >
           <a
             routerLink="/en/books"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             MY BOOKS
           </a>
@@ -341,7 +341,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/en/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >Main</a
             >
@@ -349,7 +349,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/en"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >About The Author
             </a>
@@ -374,25 +374,25 @@
 
           <a
             routerLink="/en/freestudying/wyckoff-method"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Wyckoff Method</a
           >
            <a
             routerLink="/en/freestudying/crypto-basics"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Crypto for Beginners</a
           >
            <a
             routerLink="/en/freestudying/trading-indicators"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Trading Indicators</a
           >
            <a
             routerLink="/en/freestudying/trading-faq"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Trading Q&A</a
           >
@@ -402,25 +402,25 @@
          
             <a
             routerLink="/en/freestudying/trading-for-beginners"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Trading for Beginners</a
           >
            <a
             routerLink="/en/freestudying/smart-money-guide"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Smart Money Concept</a
           >
            <a
             routerLink="/en/freestudying/freeeducation"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Free Trading Course</a
           >
               <a
             routerLink="/en/freestudying/library-knowledge-map"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Knowledge Map</a
           >

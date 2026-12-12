@@ -587,7 +587,9 @@ toggleTheme() {
     );
   }
 
-  navigateTo(link:string){ this.router.navigate([link]); this.menuOpen=false;}
+  closeNavigation(): void {
+    this.menuOpen = false;
+  }
    toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;
   }

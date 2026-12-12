@@ -78,9 +78,8 @@ export class OsnovyTreydingaTomTwoComponent
 
     this.dropdownOpen = false;
   }
-  navigateTo(path: string) {
+  closeNavigation(): void {
     this.menuOpen = false;
-    this.router.navigate([path]);
   }
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;

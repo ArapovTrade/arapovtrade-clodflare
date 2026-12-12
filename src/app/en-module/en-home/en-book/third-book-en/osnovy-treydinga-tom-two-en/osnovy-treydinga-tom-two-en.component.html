@@ -13,7 +13,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/en/main"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             Main
@@ -22,7 +22,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/en/freestudying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             free courses
@@ -31,7 +31,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/en"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             About the author
@@ -40,7 +40,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/en/studying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             Professional courses
@@ -76,7 +76,7 @@
            <li>
             <a
               routerLink="/en/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Main
             </a>
@@ -84,20 +84,20 @@
           <li>
             <a
               routerLink="/en/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               free courses
             </a>
           </li>
           <li>
-            <a routerLink="/en" (click)="menuOpen = false">
+            <a routerLink="/en" (click)="closeNavigation()">
               About the author
             </a>
           </li>
           <li>
             <a
               routerLink="/en/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Professional courses
             </a>
@@ -152,7 +152,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/uk/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('ua'); menuOpen = false"
+                (click)="selectLang('ua'); closeNavigation()"
               >
                 UA
               </a>
@@ -160,7 +160,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/ru/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('ru'); menuOpen = false"
+                (click)="selectLang('ru'); closeNavigation()"
               >
                 RU
               </a>
@@ -168,7 +168,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('en'); menuOpen = false"
+                (click)="selectLang('en'); closeNavigation()"
               >
                 EN
               </a>
@@ -795,26 +795,26 @@
          <div class="menu-title-block">
             <a 
               routerLink="/en/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >Main page</a
             >
           </div>
           <div class="menu-title-block">
             <a routerLink="/en"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >About the author of the course</a
             >
           </div>
           <div class="menu-title-block">
             <a routerLink="/en/studying"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >Trading courses</a
             >
           </div>
           <div class="menu-title-block">
             <a  routerLink="/en/freestudying"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >Free Trading Education</a
             >
           </div>
@@ -824,12 +824,12 @@
           >
           
           <a
-             routerLink="/en/privacy-policy" (click)="menuOpen = false"
+             routerLink="/en/privacy-policy" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Privacy Policy</a
           >
           <a
-            routerLink="/en/disclaimer" (click)="menuOpen = false"
+            routerLink="/en/disclaimer" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Disclaimer</a
           >
@@ -838,7 +838,7 @@
         <div class="menu">
           <span class="menu-title">Our Projects</span>
           <a
-            routerLink="/en/freestudying/about" (click)="menuOpen = false"
+            routerLink="/en/freestudying/about" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >About ArapovTrade</a
           >

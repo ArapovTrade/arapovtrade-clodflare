@@ -230,10 +230,8 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
     );
   }
 
-  navigateTo(link: string) {
+  closeNavigation(): void {
     this.menuOpen = false;
-
-    this.router.navigate([link]);
   }
 
   toggleDropdown() {

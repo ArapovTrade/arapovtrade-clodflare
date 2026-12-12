@@ -13,7 +13,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/ru/main"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             ГЛАВНАЯ
@@ -22,7 +22,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/ru/freestudying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             БЕСПЛАТНЫЕ КУРСЫ
@@ -31,7 +31,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/ru"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             ОБ АВТОРЕ
@@ -40,7 +40,7 @@
         <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
           <a
             routerLink="/ru/studying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           >
             ПРОФЕССИОНАЛЬНЫЕ КУРСЫ
@@ -74,27 +74,27 @@
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
         >
            <li>
-            <a routerLink="/ru/main" (click)="menuOpen = false">
+            <a routerLink="/ru/main" (click)="closeNavigation()">
               Главная
             </a>
           </li>
           <li>
             <a
               routerLink="/ru/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
              Бесплатные курсы
             </a>
           </li>
           <li>
-            <a routerLink="/ru" (click)="menuOpen = false">
+            <a routerLink="/ru" (click)="closeNavigation()">
               Об авторе
             </a>
           </li>
           <li>
             <a
               routerLink="/ru/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
              Профессиональные курсы
             </a>
@@ -149,7 +149,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/uk/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('ua'); menuOpen = false"
+                (click)="selectLang('ua'); closeNavigation()"
               >
                 UA
               </a>
@@ -157,7 +157,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/ru/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('ru'); menuOpen = false"
+                (click)="selectLang('ru'); closeNavigation()"
               >
                 RU
               </a>
@@ -165,7 +165,7 @@
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
                 routerLink="/en/books/osnovy-treydinga-tom-two"
-                (click)="selectLang('en'); menuOpen = false"
+                (click)="selectLang('en'); closeNavigation()"
               >
                 EN
               </a>
@@ -790,26 +790,26 @@
           <div class="menu-title-block">
             <a 
               routerLink="/ru/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >Главная</a
             >
           </div>
           <div class="menu-title-block">
             <a routerLink="/ru"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >Об авторе курса</a
             >
           </div>
           <div class="menu-title-block">
             <a routerLink="/ru/studying"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >Курсы по трейдингу</a
             >
           </div>
           <div class="menu-title-block">
             <a  routerLink="/ru/freestudying"
-              (click)="menuOpen = false" class="menu-title_text"
+              (click)="closeNavigation()" class="menu-title_text"
               >Бесплатное обучение трейдингу</a
             >
           </div>
@@ -818,12 +818,12 @@
           <span class="menu-title">Ссылки</span>
          
           <a
-            routerLink="/ru/privacy-policy" (click)="menuOpen = false"
+            routerLink="/ru/privacy-policy" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Политика конфиденциальности</a
           >
           <a
-            routerLink="/ru/disclaimer" (click)="menuOpen = false"
+            routerLink="/ru/disclaimer" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Отказ от ответственности</a
           >
@@ -832,7 +832,7 @@
         <div class="menu">
           <span class="menu-title">Наши проекты</span>
           <a
-            routerLink="/ru/freestudying/about" (click)="menuOpen = false"
+            routerLink="/ru/freestudying/about" (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Про ArapovTrade</a
           >

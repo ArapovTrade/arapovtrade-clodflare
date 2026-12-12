@@ -34,7 +34,7 @@
           <li>
             <a
               routerLink="/ru/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Главная
             </a>
@@ -43,7 +43,7 @@
           <li>
             <a
               routerLink="/ru/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
             >
               бесплатные курсы
@@ -51,7 +51,7 @@
           </li>
 
           <li>
-            <a routerLink="/ru" (click)="menuOpen = false">
+            <a routerLink="/ru" (click)="closeNavigation()">
               Об авторе
             </a>
           </li>
@@ -59,7 +59,7 @@
           <li>
             <a
               routerLink="/ru/studying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
             >
               Профессиональные курсы
             </a>
@@ -238,7 +238,7 @@
         >
           <a
             routerLink="/ru/main"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             ГЛАВНАЯ
           </a>
@@ -250,7 +250,7 @@
         >
           <a
             routerLink="/ru/freestudying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             БЕСПЛАТНЫЕ КУРСЫ
           </a>
@@ -260,7 +260,7 @@
           [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
           [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
         >
-          <a routerLink="/ru" (click)="menuOpen = false">
+          <a routerLink="/ru" (click)="closeNavigation()">
             ОБ АВТОРЕ
           </a>
         </li>
@@ -271,7 +271,7 @@
         >
           <a
             routerLink="/ru/studying"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             ПРОФЕССИОНАЛЬНЫЕ КУРСЫ
           </a>
@@ -283,7 +283,7 @@
         >
           <a
             routerLink="/ru/books"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           >
             МОИ КНИГИ
           </a>
@@ -345,7 +345,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/ru/main"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Главная
@@ -355,7 +355,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/ru"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Об авторе курса
@@ -374,7 +374,7 @@
           <div class="menu-title-block">
             <a
               routerLink="/ru/freestudying"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               class="menu-title_text"
             >
               Бесплатное обучение трейдингу
@@ -386,25 +386,25 @@
 
           <a
             routerLink="/ru/freestudying/wyckoff-method"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Метод Вайкоффа</a
           >
            <a
             routerLink="/ru/freestudying/crypto-basics"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Криптовалюта с нуля</a
           >
            <a
             routerLink="/ru/freestudying/trading-indicators"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Индикаторы для трейдинга</a
           >
            <a
             routerLink="/ru/freestudying/trading-faq"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Вопросы и ответы</a
           >
@@ -414,25 +414,25 @@
          
             <a
             routerLink="/ru/freestudying/trading-for-beginners"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Трейдинг с нуля</a
           >
            <a
             routerLink="/ru/freestudying/smart-money-guide"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Smart Money</a
           >
            <a
             routerLink="/ru/freestudying/freeeducation"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Бесплатный курс по трейдингу</a
           >
               <a
             routerLink="/ru/freestudying/library-knowledge-map"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
             class="menu-title-block menu-title_text"
             >Карта знаний</a
           >

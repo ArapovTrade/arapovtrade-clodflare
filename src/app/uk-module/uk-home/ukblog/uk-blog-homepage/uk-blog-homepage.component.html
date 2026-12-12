@@ -37,7 +37,7 @@
         >
           <a
             routerLink="/uk/freestudying/freeeducation"
-            (click)="menuOpen = false"
+            (click)="closeNavigation()"
           ><span
             class="author-page_main-block_btn-text"
             [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
@@ -56,7 +56,7 @@
           <span class="text-p"
             ><a
               routerLink="/uk/books"
-              (click)="menuOpen = false"
+              (click)="closeNavigation()"
               >Книги з трейдингу</a
             >
           </span>

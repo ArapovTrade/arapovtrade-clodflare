@@ -273,6 +273,10 @@ this.meta.updateTag({
       //   this.scrollToFragment(fragment);
       // });
   }
+  closeNavigation(): void {
+    this.menuOpen = false;
+  }
+
   navigateTo(path: string) {
     this.menuOpen = false;
     this.router.navigate([path]);
