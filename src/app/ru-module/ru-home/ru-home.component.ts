@@ -154,7 +154,7 @@ this.meta.updateTag({
 
 this.meta.updateTag({
   property: 'og:image:type',
-  content: 'image/png',
+  content: 'image/jpeg',
 });
 
 this.meta.updateTag({
