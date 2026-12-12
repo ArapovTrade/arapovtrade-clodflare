@@ -280,6 +280,7 @@ this.meta.updateTag({
     this.dropdownOpen = false;
   }
   navigateTo(path: string) {
+    this.menuOpen = false;
     this.router.navigate([path]);
   }
   //popup

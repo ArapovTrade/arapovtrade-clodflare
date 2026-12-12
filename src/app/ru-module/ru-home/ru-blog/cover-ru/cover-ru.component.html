@@ -112,32 +112,38 @@
           >
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                routerLink="/ru"
+                [routerLink]="languagePath('ru')"
+                queryParamsHandling="preserve"
+                [preserveFragment]="true"
                 routerLinkActive="active"
                 hreflang="ru"
                 [routerLinkActiveOptions]="{ exact: true }"
-                (click)="changeLanguage('ru'); selectLang('ru'); setRussian()"
+                (click)="selectLang('ru'); setRussian()"
                 >RU</a
               >
             </li>
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                routerLink="/uk"
+                [routerLink]="languagePath('uk')"
+                queryParamsHandling="preserve"
+                [preserveFragment]="true"
                 routerLinkActive="active"
                 hreflang="uk"
                 [routerLinkActiveOptions]="{ exact: true }"
-                (click)="changeLanguage('uk'); selectLang('ua'); setUkraine()"
+                (click)="selectLang('ua'); setUkraine()"
                 >UA</a
               >
             </li>
 
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
               <a
-                routerLink="/en"
+                [routerLink]="languagePath('en')"
+                queryParamsHandling="preserve"
+                [preserveFragment]="true"
                 routerLinkActive="active"
                 hreflang="en"
                 [routerLinkActiveOptions]="{ exact: true }"
-                (click)="changeLanguage('en'); selectLang('en'); setEnglish()"
+                (click)="selectLang('en'); setEnglish()"
                 >EN</a
               >
             </li>

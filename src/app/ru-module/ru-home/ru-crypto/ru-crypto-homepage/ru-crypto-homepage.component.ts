@@ -220,6 +220,7 @@ export class RuCryptoHomepageComponent
     this.dropdownOpen = false;
   }
   navigateTo(path: string) {
+    this.menuOpen = false;
     this.router.navigate([path]);
   }
   navigateToFragment(fragment: string) {

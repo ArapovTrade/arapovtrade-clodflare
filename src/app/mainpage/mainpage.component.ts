@@ -272,6 +272,7 @@ this.meta.updateTag({
       // });
   }
   navigateTo(path: string) {
+    this.menuOpen = false;
     this.router.navigate([path]);
   }
   toggleMenu(): void {

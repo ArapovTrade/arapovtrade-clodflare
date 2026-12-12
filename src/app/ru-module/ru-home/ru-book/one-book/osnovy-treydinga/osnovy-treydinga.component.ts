@@ -80,6 +80,7 @@ export class OsnovyTreydingaComponent
     this.dropdownOpen = false;
   }
   navigateTo(path: string) {
+    this.menuOpen = false;
     this.router.navigate([path]);
   }
   toggleMenu(): void {

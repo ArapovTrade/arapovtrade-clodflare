@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, Renderer2, RendererFactory2,
    
   Inject,   AfterViewInit, OnDestroy,OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArticlesService } from '../../../../servises/articles.service';
 import { LangService } from '../../../../servises/lang.service';
 import { SearchServiceService } from '../../../../servises/search-service.service';
 import { ServLangueageService } from '../../../../servises/serv-langueage.service';
@@ -40,7 +39,6 @@ dropdownOpen = false;
    
   constructor( private router: Router,
       private route: ActivatedRoute,
-      private artickle: ArticlesService,
       private lan: LangService,
       private cdr: ChangeDetectorRef,
       private searchSer: SearchServiceService,
@@ -86,30 +84,8 @@ if (!isPlatformBrowser(this.platformId)) {
   
 }
 
-  changeLanguage(lang: string) {
-    // Получение текущего пути и параметров маршрута
-    const currentPath = this.router.url;
-    const pathSegments = currentPath.split('/');
-     
-    // Замена языка в пути
-    if (// тут тоже нужна логика для мейн пейдж
-      pathSegments[1] === 'uk' ||
-      pathSegments[1] === 'en' ||
-      pathSegments[1] === 'ru'
-    ) {
-      pathSegments[1] = lang;
-    } else {
-      pathSegments.unshift(lang);
-    }
-
-    // Построение нового пути
-    const newPath = pathSegments.join('/');
-    this.artickle.selectedGroups = [];
-    // Перенаправление на новый путь
-    this.router.navigateByUrl(newPath).then(() => {
-      // После перехода выполнить прокрутку страницы в самый верх
-      window.scrollTo(0, 0);
-    });
+  languagePath(lang: string): string {
+    return this.router.url.split(/[?#]/, 1)[0].replace(/^\/(uk|ru|en)\//, '/' + lang + '/');
   }
 
   menuOpen: boolean = false;
