@@ -1,0 +1,40 @@
+:host,
+.exercise-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wick {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.bull .wick { stroke: #139965; }
+.bear .wick { stroke: #e04c55; }
+.bull rect { fill: url(#course-bull) #10a06a; }
+.bear rect { fill: url(#course-bear) #eb4d57; }
+
+.post,
+.revealed .pre {
+  display: none;
+}
+
+.revealed .post {
+  display: inline;
+}
+
+text {
+  font: 700 15px Lato, sans-serif;
+  letter-spacing: 0;
+}
+
+.axis text {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  text { font-size: 20px; }
+  .axis text { font-size: 18px; }
+}

@@ -1,0 +1,50 @@
+<svg class="exercise-chart" [class.revealed]="revealed" viewBox="0 0 504 164" aria-hidden="true">
+  <defs>
+    <linearGradient id="course-bull" x2="0" y2="1">
+      <stop stop-color="#25c487" />
+      <stop offset="1" stop-color="#10a06a" />
+    </linearGradient>
+    <linearGradient id="course-bear" x2="0" y2="1">
+      <stop stop-color="#ff7971" />
+      <stop offset="1" stop-color="#eb4d57" />
+    </linearGradient>
+    <pattern id="course-grid" width="60" height="36" x="18" y="16" patternUnits="userSpaceOnUse">
+      <path d="M0 36V0H60" fill="none" stroke="#d8e6ed" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="504" height="145" rx="9" fill="#f8fbfd" />
+  <rect width="504" height="145" rx="9" fill="url(#course-grid) none" />
+  <rect y="61" width="504" height="12" fill="#c8ebfb" opacity=".84" />
+  <path d="M0 67H504" stroke="#1586c5" stroke-dasharray="5 4" stroke-width="1.4" />
+  <text x="12" y="54" fill="#086ba0">{{ level }}</text>
+
+  @for (candle of candles; track candle.x) {
+    <g [class]="candle.rising ? 'bull' : 'bear'">
+      <path class="wick" [attr.d]="candle.wick" />
+      <rect [attr.x]="candle.x - 6" [attr.y]="candle.top" [attr.height]="candle.height" width="12" rx="2.2" />
+    </g>
+  }
+
+  <path d="M398 17V144" stroke="#89afc6" stroke-dasharray="3 4" />
+  <g class="pre bull">
+    <path class="wick" d="M398 27V82" />
+    <rect x="392" y="33" width="12" height="41" rx="2.2" />
+    <circle cx="398" cy="33" r="12" fill="#178d6b" fill-opacity=".16" />
+    <circle cx="398" cy="33" r="5" fill="#11996d" stroke="white" stroke-width="2" />
+    <path d="M409 33H423" stroke="#169573" />
+    <text x="430" y="38" fill="#0a7856">10:58</text>
+  </g>
+  <g class="post bear">
+    <path class="wick" d="M398 27V107" />
+    <rect x="392" y="74" width="12" height="25" rx="2.2" />
+    <circle cx="398" cy="99" r="5" fill="#e04c55" stroke="white" stroke-width="2" />
+    <path d="M409 99H425" stroke="#ca4041" />
+    <text x="430" y="104" fill="#ba3441">11:00</text>
+  </g>
+  <g class="axis" fill="#527188" text-anchor="middle">
+    <text x="38" y="161">09:25</text>
+    <text x="158" y="161">09:55</text>
+    <text x="278" y="161">10:25</text>
+    <text x="398" y="161">10:55</text>
+  </g>
+</svg>

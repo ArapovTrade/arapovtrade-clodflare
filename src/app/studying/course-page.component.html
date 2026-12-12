@@ -1,0 +1,110 @@
+<div class="author-page_section-one">
+  <ng-content />
+  <div class="author-page_main-block">
+    <picture class="author-page_main-block_image-block">
+      <source media="(max-width: 879px)" srcset="/assets/redesignArapovTrade/img/courses-main-page-phone.png" width="337" height="254" />
+      <img src="/assets/redesignArapovTrade/img/courses-main-page.png" [alt]="copy.photoAlt"
+           width="525" height="546" fetchpriority="high" />
+    </picture>
+    <div class="author-page_main-block_text-block">
+      <div class="author-page_main-block_title-block">
+        <h1>{{ copy.title }}<br /><span>{{ copy.mentor }}</span></h1>
+      </div>
+      <div class="course-intro">
+        <p>{{ copy.intro }}</p>
+        <div class="course-formats">
+          @for (format of copy.formats; track $index) {
+            <span>
+              <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                @switch ($index) {
+                  @case (0) {
+                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                    <path d="M10 9v6l5-3z" />
+                  }
+                  @case (1) {
+                    <circle cx="9" cy="8" r="3.4" />
+                    <path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.3 3.3 0 0 1 0 6.5M18 14.5q4 1.2 4 5.5" />
+                  }
+                  @case (2) {
+                    <circle cx="12" cy="7.5" r="4" />
+                    <path d="M4 21a8 6.5 0 0 1 16 0" />
+                  }
+                }
+              </svg>
+              <b>{{ format.title }}</b>
+              <small>{{ format.detail }}</small>
+            </span>
+          }
+        </div>
+      </div>
+      <div class="course-actions">
+        <div class="author-page_main-block_btn" [class.gradient-block-orange]="dark" [class.gradient-block-blue]="!dark">
+          <a [href]="copy.url + '#join'" target="_blank" rel="noopener noreferrer">
+            {{ copy.compare }}
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+        </div>
+        <a class="show-demo" [href]="'/' + locale + '/studying#practice'"
+           (click)="$event.preventDefault(); practice.focus({preventScroll: true}); practice.scrollIntoView()">
+          {{ copy.tryTask }} <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="coins" aria-hidden="true"></div>
+</div>
+
+<section #practice id="practice" tabindex="-1" aria-labelledby="example-heading">
+  <div class="inner">
+    <section class="work-demo" [class.revealed]="choice !== null" aria-labelledby="example-heading">
+      <div class="tagline">{{ copy.exerciseLabel }}</div>
+      <h2 id="example-heading">{{ copy.question }} <span>{{ copy.questionAccent }}</span></h2>
+      <p class="plan">{{ copy.plan }}</p>
+      <figure [attr.aria-label]="choice ? copy.chartAfter : copy.chartBefore">
+        <app-candle-chart [level]="copy.level" [revealed]="choice !== null" />
+      </figure>
+      <div class="answer-buttons" role="group" [attr.aria-label]="copy.choiceLabel">
+        <button #early type="button" data-choice="early" [attr.aria-pressed]="choice === 'early'"
+                (click)="choice = 'early'">{{ copy.early }}</button>
+        <button type="button" data-choice="wait" [attr.aria-pressed]="choice === 'wait'"
+                (click)="choice = 'wait'">{{ copy.wait }}</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true" class="feedback">
+        <p id="result">{{ result }}</p>
+      </div>
+      <div class="follow-up">
+        <button id="again" type="button" [hidden]="!choice"
+                (click)="choice = null; early.focus({preventScroll: true})">{{ copy.reset }}</button>
+        <button id="related" type="button" [hidden]="!choice" aria-controls="lesson-03"
+                (click)="showRelatedLesson(units)">{{ copy.related }} <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="syllabus" aria-labelledby="topics-heading">
+      <div class="tagline">{{ copy.syllabusLabel }}</div>
+      <h2 id="topics-heading">{{ copy.syllabusTitle }}</h2>
+      <div #units class="units">
+        @for (lesson of copy.lessons; track $index) {
+          <details name="syllabus" id="lesson-0{{ $index + 1 }}">
+            <summary>
+              <span class="num">0{{ $index + 1 }}</span>
+              <span>{{ lesson.title }}</span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <p>{{ lesson.description }}</p>
+          </details>
+        }
+      </div>
+    </section>
+  </div>
+</section>
+
+<div id="next">
+  <div class="author-page_main-block_btn" [class.gradient-block-orange]="dark" [class.gradient-block-blue]="!dark">
+    <a [href]="copy.url" target="_blank" rel="noopener noreferrer">{{ copy.visit }}</a>
+  </div>
+</div>

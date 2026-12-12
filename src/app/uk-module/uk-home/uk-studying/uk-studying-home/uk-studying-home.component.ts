@@ -1,15 +1,9 @@
 import {
-  AfterViewInit,
   ChangeDetectorRef,
   Component,
   Inject,
   OnDestroy,
   OnInit,
-  Renderer2,
-  RendererFactory2,
-  ElementRef,
-  HostListener,
-  ViewChild,
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
@@ -22,37 +16,20 @@ import { LangService } from '../../../../servises/lang.service';
 @Component({
   selector: 'app-uk-studying-home',
   templateUrl: './uk-studying-home.component.html',
-  styleUrl: './uk-studying-home.component.scss',
+  styleUrl: '../../../../studying/studying-shell.scss',
 })
 export class UkStudyingHomeComponent
-  implements OnInit, AfterViewInit, OnDestroy
+  implements OnInit, OnDestroy
 {
-  private renderer: Renderer2;
   constructor(
     private router: Router,
     private meta: Meta,
     private cdr: ChangeDetectorRef,
     private themeService: ThemeservService,
-    private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
     private titleService: Title,
     private lang: LangService,
-  ) {
-    this.renderer = rendererFactory.createRenderer(null, null);
-  }
-
-  ngAfterViewInit() {
-     
-  }
-  isMenuOpen = false;
-
-  openMenu() {
-    this.isMenuOpen = true;
-  }
-
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
+  ) {}
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
@@ -69,7 +46,6 @@ export class UkStudyingHomeComponent
   ngOnInit(): void {
     this.lang.setNumber(1);
     this.removeExistingWebPageSchema();
-    // this.addWebSiteSchema();
 
     this.titleService.setTitle(
       'Курси трейдингу онлайн з наставником | Ігор Арапов',
@@ -77,11 +53,12 @@ export class UkStudyingHomeComponent
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-30' });
 
-    this.meta.updateTag({ name: 'dateModified', content: '2026-10-12' });
+    const description =
+      'Онлайн-курс Ігоря Арапова з трейдингу. Вивчайте рівні, обсяг і ризик на прикладах або розбирайте угоди з наставником у мінігрупі чи індивідуально.';
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-12' });
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Навчання трейдингу онлайн з наставником: торгова система, технічний та обʼємний аналіз, метод Вайкоффа, ризик-менеджмент і практика.',
+      content: description,
     });
     this.meta.updateTag({
       name: 'keywords',
@@ -89,17 +66,12 @@ export class UkStudyingHomeComponent
         'курси трейдингу, навчання трейдингу онлайн, трейдинг з нуля, дистанційне навчання, інвестиції, торгові стратегії',
     });
 
-
-
     // Open Graph + Twitter Card — Ukrainian studying page
 
 const ogImage =
   'https://arapovtrade.com/assets/redesignArapovTrade/img/trading-mentor-support-uk.jpg';
 
 const ogTitle = 'Навчання трейдингу з наставником | ArapovTrade';
-
-const ogDescription =
-  'Навчання трейдингу онлайн з наставником: торгова система, технічний та обʼємний аналіз, метод Вайкоффа, ризик-менеджмент і практика.';
 
 const ogImageAlt = 'ArapovTrade — Професійні курси';
 
@@ -133,7 +105,7 @@ this.meta.updateTag({
 
 this.meta.updateTag({
   property: 'og:description',
-  content: ogDescription,
+  content: description,
 });
 
 this.meta.updateTag({
@@ -184,7 +156,7 @@ this.meta.updateTag({
 
 this.meta.updateTag({
   name: 'twitter:description',
-  content: ogDescription,
+  content: description,
 });
 
 this.meta.updateTag({
@@ -196,8 +168,6 @@ this.meta.updateTag({
   name: 'twitter:image:alt',
   content: ogImageAlt,
 });
-
-
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -212,16 +182,6 @@ this.meta.updateTag({
       }
     });
   }
-  navigateToHomeWithId() {
-    window.location.href = 'https://telegram.me/+380506308200';
-  }
-  scrollToRegistration() {
-    const element = document.getElementById('registration');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
@@ -233,7 +193,6 @@ this.meta.updateTag({
       this.themeSubscription.unsubscribe();
     }
   }
-  hovered: string | null = null;
   toggleTheme() {
     this.isDark = !this.isDark;
     this.themeService.setTheme(this.isDark);
@@ -263,31 +222,6 @@ this.meta.updateTag({
     this.router.navigate([path]);
   }
 
-  @ViewChild('programSection', { static: true }) section!: ElementRef;
-  @ViewChild('timelineProgress', { static: true }) progress!: ElementRef;
-
-  @HostListener('window:scroll', [])
-  onScroll() {
-    const section = this.section.nativeElement;
-    const progress = this.progress.nativeElement;
-
-    const rect = section.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    // расстояние от верха страницы до секции
-    const start = rect.top + window.scrollY - windowHeight;
-    const end = rect.bottom + window.scrollY;
-    const scrollPos = window.scrollY;
-
-    // процент прокрутки блока
-    const percent = Math.min(
-      Math.max((scrollPos - start) / (end - start), 0),
-      1,
-    );
-
-    progress.style.height = `${percent * 100}%`;
-  }
-
   private removeExistingWebPageSchema(): void {
     const scripts = this.document.querySelectorAll(
       'script[type="application/ld+json"]',
@@ -302,88 +236,5 @@ this.meta.updateTag({
         // строку про WebSite убрал — не сносим сайт-узел
       } catch (e) {}
     });
-  }
-  goToExternal(url: string): void {
-  window.open(url, '_blank'); // '_blank' — новая вкладка
-  // или window.location.href = url; — переход в текущей вкладке
-}
-  private addWebSiteSchema() {
-    const exists = Array.from(
-      this.document.querySelectorAll('script[type="application/ld+json"]'),
-    ).some((script) => {
-      try {
-        const json = JSON.parse(script.textContent || '{}');
-        const graph = json['@graph'] || [json];
-        return graph.some(
-          (n: any) =>
-            n['@type'] === 'Course' &&
-            n['name'] === 'Професійний курс трейдингу',
-        );
-      } catch {
-        return false;
-      }
-    });
-
-    if (exists) return;
-
-    const script = this.document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Course',
-          '@id': 'https://arapovtrade.com/uk/studying#course',
-          name: 'Професійний курс трейдингу',
-          description:
-            "Індивідуальне навчання трейдингу з нуля під керівництвом досвідченого трейдера. Метод Вайкоффа, об'ємний аналіз, практика на деморахунку з віртуальними коштами.",
-          url: 'https://arapovtrade.com/uk/studying',
-          inLanguage: 'uk',
-          author: {
-            '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/uk',
-          },
-          provider: {
-            '@type': 'Organization',
-            '@id': 'https://arapovtrade.com/#organization',
-            name: 'Arapov Trade',
-            url: 'https://arapovtrade.com',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-            },
-          },
-          educationalLevel: 'Beginner to Advanced',
-          teaches: [
-            'Wyckoff Method',
-            'Volume Analysis',
-            'Technical Analysis',
-            'Risk Management',
-            'Market Psychology',
-            'Smart Money Concepts',
-          ],
-          about: [
-            { '@type': 'Thing', name: 'Stock Trading' },
-            { '@type': 'Thing', name: 'Forex Trading' },
-            { '@type': 'Thing', name: 'Cryptocurrency Trading' },
-          ],
-          hasCourseInstance: {
-            '@type': 'CourseInstance',
-            courseMode: 'online',
-            courseWorkload: 'P4W',
-            instructor: {
-              '@type': 'Person',
-              '@id': 'https://arapovtrade.com/#person',
-              name: 'Igor Arapov',
-              url: 'https://arapovtrade.com/uk',
-            },
-          },
-        },
-      ],
-    });
-
-    this.document.head.appendChild(script);
   }
 }

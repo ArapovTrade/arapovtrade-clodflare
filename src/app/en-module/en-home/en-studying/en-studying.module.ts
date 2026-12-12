@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { EnStudyingHomeComponent } from './en-studying-home/en-studying-home.component';
 import { RouterModule } from '@angular/router';
 import { Routes } from '@angular/router';
-import { MatTabsModule } from '@angular/material/tabs';
+import { CoursePageComponent } from '../../../studying/course-page.component';
 
 const routes: Routes = [{ path: '', component: EnStudyingHomeComponent }];
 
 @NgModule({
   declarations: [EnStudyingHomeComponent],
-  imports: [MatTabsModule, CommonModule, RouterModule.forChild(routes)],
+  imports: [CoursePageComponent, CommonModule, RouterModule.forChild(routes)],
 })
 export class EnStudyingModule {}

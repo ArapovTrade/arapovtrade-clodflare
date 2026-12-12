@@ -1,0 +1,12 @@
+@media (max-width: 766px) {
+  .header-new_block { padding-inline: 20px; }
+}
+
+@media (max-width: 355px) {
+  .header-new_block {
+    padding-inline: 10px;
+    .header-logo-block { gap: 3px; }
+    .loog-text { font-size: 17px; }
+    .langAndThere_block { gap: 4px; }
+  }
+}
