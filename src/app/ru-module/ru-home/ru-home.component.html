@@ -1,5 +1,6 @@
 <div
   class="main-container"
+  [class.author-dark]="isDark"
   [ngStyle]="{ 'background-color': isDark ? '#141500' : '#FFFFFF' }"
 >
   <div class="mask_drop-menu" *ngIf="menuOpen" style="margin-top: 40px">
@@ -278,12 +279,11 @@
     <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
       <div class="author-page_main-block_image-block">
         <img
-          [src]="
-            isDark
-              ? '/assets/redesignArapovTrade/img/author-page_main-block_img.png'
-              : '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png'
-          "
-          alt="img"
+          src="/assets/redesignArapovTrade/img/igor-arapov-portrait.png"
+          alt="Игорь Арапов"
+          width="612"
+          height="799"
+          fetchpriority="high"
         />
       </div>
       <div class="author-page_main-block_text-block">
@@ -313,45 +313,41 @@
             профессиональную подготовку в Украинском институте развития
             фондового рынка по программе регулирования рынков капитала и
             управления активами институциональных инвесторов. Кандидат в мастера
-            спорта по шахматам. ( ORCID:
-
-            <a
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
-              target="_blank"
-              class="linkrefinto"
-              style="text-decoration: underline"
-              rel="me"
-              href="https://orcid.org/0009-0003-0430-778X"
-              >0009-0003-0430-778X</a
-            >
-            ,
-
-            <a
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
-              target="_blank"
-              class="linkrefinto"
-              style="text-decoration: underline"
-              rel="me"
-              href="https://scholar.google.com/citations?user=N440tWQAAAAJ&hl"
-              >Google Scholar</a
-            >
-            ,
-
-            <a
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
-              target="_blank"
-              class="linkrefinto"
-              style="text-decoration: underline"
-              href="https://www.wikidata.org/wiki/Q137454477"
-              >Q137454477</a
-            >
-            ). <br /><br />
+            спорта по шахматам.
+            <span class="author-profiles">
+              <a
+                [ngStyle]="{
+                  color: isDark ? '#fdff8b' : '#0074e6',
+                }"
+                target="_blank"
+                class="linkrefinto"
+                style="text-decoration: underline"
+                rel="me"
+                href="https://orcid.org/0009-0003-0430-778X"
+                >ORCID 0009-0003-0430-778X</a
+              >
+              <a
+                [ngStyle]="{
+                  color: isDark ? '#fdff8b' : '#0074e6',
+                }"
+                target="_blank"
+                class="linkrefinto"
+                style="text-decoration: underline"
+                rel="me"
+                href="https://scholar.google.com/citations?user=N440tWQAAAAJ&hl"
+                >Google Scholar</a
+              >
+              <a
+                [ngStyle]="{
+                  color: isDark ? '#fdff8b' : '#0074e6',
+                }"
+                target="_blank"
+                class="linkrefinto"
+                style="text-decoration: underline"
+                href="https://www.wikidata.org/wiki/Q137454477"
+                >Wikidata Q137454477</a
+              >
+            </span>
           </span>
         </div>
 
@@ -583,437 +579,151 @@
     id="person"
   >
     <div class="section-two_text-block" id="author">
-      <!-- <div class="author-page_main-block_title-block">
-        <h2
-          class=" "
-          [ngClass]="{
-            'gradient-orange': isDark,
-            'gradient-blue_author-page': !isDark,
-          }"
-        >
-          Арапов Игорь Витальевич (30.09.1990)
-        </h2>
-      </div> -->
-      <!-- <div class="author-page_main-block_description">
-        <span
-          class="author-page_main-block_description-text"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-        >
-          Независимый исследователь в области психологии инвестиционных решений
-          и поведенческих финансов. Практикующий участник финансовых рынков с
-          2013 года. Кандидат в мастера спорта по шахматам. ( ORCID:
-          <a
-            [ngStyle]="{
-              color: isDark ? '#fdff8b' : '#0074e6',
-            }"
-            target="_blank"
-            class="linkrefinto"
-            style="text-decoration: underline"
-            rel="me"
-            href="https://orcid.org/0009-0003-0430-778X"
-            >0009-0003-0430-778X</a
-          >
-          ,
-          <a
-            [ngStyle]="{
-              color: isDark ? '#fdff8b' : '#0074e6',
-            }"
-            target="_blank"
-            class="linkrefinto"
-            style="text-decoration: underline"
-            rel="me"
-            href="https://scholar.google.com/citations?user=N440tWQAAAAJ&hl"
-            >Google Scholar</a
-          >
-          ,
-          <a
-            [ngStyle]="{
-              color: isDark ? '#fdff8b' : '#0074e6',
-            }"
-            target="_blank"
-            class="linkrefinto"
-            style="text-decoration: underline"
-             
-            href="https://www.wikidata.org/wiki/Q137454477"
-            >Q137454477</a
-          >
-          ). <br /><br />
-        </span>
-      </div> -->
-
       <div class="author-page_main-block_proc-block">
-        <div class="proc-block_item">
-          <div
-            class="proc-block_tick"
-            [ngStyle]="{
-              border: isDark
-                ? '3px solid rgba(255, 255, 255, 0.16)'
-                : '3px solid rgba(0, 130, 204, 0.16)',
-            }"
-          >
-            <img
-              [src]="
-                isDark
+        <details name="profile">
+          <summary>
+            <span class="proc-block_tick" aria-hidden="true">
+              <img
+                [src]="isDark
                   ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'
-              "
-              alt="img"
-            />
+                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                alt=""
+              />
+            </span>
+            <span class="profile-label">
+              <span class="proc-block_descr-title">Профессиональная подготовка</span>
+              <span class="proc-block_descr-text">4 программы и 5 свидетельств</span>
+            </span>
+            <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+              <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+          </summary>
+          <div class="profile-content">
+            <ol>
+              <li>
+                <strong>Регулирование рынков капитала и пенсионное обеспечение</strong>
+                <p>В 2026 году прошёл профессиональную подготовку в Украинском институте развития фондового рынка по программе «Основные принципы регулирования рынков капитала и системы пенсионного обеспечения Украины: деятельность по управлению активами институциональных инвесторов». Программа охватывает ключевые темы таксономии квалификационных экзаменов НКЦБФР для специалистов компаний по управлению активами (КУА).</p>
+                <p><a href="https://www.instagram.com/p/DdLxP1MjEfO/" target="_blank" rel="noopener noreferrer">Свидетельство ОЗ № 2026-018-УА</a> от 11.09.2026.</p>
+              </li>
+              <li>
+                <strong>Специальное законодательство для компаний по управлению активами</strong>
+                <p>«Специальное законодательство на рынках капитала и организованных товарных рынках: деятельность по управлению активами институциональных инвесторов (раздел Программы III)». Углублённая профессиональная подготовка по специальному законодательству, регулирующему деятельность компаний по управлению активами институциональных инвесторов.</p>
+                <p><a href="https://www.instagram.com/p/DdcLV5IjIAy/" target="_blank" rel="noopener noreferrer">Свидетельство № 193/УА-3</a>.</p>
+              </li>
+              <li>
+                <strong>Управление рисками в небанковских финансовых учреждениях</strong>
+                <p>«Система управления рисками в небанковских финансовых учреждениях на рынках капитала: деятельность по управлению активами». Профессиональная подготовка по организации системы управления рисками, идентификации, оценке, мониторингу и контролю рисков в деятельности по управлению активами институциональных инвесторов.</p>
+                <p><a href="https://www.instagram.com/p/DduVT5jDKhM/?img_index=1" target="_blank" rel="noopener noreferrer">Учебный курс — свидетельство СВК № 2026-030-Р/УА.<br>Практикум — свидетельство СВК № 2026-026-ПП/УА.</a></p>
+              </li>
+              <li>
+                <strong>Практика управления активами институциональных инвесторов</strong>
+                <p>«Практические умения и навыки: деятельность по управлению активами институциональных инвесторов». Практическая профессиональная подготовка по вопросам управления активами институциональных инвесторов, применения нормативных требований и профессиональных процедур в деятельности компаний по управлению активами (КУА).</p>
+                <p><a href="https://www.instagram.com/p/Dd6WDiLDIoa/" target="_blank" rel="noopener noreferrer">Свидетельство № 190/УА-4</a>.</p>
+              </li>
+            </ol>
           </div>
-
-          <div class="proc-block_descr">
-            <div
-              class="proc-block_descr-title"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Профессиональная подготовка
-            </div>
-            <div
-              class="proc-block_descr-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              В 2026 году прошёл профессиональную подготовку в Украинском
-              институте развития фондового рынка по программе
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://www.instagram.com/p/DdLxP1MjEfO/"
-                >«Основные принципы регулирования рынков капитала и системы
-                пенсионного обеспечения Украины: деятельность по управлению
-                активами институциональных инвесторов».</a
-              >
-
-              Программа охватывает ключевые темы таксономии квалификационных
-              экзаменов НКЦБФР для специалистов компаний по управлению активами
-              (КУА). Свидетельство ОЗ № 2026-018-УА от 11.09.2026.
-              <br />
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://www.instagram.com/p/DdcLV5IjIAy/"
-              >
-                «Специальное законодательство на рынках капитала и
-                организованных товарных рынках: деятельность по управлению
-                активами институциональных инвесторов (раздел Программы III)»</a
-              >. Углублённая профессиональная подготовка по специальному
-              законодательству, регулирующему деятельность компаний по
-              управлению активами институциональных инвесторов. Свидетельство №
-              193/УА-3.
-              <br />
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://www.instagram.com/p/DduVT5jDKhM/?img_index=1"
-              >
-                «Система управления рисками в небанковских финансовых
-                учреждениях на рынках капитала: деятельность по управлению
-                активами».</a
-              >
-              Профессиональная подготовка по организации системы управления
-              рисками, идентификации, оценке, мониторингу и контролю рисков в
-              деятельности по управлению активами институциональных инвесторов.
-              <br />Учебный курс — свидетельство СВК № 2026-030-Р/УА.
-              <br />Практикум — свидетельство СВК № 2026-026-ПП/УА.
-              <br />
-              <a [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://www.instagram.com/p/Dd6WDiLDIoa/">«Практические умения и навыки: деятельность по управлению активами
-              институциональных инвесторов»</a>. Практическая профессиональная
-              подготовка по вопросам управления активами институциональных
-              инвесторов, применения нормативных требований и профессиональных
-              процедур в деятельности компаний по управлению активами (КУА).
-            <br>
-              Свидетельство № 190/УА-4.
-            </div>
-          </div>
-        </div>
-
-        <div class="proc-block_item">
-          <div
-            class="proc-block_tick"
-            [ngStyle]="{
-              border: isDark
-                ? '3px solid rgba(255, 255, 255, 0.16)'
-                : '3px solid rgba(0, 130, 204, 0.16)',
-            }"
-          >
-            <img
-              [src]="
-                isDark
+        </details>
+        <details name="profile">
+          <summary>
+            <span class="proc-block_tick" aria-hidden="true">
+              <img
+                [src]="isDark
                   ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'
-              "
-              alt="img"
-            />
+                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                alt=""
+              />
+            </span>
+            <span class="profile-label">
+              <span class="proc-block_descr-title">Научные публикации</span>
+              <span class="proc-block_descr-text">Исследование на SSRN и рецензируемая статья</span>
+            </span>
+            <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+              <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+          </summary>
+          <div class="profile-content">
+            <p>Автор исследования «<cite lang="en">From Tilt to System: A Practitioner's Framework for Managing Cognitive Biases in Retail Trading</cite>» (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6254718" target="_blank" rel="noopener noreferrer">SSRN 6254718</a>) — прикладная модель управления когнитивными искажениями розничных трейдеров, основанная на практическом опыте работы на финансовых рынках.</p>
+            <p>Соавтор рецензируемой статьи «<cite>Психология инвестиционных решений: когнитивные искажения розничных трейдеров на финансовых рынках</cite>», опубликованной в журнале категории «Б» МОН Украины «Інвестиції: практика та досвід» (№ 4, 2026).</p>
+            <p><a href="https://doi.org/10.32702/2306-6814.2026.4.96" target="_blank" rel="noopener noreferrer">DOI: 10.32702/2306-6814.2026.4.96</a> (<a href="https://www.wikidata.org/wiki/Q138504696" target="_blank" rel="noopener noreferrer">УДК 336.76:159.9</a>).</p>
           </div>
-
-          <div class="proc-block_descr">
-            <div
-              class="proc-block_descr-title"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Научные публикации
-            </div>
-            <div
-              class="proc-block_descr-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Автор исследования «
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6254718"
-                >From Tilt to System: A Practitioner's Framework for Managing
-                Cognitive Biases in Retail Trading</a
-              >» (SSRN 6254718) — прикладная модель управления когнитивными
-              искажениями розничных трейдеров, основанная на практическом опыте
-              работы на финансовых рынках.
-              <br />
-
-              Соавтор рецензируемой статьи «
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://doi.org/10.32702/2306-6814.2026.4.96"
-                >Психология инвестиционных решений: когнитивные искажения
-                розничных трейдеров на финансовых рынках</a
-              >
-              » , опубликованной в журнале категории «Б» МОН Украины
-              «Інвестиції: практика та досвід» (№4, 2026). DOI:
-              10.32702/2306-6814.2026.4.96 (<a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://www.wikidata.org/wiki/Q138504696"
-              >
-                УДК 336.76:159.9 </a
-              >).
-            </div>
-          </div>
-        </div>
-        <div class="proc-block_item">
-          <div
-            class="proc-block_tick"
-            [ngStyle]="{
-              border: isDark
-                ? '3px solid rgba(255, 255, 255, 0.16)'
-                : '3px solid rgba(0, 130, 204, 0.16)',
-            }"
-          >
-            <img
-              [src]="
-                isDark
+        </details>
+        <details name="profile">
+          <summary>
+            <span class="proc-block_tick" aria-hidden="true">
+              <img
+                [src]="isDark
                   ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'
-              "
-              alt="img"
-            />
+                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                alt=""
+              />
+            </span>
+            <span class="profile-label">
+              <span class="proc-block_descr-title">Книги и учебные материалы</span>
+              <span class="proc-block_descr-text">Серия «Основы трейдинга» и учебник на Wikibooks</span>
+            </span>
+            <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+              <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+          </summary>
+          <div class="profile-content">
+            <p>Автор серии книг <a href="https://irbis-nbuv.gov.ua/cgi-bin/irbis64r_81/cgiirbis_64.exe?Z21ID=&amp;I21DBN=VFEIR&amp;P21DBN=VFEIR&amp;S21STN=1&amp;S21REF=10&amp;S21FMT=fullw&amp;C21COM=S&amp;S21CNR=20&amp;S21P01=3&amp;S21P02=0&amp;S21P03=A=&amp;S21COLORTERMS=0&amp;S21STR=%D0%90%D1%80%D0%B0%D0%BF%D0%BE%D0%B2%2C%20%D0%86%D0%B3%D0%BE%D1%80" target="_blank" rel="noopener noreferrer">«Основы трейдинга»</a> с международными ISBN (<a href="https://bookwire.bowker.com/books/author/Igor-Arapov/Books-By?authorId=40225801" target="_blank" rel="noopener noreferrer">Bowker USA</a>), хранящихся в фондах Национальной библиотеки Украины имени В. И. Вернадского.</p>
+            <p>Автор открытого учебника по трейдингу на платформе <a href="https://ru.wikibooks.org/wiki/Основы_трейдинга" target="_blank" rel="noopener noreferrer">Wikibooks</a> (Wikimedia Foundation).</p>
           </div>
-
-          <div class="proc-block_descr">
-            <div
-              class="proc-block_descr-title"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Книги и учебные материалы
-            </div>
-            <div
-              class="proc-block_descr-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Автор
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                style="text-decoration: underline"
-                class="linkrefinto"
-                href="https://irbis-nbuv.gov.ua/cgi-bin/irbis64r_81/cgiirbis_64.exe?Z21ID=&I21DBN=VFEIR&P21DBN=VFEIR&S21STN=1&S21REF=10&S21FMT=fullw&C21COM=S&S21CNR=20&S21P01=3&S21P02=0&S21P03=A=&S21COLORTERMS=0&S21STR=%D0%90%D1%80%D0%B0%D0%BF%D0%BE%D0%B2%2C%20%D0%86%D0%B3%D0%BE%D1%80"
-                >серии книг</a
-              >
-              «Основы трейдинга» с международными ISBN (
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://bookwire.bowker.com/books/author/Igor-Arapov/Books-By?authorId=40225801"
-              >
-                Bowker USA </a
-              >), хранящихся в фондах Национальной библиотеки Украины имени В.
-              И. Вернадского. <br />
-              Автор открытого
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                class="linkrefinto"
-                target="_blank"
-                style="text-decoration: underline"
-                href="https://ru.wikibooks.org/wiki/Основы_трейдинга"
-                >учебника</a
-              >
-              по трейдингу на платформе Wikibooks (Wikimedia Foundation).
-            </div>
-          </div>
-        </div>
-
-        <div class="proc-block_item">
-          <div
-            class="proc-block_tick"
-            [ngStyle]="{
-              border: isDark
-                ? '3px solid rgba(255, 255, 255, 0.16)'
-                : '3px solid rgba(0, 130, 204, 0.16)',
-            }"
-          >
-            <img
-              [src]="
-                isDark
+        </details>
+        <details name="profile">
+          <summary>
+            <span class="proc-block_tick" aria-hidden="true">
+              <img
+                [src]="isDark
                   ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'
-              "
-              alt="img"
-            />
+                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                alt=""
+              />
+            </span>
+            <span class="profile-label">
+              <span class="proc-block_descr-title">Академическая деятельность</span>
+              <span class="proc-block_descr-text">Гостевая лекция в НУХТ в марте 2026 года</span>
+            </span>
+            <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+              <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+          </summary>
+          <div class="profile-content">
+            <p>В марте 2026 года приглашён в качестве гостевого лектора на кафедру экономической теории Национального университета пищевых технологий (НУХТ, Киев).</p>
+            <p><a href="https://nuft.edu.ua/news/podiyi/pppro-trejding-i-birzhovu-diyalnist-–-zdobuvacham-osvitnoyi-programi" target="_blank" rel="noopener noreferrer">Лекция для студентов</a> образовательной программы «Цифровой бизнес» была посвящена структуре организованных финансовых рынков, работе CME Group и анализу фьючерсных инструментов.</p>
           </div>
-
-          <div class="proc-block_descr">
-            <div
-              class="proc-block_descr-title"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Академическая деятельность
-            </div>
-
-            <div
-              class="proc-block_descr-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              В марте 2026 года приглашён в качестве гостевого лектора на
-              кафедру экономической теории
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://nuft.edu.ua/news/podiyi/pppro-trejding-i-birzhovu-diyalnist-–-zdobuvacham-osvitnoyi-programi"
-                >Национального университета пищевых технологий</a
-              >
-              (НУХТ, Киев). Лекция для студентов образовательной программы
-              «Цифровой бизнес» была посвящена структуре организованных
-              финансовых рынков, работе CME Group и анализу фьючерсных
-              инструментов.
-            </div>
-          </div>
-        </div>
-
-        <div class="proc-block_item">
-          <div
-            class="proc-block_tick"
-            [ngStyle]="{
-              border: isDark
-                ? '3px solid rgba(255, 255, 255, 0.16)'
-                : '3px solid rgba(0, 130, 204, 0.16)',
-            }"
-          >
-            <img
-              [src]="
-                isDark
+        </details>
+        <details name="profile">
+          <summary>
+            <span class="proc-block_tick" aria-hidden="true">
+              <img
+                [src]="isDark
                   ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'
-              "
-              alt="img"
-            />
+                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                alt=""
+              />
+            </span>
+            <span class="profile-label">
+              <span class="proc-block_descr-title">Аналитическая деятельность</span>
+              <span class="proc-block_descr-text">Публикации на TradingView с 2021 года</span>
+            </span>
+            <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+              <path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z" />
+            </svg>
+          </summary>
+          <div class="profile-content">
+            <p><a href="https://arapovtrade.com/ru/freestudying/tradingview-record">Публикации</a> на <a href="https://ru.tradingview.com/u/Igor_Arapov/" target="_blank" rel="me nofollow noopener noreferrer">TradingView</a> с 2021 года. Ряд материалов отмечался в разделе <a href="https://www.tradingview.com/chart/BTCUSDT/mHCWLVux-bitkoin-kripto-zima-nadolgo/" target="_blank" rel="me nofollow noopener noreferrer">редакционных материалов</a> платформы.</p>
           </div>
-
-          <div class="proc-block_descr">
-            <div
-              class="proc-block_descr-title"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              Аналитическая деятельность
-            </div>
-            <div
-              class="proc-block_descr-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                href="https://arapovtrade.com/ru/freestudying/tradingview-record"
-                >Публикации</a
-              >
-              на
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                rel="me nofollow"
-                href="https://ru.tradingview.com/u/Igor_Arapov/"
-                >TradingView</a
-              >
-              с 2021 года. Ряд материалов отмечался в разделе
-              <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
-                target="_blank"
-                class="linkrefinto"
-                style="text-decoration: underline"
-                rel="me nofollow"
-                href="https://www.tradingview.com/chart/BTCUSDT/mHCWLVux-bitkoin-kripto-zima-nadolgo/"
-                >редакционных материалов</a
-              >
-              платформы.
-            </div>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
     <div class="section-two_image-block">
       <img
-        [src]="
-          isDark
-            ? '/assets/redesignArapovTrade/img/author-page_second-block_bg-image.png'
-            : '/assets/redesignArapovTrade/img/author-page_second-block_bg-image-light.png'
-        "
-        alt="img"
+        src="/assets/redesignArapovTrade/img/igor-arapov-laptop.jpg"
+        alt="Игорь Арапов за ноутбуком"
+        width="1587"
+        height="2247"
+        loading="lazy"
       />
       <div
         class="section-two_image-block_shape-one"
@@ -1075,523 +785,290 @@
         </h2>
       </div>
 
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Профессиональная деятельность Игоря Арапова объединяет практическую
-        работу на финансовых рынках с 2013 года, профильную подготовку в области
-        регулирования рынков капитала и управления активами институциональных
-        инвесторов, исследования психологии инвестиционных решений, научные
+      <p class="trading-definition-text">
+        Профессиональная деятельность Игоря Арапова объединяет практическую работу на финансовых
+        рынках с 2013 года, профильную подготовку в области регулирования рынков капитала и управления
+        активами институциональных инвесторов, исследования психологии инвестиционных решений, научные
         публикации и образовательную деятельность.
       </p>
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        О чём статья Игоря Арапова: когнитивные искажения розничных трейдеров
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Большинство розничных трейдеров выходят на рынок, не зная реальной
-        глубины проблемы: по данным ESMA, европейского регулятора финансовых
-        рынков, от 74% до 89% розничных счетов при торговле CFD оказываются
-        убыточными. И это не результат какого-то одного неудачного года, а
-        устойчивая картина, которая повторяется из года в год. Графики и умение
-        анализировать рынок здесь обычно ни при чём. Работа Игоря Арапова
-        посвящена тому, что происходит с трейдером по другую сторону графика —
-        тому, как когнитивные искажения и особенности человеческого поведения
-        влияют на торговые решения.
-      </p>
 
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Даже обладая знаниями о рынке, человек может систематически принимать
-        решения, которые ухудшают результат торговли: слишком рано фиксировать
-        прибыль, удерживать убыточные позиции, переоценивать собственные
-        прогнозы или принимать решения под влиянием эмоций. Именно эту сторону
-        трейдинга — влияние когнитивных искажений на решения розничных
-        участников рынка — Игорь Арапов рассматривает в своей работе.
-      </p>
+      <section id="research">
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">О чём статья Игоря Арапова: когнитивные искажения розничных трейдеров</h3>
+        <p class="trading-definition-text">
+          Большинство розничных трейдеров выходят на рынок, не зная реальной глубины проблемы: по данным
+          ESMA, европейского регулятора финансовых рынков, от 74% до 89% розничных счетов при торговле
+          CFD оказываются убыточными. И это не результат какого-то одного неудачного года, а устойчивая
+          картина, которая повторяется из года в год.
+        </p>
+        <p class="trading-definition-text">
+          Графики и умение анализировать рынок здесь обычно ни при чём. Работа Игоря Арапова посвящена
+          тому, что происходит с трейдером по другую сторону графика — тому, как когнитивные искажения и
+          особенности человеческого поведения влияют на торговые решения.
+        </p>
+        <p class="trading-definition-text">
+          Даже обладая знаниями о рынке, человек может систематически принимать решения, которые
+          ухудшают результат торговли: слишком рано фиксировать прибыль, удерживать убыточные позиции,
+          переоценивать собственные прогнозы или принимать решения под влиянием эмоций. Именно эту
+          сторону трейдинга — влияние когнитивных искажений на решения розничных участников рынка —
+          Игорь Арапов рассматривает в своей работе.
+        </p>
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Что показал анализ 10 000 торговых счетов</h3>
+        <p class="trading-definition-text">
+          Одним из важных исследований в этой области стала работа Терренса Одеана, который
+          проанализировал более 10 000 реальных брокерских счетов. Исследователь изучал, как инвесторы
+          распоряжаются прибыльными и убыточными позициями. Результат оказался показательным: инвесторы
+          значительно чаще закрывали прибыльные позиции, чем убыточные.
+        </p>
+        <p class="trading-definition-text">
+          Так проявляется эффект диспозиции — склонность слишком рано фиксировать прибыль и дольше
+          удерживать позиции, которые уже показывают убыток. Проблема заключается не просто в отдельных
+          неудачных сделках. Такое поведение может систематически ухудшать результат торговли: трейдер
+          фиксирует небольшой выигрыш, но продолжает держать позицию, которая движется против него,
+          надеясь на разворот.
+        </p>
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Четыре врага трейдера</h3>
+        <p class="trading-definition-text">
+          Страх, жадность, надежда и тильт — четыре состояния, которые способны заметно влиять на
+          решения трейдера. Страх может заставить закрыть позицию при первом неблагоприятном движении.
+          Его противоположность — страх упустить возможность — подталкивает войти в сделку без
+          достаточных оснований, просто потому, что движение уже началось.
+        </p>
+        <p class="trading-definition-text">
+          Тильт — термин, пришедший из покера, — описывает состояние, при котором серия неудач нарушает
+          самоконтроль и приводит к эмоциональным решениям. Вместо следования заранее определённой
+          системе трейдер начинает пытаться отыграть предыдущий убыток следующей сделкой.
+        </p>
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Иллюзия контроля и технический анализ</h3>
+        <p class="trading-definition-text">
+          Большое количество инструментов на графике не всегда означает более качественный анализ.
+          Напротив, перегруженный индикаторами экран может создавать ощущение уверенности и контроля,
+          даже если объективного преимущества перед рынком у трейдера не появилось. В этом заключается
+          один из парадоксов трейдинга: стремление найти как можно больше подтверждений собственной
+          гипотезы иногда лишь усиливает уверенность в прогнозе, не делая сам прогноз точнее.
+        </p>
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Гендерный парадокс</h3>
+        <p class="trading-definition-text">
+          Исследования Брэда Барбера и Терренса Одеана выявили ещё одну интересную закономерность.
+          Мужчины в среднем демонстрируют большую уверенность в собственных решениях, чаще совершают
+          сделки и принимают на себя больше риска. При этом более высокая торговая активность не
+          означает более высокую доходность. Каждая дополнительная сделка — это новые издержки и ещё
+          одна возможность принять решение под влиянием психологических факторов.
+        </p>
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Что с этим делать на практике</h3>
+        <p class="trading-definition-text">
+          Работа рассматривает не только проблему, но и способы снизить влияние когнитивных искажений.
+          Первый инструмент — формализованная торговая система, в которой правила входа, выхода и
+          ограничения убытков определяются заранее. Это позволяет принимать ключевые решения до того,
+          как на них начнут влиять страх или жадность.
+        </p>
+        <p class="trading-definition-text">
+          Второй — торговый журнал. Он нужен не только для фиксации цены входа и выхода: запись
+          эмоционального состояния во время сделки помогает со временем увидеть повторяющиеся модели
+          поведения и собственные ошибки. Третий — финансовая грамотность и понимание природы рынка.
+          Осознание того, что краткосрочные движения цены невозможно стабильно предсказывать с
+          абсолютной точностью, помогает снизить иллюзию контроля и склонность к избыточной торговле.
+        </p>
+      </section>
 
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Что показал анализ 10 000 торговых счетов
-      </h3>
+      <section id="books">
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Книги и учебные материалы</h3>
+        <p class="trading-definition-text">
+          Серия «Основы трейдинга» состоит из трёх книг, которые последовательно знакомят читателя с
+          устройством рынка, методами анализа и психологией трейдера — от базовых принципов работы биржи
+          до практического анализа и управления собственным поведением.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">«Основы трейдинга» — 103 страницы</h4>
+        <p class="trading-definition-text">
+          Первая книга — отправная точка для знакомства с рынком. В ней разобраны устройство биржи,
+          основные торговые инструменты и категории участников рынка. Отдельные разделы посвящены
+          техническому и объёмному анализу: типам графиков, трендам, уровням поддержки и сопротивления,
+          ценовым паттернам, горизонтальным и вертикальным объёмам. Завершается книга практическими
+          основами управления капиталом и формирования торгового плана.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">«Методы анализа» — 45 страниц</h4>
+        <p class="trading-definition-text">
+          Вторая книга рассчитана на тех, кто уже знаком с базовыми принципами и готов перейти к более
+          прикладному анализу. Здесь рассматриваются фазы движения рынка, уровни смены приоритета и
+          признаки разворотного движения, принцип «усилие против результата», точки входа на откатах,
+          пробои и ложные пробои. Отдельное внимание уделено соотношению риска и прибыли и вероятностной
+          модели прибыльной торговой системы. В заключительной части приведены разборы реальных сделок
+          по биткоину, Nasdaq и EUR/USD.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">«Психология трейдинга» — 43 страницы</h4>
+        <p class="trading-definition-text">
+          Третья книга разбирает ту же тему с практической стороны: как эти эмоциональные состояния
+          проявляются в реальной торговле и что с ними делать день за днём, а не почему они возникают.
+          Также рассматриваются дисциплина, соблюдение торгового плана, психологическая адаптация к
+          росту капитала и типичные ошибки — усреднение убыточной позиции, перенос стоп-лосса и
+          переторговка.
+        </p>
+        <p class="trading-definition-text">
+          Все три книги опубликованы одновременно на русском, украинском и английском языках, имеют
+          международные ISBN, зарегистрированные через Bowker USA, и представлены в библиотечных
+          каталогах, включая фонды Национальной библиотеки Украины имени В. И. Вернадского.
+        </p>
+      </section>
 
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Одним из важных исследований в этой области стала работа Терренса
-        Одеана, который проанализировал более 10 000 реальных брокерских счетов.
-        Исследователь изучал, как инвесторы распоряжаются прибыльными и
-        убыточными позициями. Результат оказался показательным: инвесторы
-        значительно чаще закрывали прибыльные позиции, чем убыточные. Так
-        проявляется эффект диспозиции — склонность слишком рано фиксировать
-        прибыль и дольше удерживать позиции, которые уже показывают убыток.
-        Проблема заключается не просто в отдельных неудачных сделках. Такое
-        поведение может систематически ухудшать результат торговли: трейдер
-        фиксирует небольшой выигрыш, но продолжает держать позицию, которая
-        движется против него, надеясь на разворот.
-      </p>
+      <section id="lecture">
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Гостевая лекция в НУХТ</h3>
+        <p class="trading-definition-text">
+          В рамках академической деятельности Игорь Арапов выступил с гостевой лекцией для студентов
+          образовательной программы «Цифровой бизнес» в Национальном университете пищевых технологий.
+          Лекция была посвящена не отдельным торговым стратегиям, а тому, как финансовый рынок устроен
+          на институциональном уровне.
+        </p>
+        <p class="trading-definition-text">
+          Вместе со студентами лектор разобрал механику биржи как среды взаимодействия покупателей и
+          продавцов, структуру CME Group, особенности её регулирования и основные категории участников
+          рынка — хеджеров, крупных спекулянтов и мелких трейдеров.
+        </p>
+        <p class="trading-definition-text">
+          Теоретическую часть дополнил практический кейс: студенты проанализировали оборот фьючерса на
+          золото и попытались определить, что может делать крупный участник рынка и каких целей он
+          стремится достичь. Главный акцент лекции был сделан на понимании логики профессиональных
+          участников, спроса и предложения, а не на интуитивном прогнозировании движения цены.
+        </p>
+      </section>
 
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Четыре врага трейдера
-      </h3>
+      <section id="analytics">
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Аналитическая деятельность</h3>
+        <p class="trading-definition-text">
+          Публикации на TradingView ведутся с 24 октября 2021 года. За это время накопился массив
+          разборов — от технического анализа конкретных активов до долгосрочных прогнозов по рынку.
+          Первая публикация была медвежьим прогнозом по Bitcoin. История ведётся без купюр: ни одна идея
+          не удаляется задним числом, включая те прогнозы, которые впоследствии не подтвердились. Часть
+          материалов отмечалась в разделе редакционных материалов платформы.
+        </p>
+        <p class="trading-definition-text">
+          Разборы построены на той же методологии, что и весь остальной контент платформы: структура
+          рынка, объёмный анализ и метод Вайкоффа. В фокусе — Bitcoin и другие криптовалюты, валютные
+          пары и фьючерсы, с разметкой уровней смены приоритета, фаз накопления и распределения.
+        </p>
+      </section>
 
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Страх, жадность, надежда и тильт — четыре состояния, которые способны
-        заметно влиять на решения трейдера. Страх может заставить закрыть
-        позицию при первом неблагоприятном движении. Его противоположность —
-        страх упустить возможность — подталкивает войти в сделку без достаточных
-        оснований, просто потому, что движение уже началось. Тильт — термин,
-        пришедший из покера, — описывает состояние, при котором серия неудач
-        нарушает самоконтроль и приводит к эмоциональным решениям. Вместо
-        следования заранее определённой системе трейдер начинает пытаться
-        отыграть предыдущий убыток следующей сделкой.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Иллюзия контроля и технический анализ
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Большое количество инструментов на графике не всегда означает более
-        качественный анализ. Напротив, перегруженный индикаторами экран может
-        создавать ощущение уверенности и контроля, даже если объективного
-        преимущества перед рынком у трейдера не появилось. В этом заключается
-        один из парадоксов трейдинга: стремление найти как можно больше
-        подтверждений собственной гипотезы иногда лишь усиливает уверенность в
-        прогнозе, не делая сам прогноз точнее.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Гендерный парадокс
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Исследования Брэда Барбера и Терренса Одеана выявили ещё одну интересную
-        закономерность. Мужчины в среднем демонстрируют большую уверенность в
-        собственных решениях, чаще совершают сделки и принимают на себя больше
-        риска. При этом более высокая торговая активность не означает более
-        высокую доходность. Каждая дополнительная сделка — это новые издержки и
-        ещё одна возможность принять решение под влиянием психологических
-        факторов.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Что с этим делать на практике
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Работа рассматривает не только проблему, но и способы снизить влияние
-        когнитивных искажений. Первый инструмент — формализованная торговая
-        система, в которой правила входа, выхода и ограничения убытков
-        определяются заранее. Это позволяет принимать ключевые решения до того,
-        как на них начнут влиять страх или жадность. Второй — торговый журнал.
-        Он нужен не только для фиксации цены входа и выхода: запись
-        эмоционального состояния во время сделки помогает со временем увидеть
-        повторяющиеся модели поведения и собственные ошибки. Третий — финансовая
-        грамотность и понимание природы рынка. Осознание того, что краткосрочные
-        движения цены невозможно стабильно предсказывать с абсолютной точностью,
-        помогает снизить иллюзию контроля и склонность к избыточной торговле.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Книги и учебные материалы
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Серия «Основы трейдинга» состоит из трёх книг, которые последовательно
-        знакомят читателя с устройством рынка, методами анализа и психологией
-        трейдера — от базовых принципов работы биржи до практического анализа и
-        управления собственным поведением.
-      </p>
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        «Основы трейдинга» — 103 страницы
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Первая книга — отправная точка для знакомства с рынком. В ней разобраны
-        устройство биржи, основные торговые инструменты и категории участников
-        рынка. Отдельные разделы посвящены техническому и объёмному анализу:
-        типам графиков, трендам, уровням поддержки и сопротивления, ценовым
-        паттернам, горизонтальным и вертикальным объёмам. Завершается книга
-        практическими основами управления капиталом и формирования торгового
-        плана.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        «Методы анализа» — 45 страниц
-      </h4>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Вторая книга рассчитана на тех, кто уже знаком с базовыми принципами и
-        готов перейти к более прикладному анализу. Здесь рассматриваются фазы
-        движения рынка, уровни смены приоритета и признаки разворотного
-        движения, принцип «усилие против результата», точки входа на откатах,
-        пробои и ложные пробои. Отдельное внимание уделено соотношению риска и
-        прибыли и вероятностной модели прибыльной торговой системы. В
-        заключительной части приведены разборы реальных сделок по биткоину,
-        Nasdaq и EUR/USD.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        «Психология трейдинга» — 43 страницы
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Третья книга разбирает ту же тему с практической стороны: как эти
-        эмоциональные состояния проявляются в реальной торговле и что с ними
-        делать день за днём, а не почему они возникают. Также рассматриваются
-        дисциплина, соблюдение торгового плана, психологическая адаптация к
-        росту капитала и типичные ошибки — усреднение убыточной позиции, перенос
-        стоп-лосса и переторговка. Все три книги опубликованы одновременно на
-        русском, украинском и английском языках, имеют международные ISBN,
-        зарегистрированные через Bowker USA, и представлены в библиотечных
-        каталогах, включая фонды Национальной библиотеки Украины имени В. И.
-        Вернадского.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Гостевая лекция в НУХТ
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        В рамках академической деятельности Игорь Арапов выступил с гостевой
-        лекцией для студентов образовательной программы «Цифровой бизнес» в
-        Национальном университете пищевых технологий. Лекция была посвящена не
-        отдельным торговым стратегиям, а тому, как финансовый рынок устроен на
-        институциональном уровне. Вместе со студентами лектор разобрал механику
-        биржи как среды взаимодействия покупателей и продавцов, структуру CME
-        Group, особенности её регулирования и основные категории участников
-        рынка — хеджеров, крупных спекулянтов и мелких трейдеров. Теоретическую
-        часть дополнил практический кейс: студенты проанализировали оборот
-        фьючерса на золото и попытались определить, что может делать крупный
-        участник рынка и каких целей он стремится достичь. Главный акцент лекции
-        был сделан на понимании логики профессиональных участников, спроса и
-        предложения, а не на интуитивном прогнозировании движения цены.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Аналитическая деятельность
-      </h3>
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Публикации на TradingView ведутся с 24 октября 2021 года. За это время
-        накопился массив разборов — от технического анализа конкретных активов
-        до долгосрочных прогнозов по рынку. Первая публикация была медвежьим
-        прогнозом по Bitcoin. История ведётся без купюр: ни одна идея не
-        удаляется задним числом, включая те прогнозы, которые впоследствии не
-        подтвердились. Часть материалов отмечалась в разделе редакционных
-        материалов платформы. Разборы построены на той же методологии, что и
-        весь остальной контент платформы: структура рынка, объёмный анализ и
-        метод Вайкоффа. В фокусе — Bitcoin и другие криптовалюты, валютные пары
-        и фьючерсы, с разметкой уровней смены приоритета, фаз накопления и
-        распределения.
-      </p>
-
-      <h3
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Профессиональная подготовка в области рынков капитала и управления
-        активами
-      </h3>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        В 2026 году Игорь Арапов прошёл профильную профессиональную подготовку в
-        Украинском институте развития фондового рынка (УІРФР) в сфере рынков
-        капитала и управления активами институциональных инвесторов. Обучение
-        объединило изучение нормативно-правовой базы финансового рынка,
-        специального законодательства, деятельности профессиональных участников,
-        финансового и инвестиционного анализа, оценки активов, финансовой
-        математики и управления инвестиционными рисками. Подготовка была
-        направлена на изучение механизмов функционирования финансового рынка с
-        позиции профессиональных участников, в частности компаний по управлению
-        активами (КУА), институтов совместного инвестирования и
-        негосударственных пенсионных фондов.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Регулирование рынков капитала и профессиональная деятельность
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Первый этап подготовки был посвящён организации и государственному
-        регулированию рынков капитала Украины, финансовым инструментам,
-        деятельности профессиональных участников, принципам функционирования
-        институтов совместного инвестирования и негосударственных пенсионных
-        фондов, а также особенностям управления активами институциональных
-        инвесторов. Отдельное внимание уделялось нормативной среде деятельности
-        компаний по управлению активами, требованиям к профессиональной
-        квалификации их работников и положениям законодательства, регулирующего
-        деятельность участников рынка. Программа включала ключевые темы
-        таксономии раздела Программы I (Модуль I) и отдельные темы Программы III
-        (Модуль III) квалификационных экзаменов НКЦПФР (Национальной комиссии по
-        ценным бумагам и фондовому рынку).
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Специальное законодательство и управление активами институциональных
-        инвесторов
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Следующий этап профессиональной подготовки был посвящён углублённому
-        изучению специального законодательства, регулирующего деятельность
-        компаний по управлению активами институциональных инвесторов. В рамках
-        обучения рассматривались правовые механизмы инвестиционной деятельности,
-        организация управления активами, взаимодействие профессиональных
-        участников рынка и нормативные требования, предъявляемые к деятельности
-        компаний по управлению активами. Изучение специального законодательства
-        позволило расширить понимание институциональной структуры финансового
-        рынка, правовых основ профессионального управления активами и
-        особенностей функционирования инвестиционных институтов в Украине.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Анализ и оценка инвестиционных активов
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Практико-ориентированный этап подготовки был посвящён методам анализа и
-        оценки активов, используемым при принятии инвестиционных решений и
-        управлении активами институциональных инвесторов. Программа включала
-        изучение трёх основных подходов к оценке материальных активов —
-        затратного, доходного и рыночного. При рассмотрении финансовых активов и
-        бизнеса изучались имущественный, доходный и сравнительный подходы к
-        определению стоимости. Особое внимание уделялось оценке акций и пакетов
-        акций, определению рыночной капитализации публичных компаний, концепции
-        управления стоимостью бизнеса VBM (Value-Based Management), премиям за
-        контроль и скидкам за отсутствие контроля. В рамках сравнительной оценки
-        бизнеса рассматривались финансовые мультипликаторы P/E (цена/прибыль),
-        P/S (цена/выручка), P/BV (цена/балансовая стоимость) и другие
-        экономико-статистические показатели. Изучение этих методов было
-        направлено на формирование системного понимания стоимости финансовых
-        инструментов, факторов, влияющих на оценку бизнеса, и применения
-        результатов оценки при принятии инвестиционных решений.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Финансовая математика и инвестиционные модели
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Отдельный блок обучения был посвящён финансовой математике, стоимости
-        денег во времени и методам определения инвестиционной доходности.
-        Программа включала расчёт текущей и будущей стоимости денежных средств,
-        применение простых и сложных процентов, дисконтирование денежных потоков
-        и оценку альтернативных возможностей инвестирования. Рассматривались
-        метод дисконтированных денежных потоков DCF (Discounted Cash Flow),
-        минимально приемлемая доходность инвестиций MARR (Minimum Acceptable
-        Rate of Return), средневзвешенная стоимость капитала WACC (Weighted
-        Average Cost of Capital) и методы формирования требуемой ставки
-        доходности с учётом премий за риск и недостаточную ликвидность. В рамках
-        изучения моделей оценки финансовых активов рассматривались модель оценки
-        капитальных активов CAPM (Capital Asset Pricing Model), бета-коэффициент
-        и модель арбитражного ценообразования APT (Arbitrage Pricing Theory).
-        Данный блок объединил методы финансового и инвестиционного анализа,
-        применяемые для оценки стоимости активов, определения требуемой
-        доходности и обоснования инвестиционных решений.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Управление инвестиционными рисками и формирование портфеля
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Значительная часть профессиональной подготовки была посвящена системе
-        управления рисками в процессе управления активами институциональных
-        инвесторов. Программа охватывала качественный анализ, классификацию и
-        картографирование рисков, концепцию ожидаемых убытков, определение зон
-        риска и принятие финансовых решений с учётом отношения инвестора к
-        риску. Рассматривались методы оптимизации и снижения инвестиционных
-        рисков, диверсификация, принципы построения инвестиционных портфелей,
-        хеджирование и применение производных финансовых инструментов
-        (деривативов). Отдельное внимание уделялось взаимосвязи доходности и
-        риска, организации процессов риск-менеджмента, а также взаимодействию
-        управляющего активами с другими подразделениями компании по управлению
-        активами. В рамках профессиональной подготовки также изучались вопросы
-        внутреннего аудита, внутреннего контроля и комплаенса в небанковских
-        финансовых учреждениях на рынках капитала.
-      </p>
-
-      <h4
-        [ngClass]="{
-          'trading-definition-small': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
-      >
-        Применение профессиональной подготовки
-      </h4>
-
-      <p
-        class="trading-definition-text"
-        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-      >
-        Для Игоря Арапова обучение в Украинском институте развития фондового
-        рынка стало дополнением к многолетней практической работе с финансовыми
-        рынками и исследованиям в области поведенческих финансов. Если
-        предшествующая деятельность была преимущественно связана с анализом
-        рыночной структуры, поведения цены, ликвидности, торговых объёмов и
-        психологии принятия решений, профильная профессиональная подготовка
-        расширила эту основу за счёт изучения институционального управления
-        активами, финансовой оценки, инвестиционных моделей и нормативной среды
-        рынков капитала. Полученные знания охватывают взаимосвязанные
-        направления финансовой деятельности: регулирование рынков капитала,
-        управление активами институциональных инвесторов, финансовый и
-        инвестиционный анализ, оценку активов, финансовую математику,
-        портфельное управление, риск-менеджмент и внутренний контроль.
-      </p>
+      <section id="training">
+        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Профессиональная подготовка в области рынков капитала и управления активами</h3>
+        <p class="trading-definition-text">
+          В 2026 году Игорь Арапов прошёл профильную профессиональную подготовку в Украинском институте
+          развития фондового рынка (УІРФР) в сфере рынков капитала и управления активами
+          институциональных инвесторов. Обучение объединило изучение нормативно-правовой базы
+          финансового рынка, специального законодательства, деятельности профессиональных участников,
+          финансового и инвестиционного анализа, оценки активов, финансовой математики и управления
+          инвестиционными рисками.
+        </p>
+        <p class="trading-definition-text">
+          Подготовка была направлена на изучение механизмов функционирования финансового рынка с позиции
+          профессиональных участников, в частности компаний по управлению активами (КУА), институтов
+          совместного инвестирования и негосударственных пенсионных фондов.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Регулирование рынков капитала и профессиональная деятельность</h4>
+        <p class="trading-definition-text">
+          Первый этап подготовки был посвящён организации и государственному регулированию рынков
+          капитала Украины, финансовым инструментам, деятельности профессиональных участников, принципам
+          функционирования институтов совместного инвестирования и негосударственных пенсионных фондов,
+          а также особенностям управления активами институциональных инвесторов.
+        </p>
+        <p class="trading-definition-text">
+          Отдельное внимание уделялось нормативной среде деятельности компаний по управлению активами,
+          требованиям к профессиональной квалификации их работников и положениям законодательства,
+          регулирующего деятельность участников рынка. Программа включала ключевые темы таксономии
+          раздела Программы I (Модуль I) и отдельные темы Программы III (Модуль III) квалификационных
+          экзаменов НКЦПФР (Национальной комиссии по ценным бумагам и фондовому рынку).
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Специальное законодательство и управление активами институциональных инвесторов</h4>
+        <p class="trading-definition-text">
+          Следующий этап профессиональной подготовки был посвящён углублённому изучению специального
+          законодательства, регулирующего деятельность компаний по управлению активами институциональных
+          инвесторов. В рамках обучения рассматривались правовые механизмы инвестиционной деятельности,
+          организация управления активами, взаимодействие профессиональных участников рынка и
+          нормативные требования, предъявляемые к деятельности компаний по управлению активами.
+        </p>
+        <p class="trading-definition-text">
+          Изучение специального законодательства позволило расширить понимание институциональной
+          структуры финансового рынка, правовых основ профессионального управления активами и
+          особенностей функционирования инвестиционных институтов в Украине.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Анализ и оценка инвестиционных активов</h4>
+        <p class="trading-definition-text">
+          Практико-ориентированный этап подготовки был посвящён методам анализа и оценки активов,
+          используемым при принятии инвестиционных решений и управлении активами институциональных
+          инвесторов. Программа включала изучение трёх основных подходов к оценке материальных активов —
+          затратного, доходного и рыночного. При рассмотрении финансовых активов и бизнеса изучались
+          имущественный, доходный и сравнительный подходы к определению стоимости.
+        </p>
+        <p class="trading-definition-text">
+          Особое внимание уделялось оценке акций и пакетов акций, определению рыночной капитализации
+          публичных компаний, концепции управления стоимостью бизнеса <strong>VBM</strong> (Value-Based
+          Management), премиям за контроль и скидкам за отсутствие контроля.
+        </p>
+        <p class="trading-definition-text">
+          В рамках сравнительной оценки бизнеса рассматривались финансовые мультипликаторы
+          <strong>P/E</strong> (цена/прибыль), <strong>P/S</strong> (цена/выручка),
+          <strong>P/BV</strong> (цена/балансовая стоимость) и другие экономико-статистические
+          показатели. Изучение этих методов было направлено на формирование системного понимания
+          стоимости финансовых инструментов, факторов, влияющих на оценку бизнеса, и применения
+          результатов оценки при принятии инвестиционных решений.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Финансовая математика и инвестиционные модели</h4>
+        <p class="trading-definition-text">
+          Отдельный блок обучения был посвящён финансовой математике, стоимости денег во времени и
+          методам определения инвестиционной доходности. Программа включала расчёт текущей и будущей
+          стоимости денежных средств, применение простых и сложных процентов, дисконтирование денежных
+          потоков и оценку альтернативных возможностей инвестирования.
+        </p>
+        <p class="trading-definition-text">
+          Рассматривались метод дисконтированных денежных потоков <strong>DCF</strong> (Discounted Cash
+          Flow), минимально приемлемая доходность инвестиций <strong>MARR</strong> (Minimum Acceptable
+          Rate of Return), средневзвешенная стоимость капитала <strong>WACC</strong> (Weighted Average
+          Cost of Capital) и методы формирования требуемой ставки доходности с учётом премий за риск и
+          недостаточную ликвидность.
+        </p>
+        <p class="trading-definition-text">
+          В рамках изучения моделей оценки финансовых активов рассматривались модель оценки капитальных
+          активов <strong>CAPM</strong> (Capital Asset Pricing Model), бета-коэффициент и модель
+          арбитражного ценообразования <strong>APT</strong> (Arbitrage Pricing Theory). Данный блок
+          объединил методы финансового и инвестиционного анализа, применяемые для оценки стоимости
+          активов, определения требуемой доходности и обоснования инвестиционных решений.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Управление инвестиционными рисками и формирование портфеля</h4>
+        <p class="trading-definition-text">
+          Значительная часть профессиональной подготовки была посвящена системе управления рисками в
+          процессе управления активами институциональных инвесторов. Программа охватывала качественный
+          анализ, классификацию и картографирование рисков, концепцию ожидаемых убытков, определение зон
+          риска и принятие финансовых решений с учётом отношения инвестора к риску.
+        </p>
+        <p class="trading-definition-text">
+          Рассматривались методы оптимизации и снижения инвестиционных рисков, диверсификация, принципы
+          построения инвестиционных портфелей, хеджирование и применение производных финансовых
+          инструментов (деривативов).
+        </p>
+        <p class="trading-definition-text">
+          Отдельное внимание уделялось взаимосвязи доходности и риска, организации процессов
+          риск-менеджмента, а также взаимодействию управляющего активами с другими подразделениями
+          компании по управлению активами. В рамках профессиональной подготовки также изучались вопросы
+          внутреннего аудита, внутреннего контроля и комплаенса в небанковских финансовых учреждениях на
+          рынках капитала.
+        </p>
+        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Применение профессиональной подготовки</h4>
+        <p class="trading-definition-text">
+          Для Игоря Арапова обучение в Украинском институте развития фондового рынка стало дополнением к
+          многолетней практической работе с финансовыми рынками и исследованиям в области поведенческих
+          финансов.
+        </p>
+        <p class="trading-definition-text">
+          Если предшествующая деятельность была преимущественно связана с анализом рыночной структуры,
+          поведения цены, ликвидности, торговых объёмов и психологии принятия решений, профильная
+          профессиональная подготовка расширила эту основу за счёт изучения институционального
+          управления активами, финансовой оценки, инвестиционных моделей и нормативной среды рынков
+          капитала.
+        </p>
+        <p class="trading-definition-text">
+          Полученные знания охватывают взаимосвязанные направления финансовой деятельности:
+          регулирование рынков капитала, управление активами институциональных инвесторов, финансовый и
+          инвестиционный анализ, оценку активов, финансовую математику, портфельное управление,
+          риск-менеджмент и внутренний контроль.
+        </p>
+      </section>
     </div>
   </div>
 

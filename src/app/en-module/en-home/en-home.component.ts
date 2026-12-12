@@ -22,7 +22,7 @@ import { LangService } from '../../servises/lang.service';
 @Component({
   selector: 'app-en-home',
   templateUrl: './en-home.component.html',
-  styleUrl: './en-home.component.scss',
+  styleUrls: ['./en-home.component.scss', '../../author-profile.scss'],
 })
 export class EnHomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private renderer: Renderer2;
@@ -833,7 +833,7 @@ this.meta.updateTag({
         image: {
           '@type': 'ImageObject',
           url:
-            'https://arapovtrade.com/assets/redesignArapovTrade/img/author-page_main-block_img-light.png',
+            'https://arapovtrade.com/assets/redesignArapovTrade/img/igor-arapov-portrait.png',
         },
 
         nationality: {

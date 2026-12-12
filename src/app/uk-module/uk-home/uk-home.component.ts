@@ -20,7 +20,7 @@ import { ThemeservService } from '../../servises/themeserv.service';
 @Component({
   selector: 'app-uk-home',
   templateUrl: './uk-home.component.html',
-  styleUrl: './uk-home.component.scss',
+  styleUrls: ['./uk-home.component.scss', '../../author-profile.scss'],
 })
 export class UkHomeComponent implements OnInit, OnDestroy {
   private renderer: Renderer2;
@@ -773,7 +773,7 @@ this.meta.updateTag({
         image: {
           '@type': 'ImageObject',
           url:
-            'https://arapovtrade.com/assets/redesignArapovTrade/img/author-page_main-block_img-light.png',
+            'https://arapovtrade.com/assets/redesignArapovTrade/img/igor-arapov-portrait.png',
         },
 
         nationality: {
