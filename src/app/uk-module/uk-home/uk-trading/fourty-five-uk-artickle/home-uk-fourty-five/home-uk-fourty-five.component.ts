@@ -320,7 +320,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/uk/freestudying/freeeducation#article',
           headline:
-            'Безкоштовний курс з трейдингу для початківців — Ігор Арапов',
+            'Безкоштовний курс з трейдингу для початківців - Ігор Арапов',
           description: courseMetadata.uk.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← сведено к meta (было 2026-05-29)

@@ -453,7 +453,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#article',
           headline:
-            'Бесплатный курс по трейдингу для начинающих — Игорь Арапов',
+            'Бесплатный курс по трейдингу для начинающих - Игорь Арапов',
           description: courseMetadata.ru.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← сведено к одной дате (была рассинхронизация с meta)

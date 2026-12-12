@@ -299,7 +299,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
         {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#article', // ← было /ru/ (баг A)
-          headline: 'Free Trading Course for Beginners — Igor Arapov',
+          headline: 'Free Trading Course for Beginners - Igor Arapov',
           description: courseMetadata.en.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← было '2026-05-29T00:00:00Z+02:00' (баг B)
