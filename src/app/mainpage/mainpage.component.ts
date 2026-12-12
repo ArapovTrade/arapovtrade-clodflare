@@ -12,10 +12,12 @@ import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../servises/themeserv.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { DOCUMENT } from '@angular/common';
- import { ActivatedRoute } from '@angular/router';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 @Component({
   selector: 'app-mainpage',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
   templateUrl: './mainpage.component.html',
   styleUrl: './mainpage.component.scss',
 })

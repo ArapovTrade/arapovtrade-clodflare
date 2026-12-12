@@ -7,8 +7,6 @@ import {
   Component,
   OnInit,
   ViewChild,
-  Renderer2,
-  RendererFactory2,
   ElementRef,
   HostListener,
 } from '@angular/core';
@@ -16,9 +14,8 @@ import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { PageEvent } from '@angular/material/paginator';
 import { ArticlesService } from '../../../../servises/articles.service';
 import { NavigationEnd, Router } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
+import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LangService } from '../../../../servises/lang.service';
-import { DOCUMENT } from '@angular/common';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
@@ -33,7 +30,6 @@ import { isPlatformBrowser } from '@angular/common';
 export class RuBlogHomepageComponent implements OnInit {
   @ViewChild('scrollToTop') scrollToTop!: ElementRef;
   @ViewChild(MatPaginator) paginatorr!: MatPaginator;
-  private renderer: Renderer2;
 
   constructor(
     private activateRout: ActivatedRoute,
@@ -41,16 +37,12 @@ export class RuBlogHomepageComponent implements OnInit {
     private lang: LangService,
     private artickleServ: ArticlesService,
     private paginator: MatPaginatorIntl,
-    @Inject(DOCUMENT) private document: Document,
     private cdr: ChangeDetectorRef,
     private themeService: ThemeservService,
-    private rendererFactory: RendererFactory2,
     private router: Router,
-    private meta: Meta,
+    private metadata: LibraryMetadataService,
     private eRef: ElementRef,
-    private titleService: Title,
   ) {
-    this.renderer = rendererFactory.createRenderer(null, null);
   }
 
   ngAfterViewInit() {
@@ -89,17 +81,6 @@ export class RuBlogHomepageComponent implements OnInit {
   filteredArticles: any = [];
   rusGroups: any = [];
   ngOnInit(): void {
-    this.activateRout.queryParams.subscribe((params) => {
-      const selectedGroup = params['group'];
-      if (selectedGroup) {
-        this.artickleServ.selectedGroups = [selectedGroup];
-        this.grr = [...this.artickleServ.selectedGroups];
-        this.checkedGroup = [...this.artickleServ.selectedGroups];
-
-        this.cdr.detectChanges();
-        this.onGroupChangeFromEvent(selectedGroup);
-      }
-    });
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
       this.cdr.detectChanges();
@@ -112,143 +93,18 @@ export class RuBlogHomepageComponent implements OnInit {
         }
       }
     });
-    this.removeExistingWebPageSchema();
-    this.addWebSiteSchema();
+    this.metadata.show('ru');
     this.lang.setNumber(2);
     this.paginator.itemsPerPageLabel = '';
 
-    this.titleService.setTitle(
-      'Обучение трейдингу бесплатно | ArapovTrade',
-    );
-    this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-
-    this.meta.updateTag({
-      name: 'keywords',
-      content:
-        'бесплатное обучение трейдингу, обучение трейдингу с нуля, курсы трейдинга онлайн, дистанционное обучение трейдингу, трейдинг с нуля, обучение трейдингу криптовалют, торговые стратегии',
-    });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Бесплатное обучение трейдингу с нуля: пошаговый курс, библиотека статей, технический и объёмный анализ, риск-менеджмент, криптовалюты и торговые стратегии',
-    });
-
-
-
-    // Open Graph + Twitter Card — Russian free studying (library) page
-
-const ogImage =
-  'https://arapovtrade.com/assets/redesignArapovTrade/img/trading-education-library-ru.jpg';
-
-const ogTitle = 'Бесплатное обучение трейдингу — библиотека ArapovTrade';
-
-const ogDescription =
-  'Статьи по трейдингу: основы рынка, технический и объёмный анализ, психология, риск-менеджмент и криптовалюты. Тематический поиск и маршрут обучения.';
-
-const ogImageAlt = 'ArapovTrade — Библиотека по трейдингу';
-
-const pageUrl = 'https://arapovtrade.com/ru/freestudying';
-
-// Open Graph
-this.meta.updateTag({
-  property: 'og:site_name',
-  content: 'ArapovTrade',
-});
-
-this.meta.updateTag({
-  property: 'og:type',
-  content: 'website',
-});
-
-this.meta.updateTag({
-  property: 'og:locale',
-  content: 'ru_RU',
-});
-
-this.meta.updateTag({
-  property: 'og:url',
-  content: pageUrl,
-});
-
-this.meta.updateTag({
-  property: 'og:title',
-  content: ogTitle,
-});
-
-this.meta.updateTag({
-  property: 'og:description',
-  content: ogDescription,
-});
-
-this.meta.updateTag({
-  property: 'og:image',
-  content: ogImage,
-});
-
-this.meta.updateTag({
-  property: 'og:image:secure_url',
-  content: ogImage,
-});
-
-this.meta.updateTag({
-  property: 'og:image:type',
-  content: 'image/jpeg',
-});
-
-this.meta.updateTag({
-  property: 'og:image:width',
-  content: '1200',
-});
-
-this.meta.updateTag({
-  property: 'og:image:height',
-  content: '630',
-});
-
-this.meta.updateTag({
-  property: 'og:image:alt',
-  content: ogImageAlt,
-});
-
-// Twitter Card
-this.meta.updateTag({
-  name: 'twitter:card',
-  content: 'summary_large_image',
-});
-
-this.meta.updateTag({
-  name: 'twitter:url',
-  content: pageUrl,
-});
-
-this.meta.updateTag({
-  name: 'twitter:title',
-  content: ogTitle,
-});
-
-this.meta.updateTag({
-  name: 'twitter:description',
-  content: ogDescription,
-});
-
-this.meta.updateTag({
-  name: 'twitter:image',
-  content: ogImage,
-});
-
-this.meta.updateTag({
-  name: 'twitter:image:alt',
-  content: ogImageAlt,
-});
-
-
-
-
-
-    this.filteredArticles = this.artickleServ.russianssArticles();
     this.rusGroups = this.artickleServ.getRussianGroups();
-    this.grr = this.artickleServ.selectedGroups;
-    this.updatePaginatedArticles();
+    this.activateRout.queryParamMap.subscribe(params => {
+      const group = this.artickleServ.localizedGroup(params.get('group'), this.rusGroups);
+      this.applyGroup(group);
+      if (group && isPlatformBrowser(this.platformId)) {
+        setTimeout(() => this.moveToTheTop(), 500);
+      }
+    });
     this.updateArticleCounts();
     this.gerRandom();
   }
@@ -274,41 +130,30 @@ this.meta.updateTag({
 
   grr!: any;
   checkedGroup!: any;
-  onGroupChangeFromEvent(value: string) {
-    // Обновляем фильтрованные статьи
-    this.filteredArticles = this.artickleServ.ukrainiansArticles();
-    this.updatePaginatedArticles();
 
-    // Возвращаем пагинацию на первую страницу
-
-    if (isPlatformBrowser(this.platformId)) {
-      setTimeout(() => {
-        this.moveToTheTop();
-      }, 500); // Задержка для рендеринга DOM
-    }
-  }
 
   onGroupChange(event: Event) {
-    const checkbox = event.target as HTMLInputElement;
-    const value = checkbox.value;
-
-    // Если нажали на уже выбранную группу — сбрасываем фильтр (показываем все)
-    if (this.artickleServ.selectedGroups.includes(value)) {
-      this.artickleServ.selectedGroups = [];
-    } else {
-      // Иначе выбираем только одну группу
-      this.artickleServ.selectedGroups = [value];
-    }
-
-    // Обновляем фильтрованные статьи
-    this.filteredArticles = this.artickleServ.russianssArticles();
-    this.updatePaginatedArticles();
-
-    this.paginatorr.firstPage();
+    const value = (event.target as HTMLInputElement).value;
+    const group = this.artickleServ.selectedGroups.includes(value) ? null : value;
+    this.router.navigate([], {
+      relativeTo: this.activateRout,
+      queryParams: { group },
+      queryParamsHandling: 'merge',
+    });
   }
+
+  private applyGroup(group?: string) {
+    this.artickleServ.selectedGroups = group ? [group] : [];
+    this.grr = this.artickleServ.selectedGroups;
+    this.filteredArticles = this.artickleServ.russianssArticles();
+    this.currentPage = 0;
+    this.paginatorr?.firstPage();
+    this.updatePaginatedArticles();
+  }
+
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
-  pageSize = 70;
+  pageSize = 72;
   onPageChange(event: PageEvent) {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;
@@ -334,6 +179,7 @@ this.meta.updateTag({
   private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
+    this.metadata.clear();
     // Отписка от подписок
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
@@ -436,117 +282,5 @@ this.meta.updateTag({
   groupsMenuOpen = false;
   toggleGroupsMenu(event: Event) {
     this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
-  private removeExistingWebPageSchema(): void {
-    const scripts = this.document.querySelectorAll(
-      'script[type="application/ld+json"]',
-    );
-    scripts.forEach((script) => {
-      try {
-        const content = JSON.parse(script.textContent || '{}');
-        const graph = content['@graph'] || [content];
-        if (graph.some((n: any) => n['@type'] === 'CollectionPage')) {
-          script.remove();
-        }
-      } catch (e) {}
-    });
-  }
-
-  private addWebSiteSchema() {
-    const exists = Array.from(
-      this.document.querySelectorAll('script[type="application/ld+json"]'),
-    ).some((script) => {
-      try {
-        const json = JSON.parse(script.textContent || '{}');
-        const graph = json['@graph'] || [json];
-        return graph.some(
-          (n: any) =>
-            n['@type'] === 'CollectionPage' &&
-            n['name'] === 'Бесплатное обучение трейдингу',
-        );
-      } catch {
-        return false;
-      }
-    });
-
-    if (exists) return;
-
-    const script = this.document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'CollectionPage',
-          '@id': 'https://arapovtrade.com/ru/freestudying#collection',
-          name: 'Бесплатное обучение трейдингу',
-          description:
-            'Более 50+ бесплатных статей по трейдингу: Smart Money Concepts, метод Вайкоффа, технический анализ, криптотрейдинг. Полный курс для начинающих.',
-          url: 'https://arapovtrade.com/ru/freestudying',
-          inLanguage: 'ru',
-          isPartOf: { '@id': 'https://arapovtrade.com/#website' },
-          author: {
-            '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/ru',
-          },
-          publisher: {
-            '@type': 'Organization',
-            '@id': 'https://arapovtrade.com/#organization',
-            
-            url: 'https://arapovtrade.com',
-            logo: {
-              '@type': 'ImageObject',
-              url: 'https://arapovtrade.com/assets/img/favicon.ico',
-            },
-          },
-          about: [
-            { '@type': 'Thing', name: 'Trading Education' },
-            { '@type': 'Thing', name: 'Smart Money Concepts' },
-            { '@type': 'Thing', name: 'Technical Analysis' },
-          ],
-          mainEntity: {
-            '@type': 'ItemList',
-            name: 'Основные темы курса трейдинга',
-            numberOfItems: 5,
-            itemListElement: [
-              {
-                '@type': 'ListItem',
-                position: 1,
-                name: 'Smart Money Concepts',
-                url: 'https://arapovtrade.com/ru/freestudying/smart-money-guide',
-              },
-              {
-                '@type': 'ListItem',
-                position: 2,
-                name: 'Метод Вайкоффа',
-                url: 'https://arapovtrade.com/ru/freestudying/wyckoff-method',
-              },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: 'Технический анализ',
-                url: 'https://arapovtrade.com/ru/freestudying/chart-reading',
-              },
-              {
-                '@type': 'ListItem',
-                position: 4,
-                name: 'Торговые индикаторы',
-                url: 'https://arapovtrade.com/ru/freestudying/trading-indicators',
-              },
-              {
-                '@type': 'ListItem',
-                position: 5,
-                name: 'Криптотрейдинг',
-                url: 'https://arapovtrade.com/ru/freestudying/crypto-basics',
-              },
-            ],
-          },
-        },
-      ],
-    });
-
-    this.document.head.appendChild(script);
   }
 }

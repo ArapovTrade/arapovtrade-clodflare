@@ -286,8 +286,13 @@ gap: 10px;
     
     flex-direction: column;
     align-items: center;
-  width: 335px;
-  height: 536px;
+  width: min(335px, 96vw);
+  min-height: min(536px, 94vh);
+  max-height: 94vh;
+  overflow-y: auto;
+  > * { flex-shrink: 0; }
+  [role="alert"] { font-size: 14px; margin: 0 0 8px; }
+  input, textarea { max-width: 100%; }
   margin: 0 auto 20px;
   /* Центрирует форму */
   padding: 0 15px;

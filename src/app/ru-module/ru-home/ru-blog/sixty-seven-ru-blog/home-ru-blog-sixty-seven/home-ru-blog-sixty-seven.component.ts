@@ -71,7 +71,7 @@ export class HomeRuBlogSixtySevenComponent {
     this.meta.updateTag({ name: 'dateModified', content: '2026-10-04' });
     this.meta.updateTag({
       property: 'og:image',
-      content: '/assets/img/content/trading-faq-financial-markets.jpg',
+      content: 'https://arapovtrade.com/assets/img/content/trading-faq-financial-markets.jpg',
     });
 
     this.gerRandom();
@@ -81,7 +81,15 @@ export class HomeRuBlogSixtySevenComponent {
       }
     });
   }
-   scrollToFragment(fragment: string) {
+   scrollToFragment(fragment: string, event?: MouseEvent) {
+    if (event && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    if (event) {
+      event.preventDefault();
+      if (this.route.snapshot.fragment !== fragment) {
+        this.router.navigate([], { fragment, queryParamsHandling: 'preserve' });
+        return;
+      }
+    }
     // requestAnimationFrame надёжнее чем setTimeout
     requestAnimationFrame(() => {
       setTimeout(() => {

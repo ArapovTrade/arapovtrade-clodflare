@@ -1,9 +1,10 @@
+import { aboutMetadata } from './servises/about-metadata';
+import { library } from './servises/library-metadata.service';
+import { courseMetadata } from './servises/course-metadata';
 import {
   Component,
   OnInit,
   DoCheck,
-  ChangeDetectorRef,
-  AfterViewChecked,
   Renderer2,
   RendererFactory2,
   AfterContentChecked,
@@ -15,11 +16,11 @@ import {
 import { NavigationEnd } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ArticlesService } from './servises/articles.service';
 import { LangService } from './servises/lang.service';
 import { SearchServiceService } from './servises/search-service.service';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
+import emailjs from 'emailjs-com';
 import { FormGroup } from '@angular/forms';
 import { FormControl, Validators } from '@angular/forms';
 import { ServLangueageService } from './servises/serv-langueage.service';
@@ -27,17 +28,15 @@ import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
 import { MetaservService } from './servises/metaserv.service';
 import { DOCUMENT } from '@angular/common';
-import { FaqservService } from './servises/faqserv.service';
 import { ThemeservService } from './servises/themeserv.service';
 import { Subscription } from 'rxjs';
-import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
+export class AppComponent implements OnInit, OnDestroy {
+  private lastPagePath?: string;
   private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   isDark!: boolean;
@@ -46,9 +45,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
   checkLang!: number;
   private destroy$ = new Subject<void>();
   private renderer: Renderer2;
-  breadcrumbs: any[] = []; // Массив для хлебных крошек
 
-  jsonLd: any; // Объект для JSON-LD
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;
   }
@@ -59,10 +56,8 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
 
   constructor(
     private router: Router,
-    private route: ActivatedRoute,
     private artickle: ArticlesService,
     private lan: LangService,
-    private cdr: ChangeDetectorRef,
     private searchSer: SearchServiceService,
     private languageService: ServLangueageService,
     private rendererFactory: RendererFactory2,
@@ -70,9 +65,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
     private titleService: Title,
     private metaTegServ: MetaservService,
     @Inject(DOCUMENT) private document: Document,
-    private faqservise: FaqservService,
     private themeServ: ThemeservService,
-    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
   }
@@ -126,7 +119,9 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
   setEnglish() {
     this.lan.setNumber(3);
   }
-  registForm: any;
+  registForm!: FormGroup;
+  sending = false;
+  sendFailed = false;
 
   ngOnInit(): void {
     this.themeSubscription = this.themeServ.getTheme().subscribe((data) => {
@@ -134,32 +129,43 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
     });
     this.routerSubscription = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined') {
-          // ТЕСТ СКРОЛА!!!!! МЕШАЛО СКРОЛУ ПО ЯКОРЯМ НА ГЛАВНОЙ СТРАНИЦЕ!!!!
+        if (typeof window !== 'undefined' && !this.router.parseUrl(event.urlAfterRedirects).fragment) {
           window.scrollTo(0, 0);
         }
       }
     });
     this.metaTegServ.addOrganizationSchema();
-    this.languageService.languageCode$.subscribe((code) => {
+    this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
       this.checkLang = code;
       this.searchSer.setLange(this.checkLang);
     });
-    // this.getLang();
     this.registForm = new FormGroup({
-      userName: new FormControl('', Validators.required),
-      userEmail: new FormControl(null, [Validators.email, Validators.required]),
-      userMessage: new FormControl('', Validators.required),
+      userName: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
+      userEmail: new FormControl('', [Validators.email, Validators.required]),
+      userMessage: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
     });
 
-    // this.setDefaultMetaTags();
 
     this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
+      .pipe(filter((event) => event instanceof NavigationEnd), takeUntil(this.destroy$))
       .subscribe(() => {
+        const missing = this.router.routerState.snapshot.root.firstChild?.routeConfig?.path === '**';
+        this.meta.updateTag({ name: 'robots', content: missing ? 'noindex' : 'index, follow' });
+        if (missing) {
+          this.clearPageSchemas();
+          this.lastPagePath = undefined;
+          this.titleService.setTitle('404 | ArapovTrade');
+          this.document.head.querySelectorAll('link[rel="canonical"], link[hreflang]').forEach(tag => tag.remove());
+          return;
+        }
+        // Fragment and filter navigation must not overwrite the component's metadata.
+        const path = this.router.url.split(/[?#]/, 1)[0];
+        if (this.lastPagePath === path) return;
+        if (this.lastPagePath !== undefined) this.clearPageSchemas();
+        this.lastPagePath = path;
         this.removeMetaDescriptionIfExists();
 
-        const urlPath = this.router.url.split('?')[0].replace(/^\/|\/$/g, ''); // Отримуємо чистий шлях
+        const urlPath = path.replace(/^\/|\/$/g, ''); // Отримуємо чистий шлях
         const segments = urlPath.split('/'); // Розбиваємо на сегменти
         const link = segments[segments.length - 1] || '';
         const article = this.artickle.getArticleByLink(link) || null;
@@ -171,9 +177,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
               ? 'en'
               : 'ru';
 
-        // FAQ
 
-        // this.addingFaqScript(langCode, urlPath);
         // Визначаємо мову та витягуємо відповідний заголовок
         const lang = urlPath.startsWith('uk')
           ? 'Ukr'
@@ -188,45 +192,9 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
           | 'descrUkr'
           | 'descrRus'
           | 'descrEn';
-        let personAlterName = [''];
-        let personName = '';
         let title = '';
         if (article) {
           title = article[titleKey];
-          if (segments[0] == '' || segments[0] == 'uk') {
-            personName = 'Ігор Арапов';
-            personAlterName = [
-              'Igor Arapov',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Игорь Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-            ];
-          } else if (segments[0] == 'en') {
-            personName = 'Igor Arapov';
-            personAlterName = [
-              'Ігор Арапов',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Игорь Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-            ];
-          } else if (segments[0] == 'ru') {
-            personName = 'Игорь Арапов';
-            personAlterName = [
-              'Igor Arapov',
-              'Арапов Игорь',
-              'I. Arapov',
-              'Ігор Арапов',
-              'І. В. Арапов',
-              'Арапов Ігор',
-              'Arapov Igor',
-            ];
-          }
         } else if (segments[0] == '') {
           title =
             'ArapovTrade — безкоштовна платформа з трейдингу';
@@ -300,12 +268,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'
         ) {
-          title =
-            segments[0] === 'ru'
-              ? 'Бесплатный курс по трейдингу для начинающих — Игорь Арапов'
-              : segments[0] === 'uk'
-                ? 'Безкоштовний курс з трейдингу для початківців — Ігор Арапов'
-                : 'Free Trading Course for Beginners — Igor Arapov';
+          title = courseMetadata[langCode].title;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'tradingview-record'
@@ -347,19 +310,9 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
                 ? '78+ безкоштовних уроків, 9 категорій: повна карта YouTube-каналу @ArapovTrade'
                 : '78+ Free Trading Lessons, 9 Categories: Complete @ArapovTrade YouTube Channel Map';
         } else if (segments[1] === 'freestudying' && segments[2] === 'about') {
-          title =
-            segments[0] === 'ru'
-              ? 'Про ArapovTrade — Образовательная платформа по трейдингу'
-              : segments[0] === 'uk'
-                ? 'Про ArapovTrade — Освітня платформа з трейдингу'
-                : 'About ArapovTrade — Trading Education Platform';
+          title = aboutMetadata[langCode].title;
         } else if (segments[1] === 'freestudying') {
-          title =
-            segments[0] === 'ru'
-              ? 'Бесплатное обучение трейдингу с нуля | ArapovTrade'
-              : segments[0] === 'en'
-                ? 'Free Trading Course for Beginners | ArapovTrade'
-                : 'Безкоштовне навчання трейдингу з нуля | ArapovTrade';
+          title = library[langCode].title;
         } else if (segments[0] === 'uk') {
           title = 'Ігор Арапов — фахівець у галузі фінансових ринків';
         } else if (segments[0] === 'en') {
@@ -373,7 +326,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
           description = article[titleDescr];
         } else if (segments[0] == '') {
           description =
-            'Безкоштовний курс з трейдингу Ігоря Арапова: 51 + статей і 78+ відео. Вивчайте теханаліз, ризик-менеджмент і торгові стратегії онлайн';
+            'Навчання трейдингу з нуля. Безкоштовний курс із 32 розділів, статті, відео та книги';
         } else if (segments[1] === 'studying' && segments[0] === 'ru') {
           description =
             'Персональное обучение трейдингу с практикующим наставником: анализ рынка, торговая система, риск-менеджмент и практика под руководством трейдера.';
@@ -460,12 +413,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'
         ) {
-          description =
-            segments[0] === 'ru'
-              ? 'Бесплатный курс по трейдингу с нуля: технический анализ, метод Вайкоффа, объёмный анализ, торговая система с положительным математическим ожиданием. 32 раздела, живые разборы сделок.'
-              : segments[0] === 'uk'
-                ? 'Безкоштовний курс з трейдингу з нуля: технічний аналіз, метод Вайкоффа, об`ємний аналіз, торгова система з позитивним математичним очікуванням. 32 розділи, живі розбори угод.'
-                : 'Free trading course from scratch: technical analysis, Wyckoff method, volume analysis, complete trading system with positive mathematical expectancy. 32 sections, live trade breakdowns.';
+          description = courseMetadata[langCode].description;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'tradingview-record'
@@ -507,19 +455,9 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
                 ? 'Повна карта всіх матеріалів, опублікованих на arapovtrade.com — за розділами, з описами, рівнями складності та структурованими шляхами навчання. Метод Вайкоффа, Smart Money, криптовалюти, психологія трейдингу. Все безкоштовно.'
                 : 'A full map of every article published on arapovtrade.com — organized by category, with descriptions, difficulty levels, and structured learning paths. Wyckoff Method, Smart Money, cryptocurrency, trading psychology. All free.';
         } else if (segments[1] === 'freestudying' && segments[2] === 'about') {
-          description =
-            segments[0] === 'ru'
-              ? '51+ статей, 9 книг с ISBN, 78+ видеоуроков на 3 языках. Бесплатное обучение трейдингу: Smart Money, метод Вайкоффа, объёмный анализ.'
-              : segments[0] === 'uk'
-                ? '51+ статей, 9 книг з ISBN, 78+ відеоуроків на 3 мовах. Безкоштовне навчання трейдингу: Smart Money, метод Вайкоффа, об`ємний аналіз.'
-                : '51+ articles, 9 books with ISBN, 78+ video lessons in 3 languages. Free trading education: Smart Money, Wyckoff Method, volume analysis.';
+          description = aboutMetadata[langCode].description;
         } else if (segments[1] === 'freestudying') {
-          description =
-            segments[0] === 'ru'
-              ? 'Пошаговый курс и библиотека из 60 материалов: от устройства биржи и технического анализа до риск-менеджмента, криптовалют и торговых стратегий.'
-              : segments[0] === 'en'
-                ? 'A step-by-step trading course and library of 60 resources covering market basics, technical analysis, risk management, cryptocurrencies, and trading strategies.'
-                : 'Покроковий курс і бібліотека з 60 матеріалів: від устрою біржі та технічного аналізу до ризик-менеджменту, криптовалют і торгових стратегій.';
+          description = library[langCode].description;
         } else if (segments[0] === 'uk') {
           description =
             'Практикуючий трейдер з 2013 року, незалежний дослідник та автор книг. Професійна підготовка у сфері регулювання ринків капіталу та управління активами.';
@@ -534,7 +472,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
         const image =
           article?.imgUkr ||
           '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png';
-        const url = `https://arapovtrade.com${this.router.url}`;
+        const url = `https://arapovtrade.com/${urlPath}`;
 
         this.titleService.setTitle(title);
         this.removeMetaDescriptionIfExists();
@@ -545,8 +483,12 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
           property: 'og:description',
           content: description,
         });
-        this.meta.updateTag({ property: 'og:image:width', content: '1200' });
-        this.meta.updateTag({ property: 'og:image:height', content: '600' });
+        this.meta.updateTag({ property: 'og:type', content: article ? 'article' : 'website' });
+        // Image metadata belongs to the current page, not the previous route.
+        for (const property of ['width', 'height', 'type', 'alt', 'secure_url']) {
+          this.meta.removeTag(`property="og:image:${property}"`);
+        }
+        this.meta.removeTag('name="twitter:image:alt"');
         this.meta.updateTag({
           property: 'og:image',
           content: `https://arapovtrade.com${image}`,
@@ -570,7 +512,6 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
         });
         this.meta.updateTag({ name: 'twitter:url', content: url });
         this.meta.updateTag({ name: 'language', content: langCode });
-        this.meta.updateTag({ property: 'og:type', content: 'website' }); // или 'article'
 
         this.meta.updateTag({
           property: 'og:locale',
@@ -583,14 +524,31 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
         });
 
         this.document.documentElement.lang = langCode;
-        this.generateBreadcrumbs();
+        const pageName = article?.[lang === 'Ukr' ? 'titleUkr' : lang === 'En' ? 'titleEn' : 'titleRus']
+          || title.split(' | ')[0];
+        this.generateBreadcrumbs(langCode, urlPath, pageName);
+        if (segments[1] === 'freestudying' &&
+            (link.startsWith('trading-faq') || link === 'library-knowledge-map')) {
+          this.document.getElementById('library-page')?.remove();
+          const script = this.document.createElement('script');
+          script.id = 'library-page';
+          script.type = 'application/ld+json';
+          script.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': url + '#page',
+            name: pageName, url, inLanguage: langCode,
+            isPartOf: { '@id': `https://arapovtrade.com/${langCode}/freestudying#collection` },
+            breadcrumb: { '@id': url + '#breadcrumb' },
+          });
+          this.document.head.appendChild(script);
+        }
         this.updateHreflangTags(); //hreflang
         this.updateCanonicalTag();
-        this.updateMetaKeywords();
+
       });
   }
 
-  private updateMetaKeywords() {}
 
   //delete description
   private removeMetaDescriptionIfExists() {
@@ -616,7 +574,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
     // Получаем путь без параметров и якорей
     let path = this.router.url.split('?')[0].split('#')[0];
 
-    
+
     if (path === '/' || path === '') {
       this.renderer.setAttribute(canonicalLink, 'href', 'https://arapovtrade.com');
     } else {
@@ -630,1239 +588,76 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
     this.renderer.appendChild(this.document.head, canonicalLink);
   }
 
-   
+
 
 //ХЛЕБНЫЕ КРОХИ
-  private generateBreadcrumbs() {
-   const urlPath = this.router.url.split('?')[0].replace(/^\/|\/$/g, '');
-
-
-   this.breadcrumbs = []; // Определяем хлебные крошки в зависимости от маршрута
-   if (urlPath === '' || urlPath === '/') {
-     this.breadcrumbs.push({ name: 'Головна', url: 'https://arapovtrade.com' });
-   } else if (urlPath === 'ru/main') {
-     this.breadcrumbs.push({
-       name: 'Главная',
-       url: 'https://arapovtrade.com/ru/main',
-     });
-   } else if (urlPath === 'en/main') {
-     this.breadcrumbs.push({
-       name: 'Main Page',
-       url: 'https://arapovtrade.com/en/main',
-     });
-   } else if (urlPath === 'ru' || urlPath === 'uk' || urlPath === 'en') {
-     if (urlPath === 'ru') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-       );
-     } else if (urlPath === 'uk') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-       );
-     } else if (urlPath === 'en') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-       );
-     }
-   } else if (
-     urlPath === 'ru/studying' ||
-     urlPath === 'uk/studying' ||
-     urlPath === 'en/studying'
-   ) {
-     if (urlPath === 'ru/studying') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/studying',
-         },
-       );
-     } else if (urlPath === 'uk/studying') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/studying',
-         },
-       );
-     } else if (urlPath === 'en/studying') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Trading training',
-           url: 'https://arapovtrade.com/en/studying',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/books' ||
-     urlPath === 'uk/books' ||
-     urlPath === 'en/books'
-   ) {
-     if (urlPath === 'ru/books') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Все книги',
-           url: 'https://arapovtrade.com/ru/books',
-         },
-       );
-     } else if (urlPath === 'uk/books') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Всі книги',
-           url: 'https://arapovtrade.com/uk/books',
-         },
-       );
-     } else if (urlPath === 'en/books') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'All books',
-           url: 'https://arapovtrade.com/en/books',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/books/osnovy-treydinga' ||
-     urlPath === 'uk/books/osnovy-treydinga' ||
-     urlPath === 'en/books/osnovy-treydinga'
-   ) {
-     if (urlPath === 'ru/books/osnovy-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Все книги',
-           url: 'https://arapovtrade.com/ru/books',
-         },
-         {
-           name: 'Основы трейдинга',
-           url: 'https://arapovtrade.com/ru/books/osnovy-treydinga',
-         },
-       );
-     } else if (urlPath === 'uk/books/osnovy-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Всі книги',
-           url: 'https://arapovtrade.com/uk/books',
-         },
-         {
-           name: 'Основи трейдингу',
-           url: 'https://arapovtrade.com/uk/books/osnovy-treydinga',
-         },
-       );
-     } else if (urlPath === 'en/books/osnovy-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'All books',
-           url: 'https://arapovtrade.com/en/books',
-         },
-         {
-           name: 'Trading Basics',
-           url: 'https://arapovtrade.com/en/books/osnovy-treydinga',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/books/psihologiya-treydinga' ||
-     urlPath === 'uk/books/psihologiya-treydinga' ||
-     urlPath === 'en/books/psihologiya-treydinga'
-   ) {
-     if (urlPath === 'ru/books/psihologiya-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Все книги',
-           url: 'https://arapovtrade.com/ru/books',
-         },
-         {
-           name: 'Психология трейдинга',
-           url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
-         },
-       );
-     } else if (urlPath === 'uk/books/psihologiya-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Всі книги',
-           url: 'https://arapovtrade.com/uk/books',
-         },
-         {
-           name: 'Психологія трейдингу',
-           url: 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
-         },
-       );
-     } else if (urlPath === 'en/books/psihologiya-treydinga') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'All books',
-           url: 'https://arapovtrade.com/en/books',
-         },
-         {
-           name: 'Trading Psychology',
-           url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/books/osnovy-treydinga-tom-two' ||
-     urlPath === 'uk/books/osnovy-treydinga-tom-two' ||
-     urlPath === 'en/books/osnovy-treydinga-tom-two'
-   ) {
-     if (urlPath === 'ru/books/osnovy-treydinga-tom-two') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Все книги',
-           url: 'https://arapovtrade.com/ru/books',
-         },
-         {
-           name: 'Основы трейдинга. Практика',
-           url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
-         },
-       );
-     } else if (urlPath === 'uk/books/osnovy-treydinga-tom-two') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Всі книги',
-           url: 'https://arapovtrade.com/uk/books',
-         },
-         {
-           name: 'Основи трейдингу. Практика',
-           url: 'https://arapovtrade.com/uk/books/osnovy-treydinga-tom-two',
-         },
-       );
-     } else if (urlPath === 'en/books/osnovy-treydinga-tom-two') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'All books',
-           url: 'https://arapovtrade.com/en/books',
-         },
-         {
-           name: 'Trading Basics. Practice',
-           url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying' ||
-     urlPath === 'uk/freestudying' ||
-     urlPath === 'en/freestudying'
-   ) {
-     if (urlPath === 'ru/freestudying') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-       );
-     } else if (urlPath === 'en/freestudying') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/freeeducation' ||
-     urlPath === 'uk/freestudying/freeeducation' ||
-     urlPath === 'en/freestudying/freeeducation'
-   ) {
-     if (urlPath === 'ru/freestudying/freeeducation') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Бесплатные курсы по трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying/freeeducation',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/freeeducation') {
-       
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Безкоштовні курси з трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying/freeeducation',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/freeeducation') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'Free Trading Courses',
-           url: 'https://arapovtrade.com/en/freestudying/freeeducation',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/practic' ||
-     urlPath === 'uk/freestudying/practic' ||
-     urlPath === 'en/freestudying/practic'
-   ) {
-     if (urlPath === 'ru/freestudying/practic') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Торговая система трейдера',
-           url: 'https://arapovtrade.com/ru/freestudying/practic',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/practic') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Торгова система трейдера',
-           url: 'https://arapovtrade.com/uk/freestudying/practic',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/practic') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'Trader`s trading system',
-           url: 'https://arapovtrade.com/en/freestudying/practic',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/tradingview-record' ||
-     urlPath === 'uk/freestudying/tradingview-record' ||
-     urlPath === 'en/freestudying/tradingview-record'
-   ) {
-     if (urlPath === 'ru/freestudying/tradingview-record') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Трек-рекорд на TradingView',
-           url: 'https://arapovtrade.com/ru/freestudying/tradingview-record',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/tradingview-record') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Трек-рекорд на TradingView',
-           url: 'https://arapovtrade.com/uk/freestudying/tradingview-record',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/tradingview-record') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'TradingView Track Record',
-           url: 'https://arapovtrade.com/en/freestudying/tradingview-record',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/curriculum' ||
-     urlPath === 'uk/freestudying/curriculum' ||
-     urlPath === 'en/freestudying/curriculum'
-   ) {
-     if (urlPath === 'ru/freestudying/curriculum') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Учебная программа',
-           url: 'https://arapovtrade.com/ru/freestudying/curriculum',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/curriculum') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Навчальна програма',
-           url: 'https://arapovtrade.com/uk/freestudying/curriculum',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/curriculum') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'Curriculum',
-           url: 'https://arapovtrade.com/en/freestudying/curriculum',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/fullvideocourse' ||
-     urlPath === 'uk/freestudying/fullvideocourse' ||
-     urlPath === 'en/freestudying/fullvideocourse'
-   ) {
-     if (urlPath === 'ru/freestudying/fullvideocourse') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Полный видеокурс',
-           url: 'https://arapovtrade.com/ru/freestudying/fullvideocourse',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/fullvideocourse') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Повний відеокурс',
-           url: 'https://arapovtrade.com/uk/freestudying/fullvideocourse',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/fullvideocourse') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'Full Video Course',
-           url: 'https://arapovtrade.com/en/freestudying/fullvideocourse',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/youtube' ||
-     urlPath === 'uk/freestudying/youtube' ||
-     urlPath === 'en/freestudying/youtube'
-   ) {
-     if (urlPath === 'ru/freestudying/youtube') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'YouTube-канал',
-           url: 'https://arapovtrade.com/ru/freestudying/youtube',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/youtube') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'YouTube-канал',
-           url: 'https://arapovtrade.com/uk/freestudying/youtube',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/youtube') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'YouTube Channel',
-           url: 'https://arapovtrade.com/en/freestudying/youtube',
-         },
-       );
-     }
-   } else if (
-     urlPath === 'ru/freestudying/about' ||
-     urlPath === 'uk/freestudying/about' ||
-     urlPath === 'en/freestudying/about'
-   ) {
-     if (urlPath === 'ru/freestudying/about') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'О платформе',
-           url: 'https://arapovtrade.com/ru/freestudying/about',
-         },
-       );
-     } else if (urlPath === 'uk/freestudying/about') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Про платформу',
-           url: 'https://arapovtrade.com/uk/freestudying/about',
-         },
-       );
-     } else if (urlPath === 'en/freestudying/about') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'About the Platform',
-           url: 'https://arapovtrade.com/en/freestudying/about',
-         },
-       );
-     }
-   }
-    else if (
-     urlPath === 'ru/privacy-policy' ||
-     urlPath === 'uk/privacy-policy' ||
-     urlPath === 'en/privacy-policy'
-   ) {
-     if (urlPath === 'ru/privacy-policy') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Политика конфиденциальности',
-           url: 'https://arapovtrade.com/ru/privacy-policy',
-         },
-        
-       );
-     } else if (urlPath === 'uk/privacy-policy') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Політика конфіденційності',
-           url: 'https://arapovtrade.com/uk/privacy-policy',
-         },
-         
-       );
-     } else if (urlPath === 'en/privacy-policy') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Privacy Policy',
-           url: 'https://arapovtrade.com/en/privacy-policy',
-         },
-         
-       );
-     }
-   }
-  
-   else if (
-     urlPath === 'ru/disclaimer' ||
-     urlPath === 'uk/disclaimer' ||
-     urlPath === 'en/disclaimer'
-   ) {
-     if (urlPath === 'ru/disclaimer') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Отказ от ответственности',
-           url: 'https://arapovtrade.com/ru/disclaimer',
-         },
-       );
-     } else if (urlPath === 'uk/disclaimer') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Відмова від відповідальності',
-           url: 'https://arapovtrade.com/uk/disclaimer',
-         },
-       );
-     } else if (urlPath === 'en/disclaimer') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Disclaimer',
-           url: 'https://arapovtrade.com/en/disclaimer',
-         },
-       );
-     }
-   } else {
-     const urlArr = urlPath.split('/');
-
-
-     if (urlArr[0] === 'ru') {
-       this.breadcrumbs.push(
-         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-         {
-           name: 'Бесплатное обучение трейдингу',
-           url: 'https://arapovtrade.com/ru/freestudying',
-         },
-         {
-           name: 'Теория по трейдингу',
-           url: `https://arapovtrade.com/ru/freestudying/${urlArr[2]}`,
-         },
-       );
-     } else if (urlArr[0] === 'uk') {
-       this.breadcrumbs.push(
-         { name: 'Головна', url: 'https://arapovtrade.com' },
-         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-         {
-           name: 'Безкоштовне навчання трейдингу',
-           url: 'https://arapovtrade.com/uk/freestudying',
-         },
-         {
-           name: 'Теорія з трейдингу',
-           url: `https://arapovtrade.com/uk/freestudying/${urlArr[2]}`,
-         },
-       );
-     } else if (urlArr[0] === 'en') {
-       this.breadcrumbs.push(
-         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-         {
-           name: 'Free trading education',
-           url: 'https://arapovtrade.com/en/freestudying',
-         },
-         {
-           name: 'Trading Theory',
-           url: `https://arapovtrade.com/en/freestudying/${urlArr[2]}`,
-         },
-       );
-     }
-   } 
-   // Генерируем JSON-LD
-   this.jsonLd = {
-     '@context': 'https://schema.org',
-     '@type': 'BreadcrumbList',
-     "name": "BreadcrumbList",
-     itemListElement: this.breadcrumbs.map((breadcrumb, index) => ({
-       '@type': 'ListItem',
-       position: index + 1,
-       name: breadcrumb.name,
-       item: breadcrumb.url,
-     })),
-   };
-   // Динамически обновляем <script> в DOM
-   this.updateJsonLdScript();
- }
-
-
-  // private generateBreadcrumbs() {
-  //   const urlPath = this.router.url.split('?')[0].replace(/^\/|\/$/g, '');
-
-  //   this.breadcrumbs = []; // Определяем хлебные крошки в зависимости от маршрута
-  //   if (urlPath === '' || urlPath === '/') {
-  //     this.breadcrumbs.push({ name: 'Головна', url: 'https://arapovtrade.com' });
-  //   } else if (urlPath === 'ru/main') {
-  //     this.breadcrumbs.push({
-  //       name: 'Главная',
-  //       url: 'https://arapovtrade.com/ru/main',
-  //     });
-  //   } else if (urlPath === 'en/main') {
-  //     this.breadcrumbs.push({
-  //       name: 'Main Page',
-  //       url: 'https://arapovtrade.com/en/main',
-  //     });
-  //   } else if (urlPath === 'ru' || urlPath === 'uk' || urlPath === 'en') {
-  //     if (urlPath === 'ru') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //       );
-  //     } else if (urlPath === 'uk') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //       );
-  //     } else if (urlPath === 'en') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/studying' ||
-  //     urlPath === 'uk/studying' ||
-  //     urlPath === 'en/studying'
-  //   ) {
-  //     if (urlPath === 'ru/studying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Обучение трейдингу',
-  //           url: 'https://arapovtrade.com/ru/studying',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/studying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Навчання трейдингу',
-  //           url: 'https://arapovtrade.com/uk/studying',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/studying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Trading training',
-  //           url: 'https://arapovtrade.com/en/studying',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/books' ||
-  //     urlPath === 'uk/books' ||
-  //     urlPath === 'en/books'
-  //   ) {
-  //     if (urlPath === 'ru/books') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Все книги',
-  //           url: 'https://arapovtrade.com/ru/books',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/books') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Всі книги',
-  //           url: 'https://arapovtrade.com/uk/books',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/books') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'All books',
-  //           url: 'https://arapovtrade.com/en/books',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/books/osnovy-treydinga' ||
-  //     urlPath === 'uk/books/osnovy-treydinga' ||
-  //     urlPath === 'en/books/osnovy-treydinga'
-  //   ) {
-  //     if (urlPath === 'ru/books/osnovy-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Все книги',
-  //           url: 'https://arapovtrade.com/ru/books',
-  //         },
-  //         {
-  //           name: 'Основы трейдинга',
-  //           url: 'https://arapovtrade.com/ru/books/osnovy-treydinga',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/books/osnovy-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Всі книги',
-  //           url: 'https://arapovtrade.com/uk/books',
-  //         },
-  //         {
-  //           name: 'Основи трейдингу',
-  //           url: 'https://arapovtrade.com/uk/books/osnovy-treydinga',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/books/osnovy-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'All books',
-  //           url: 'https://arapovtrade.com/en/books',
-  //         },
-  //         {
-  //           name: 'Trading Basics',
-  //           url: 'https://arapovtrade.com/en/books/osnovy-treydinga',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/books/psihologiya-treydinga' ||
-  //     urlPath === 'uk/books/psihologiya-treydinga' ||
-  //     urlPath === 'en/books/psihologiya-treydinga'
-  //   ) {
-  //     if (urlPath === 'ru/books/psihologiya-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Все книги',
-  //           url: 'https://arapovtrade.com/ru/books',
-  //         },
-  //         {
-  //           name: 'Психология трейдинга',
-  //           url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/books/psihologiya-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Всі книги',
-  //           url: 'https://arapovtrade.com/uk/books',
-  //         },
-  //         {
-  //           name: 'Психологія трейдингу',
-  //           url: 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/books/psihologiya-treydinga') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'All books',
-  //           url: 'https://arapovtrade.com/en/books',
-  //         },
-  //         {
-  //           name: 'Trading Psychology',
-  //           url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/books/osnovy-treydinga-tom-two' ||
-  //     urlPath === 'uk/books/osnovy-treydinga-tom-two' ||
-  //     urlPath === 'en/books/osnovy-treydinga-tom-two'
-  //   ) {
-  //     if (urlPath === 'ru/books/osnovy-treydinga-tom-two') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Все книги',
-  //           url: 'https://arapovtrade.com/ru/books',
-  //         },
-  //         {
-  //           name: 'Основы трейдинга. Практика',
-  //           url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/books/osnovy-treydinga-tom-two') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Всі книги',
-  //           url: 'https://arapovtrade.com/uk/books',
-  //         },
-  //         {
-  //           name: 'Основи трейдингу. Практика',
-  //           url: 'https://arapovtrade.com/uk/books/osnovy-treydinga-tom-two',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/books/osnovy-treydinga-tom-two') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'All books',
-  //           url: 'https://arapovtrade.com/en/books',
-  //         },
-  //         {
-  //           name: 'Trading Basics. Practice',
-  //           url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/freestudying' ||
-  //     urlPath === 'uk/freestudying' ||
-  //     urlPath === 'en/freestudying'
-  //   ) {
-  //     if (urlPath === 'ru/freestudying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Бесплатное обучение трейдингу',
-  //           url: 'https://arapovtrade.com/ru/freestudying',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/freestudying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Безкоштовне навчання трейдингу',
-  //           url: 'https://arapovtrade.com/uk/freestudying',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/freestudying') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Free trading education',
-  //           url: 'https://arapovtrade.com/en/freestudying',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/freestudying/freeeducation' ||
-  //     urlPath === 'uk/freestudying/freeeducation' ||
-  //     urlPath === 'en/freestudying/freeeducation'
-  //   ) {
-  //     if (urlPath === 'ru/freestudying/freeeducation') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Бесплатное обучение трейдингу',
-  //           url: 'https://arapovtrade.com/ru/freestudying',
-  //         },
-  //         {
-  //           name: 'Бесплатные курсы по трейдингу',
-  //           url: 'https://arapovtrade.com/ru/freestudying/freeeducation',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/freestudying/freeeducation') {
-         
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Безкоштовне навчання трейдингу',
-  //           url: 'https://arapovtrade.com/uk/freestudying',
-  //         },
-  //         {
-  //           name: 'Безкоштовні курси з трейдингу',
-  //           url: 'https://arapovtrade.com/uk/freestudying/freeeducation',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/freestudying/freeeducation') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Free trading education',
-  //           url: 'https://arapovtrade.com/en/freestudying',
-  //         },
-  //         {
-  //           name: 'Free Trading Courses',
-  //           url: 'https://arapovtrade.com/en/freestudying/freeeducation',
-  //         },
-  //       );
-  //     }
-  //   } else if (
-  //     urlPath === 'ru/freestudying/practic' ||
-  //     urlPath === 'uk/freestudying/practic' ||
-  //     urlPath === 'en/freestudying/practic'
-  //   ) {
-  //     if (urlPath === 'ru/freestudying/practic') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Бесплатное обучение трейдингу',
-  //           url: 'https://arapovtrade.com/ru/freestudying',
-  //         },
-  //         {
-  //           name: 'Торговая система трейдера',
-  //           url: 'https://arapovtrade.com/ru/freestudying/practic',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/freestudying/practic') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Безкоштовне навчання трейдингу',
-  //           url: 'https://arapovtrade.com/uk/freestudying',
-  //         },
-  //         {
-  //           name: 'Торгова система трейдера',
-  //           url: 'https://arapovtrade.com/uk/freestudying/practic',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/freestudying/practic') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Free trading education',
-  //           url: 'https://arapovtrade.com/en/freestudying',
-  //         },
-  //         {
-  //           name: 'Trader`s trading system',
-  //           url: 'https://arapovtrade.com/en/freestudying/practic',
-  //         },
-  //       );
-  //     }
-  //   } 
-  //    else if (
-  //     urlPath === 'ru/privacy-policy' ||
-  //     urlPath === 'uk/privacy-policy' ||
-  //     urlPath === 'en/privacy-policy'
-  //   ) {
-  //     if (urlPath === 'ru/privacy-policy') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Политика конфиденциальности',
-  //           url: 'https://arapovtrade.com/ru/privacy-policy',
-  //         },
-          
-  //       );
-  //     } else if (urlPath === 'uk/privacy-policy') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Політика конфіденційності',
-  //           url: 'https://arapovtrade.com/uk/privacy-policy',
-  //         },
-           
-  //       );
-  //     } else if (urlPath === 'en/privacy-policy') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Privacy Policy',
-  //           url: 'https://arapovtrade.com/en/privacy-policy',
-  //         },
-           
-  //       );
-  //     }
-  //   }
-    
-  //   else if (
-  //     urlPath === 'ru/disclaimer' ||
-  //     urlPath === 'uk/disclaimer' ||
-  //     urlPath === 'en/disclaimer'
-  //   ) {
-  //     if (urlPath === 'ru/disclaimer') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Отказ от ответственности',
-  //           url: 'https://arapovtrade.com/ru/disclaimer',
-  //         },
-  //       );
-  //     } else if (urlPath === 'uk/disclaimer') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Відмова від відповідальності',
-  //           url: 'https://arapovtrade.com/uk/disclaimer',
-  //         },
-  //       );
-  //     } else if (urlPath === 'en/disclaimer') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Course author', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Disclaimer',
-  //           url: 'https://arapovtrade.com/en/disclaimer',
-  //         },
-  //       );
-  //     }
-  //   } else {
-  //     const urlArr = urlPath.split('/');
-
-  //     if (urlArr[0] === 'ru') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Главная', url: 'https://arapovtrade.com/ru/main' },
-  //         { name: 'Автор курса', url: 'https://arapovtrade.com/ru' },
-  //         {
-  //           name: 'Бесплатное обучение трейдингу',
-  //           url: 'https://arapovtrade.com/ru/freestudying',
-  //         },
-  //         {
-  //           name: 'Теория по трейдингу',
-  //           url: `https://arapovtrade.com/ru/freestudying/${urlArr[2]}`,
-  //         },
-  //       );
-  //     } else if (urlArr[0] === 'uk') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Головна', url: 'https://arapovtrade.com' },
-  //         { name: 'Автор курсу', url: 'https://arapovtrade.com/uk' },
-  //         {
-  //           name: 'Безкоштовне навчання трейдингу',
-  //           url: 'https://arapovtrade.com/uk/freestudying',
-  //         },
-  //         {
-  //           name: 'Теорія з трейдингу',
-  //           url: `https://arapovtrade.com/uk/freestudying/${urlArr[2]}`,
-  //         },
-  //       );
-  //     } else if (urlArr[0] === 'en') {
-  //       this.breadcrumbs.push(
-  //         { name: 'Main Page', url: 'https://arapovtrade.com/en/main' },
-  //         { name: 'Author of the Course', url: 'https://arapovtrade.com/en' },
-  //         {
-  //           name: 'Free trading education',
-  //           url: 'https://arapovtrade.com/en/freestudying',
-  //         },
-  //         {
-  //           name: 'Trading Theory',
-  //           url: `https://arapovtrade.com/en/freestudying/${urlArr[2]}`,
-  //         },
-  //       );
-  //     }
-  //   }
-  //   // Генерируем JSON-LD
-  //   this.jsonLd = {
-  //     '@context': 'https://schema.org',
-  //     '@type': 'BreadcrumbList',
-  //     "name": "Хлебные крошки",
-  //     itemListElement: this.breadcrumbs.map((breadcrumb, index) => ({
-  //       '@type': 'ListItem',
-  //       position: index + 1,
-  //       name: breadcrumb.name,
-  //       item: breadcrumb.url,
-  //     })),
-  //   };
-  //   // Динамически обновляем <script> в DOM
-  //   this.updateJsonLdScript();
-  // }
-  // Метод для динамического обновления JSON-LD в DOM
-  private updateJsonLdScript() {
-    // Удаляем старый скрипт, если он есть
-    const existingScript = this.document.querySelector(
-      'script[type="application/ld+json"]',
-    );
-    if (existingScript) {
-      existingScript.remove();
+  private clearPageSchemas() {
+    // Navigation between pages reuses the head. Keep global and third-party schemas.
+    const pageTypes = new Set([
+      'Article', 'Book', 'Course', 'CollectionPage', 'BreadcrumbList', 'ItemList',
+      'WebPage', 'AboutPage', 'ProfilePage', 'WebSite', 'Person',
+    ]);
+    for (const script of Array.from(this.document.head.querySelectorAll('script[type="application/ld+json"]'))) {
+      try {
+        const data = JSON.parse(script.textContent || '{}');
+        const entities = data['@graph'] || (Array.isArray(data) ? data : [data]);
+        if (entities.some((entity: Record<string, string>) => pageTypes.has(entity['@type']))) script.remove();
+      } catch {
+        // An unrelated tag must not prevent navigation.
+      }
     }
-    // Создаем новый скрипт
-    const script = this.renderer.createElement('script');
-    this.renderer.setAttribute(script, 'type', 'application/ld+json');
-    this.renderer.setProperty(
-      script,
-      'textContent',
-      JSON.stringify(this.jsonLd),
-    );
-    // this.renderer.appendChild(this.document.head, script);
-    this.renderer.insertBefore(
-      this.document.head,
-      script,
-      this.document.head.firstChild,
-    );
+    for (const name of ['datePublished', 'dateModified', 'keywords']) {
+      this.meta.removeTag(`name="${name}"`);
+    }
+  }
+
+  private generateBreadcrumbs(lang: 'uk' | 'ru' | 'en', path: string, pageName: string) {
+    const labels: Record<string, Record<string, string>> = {
+      uk: {
+        main: 'Головна', author: 'Автор курсу', freestudying: 'Бібліотека з трейдингу',
+        studying: 'Навчання трейдингу', books: 'Усі книги', disclaimer: 'Відмова від відповідальності',
+        'privacy-policy': 'Політика конфіденційності', about: 'Про платформу',
+        'osnovy-treydinga': 'Основи трейдингу', 'osnovy-treydinga-tom-two': 'Основи трейдингу. Практика',
+        'psihologiya-treydinga': 'Психологія трейдингу', 'tradingview-record': 'Архів аналізу на TradingView',
+      },
+      ru: {
+        main: 'Главная', author: 'Автор курса', freestudying: 'Библиотека по трейдингу',
+        studying: 'Обучение трейдингу', books: 'Все книги', disclaimer: 'Отказ от ответственности',
+        'privacy-policy': 'Политика конфиденциальности', about: 'О платформе',
+        'osnovy-treydinga': 'Основы трейдинга', 'osnovy-treydinga-tom-two': 'Основы трейдинга. Практика',
+        'psihologiya-treydinga': 'Психология трейдинга', 'tradingview-record': 'Архив анализа на TradingView',
+      },
+      en: {
+        main: 'Home', author: 'Course author', freestudying: 'Trading education library',
+        studying: 'Trading courses', books: 'Trading books', disclaimer: 'Disclaimer',
+        'privacy-policy': 'Privacy policy', about: 'About ArapovTrade',
+        'osnovy-treydinga': 'Trading Fundamentals', 'osnovy-treydinga-tom-two': 'Trading Fundamentals, Volume 2',
+        'psihologiya-treydinga': 'Trading Psychology', 'tradingview-record': 'TradingView analysis archive',
+      },
+    };
+    const names = labels[lang];
+    const site = 'https://arapovtrade.com';
+    const local = site + '/' + lang;
+    const [, section, slug] = path.split('/');
+    const trail = [{ name: names['main'], item: lang === 'uk' ? site : local + '/main' }];
+    if (path && !section) trail.push({ name: names['author'], item: local });
+    if (section && section !== 'main') {
+      trail.push({ name: names[section] || pageName, item: local + '/' + section });
+      if (slug) trail.push({ name: names[slug] || pageName, item: site + '/' + path });
+    }
+    this.document.getElementById('page-breadcrumbs')?.remove();
+    const script = this.document.createElement('script');
+    script.id = 'page-breadcrumbs';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      '@id': trail[trail.length - 1].item + '#breadcrumb',
+      itemListElement: trail.map((crumb, i) => ({
+        '@type': 'ListItem', position: i + 1, ...crumb,
+      })),
+    });
+    this.document.head.appendChild(script);
   }
 
   getLang() {
@@ -1873,9 +668,6 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
         this.checkLang = value;
         this.searchSer.setLange(this.checkLang);
       });
-  }
-  ngAfterViewChecked() {
-    this.cdr.detectChanges();
   }
   ngOnDestroy() {
     this.destroy$.next();
@@ -1901,43 +693,35 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
   flagTrue: boolean = true;
   popuptoggle() {
     this.flag = !this.flag;
-    this.flagTrue = !this.flagTrue;
-    // this.registForm.reset();
+    this.flagTrue = !this.flag;
+    this.sendFailed = false;
   }
-  onSubmit(registForm: FormGroup) {
-    if (
-      registForm.value.userName &&
-      registForm.value.userEmail &&
-      registForm.value.userMessage
-    ) {
-      const templateParams = {
-        userName: registForm.value.userName,
-        userEmail: registForm.value.userEmail,
-        userMessage: registForm.value.userMessage,
-      };
 
-      emailjs
-        .send(
-          'service_qomgf4f',
-          'template_jif62uq',
-          templateParams,
-          'zvCuOnVqiMJMycGQ0',
-        )
-        .then(
-          (result: EmailJSResponseStatus) => {
-            this.registForm.reset(); // Сброс формы после успешной отправки
-          },
-          (error) => {
-            console.error(error.text);
-          },
-        );
+  async onSubmit() {
+    if (this.sending || this.registForm.invalid) return;
+    const templateParams = this.registForm.value;
+    this.sending = true;
+    this.sendFailed = false;
+    try {
+      await emailjs.send(
+        'service_qomgf4f',
+        'template_jif62uq',
+        templateParams,
+        'zvCuOnVqiMJMycGQ0',
+      );
+      this.close();
+    } catch {
+      this.sendFailed = true;
+    } finally {
+      this.sending = false;
     }
   }
+
   close() {
     this.registForm.reset();
-
-    this.flag = true;
-    this.flagTrue = false;
+    this.sendFailed = false;
+    this.flag = false;
+    this.flagTrue = true;
   }
 
   private updateHreflangTags() {
@@ -1946,7 +730,7 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
       .querySelectorAll('link[rel="alternate"][hreflang]')
       .forEach((tag) => tag.remove());
 
-    const fullPath = this.router.url.split('?')[0].replace(/^\/|\/$/g, '');
+    const fullPath = this.router.url.split(/[?#]/, 1)[0].replace(/^\/|\/$/g, '');
     const segments = fullPath ? fullPath.split('/') : [];
     const LANGS = ['uk', 'ru', 'en'];
 
@@ -1995,35 +779,6 @@ export class AppComponent implements OnInit, AfterViewChecked, OnDestroy {
       this.renderer.setAttribute(link, 'href', href);
       this.renderer.appendChild(this.document.head, link);
     });
-
-    // --- Исправленный блок x-default ---
-    // let xDefaultHref = '';
-
-    // if (
-    //   this.router.url === '/ru' ||
-    //   this.router.url === '/ru/' ||
-    //   this.router.url === '/uk/' ||
-    //   this.router.url === '/uk' ||
-    //   this.router.url === '/en/' ||
-    //   this.router.url === '/en'
-    // ) {
-       
-    //   xDefaultHref = 'https://arapovtrade.com/ru';
-    // } else {
-    //   // Обычное поведение
-    //   xDefaultHref =
-    //     basePath === 'main'
-    //       ? 'https://arapovtrade.com/ru/main'
-    //       : `https://arapovtrade.com/ru/${basePath}`;
-    // }
-    
-
-    // xDefaultHref = normalize(xDefaultHref);
-    // const defaultLink = this.renderer.createElement('link');
-    // this.renderer.setAttribute(defaultLink, 'rel', 'alternate');
-    // this.renderer.setAttribute(defaultLink, 'hreflang', 'x-default');
-    // this.renderer.setAttribute(defaultLink, 'href', xDefaultHref);
-    // this.renderer.appendChild(this.document.head, defaultLink);
 
     let xDefaultHref = '';
 

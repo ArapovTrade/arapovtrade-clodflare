@@ -2,10 +2,14 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { MainpageComponent } from './mainpage/mainpage.component';
+
 const routes: Routes = [
  
-  { path: '', component: MainpageComponent },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./mainpage/mainpage.component').then(m => m.MainpageComponent),
+  },
   {
     path: 'uk',
     loadChildren: () =>

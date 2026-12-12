@@ -1,3 +1,4 @@
+import { aboutMetadata } from '../../../../../servises/about-metadata';
 import {
   Component,
   OnInit,
@@ -56,16 +57,13 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle(
-      'About ArapovTrade: Trading Education and Resources',
-    );
+    this.titleService.setTitle(aboutMetadata.en.title);
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
 
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Explore Igor Arapov’s free trading library, practical course, books and videos. Find author information, publication identifiers and public records.',
+      content: aboutMetadata.en.description,
     });
 
     this.gerRandom();
@@ -275,9 +273,8 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
           '@type': 'AboutPage',
           url: 'https://arapovtrade.com/en/freestudying/about',
           name: 'About ArapovTrade',
-          headline: 'About ArapovTrade — Trading Education Platform',
-          description:
-            '150 articles, 9 books with ISBN, 80+ video lessons in 3 languages. Free trading education: Smart Money, Wyckoff Method, volume analysis.',
+          headline: aboutMetadata.en.title,
+          description: aboutMetadata.en.description,
           inLanguage: 'en',
           mainEntity: {
             '@type': 'EducationalOrganization',

@@ -158,18 +158,11 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
     // });
 
     this.metaTegServ.addOrganizationSchema();
-    this.languageService.languageCode$.subscribe((code) => {
+    this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
       this.checkLang = code;
       this.searchSer.setLange(this.checkLang);
     });
-    //  this.setDefaultMetaTags();
-
-    this.router.events
-      .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => {
-        this.removeMetaDescriptionIfExists();
-      });
-  this.route.fragment.subscribe((fragment) => {
+    this.route.fragment.pipe(takeUntil(this.destroy$)).subscribe((fragment) => {
       if (fragment) {
         this.scrollToFragment(fragment);
       }
@@ -200,9 +193,6 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
         this.searchSer.setLange(this.checkLang);
       });
   }
-  ngAfterViewChecked() {
-    this.cdr.detectChanges();
-  }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
@@ -231,13 +221,6 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   hovered: string | null = null;
   //delete description
-  private removeMetaDescriptionIfExists() {
-    const head = this.document.head;
-    const metaDescription = head.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      head.removeChild(metaDescription);
-    }
-  }
   // hreflang
 
   // Метод для динамического обновления JSON-LD в DOMъъъ

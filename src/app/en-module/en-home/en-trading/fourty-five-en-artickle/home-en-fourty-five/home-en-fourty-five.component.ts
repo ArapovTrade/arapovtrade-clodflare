@@ -1,3 +1,4 @@
+import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
   OnInit,
@@ -48,7 +49,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     this.setArticleSchema();
     // this.setPersonSchema();
     // this.setFaqSchema();
-    this.setBreadcrumbSchema();
+
     // this.setHowToSchema();
     // this.setVideoObjectSchema();
     // this.setGlossarySchema();
@@ -61,14 +62,11 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle(
-      'Free Online Trading Courses | ArapovTrade',
-    );
+    this.titleService.setTitle(courseMetadata.en.title);
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Free trading course for beginners: 32 lessons across 7 modules — from exchange mechanics to a trading system and demo account practice. Wyckoff Method included.',
+      content: courseMetadata.en.description,
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -261,7 +259,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
       'Person',
       'VideoObject',
       'EducationalOccupationalProgram',
-      'BreadcrumbList',
+
       'Course', // NEW (Organization сюда НЕ добавлять)
     ];
 
@@ -302,8 +300,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#article', // ← было /ru/ (баг A)
           headline: 'Free Trading Course for Beginners — Igor Arapov',
-          description:
-            'Free trading course from scratch: technical analysis, Wyckoff method, volume analysis, complete trading system with positive mathematical expectancy. 32 sections, live trade breakdowns.',
+          description: courseMetadata.en.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← было '2026-05-29T00:00:00Z+02:00' (баг B)
           author: {
@@ -469,8 +466,7 @@ private setCourseSchema(): void {
         name:
           'Free Trading Course for Beginners',
 
-        description:
-          'Free trading course for beginners: 32 sections across 7 learning blocks — from exchange mechanics and financial markets to a trading system and practice on a demo account. Covers the Wyckoff Method, technical and volume analysis, risk management, and trading psychology.',
+        description: courseMetadata.en.description,
 
         url:
           'https://arapovtrade.com/en/freestudying/freeeducation',
@@ -755,32 +751,4 @@ private setCourseSchema(): void {
     });
   }
 
-  private setBreadcrumbSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      name: 'BreadcrumbList',
-      '@id': 'https://arapovtrade.com/en/freestudying/freeeducation#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://arapovtrade.com/en',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Free education',
-          item: 'https://arapovtrade.com/en/freestudying',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Free Trading Course for Beginners',
-          item: 'https://arapovtrade.com/en/freestudying/freeeducation',
-        },
-      ],
-    });
-  }
 }

@@ -1,3 +1,4 @@
+import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
   OnInit,
@@ -48,7 +49,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.setArticleSchema();
     // this.setPersonSchema();
     this.setCourseSchema();
-    this.setBreadcrumbSchema();
+
     // this.setFaqSchema();
     // this.setHowToSchema();
     // this.setVideoObjectSchema();
@@ -64,14 +65,11 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle(
-      'Курсы по трейдингу для начинающих | ArapovTrade',
-    );
+    this.titleService.setTitle(courseMetadata.ru.title);
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Бесплатный курс трейдинга для начинающих: 32 раздела в 7 блоках — от механики биржи до торговой системы и практики на демосчёте. Метод Вайкоффа и объёмный анализ.',
+      content: courseMetadata.ru.description,
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -295,7 +293,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
       'VideoObject',
       'EducationalOccupationalProgram',
 
-      'BreadcrumbList',
       'Course', // NEW
     ];
 
@@ -373,8 +370,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
         name:
           'Бесплатный курс по трейдингу для начинающих',
 
-        description:
-          'Бесплатный курс трейдинга для начинающих: 32 раздела в 7 блоках — от механики биржи до торговой системы и практики на демосчёте. Метод Вайкоффа, технический и объёмный анализ, риск-менеджмент и психология трейдинга.',
+        description: courseMetadata.ru.description,
 
         url:
           'https://arapovtrade.com/ru/freestudying/freeeducation',
@@ -458,8 +454,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
           '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#article',
           headline:
             'Бесплатный курс по трейдингу для начинающих — Игорь Арапов',
-          description:
-            'Бесплатный курс по трейдингу с нуля: технический анализ, метод Вайкоффа, объёмный анализ, торговая система с положительным математическим ожиданием. 32 разделов, живые разборы сделок.',
+          description: courseMetadata.ru.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← сведено к одной дате (была рассинхронизация с meta)
           author: {
@@ -674,34 +669,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.addJsonLdSchema(data);
   }
   // HLEBLIE KROHI
-  private setBreadcrumbSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      name: 'BreadcrumbList',
-      '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Главная',
-          item: 'https://arapovtrade.com/ru',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Бесплатное обучение',
-          item: 'https://arapovtrade.com/ru/freestudying',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Бесплатный курс по трейдингу для начинающих',
-          item: 'https://arapovtrade.com/ru/freestudying/freeeducation',
-        },
-      ],
-    });
-  }
   // ============================================================
   //  GLOSSARY
   // ============================================================

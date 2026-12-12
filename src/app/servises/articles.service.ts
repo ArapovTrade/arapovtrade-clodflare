@@ -58,6 +58,16 @@ export class ArticlesService {
   ];
 
   selectedGroups: string[] = [];
+  // Group labels are translated in the same order. Accept links shared in another language.
+  localizedGroup(label: string | null, target: string[]): string | undefined {
+    if (!label) return undefined;
+    for (const names of [this.groups, this.groupsRus, this.groupsEng]) {
+      const index = names.indexOf(label);
+      if (index !== -1) return target[index];
+    }
+    return undefined;
+  }
+
   getArticleByLink(link: string) {
     return (
       this.ukrArtickles.find((article) => article.linkUkr === link) || null

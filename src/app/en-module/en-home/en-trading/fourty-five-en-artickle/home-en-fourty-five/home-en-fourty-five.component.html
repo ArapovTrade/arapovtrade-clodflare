@@ -35,23 +35,27 @@
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('roadmap')"
+                      href="/en/freestudying/freeeducation#roadmap"
+                      (click)="navigateTo('roadmap', $event)"
                       >Course roadmap</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('start')"
+                      href="/en/freestudying/freeeducation#start"
+                      (click)="navigateTo('start', $event)"
                       >How to start learning to trade</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>The platform and demo account</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('terminal')"
+                      href="/en/freestudying/freeeducation#terminal"
+                      (click)="navigateTo('terminal', $event)"
                       fragment="terminal"
                       >Introduction to charts and the trading platform</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('demoschet')"
+                      href="/en/freestudying/freeeducation#demoschet"
+                      (click)="navigateTo('demoschet', $event)"
                       fragment="demoschet"
                       >What is a demo account and how do you open one?</a></li>
                 </ul></div>
@@ -59,16 +63,19 @@
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('spredLotLongShort')"
+                      href="/en/freestudying/freeeducation#spredLotLongShort"
+                      (click)="navigateTo('spredLotLongShort', $event)"
                       fragment="spredLotLongShort"
                       >Trading basics: spread, lot, long and short</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('ordertypes')"
+                      href="/en/freestudying/freeeducation#ordertypes"
+                      (click)="navigateTo('ordertypes', $event)"
                       >Types of exchange orders</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('levarage')"
+                      href="/en/freestudying/freeeducation#levarage"
+                      (click)="navigateTo('levarage', $event)"
                       fragment="levarage"
                       >What is leverage in trading?</a></li>
                 </ul></div>
@@ -76,48 +83,57 @@
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('ta')"
+                      href="/en/freestudying/freeeducation#ta"
+                      (click)="navigateTo('ta', $event)"
                       >Technical analysis of the market</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('phases')"
+                      href="/en/freestudying/freeeducation#phases"
+                      (click)="navigateTo('phases', $event)"
                       >Market phases: trends and trading ranges</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('pcl')"
+                      href="/en/freestudying/freeeducation#pcl"
+                      (click)="navigateTo('pcl', $event)"
                       >Priority change levels</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>Reversal patterns and trend strength</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('reversals')"
+                      href="/en/freestudying/freeeducation#reversals"
+                      (click)="navigateTo('reversals', $event)"
                       >Reversal patterns in technical analysis</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('strength')"
+                      href="/en/freestudying/freeeducation#strength"
+                      (click)="navigateTo('strength', $event)"
                       >How to assess trend strength</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>Volume analysis</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('volume')"
+                      href="/en/freestudying/freeeducation#volume"
+                      (click)="navigateTo('volume', $event)"
                       >Market volume analysis</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>The Wyckoff method</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('working-with-levels')"
+                      href="/en/freestudying/freeeducation#working-with-levels"
+                      (click)="navigateTo('working-with-levels', $event)"
                       >Working with levels: a liquidity shortage example</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('wyckoff')"
+                      href="/en/freestudying/freeeducation#wyckoff"
+                      (click)="navigateTo('wyckoff', $event)"
                       >The Wyckoff method</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('effort')"
+                      href="/en/freestudying/freeeducation#effort"
+                      (click)="navigateTo('effort', $event)"
                       >Effort versus result in the Wyckoff method</a></li>
                   <li><a href="/en/freestudying/freeeducation#wyckoff-large-capital"
                        (click)="navigateTo('wyckoff-large-capital', $event)">Reading large players’ activity with the Wyckoff method</a></li>
@@ -126,79 +142,95 @@
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('entry')"
+                      href="/en/freestudying/freeeducation#entry"
+                      (click)="navigateTo('entry', $event)"
                       >How to identify a trade entry</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>Psychology and risk management</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('psychology')"
+                      href="/en/freestudying/freeeducation#psychology"
+                      (click)="navigateTo('psychology', $event)"
                       >Trading psychology</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('size')"
+                      href="/en/freestudying/freeeducation#size"
+                      (click)="navigateTo('size', $event)"
                       >How to size a position for your risk</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('fear')"
+                      href="/en/freestudying/freeeducation#fear"
+                      (click)="navigateTo('fear', $event)"
                       >Fear and greed in trading</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('cognitivebiases')"
+                      href="/en/freestudying/freeeducation#cognitivebiases"
+                      (click)="navigateTo('cognitivebiases', $event)"
                       >Cognitive biases in trading</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('reducingbias')"
+                      href="/en/freestudying/freeeducation#reducingbias"
+                      (click)="navigateTo('reducingbias', $event)"
                       >How to reduce the influence of cognitive biases</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('indicatorsInTrading')"
+                      href="/en/freestudying/freeeducation#indicatorsInTrading"
+                      (click)="navigateTo('indicatorsInTrading', $event)"
                       >Indicators in trading</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('fundamentalAnalysis')"
+                      href="/en/freestudying/freeeducation#fundamentalAnalysis"
+                      (click)="navigateTo('fundamentalAnalysis', $event)"
                       >Fundamental analysis in trading</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>The trading system</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('system')"
+                      href="/en/freestudying/freeeducation#system"
+                      (click)="navigateTo('system', $event)"
                       >Building a trading system</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>Position management and expectancy</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('howToLeave')"
+                      href="/en/freestudying/freeeducation#howToLeave"
+                      (click)="navigateTo('howToLeave', $event)"
                       >Position management: how do you exit a trade?</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('math')"
+                      href="/en/freestudying/freeeducation#math"
+                      (click)="navigateTo('math', $event)"
                       >Trading expectancy: a profitable-system model</a></li>
                 </ul></div>
                 <div class="course-toc-group"><p class="course-en-style-003"><strong>Preparing to practice</strong></p>
                 <ul class="course-en-style-007">
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('mistakes')"
+                      href="/en/freestudying/freeeducation#mistakes"
+                      (click)="navigateTo('mistakes', $event)"
                       >Common mistakes beginners make</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('chooseTheBroker')"
+                      href="/en/freestudying/freeeducation#chooseTheBroker"
+                      (click)="navigateTo('chooseTheBroker', $event)"
                       >How to choose a broker</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('exchange-trade')"
+                      href="/en/freestudying/freeeducation#exchange-trade"
+                      (click)="navigateTo('exchange-trade', $event)"
                       >What can a beginner trade?</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('demo')"
+                      href="/en/freestudying/freeeducation#demo"
+                      (click)="navigateTo('demo', $event)"
                       >How to begin demo trading</a></li>
                   <li><a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      (click)="navigateTo('tradingJournal')"
+                      href="/en/freestudying/freeeducation#tradingJournal"
+                      (click)="navigateTo('tradingJournal', $event)"
                       >The trading journal</a></li>
                 </ul></div></nav>
 </details>

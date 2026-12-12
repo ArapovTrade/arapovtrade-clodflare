@@ -1,3 +1,4 @@
+import { aboutMetadata } from '../../../../../servises/about-metadata';
 import {
   Component,
   OnInit,
@@ -98,16 +99,13 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
-    // this.setArticleSchema();
+    this.setArticleSchema();
     // this.setPersonSchema();
 
-    this.titleService.setTitle(
-      'Про ArapovTrade — Образовательная платформа по трейдингу',
-    );
+    this.titleService.setTitle(aboutMetadata.ru.title);
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Образовательная библиотека Игоря Арапова: статьи, книги и учебные видео по трейдингу. Метод Вайкоффа, объёмный анализ и практика на демосчёте.',
+      content: aboutMetadata.ru.description,
     });
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
@@ -333,9 +331,8 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
           '@type': 'AboutPage',
           url: 'https://arapovtrade.com/ru/freestudying/about',
           name: 'Про ArapovTrade',
-          headline: 'Про ArapovTrade — Образовательная платформа по трейдингу',
-          description:
-            '150 статей, 9 книг с ISBN, 80+ видеоуроков на 3 языках. Бесплатное обучение трейдингу: Smart Money, метод Вайкоффа, объёмный анализ.',
+          headline: aboutMetadata.ru.title,
+          description: aboutMetadata.ru.description,
           inLanguage: 'ru',
           mainEntity: {
             '@type': 'EducationalOrganization',

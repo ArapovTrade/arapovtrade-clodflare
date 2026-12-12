@@ -326,32 +326,6 @@
 .rectangless_graff svg {
   width: 100%;
 }
-.forex-widget {
-  position: absolute;
-  top: 125px;
-  left: 1110px;
-  rotate: 7.27deg;
-  width: 240px;
-  height: 160px;
-  padding: 16px;
-
-  border: 1px solid #262626;
-  opacity: 0.3;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-}
-.forex-widget_text {
-  font-family: "Lato";
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 150%;
-
-  margin: 0;
-}
-.forex-widget_svg {
-  rotate: -7.73deg;
-}
 .open-ecosystem_card_frame {
   width: 248px;
   height: 125px;
@@ -688,11 +662,7 @@
  
  
  
-.forex-widget{
-   
-           top: 762px;
-        left: 110px;
-}
+
 .spx-widget{
   width: 88px;
   height: 64px;
@@ -783,10 +753,6 @@ width: 90px;
     height: 140px;
     padding: 12px;
    }
-   .forex-widget {
-        top:815px !important;
-        left: 110px;
-    }
     .frame_block-title{
       font-size: 11px;
     }

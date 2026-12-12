@@ -8,7 +8,7 @@
     <form
       novalidate
       [formGroup]="registForm"
-      (ngSubmit)="popuptoggle(); onSubmit(registForm)"
+      (ngSubmit)="onSubmit()"
       class="popup-form"
       [ngStyle]="{
         background: isDark ? 'rgba(20, 21, 0, 1)' : '#ffffff',
@@ -21,7 +21,7 @@
       }"
     >
       <div class="popup-header" >
-        <button [ngStyle]="{
+        <button type="button" aria-label="Закрити" [disabled]="sending" [ngStyle]="{
         color: isDark ? 'rgba(255, 205, 41, 1)' : 'rgba(0, 130, 204, 1)' 
       }" (click)="close()" class="popup_close-btn"
           
@@ -64,7 +64,7 @@
             }"
           type="text"
           id="userName"
-          formControlName="userName"
+          [readOnly]="sending" formControlName="userName"
           placeholder="Ім'я"
         />
       </div>
@@ -83,7 +83,7 @@
             }"
           type="email"
           id="userEmail"
-          formControlName="userEmail"
+          [readOnly]="sending" formControlName="userEmail"
           placeholder="Email"
         />
       </div>
@@ -102,16 +102,16 @@
               'border-focus_light': !isDark
             }"
           id="userMessage"
-          formControlName="userMessage"
+          [readOnly]="sending" formControlName="userMessage"
           cols="20"
           rows="10"
           placeholder="Ваше запитання..."
         ></textarea>
       </div>
-      <input
-        type="submit"
-        value="Надiслати форму"
-        [disabled]="registForm.invalid"
+      <p *ngIf="sendFailed" role="alert" [style.color]="isDark ? '#ffcc7a' : '#a92727'">Не вдалося надіслати повідомлення. Спробуйте ще раз.</p>
+      <input type="submit"
+        value="Надіслати форму"
+        [disabled]="registForm.invalid || sending"
         [ngStyle]="{  
           color: isDark ? '#0C263A' : '#ffffff' 
          }"
@@ -250,7 +250,7 @@
     <form
       novalidate
       [formGroup]="registForm"
-      (ngSubmit)="popuptoggle(); onSubmit(registForm)"
+      (ngSubmit)="onSubmit()"
       class="popup-form"
       [ngStyle]="{
         background: isDark ? 'rgba(20, 21, 0, 1)' : '#ffffff',
@@ -263,7 +263,7 @@
       }"
     >
       <div class="popup-header" >
-        <button [ngStyle]="{
+        <button type="button" aria-label="Закрыть" [disabled]="sending" [ngStyle]="{
         color: isDark ? 'rgba(255, 205, 41, 1)' : 'rgba(0, 130, 204, 1)' 
       }" (click)="close()" class="popup_close-btn"
           
@@ -306,7 +306,7 @@
             }"
           type="text"
           id="userName"
-          formControlName="userName"
+          [readOnly]="sending" formControlName="userName"
           placeholder="Имя"
         />
       </div>
@@ -325,7 +325,7 @@
             }"
           type="email"
           id="userEmail"
-          formControlName="userEmail"
+          [readOnly]="sending" formControlName="userEmail"
           placeholder="Email"
         />
       </div>
@@ -344,16 +344,16 @@
               'border-focus_light': !isDark
             }"
           id="userMessage"
-          formControlName="userMessage"
+          [readOnly]="sending" formControlName="userMessage"
           cols="20"
           rows="10"
           placeholder="Ваш вопрос..."
         ></textarea>
       </div>
-      <input
-        type="submit"
+      <p *ngIf="sendFailed" role="alert" [style.color]="isDark ? '#ffcc7a' : '#a92727'">Не удалось отправить сообщение. Попробуйте ещё раз.</p>
+      <input type="submit"
         value="Отправить форму"
-        [disabled]="registForm.invalid"
+        [disabled]="registForm.invalid || sending"
         [ngStyle]="{  
           color: isDark ? '#0C263A' : '#ffffff' 
          }"
@@ -492,7 +492,7 @@
     <form
       novalidate
       [formGroup]="registForm"
-      (ngSubmit)="popuptoggle(); onSubmit(registForm)"
+      (ngSubmit)="onSubmit()"
       class="popup-form"
       [ngStyle]="{
         background: isDark ? 'rgba(20, 21, 0, 1)' : '#ffffff',
@@ -505,7 +505,7 @@
       }"
     >
       <div class="popup-header" >
-        <button [ngStyle]="{
+        <button type="button" aria-label="Close" [disabled]="sending" [ngStyle]="{
         color: isDark ? 'rgba(255, 205, 41, 1)' : 'rgba(0, 130, 204, 1)' 
       }" (click)="close()" class="popup_close-btn"
           
@@ -548,7 +548,7 @@
             }"
           type="text"
           id="userName"
-          formControlName="userName"
+          [readOnly]="sending" formControlName="userName"
           placeholder="Name"
         />
       </div>
@@ -567,7 +567,7 @@
             }"
           type="email"
           id="userEmail"
-          formControlName="userEmail"
+          [readOnly]="sending" formControlName="userEmail"
           placeholder="Email"
         />
       </div>
@@ -586,16 +586,16 @@
               'border-focus_light': !isDark
             }"
           id="userMessage"
-          formControlName="userMessage"
+          [readOnly]="sending" formControlName="userMessage"
           cols="20"
           rows="10"
           placeholder="Your question..."
         ></textarea>
       </div>
-      <input
-        type="submit"
+      <p *ngIf="sendFailed" role="alert" [style.color]="isDark ? '#ffcc7a' : '#a92727'">Your message could not be sent. Please try again.</p>
+      <input type="submit"
         value="Submit"
-        [disabled]="registForm.invalid"
+        [disabled]="registForm.invalid || sending"
         [ngStyle]="{  
           color: isDark ? '#0C263A' : '#ffffff' 
          }"

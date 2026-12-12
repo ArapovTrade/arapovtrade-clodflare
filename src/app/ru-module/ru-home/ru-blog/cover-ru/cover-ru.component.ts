@@ -174,35 +174,11 @@ this.themeSubscription =this.themeService.getTheme().subscribe(data=>{
 
 
        this.metaTegServ.addOrganizationSchema();
-      this.languageService.languageCode$.subscribe((code) => {
+      this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
         this.checkLang = code;
         this.searchSer.setLange(this.checkLang);
       });
-         this.setDefaultMetaTags();
-  
-       
-  
-      this.router.events
-        .pipe(filter((event) => event instanceof NavigationEnd))
-        .subscribe(() => {
-      this.removeMetaDescriptionIfExists()
-          
-          const urlPath = this.router.url.split('?')[0].replace(/^\/|\/$/g, ''); // Отримуємо чистий шлях
-          const segments = urlPath.split('/'); // Розбиваємо на сегменти
-          const link = segments[segments.length - 1] || '';
-          const article = this.artickle.getArticleByLink(link) || null;
-          const langCode = urlPath.startsWith('uk') ? 'uk' : urlPath == '' ? 'uk' : urlPath.startsWith('en')?'en': 'ru';
-          
-           
-          // Визначаємо мову та витягуємо відповідний заголовок
-          const lang = urlPath.startsWith('uk')
-            ? 'Ukr'
-            : urlPath.startsWith('en')
-            ? 'En'
-            : 'Rus';
-           
-        });
-   this.route.fragment.subscribe((fragment) => {
+    this.route.fragment.pipe(takeUntil(this.destroy$)).subscribe((fragment) => {
       if (fragment) {
         this.scrollToFragment(fragment);
       }
@@ -235,9 +211,6 @@ this.themeSubscription =this.themeService.getTheme().subscribe(data=>{
           this.checkLang = value;
           this.searchSer.setLange(this.checkLang);
         });
-    }
-    ngAfterViewChecked() {
-      this.cdr.detectChanges();
     }
     ngOnDestroy() {
        this.destroy$.next();
@@ -277,15 +250,7 @@ toggleTheme() {
 
 
 
-     //delete description
-  private removeMetaDescriptionIfExists() {
-  const head = this.document.head;
-  const metaDescription = head.querySelector('meta[name="description"]');
-  if (metaDescription) {
-    head.removeChild(metaDescription);
-  }
-}
-// hreflang
+
   private updateHreflangTags() {
     // Удаляем существующие hreflang теги, чтобы избежать дублирования
     const existingHreflangTags = this.document.querySelectorAll(

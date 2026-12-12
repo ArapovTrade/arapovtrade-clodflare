@@ -218,3 +218,54 @@
     width: 100%;
   }
 }
+
+.forex-widget {
+  position: absolute;
+  top: 125px;
+  left: min(1110px, calc(100% - 256px));
+  rotate: 7.27deg;
+  width: 240px;
+  height: 160px;
+  padding: 16px;
+
+  border: 1px solid #262626;
+  opacity: 0.3;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.forex-widget_text {
+  font-family: "Lato";
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 150%;
+
+  margin: 0;
+}
+.forex-widget_svg {
+  rotate: -7.73deg;
+}
+
+// The desktop decoration sits beyond the right edge on tablets.
+@media (min-width: 767px) and (max-width: 1200px) {
+  .forex-widget {
+    display: none;
+  }
+}
+
+@media (max-width: 766px) {
+  .forex-widget {
+    top: 762px;
+    left: min(110px, calc(100% - 256px));
+  }
+}
+
+@media (min-width: 402px) and (max-width: 450px) {
+  .forex-widget {
+    top: 800px;
+  }
+
+  :host-context([lang="ru"]) .forex-widget {
+    top: 815px;
+  }
+}

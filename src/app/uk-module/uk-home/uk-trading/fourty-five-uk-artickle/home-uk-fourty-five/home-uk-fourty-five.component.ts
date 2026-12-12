@@ -1,3 +1,4 @@
+import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
   OnInit,
@@ -44,7 +45,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
     this.removeSelectedSchemas();
     this.setArticleSchema();
     // this.setPersonSchema();
-    this.setBreadcrumbSchema();
+
     this.setCourseSchema();
 
     // this.setFaqSchema();
@@ -62,14 +63,11 @@ export class HomeUkFourtyFiveComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle(
-      'Курс з трейдингу для початківців | ArapovTrade',
-    );
+    this.titleService.setTitle(courseMetadata.uk.title);
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Безкоштовний курс трейдингу для початківців: 32 розділи у 7 блоках — від механіки біржі до торгової системи і практики на демосчунку. Метод Вайкоффа й обʼємний аналіз.',
+      content: courseMetadata.uk.description,
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -281,7 +279,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
       'Person',
       'VideoObject',
       'EducationalOccupationalProgram',
-      'BreadcrumbList',
+
       'Course', // NEW (Organization сюда НЕ добавлять)
     ];
 
@@ -323,8 +321,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
           '@id': 'https://arapovtrade.com/uk/freestudying/freeeducation#article',
           headline:
             'Безкоштовний курс з трейдингу для початківців — Ігор Арапов',
-          description:
-            'Безкоштовний курс з трейдингу з нуля: технічний аналіз, метод Вайкоффа, об`ємний аналіз, торгова система з позитивним математичним очікуванням. 32 розділів, живі розбори угод.',
+          description: courseMetadata.uk.description,
           datePublished: '2025-01-15T00:00:00+02:00',
           dateModified: '2026-06-25T00:00:00+02:00', // ← сведено к meta (было 2026-05-29)
           author: {
@@ -349,7 +346,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
             'трейдинг для початківців',
             'технічний аналіз',
             'Smart Money',
-            'об`ємний аналіз',
+            'об’ємний аналіз',
           ],
            
         },
@@ -401,34 +398,6 @@ export class HomeUkFourtyFiveComponent implements OnInit {
   // ============================================================
   //  BREADCRUMB — живой rich result (NEW, UK)
   // ============================================================
-  private setBreadcrumbSchema(): void {
-    this.addJsonLdSchema({
-      '@context': 'https://schema.org',
-      name: 'BreadcrumbList',
-      '@type': 'BreadcrumbList',
-      '@id': 'https://arapovtrade.com/uk/freestudying/freeeducation#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Головна',
-          item: 'https://arapovtrade.com/uk',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Безкоштовне навчання',
-          item: 'https://arapovtrade.com/uk/freestudying',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Безкоштовний курс з трейдингу для початківців',
-          item: 'https://arapovtrade.com/uk/freestudying/freeeducation',
-        },
-      ],
-    });
-  }
 
   // ============================================================
   //  FAQ
@@ -522,8 +491,7 @@ private setCourseSchema(): void {
         name:
           'Безкоштовний курс з трейдингу для початківців',
 
-        description:
-          'Безкоштовний курс трейдингу для початківців: 32 розділи у 7 блоках — від механіки біржі до торгової системи та практики на демо-рахунку. Метод Вайкоффа, технічний та обʼємний аналіз, ризик-менеджмент і психологія трейдингу.',
+        description: courseMetadata.uk.description,
 
         url:
           'https://arapovtrade.com/uk/freestudying/freeeducation',
@@ -786,7 +754,7 @@ private setCourseSchema(): void {
           '@id': 'https://arapovtrade.com/uk/freestudying/freeeducation#video2',
           name: 'Курс з трейдингу для початківців | Від теорії до першої угоди',
           description:
-            'Безкоштовний курс з трейдингу для тих, хто тільки знайомиться з ринком. Жодної зайвої теорії — лише база, торгова система та практика на демосчунку. Розбираємо все з нуля: від торгового термінала до точки входу в угоду за методом Вайкоффа.',
+            'Безкоштовний курс з трейдингу для тих, хто тільки знайомиться з ринком. Жодної зайвої теорії — лише база, торгова система та практика на деморахунку. Розбираємо все з нуля: від торгового термінала до точки входу в угоду за методом Вайкоффа.',
           thumbnailUrl: 'https://i.ytimg.com/vi/tmiHem6NOZs/maxresdefault.jpg',
           uploadDate: '2026-05-29T00:00:00+02:00',
           duration: 'PT45M2S',

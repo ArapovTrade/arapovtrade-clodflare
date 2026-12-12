@@ -1,3 +1,4 @@
+import { aboutMetadata } from '../../../../../servises/about-metadata';
 import {
   Component,
   OnInit,
@@ -56,13 +57,10 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle(
-      'Про ArapovTrade: бібліотека, книги та відео з трейдингу',
-    );
+    this.titleService.setTitle(aboutMetadata.uk.title);
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Освітні матеріали Ігоря Арапова: як вибрати курс, статті, книги й відео та перевірити бібліографічні відомості про платформу.',
+      content: aboutMetadata.uk.description,
     });
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -275,9 +273,8 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
           '@type': 'AboutPage',
           url: 'https://arapovtrade.com/uk/freestudying/about',
           name: 'Про ArapovTrade',
-          headline: 'Про ArapovTrade — Освітня платформа з трейдингу',
-          description:
-            "150 статей, 9 книг з ISBN, 80+ відеоуроків на 3 мовах. Безкоштовне навчання трейдингу: Smart Money, метод Вайкоффа, об'ємний аналіз.",
+          headline: aboutMetadata.uk.title,
+          description: aboutMetadata.uk.description,
           inLanguage: 'uk',
           mainEntity: {
             '@type': 'EducationalOrganization',
