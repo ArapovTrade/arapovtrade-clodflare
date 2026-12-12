@@ -16,7 +16,7 @@
 <!-- English educational illustration: replacement -->
 
 
-<p>The permitted subsidy depends on block height, the block's numbered place in the chain starting from zero. Network nodes, the computers checking the rules, reject a block that creates more than its permitted subsidy plus fees. A miner cannot simply create extra BTC to replace the reduction in new issuance.</p>
+<p>The permitted subsidy depends on block height, the block's numbered place in the chain starting from zero. Network nodes, the computers checking the rules, reject a block if the miner claims more than the permitted subsidy plus the fees from the transactions in that block. A miner cannot simply create extra BTC to replace the reduction in new issuance.</p>
 <p>Halving does not remove or halve BTC already held. It slows the addition of new units, while existing coins can still change hands. <a href="https://arapovtrade.com/en/freestudying/crypto-basics">Cryptocurrency for beginners</a> explains the network and the different ways of holding an asset.</p>
 
 <p><a class="linkrefinto" href="https://raw.githubusercontent.com/bitcoin/bitcoin/v29.0/src/validation.cpp" target="_blank" rel="noopener noreferrer">Repeated subsidy reductions limit total issuance</a> to about 21 million BTC under the current rules. Bitcoin amounts are measured in satoshis, with <a class="linkrefinto" href="https://github.com/bitcoin/bitcoin/blob/v29.0/src/consensus/amount.h" target="_blank" rel="noopener noreferrer">100 million satoshis in one BTC</a>. Each halving rounds the subsidy down to a whole number of satoshis. When it falls below one satoshi and rounds to zero, new issuance ends. The estimate of around 2140 refers to the end of the subsidy; the network can continue processing transactions.</p>
