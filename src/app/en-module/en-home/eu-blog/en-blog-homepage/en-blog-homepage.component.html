@@ -417,8 +417,8 @@
               : '1px solid rgba(0, 130, 204, 0.2)'
           "
         >
-          <a [routerLink]="['/ru/freestudying', article.linkUkr]">
-            <img [src]="article.imgUkr" [alt]="article.titleRus" />
+          <a [routerLink]="['/en/freestudying', article.linkUkr]">
+            <img [src]="article.imgEn ?? article.imgUkr" [alt]="article.titleEn" />
             <div class="title-wrapper">
               <span
                 [ngClass]="{
@@ -426,7 +426,7 @@
                   'article-title_dark': isDark,
                   'article-title_light': !isDark,
                 }"
-                >{{ article.titleRus }}</span
+                >{{ article.titleEn }}</span
               >
             </div>
           </a>
