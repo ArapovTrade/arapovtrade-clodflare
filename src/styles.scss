@@ -3831,7 +3831,7 @@ letter-spacing: 0%;
   }
   .langAndThere_block {
     width: 238px;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 12px;
     display: flex;
   }
@@ -4600,5 +4600,74 @@ letter-spacing: 0%;
     left: -20.175439%;
     top: -8.823529%;
     border-radius: 0;
+  }
+}
+
+// The mobile header sits inside different page gutters across the site.
+@media (max-width: 355px) {
+  .header-new_block {
+    width: calc(100vw - 24px);
+    margin-inline: calc((100% - 100vw + 24px) / 2);
+    padding-inline: 0 !important;
+
+    .header-logo-block { gap: 3px; }
+    .loog-text { font-size: 17px; }
+    .langAndThere_block { gap: 5px; }
+  }
+}
+
+@media (max-width: 1200px) {
+  .mask_drop-menu .menu-dropdown {
+    width: min(max(290px, 35%), calc(100% - 36px));
+
+    ul {
+      position: relative;
+      width: 100%;
+      height: auto;
+      margin: 16px 0;
+      max-height: calc(100dvh - 77px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    li {
+      padding: 0 16px;
+    }
+
+    li + li {
+      border-top: 1px solid rgb(127 152 168 / 20%);
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding-block: 10px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  body:has(.mask_drop-menu) {
+    overflow: hidden;
+
+    .contact-sign-popup,
+    .scroll-to-top {
+      visibility: hidden;
+    }
+  }
+}
+
+@media (max-width: 766px) {
+  // Reserve the last row for the fixed contact and back-to-top controls.
+  .footer:has(.component-1f) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has(.mobile_menu .search-input-wrapper.focused, .mobile_menu .groups_menu.open) {
+    .contact-sign-popup,
+    .scroll-to-top {
+      visibility: hidden;
+    }
   }
 }

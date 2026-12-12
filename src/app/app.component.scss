@@ -617,3 +617,29 @@ gap: 10px;
   transition: color 0.3s ease;
 }
 }
+
+.scroll-to-top:not(.visible) {
+  pointer-events: none;
+}
+
+@media (max-width: 766px) {
+  .popup-button,
+  .scroll-to-top {
+    top: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    transform: scale(.8);
+  }
+
+  .popup-button {
+    left: 16px;
+    height: 60px;
+    transform-origin: bottom left;
+
+    button > svg { display: block; }
+  }
+
+  .scroll-to-top {
+    right: 16px;
+    transform-origin: bottom right;
+  }
+}

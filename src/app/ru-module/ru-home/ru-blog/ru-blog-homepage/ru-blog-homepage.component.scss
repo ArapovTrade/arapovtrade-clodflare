@@ -1,3 +1,4 @@
+@use '../../../../library-mobile';
 
 .btn-section-one {
   cursor: pointer;
@@ -1857,3 +1858,5 @@ display: flex
   z-index: 151;
 }
 }
+
+@include library-mobile.layout;

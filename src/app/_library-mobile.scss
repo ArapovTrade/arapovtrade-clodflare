@@ -1,0 +1,121 @@
+@mixin layout {
+  @media (max-width: 766px) {
+    .up-block {
+      padding-top: 24px;
+      margin-block: 0 24px;
+    }
+
+    .up-block .arrow-11 {
+      display: none;
+    }
+
+    .up-block .trading-definition {
+      width: calc(100% - 40px);
+      padding: 20px clamp(14px, 4.6vw, 20px);
+      border-radius: 16px;
+    }
+
+    .trading-definition .flex-row-12 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .trading-definition .info-icon {
+      position: static;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #0078b7;
+      color: #fff;
+      opacity: 1;
+    }
+
+    .trading-definition .info-icon:has(.group-13-dark) {
+      background: #ffda2e;
+      color: #211e00;
+    }
+
+    .info-icon .group-13 {
+      width: 3px;
+      height: 9px;
+      margin: 5px 0 0;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .info-icon .group-13::before {
+      content: "";
+      display: block;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      transform: translateY(-5px);
+    }
+
+    .trading-definition .trading-definition-title {
+      width: auto;
+      margin: 0;
+      font-size: clamp(24px, 6.2vw, 28px);
+      line-height: 1.15;
+      white-space: normal;
+      text-transform: none;
+      text-align: left;
+      text-wrap: balance;
+    }
+
+    .trading-definition .trading-definition-text {
+      margin: 0;
+      padding: 0;
+      text-align: left !important;
+    }
+
+    .mobile_menu {
+      margin: 24px 20px;
+    }
+
+    .mobile_menu .search-input-wrapper input {
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .mobile_menu .search-icon {
+      flex: none;
+    }
+
+    .author-page_section-one .cube {
+      left: auto;
+      right: 0;
+    }
+
+    .artickle-block_item .free-courses_item_img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .artickle-block_item .free-courses_item_img img {
+      object-fit: cover;
+    }
+
+    .artickle-block_item .free-courses_item-title_block {
+      min-height: 0;
+      max-height: none;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (max-width: 680px) {
+    .item-flex > div {
+      width: calc(100% - 40px);
+    }
+
+    .item-flex .artickle-block_item {
+      width: 100%;
+    }
+  }
+}
