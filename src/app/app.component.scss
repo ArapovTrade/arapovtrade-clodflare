@@ -290,7 +290,9 @@ gap: 10px;
   min-height: min(536px, 94vh);
   max-height: 94vh;
   overflow-y: auto;
-  > * { flex-shrink: 0; }
+  overscroll-behavior: contain;
+  > * { flex-shrink: 0; max-width: 100%; }
+  .popup-header .author-page_main-block_description { max-width: 100%; }
   [role="alert"] { font-size: 14px; margin: 0 0 8px; }
   input, textarea { max-width: 100%; }
   margin: 0 auto 20px;

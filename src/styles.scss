@@ -4616,6 +4616,15 @@ letter-spacing: 0%;
   }
 }
 
+// Preserve the page width while hiding a non-overlay scrollbar.
+html:has(.popup-mainBlock) { scrollbar-gutter: stable; }
+
+body:has(.popup-mainBlock) {
+  overflow: hidden;
+
+  .scroll-to-top { visibility: hidden; }
+}
+
 @media (max-width: 1200px) {
   .mask_drop-menu .menu-dropdown {
     width: min(max(290px, 35%), calc(100% - 36px));
