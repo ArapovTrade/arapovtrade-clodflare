@@ -1,3 +1,4 @@
+import { bookMetadata } from './servises/book-metadata';
 import { aboutMetadata } from './servises/about-metadata';
 import { library } from './servises/library-metadata.service';
 import { courseMetadata } from './servises/course-metadata';
@@ -169,6 +170,7 @@ export class AppComponent implements OnInit, OnDestroy {
         const segments = urlPath.split('/'); // Розбиваємо на сегменти
         const link = segments[segments.length - 1] || '';
         const article = this.artickle.getArticleByLink(link) || null;
+        const book = bookMetadata[urlPath];
         const langCode = urlPath.startsWith('uk')
           ? 'uk'
           : urlPath == ''
@@ -210,60 +212,8 @@ export class AppComponent implements OnInit, OnDestroy {
           title = 'Навчання трейдингу з наставником | Ігор Арапов';
         } else if (segments[1] === 'studying' && segments[0] === 'en') {
           title = 'Trading Course with a Mentor | Igor Arapov';
-        } else if (segments[1] === 'books' && segments[0] === 'ru') {
-          title = 'Мои книги | Обучение трейдингу с нуля';
-        } else if (segments[1] === 'books' && segments[0] === 'uk') {
-          title = 'Мої книги | Навчання трейдингу з нуля';
-        } else if (segments[1] === 'books' && segments[0] === 'en') {
-          title = 'My Books | Trading Training from Scratch';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          title = 'Книга - Основы трейдинга | Обучение трейдингу с нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          title = 'Книга - Основи трейдингу | Навчання трейдингу з нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          title = 'Book - Trading Basics | Trading Training from Scratch';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two'
-        ) {
-          title =
-            'Книга - Основы трейдинга. Практика | Обучение трейдингу с нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two'
-        ) {
-          title =
-            'Книга - Основи трейдингу. Практика | Навчання трейдингу з нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two'
-        ) {
-          title =
-            'Book - Trading Basics. Practice | Trading Training from Scratch';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga'
-        ) {
-          title = 'Книга - Психология трейдинга | Обучение трейдингу с нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga'
-        ) {
-          title = 'Книга - Психологія трейдингу | Навчання трейдингу з нуля';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga'
-        ) {
-          title = 'Book - Trading Psychology | Trading Training from Scratch';
+        } else if (book) {
+          title = book.title;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'
@@ -336,79 +286,8 @@ export class AppComponent implements OnInit, OnDestroy {
         } else if (segments[1] === 'studying' && segments[0] === 'en') {
           description =
             'Personal trading education with an experienced mentor: market analysis, trading system, risk management and practical training with a trader.';
-        } else if (segments[1] === 'books' && segments[0] === 'ru') {
-          description =
-            'Мои книги по трейдингу | Практические руководства для начинающих и профессионалов от трейдера с 12-летним опытом';
-        } else if (segments[1] === 'books' && segments[0] === 'uk') {
-          description =
-            'Мої книги з трейдингу | Практичні посібники для початківців та професіоналів від трейдера з 12-річним досвідом';
-        } else if (segments[1] === 'books' && segments[0] === 'en') {
-          description =
-            'My trading books | Practical guides for beginners and professionals from a trader with 12 years of experience';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          description =
-            'Основы трейдинга - методическое пособие для начинающих | Биржевая торговля, FOREX, анализ рынка, управление капиталом';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          description =
-            'Основи трейдингу - методичний посібник для початківців | Біржова торгівля, FOREX, аналіз ринку, управління капіталом';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga'
-        ) {
-          description =
-            'Trading Basics - A Methodological Guide for Beginners | Stock Trading, FOREX, Market Analysis, Capital Management';
-
-          // Основы трейдинга. Практика (том 2)
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two' &&
-          segments[0] === 'ru'
-        ) {
-          description =
-            'Основы трейдинга. Практика - продвинутый курс | Метод Вайкоффа, фазы рынка, управление рисками, торговые системы';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two' &&
-          segments[0] === 'uk'
-        ) {
-          description =
-            'Основи трейдингу. Практика - просунутий курс | Метод Вайкоффа, фази ринку, управління ризиками, торгові системи';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'osnovy-treydinga-tom-two' &&
-          segments[0] === 'en'
-        ) {
-          description =
-            'Trading Basics. Practice - Advanced Course | Wyckoff Method, Market Phases, Risk Management, Trading Systems';
-
-          // Психология трейдинга
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga' &&
-          segments[0] === 'ru'
-        ) {
-          description =
-            'Психология трейдинга - управление эмоциями | Страх, жадность, дисциплина, психология успешного трейдера';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga' &&
-          segments[0] === 'uk'
-        ) {
-          description =
-            'Психологія трейдингу - управління емоціями | Страх, жадібність, дисципліна, психологія успішного трейдера';
-        } else if (
-          segments[1] === 'books' &&
-          segments[2] === 'psihologiya-treydinga' &&
-          segments[0] === 'en'
-        ) {
-          description =
-            'Trading Psychology - Emotion Management | Fear, Greed, Discipline, Successful Trader Psychology';
+        } else if (book) {
+          description = book.description;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'
@@ -470,7 +349,7 @@ export class AppComponent implements OnInit, OnDestroy {
         }
 
         const image =
-          article?.imgUkr ||
+          book?.cover || article?.imgUkr ||
           '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png';
         const url = `https://arapovtrade.com/${urlPath}`;
 
@@ -483,7 +362,7 @@ export class AppComponent implements OnInit, OnDestroy {
           property: 'og:description',
           content: description,
         });
-        this.meta.updateTag({ property: 'og:type', content: article ? 'article' : 'website' });
+        this.meta.updateTag({ property: 'og:type', content: article ? 'article' : book && segments.length === 3 ? 'book' : 'website' });
         // Image metadata belongs to the current page, not the previous route.
         for (const property of ['width', 'height', 'type', 'alt', 'secure_url']) {
           this.meta.removeTag(`property="og:image:${property}"`);

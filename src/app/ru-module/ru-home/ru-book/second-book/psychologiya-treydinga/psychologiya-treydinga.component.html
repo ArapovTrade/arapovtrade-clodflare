@@ -276,7 +276,7 @@
               ? '/assets/redesignArapovTrade/img/cover_psychology.jpg'
               : '/assets/redesignArapovTrade/img/cover_psychology.jpg'
           "
-          alt="img"
+          alt="Психология трейдинга"
         />
         <div
           [ngClass]="{
@@ -383,8 +383,10 @@
           </span>
         </div>
         <div class="authot_button_block">
-          <div
-            (click)="downloadFile()"
+          <a
+            href="/assets/documents/Psihologiya_Treydinga_Final.epub"
+            download
+            style="text-decoration: none"
             [ngClass]="{
               'btn-section-one': true,
               'gradient-block-orange': isDark,
@@ -396,7 +398,7 @@
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
               >Скачать бесплатно</span
             >
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -580,7 +582,7 @@
           <div>
             <span
               class="item-title_head"
-              (click)="downloadFile()"
+
               [ngClass]="{
                 'second-section_programm-block-title': true,
                 'second-section_programm-block-title-text': true,
@@ -594,6 +596,16 @@
       </div>
     </div>
   </div> -->
+
+  <nav
+    aria-label="Книги по трейдингу"
+    class="book-navigation"
+    [style.color]="isDark ? '#ffffff' : '#0C263A'"
+  >
+    <a href="/ru/books">Все книги</a>
+    <a href="/ru/books/osnovy-treydinga">Основы трейдинга</a>
+    <a href="/ru/books/osnovy-treydinga-tom-two">Основы трейдинга. Том 2</a>
+  </nav>
 
   <div class="author-page_section-three">
     <div

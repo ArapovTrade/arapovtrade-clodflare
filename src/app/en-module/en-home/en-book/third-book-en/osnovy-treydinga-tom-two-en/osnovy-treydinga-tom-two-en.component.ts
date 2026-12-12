@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class OsnovyTreydingaTomTwoEnComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -39,17 +38,9 @@ export class OsnovyTreydingaTomTwoEnComponent
   menuOpen: boolean = false;
   ngOnInit() {
     this.removeExistingSchema();
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
 
-    this.titleService.setTitle(
-      'Trading Fundamentals. Vol. 2 — Free Book by Igor Arapov',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Free book by Igor Arapov: volume analysis, Wyckoff method, Smart Money, liquidity hunting, trading system with positive expectancy. ISBN 979-8-90243-755-0',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -108,13 +99,6 @@ export class OsnovyTreydingaTomTwoEnComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Trading_Fundamentals_Vol2_EN_FINAL-2.epub'; // путь к вашему файлу
-    link.download = 'Trading_Fundamentals_Vol2_EN_FINAL-2.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -125,7 +109,7 @@ export class OsnovyTreydingaTomTwoEnComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // игнорируем чужой/битый JSON
         }
@@ -148,22 +132,17 @@ export class OsnovyTreydingaTomTwoEnComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
       },
-      name: 'Analysis methods. Technical Analysis • Volume Analysis • Practice',
+      name: 'Trading Fundamentals. Volume 2: Practice',
       alternateName: [
-        'Методы анализа. Технический анализ • Объёмный анализ • Практика',
-        'Методи аналізу. Технічний аналіз • Обʼємний аналіз • Практика',
+        'Основы трейдинга. Том 2',
+        'Основи трейдингу. Том 2',
       ],
-      headline:
-        'Analysis methods. Technical Analysis • Volume Analysis • Practice',
-      description:
-        'Practical guide to financial trading for beginners. The book covers the basics of stock trading, the FOREX market, fundamental, technical and volume analysis, order types, capital management and typical trader mistakes. The author shares 12 years of experience trading on financial markets.',
+      headline: 'Trading Fundamentals. Volume 2: Practice • Technical Analysis • Volume Analysis',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-755-0',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1st edition',
       inLanguage: { '@type': 'Language', name: 'English', alternateName: 'en' },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -200,9 +179,7 @@ export class OsnovyTreydingaTomTwoEnComponent
       image: {
         '@type': 'ImageObject',
         url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_en_amazon.png',
-        width: 600,
-        height: 900,
-        caption: '"Analysis Methods. Practice" — Igor Arapov',
+        caption: '"Trading Fundamentals. Volume 2: Practice" — Igor Arapov',
       },
       url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
       offers: {
@@ -211,7 +188,6 @@ export class OsnovyTreydingaTomTwoEnComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -264,8 +240,8 @@ export class OsnovyTreydingaTomTwoEnComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
       url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
-      name: 'Analysis methods. Technical Analysis • Volume Analysis • Practice',
-      description: 'Download the free book on trading. ISBN 979-8-90243-755-0',
+      name: 'Trading Fundamentals. Volume 2: Practice',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'en',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: {
@@ -277,8 +253,6 @@ export class OsnovyTreydingaTomTwoEnComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/en',
       },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two#book',
       },
@@ -318,14 +292,14 @@ export class OsnovyTreydingaTomTwoEnComponent
     return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      name: 'Analysis Methods. Practice – Free Book by Igor Arapov - FAQ',
+      name: 'Trading Fundamentals. Volume 2: Practice – Free Book by Igor Arapov - FAQ',
       mainEntity: [
         {
           '@type': 'Question',
           name: 'Is the book really free?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes, the book "Analysis Methods. Practice" is available for download absolutely free of charge in EPUB format. The author provides it as part of a free educational program on the arapovtrade.com platform.',
+            text: 'Yes, the book "Trading Fundamentals. Volume 2: Practice" is available for download absolutely free of charge in EPUB format. The author provides it as part of a free educational program on the arapovtrade.com platform.',
           },
         },
         {

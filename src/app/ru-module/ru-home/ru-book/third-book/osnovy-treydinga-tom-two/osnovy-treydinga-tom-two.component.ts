@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class OsnovyTreydingaTomTwoComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -40,15 +39,7 @@ export class OsnovyTreydingaTomTwoComponent
   ngOnInit() {
     this.removeExistingSchema();
 
-    this.titleService.setTitle(
-      'Основы трейдинга. Том 2 — Бесплатная книга Игоря Арапова',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Бесплатная книга Игоря Арапова: объёмный анализ, метод Вайкоффа, Smart Money, охота за ликвидностью, торговая система с положительным ожиданием. ISBN 979-8-90243-078-0',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -56,7 +47,7 @@ export class OsnovyTreydingaTomTwoComponent
         'книга трейдинг, обучение трейдингу, форекс для начинающих, технический анализ, объёмный анализ, Игорь Арапов, Smart Money',
     });
 
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
     this.injectSchema(this.bookSchema());
     this.injectSchema(this.webPageSchema());
     // this.injectSchema(this.faqSchema());
@@ -109,13 +100,6 @@ export class OsnovyTreydingaTomTwoComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Osnovy_Tradinga_Tom2.epub'; // путь к вашему файлу
-    link.download = 'Osnovy_Tradinga_Tom2.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -126,7 +110,7 @@ export class OsnovyTreydingaTomTwoComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // игнорируем чужой/битый JSON
         }
@@ -149,22 +133,17 @@ export class OsnovyTreydingaTomTwoComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
       },
-      name: 'Методы анализа. Технический анализ • Объёмный анализ • Практика',
+      name: 'Основы трейдинга. Том 2',
       alternateName: [
-        'Методи аналізу. Технічний аналіз • Обʼємний аналіз • Практика',
-        'Analysis methods. Technical Analysis • Volume Analysis • Practice',
+        'Основи трейдингу. Том 2',
+        'Trading Fundamentals. Volume 2: Practice',
       ],
-      headline:
-        'Методы анализа. Технический анализ • Объёмный анализ • Практика',
-      description:
-        'Практическое руководство по финансовому трейдингу для начинающих. Книга охватывает основы биржевой торговли, рынок FOREX, фундаментальный, технический и объёмный анализ, виды ордеров, управление капиталом и типичные ошибки трейдеров. Автор делится 12-летним опытом торговли на финансовых рынках.',
+      headline: 'Основы трейдинга. Том 2. Технический анализ • Объёмный анализ • Практика',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-078-0',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1-е издание',
       inLanguage: { '@type': 'Language', name: 'Russian', alternateName: 'ru' },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -201,9 +180,7 @@ export class OsnovyTreydingaTomTwoComponent
       image: {
         '@type': 'ImageObject',
         url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_tom2.jpg',
-        width: 600,
-        height: 900,
-        caption: '«Методы анализа. Практика» — Игорь Арапов',
+        caption: '«Основы трейдинга. Том 2» — Игорь Арапов',
       },
       url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
       offers: {
@@ -212,7 +189,6 @@ export class OsnovyTreydingaTomTwoComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -247,9 +223,8 @@ export class OsnovyTreydingaTomTwoComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
       url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
-      name: 'Методы анализа. Технический анализ • Объёмный анализ • Практика',
-      description:
-        'Скачать бесплатно книгу по трейдингу. ISBN 979-8-90243-078-0',
+      name: 'Основы трейдинга. Том 2',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'ru',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: {
@@ -261,8 +236,6 @@ export class OsnovyTreydingaTomTwoComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/ru',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two#book',
       },
@@ -302,14 +275,14 @@ export class OsnovyTreydingaTomTwoComponent
     return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      name: 'Вопросы и ответы по книге "Методы анализа. Практика"',
+      name: 'Вопросы и ответы по книге "Основы трейдинга. Том 2"',
       mainEntity: [
         {
           '@type': 'Question',
           name: 'Книга действительно бесплатная?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Да, книга «Методы анализа. Практика» доступна для скачивания абсолютно бесплатно в формате EPUB. Автор предоставляет её как часть бесплатной образовательной программы на платформе arapovtrade.com.',
+            text: 'Да, книга «Основы трейдинга. Том 2» доступна для скачивания абсолютно бесплатно в формате EPUB. Автор предоставляет её как часть бесплатной образовательной программы на платформе arapovtrade.com.',
           },
         },
         {

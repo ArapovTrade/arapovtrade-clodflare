@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class OsnovyTreydingaEnComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -40,16 +39,8 @@ export class OsnovyTreydingaEnComponent
   ngOnInit() {
     this.removeExistingSchema();
 
-    this.titleService.setTitle(
-      'Trading Fundamentals — Free Book by Igor Arapov',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Free book by Igor Arapov for beginners: exchange mechanics, technical analysis, support and resistance levels, order types, risk management. ISBN 979-8-90243-734-5',
-    });
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
     this.meta.updateTag({
       name: 'keywords',
       content:
@@ -107,13 +98,6 @@ export class OsnovyTreydingaEnComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Trading_Fundamentals_Vol1_EN_FINAL.epub'; // путь к вашему файлу
-    link.download = 'Trading_Fundamentals_Vol1_EN_FINAL.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -124,7 +108,7 @@ export class OsnovyTreydingaEnComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // игнорируем чужой/битый JSON
         }
@@ -147,22 +131,17 @@ export class OsnovyTreydingaEnComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga',
       },
-      name: 'Trading fundamentals. Market Basics • Technical Analysis • Volume Analysis',
+      name: 'Trading Fundamentals',
       alternateName: [
-        'Теорія трейдингу. Основи ринку • Технічний аналіз • Обʼємний аналіз',
-        'Теория трейдинга. Основы рынка • Технический анализ • Объёмный анализ',
+        'Основы трейдинга',
+        'Основи трейдингу',
       ],
-      headline:
-        'Trading fundamentals. Market Basics • Technical Analysis • Volume Analysis',
-      description:
-        'Practical guide to financial trading for beginners. The book covers the basics of stock trading, the FOREX market, fundamental, technical and volume analysis, order types, capital management and typical trader mistakes. The author shares 12 years of experience trading on financial markets.',
+      headline: 'Trading Fundamentals. Market Basics • Technical Analysis • Volume Analysis',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-734-5',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1st edition',
       inLanguage: { '@type': 'Language', name: 'English', alternateName: 'en' },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -199,8 +178,6 @@ export class OsnovyTreydingaEnComponent
       image: {
         '@type': 'ImageObject',
         url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_en.jpg',
-        width: 600,
-        height: 900,
         caption: '"Trading Fundamentals" — Igor Arapov',
       },
       url: 'https://arapovtrade.com/en/books/osnovy-treydinga',
@@ -210,7 +187,6 @@ export class OsnovyTreydingaEnComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/en/books/osnovy-treydinga',
-        priceValidUntil: '2026-12-31T00:00:00Z',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -264,8 +240,8 @@ export class OsnovyTreydingaEnComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga',
       url: 'https://arapovtrade.com/en/books/osnovy-treydinga',
-      name: 'Trading fundamentals. Market Basics • Technical Analysis • Volume Analysis',
-      description: 'Download the free book on trading. ISBN 979-8-90243-734-5',
+      name: 'Trading Fundamentals',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'en',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: { '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga#book' },
@@ -275,8 +251,6 @@ export class OsnovyTreydingaEnComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/en',
       },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga#book',
       },

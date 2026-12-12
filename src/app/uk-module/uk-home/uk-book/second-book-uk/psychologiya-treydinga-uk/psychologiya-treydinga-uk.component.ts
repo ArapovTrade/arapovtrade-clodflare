@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class PsychologiyaTreydingaUkComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -40,15 +39,7 @@ export class PsychologiyaTreydingaUkComponent
   ngOnInit() {
     this.removeExistingSchema();
 
-    this.titleService.setTitle(
-      'Психологія трейдингу — Безкоштовна книга Ігоря Арапова',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Безкоштовна книга Ігоря Арапова: страх, жадібність, тілт, FOMO — практичний посібник з управління емоціями та психологією успішного трейдера. ISBN 979-8-90243-504-4',
-    });
     this.injectSchema(this.bookSchema());
     this.injectSchema(this.webPageSchema());
     // this.injectSchema(this.faqSchema());
@@ -58,7 +49,7 @@ export class PsychologiyaTreydingaUkComponent
       content:
         'книга трейдинг, навчання трейдингу, форекс для початківців, технічний аналіз, об`ємний аналіз, Ігор Арапов, Smart Money',
     });
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
       this.isDark = data;
@@ -108,13 +99,6 @@ export class PsychologiyaTreydingaUkComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg'; // путь к вашему файлу
-    link.download = 'Cover_Psihologiya_Ukrainian.jpg'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -125,7 +109,7 @@ export class PsychologiyaTreydingaUkComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // ігноруємо чужий/битий JSON
         }
@@ -148,17 +132,14 @@ export class PsychologiyaTreydingaUkComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
       },
-      name: 'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
+      name: 'Психологія трейдингу',
       alternateName: [
-        'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
-        'Trading psychology. How to Master Your Emotions and Think Like a Professional',
+        'Психология трейдинга',
+        'Trading Psychology',
       ],
-      headline:
-        'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
-      description:
-        'Завантажити безкоштовно книгу «Психологія трейдингу» — практичний посібник з управління емоціями від Ігоря Арапова. Страх, жадібність, дисципліна, психологія успішного трейдера. ISBN 979-8-90243-504-4',
+      headline: 'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-504-4',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1-е видання',
       inLanguage: {
@@ -166,8 +147,6 @@ export class PsychologiyaTreydingaUkComponent
         name: 'Ukrainian',
         alternateName: 'uk',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -203,9 +182,7 @@ export class PsychologiyaTreydingaUkComponent
       publisher: { '@id': 'https://arapovtrade.com/#organization' },
       image: {
         '@type': 'ImageObject',
-        url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_psychology.jpg',
-        width: 600,
-        height: 900,
+        url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg',
         caption: '«Психологія трейдингу» — Ігор Арапов',
       },
       url: 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
@@ -215,7 +192,6 @@ export class PsychologiyaTreydingaUkComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -268,9 +244,8 @@ export class PsychologiyaTreydingaUkComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
       url: 'https://arapovtrade.com/uk/books/psihologiya-treydinga',
-      name: 'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
-      description:
-        'Скачати безкоштовно книгу з трейдингу. ISBN 979-8-90243-504-4',
+      name: 'Психологія трейдингу',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'uk',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: {
@@ -282,8 +257,6 @@ export class PsychologiyaTreydingaUkComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/uk',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/uk/books/psihologiya-treydinga#book',
       },

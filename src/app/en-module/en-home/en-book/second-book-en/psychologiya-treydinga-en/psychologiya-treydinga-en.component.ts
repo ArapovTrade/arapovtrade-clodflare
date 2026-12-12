@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class PsychologiyaTreydingaEnComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -39,15 +38,9 @@ export class PsychologiyaTreydingaEnComponent
   menuOpen: boolean = false;
   ngOnInit() {
     this.removeExistingSchema();
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
 
-    this.titleService.setTitle('Trading Psychology — Free Book by Igor Arapov');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Free book by Igor Arapov: fear, greed, tilt, FOMO — a practical guide to emotional management and the psychology of a successful trader. ISBN 979-8-90243-138-1',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -106,13 +99,6 @@ export class PsychologiyaTreydingaEnComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Trading_Psychology_Final.epub'; // путь к вашему файлу
-    link.download = 'Trading_Psychology_Final.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -123,7 +109,7 @@ export class PsychologiyaTreydingaEnComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // игнорируем чужой/битый JSON
         }
@@ -146,22 +132,17 @@ export class PsychologiyaTreydingaEnComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/en/books/psihologiya-treydinga',
       },
-      name: 'Trading psychology. How to Master Your Emotions and Think Like a Professional',
+      name: 'Trading Psychology',
       alternateName: [
-        'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
-        'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
+        'Психология трейдинга',
+        'Психологія трейдингу',
       ],
-      headline:
-        'Trading psychology. How to Master Your Emotions and Think Like a Professional',
-      description:
-        'Download the free book "Trading Psychology" — a practical guide to emotion management by Igor Arapov. Fear, greed, discipline, psychology of a successful trader. ISBN 979-8-90243-138-1',
+      headline: 'Trading Psychology. How to Master Your Emotions and Think Like a Professional',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-138-1',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1st edition',
       inLanguage: { '@type': 'Language', name: 'English', alternateName: 'en' },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -197,9 +178,7 @@ export class PsychologiyaTreydingaEnComponent
       publisher: { '@id': 'https://arapovtrade.com/#organization' },
       image: {
         '@type': 'ImageObject',
-        url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_psychology.jpg',
-        width: 600,
-        height: 900,
+        url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_kdp-en.jpg',
         caption: 'Cover of the book "Trading Psychology" — Igor Arapov',
       },
       url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
@@ -209,7 +188,6 @@ export class PsychologiyaTreydingaEnComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -262,8 +240,8 @@ export class PsychologiyaTreydingaEnComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/en/books/psihologiya-treydinga',
       url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
-      name: 'Trading psychology. How to Master Your Emotions and Think Like a Professional',
-      description: 'Download the free book on trading. ISBN 979-8-90243-138-1',
+      name: 'Trading Psychology',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'en',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: {
@@ -275,8 +253,6 @@ export class PsychologiyaTreydingaEnComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/en',
       },
-      datePublished: '2025-12-29T00:00:00Z',
-      dateModified: '2025-12-29T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/en/books/psihologiya-treydinga#book',
       },

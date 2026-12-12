@@ -66,3 +66,15 @@ test('missing assets and POST requests do not receive redirects or the HTML shel
     assert.equal(await res.text(), 'Not found');
   }
 });
+
+test('old bookmarks keep tracking parameters and land on their exact replacements', async () => {
+  for (const [path, target] of [
+    ['/main', '/'],
+    ['/ru/freestudying/platforms-', '/ru/freestudying/platforms-broker'],
+  ]) {
+    const res = await visit(path + '?ref=book');
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), site + target + '?ref=book');
+  }
+  assert.equal((await visit('/ru/freestudying/platforms-other')).status, 404);
+});

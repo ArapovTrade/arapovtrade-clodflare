@@ -255,7 +255,7 @@
               ? '/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg'
               : '/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg'
           "
-          alt="img"
+          alt="Психологія трейдингу"
         />
         <div
           [ngClass]="{
@@ -349,7 +349,7 @@
           <span
             class="author-page_main-block_description-text"
             [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >Третій том серії "Основи трейдингу" присвячено психологічрим
+            >Третій том серії "Основи трейдингу" присвячено психологічним
             аспектам торгівлі на фінансових ринках. Головні вороги трейдера:
             страх, жадібність, надія, тільт. Емоційні пастки: ейфорія, відчай,
             FOMO, підтверджувальне мислення, ілюзія контролю. Дисципліна,
@@ -372,8 +372,10 @@
           </span>
         </div>
         <div class="authot_button_block">
-          <div
-            (click)="downloadFile()"
+          <a
+            href="/assets/documents/Psihologiya_Treydinga_Ukrainian-2.epub"
+            download
+            style="text-decoration: none"
             [ngClass]="{
               'btn-section-one': true,
               'gradient-block-orange': isDark,
@@ -385,7 +387,7 @@
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
               >Завантажити безкоштовно</span
             >
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -407,6 +409,16 @@
       }"
     ></div>
   </div>
+
+  <nav
+    aria-label="Книги з трейдингу"
+    class="book-navigation"
+    [style.color]="isDark ? '#ffffff' : '#0C263A'"
+  >
+    <a href="/uk/books">Усі книги</a>
+    <a href="/uk/books/osnovy-treydinga">Основи трейдингу</a>
+    <a href="/uk/books/osnovy-treydinga-tom-two">Основи трейдингу. Том 2</a>
+  </nav>
 
   <div class="author-page_section-three">
     <div

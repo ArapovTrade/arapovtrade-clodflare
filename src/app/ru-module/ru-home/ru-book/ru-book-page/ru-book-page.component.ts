@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -22,7 +22,6 @@ import { DOCUMENT } from '@angular/common';
 export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -38,15 +37,7 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit() {
     this.removeExistingWebPageSchema();
 
-    this.titleService.setTitle(
-      'Книги по трейдингу Игоря Арапова — серия «Основы трейдинга»',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Серия книг «Основы трейдинга» Игоря Арапова — 9 изданий на русском, украинском и английском языках с международными ISBN (Bowker USA) и DOI (Zenodo/CERN). Объёмный анализ, метод Вайкоффа, Smart Money, психология трейдинга. Хранятся в фонде Национальной библиотеки Украины имени Вернадского.',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -55,10 +46,6 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({
-      property: 'og:image',
-      content: 'https://arapovtrade.com/assets/img/photo_mainpage.jpg',
-    });
     this.addWebSiteSchema();
     // this.addPersonSchema();
     this.addBookSchema();
@@ -121,7 +108,7 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
         if (content['@type'] === 'WebSite') {
           script.remove();
         }
-        if (content['@type'] === 'ItemList') {
+        if (['ItemList', 'Book', 'WebPage', 'FAQPage'].includes(content['@type'])) {
           script.remove();
         }
         if (content['@type'] === 'Person') {
@@ -221,12 +208,6 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.document.head.appendChild(script);
   }
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Trading_Book_ISBN.epub'; // путь к вашему файлу
-    link.download = 'Trading_Book_ISBN.epub'; // имя файла для скачивания
-    link.click();
-  }
 
   openLink(url: string) {
     window.open(url, '_blank');
@@ -267,11 +248,10 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
           item: {
             '@type': 'Book',
             '@id': 'https://arapovtrade.com/ru/books/osnovy-treydinga#book',
-            name: 'Теория трейдинга. Основы рынка • Технический анализ • Объёмный анализ',
+            name: 'Основы трейдинга',
             isbn: '979-8-90243-075-9',
             inLanguage: 'ru',
             bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
             author: {
               '@type': 'Person',
               '@id': 'https://arapovtrade.com/#person',
@@ -290,37 +270,12 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
           position: 2,
           item: {
             '@type': 'Book',
-            '@id': 'https://arapovtrade.com/ru/books/psihologiya-treydinga#book',
-            name: 'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
-            isbn: '979-8-90243-081-0',
-            inLanguage: 'ru',
-            bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
-            author: {
-              '@type': 'Person',
-              '@id': 'https://arapovtrade.com/#person',
-              name: 'Igor Arapov',
-              url: 'https://arapovtrade.com/ru',
-            },
-            publisher: {
-              '@type': 'Organization',
-              '@id': 'https://arapovtrade.com/#organization',
-            },
-            url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
-          },
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          item: {
-            '@type': 'Book',
             '@id':
               'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two#book',
-            name: 'Методы анализа. Технический анализ • Объёмный анализ • Практика',
+            name: 'Основы трейдинга. Том 2',
             isbn: '979-8-90243-078-0',
             inLanguage: 'ru',
             bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
             author: {
               '@type': 'Person',
               '@id': 'https://arapovtrade.com/#person',
@@ -332,6 +287,29 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
               '@id': 'https://arapovtrade.com/#organization',
             },
             url: 'https://arapovtrade.com/ru/books/osnovy-treydinga-tom-two',
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'Book',
+            '@id': 'https://arapovtrade.com/ru/books/psihologiya-treydinga#book',
+            name: 'Психология трейдинга',
+            isbn: '979-8-90243-081-0',
+            inLanguage: 'ru',
+            bookFormat: 'https://schema.org/EBook',
+            author: {
+              '@type': 'Person',
+              '@id': 'https://arapovtrade.com/#person',
+              name: 'Igor Arapov',
+              url: 'https://arapovtrade.com/ru',
+            },
+            publisher: {
+              '@type': 'Organization',
+              '@id': 'https://arapovtrade.com/#organization',
+            },
+            url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
           },
         },
       ],

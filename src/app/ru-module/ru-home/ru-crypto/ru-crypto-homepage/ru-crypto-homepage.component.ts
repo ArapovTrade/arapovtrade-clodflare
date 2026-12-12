@@ -288,7 +288,7 @@ export class RuCryptoHomepageComponent
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': 'https://arapovtrade.com/#website',
-      url: 'https://arapovtrade.com/ru',
+      url: 'https://arapovtrade.com/',
       name: 'ArapovTrade',
       alternateName: 'Обучение трейдингу',
       description:
@@ -296,15 +296,6 @@ export class RuCryptoHomepageComponent
       inLanguage: 'ru-RU',
       publisher: {
         '@id': 'https://arapovtrade.com/#organization',
-      },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate:
-            'https://arapovtrade.com/ru/freestudying?search={search_term_string}',
-        },
-        'query-input': 'required name=search_term_string',
       },
     });
 

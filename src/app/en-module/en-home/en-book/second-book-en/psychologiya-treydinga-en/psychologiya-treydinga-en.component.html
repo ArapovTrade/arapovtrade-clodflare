@@ -277,7 +277,7 @@
               ? '/assets/redesignArapovTrade/img/cover_kdp-en.jpg'
               : '/assets/redesignArapovTrade/img/cover_kdp-en.jpg'
           "
-          alt="img"
+          alt="Trading Psychology"
         />
         <div
           [ngClass]="{
@@ -297,7 +297,7 @@
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
           <h1 class=" " [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-            Trading psychology. How to Master Your Emotions and Think Like a
+            Trading Psychology. How to Master Your Emotions and Think Like a
             Professional
           </h1>
           <!-- #a18e0f.  background:#017ec4e0; -->
@@ -398,8 +398,10 @@
           </span>
         </div>
         <div class="authot_button_block">
-          <div
-            (click)="downloadFile()"
+          <a
+            href="/assets/documents/Trading_Psychology_Final.epub"
+            download
+            style="text-decoration: none"
             [ngClass]="{
               'btn-section-one': true,
               'gradient-block-orange': isDark,
@@ -411,7 +413,7 @@
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
               >Download for free</span
             >
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -594,7 +596,7 @@
           <div>
             <span
               class="item-title_head"
-              (click)="downloadFile()"
+
               [ngClass]="{
                 'second-section_programm-block-title': true,
                 'second-section_programm-block-title-text': true,
@@ -608,6 +610,16 @@
       </div>
     </div>
   </div> -->
+
+  <nav
+    aria-label="Trading books"
+    class="book-navigation"
+    [style.color]="isDark ? '#ffffff' : '#0C263A'"
+  >
+    <a href="/en/books">All books</a>
+    <a href="/en/books/osnovy-treydinga">Trading Fundamentals</a>
+    <a href="/en/books/osnovy-treydinga-tom-two">Trading Fundamentals. Volume 2: Practice</a>
+  </nav>
 
   <div class="author-page_section-three">
     <div

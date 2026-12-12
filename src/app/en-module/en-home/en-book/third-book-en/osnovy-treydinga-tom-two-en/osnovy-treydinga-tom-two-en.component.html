@@ -277,7 +277,7 @@
               ? '/assets/redesignArapovTrade/img/cover_en_amazon.png'
               : '/assets/redesignArapovTrade/img/cover_en_amazon.png'
           "
-          alt="img"
+          alt="Trading Fundamentals. Volume 2: Practice"
         />
         <div
           [ngClass]="{
@@ -297,7 +297,7 @@
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
           <h1 class=" " [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-           Analysis methods. Technical Analysis • Volume Analysis • Practice
+           Trading Fundamentals. Volume 2: Practice • Technical Analysis • Volume Analysis
           </h1>
           <!-- #a18e0f.  background:#017ec4e0; -->
           <br />
@@ -389,8 +389,10 @@
           </span>
         </div>
         <div class="authot_button_block">
-          <div
-            (click)="downloadFile()"
+          <a
+            href="/assets/documents/Trading_Fundamentals_Vol2_EN_FINAL-2.epub"
+            download
+            style="text-decoration: none"
             [ngClass]="{
               'btn-section-one': true,
               'gradient-block-orange': isDark,
@@ -402,7 +404,7 @@
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
               >Download for free</span
             >
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -585,7 +587,7 @@
           <div>
             <span
               class="item-title_head"
-              (click)="downloadFile()"
+
               [ngClass]="{
                 'second-section_programm-block-title': true,
                 'second-section_programm-block-title-text': true,
@@ -599,6 +601,16 @@
       </div>
     </div>
   </div> -->
+
+  <nav
+    aria-label="Trading books"
+    class="book-navigation"
+    [style.color]="isDark ? '#ffffff' : '#0C263A'"
+  >
+    <a href="/en/books">All books</a>
+    <a href="/en/books/osnovy-treydinga">Trading Fundamentals</a>
+    <a href="/en/books/psihologiya-treydinga">Trading Psychology</a>
+  </nav>
 
   <div class="author-page_section-three">
     <div

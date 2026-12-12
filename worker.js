@@ -1,3 +1,9 @@
+// Two incomplete addresses reported by Search Console. Match only the known aliases.
+const aliases = new Map([
+  ['/main', '/'],
+  ['/ru/freestudying/platforms-', '/ru/freestudying/platforms-broker'],
+]);
+
 const legacyPath = /^\/(?:freestudying(?:\/[a-z0-9-]+)?|books(?:\/[a-z0-9-]+)?|studying|disclaimer|privacy-policy)\/?$/;
 
 export default {
@@ -10,9 +16,11 @@ export default {
     const url = new URL(request.url);
     // The old prerender also emitted Ukrainian routes without their /uk prefix.
     // Redirect only when the localized page exists, keeping the query string.
-    if (legacyPath.test(url.pathname)) {
+    const path = url.pathname.replace(/\/$/, '');
+    const destination = aliases.get(path) ?? (legacyPath.test(path) ? '/uk' + path : null);
+    if (destination) {
       const target = new URL(url);
-      target.pathname = '/uk' + url.pathname.replace(/\/$/, '');
+      target.pathname = destination;
       const page = await env.ASSETS.fetch(new Request(target, { method: 'HEAD' }));
       if (page.status === 200 && page.headers.get('content-type')?.startsWith('text/html')) {
         return Response.redirect(target.href, 301);

@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class OsnovyTreydingaUkComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -40,16 +39,8 @@ export class OsnovyTreydingaUkComponent
   ngOnInit() {
     this.removeExistingSchema();
 
-    this.titleService.setTitle(
-      'Основи трейдингу — Безкоштовна книга Ігоря Арапова',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Безкоштовна книга Ігоря Арапова для початківців: механіка біржі, технічний аналіз, рівні підтримки та опору, типи ордерів, управління ризиками. ISBN 979-8-90243-730-7',
-    });
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
     this.meta.updateTag({
       name: 'keywords',
       content:
@@ -107,13 +98,6 @@ export class OsnovyTreydingaUkComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/osnovy_treidyngu_ua_tom1.epub'; // путь к вашему файлу
-    link.download = 'osnovy_treidyngu_ua_tom1.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -124,7 +108,7 @@ export class OsnovyTreydingaUkComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // ігноруємо чужий/битий JSON
         }
@@ -147,17 +131,14 @@ export class OsnovyTreydingaUkComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/uk/books/osnovy-treydinga',
       },
-      name: 'Теорія трейдингу. Основи ринку • Технічний аналіз • Обʼємний аналіз',
+      name: 'Основи трейдингу',
       alternateName: [
-        'Теория трейдинга. Основы рынка • Технический анализ • Объёмный анализ',
-        'Trading fundamentals. Market Basics • Technical Analysis • Volume Analysis',
+        'Основы трейдинга',
+        'Trading Fundamentals',
       ],
-      headline:
-        'Теорія трейдингу. Основи ринку • Технічний аналіз • Обʼємний аналіз',
-      description:
-        'Практичне керівництво по фінансовому трейдингу для початківців. Книга охоплює основи біржової торгівлі, ринок FOREX, фундаментальний, технічний та обʼємний аналіз, види ордерів, управління капіталом та типові помилки трейдерів. Автор ділиться 12-річним досвідом торгівлі на фінансових ринках.',
+      headline: 'Основи трейдингу. Будова ринку • Технічний аналіз • Обʼємний аналіз',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-730-7',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1-е видання',
       inLanguage: {
@@ -165,8 +146,6 @@ export class OsnovyTreydingaUkComponent
         name: 'Ukrainian',
         alternateName: 'uk',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -203,8 +182,6 @@ export class OsnovyTreydingaUkComponent
       image: {
         '@type': 'ImageObject',
         url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_osnovy_treidynhu_ua.jpg',
-        width: 600,
-        height: 900,
         caption: '«Основи трейдингу» — Ігор Арапов',
       },
       url: 'https://arapovtrade.com/uk/books/osnovy-treydinga',
@@ -214,7 +191,6 @@ export class OsnovyTreydingaUkComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/uk/books/osnovy-treydinga',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -267,9 +243,8 @@ export class OsnovyTreydingaUkComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/uk/books/osnovy-treydinga',
       url: 'https://arapovtrade.com/uk/books/osnovy-treydinga',
-      name: 'Теорія трейдингу. Основи ринку • Технічний аналіз • Обʼємний аналіз',
-      description:
-        'Скачати безкоштовно книгу з трейдингу. ISBN 979-8-90243-730-7',
+      name: 'Основи трейдингу',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'uk',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: { '@id': 'https://arapovtrade.com/uk/books/osnovy-treydinga#book' },
@@ -279,8 +254,6 @@ export class OsnovyTreydingaUkComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/uk',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/uk/books/osnovy-treydinga#book',
       },

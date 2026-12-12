@@ -274,7 +274,7 @@
               ? '/assets/redesignArapovTrade/img/IMG000.jpg'
               : '/assets/redesignArapovTrade/img/IMG000.jpg'
           "
-          alt="img"
+          alt="Основы трейдинга"
         />
         <div
           [ngClass]="{
@@ -294,7 +294,7 @@
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
           <h1 class=" " [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
-            Теория трейдинга. Основы рынка • Технический анализ • Объёмный
+            Основы трейдинга. Устройство рынка • Технический анализ • Объёмный
             анализ
           </h1>
           <!-- #a18e0f.  background:#017ec4e0; -->
@@ -381,8 +381,10 @@
           </span>
         </div>
         <div class="authot_button_block">
-          <div
-            (click)="downloadFile()"
+          <a
+            href="/assets/documents/Trading_Book_ISBN.epub"
+            download
+            style="text-decoration: none"
             [ngClass]="{
               'btn-section-one': true,
               'gradient-block-orange': isDark,
@@ -394,7 +396,7 @@
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
               >Скачать бесплатно</span
             >
-          </div>
+          </a>
         </div>
       </div>
     </div>
@@ -578,7 +580,7 @@
 
           <div  >
             <span
-              class="item-title_head" (click)="downloadFile()"
+              class="item-title_head"
               [ngClass]="{
                 'second-section_programm-block-title': true,
                 'second-section_programm-block-title-text': true,
@@ -593,6 +595,16 @@
       </div>
     </div>
   </div> -->
+
+  <nav
+    aria-label="Книги по трейдингу"
+    class="book-navigation"
+    [style.color]="isDark ? '#ffffff' : '#0C263A'"
+  >
+    <a href="/ru/books">Все книги</a>
+    <a href="/ru/books/osnovy-treydinga-tom-two">Основы трейдинга. Том 2</a>
+    <a href="/ru/books/psihologiya-treydinga">Психология трейдинга</a>
+  </nav>
 
   <div class="author-page_section-three">
     <div

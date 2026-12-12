@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -22,7 +22,6 @@ import { DOCUMENT } from '@angular/common';
 export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -38,15 +37,7 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnInit() {
     this.removeExistingWebPageSchema();
 
-    this.titleService.setTitle(
-      'Trading Books by Igor Arapov — Trading Fundamentals Series',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'The "Trading Fundamentals" series by Igor Arapov — 9 editions in English, Russian, and Ukrainian with international ISBNs (Bowker USA) and DOI (Zenodo/CERN). Volume analysis, Wyckoff method, Smart Money concept, trading psychology. Held in the collection of the Vernadsky National Library of Ukraine.',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -55,10 +46,6 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({
-      property: 'og:image',
-      content: 'https://arapovtrade.com/assets/img/photo_mainpage.jpg',
-    });
     this.addWebSiteSchema();
     this.addBookSchema();
     // this.addPersonSchema();
@@ -133,7 +120,7 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
         if (content['@type'] === 'WebSite') {
           script.remove();
         }
-        if (content['@type'] === 'ItemList') {
+        if (['ItemList', 'Book', 'WebPage', 'FAQPage'].includes(content['@type'])) {
           script.remove();
         }
         if (content['@type'] === 'Person') {
@@ -232,12 +219,6 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.document.head.appendChild(script);
   }
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Trading_Book_ISBN.epub'; // путь к вашему файлу
-    link.download = 'Trading_Book_ISBN.epub'; // имя файла для скачивания
-    link.click();
-  }
 
   openLink(url: string) {
     window.open(url, '_blank');
@@ -278,16 +259,15 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
           item: {
             '@type': 'Book',
             '@id': 'https://arapovtrade.com/en/books/osnovy-treydinga#book',
-            name: 'Trading fundamentals. Market Basics • Technical Analysis • Volume Analysis',
+            name: 'Trading Fundamentals',
             isbn: '979-8-90243-734-5',
             inLanguage: 'en',
             bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
             author: {
-                 '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/en',
+              '@type': 'Person',
+              '@id': 'https://arapovtrade.com/#person',
+              name: 'Igor Arapov',
+              url: 'https://arapovtrade.com/en',
             },
             publisher: {
               '@type': 'Organization',
@@ -301,23 +281,23 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
           position: 2,
           item: {
             '@type': 'Book',
-            '@id': 'https://arapovtrade.com/en/books/psihologiya-treydinga#book',
-            name: 'Trading psychology. How to Master Your Emotions and Think Like a Professional',
-            isbn: '979-8-90243-138-1',
+            '@id':
+              'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two#book',
+            name: 'Trading Fundamentals. Volume 2: Practice',
+            isbn: '979-8-90243-755-0',
             inLanguage: 'en',
             bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
             author: {
-                '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/en',
+              '@type': 'Person',
+              '@id': 'https://arapovtrade.com/#person',
+              name: 'Igor Arapov',
+              url: 'https://arapovtrade.com/en',
             },
             publisher: {
               '@type': 'Organization',
               '@id': 'https://arapovtrade.com/#organization',
             },
-            url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
+            url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
           },
         },
         {
@@ -325,24 +305,22 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
           position: 3,
           item: {
             '@type': 'Book',
-            '@id':
-              'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two#book',
-            name: 'Analysis methods. Technical Analysis • Volume Analysis • Practice',
-            isbn: '979-8-90243-755-0',
+            '@id': 'https://arapovtrade.com/en/books/psihologiya-treydinga#book',
+            name: 'Trading Psychology',
+            isbn: '979-8-90243-138-1',
             inLanguage: 'en',
             bookFormat: 'https://schema.org/EBook',
-            datePublished: '2025-06-07',
             author: {
-                 '@type': 'Person',
-            '@id': 'https://arapovtrade.com/#person',
-            name: 'Igor Arapov',
-            url: 'https://arapovtrade.com/en',
+              '@type': 'Person',
+              '@id': 'https://arapovtrade.com/#person',
+              name: 'Igor Arapov',
+              url: 'https://arapovtrade.com/en',
             },
             publisher: {
               '@type': 'Organization',
               '@id': 'https://arapovtrade.com/#organization',
             },
-            url: 'https://arapovtrade.com/en/books/osnovy-treydinga-tom-two',
+            url: 'https://arapovtrade.com/en/books/psihologiya-treydinga',
           },
         },
       ],

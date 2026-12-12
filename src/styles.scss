@@ -4671,3 +4671,26 @@ letter-spacing: 0%;
     }
   }
 }
+
+.book-navigation {
+  position: relative;
+  z-index: 235;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 28px;
+  padding: 16px;
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (min-width: 767px) and (max-width: 1200px) {
+  .authot_button_block a.btn-section-one[download] > .pochaty-navchannya {
+    padding-block: 8px;
+  }
+}

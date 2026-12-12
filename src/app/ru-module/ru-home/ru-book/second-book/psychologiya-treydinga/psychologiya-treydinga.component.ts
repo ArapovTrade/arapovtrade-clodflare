@@ -7,7 +7,7 @@ import {
   Inject,
   OnDestroy,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
@@ -24,7 +24,6 @@ export class PsychologiyaTreydingaComponent
 {
   constructor(
     private meta: Meta,
-    private titleService: Title,
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
@@ -40,15 +39,7 @@ export class PsychologiyaTreydingaComponent
   ngOnInit() {
     this.removeExistingSchema();
 
-    this.titleService.setTitle(
-      'Психология трейдинга — Бесплатная книга Игоря Арапова',
-    );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'Бесплатная книга Игоря Арапова: страх, жадность, тильт, FOMO — практическое руководство по управлению эмоциями и психологии успешного трейдера. ISBN 979-8-90243-081-0',
-    });
 
     this.meta.updateTag({
       name: 'keywords',
@@ -56,7 +47,7 @@ export class PsychologiyaTreydingaComponent
         'книга трейдинг, обучение трейдингу, форекс для начинающих, технический анализ, объёмный анализ, Игорь Арапов, Smart Money',
     });
 
-    this.meta.updateTag({ name: 'datePublished', content: '2025-12-18' });
+    this.meta.removeTag('name="datePublished"');
 
     this.injectSchema(this.bookSchema());
     this.injectSchema(this.webPageSchema());
@@ -110,13 +101,6 @@ export class PsychologiyaTreydingaComponent
   }
   hovered: string | null = null;
 
-  downloadFile() {
-    const link = document.createElement('a');
-    link.href = '/assets/documents/Psihologiya_Treydinga_Final.epub'; // путь к вашему файлу
-    link.download = 'Psihologiya_Treydinga_Final.epub'; // имя файла для скачивания
-    link.click();
-  }
-
   openLink(url: string) {
     window.open(url, '_blank');
   }
@@ -127,7 +111,7 @@ export class PsychologiyaTreydingaComponent
       .forEach((script) => {
         try {
           const type = JSON.parse(script.textContent || '{}')['@type'];
-          if (['Book', 'WebPage', 'FAQPage'].includes(type)) script.remove();
+          if (['Book', 'WebPage', 'FAQPage', 'ItemList'].includes(type)) script.remove();
         } catch {
           // игнорируем чужой/битый JSON
         }
@@ -150,22 +134,17 @@ export class PsychologiyaTreydingaComponent
         '@type': 'WebPage',
         '@id': 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
       },
-      name: 'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
+      name: 'Психология трейдинга',
       alternateName: [
-        'Психологія трейдингу: Як керувати емоціями та мислити як професіонал',
-        'Trading psychology. How to Master Your Emotions and Think Like a Professional',
+        'Психологія трейдингу',
+        'Trading Psychology',
       ],
-      headline:
-        'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
-      description:
-        'Скачать бесплатно книгу «Психология трейдинга» — практическое руководство по управлению эмоциями от Игоря Арапова. Страх, жадность, дисциплина, психология успешного трейдера. ISBN 979-8-90243-081-0',
+      headline: 'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
+      description: this.meta.getTag('name="description"')?.content,
       isbn: '979-8-90243-081-0',
-      numberOfPages: 60,
       bookFormat: 'https://schema.org/EBook',
       bookEdition: '1-е издание',
       inLanguage: { '@type': 'Language', name: 'Russian', alternateName: 'ru' },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       copyrightYear: 2025,
       copyrightHolder: { '@id': 'https://arapovtrade.com/#person' },
       genre: ['Business', 'Finance', 'Trading', 'Education', 'Investment'],
@@ -202,8 +181,6 @@ export class PsychologiyaTreydingaComponent
       image: {
         '@type': 'ImageObject',
         url: 'https://arapovtrade.com/assets/redesignArapovTrade/img/cover_psychology.jpg',
-        width: 600,
-        height: 900,
         caption: '«Психология трейдинга» — Игорь Арапов',
       },
       url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
@@ -213,7 +190,6 @@ export class PsychologiyaTreydingaComponent
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
         url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
-        priceValidUntil: '2026-12-31',
         seller: { '@id': 'https://arapovtrade.com/#organization' },
       },
       workExample: {
@@ -248,9 +224,8 @@ export class PsychologiyaTreydingaComponent
       '@type': 'WebPage',
       '@id': 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
       url: 'https://arapovtrade.com/ru/books/psihologiya-treydinga',
-      name: 'Психология трейдинга: Как управлять эмоциями и мыслить как профессионал',
-      description:
-        'Скачать бесплатно книгу по трейдингу. ISBN 979-8-90243-081-0',
+      name: 'Психология трейдинга',
+      description: this.meta.getTag('name="description"')?.content,
       inLanguage: 'ru',
       isPartOf: { '@id': 'https://arapovtrade.com/#website' },
       about: {
@@ -262,8 +237,6 @@ export class PsychologiyaTreydingaComponent
         name: 'Igor Arapov',
         url: 'https://arapovtrade.com/ru',
       },
-      datePublished: '2025-12-18T00:00:00Z',
-      dateModified: '2025-12-19T00:00:00Z',
       mainEntity: {
         '@id': 'https://arapovtrade.com/ru/books/psihologiya-treydinga#book',
       },
