@@ -1,5 +1,8 @@
 .hero-section {
     background: url(/assets/img/content/trading-faq-getting-started.jpg) no-repeat bottom right;
+    @media (max-width: 766px) {
+        background-image: url(/assets/img/covers/896/trading-faq-getting-started.jpg.webp);
+    }
     background-size: 100% 100%;
     color: white;
     height: 230px;

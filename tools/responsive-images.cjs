@@ -1,0 +1,68 @@
+// Optional maintenance tool. Run from the repo root with sharp available:
+//   node tools/responsive-images.cjs [original-file-name]
+// The generated WebP files are checked in. Normal builds don't need sharp.
+// Keep the original extension in derivative names to distinguish e.g. x.jpg and x.png.
+const fs = require('node:fs');
+const path = require('node:path');
+const sharp = require('sharp');
+
+const assets = 'public/assets';
+const design = 'redesignArapovTrade/img';
+const jobs = new Map();
+
+function add(src, dest, width, quality) {
+  if (process.argv[2] && path.basename(src) !== process.argv[2]) return;
+  jobs.set(dest, { src, width, quality });
+}
+
+const covers = new Set(['imbalanceandfvg-ru.png']);
+const articles = fs.readFileSync('src/app/servises/articles.service.ts', 'utf8').replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, '');
+for (const [, file] of articles.matchAll(/img(?:Ukr|Uk|En):\s*['"]\/assets\/img\/content\/([\w.-]+)['"]/g)) {
+  covers.add(file);
+}
+for (const file of covers) {
+  for (const width of [544, 896]) {
+    add('img/content/' + file, 'img/covers/' + width + '/' + file + '.webp', width, 80);
+  }
+}
+
+// Article templates only request smaller versions of selected heavy images.
+for (const file of fs.readdirSync('src/app', { recursive: true })) {
+  if (!file.endsWith('.html')) continue;
+  const text = fs.readFileSync(path.join('src/app', file), 'utf8');
+  for (const [url, width, image] of text.matchAll(/img\/reading\/(\d+)\/([\w.-]+)\.webp/g)) {
+    add('img/content/' + image, url, Number(width), image.endsWith('.webp') ? 88 : 89);
+  }
+}
+
+for (const theme of ['', '-light']) {
+  const name = design + '/free-courses-page_main-block_bg' + theme;
+  add(name + '.webp', name + '-mobile.webp', 832, 83);
+}
+function author(file, width, quality) {
+  const name = path.parse(file).name + (width ? '-' + width : '');
+  add(design + '/' + file, design + '/author-webp/' + name + '.webp', width, quality);
+}
+for (const width of [335, 612]) author('igor-arapov-portrait.png', width, 90);
+for (const width of [529, 794, 1058, 1587]) author('igor-arapov-laptop.jpg', width, 87);
+for (const name of ['author-page_main-block_bg', 'author-page_main-block_bg-image', 'author-page_second-block_bg']) {
+  for (const theme of ['', '-light']) author(name + theme + '.png');
+}
+for (const theme of ['', '-dark']) author('section-two_image-block_shape-one' + theme + '.png', null, 93);
+
+async function prepare() {
+  if (!jobs.size) throw new Error('No matching image references');
+  for (const [dest, { src, width, quality }] of jobs) {
+    const target = path.join(assets, dest);
+    let input = sharp(path.join(assets, src));
+    if (width) input = input.resize({ width, withoutEnlargement: true });
+    const options = quality ? { quality, effort: 5, smartSubsample: true } : { lossless: true, effort: 6 };
+    const { data, info } = await input.webp(options).toBuffer({ resolveWithObject: true });
+    if (width && info.width !== width) throw new Error('Check srcset width for ' + src);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, data);
+  }
+  console.log('Generated WebP files:', jobs.size);
+}
+
+prepare().catch(error => { console.error(error); process.exitCode = 1; });

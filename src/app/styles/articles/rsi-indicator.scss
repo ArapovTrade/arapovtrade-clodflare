@@ -1,5 +1,8 @@
 .hero-section {
     background: url(/assets/img/content/rsiindex1.png) no-repeat bottom right;
+    @media (max-width: 766px) {
+        background-image: url(/assets/img/covers/896/rsiindex1.png.webp);
+    }
     background-size: 100% 100%;
     color: white;
     height: 250px;

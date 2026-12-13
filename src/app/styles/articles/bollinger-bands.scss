@@ -1,5 +1,8 @@
 .hero-section {
     background: url(/assets/img/content/bollingerbands1.jpg) no-repeat bottom right;
+    @media (max-width: 766px) {
+        background-image: url(/assets/img/covers/896/bollingerbands1.jpg.webp);
+    }
     background-size: 100% 100%;
     color: white;
     height: 220px;

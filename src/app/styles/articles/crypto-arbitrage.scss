@@ -1,5 +1,8 @@
 .hero-section {
     background: url(/assets/img/content/cryptoarbitrage.webp) no-repeat bottom right;
+    @media (max-width: 766px) {
+        background-image: url(/assets/img/covers/896/cryptoarbitrage.webp.webp);
+    }
     background-size: 100% 100%;
     color: white;
     height: 250px;

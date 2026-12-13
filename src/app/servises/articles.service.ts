@@ -107,6 +107,23 @@ export class ArticlesService {
   getEnglishGroups() {
     return this.groupsEng;
   }
+  libraryCovers(language: 'ru' | 'uk' | 'en') {
+    // Resolve each localized cover once, independently of the sidebar thumbnails.
+    return Object.fromEntries(this.ukrArtickles.map(article => {
+      let src = article.imgUkr;
+      if (language === 'uk') src = article.imgUk ?? src;
+      if (language === 'en') src = article.imgEn ?? src;
+      if (language === 'ru' && article.linkUkr === 'imbalance-fvg') {
+        src = '/assets/img/content/imbalanceandfvg-ru.png';
+      }
+
+      const filename = src.slice('/assets/img/content/'.length);
+      const thumbnail = `/assets/img/covers/544/${filename}.webp 544w`;
+      const srcset = `${thumbnail}, /assets/img/covers/896/${filename}.webp 896w`;
+      return [article.linkUkr, { src, thumbnail, srcset }];
+    }));
+  }
+
   getRandomUkArticles() {
     const thumbnails: Record<string, string> = {
       'trading-faq': 'trading-faq.webp',
@@ -114,7 +131,7 @@ export class ArticlesService {
       'volume-analysis': 'volmarketanalisys.webp',
       'market-microstructure': 'stockorderbook.webp',
     };
-    // Only sidebar cards use these copies. Search and full-size covers use the originals.
+    // Only sidebar cards use these copies.
     return this.ukrArtickles
       .filter(article => Object.hasOwn(thumbnails, article.linkUkr))
       .map(article => {

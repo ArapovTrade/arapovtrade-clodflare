@@ -5,6 +5,14 @@
     pointer-events: none;
   }
 
+  .author-page_main-block_bg {
+    background: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light.webp') no-repeat center;
+
+    &.library-bg-dark {
+      background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg.webp');
+    }
+  }
+
   @media (min-width: 1201px) {
     .main-container_side-bar_groups {
       top: var(--sidebar-top, 20px);
@@ -22,6 +30,14 @@
   }
 
   @media (max-width: 766px) {
+    .author-page_main-block_bg {
+      background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light-mobile.webp');
+
+      &.library-bg-dark {
+        background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-mobile.webp');
+      }
+    }
+
     // Keep the start of the results stable when the catalogue mounts.
     .authot_button_block > :is(.btn-section-one, .podrobnee) {
       transition-property: color, background-color, border-color, box-shadow;
@@ -160,6 +176,7 @@
       aspect-ratio: 16 / 9;
     }
 
+    // The 8:3 source covers a 16:9 frame, so sizes in the templates uses 1.5 × frame width.
     .artickle-block_item .free-courses_item_img img {
       object-fit: cover;
     }

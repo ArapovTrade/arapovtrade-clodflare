@@ -249,11 +249,7 @@
   <div class="cube"></div>
   <div
     class="author-page_main-block_bg"
-    [ngStyle]="{
-      background: isDark
-        ? 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg.webp)  no-repeat center'
-        : 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light.webp) no-repeat center',
-    }"
+    [class.library-bg-dark]="isDark"
   ></div>
   <div
     class="author-page_main-block_bg-image"
@@ -424,7 +420,12 @@
           "
         >
           <a [routerLink]="['/ru/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
-            <img [src]="article.imgUkr" [alt]="article.titleRus" />
+            <img
+              width="544" height="204" sizes="150px"
+              [attr.srcset]="covers[article.linkUkr].thumbnail"
+              [src]="article.imgUkr"
+              [alt]="article.titleRus"
+            />
             <div class="title-wrapper">
               <span
                 [ngClass]="{
@@ -566,7 +567,10 @@
                 itemprop="url"
               >
                 <img
-                  [src]="article.linkUkr === 'imbalance-fvg' ? '/assets/img/content/imbalanceandfvg-ru.png' : article.imgUkr"
+                  width="1600" height="600"
+                  sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 300px, 345px"
+                  [attr.srcset]="covers[article.linkUkr].srcset"
+                  [src]="covers[article.linkUkr].src"
                   [alt]="article.titleRus"
                   itemprop="image"
                   loading="lazy"
@@ -736,7 +740,12 @@
                 "
               >
                 <a [routerLink]="['/ru/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
-                  <img [src]="article.imgUkr" [alt]="article.titleRus" />
+                  <img
+                    width="544" height="204" sizes="150px"
+                    [attr.srcset]="covers[article.linkUkr].thumbnail"
+                    [src]="article.imgUkr"
+                    [alt]="article.titleRus"
+                  />
                   <div class="title-wrapper">
                     <span
                       [ngClass]="{

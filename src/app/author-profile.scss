@@ -261,7 +261,42 @@
   }
 }
 
+.author-photo {
+  display: contents;
+}
+
+// The existing inline shorthand keeps the desktop PNG and the fallback for older browsers.
+@mixin author-mobile-background($name) {
+  background-image: image-set(
+    url("/assets/redesignArapovTrade/img/author-webp/#{$name}.webp") type("image/webp"),
+    url("/assets/redesignArapovTrade/img/#{$name}.png") type("image/png")
+  ) !important;
+}
+
 @media (max-width: 766px) {
+  #person .section-two_image-block img {
+    aspect-ratio: 529 / 749;
+  }
+
+  @each $name in author-page_main-block_bg, author-page_main-block_bg-image, author-page_second-block_bg {
+    $selector: if($name == author-page_second-block_bg, section-two-bg, $name);
+    .#{$selector} {
+      @include author-mobile-background("#{$name}-light");
+    }
+
+    .author-dark .#{$selector} {
+      @include author-mobile-background($name);
+    }
+  }
+
+  .section-two_image-block_shape-one {
+    @include author-mobile-background("section-two_image-block_shape-one");
+  }
+
+  .author-dark .section-two_image-block_shape-one {
+    @include author-mobile-background("section-two_image-block_shape-one-dark");
+  }
+
   .author-page_section-one > .coins {
     display: none;
   }

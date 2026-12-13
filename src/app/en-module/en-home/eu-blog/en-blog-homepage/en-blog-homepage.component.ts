@@ -24,6 +24,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class EnBlogHomepageComponent implements OnInit {
   private readonly scrollToTarget = injectTargetScroll();
+  protected readonly covers = this.artickleServ.libraryCovers('en');
   constructor(
     private activateRout: ActivatedRoute,
     private lang: LangService,

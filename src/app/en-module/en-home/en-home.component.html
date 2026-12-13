@@ -272,13 +272,24 @@
     </div>
     <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
       <div class="author-page_main-block_image-block">
-        <img
-          src="/assets/redesignArapovTrade/img/igor-arapov-portrait.png"
-          alt="Igor Arapov"
-          width="612"
-          height="799"
-          fetchpriority="high"
-        />
+        <picture class="author-photo">
+          <source
+            type="image/webp"
+            media="(max-width: 766px)"
+            sizes="(max-width: 375px) calc(100vw - 40px), 335px"
+            srcset="
+                /assets/redesignArapovTrade/img/author-webp/igor-arapov-portrait-335.webp 335w,
+                /assets/redesignArapovTrade/img/author-webp/igor-arapov-portrait-612.webp 612w
+            "
+          />
+          <img
+            src="/assets/redesignArapovTrade/img/igor-arapov-portrait.png"
+            alt="Igor Arapov"
+            width="612"
+            height="799"
+            fetchpriority="high"
+          />
+        </picture>
       </div>
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
@@ -704,13 +715,26 @@
       </div>
     </div>
     <div class="section-two_image-block">
-      <img
-        src="/assets/redesignArapovTrade/img/igor-arapov-laptop.jpg"
-        alt="Igor Arapov working on a laptop"
-        width="1587"
-        height="2247"
-        loading="lazy"
-      />
+      <picture class="author-photo">
+        <source
+          type="image/webp"
+          media="(max-width: 766px)"
+          sizes="(max-width: 569px) calc(100vw - 40px), 529px"
+          srcset="
+              /assets/redesignArapovTrade/img/author-webp/igor-arapov-laptop-529.webp 529w,
+              /assets/redesignArapovTrade/img/author-webp/igor-arapov-laptop-794.webp 794w,
+              /assets/redesignArapovTrade/img/author-webp/igor-arapov-laptop-1058.webp 1058w,
+              /assets/redesignArapovTrade/img/author-webp/igor-arapov-laptop-1587.webp 1587w
+          "
+        />
+        <img
+          src="/assets/redesignArapovTrade/img/igor-arapov-laptop.jpg"
+          alt="Igor Arapov working on a laptop"
+          width="1587"
+          height="2247"
+          loading="lazy"
+        />
+      </picture>
       <div
         class="section-two_image-block_shape-one"
         [ngStyle]="{

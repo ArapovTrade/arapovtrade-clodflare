@@ -23,6 +23,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class RuBlogHomepageComponent implements OnInit {
   private readonly scrollToTarget = injectTargetScroll();
+  protected readonly covers = this.artickleServ.libraryCovers('ru');
 
   constructor(
     private activateRout: ActivatedRoute,
