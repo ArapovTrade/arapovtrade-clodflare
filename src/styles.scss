@@ -4758,21 +4758,6 @@ body:has(.popup-mainBlock) {
   }
 }
 
-// Keep all sections reachable even when the desktop sidebar exceeds the window.
-@media (min-width: 1201px) {
-  .free-courses_main-container_side-bar > .main-container_side-bar_groups {
-    max-height: calc(100vh - 40px);
-    max-height: calc(100dvh - 40px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-gutter: stable;
-    width: auto;
-    margin-inline: -14px;
-    padding: 4px 12px;
-    scroll-padding-block: 12px;
-  }
-}
-
 // Keep the two fixed controls independent so the space between them stays tappable.
 @media (max-width: 1200px) {
   app-root:has(.next-page-block, .open-ecosystem_cards) {

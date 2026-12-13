@@ -415,7 +415,7 @@
               : '1px solid rgba(0, 130, 204, 0.2)'
           "
         >
-          <a [routerLink]="['/en/freestudying', article.linkUkr]">
+          <a [routerLink]="['/en/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
             <img [src]="article.imgEn ?? article.imgUkr" [alt]="article.titleEn" />
             <div class="title-wrapper">
               <span
@@ -727,7 +727,7 @@
                     : '1px solid rgba(0, 130, 204, 0.2)'
                 "
               >
-                <a [routerLink]="['/en/freestudying', article.linkUkr]">
+                <a [routerLink]="['/en/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
                   <img [src]="article.imgEn ?? article.imgUkr" [alt]="article.titleEn" />
                   <div class="title-wrapper">
                     <span
