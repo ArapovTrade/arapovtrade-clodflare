@@ -1,3 +1,4 @@
+import { injectTargetScroll } from '../../../../../servises/target-scroll';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
   Component,
@@ -73,28 +74,7 @@ export class HomeEnBlogSixtySixComponent {
       }
     });
   }
-   scrollToFragment(fragment: string, event?: MouseEvent) {
-    if (event && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
-    if (event) {
-      event.preventDefault();
-      if (this.route.snapshot.fragment !== fragment) {
-        this.router.navigate([], { fragment, queryParamsHandling: 'preserve' });
-        return;
-      }
-    }
-    // requestAnimationFrame надёжнее чем setTimeout
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const element = this.document.getElementById(fragment);
-        if (element) {
-          const offset = 50;
-          const top =
-            element.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 400);
-    });
-  }
+  readonly scrollToFragment = injectTargetScroll(50);
   randomArticleRus: any = [];
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();

@@ -1,19 +1,13 @@
+import { injectTargetScroll } from '../../../../servises/target-scroll';
 import {
-  AfterViewInit,
   ChangeDetectorRef,
-  PLATFORM_ID,
-  Inject,
-  OnDestroy,
   Component,
   OnInit,
-  ViewChild,
-  ElementRef,
-  HostListener,
 } from '@angular/core';
-import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
+import { MatPaginatorIntl } from '@angular/material/paginator';
 import { PageEvent } from '@angular/material/paginator';
 import { ArticlesService } from '../../../../servises/articles.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LangService } from '../../../../servises/lang.service';
 import { Subscription } from 'rxjs';
@@ -21,7 +15,6 @@ declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 import { artickle } from '../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
 @Component({
   providers: [MatPaginatorIntl],
   selector: 'app-ru-blog-homepage',
@@ -29,12 +22,10 @@ import { isPlatformBrowser } from '@angular/common';
   styleUrl: './ru-blog-homepage.component.scss',
 })
 export class RuBlogHomepageComponent implements OnInit {
-  @ViewChild('scrollToTop') scrollToTop!: ElementRef;
-  @ViewChild(MatPaginator) paginatorr!: MatPaginator;
+  private readonly scrollToTarget = injectTargetScroll();
 
   constructor(
     private activateRout: ActivatedRoute,
-    @Inject(PLATFORM_ID) private platformId: Object,
     private lang: LangService,
     private artickleServ: ArticlesService,
     private paginator: MatPaginatorIntl,
@@ -42,7 +33,6 @@ export class RuBlogHomepageComponent implements OnInit {
     private themeService: ThemeservService,
     private router: Router,
     private metadata: LibraryMetadataService,
-    private eRef: ElementRef,
   ) {
   }
 
@@ -87,13 +77,6 @@ export class RuBlogHomepageComponent implements OnInit {
       this.cdr.detectChanges();
     });
 
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined') {
-          window.scrollTo(0, 0);
-        }
-      }
-    });
     this.metadata.show('ru');
     this.lang.setNumber(2);
     this.paginator.itemsPerPageLabel = '';
@@ -107,12 +90,14 @@ export class RuBlogHomepageComponent implements OnInit {
     };
 
     this.rusGroups = this.artickleServ.getRussianGroups();
+    let previousGroup: string | undefined;
     this.activateRout.queryParamMap.subscribe(params => {
       const group = this.artickleServ.localizedGroup(params.get('group'), this.rusGroups);
       this.applyGroup(group);
-      if (group && isPlatformBrowser(this.platformId)) {
-        setTimeout(() => this.moveToTheTop(), 500);
+      if (group !== previousGroup && !this.activateRout.snapshot.fragment) {
+        this.scrollToTarget('scrollToTop');
       }
+      previousGroup = group;
     });
     this.updateArticleCounts();
     this.gerRandom();
@@ -156,7 +141,6 @@ export class RuBlogHomepageComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.filteredArticles = this.artickleServ.russianssArticles();
     this.currentPage = 0;
-    this.paginatorr?.firstPage();
     this.updatePaginatedArticles();
   }
 
@@ -167,13 +151,7 @@ export class RuBlogHomepageComponent implements OnInit {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;
     this.updatePaginatedArticles();
-
-    const topPosition = this.scrollToTop.nativeElement.offsetTop;
-    window.scrollTo({
-      top: topPosition,
-      behavior: 'smooth',
-    });
-    this.moveToTheTop();
+    this.scrollToTarget('scrollToTop');
   }
   updatePaginatedArticles() {
     const startIndex = this.currentPage * this.pageSize;
@@ -185,14 +163,10 @@ export class RuBlogHomepageComponent implements OnInit {
     this.router.navigateByUrl('/ru/studying');
   }
 
-  private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
     this.metadata.clear();
     // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
     if (this.themeSubscription) {
       this.themeSubscription.unsubscribe();
     }
@@ -286,13 +260,6 @@ export class RuBlogHomepageComponent implements OnInit {
       a.titleRus.toLowerCase().includes(this.searchQuery.toLowerCase()),
     );
     this.displayedArticles = filtered.slice(0, this.maxResults);
-  }
-
-  moveToTheTop() {
-    const element = document.getElementById('scrollToTop');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   groupsMenuOpen = false;

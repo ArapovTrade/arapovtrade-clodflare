@@ -6,11 +6,11 @@ import { courseMetadata } from './servises/course-metadata';
 import {
   Component,
   OnInit,
-  DoCheck,
+  ElementRef,
+  ViewChild,
+  NgZone,
   Renderer2,
   RendererFactory2,
-  AfterContentChecked,
-  OnChanges,
   Inject,
   Injector,
   afterNextRender,
@@ -72,8 +72,10 @@ export class AppComponent implements OnInit, OnDestroy {
     private themeServ: ThemeservService,
     private readonly contactDialog: ContactDialogService,
     private readonly injector: Injector,
+    private readonly zone: NgZone,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
+    afterNextRender(() => this.zone.runOutsideAngular(() => this.trackReadingProgress()));
   }
   langFAQ = '';
   changeLanguage(lang: string) {
@@ -140,11 +142,14 @@ export class AppComponent implements OnInit, OnDestroy {
       this.isDark = data;
     });
     this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined' && !this.router.parseUrl(event.urlAfterRedirects).fragment) {
-          window.scrollTo(0, 0);
-        }
-      }
+      if (!(event instanceof NavigationEnd) || typeof window === 'undefined') return;
+      const url = this.router.parseUrl(event.urlAfterRedirects);
+      if (url.fragment) return;
+      // On category changes the catalogue scrolls to the newly rendered results.
+      const path = event.urlAfterRedirects.split(/[?#]/, 1)[0];
+      if (/^\/(?:uk|ru|en)\/freestudying$/.test(path) &&
+          (url.queryParamMap.has('group') || path === this.lastPagePath)) return;
+      window.scrollTo(0, 0);
     });
     this.metaTegServ.addOrganizationSchema();
     this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
@@ -560,6 +565,7 @@ export class AppComponent implements OnInit, OnDestroy {
       });
   }
   ngOnDestroy() {
+    this.stopTracking?.();
     clearTimeout(this.sendingTimeout);
     this.requestId++;
     this.destroy$.next();
@@ -716,45 +722,46 @@ this.renderer.setAttribute(defaultLink, 'href', xDefaultHref);
 this.renderer.appendChild(this.document.head, defaultLink);
   }
 
-  //
+  @ViewChild('backToTop') private backToTop!: ElementRef<HTMLElement>;
+  @ViewChild('progressPath') private progressPath!: ElementRef<SVGCircleElement>;
+  private stopTracking?: () => void;
 
-  scrollPosition: number = 0;
-  circleRadius: number = 25;
-  circumference: number = 2 * Math.PI * this.circleRadius;
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.scrollPosition =
-      window.pageYOffset ||
-      document.documentElement.scrollTop ||
-      document.body.scrollTop ||
-      0;
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercentage = Math.min(
-      100,
-      (this.scrollPosition / Math.max(1, maxScroll)) * 100,
-    );
-    this.updateProgressRing(scrollPercentage);
-    this.toggleButtonVisibility();
+  private trackReadingProgress() {
+    const view = this.document.defaultView;
+    if (!view) return;
+    const button = this.backToTop.nativeElement;
+    const ring = this.progressPath.nativeElement;
+    const length = 2 * Math.PI * ring.r.baseVal.value;
+    ring.style.strokeDasharray = `${length} ${length}`;
+    let frame = 0;
+    let visible = false;
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, view.scrollY);
+      const show = y > 100;
+      if (show) {
+        const distance = Math.max(1, this.document.documentElement.scrollHeight - view.innerHeight);
+        ring.style.strokeDashoffset = String(length * (1 - Math.min(1, y / distance)));
+      }
+      if (show !== visible) {
+        visible = show;
+        button.classList.toggle('visible', show);
+        button.tabIndex = show ? 0 : -1;
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = view.requestAnimationFrame(update);
+    };
+    view.addEventListener('scroll', schedule, { passive: true });
+    view.addEventListener('resize', schedule);
+    update();
+    this.stopTracking = () => {
+      view.removeEventListener('scroll', schedule);
+      view.removeEventListener('resize', schedule);
+      if (frame) view.cancelAnimationFrame(frame);
+    };
   }
 
-  toggleButtonVisibility() {
-    const button = document.querySelector('.scroll-to-top') as HTMLElement;
-    if (this.scrollPosition > 100) {
-      // Показываем кнопку после 100px скролла
-      button.classList.add('visible');
-    } else {
-      button.classList.remove('visible');
-    }
-  }
-
-  updateProgressRing(percentage: number) {
-    const path = document.querySelector('.progress-ring__path') as SVGElement;
-    const dashOffset =
-      this.circumference - (percentage / 100) * this.circumference;
-    path.style.strokeDasharray = `${this.circumference} ${this.circumference}`;
-    path.style.strokeDashoffset = dashOffset.toString();
-  }
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

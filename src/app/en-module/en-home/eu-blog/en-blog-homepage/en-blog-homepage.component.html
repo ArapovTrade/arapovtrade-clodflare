@@ -241,8 +241,8 @@
     class="author-page_main-block_bg"
     [ngStyle]="{
       background: isDark
-        ? 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg.png)  no-repeat center'
-        : 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light.png) no-repeat center',
+        ? 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg.webp)  no-repeat center'
+        : 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light.webp) no-repeat center',
     }"
   ></div>
   <div
@@ -515,7 +515,7 @@
             [checked]="grr.includes(group)"
             [value]="group"
             (change)="
-              onGroupChange($event); toggleGroupsMenu($event); moveToTheTop()
+              onGroupChange($event); toggleGroupsMenu($event)
             "
             [class.checked-class]="checkedGroup.includes(group)"
           />
@@ -529,7 +529,7 @@
   </div>
 </div>
 
-<div class="separator" id="scrollToTop" #scrollToTop>
+<div class="separator" id="scrollToTop">
   <!-- <div class="line"></div> -->
 </div>
 
@@ -634,7 +634,7 @@
 
     <!-- [pageSizeOptions]="[6, 10, 20, 50]" -->
     <mat-paginator
-      #paginator
+      [pageIndex]="currentPage"
       [pageSize]="pageSize"
       [length]="filteredArticles.length"
       aria-label="Select page"
@@ -797,7 +797,7 @@
                 [class.checked-class]="checkedGroup.includes(group)"
               />
               <div class="group-name-with-count">
-                <span (click)="moveToTheTop()">{{ group }} </span>
+                <span>{{ group }} </span>
                 <span class="article-count">
                   {{ articleCounts[group] || 0 }}
                 </span>

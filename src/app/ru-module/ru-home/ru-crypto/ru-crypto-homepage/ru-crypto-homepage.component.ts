@@ -1,3 +1,4 @@
+import { injectTargetScroll } from '../../../../servises/target-scroll';
 import {
   Component,
   OnInit,
@@ -194,20 +195,7 @@ export class RuCryptoHomepageComponent
     });
   }
 
-  scrollToFragment(fragment: string) {
-    // requestAnimationFrame надёжнее чем setTimeout
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const element = this.document.getElementById(fragment);
-        if (element) {
-          const offset = 50;
-          const top =
-            element.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 400);
-    });
-  }
+  readonly scrollToFragment = injectTargetScroll(50);
   toggleTheme() {
     this.isDark = !this.isDark;
     this.themeService.setTheme(this.isDark);

@@ -818,7 +818,7 @@
     </button>
   </div>
   <div class="scroll-to-top" role="button" [attr.aria-label]="topLabels[checkLang]"
-    [attr.tabindex]="scrollPosition > 100 ? 0 : -1" (click)="scrollToTop()"
+    #backToTop tabindex="-1" (click)="scrollToTop()"
     (keydown.enter)="scrollToTop()" (keydown.space)="$event.preventDefault(); scrollToTop()">
   <svg class="progress-ring" width="60" height="60">
     <circle
@@ -830,7 +830,7 @@
       stroke-width="5"
     />
     <circle
-      class="progress-ring__path"
+      #progressPath class="progress-ring__path"
       [attr.stroke]="isDark ? '#d5b900' : '#005DB8'"
       cx="30"
       cy="30"

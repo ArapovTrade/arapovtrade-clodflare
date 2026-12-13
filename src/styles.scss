@@ -23,49 +23,34 @@ $projectArapov-theme: mat.define-theme(
 }
 
 
-@font-face {
-  font-family: 'Lato';
-  // src: url('assets/fonts/lato-regular.ttf') format('truetype');
-  src:url(/assets/fonts/Lato/Lato-Regular.woff2) format('woff2');
-  font-weight: 400; /* Regular */
-  font-style: normal;
+// Keep the full face available for characters outside the smaller UI font.
+// The more specific, last declared face is preferred for the site's languages.
+@mixin lato-face($file, $weight, $style: normal) {
+  @font-face {
+    font-family: 'Lato';
+    src: url('/assets/fonts/Lato/Lato-#{$file}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: $style;
     font-display: swap;
+  }
+  @font-face {
+    font-family: 'Lato';
+    src: url('/assets/fonts/Lato/ArapovUI-#{$file}.woff2') format('woff2');
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    unicode-range: U+0020-00FF, U+0100-017F, U+02BC, U+0300-0308, U+0327, U+0391-03C9,
+      U+0400-045F, U+0490-0491, U+2000-206F, U+2080-2089, U+20A0-20CF, U+2116, U+2122,
+      U+2190-2199, U+2212, U+221A, U+221E, U+2248, U+2260, U+2264-2265;
+  }
 }
 
-@font-face {
-  font-family: 'Lato';
-  // src: url('assets/fonts/lato-bold.ttf') format('truetype');
-  src:url(/assets/fonts/Lato/Lato-SemiBold.woff2) format('woff2');
-  font-weight: 700; /* Bold */
-  font-style: normal;
-    font-display: swap;
-}
- 
-@font-face {
-  font-family: 'Lato';
-   
-  src:url(/assets/fonts/Lato/Lato-LightItalic.woff2) format('woff2');
-  font-weight: 400;  
-  font-style: italic;
-    font-display: swap;
-}
-@font-face {
-  font-family: 'Lato';
-   
-  src:url(/assets/fonts/Lato/Lato-Light.woff2) format('woff2');
-  font-weight: 300;  
-  font-style: normal;
-    font-display: swap;
-}
+@include lato-face('Regular', 400);
+@include lato-face('SemiBold', 700);
+@include lato-face('LightItalic', 400, italic);
+@include lato-face('Light', 300);
+@include lato-face('SemiBoldItalic', 500, italic);
 
-@font-face {
-  font-family: 'Lato';
-   
-  src:url(/assets/fonts/Lato/Lato-SemiBoldItalic.woff2) format('woff2');
-  font-weight: 500;  
-  font-style: italic;
-    font-display: swap;
-}
  .main-container, .main-container   {
   max-width: 1580px;
  }

@@ -1,26 +1,30 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RuHomeComponent } from './ru-home/ru-home.component';
-import { Routes } from '@angular/router';
-import { RouterModule } from '@angular/router';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DisclaimerComponent } from './ru-home/doc/disclaimer/disclaimer.component';
-import { PrivacyPolicyRuComponent } from './ru-home/doc/privacy-policy-ru/privacy-policy-ru.component';
+import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
     path: '',
-
-    component: RuHomeComponent,
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./ru-home/ru-home.module').then(
+        (m) => m.RuHomeModule,
+      ),
   },
- 
   {
     path: 'disclaimer',
-    component: DisclaimerComponent,
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./ru-home/doc/disclaimer/disclaimer.module').then(
+        (m) => m.RuDisclaimerModule,
+      ),
   },
   {
     path: 'privacy-policy',
-    component: PrivacyPolicyRuComponent,
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./ru-home/doc/privacy-policy-ru/privacy-policy-ru.module').then(
+        (m) => m.RuPrivacyPolicyModule,
+      ),
   },
   {
     path: 'studying',
@@ -29,7 +33,6 @@ const routes: Routes = [
         (m) => m.RuStudyingModule,
       ),
   },
-
   {
     path: 'freestudying',
     loadChildren: () =>
@@ -50,16 +53,6 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [
-    RuHomeComponent,
-    DisclaimerComponent,
-    PrivacyPolicyRuComponent,
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule.forChild(routes),
-  ],
+  imports: [RouterModule.forChild(routes)],
 })
 export class RuModuleModule {}

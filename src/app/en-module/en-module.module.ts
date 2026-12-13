@@ -1,27 +1,31 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { EnHomeComponent } from './en-home/en-home.component';
-import { Routes } from '@angular/router';
-import { RouterModule } from '@angular/router';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DisclaimerenComponent } from './en-home/doc/disclaimeren/disclaimeren.component';
-import { PrivacyPolicyUkComponent } from './en-home/doc/privacy-policy-uk/privacy-policy-uk.component';
+import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
     path: '',
-    component: EnHomeComponent,
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./en-home/en-home.module').then(
+        (m) => m.EnHomeModule,
+      ),
   },
-   
-     
   {
     path: 'disclaimer',
-    component: DisclaimerenComponent,
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./en-home/doc/disclaimeren/disclaimeren.module').then(
+        (m) => m.EnDisclaimerModule,
+      ),
   },
   {
-      path: 'privacy-policy',
-      component: PrivacyPolicyUkComponent,
-    },
+    path: 'privacy-policy',
+    pathMatch: 'full',
+    loadChildren: () =>
+      import('./en-home/doc/privacy-policy-uk/privacy-policy-uk.module').then(
+        (m) => m.EnPrivacyPolicyModule,
+      ),
+  },
   {
     path: 'studying',
     loadChildren: () =>
@@ -29,32 +33,24 @@ const routes: Routes = [
         (m) => m.EnStudyingModule
       ),
   },
-   {
+  {
     path: 'books',
     loadChildren: () =>
       import('./en-home/en-book/en-book.module').then((m) => m.EnBookModule),
   },
-   
   {
     path: 'freestudying',
     loadChildren: () =>
       import('./en-home/eu-blog/eu-blog.module').then((m) => m.EuBlogModule),
   },
-    {
+  {
     path: 'main',
     loadChildren: () =>
       import('./en-home/en-crypto/en-crypto.module').then((m) => m.EnCryptoModule),
   },
-  // },
 ];
 
 @NgModule({
-  declarations: [EnHomeComponent, DisclaimerenComponent, PrivacyPolicyUkComponent],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterModule.forChild(routes),
-  ],
+  imports: [RouterModule.forChild(routes)],
 })
 export class EnModuleModule {}

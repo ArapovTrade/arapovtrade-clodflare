@@ -1,3 +1,4 @@
+import { injectTargetScroll } from '../../../../servises/target-scroll';
 import { translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
@@ -149,20 +150,7 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     });
   }
-  scrollToFragment(fragment: string) {
-    // requestAnimationFrame надёжнее чем setTimeout
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        const element = this.document.getElementById(fragment);
-        if (element) {
-          const offset = 80;
-          const top =
-            element.getBoundingClientRect().top + window.pageYOffset - offset;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 400);
-    });
-  }
+  readonly scrollToFragment = injectTargetScroll(80);
 
    
   getLang() {
