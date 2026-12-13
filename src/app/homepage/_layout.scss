@@ -104,7 +104,18 @@
   }
 }
 
+.brand-underline {
+  text-decoration: underline #fcda35 0.27em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: -0.05em;
+}
+
 .chart-intro {
+  // Keep the image in the flex layout. Cover needs 1.313 times its mobile box width.
+  .chart-photo-sources {
+    display: contents;
+  }
+
   .hero-photo {
     display: block;
     position: relative;
@@ -164,10 +175,6 @@
     .flex-row-f,
     .text-block_one-block {
       display: contents;
-    }
-
-    .rectangle {
-      top: 50px;
     }
 
     .hero-photo {

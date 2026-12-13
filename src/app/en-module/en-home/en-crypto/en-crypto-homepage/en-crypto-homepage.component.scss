@@ -797,15 +797,6 @@ width: 90px;
 .shadow-light {
   box-shadow: 0 0 15px #0088ff;
 }
-.rectangle {
-position: absolute;
-    width: 283px;
-    height: 16px;
-    top: 60px;
-    left: 184px;
-    background: #fcda35;
-    z-index: 240;
-}
 .zagolovok {
   width: 678px;
   font-family: Advent Pro;
@@ -3000,13 +2991,6 @@ margin-top: 30px;
   .bezkoshtovniy-kurs {
     font-size: 26px;
   }
-  .rectangle {
-            width: 187px;
-        height: 10px;
-        left: 120px;
-        top: 42px;
-    
-  }
   .zagolovok {
     line-height: 50px;
     width: 424px;
@@ -3883,17 +3867,11 @@ margin-top: 30px;
     font-size: 20px;
   }
 
-  .rectangle {
-            width: 138px;
-        height: 9px;
-        top: 30px;
-        left: 89px;
-  }
-
   .zagolovok {
     font-size: 35px;
     width: 100%;
-    height: 95px;
+    height: auto;
+    min-height: 95px;
     margin:   0;
   }
 

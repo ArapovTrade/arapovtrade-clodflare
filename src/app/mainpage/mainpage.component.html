@@ -1859,13 +1859,12 @@
             <div class="flex-row-f">
               <div class="coins"></div>
               <div class="text-block_one-block">
-                <div class="rectangle"></div>
                 <h1 class="zagolovok" id="what-is-arapov-trade">
                   <span
                     class="navchannya-treidzingu-z-nulya"
                     [ngStyle]="{ color: isDark ? '#ffffff' : '#03314B' }"
                   >
-                    Що таке ArapovTrade </span
+                    Що таке <span class="brand-underline">ArapovTrade</span>&ngsp;</span
                   ><br /><span
                     class="posibnik-dlya-pochatkivtsiv"
                     [ngClass]="{
@@ -2141,16 +2140,29 @@
             </div>
 
             <div *ngIf="isDark" class="image shadow-dark"></div>
-            <img
-              *ngIf="!isDark"
-              class="hero-photo"
-              src="assets/redesignArapovTrade/img/igor-arapov-chart.jpg"
-              width="2100"
-              height="1397"
-              loading="lazy"
-              decoding="async"
-              alt="Ігор Арапов показує рух ціни на графіку"
-            />
+            <picture [hidden]="isDark" class="chart-photo-sources">
+              <source
+                media="(max-width: 766px)"
+                type="image/webp"
+                sizes="(max-width: 490px) calc((100vw - 40px) * 1.313), 591px"
+                srcset="
+                  assets/redesignArapovTrade/img/igor-arapov-chart-640.webp 640w,
+                  assets/redesignArapovTrade/img/igor-arapov-chart-864.webp 864w,
+                  assets/redesignArapovTrade/img/igor-arapov-chart-1080.webp 1080w,
+                  assets/redesignArapovTrade/img/igor-arapov-chart-1440.webp 1440w,
+                  assets/redesignArapovTrade/img/igor-arapov-chart-1800.webp 1800w
+                "
+              />
+              <img
+                class="hero-photo"
+                src="assets/redesignArapovTrade/img/igor-arapov-chart.jpg"
+                width="2100"
+                height="1397"
+                loading="lazy"
+                decoding="async"
+                alt="Ігор Арапов показує рух ціни на графіку"
+              />
+            </picture>
           </div>
         </div>
       </div>
