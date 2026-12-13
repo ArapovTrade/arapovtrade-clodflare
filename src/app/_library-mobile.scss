@@ -1,4 +1,10 @@
 @mixin layout {
+  // The header offsets vary by layer. All layers end at the same section edge.
+  .author-page_section-one > :is(.author-page_main-block_bg, .author-page_main-block_bg-image, .image_table_block, .mask_archive_main) {
+    bottom: 0;
+    pointer-events: none;
+  }
+
   @media (max-width: 766px) {
     .up-block {
       padding-top: 24px;

@@ -81,6 +81,29 @@
   );
 }
 
+@media (max-width: 1200px) {
+  // Only the desktop layout uses a full-width shadow behind both columns.
+  .what-is-arapov-trade > .intro-decoration--mask {
+    display: none;
+  }
+
+  // Follow the portrait itself, including the glow outside its rounded corners.
+  .what-is-arapov-trade .image.shadow-dark::before {
+    content: "";
+    position: absolute;
+    inset: auto -20px -20px;
+    height: 120px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgb(20 21 0 / 0), #141500 80%);
+  }
+}
+
+@media (max-width: 766px) {
+  .what-is-arapov-trade .image.shadow-dark {
+    position: relative;
+  }
+}
+
 .chart-intro {
   .hero-photo {
     display: block;
@@ -99,6 +122,10 @@
   }
 
   @media (min-width: 1201px) {
+    .coins {
+      left: max(-60px, (1150px - 100vw) / 2);
+    }
+
     &.flex-row-e {
       width: clamp(1150px, 81.26%, 1240px);
     }
@@ -252,6 +279,10 @@
 
 // The desktop decoration sits beyond the right edge on tablets.
 @media (min-width: 767px) and (max-width: 1200px) {
+  .open-ecosystem .bitcoin-widget {
+    left: min(904px, calc(100% - 256px));
+  }
+
   .forex-widget {
     display: none;
   }

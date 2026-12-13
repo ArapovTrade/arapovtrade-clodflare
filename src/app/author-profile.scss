@@ -262,6 +262,14 @@
 }
 
 @media (max-width: 766px) {
+  .author-page_section-one > .coins {
+    display: none;
+  }
+
+  .author-page_main-block_bg-image {
+    mask-image: linear-gradient(#000 calc(100% - 120px), transparent);
+  }
+
   .author-page_main-block_image-block img {
     max-width: 335px;
   }

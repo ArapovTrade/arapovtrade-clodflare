@@ -387,8 +387,8 @@ font-size: 20px;
     margin: 40px auto 70px;
 }
   .coins {
-   top: 88%;
-    left: 80.4%;
+    top: 88%;
+    left: min(80.4%, calc(100% - 75px));
   }
   .author-page_main-block_bg{
         background-size: contain !important;
@@ -404,6 +404,7 @@ font-size: 20px;
   .author-page_main-block_bg-image{
     width: 1871px;
     height: 858px;
+    mask-image: linear-gradient(#000 calc(100% - 120px), transparent);
   }
    
   .header-new_block {
