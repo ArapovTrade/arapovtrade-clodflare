@@ -5,7 +5,7 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../../../../servises/lang.service';
 import { Subscription } from 'rxjs';
@@ -174,21 +174,10 @@ this.meta.updateTag({
       this.cdr.detectChanges();
     });
 
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined') {
-          window.scrollTo(0, 0);
-        }
-      }
-    });
   }
-  private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
     if (this.themeSubscription) {
       this.themeSubscription.unsubscribe();
     }

@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { ThemeservService } from '../../servises/themeserv.service';
 import { Meta, Title } from '@angular/platform-browser';
-import { NavigationEnd, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
 import { FormControl, Validators } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
@@ -222,13 +222,6 @@ this.meta.updateTag({
       this.cdr.detectChanges();
     });
 
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined') {
-          window.scrollTo(0, 0);
-        }
-      }
-    });
   }
 
   scrollToRegistration() {
@@ -242,13 +235,9 @@ this.meta.updateTag({
     this.router.navigateByUrl('/en/studying');
   }
 
-  private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
     if (this.themeSubscription) {
       this.themeSubscription.unsubscribe();
     }

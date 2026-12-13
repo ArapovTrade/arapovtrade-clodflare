@@ -8,7 +8,7 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router } from '@angular/router';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
@@ -58,13 +58,6 @@ export class OsnovyTreydingaComponent
       this.cdr.detectChanges();
     });
 
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        if (typeof window !== 'undefined') {
-          window.scrollTo(0, 0);
-        }
-      }
-    });
   }
   toggleTheme() {
     this.isDark = !this.isDark;
@@ -88,11 +81,9 @@ export class OsnovyTreydingaComponent
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
     // Отписка от подписок
-    this.routerSubscription?.unsubscribe();
     this.themeSubscription?.unsubscribe();
   }
   hovered: string | null = null;

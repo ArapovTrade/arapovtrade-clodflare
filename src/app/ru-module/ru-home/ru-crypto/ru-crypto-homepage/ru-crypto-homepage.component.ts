@@ -11,7 +11,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 
 import { Meta, Title } from '@angular/platform-browser';
-import { Router, NavigationEnd } from '@angular/router';
+import { Router } from '@angular/router';
 import { ThemeservService } from '../../../../servises/themeserv.service';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { Subscription } from 'rxjs';
@@ -171,22 +171,6 @@ export class RuCryptoHomepageComponent
       this.cdr.detectChanges();
     });
 
-    this.routerSubscription = this.router.events.subscribe((event) => {
-      if (event instanceof NavigationEnd) {
-        // if (typeof window !== 'undefined') {
-        //   window.scrollTo(0, 0);
-        // }
-        if (typeof window !== 'undefined') {
-          // Не скроллим наверх, если в URL есть фрагмент (якорь) —
-          // в этом случае скроллом займётся scrollToFragment
-          const urlTree = this.router.parseUrl(event.urlAfterRedirects);
-
-          if (!urlTree.fragment) {
-            window.scrollTo(0, 0);
-          }
-        }
-      }
-    });
 
     this.route.fragment.subscribe((fragment) => {
       if (fragment) {
@@ -233,13 +217,9 @@ export class RuCryptoHomepageComponent
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private routerSubscription!: Subscription;
   private themeSubscription!: Subscription;
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
     if (this.themeSubscription) {
       this.themeSubscription.unsubscribe();
     }

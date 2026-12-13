@@ -155,6 +155,12 @@ export class AppComponent implements OnInit, OnDestroy {
       }
       if (!(event instanceof NavigationEnd)) return;
       const url = this.router.parseUrl(event.urlAfterRedirects);
+      // The reader may have scrolled the server-rendered page before initial navigation completes.
+      if (event.id === 1) {
+        afterNextRender(() => this.document.dispatchEvent(new Event('arapov:ready')),
+          { injector: this.injector });
+        return;
+      }
       if (url.fragment) return;
       // On category changes the catalogue scrolls to the newly rendered results.
       const path = event.urlAfterRedirects.split(/[?#]/, 1)[0];

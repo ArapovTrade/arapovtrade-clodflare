@@ -43,6 +43,29 @@ describe('Page navigation', () => {
     TestBed.configureTestingModule({ declarations: [AppComponent], imports: [ReactiveFormsModule] });
   });
 
+  it('preserves early scrolling until the page is ready, then scrolls on a new route', async () => {
+    TestBed.overrideTemplate(AppComponent, '');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'uk', children: [] }, { path: 'uk/books', children: [] }]);
+    const scroll = spyOn(window, 'scrollTo');
+    const ready = jasmine.createSpy('ready');
+    document.addEventListener('arapov:ready', ready);
+    try {
+      await router.navigateByUrl('/uk');
+      fixture.detectChanges();
+      expect(scroll).not.toHaveBeenCalled();
+      expect(ready).toHaveBeenCalledTimes(1);
+      await router.navigateByUrl('/uk/books');
+      fixture.detectChanges();
+      expect(scroll).toHaveBeenCalledOnceWith(0, 0);
+      expect(ready).toHaveBeenCalledTimes(1);
+    } finally {
+      document.removeEventListener('arapov:ready', ready);
+    }
+  });
+
   it('shows the first results when a footer link points at the current catalogue', async () => {
     TestBed.overrideTemplate(AppComponent, '<div id="scrollToTop"></div>');
     const fixture = TestBed.createComponent(AppComponent);
