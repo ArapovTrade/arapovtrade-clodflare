@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { PreloadingStrategy, RouterModule, Routes } from '@angular/router';
+import { LanguagePreload } from './servises/language-preload';
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
@@ -31,6 +32,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
+  providers: [{ provide: PreloadingStrategy, useExisting: LanguagePreload }],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

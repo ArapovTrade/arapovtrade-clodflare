@@ -2996,6 +2996,15 @@ border-radius: 0px !important;
 .dropdown li {
       padding: 6px 12px;
 }
+// Make the entire language row clickable without moving its text or focus ring.
+.lang-switcher .dropdown li {
+  position: relative;
+}
+.lang-switcher .dropdown li > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 .drop-dark {
    
   cursor: pointer;

@@ -39,12 +39,15 @@ describe('Contact dialog', () => {
 });
 
 describe('Page navigation', () => {
+  // The root component binds its reading progress controls after the first render.
+  const progress = '<div #backToTop><svg><circle #progressPath r="25"></circle></svg></div>';
+
   beforeEach(() => {
     TestBed.configureTestingModule({ declarations: [AppComponent], imports: [ReactiveFormsModule] });
   });
 
   it('preserves early scrolling until the page is ready, then scrolls on a new route', async () => {
-    TestBed.overrideTemplate(AppComponent, '');
+    TestBed.overrideTemplate(AppComponent, progress);
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const router = TestBed.inject(Router);
@@ -67,7 +70,7 @@ describe('Page navigation', () => {
   });
 
   it('shows the first results when a footer link points at the current catalogue', async () => {
-    TestBed.overrideTemplate(AppComponent, '<div id="scrollToTop"></div>');
+    TestBed.overrideTemplate(AppComponent, '<div id="scrollToTop"></div>' + progress);
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const router = TestBed.inject(Router);
@@ -82,7 +85,7 @@ describe('Page navigation', () => {
 
   it('keeps Tab and Shift+Tab within the open contact dialog', () => {
     TestBed.overrideTemplate(AppComponent,
-      '<div class="popup-mainBlock"><button>Close</button><input><a href="/help">Help</a></div>');
+      '<div class="popup-mainBlock"><button>Close</button><input><a href="/help">Help</a></div>' + progress);
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const first = fixture.nativeElement.querySelector('button');

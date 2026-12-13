@@ -1,3 +1,4 @@
+import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
 import { aboutMetadata } from './servises/about-metadata';
@@ -616,6 +617,22 @@ export class AppComponent implements OnInit, OnDestroy {
     }, { injector: this.injector });
   }
 
+  @HostListener('click', ['$event.target'])
+  prepareLanguages(target: EventTarget | null): void {
+    if (!(target instanceof Element)) return;
+    const switcher = target.closest('.lang-btn')?.closest('.lang-switcher');
+    if (!switcher) return;
+    afterNextRender(() => {
+      const links = switcher.querySelectorAll<HTMLAnchorElement>('.dropdown a[href]');
+      const paths = Array.from(links, link => link.pathname);
+      if (!paths.length || navigator.onLine === false) return;
+      const connection = (navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }).connection;
+      this.zone.runOutsideAngular(() => this.injector.get(LanguagePreload).prepare(paths, connection));
+    }, { injector: this.injector });
+  }
+
   @HostListener('document:keydown.escape')
   closeOverlayOnEscape() {
     if (this.flag) return this.close();
@@ -771,8 +788,8 @@ this.renderer.setAttribute(defaultLink, 'href', xDefaultHref);
 this.renderer.appendChild(this.document.head, defaultLink);
   }
 
-  @ViewChild('backToTop') private backToTop!: ElementRef<HTMLElement>;
-  @ViewChild('progressPath') private progressPath!: ElementRef<SVGCircleElement>;
+  @ViewChild('backToTop', { static: true }) private backToTop!: ElementRef<HTMLElement>;
+  @ViewChild('progressPath', { static: true }) private progressPath!: ElementRef<SVGCircleElement>;
   private stopTracking?: () => void;
 
   private trackReadingProgress() {
