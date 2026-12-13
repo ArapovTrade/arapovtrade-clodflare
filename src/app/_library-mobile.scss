@@ -8,6 +8,16 @@
   @media (min-width: 1201px) {
     .main-container_side-bar_groups {
       top: var(--sidebar-top, 20px);
+
+      // Keyboard focus moves to the smaller checkbox. Keep the whole label visible.
+      input[type='checkbox'] {
+        scroll-margin-block: 16px;
+
+        &:focus-visible + .group-name-with-count {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+      }
     }
   }
 
