@@ -62,7 +62,7 @@ export class HomeRuBlogFourtyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Теория волн Эллиотта: импульсы и коррекции, структура из пяти и трёх волн, принципы разметки и ограничения метода в реальной торговле.',
+        'Как разметить пять волн импульса и проверить их по трём правилам Эллиотта. Пример расчёта длины волн и разбор сложных коррекций.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

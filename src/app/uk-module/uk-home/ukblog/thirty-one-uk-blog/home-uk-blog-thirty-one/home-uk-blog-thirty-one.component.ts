@@ -63,7 +63,7 @@ export class HomeUkBlogThirtyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке ринок Forex, хто його учасники, як влаштовані валютні пари та торгові сесії і з чого почати торгівлю валютою.',
+        'Як читати котирування EUR/USD, що таке піпс і лот на Форекс та як врахувати спред, комісію і перенесення позиції.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

@@ -54,12 +54,12 @@ export class HomeEnBlogFourtySixComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle('Moving Averages: Types and How to Use Them');
+    this.titleService.setTitle('Moving Averages Explained with SMA and EMA Examples');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Moving averages: SMA and EMA, choosing the period, crossovers and use as dynamic support. How to apply them and where they lag.',
+        'Calculate a simple moving average (SMA) and an exponential moving average (EMA) from the same closing prices. See why one reacts faster to a new close.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-27' });

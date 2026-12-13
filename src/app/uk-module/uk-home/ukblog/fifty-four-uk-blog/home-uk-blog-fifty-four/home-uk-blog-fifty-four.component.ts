@@ -55,12 +55,12 @@ export class HomeUkBlogFiftyFourComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Графічні патерни: бичачі та ведмежі формації');
+    this.titleService.setTitle('Графічні патерни розвороту та продовження тренду');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Графічні патерни технічного аналізу: трикутники, прапори, голова і плечі, подвійна вершина. Як їх знаходити і торгувати пробої.',
+        'Як знайти лінію шиї у фігурі «Голова та плечі», розпізнати подвійну вершину й трикутник. Чим ранній вхід за патерном 1-2-3 відрізняється від входу після пробою.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

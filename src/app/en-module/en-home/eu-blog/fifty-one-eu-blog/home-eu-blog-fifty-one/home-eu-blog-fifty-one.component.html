@@ -12,7 +12,7 @@
 <!-- English educational illustration: atr-range-purpose-en.webp -->
 
 
-<h2 id="topic-01" style="margin:36px 0 16px">What does ATR measure?</h2>
+<h2 id="topic-01" style="margin:36px 0 16px">How does ATR measure volatility?</h2>
 <p>Volatility means how much price varies. ATR measures it through true ranges of bars, the individual periods on a price chart. J. Welles Wilder introduced the indicator in his 1978 book <a class="linkrefinto" href="https://archive.org/details/newconceptsintec00wild" target="_blank" rel="noopener noreferrer">New Concepts in Technical Trading Systems</a>. Its calculation includes distances from the previous closing price as well as the current high and low.</p>
 <p>ATR uses the same units as the quoted price. On a share priced in US dollars, an ATR of 3 represents a calculated range of about 3 dollars. It does not mean 3%, or a 3-dollar loss for your entire position. The money result also depends on how many shares you hold.</p>
 <p>The chart period matters. ATR on an hourly chart averages hourly true ranges; on a daily chart it averages daily ones. ATR(14) means a smoothing length of 14 bars, not necessarily 14 days. Keep that interval visible when using the number in an exit rule.</p>
@@ -37,7 +37,7 @@
 <img loading="lazy" src="/assets/img/content/atr-wilder-example-en.webp" width="1240" height="698" alt="The daily example gives a true range of $5 and updates Wilder’s 14-bar ATR from $3 to approximately $3.14." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto">
 
 <p>A single true range of 5 has not made the average equal 5. Keep precision inside the formula and round for display at the end. A shorter history or different initialization can produce a small difference from the platform even when the update formula is correct.</p>
-<h2 id="topic-04" style="margin:36px 0 16px">Choosing a length and comparing values</h2>
+<h2 id="topic-04" style="margin:36px 0 16px">ATR settings and relative volatility</h2>
 <p>Fourteen is a common starting length, not a required setting for every trade. With the same smoothing method, a shorter length responds more quickly to new ranges, while a longer one changes more slowly. Choose and test the setting before judging a trade, rather than selecting whichever line looks best after its outcome is known.</p>
 <p>Compare a high or low ATR with the same instrument's recent values under the same settings. A dollar reading from an expensive share and a much smaller reading from a cheap share do not by themselves establish which is relatively more volatile. Different sessions and chart intervals also change the comparison.</p>
 <p>ATR percent, also called ATRP, expresses the range relative to price: ATR% = ATR / closing price × 100. Using the same example, 3.142857 / 104 × 100 is about 3.02%. This changes the units from dollars to a percentage of the close. Keep the timeframe, length and smoothing method consistent when comparing instruments.</p>

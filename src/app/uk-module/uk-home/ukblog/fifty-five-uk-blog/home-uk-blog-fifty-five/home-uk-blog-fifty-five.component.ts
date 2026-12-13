@@ -56,7 +56,7 @@ export class HomeUkBlogFiftyFiveComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Свічкові патерни: гайд для трейдерів | ArapovTrade',
+      'Японські свічки та свічкові патерни | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

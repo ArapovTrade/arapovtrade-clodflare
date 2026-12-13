@@ -53,12 +53,12 @@ export class HomeEnBlogFourComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Smart Money: what SMC means and how to use it');
+    this.titleService.setTitle('Smart Money Concepts (SMC) and ICT in Trading');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Understand Smart Money, liquidity, false breakouts and common SMC labels. Learn how price reactions and volume help test a scenario without identifying hidden bank orders.',
+        'See how SMC and ICT describe liquidity, order blocks and fair value gaps. Learn how I use price and volume to check what happens at a level.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

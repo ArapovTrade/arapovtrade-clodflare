@@ -62,7 +62,7 @@ export class HomeUkBlogFiveComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Монета XRP, мережа XRPL і компанія Ripple: використання, випуск, escrow, графік, новини та мітка переказу. Як перевіряти фактичні умови.',
+        'Чим відрізняються монета XRP, мережа XRPL і компанія Ripple. Як працює блокування монет і коли для переказу потрібна мітка Destination Tag.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

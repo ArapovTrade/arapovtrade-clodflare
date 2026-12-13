@@ -56,7 +56,7 @@ export class HomeUkBlogFiftyThreeComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Як читати торгові графіки (гайд для початківців) | ArapovTrade',
+      'Як читати графік ціни, свічки та рівні | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

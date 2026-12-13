@@ -59,7 +59,7 @@ export class HomeEnBlogFourtyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Elliott Wave theory: impulses and corrections, the five- and three-wave structure, labeling principles and the method’s limits in real trading.',
+        'Apply the three Elliott wave rules to a five-wave impulse, check a sample wave count and see why some corrections are more complex than three simple waves.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

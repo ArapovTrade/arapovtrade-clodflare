@@ -58,7 +58,7 @@ export class HomeEuBlogThirtyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What an exchange is, its types and functions, how trading is organized and how the exchange market differs from OTC. A guide for beginners.',
+        'Follow an order from your broker to the exchange. See how buy and sell orders match, why fills can occur at different prices and how settlement works.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

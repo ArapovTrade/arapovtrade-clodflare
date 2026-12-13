@@ -70,7 +70,7 @@ export class HomeUkBlogEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як назвати ринок Bitcoin, перевірити рівні й обсяг BTC та записати план угоди. Одиниці ціни, допустима втрата й умови виконання.',
+        'Як вибрати ринок BTC, позначити рівні на графіку й перевірити обсяг торгів. Приклад розрахунку можливої втрати під час купівлі біткоїна на споті.',
     });
 
     this.gerRandom();

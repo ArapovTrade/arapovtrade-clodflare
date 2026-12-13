@@ -56,13 +56,13 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Що таке ATR (середній справжній діапазон) | ArapovTrade',
+      'Індикатор ATR, волатильність і стоп-лос | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке індикатор ATR (Average True Range), як він вимірює волатильність і як використати його для розрахунку стопів та розміру позиції.',
+        'Як розрахувати ATR, врахувати розрив між свічками й порівняти відстань до стоп-лосу з недавнім розмахом ціни. Чому ATR не показує напрямку руху.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

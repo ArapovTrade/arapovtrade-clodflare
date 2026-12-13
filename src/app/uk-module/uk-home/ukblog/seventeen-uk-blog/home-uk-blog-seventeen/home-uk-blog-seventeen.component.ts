@@ -62,7 +62,7 @@ export class HomeUkBlogSeventeenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як запускають мемкоїни та працює бондинг-крива. Різниця між екранною оцінкою й продажем, ліквідність, повноваження випуску та ризик повної втрати.',
+        'Як запускають мемкоїни, що впливає на їхню ліквідність і чому сума продажу може бути меншою за оцінку на екрані. Приклад із 1 000 токенів.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 

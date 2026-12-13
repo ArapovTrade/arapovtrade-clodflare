@@ -57,13 +57,13 @@ export class HomeRuBlogFourteenComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Риски в криптовалюте: как защититься | ArapovTrade',
+      'Как распознать мошенничество с криптовалютой | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Главные риски криптовалют и популярные схемы скама: фейковые ICO, пирамиды, фишинг и дрейн-кошельки. Как распознать обман и защитить средства.',
+        'Как отличить рыночный риск от скама в криптовалюте, распознать фишинг и поддельную биржу. Что проверить, если за вывод средств требуют доплату.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

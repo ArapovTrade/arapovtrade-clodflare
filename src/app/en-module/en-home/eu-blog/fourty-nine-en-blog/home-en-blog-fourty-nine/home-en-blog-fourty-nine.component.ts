@@ -54,7 +54,7 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'What Is a Fibonacci Retracement? | ArapovTrade',
+      'How to Draw Fibonacci Retracement Levels | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

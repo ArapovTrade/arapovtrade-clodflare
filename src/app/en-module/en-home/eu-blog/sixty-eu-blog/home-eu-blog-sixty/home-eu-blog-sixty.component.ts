@@ -63,7 +63,7 @@ export class HomeEuBlogSixtyComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Understand trading indicator inputs, lag, divergence and changing signals. Choose tools for a clear question and check readings against price and defined conditions.',
+        'Compare trend indicators, oscillators and volatility measures. See why indicators lag and how a crossover can disappear before a candle closes.',
     });
     this.gerRandom();
   }

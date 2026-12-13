@@ -53,13 +53,13 @@ export class HomeEuBlogThirtyFourComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Types of Trading Orders Explained | ArapovTrade',
+      'Market, Limit and Stop Orders Compared | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Types of orders on the exchange: market, limit, stop and stop-limit. How they differ, when to use them and how they get filled.',
+        'Compare market, limit and stop orders, see what happens after a partial fill and learn how OCO and iceberg orders work.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

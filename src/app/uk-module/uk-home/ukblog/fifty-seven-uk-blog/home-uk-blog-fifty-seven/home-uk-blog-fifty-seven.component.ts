@@ -56,13 +56,13 @@ export class HomeUkBlogFiftySevenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Що таке VWAP у трейдингу | ArapovTrade',
+      'Що показує VWAP і як його налаштувати | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке VWAP, як рахується середньозважена за обсягом ціна, навіщо її використовують інституціонали і як застосовувати у внутрішньоденній торгівлі.',
+        'Як обчислюють середньозважену за обсягом ціну, чим VWAP відрізняється від ковзної середньої та як вибрати точку прив’язки в TradingView.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

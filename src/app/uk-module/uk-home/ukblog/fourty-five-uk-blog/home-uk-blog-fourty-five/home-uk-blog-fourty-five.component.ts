@@ -56,13 +56,13 @@ export class HomeUkBlogFourtyFiveComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Індикатор RSI: розрахунок, крайні значення та дивергенція',
+      'Індикатор RSI та рівні 30 і 70 | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як RSI порівнює зміни ціни, що означають зони 30 і 70, дивергенція та період. Один приклад розрахунку й перевірка допоміжної ролі.',
+        'Як розрахувати RSI, читати зони перекупленості й перепроданості та розпізнати дивергенцію. Чому ціна може й далі зростати, коли RSI перевищує 70.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

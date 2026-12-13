@@ -55,7 +55,7 @@ export class HomeUkBlogFourtySixComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Ковзні середні: типи і як їх використовувати');
+    this.titleService.setTitle('Чим відрізняються ковзні середні SMA та EMA | ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',

@@ -59,7 +59,7 @@ export class HomeRuBlogFiftyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что показывает индикатор ADX, как отличить сильный тренд от вялого боковика и почему он измеряет силу движения, но не его направление.',
+        'Чем ADX отличается от линий +DI и −DI, как читать уровни 20, 25 и 40 и почему снижение ADX ещё не означает разворота цены.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

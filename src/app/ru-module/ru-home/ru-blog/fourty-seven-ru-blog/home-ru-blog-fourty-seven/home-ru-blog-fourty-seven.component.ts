@@ -62,7 +62,7 @@ export class HomeRuBlogFourtySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Как устроены линии и гистограмма MACD, что показывают пересечения и дивергенции. Настройки, запаздывание и ограничения сигналов индикатора.',
+        'Как рассчитать MACD и гистограмму на примере, что означают параметры 12, 26, 9 и почему показания индикатора различаются на разных таймфреймах.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

@@ -60,7 +60,7 @@ export class HomeEnBlogTwentySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn how gold, Brent and WTI oil, and stock-index products differ. Compare ownership, delivery, costs and the cash value of a price move.',
+        'Compare gold, Brent and WTI crude oil and stock indices. Work through a gold futures example to see how contract size affects the loss on a price move.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

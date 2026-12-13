@@ -55,7 +55,7 @@ export class HomeRuBlogFiftySixComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Стратегия пробоя в трейдинге: как торговать пробои');
+    this.titleService.setTitle('Пробой уровня в трейдинге и вход на ретесте | ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',

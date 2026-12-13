@@ -56,7 +56,7 @@ export class HomeRuBlogTwentyComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Хранение крипты: кошельки и безопасность | ArapovTrade',
+      'Хранение криптовалюты на бирже и в кошельке | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

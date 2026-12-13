@@ -55,7 +55,7 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Індикатор ADX: пояснення | ArapovTrade');
+    this.titleService.setTitle('Індикатор ADX і сила тренду | ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 
@@ -63,7 +63,7 @@ export class HomeUkBlogFiftyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що показує індикатор ADX, як відрізнити сильний тренд від млявого боковика і чому він вимірює силу руху, але не його напрям.',
+        'Що показують ADX і лінії +DI та −DI, як читати значення 20, 25 і 40 та чому зниження ADX ще не означає розвороту ціни.',
     });
 
     this.gerRandom();

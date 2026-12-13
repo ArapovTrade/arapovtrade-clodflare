@@ -52,7 +52,7 @@ export class HomeEnBlogNineComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Bitcoin halving: the subsidy, timing and price limits');
+    this.titleService.setTitle('Bitcoin Halving: What Changes for Miners and Why');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

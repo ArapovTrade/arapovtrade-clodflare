@@ -52,7 +52,7 @@ export class HomeEuBlogThirtyNineComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Risk Management in Trading: Risk and Position Size');
+    this.titleService.setTitle('Risk Management in Trading: How to Calculate Position Size');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',

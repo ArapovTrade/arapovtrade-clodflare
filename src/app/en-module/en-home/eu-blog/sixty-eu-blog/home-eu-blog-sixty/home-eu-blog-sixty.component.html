@@ -51,7 +51,7 @@
 <!-- English educational illustration: trading-indicators-data-rule-checks-en.webp -->
 
 
-<h2 id="topic-03" style="margin:36px 0 16px">Why Indicators Lag or Change Their Signals</h2>
+<h2 id="topic-03" style="margin:36px 0 16px">Why Indicators Lag and Signals Can Disappear</h2>
 <p>Price changes before that new observation enters the calculation. Smoothing reduces the effect of individual fluctuations, but also delays the response. A longer period usually produces a smoother line; a shorter period responds more to recent changes. Reacting faster does not automatically make a signal more accurate. It also changes how many fluctuations the tool responds to.</p>
 <p>While a candle is still open, its current price, high and low can change. An indicator using those inputs can change too. A crossover visible partway through the bar may disappear before the close. If your rule requires a completed bar, check that completed bar rather than treating its temporary state as confirmation.</p>
 <p>This updating differs from moving a previously displayed signal into the past. For a custom script, establish when its marker first became available and whether later data changes historical markers. Well-placed arrows on a finished chart do not prove that you could have seen them when making the decision.</p>

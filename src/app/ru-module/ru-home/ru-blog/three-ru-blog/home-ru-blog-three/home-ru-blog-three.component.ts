@@ -57,7 +57,7 @@ export class HomeRuBlogThreeComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Order Block в трейдинге | ArapovTrade',
+      'Как найти Order Block на графике | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

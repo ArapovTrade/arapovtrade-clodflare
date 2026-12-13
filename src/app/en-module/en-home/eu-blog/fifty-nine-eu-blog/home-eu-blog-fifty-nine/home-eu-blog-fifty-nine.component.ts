@@ -59,7 +59,7 @@ export class HomeEuBlogFiftyNineComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Understand chatbots, forecasting models and trading bots. Learn how to check trade records, test AI-generated rules and avoid misleading performance claims.',
+        'Learn how to use AI to review your trades and how to spot overfitting, data leakage and unrealistic prices when testing an AI-generated strategy.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

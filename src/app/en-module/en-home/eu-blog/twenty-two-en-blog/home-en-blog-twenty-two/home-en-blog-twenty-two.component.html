@@ -24,7 +24,7 @@
 <img loading="lazy" src="/assets/img/content/defi-permissions-en.webp" width="2400" height="1600" alt="Wallet connection does not necessarily move funds; later signatures may permit spending, so check the recipient, token and limit." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto">
 
 </section>
-<section><h2 id="topic-02" style="margin:36px 0 16px">Token swaps and liquidity pools</h2>
+<section><h2 id="topic-02" style="margin:36px 0 16px">Token swaps, liquidity pools and impermanent loss</h2>
 <p>A decentralised exchange, or DEX, lets users exchange assets through a blockchain. One design uses a liquidity pool: tokens participants have deposited into a program. An automated market maker, or AMM, calculates exchange terms under the pool's rules. Other exchanges can use different formulas or order books, lists of waiting buy and sell orders.</p>
 <p>A swap removes one token from a pool and adds another, changing the available quantities. A trade that is large relative to those quantities can worsen its own average exchange price. This is price impact. Conditions can also change while the request waits to be processed. A slippage tolerance sets an acceptable execution limit; it does not remove the trade's own effect on price.</p>
 <p>For a swap of a fixed amount, the interface may specify a minimum quantity to receive. If execution cannot satisfy it, the transaction fails under the program's rules. A network fee may still be charged for processing that failed transaction. Before signing, compare the estimated output with the minimum output, the exchange fee and the network fee.</p>

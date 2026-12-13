@@ -57,7 +57,7 @@ export class HomeRuBlogSixtyFourComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Торговые стратегии — практические примеры для начинающих',
+      'Стратегия торговли от уровней на пяти примерах',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

@@ -62,7 +62,7 @@ export class HomeUkBlogFourtyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Теорія хвиль Елліотта: імпульси та корекції, структура з п’яти і трьох хвиль, принципи розмітки та обмеження методу в реальній торгівлі.',
+        'Як перевірити п’ять хвиль імпульсу за трьома правилами Елліотта. Чому корекція буває складнішою за ABC і коли варто переглянути розмітку.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

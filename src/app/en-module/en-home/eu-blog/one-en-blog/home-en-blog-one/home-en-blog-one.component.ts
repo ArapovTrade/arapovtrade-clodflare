@@ -60,7 +60,7 @@ export class HomeEnBlogOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn the bullish and bearish three-candle FVG rules, how fills differ, and what to check on a return. Separate candle geometry from order imbalance and guaranteed trading outcomes.',
+        'Identify a bullish or bearish fair value gap (FVG) on three candles. Compare a touch, a partial fill and a full fill when price returns to the gap.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

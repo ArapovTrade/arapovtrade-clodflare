@@ -62,7 +62,7 @@ export class HomeEnBlogTwentyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Understand Solana and SOL, Proof of History, fees and staking. Check network activity and calculate trade quantity without treating technical news as a buying signal.',
+        'Explore fees and staking in SOL, learn about Proof of History and Alpenglow, and follow a position size calculation for a sample SOL trade.',
     });
 
     this.gerRandom();

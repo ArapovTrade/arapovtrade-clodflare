@@ -60,7 +60,7 @@ export class HomeEnBlogThirteenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn how crypto perpetual contracts use funding, margin and leverage. Check settlement units, liquidation references and stop settings before entering a trade.',
+        'See who pays funding on crypto perpetual futures, how margin works and why a position can be liquidated before a stop order triggers.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

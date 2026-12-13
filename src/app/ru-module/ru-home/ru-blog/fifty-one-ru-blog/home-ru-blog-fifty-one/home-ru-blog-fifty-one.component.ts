@@ -56,7 +56,7 @@ export class HomeRuBlogFiftyOneComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'ATR-индикатор: что это и как его использовать',
+      'Индикатор ATR для оценки волатильности и выбора стопа',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

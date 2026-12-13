@@ -62,7 +62,7 @@ export class HomeUkBlogSevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке Bitcoin-ETF, як він працює, чим зручний інвесторам і як притоки у спотові ETF впливають на ринок криптовалют.',
+        'Чим спотовий Bitcoin ETF відрізняється від ф’ючерсного, за що платить власник частки та чому зростання вартості активів фонду не завжди означає приплив коштів.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 

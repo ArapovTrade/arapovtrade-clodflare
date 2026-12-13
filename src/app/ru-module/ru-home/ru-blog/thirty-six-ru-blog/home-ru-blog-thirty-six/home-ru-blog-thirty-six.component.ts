@@ -62,7 +62,7 @@ export class HomeRuBlogThirtySixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое копитрейдинг, как копировать сделки успешных трейдеров, в чём плюсы, риски и почему слепое копирование часто приводит к потерям.',
+        'Как выбрать трейдера для копитрейдинга и ограничить риск. На примере сделки разбираю, почему результаты трейдера и подписчика могут различаться.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 

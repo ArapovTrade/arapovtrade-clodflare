@@ -53,7 +53,7 @@ export class HomeEuBlogFiftyThreeComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'How to Read Trading Charts (Beginner`s Guide)',
+      'How to Read Trading Charts for Beginners',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

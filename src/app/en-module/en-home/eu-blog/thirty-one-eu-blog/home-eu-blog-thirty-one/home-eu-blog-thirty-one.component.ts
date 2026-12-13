@@ -60,7 +60,7 @@ export class HomeEuBlogThirtyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What the Forex market is, who its participants are, how currency pairs and trading sessions work and how to start trading currencies.',
+        'Read a currency pair, work out what a pip is worth for your lot size and see how spreads and overnight swaps affect the cost of a forex trade.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

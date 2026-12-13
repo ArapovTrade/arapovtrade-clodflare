@@ -55,7 +55,7 @@ export class HomeUkBlogSixComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Домінація Bitcoin: як обчислити та перевірити BTC.D');
+    this.titleService.setTitle('Домінація біткоїна та графік BTC.D | ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 
@@ -63,7 +63,7 @@ export class HomeUkBlogSixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Формула домінації Bitcoin, різниця джерел і роль стейблкоїнів. Як відокремити частку від ціни, припливу грошей та індексу альтсезону перед рішенням.',
+        'Як розрахувати домінацію біткоїна, чому дані різних сервісів відрізняються та як читати графік BTC.D, коли ціна BTC падає, а його частка зростає.',
     });
 
     this.gerRandom();

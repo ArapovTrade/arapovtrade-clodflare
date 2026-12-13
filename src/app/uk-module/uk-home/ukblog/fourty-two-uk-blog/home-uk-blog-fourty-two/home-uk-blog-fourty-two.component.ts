@@ -63,7 +63,7 @@ export class HomeUkBlogFourtyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Стилі трейдингу простими словами: скальпінг, внутрішньоденна, свінг і позиційна торгівля. Чим відрізняються і кому який стиль підходить.',
+        'Чим скальпінг відрізняється від денної, свінгової та позиційної торгівлі. Як порівняти витрати й обрати стиль трейдингу за своїм розкладом.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

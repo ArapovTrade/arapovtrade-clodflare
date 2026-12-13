@@ -61,7 +61,7 @@ export class HomeRuBlogTenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое арбитраж криптовалют, как зарабатывают на разнице цен между биржами, какие виды арбитража бывают и где скрыты риски.',
+        'Как работает арбитраж криптовалют между биржами. На примере сделки разбираю, как учесть комиссии и что произойдёт, если исполнится только одна заявка.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

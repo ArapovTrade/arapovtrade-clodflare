@@ -56,7 +56,7 @@ export class HomeUkBlogFourtyOneComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Як почати торгувати: покроковий гайд | ArapovTrade',
+      'Трейдинг для початківців на деморахунку | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -65,7 +65,7 @@ export class HomeUkBlogFourtyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Трейдинг для початківців з нуля: як влаштовані ринки, які потрібні навички, перші кроки та типові помилки новачків. Гайд від arapovtrade.com.',
+        'З чого почати самостійне навчання трейдингу, як тренуватися на деморахунку й знаходити помилки в журналі угод.',
     });
 
     this.gerRandom();

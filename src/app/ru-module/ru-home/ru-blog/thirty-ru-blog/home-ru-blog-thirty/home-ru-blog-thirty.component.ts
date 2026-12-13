@@ -60,7 +60,7 @@ export class HomeRuBlogThirtyComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое деривативы, чем фьючерсы и опционы отличаются от спота, как работает плечо и какой инструмент выбрать новичку.',
+        'Почему фьючерс относится к деривативам и чем он отличается от покупки на споте. Сравним на примере стоимость позиции, маржу и убыток при падении цены.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

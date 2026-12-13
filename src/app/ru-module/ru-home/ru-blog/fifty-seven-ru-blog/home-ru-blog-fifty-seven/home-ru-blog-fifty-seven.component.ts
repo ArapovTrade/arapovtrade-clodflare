@@ -57,7 +57,7 @@ export class HomeRuBlogFiftySevenComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'VWAP индикатор: что это в трейдинге и как использовать',
+      'Как читать и настраивать индикатор VWAP | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

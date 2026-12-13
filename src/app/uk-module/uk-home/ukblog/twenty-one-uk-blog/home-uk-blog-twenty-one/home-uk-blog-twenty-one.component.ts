@@ -66,7 +66,7 @@ export class HomeUkBlogTwentyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке Solana, SOL і Proof of History. Як перевірити підтвердження, комісії, стейкінг, новини й кількість для торгової позиції.',
+        'Для чого потрібна монета SOL, з чого складається комісія в Solana та чому виведення зі стейкінгу займає час. Приклад розрахунку розміру позиції.',
     });
  
     this.gerRandom();

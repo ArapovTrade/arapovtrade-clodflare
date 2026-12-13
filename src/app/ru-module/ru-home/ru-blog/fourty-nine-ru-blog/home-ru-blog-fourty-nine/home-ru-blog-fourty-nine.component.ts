@@ -57,7 +57,7 @@ export class HomeRuBlogFourtyNineComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Уровни Фибоначчи: что это и как использовать в трейдинге',
+      'Как построить уровни Фибоначчи на графике | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

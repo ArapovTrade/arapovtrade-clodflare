@@ -61,7 +61,7 @@ export class HomeEnBlogTwentyNineComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What bonds are in simple terms, how coupon, face value and yield work, what types exist and how reliable they are for an investor.',
+        'See how a bond’s price affects its current yield, compare the coupon rate with yield to maturity and check the risks of holding a bond.',
     });
     this.gerRandom();
   }

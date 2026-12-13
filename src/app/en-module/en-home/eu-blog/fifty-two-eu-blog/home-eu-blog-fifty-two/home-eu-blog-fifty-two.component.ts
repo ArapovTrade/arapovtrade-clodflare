@@ -59,7 +59,7 @@ export class HomeEuBlogFiftyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What the ADX indicator shows, how to tell a strong trend from a sluggish range and why it measures the strength of a move, not its direction.',
+        'Compare ADX with +DI and −DI, see what readings of 20, 25 and 40 mean and learn why a falling ADX can coincide with a rising price.',
     });
     this.gerRandom();
   }

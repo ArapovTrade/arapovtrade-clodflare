@@ -56,7 +56,7 @@ export class HomeRuBlogSixComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle('Доминация Bitcoin: что показывает BTC.D');
+    this.titleService.setTitle('Что показывает доминация биткоина (BTC.D) | ArapovTrade');
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
@@ -64,7 +64,7 @@ export class HomeRuBlogSixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Как рассчитывают доминацию Bitcoin, почему меняется доля BTC и чем показатель отличается от цены и притока денег. Ограничения данных и связь с альтсезоном.',
+        'Как рассчитать доминацию биткоина и почему BTC.D может расти, когда цена BTC падает. Как связаны доля биткоина, динамика альткоинов и альтсезон.',
     });
     this.gerRandom();
   }

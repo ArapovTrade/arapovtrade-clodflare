@@ -57,7 +57,7 @@ export class HomeRuBlogFiftyNineComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'ИИ в трейдинге: как используется искусственный интеллект',
+      'ИИ в трейдинге для анализа сделок | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

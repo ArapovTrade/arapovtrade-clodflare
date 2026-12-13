@@ -55,7 +55,7 @@ export class HomeRuBlogTwentyEightComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Фундаментальный анализ рынка | ArapovTrade');
+    this.titleService.setTitle('Фундаментальный анализ компаний и экономических данных');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',

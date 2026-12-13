@@ -62,7 +62,7 @@ export class HomeRuBlogTwentySixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Как эмоции влияют на трейдинг: страх, жадность, FOMO и тильт. Когнитивные искажения и техники, которые помогают торговать по системе.',
+        'Как заметить тильт после убытка и страх упустить движение цены (FOMO). Что записывать в журнал и как заранее определить, когда остановить торговлю.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

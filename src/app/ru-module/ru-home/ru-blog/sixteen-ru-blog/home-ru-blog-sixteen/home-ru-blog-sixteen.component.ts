@@ -62,7 +62,7 @@ export class HomeRuBlogSixteenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое Ethereum, как работают смарт-контракты и dApps, чем ETH отличается от биткоина и какие перспективы у сети.',
+        'Чем Ethereum отличается от Bitcoin, как рассчитать комиссию за перевод и что учитывать при анализе цены ETH. Как сопоставить уровни и объём на графике.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

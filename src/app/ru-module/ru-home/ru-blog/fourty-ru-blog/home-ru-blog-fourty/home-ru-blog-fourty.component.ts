@@ -56,7 +56,7 @@ export class HomeRuBlogFourtyComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Управление сделкой в трейдинге: что это такое | ArapovTrade',
+      'Как управлять сделкой после входа | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

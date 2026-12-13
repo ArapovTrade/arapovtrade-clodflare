@@ -56,13 +56,13 @@ export class HomeUkBlogFourteenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Крипто-шахрайство: на що звертати увагу | ArapovTrade',
+      'Як розпізнати шахрайство з криптовалютою | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Головні ризики криптовалют і популярні схеми скаму: фейкові ICO, піраміди, фішинг і дрейн-гаманці. Як розпізнати обман і захистити кошти.',
+        'Як шахраї отримують доступ до криптогаманця, що перевірити перед переказом і як діяти, якщо ви розкрили фразу відновлення.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

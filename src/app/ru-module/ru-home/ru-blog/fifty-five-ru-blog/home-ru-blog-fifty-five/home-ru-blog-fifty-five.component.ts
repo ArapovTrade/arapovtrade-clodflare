@@ -62,7 +62,7 @@ export class HomeRuBlogFiftyFiveComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Японские свечи и свечные паттерны: молот, доджи, поглощение, вечерняя звезда. Как читать сигналы разворота и почему важен уровень.',
+        'Как читать свечные паттерны на графике, чем поглощение отличается от харами и что показывают тени свечи. Разбор примера у уровня поддержки.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

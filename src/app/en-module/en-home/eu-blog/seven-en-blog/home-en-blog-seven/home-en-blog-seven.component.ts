@@ -62,7 +62,7 @@ export class HomeEnBlogSevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What a Bitcoin ETF is, how it works, why it suits investors and how inflows into spot ETFs affect the cryptocurrency market.',
+        'Compare spot and futures Bitcoin ETFs, see what a shareholder owns and learn why a rise in fund assets does not always mean new money has come in.',
     });
     this.gerRandom();
   }

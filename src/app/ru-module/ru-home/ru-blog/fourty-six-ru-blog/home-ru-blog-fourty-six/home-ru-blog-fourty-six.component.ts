@@ -55,12 +55,12 @@ export class HomeRuBlogFourtySixComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Скользящая средняя в трейдинге: как использовать и формула');
+    this.titleService.setTitle('Как рассчитать скользящую среднюю по формулам SMA и EMA');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Скользящие средние: SMA и EMA, выбор периода, пересечения и использование как динамической поддержки. Как применять и где они запаздывают.',
+        'Как рассчитать SMA и EMA на одних и тех же ценах, выбрать период скользящей средней и понять, почему линии по-разному реагируют на движение цены.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

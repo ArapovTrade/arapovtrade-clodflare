@@ -62,7 +62,7 @@ export class HomeUkBlogFourtyThreeComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке торгова система, з чого вона складається, як її зібрати, протестувати та оптимізувати, не підганяючи під історію.',
+        'Як розробити торгову стратегію, записати правила входу й виходу та визначити ризик. Як провести бектест і перевірити систему на нових даних.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

@@ -59,7 +59,7 @@ export class HomeEnBlogElevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn what cryptocurrency represents, how storage and exchanges differ, and what to check before a first purchase.',
+        'Learn how coins and tokens differ, compare exchange storage with your own wallet and see what to check before your first crypto purchase.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

@@ -54,12 +54,12 @@ export class HomeEnBlogTenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle('Crypto Arbitrage Explained: How Traders Profit');
+    this.titleService.setTitle('Crypto Arbitrage: Price Gaps, Fees and Execution Risks');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'What crypto arbitrage is, how people earn on price differences between exchanges, what types of arbitrage exist and where the risks hide.',
+        'Follow a two-exchange crypto arbitrage example from the quoted price gap to the result after fees. See what can go wrong if only one order fills.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

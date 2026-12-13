@@ -53,13 +53,13 @@ export class HomeEnBlogSixteenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Ethereum Explained: Smart Contracts and How It Works',
+      'How Ethereum Works: ETH, Gas Fees and Staking',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'What Ethereum is, how smart contracts and dApps work, how ETH differs from bitcoin and what prospects the network has.',
+        'Learn how gas fees and staking affect the supply of ETH, what Layer 2 does on Ethereum and how to read the ETH/BTC price ratio.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

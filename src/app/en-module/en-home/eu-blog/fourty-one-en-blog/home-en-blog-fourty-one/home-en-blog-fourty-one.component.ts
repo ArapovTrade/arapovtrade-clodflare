@@ -61,7 +61,7 @@ export class HomeEnBlogFourtyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Trading for beginners from scratch: how markets work, what skills you need, first steps and typical beginner mistakes. A guide from arapovtrade.com',
+        'Learn what to check before your first trade, practise placing an order and closing a position on a demo account and keep a record of your decisions.',
     });
 
     this.gerRandom();

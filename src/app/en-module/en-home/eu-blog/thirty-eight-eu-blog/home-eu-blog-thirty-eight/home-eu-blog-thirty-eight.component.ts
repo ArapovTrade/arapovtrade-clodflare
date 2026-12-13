@@ -60,7 +60,7 @@ export class HomeEuBlogThirtyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Understand real proprietary trading versus simulated evaluations. Check loss limits, fees, funded-account terms and payout conditions before paying for a prop challenge.',
+        'See how prop firm challenges work, compare fixed and trailing drawdown limits and check the terms for a funded account and payouts.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

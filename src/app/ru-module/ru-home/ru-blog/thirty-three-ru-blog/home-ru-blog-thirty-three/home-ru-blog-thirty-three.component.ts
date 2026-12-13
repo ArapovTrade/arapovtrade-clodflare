@@ -62,7 +62,7 @@ export class HomeRuBlogThirtyThreeComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Как устроена микроструктура рынка: биржевой стакан, лента принтов, ликвидность и айсберг-ордера. Как читать поток заявок и сделок.',
+        'Чем биржевой стакан отличается от ленты сделок, что означают Bid, Ask и Last и почему цена исполнения может отличаться от ожидаемой. Пример на цифрах.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 

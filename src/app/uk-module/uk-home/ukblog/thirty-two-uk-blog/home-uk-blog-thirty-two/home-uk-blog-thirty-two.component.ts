@@ -55,14 +55,14 @@ export class HomeUkBlogThirtyTwoComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Як працюють біржі | ArapovTrade');
+    this.titleService.setTitle('Як працює біржа і що відбувається із заявкою | ArapovTrade');
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
 
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке біржа, які бувають види та функції, як влаштовані торги і чим біржовий ринок відрізняється від позабіржового. Гайд для новачка.',
+        'Як біржа зіставляє заявки, чому одна купівля може пройти за кількома цінами та що відбувається під час клірингу й розрахунків.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

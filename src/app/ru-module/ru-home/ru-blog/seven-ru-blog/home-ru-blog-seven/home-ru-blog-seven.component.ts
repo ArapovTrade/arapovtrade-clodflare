@@ -56,7 +56,7 @@ export class HomeRuBlogSevenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Биткоин ETF: что это и как влияет на рынок | ArapovTrade',
+      'Что такое ETF на биткоин и как он работает | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -65,7 +65,7 @@ export class HomeRuBlogSevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое Bitcoin-ETF, как он работает, чем удобен инвесторам и как притоки в спотовые ETF влияют на рынок криптовалют.',
+        'Чем спотовый ETF на биткоин отличается от фьючерсного, каковы расходы инвестора и почему рост стоимости активов фонда не всегда означает приток денег.',
     });
     this.gerRandom();
   }

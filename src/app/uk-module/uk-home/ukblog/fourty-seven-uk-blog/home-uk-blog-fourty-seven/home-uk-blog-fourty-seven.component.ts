@@ -62,7 +62,7 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як розрізняти лінію MACD, сигнал і гістограму, перетини та дивергенцію. Один розрахунок, різні налаштування платформ і перевірка застосування.',
+        'Що показує гістограма MACD і чому перетин сигнальної лінії можливий нижче нуля. Як зіставити дивергенцію з рухом ціни й перевірити налаштування.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

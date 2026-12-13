@@ -55,7 +55,7 @@ export class HomeRuBlogTwentyThreeComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Объемный анализ в трейдинге | ArapovTrade');
+    this.titleService.setTitle('Объёмный анализ в трейдинге и чтение графика');
     this.meta.updateTag({ name: 'robots', content: 'index' });
     this.meta.updateTag({
       name: 'description',

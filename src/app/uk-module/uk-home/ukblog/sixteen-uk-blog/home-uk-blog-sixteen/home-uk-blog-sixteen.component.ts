@@ -56,13 +56,13 @@ export class HomeUkBlogSixteenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Ethereum: що це і як він працює | ArapovTrade',
+      'Як працює Ethereum і за що платять в ETH | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке Ethereum, як працюють смартконтракти та dApps, чим ETH відрізняється від біткоїна і які перспективи у мережі.',
+        'Як розрахувати комісію за переказ ETH, чому за невдалу операцію теж можуть списати плату та що показує графік ETH/BTC.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

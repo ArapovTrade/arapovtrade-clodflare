@@ -64,7 +64,7 @@ export class HomeUkBlogTwentyComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як безпечно зберігати криптовалюту: гарячі та холодні гаманці, сід-фраза, апаратні гаманці та правила захисту активів від крадіжки.',
+        'Чим відрізняються гарячі й холодні гаманці, як працює апаратний гаманець, навіщо потрібна резервна копія та що звірити перед переказом.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

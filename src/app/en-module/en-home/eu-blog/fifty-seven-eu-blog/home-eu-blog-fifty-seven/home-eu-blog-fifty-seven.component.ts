@@ -60,7 +60,7 @@ export class HomeEuBlogFiftySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What VWAP is, how the volume-weighted average price is calculated, why institutions use it and how to apply it in intraday trading.',
+        'See how volume-weighted average price (VWAP) is calculated and how choosing a new starting point for Anchored VWAP changes the line on a TradingView chart.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

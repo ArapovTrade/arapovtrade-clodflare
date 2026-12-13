@@ -53,12 +53,12 @@ export class HomeEnBlogTwentyThreeComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle('Volume analysis: how to read trading volume');
+    this.titleService.setTitle('Trading Volume Analysis with Bars and Profiles');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn what volume measures, how to compare it with price, and how exchange data, tick volume, profiles and footprints differ.',
+        'Compare futures volume with forex tick volume, see why activity can shift between contracts and read a volume profile to find where trading was heaviest.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

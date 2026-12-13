@@ -61,7 +61,7 @@ export class HomeRuBlogThirtyTwoComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое биржа, какие бывают виды и функции, как устроены торги и чем биржевой рынок отличается от внебиржевого. Гайд для новичка.',
+        'Чем биржа отличается от брокера, как заявка превращается в сделку и что видно в биржевом стакане. Зачем после сделки нужны клиринг и расчёты.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

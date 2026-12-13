@@ -59,7 +59,7 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What the ATR (Average True Range) indicator is, how it measures volatility and how to use it to set stops and calculate position size.',
+        'Follow an Average True Range (ATR) calculation and see how to compare a planned stop-loss distance with recent volatility on the chart.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

@@ -61,7 +61,7 @@ export class HomeEuBlogFourtyComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'How to manage a trade after entry: moving to breakeven, partial closing, trailing stop and the discipline of exiting by plan, not emotion.',
+        'When should you move a stop to break-even? See how costs, partial exits and a trailing stop affect the risk on the rest of your position.',
     });
     this.gerRandom();
   }

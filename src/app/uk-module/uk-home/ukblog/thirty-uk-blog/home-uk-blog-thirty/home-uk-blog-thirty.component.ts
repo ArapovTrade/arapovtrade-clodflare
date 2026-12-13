@@ -55,14 +55,14 @@ export class HomeUkBlogThirtyComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Спот, ф`ючерси та деривативи: у чому різниця | ArapovTrade');
+    this.titleService.setTitle('Чим спот відрізняється від ф’ючерсів | ArapovTrade');
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
 
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке деривативи, чим ф’ючерси та опціони відрізняються від споту, як працює плече і який інструмент обрати новачку.',
+        'Порівняйте купівлю на споті з ф’ючерсним контрактом на той самий актив. Для чого потрібна маржа та коли виникає ризик ліквідації.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

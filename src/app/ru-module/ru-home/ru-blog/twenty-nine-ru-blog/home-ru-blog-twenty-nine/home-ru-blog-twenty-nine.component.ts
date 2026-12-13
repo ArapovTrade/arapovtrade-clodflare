@@ -56,7 +56,7 @@ export class HomeRuBlogTwentyNineComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Что такое облигации и как на них заработать | ArapovTrade',
+      'Как работают облигации и от чего зависит их доходность',
     );
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 
@@ -66,7 +66,7 @@ export class HomeRuBlogTwentyNineComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Что такое облигации простыми словами, как работают купон, номинал и доходность, какие бывают виды и насколько они надёжны для инвестора.',
+        'Чем купон отличается от доходности облигации, как учесть накопленный купонный доход при покупке и какие риски проверить. Пример расчёта в рублях.',
     });
 
     this.gerRandom();

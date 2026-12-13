@@ -60,7 +60,7 @@ export class HomeEnBlogFourteenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'The main crypto risks and popular scam schemes: fake ICOs, pyramids, phishing and wallet drainers. How to spot fraud and protect your funds.',
+        'Learn to spot fake crypto platforms, unexpected demands for payment before a withdrawal and other warning signs. See what to record if you suspect fraud.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

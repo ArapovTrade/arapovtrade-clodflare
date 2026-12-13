@@ -60,7 +60,7 @@ export class HomeEuBlogThirtyThreeComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'How market microstructure works: the order book, the tape, liquidity and iceberg orders. How to read the flow of orders and trades.',
+        'Follow a market order through two price levels in a futures order book. See how liquidity affects slippage and what changes if you use a limit order.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

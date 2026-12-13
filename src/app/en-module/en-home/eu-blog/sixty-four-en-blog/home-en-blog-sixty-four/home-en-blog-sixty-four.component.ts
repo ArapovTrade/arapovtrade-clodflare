@@ -59,7 +59,7 @@ export class HomeEnBlogSixtyFourComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Follow annotated Nasdaq, Bitcoin and Euro FX scenarios from level to entry, protective exit and target. Read a student practice report without treating its figures as future probabilities.',
+        'Follow my Nasdaq, Bitcoin and Euro FX charts to see where I look for an entry, how I compare risk and reward, and why I sometimes skip a trade.',
     });
     this.meta.updateTag({ name: 'author', content: 'Igor Arapov' });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

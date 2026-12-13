@@ -64,7 +64,7 @@ export class HomeRuBlogFourtyOneComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Трейдинг для начинающих с нуля: как устроены рынки, какие нужны навыки, первые шаги и типичные ошибки новичков. Гайд от arapovtrade.com.',
+        'Как подать первую заявку на демосчёте, проверить её исполнение и закрыть учебную позицию. Что записать в журнал и как оценить готовность к реальной торговле.',
     });
 
     this.gerRandom();

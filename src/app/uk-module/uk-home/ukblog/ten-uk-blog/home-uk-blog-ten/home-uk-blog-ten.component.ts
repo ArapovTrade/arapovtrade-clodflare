@@ -55,13 +55,13 @@ export class HomeUkBlogTenComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Криптоарбітраж: що це і як на цьому заробляють');
+    this.titleService.setTitle('Як працює арбітраж криптовалют між біржами | ArapovTrade');
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Що таке арбітраж криптовалют, як заробляють на різниці цін між біржами, які види арбітражу бувають і де приховані ризики.',
+        'Як порівняти ціни на двох біржах, порахувати результат після комісій і врахувати ризик виконання лише однієї частини операції.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

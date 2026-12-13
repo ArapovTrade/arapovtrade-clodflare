@@ -59,7 +59,7 @@ export class HomeEuBlogFiftyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'The Ichimoku indicator: the Kumo cloud, Tenkan and Kijun lines, reading trend and signals. How to use the system without cluttering the chart.',
+        'Learn how to read the five Ichimoku lines, match the cloud to the right candle and interpret a Tenkan–Kijun crossover above or below the cloud.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

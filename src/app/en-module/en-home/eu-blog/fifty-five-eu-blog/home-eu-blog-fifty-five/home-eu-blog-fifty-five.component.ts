@@ -55,13 +55,13 @@ export class HomeEuBlogFiftyFiveComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Candlestick Patterns Explained: A Guide for Traders',
+      'Candlestick Patterns and What They Mean',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Japanese candles and candlestick patterns: hammer, doji, engulfing, evening star. How to read reversal signals and why the level matters.',
+        'Read candle bodies and wicks, compare hammers, doji and engulfing patterns, and see how I check a pin bar near support or resistance.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

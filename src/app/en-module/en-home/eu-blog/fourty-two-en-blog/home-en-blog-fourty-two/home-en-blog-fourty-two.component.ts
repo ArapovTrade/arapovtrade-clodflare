@@ -53,13 +53,13 @@ export class HomeEnBlogFourtyTwoComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Trading Styles Compared: Scalping, Day, Swing, Position',
+      'Four Trading Styles Compared | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Trading styles in simple terms: scalping, intraday, swing and position trading. How they differ and which style suits whom.',
+        'Compare scalping, day trading, swing trading and position trading by holding time, trading costs and how often you need to check an open position.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

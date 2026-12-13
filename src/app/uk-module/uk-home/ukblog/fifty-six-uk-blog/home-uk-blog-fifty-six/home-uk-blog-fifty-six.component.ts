@@ -60,7 +60,7 @@ export class HomeUkBlogFiftySixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як перевірити вихід за рівень і ретест, порівняти обсяг із реакцією ціни та визначити скасування ідеї. Чому стоп не гарантує ціну виконання.',
+        'Як перевірити стратегію торгівлі на пробої рівня. Чим ретест відрізняється від хибного пробою, що показує обсяг і коли ціна спростовує сценарій.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });

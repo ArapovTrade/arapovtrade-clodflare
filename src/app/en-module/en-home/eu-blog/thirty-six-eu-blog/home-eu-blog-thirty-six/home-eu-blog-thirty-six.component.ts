@@ -62,7 +62,7 @@ export class HomeEuBlogThirtySixComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What copy trading is, how to copy the trades of successful traders, the pros, the risks and why blind copying often leads to losses.',
+        'See how copy trading works, what to check in a trader’s record and why fees, missed orders and different entry prices can change your results.',
     });
 
     this.gerRandom();

@@ -63,7 +63,7 @@ export class HomeRuBlogFiftyFourComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Графические паттерны технического анализа: треугольники, флаги, голова и плечи, двойная вершина. Как их находить и торговать пробои.',
+        'Как распознать треугольник, флаг и двойную вершину на графике. Что проверить при пробое границы фигуры и как рассчитать ориентир по её высоте.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

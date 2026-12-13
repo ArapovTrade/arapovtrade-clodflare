@@ -55,7 +55,7 @@ export class HomeUkBlogThirtyThreeComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Мікроструктура ринку: пояснення для трейдерів',
+      'Як читати біржовий стакан і стрічку угод | ArapovTrade',
     );
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -63,7 +63,7 @@ export class HomeUkBlogThirtyThreeComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як влаштована мікроструктура ринку: біржовий стакан, стрічка принтів, ліквідність та айсберг-ордери. Як читати потік заявок і угод.',
+        'Як пов’язані Bid, Ask і ціна останньої угоди, чому велика заявка може зникнути зі стакана та як ліквідність впливає на ціну виконання.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

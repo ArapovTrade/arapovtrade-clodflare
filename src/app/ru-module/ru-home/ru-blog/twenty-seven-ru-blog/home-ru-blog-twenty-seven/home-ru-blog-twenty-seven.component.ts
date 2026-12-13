@@ -63,7 +63,7 @@ export class HomeRuBlogTwentySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Как торговать золотом, нефтью и фондовыми индексами: фундаментальные драйверы, особенности инструментов и подходы к анализу.',
+        'Что означает котировка золота XAU/USD, чем нефть Brent отличается от WTI и как торгуют фондовыми индексами. Как сравнить размер сделки на разных рынках.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

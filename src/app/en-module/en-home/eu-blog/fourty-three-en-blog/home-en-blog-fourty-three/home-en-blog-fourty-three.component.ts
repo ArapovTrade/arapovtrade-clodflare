@@ -60,7 +60,7 @@ export class HomeEnBlogFourtyThreeComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'What a trading system is, what it consists of, how to build, test and optimize it without curve-fitting it to past data.',
+        'Write down your entry and exit rules, backtest them one candle at a time and use a demo account to see how they hold up as new prices come in.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
