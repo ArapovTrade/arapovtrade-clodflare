@@ -77,7 +77,7 @@
             <div class="lang-switcher" [class.open]="dropdownOpen">
               <button aria-label="Язык" [attr.aria-expanded]="dropdownOpen"
                 class="lang-btn"
-                (click)="toggleDropdown()"
+                (click)="menuOpen = false; toggleDropdown()"
                 [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
               >
                 <span class="icon flex"

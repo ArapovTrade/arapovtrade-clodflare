@@ -1,3 +1,4 @@
+import { LibrarySidebarDirective } from '../../../servises/library-sidebar.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EnBlogHomepageComponent } from './en-blog-homepage/en-blog-homepage.component';
@@ -1730,6 +1731,7 @@ const routes: Routes = [
     CoverEnComponent,
   ],
   imports: [
+    LibrarySidebarDirective,
     CommonModule,
     MatPaginatorModule,
     FormsModule,

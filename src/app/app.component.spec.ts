@@ -1,5 +1,6 @@
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import emailjs from 'emailjs-com';
 import { AppComponent } from './app.component';
 import { ContactDialogService } from './servises/contact-dialog.service';
@@ -35,4 +36,38 @@ describe('Contact dialog', () => {
     expect(app.registForm.value).toEqual(draft);
     expect(send).toHaveBeenCalledTimes(1);
   }));
+});
+
+describe('Page navigation', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ declarations: [AppComponent], imports: [ReactiveFormsModule] });
+  });
+
+  it('shows the first results when a footer link points at the current catalogue', async () => {
+    TestBed.overrideTemplate(AppComponent, '<div id="scrollToTop"></div>');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: 'uk/freestudying', children: [] }]);
+    const results = fixture.nativeElement.querySelector('#scrollToTop');
+    const scroll = spyOn(results, 'scrollIntoView');
+    await router.navigateByUrl('/uk/freestudying');
+    expect(scroll).not.toHaveBeenCalled();
+    await router.navigateByUrl('/uk/freestudying');
+    expect(scroll).toHaveBeenCalledOnceWith({ behavior: 'instant', block: 'start' });
+  });
+
+  it('keeps Tab and Shift+Tab within the open contact dialog', () => {
+    TestBed.overrideTemplate(AppComponent,
+      '<div class="popup-mainBlock"><button>Close</button><input><a href="/help">Help</a></div>');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const first = fixture.nativeElement.querySelector('button');
+    const last = fixture.nativeElement.querySelector('a');
+    first.focus();
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }));
+    expect(document.activeElement).toBe(last);
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(first);
+  });
 });

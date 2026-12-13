@@ -19,23 +19,22 @@ class TargetScroll {
       const view = this.document.defaultView;
       if (!target || !view) return;
       if (offset === undefined) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // A large change in document height or a quick Back can cancel a
+        // smooth scroll. Position the results as soon as the list is rendered.
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
         return;
       }
 
-      const align = () => {
-        const top = target.getBoundingClientRect().top + view.scrollY - offset;
-        view.scrollTo({ top, behavior: 'smooth' });
-      };
-      // On a cold deep link the browser already shows the anchor. Measure its
-      // final offset once the initial fonts have settled. Never take the scroll
-      // back from a reader who has started navigating in the meantime.
+      // Measuring the new text starts any font loads needed after a language
+      // switch, even if the original document finished loading long ago.
+      const measure = () => target.getBoundingClientRect().top + view.scrollY - offset;
+      const top = measure();
       const hash = view.location.hash;
-      if (hash !== '#' + id || this.document.readyState === 'complete' ||
-          this.document.fonts?.status !== 'loading' || view.navigator.userActivation?.hasBeenActive) {
-        align();
+      if (hash !== '#' + id || this.document.fonts?.status !== 'loading') {
+        view.scrollTo({ top, behavior: 'smooth' });
         return;
       }
+      // Do not take the scroll back from someone who has already moved on.
       const wait = this.waitingForFonts = new AbortController();
       const cancel = () => wait.abort();
       for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
@@ -45,7 +44,7 @@ class TargetScroll {
         const active = !wait.signal.aborted && target.isConnected && view.location.hash === hash;
         wait.abort();
         if (this.waitingForFonts === wait) this.waitingForFonts = undefined;
-        if (active) align();
+        if (active) view.scrollTo({ top: measure(), behavior: 'smooth' });
       });
     }, { injector });
   }

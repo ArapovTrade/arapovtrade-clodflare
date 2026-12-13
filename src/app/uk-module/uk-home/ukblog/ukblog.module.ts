@@ -1,3 +1,4 @@
+import { LibrarySidebarDirective } from '../../../servises/library-sidebar.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UkBlogHomepageComponent } from './uk-blog-homepage/uk-blog-homepage.component';
@@ -1748,6 +1749,7 @@ const routes: Routes = [
 @NgModule({
   declarations: [UkBlogHomepageComponent, CoverComponent],
   imports: [
+    LibrarySidebarDirective,
     CommonModule,
     MatExpansionModule,
     FormsModule,

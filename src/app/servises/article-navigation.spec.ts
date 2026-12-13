@@ -43,7 +43,7 @@ describe('Article navigation', () => {
       }
     });
 
-    it(`adds and clears every ${language} category without rewriting the previous history entry`, () => {
+    it(`opens each ${language} category from an article even if it is already selected`, () => {
       const navigate = spyOn(router, 'navigate').and.resolveTo(true);
       const links = open(`${library}/bitcoin-guide#topic-03`);
       const groups = { uk: articles.groups, ru: articles.groupsRus, en: articles.groupsEng }[language];
@@ -56,7 +56,7 @@ describe('Article navigation', () => {
           checkbox.checked = checked;
           checkbox.dispatchEvent(new Event('change'));
           expect(navigate.calls.mostRecent().args).toEqual([[library], {
-            queryParams: { group: checked ? value : null },
+            queryParams: { group: value },
           }]);
         }
       }

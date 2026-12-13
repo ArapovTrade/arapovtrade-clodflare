@@ -17,10 +17,9 @@ import {
   HostListener,
   OnDestroy,
 } from '@angular/core';
-import { NavigationEnd } from '@angular/router';
+import { NavigationEnd, NavigationSkipped, NavigationSkippedCode, Router } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { Router } from '@angular/router';
 import { ArticlesService } from './servises/articles.service';
 import { LangService } from './servises/lang.service';
 import { SearchServiceService } from './servises/search-service.service';
@@ -142,7 +141,19 @@ export class AppComponent implements OnInit, OnDestroy {
       this.isDark = data;
     });
     this.routerSubscription = this.router.events.subscribe((event) => {
-      if (!(event instanceof NavigationEnd) || typeof window === 'undefined') return;
+      if (typeof window === 'undefined') return;
+      // Following a footer link to the current page does not emit NavigationEnd.
+      // Leave history traversal and fragment links to their own scroll handlers.
+      if (event instanceof NavigationSkipped &&
+          event.code === NavigationSkippedCode.IgnoredSameUrlNavigation &&
+          this.router.getCurrentNavigation()?.trigger === 'imperative' &&
+          !this.router.parseUrl(event.url).fragment) {
+        const results = this.document.getElementById('scrollToTop');
+        if (results) results.scrollIntoView({ behavior: 'instant', block: 'start' });
+        else window.scrollTo(0, 0);
+        return;
+      }
+      if (!(event instanceof NavigationEnd)) return;
       const url = this.router.parseUrl(event.urlAfterRedirects);
       if (url.fragment) return;
       // On category changes the catalogue scrolls to the newly rendered results.
@@ -600,8 +611,40 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.escape')
-  closeContactOnEscape() {
-    if (this.flag) this.close();
+  closeOverlayOnEscape() {
+    if (this.flag) return this.close();
+    const toggle = this.document.querySelector<HTMLButtonElement>(
+      '.lang-btn[aria-expanded="true"], .menu-btn[aria-expanded="true"]',
+    );
+    toggle?.click();
+    toggle?.focus({ preventScroll: true });
+  }
+
+  @HostListener('keydown.tab', ['$event'])
+  @HostListener('keydown.shift.tab', ['$event'])
+  onOverlayTab(event: KeyboardEvent) {
+    const current = event.target as HTMLElement;
+    const dialog = current.closest('.popup-mainBlock');
+    const menu = dialog ? null : this.document.querySelector('.mask_drop-menu');
+    const overlay = dialog ?? menu;
+    if (!overlay) return;
+    const controls = overlay.querySelectorAll<HTMLElement>(
+      'button:enabled, input:enabled:not([type="hidden"]), textarea:enabled, a[href]',
+    );
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (!first) return;
+
+    // Some mobile menus precede their trigger in the DOM.
+    const trigger = menu ? this.document.querySelector<HTMLElement>('.menu-btn[aria-expanded="true"]') : null;
+    let next: HTMLElement | undefined;
+    if (current === trigger && !event.shiftKey) next = first;
+    else if (current === first && event.shiftKey) next = trigger ?? last;
+    else if (current === last && !event.shiftKey) next = trigger ?? first;
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
   }
 
   async onSubmit() {

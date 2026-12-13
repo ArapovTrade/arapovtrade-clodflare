@@ -4,7 +4,7 @@
 <!-- ----------------------------------------------------------------- -->
 
 <div *ngIf="checkLang === 1">
-  <div *ngIf="flag" class="popup-mainBlock" role="dialog" [attr.aria-label]="helpLabels[checkLang]">
+  <div *ngIf="flag" class="popup-mainBlock" role="dialog" aria-modal="true" [attr.aria-label]="helpLabels[checkLang]">
     <form
       novalidate
       [formGroup]="registForm"
@@ -247,7 +247,7 @@
 <div *ngIf="checkLang === 2">
   
 
-  <div *ngIf="flag" class="popup-mainBlock" role="dialog" [attr.aria-label]="helpLabels[checkLang]">
+  <div *ngIf="flag" class="popup-mainBlock" role="dialog" aria-modal="true" [attr.aria-label]="helpLabels[checkLang]">
     <form
       novalidate
       [formGroup]="registForm"
@@ -490,7 +490,7 @@
   
 
 
-  <div *ngIf="flag" class="popup-mainBlock" role="dialog" [attr.aria-label]="helpLabels[checkLang]">
+  <div *ngIf="flag" class="popup-mainBlock" role="dialog" aria-modal="true" [attr.aria-label]="helpLabels[checkLang]">
     <form
       novalidate
       [formGroup]="registForm"

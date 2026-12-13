@@ -3297,6 +3297,10 @@ border: 2.667px solid rgba(0, 130, 204, 0.08);
   z-index: 37;
   cursor: pointer;
 }
+// The gap between lines of a wrapped footer link must also be clickable.
+.footer .menu-title-block > a.menu-title_text {
+  display: block;
+}
 .menu-title_text {
   position: relative;
   color: rgba(255, 255, 255, 0.6);

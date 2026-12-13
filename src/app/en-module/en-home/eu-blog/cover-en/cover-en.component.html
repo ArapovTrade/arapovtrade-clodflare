@@ -68,7 +68,7 @@
         <div class="lang-switcher" [class.open]="dropdownOpen">
           <button aria-label="Language" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
-            (click)="toggleDropdown()"
+            (click)="menuOpen = false; toggleDropdown()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
           >
             <span class="icon flex"
@@ -363,7 +363,8 @@
           </div>
           <div class="menu-title-block">
             <a
-              href="https://arapovtrade.com/en/freestudying"
+              routerLink="/en/freestudying"
+              (click)="closeNavigation()"
               class="menu-title_text"
               >Free Trading Education</a
             >

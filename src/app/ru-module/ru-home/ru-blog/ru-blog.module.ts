@@ -1,3 +1,4 @@
+import { LibrarySidebarDirective } from '../../../servises/library-sidebar.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RuBlogHomepageComponent } from './ru-blog-homepage/ru-blog-homepage.component';
@@ -1753,6 +1754,7 @@ const routes: Routes = [
     CoverRuComponent,
   ],
   imports: [
+    LibrarySidebarDirective,
     CommonModule,
     MatExpansionModule,
     FormsModule,

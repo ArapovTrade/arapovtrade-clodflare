@@ -21,8 +21,10 @@ export function injectArticleNavigation() {
     previous: previous ? `${library}/${previous.linkUkr}` : library,
     next: next ? `${library}/${next.linkUkr}` : library,
     onGroupChange(event: Event) {
-      const { checked, value } = event.target as HTMLInputElement;
-      return router.navigate([library], { queryParams: { group: checked ? value : null } });
+      // From an article, even the current category is a destination.
+      // The catalogue handles toggling its own filter separately.
+      const { value } = event.target as HTMLInputElement;
+      return router.navigate([library], { queryParams: { group: value } });
     },
   };
 }

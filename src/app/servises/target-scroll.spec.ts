@@ -59,14 +59,27 @@ describe('Scroll targets', () => {
     expect(scroll).toHaveBeenCalledTimes(1);
   });
 
+  it('returns directly to the results from the bottom of a long article', () => {
+    const fixture = TestBed.createComponent(ScrollHost);
+    const target: HTMLElement = fixture.nativeElement.querySelector('#anchor-test');
+    spyOn(target, 'getBoundingClientRect').and.returnValue(new DOMRect(0, -2000));
+    const scroll = spyOn(target, 'scrollIntoView');
+    fixture.componentInstance.catalogue('anchor-test');
+    expect(scroll).not.toHaveBeenCalled();
+    fixture.detectChanges();
+    expect(scroll).toHaveBeenCalledOnceWith({ behavior: 'instant', block: 'start' });
+  });
+
   it('scrolls to the updated catalogue once and drops work when leaving the page', () => {
     const fixture = TestBed.createComponent(ScrollHost);
-    const scroll = spyOn(HTMLElement.prototype, 'scrollIntoView');
+    const target: HTMLElement = fixture.nativeElement.querySelector('#anchor-test');
+    spyOn(target, 'getBoundingClientRect').and.returnValue(new DOMRect(0, 165));
+    const scroll = spyOn(target, 'scrollIntoView');
     const { catalogue } = fixture.componentInstance;
     catalogue('anchor-test');
     catalogue('anchor-test');
     fixture.detectChanges();
-    expect(scroll).toHaveBeenCalledOnceWith({ behavior: 'smooth', block: 'start' });
+    expect(scroll).toHaveBeenCalledOnceWith({ behavior: 'instant', block: 'start' });
     catalogue('anchor-test');
     fixture.destroy();
     TestBed.inject(ApplicationRef).tick();
