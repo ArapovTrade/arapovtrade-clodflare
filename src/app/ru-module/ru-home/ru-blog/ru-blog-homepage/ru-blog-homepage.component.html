@@ -241,6 +241,7 @@
     <div class="author-page_main-block_image-block">
       <img
         src="/assets/redesignArapovTrade/img/free_courses_img.png"
+        width="554" height="496"
         alt="" loading="lazy" decoding="async"
       />
     </div>
@@ -253,11 +254,7 @@
   ></div>
   <div
     class="author-page_main-block_bg-image"
-    [ngStyle]="{
-      background: isDark
-        ? 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-image.png) no-repeat'
-        : 'url(/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-image-light.png) no-repeat',
-    }"
+    [class.library-bg-dark]="isDark"
   ></div>
   <div [ngClass]="{ image_table_block: isDark }"></div>
   <div
@@ -389,6 +386,7 @@
                 ? '/assets/redesignArapovTrade/img/search-icon-light.png'
                 : '/assets/redesignArapovTrade/img/search-icon-dark.png'
             "
+            width="32" height="32"
             alt="ico"
         /></span>
       </div>
@@ -492,6 +490,7 @@
                 ? '/assets/redesignArapovTrade/img/fa7-solid_angle-down.png'
                 : '/assets/redesignArapovTrade/img/fa8-solid_angle-down.png'
             "
+            width="12" [attr.height]="isDark ? 16 : 7"
             alt="ico"
         /></span>
       </div>
@@ -620,11 +619,13 @@
                   <img
                     *ngIf="isDark"
                     src="/assets/redesignArapovTrade/img/read-more_icon.png"
+                    width="8" height="14"
                     alt="more"
                   />
                   <img
                     *ngIf="!isDark"
                     src="/assets/redesignArapovTrade/img/read-more_icon-light.png"
+                    width="8" height="14"
                     alt="more"
                   />
                 </span>
@@ -712,6 +713,7 @@
                       ? '/assets/redesignArapovTrade/img/search-icon-light.png'
                       : '/assets/redesignArapovTrade/img/search-icon-dark.png'
                   "
+                  width="32" height="32"
                   alt="ico"
               /></span>
             </div>
@@ -857,6 +859,7 @@
                 [src]="article.imgUkr"
                 [alt]="article.titleRus"
                 loading="lazy"
+                width="70" height="70"
                 class="article-img"
               />
               <h3
@@ -891,6 +894,7 @@
                 ? '/assets/redesignArapovTrade/img/banner.png'
                 : '/assets/redesignArapovTrade/img/banner-light.jpg'
             "
+            width="328" height="512" loading="lazy"
             alt="img"
           />
         </div>

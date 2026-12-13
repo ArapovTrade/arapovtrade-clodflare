@@ -1,4 +1,37 @@
-@mixin layout {
+@mixin layout($locale, $title-scale) {
+  // Match each translated title's width while Advent Pro loads.
+  @font-face {
+    font-family: 'Library Heading #{$locale}';
+    src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
+      local('Roboto-Bold'), local('Liberation Sans Bold'), local('Arial');
+    font-weight: 600;
+    size-adjust: $title-scale;
+    // Keep spaces at normal width even if the Latin subset arrives before Cyrillic.
+    unicode-range: U+0041-005A, U+0061-007A, U+0400-04FF;
+  }
+
+  .author-page_main-block_title-block {
+    font-family: 'Advent Pro', 'Library Heading #{$locale}', Arial, sans-serif;
+    line-height: 1.2;
+  }
+
+  .author-page_main-block_description-text {
+    font-family: 'Lato', Arial, sans-serif;
+  }
+
+  .author-page_main-block_bg-image {
+    background-color: #0089c40d;
+
+    &.library-bg-dark {
+      background-color: #ffc4270d;
+    }
+  }
+
+  .banner img,
+  .author-page_main-block_image-block img {
+    height: auto;
+  }
+
   // The header offsets vary by layer. All layers end at the same section edge.
   .author-page_section-one > :is(.author-page_main-block_bg, .author-page_main-block_bg-image, .image_table_block, .mask_archive_main) {
     bottom: 0;
@@ -187,6 +220,17 @@
       overflow-wrap: anywhere;
     }
   }
+
+  @media (max-width: 540px) {
+    .author-page_main-block_bg {
+      background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light-416.webp');
+
+      &.library-bg-dark {
+        background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-416.webp');
+      }
+    }
+  }
+
   @media (max-width: 680px) {
     .item-flex > div {
       width: calc(100% - 40px);

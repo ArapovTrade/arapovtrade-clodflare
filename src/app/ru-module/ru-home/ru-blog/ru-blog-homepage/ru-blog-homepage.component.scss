@@ -136,7 +136,7 @@
   top: 83%;
   left: 89%;
 
-  background: url(/assets/redesignArapovTrade/img/cube-free-courses.png)
+  background: url(/assets/redesignArapovTrade/img/cube-free-courses.webp)
     no-repeat center;
   background-size: 100% 100%;
   z-index: 209;
@@ -1763,4 +1763,4 @@ display: flex
 }
 }
 
-@include library-mobile.layout;
+@include library-mobile.layout('ru', 75.35%);
