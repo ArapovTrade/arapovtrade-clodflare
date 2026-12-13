@@ -4530,40 +4530,6 @@ letter-spacing: 0%;
   padding: 0;
 }
 
-// реклама
-// .ad-inarticle{
-//   display:block; width:100%; max-width:100%;
-//   margin:32px auto; overflow:hidden; min-height:50px; clear:both;
-  
-// }
-// .ad-inarticle ins.adsbygoogle{ display:block !important; width:100% !important; margin:0 auto; }
-// @media (max-width:600px){ .ad-inarticle{ margin:24px auto; } }
-.ad-inarticle {
-  display: block; width: 100%; max-width: 100%;
-  margin: 32px auto; overflow: hidden; min-height: 50px; clear: both;
-}
-
-.ad-inarticle ins.adsbygoogle {
-  display: block !important;
-  width: 100% !important;
-  margin: 0 auto;
-}
-
-// официальный способ от Google — скрывает сам блок, если реклама не загрузилась
-.ad-inarticle ins.adsbygoogle[data-ad-status="unfilled"] {
-  display: none !important;
-}
-
-// убирает отступы родителя, если внутри пустой блок
-.ad-inarticle:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
-  margin: 0;
-  min-height: 0;
-}
-
-@media (max-width: 600px) {
-  .ad-inarticle { margin: 24px auto; }
-}
-
 // Fit the visible 1026 x 1122 artwork inside the desktop column. The PNG has transparent margins of 207 px left and 99 px top.
 @media (min-width: 1201px) {
   .seventh-block .right-37 .money-tree {

@@ -7,7 +7,6 @@ import {
   Renderer2,
   RendererFactory2,
   Inject,
-  AfterViewInit,
   OnDestroy,
   OnInit,
 } from '@angular/core';
@@ -26,14 +25,12 @@ import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
-import { isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
 @Component({
   selector: 'app-cover',
   templateUrl: './cover.component.html',
   styleUrl: './cover.component.scss',
 })
-export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
+export class CoverComponent implements OnInit, OnDestroy {
   dropdownOpen = false;
   checkLang!: number;
   private destroy$ = new Subject<void>();
@@ -55,26 +52,8 @@ export class CoverComponent implements OnInit, AfterViewInit, OnDestroy {
     private meta: Meta,
     private titleService: Title,
     private metaTegServ: MetaservService,
-    @Inject(PLATFORM_ID) private platformId: Object,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
-  }
-
-  ngAfterViewInit() {
-    if (!isPlatformBrowser(this.platformId)) {
-      return;
-    }
-
-    setTimeout(() => {
-      try {
-        (window as any).adsbygoogle = (window as any).adsbygoogle || [];
-
-        (window as any).adsbygoogle.push({});
-      } catch (e) {
-        console.error('adsbygoogle error', e);
-      }
-    }, 300);
-     
   }
 
   languageFragment(lang: string): string | undefined {

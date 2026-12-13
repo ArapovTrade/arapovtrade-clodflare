@@ -1,9 +1,7 @@
 import { injectTargetScroll } from '../../../../servises/target-scroll';
 import { translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
-import { ChangeDetectorRef, Component, Renderer2, RendererFactory2,
-   
-  Inject,   AfterViewInit, OnDestroy,OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Renderer2, RendererFactory2, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LangService } from '../../../../servises/lang.service';
 import { SearchServiceService } from '../../../../servises/search-service.service';
@@ -18,17 +16,12 @@ import { MetaservService } from '../../../../servises/metaserv.service';
  import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
-declare global {
-  interface Window { adsbygoogle: any[]; }
-}
-import { isPlatformBrowser } from '@angular/common';
-import {   PLATFORM_ID } from '@angular/core';
 @Component({
   selector: 'app-cover-en',
   templateUrl: './cover-en.component.html',
   styleUrl: './cover-en.component.scss'
 })
-export class CoverEnComponent implements   AfterViewInit  {
+export class CoverEnComponent implements OnInit, OnDestroy {
 
 dropdownOpen = false;
   checkLang!: number;
@@ -51,41 +44,10 @@ dropdownOpen = false;
      @Inject(DOCUMENT) private document: Document,
       private meta: Meta,
          private titleService: Title,
-         private metaTegServ: MetaservService,@Inject(PLATFORM_ID) private platformId: Object  
-    ) {
-        
-        this.renderer = rendererFactory.createRenderer(null, null);
-     
-    
-     
-   
-     
+      private metaTegServ: MetaservService
+  ) {
+    this.renderer = rendererFactory.createRenderer(null, null);
   }
-   ngAfterViewInit() {
-// setTimeout(() => {
-//       try {
-//         (window.adsbygoogle = window.adsbygoogle || []).push({});
-//       } catch (e) {
-//         console.error('adsbygoogle error', e);
-//       }
-//     }, 300);
-if (!isPlatformBrowser(this.platformId)) {
-    return;
-  }
-
-  setTimeout(() => {
-    try {
-      (window as any).adsbygoogle =
-        (window as any).adsbygoogle || [];
-
-      (window as any).adsbygoogle.push({});
-    } catch (e) {
-      console.error('adsbygoogle error', e);
-    }
-  }, 300);
-
-  
-}
 
   languageFragment(lang: string): string | undefined {
     return translatedFragment(this.route.snapshot.fragment, 'en', lang, this.router.url);
