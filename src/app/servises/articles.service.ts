@@ -108,32 +108,23 @@ export class ArticlesService {
     return this.groupsEng;
   }
   getRandomUkArticles() {
-    // const shuffled = [...this.ukrArtickles].sort(() => 0.5 - Math.random());
-    // return shuffled.slice(0, 4);
-     const targetLinks = [ 
-      'trading-faq',
-      'library-knowledge-map',
-      'volume-analysis',
-      'market-microstructure', 
-      
-    ];
-    return this.ukrArtickles.filter((article) =>
-      targetLinks.includes(article.linkUkr),
-    );
+    const thumbnails: Record<string, string> = {
+      'trading-faq': 'trading-faq.webp',
+      'library-knowledge-map': 'library-knowledge-map-v2.webp',
+      'volume-analysis': 'volmarketanalisys.webp',
+      'market-microstructure': 'stockorderbook.webp',
+    };
+    // Only sidebar cards use these copies. Search and full-size covers use the originals.
+    return this.ukrArtickles
+      .filter(article => Object.hasOwn(thumbnails, article.linkUkr))
+      .map(article => {
+        const thumbnail = '/assets/img/sidebar/' + thumbnails[article.linkUkr];
+        return { ...article, imgUkr: thumbnail, imgUk: thumbnail, imgEn: thumbnail };
+      });
   }
+
   getRandomUkArticlesFive() {
-    // const shuffled = [...this.ukrArtickles].sort(() => 0.5 - Math.random());
-    // return shuffled.slice(0, 5);
-    const targetLinks = [ 
-      'trading-faq',
-      'library-knowledge-map',
-      'volume-analysis',
-      'market-microstructure',
-       
-    ];
-    return this.ukrArtickles.filter((article) =>
-      targetLinks.includes(article.linkUkr),
-    );
+    return this.getRandomUkArticles();
   }
 
   ukrArtickles: artickle[] = [
