@@ -1804,21 +1804,21 @@
           <p class="bitcoin0widget_svg-change-label">+3.82%</p>
         </div>
       </div>
-      <div class="numbers-widget">
-        @if (isDark) {
-          <img src="/assets/redesignArapovTrade/img/home-numbers-dark.svg" width="137" height="729" alt="" loading="lazy" decoding="async" fetchpriority="low">
-
-        } @else if (!isDark) {
-          <img src="/assets/redesignArapovTrade/img/home-numbers-light.svg" width="137" height="729" alt="" loading="lazy" decoding="async" fetchpriority="low">
-        }
-      </div>
-      <div class="numbers-widget-phone">
-        @if (isDark) {
-          <img src="/assets/redesignArapovTrade/img/home-numbers-phone-dark.svg" width="75" height="590" alt="" loading="lazy" decoding="async" fetchpriority="low">
-        } @else if (!isDark) {
-          <img src="/assets/redesignArapovTrade/img/home-numbers-phone-light.svg" width="86" height="590" alt="" loading="lazy" decoding="async" fetchpriority="low">
-        }
-      </div>
+      <picture class="numbers-widget">
+        <source
+          media="(max-width: 766px)"
+          [attr.srcset]="isDark
+            ? '/assets/redesignArapovTrade/img/home-numbers-phone-dark.svg'
+            : '/assets/redesignArapovTrade/img/home-numbers-phone-light.svg'"
+          [attr.width]="isDark ? 75 : 86"
+          height="590">
+        <img
+          [src]="isDark
+            ? '/assets/redesignArapovTrade/img/home-numbers-dark.svg'
+            : '/assets/redesignArapovTrade/img/home-numbers-light.svg'"
+          width="137" height="729" alt=""
+          loading="eager" decoding="async" fetchpriority="high">
+      </picture>
       <div
         class="uah-widget"
         [ngStyle]="{

@@ -561,9 +561,6 @@
 .bitcoin-widget_svg-phone{
   display: none;
 }
-.numbers-widget-phone{
-  display: none;
-}
 @media (min-width: 767px) and (max-width: 1200px) {
 }
 
@@ -689,14 +686,10 @@ width: 90px;
   position: relative;
   top: 10px;
 }
-.numbers-widget{display: none;}
-.numbers-widget-phone{
-  display: block;
-   position: absolute;
-  right: 0px;
-  top: 66px;
-  z-index: 1;
-}
+  .numbers-widget {
+    right: 0;
+    top: 66px;
+  }
 .uah-widget{
   display: none;
 }
