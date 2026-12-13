@@ -1,0 +1,1397 @@
+@use "layout";
+
+// The three translations use the same structure with different text and image dimensions.
+$mobile-title-width: 554.47px !default;
+$card-font-size: 13px !default;
+$mask-height: 750px !default;
+$intro-line-height: null !default;
+
+.open-ecosystem {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 70px;
+  padding-bottom: 87px;
+}
+
+.open-ecosystem-dark {
+  background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+}
+
+.open-ecosystem-light {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 1) 28%
+    );
+}
+
+.open-ecosystem_title-block {
+  width: fit-content;
+  margin: 64px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
+
+.open-ecosystem_label {
+  width: 240px;
+  height: 40px;
+  color: #0c263a;
+  font-family: "Lato";
+  font-size: 18px;
+  line-height: 155%;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.open-ecosystem_header {
+  font-family: "Sora";
+  font-size: 64px;
+  font-weight: bold;
+  text-align: center;
+  line-height: normal;
+  margin-top: 16px;
+  width: 100%;
+  height: 80px;
+  word-spacing: -6px;
+}
+
+.open-ecosystem_header-dark {
+  color: white;
+}
+
+.open-ecosystem_header-light {
+  color: #03314b;
+  span {
+    background: linear-gradient(90deg, #025a8c, #017ec4);
+    z-index: 174;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.open-ecosystem_text {
+  width: 100%;
+  font-family: "Lato";
+  font-size: 18px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.open-ecosystem_btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 45px;
+  margin-bottom: 20px;
+  height: 43px;
+}
+
+.open-ecosystem_btn .pochaty-navchannya {
+  padding: 10px 30px !important;
+  display: inline-block;
+}
+
+.open-ecosystem_cards {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 92px;
+  z-index: 100;
+}
+
+.open-ecosystem_card {
+  width: 296px;
+  padding: 24px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  gap: 16px;
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+
+.open-ecosystem_card-dark {
+  background: rgba(18, 24, 36, 0.4392);
+}
+
+.open-ecosystem_card-light {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #0183cd;
+}
+
+.shadow-box-dark {
+  box-shadow:
+    0px 16px 48px 0px rgba(6, 35, 63, 0.03),
+    0px 0px 20px 0px rgba(255, 205, 41, 0.15);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.shadow-box-dark:hover {
+  border-color: rgba(255, 205, 41, 0.5);
+  box-shadow:
+    0px 16px 48px 0px rgba(6, 35, 63, 0.03),
+    0px 0px 20px 0px rgba(255, 218, 8, 0.5);
+}
+
+.shadow-box-light {
+  box-shadow:
+    0px 16px 48px 0px rgba(6, 35, 63, 0.03),
+    0px 0px 48px 0px rgba(6, 35, 63, 0.15);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.shadow-box-light:hover {
+  border-color: #0183cd;
+  box-shadow:
+    0px 16px 48px 0px rgba(6, 35, 63, 0.03),
+    0px 0px 20px 0px rgba(0, 130, 204, 0.5);
+}
+
+/* Золотая рамка */
+.open-ecosystem_card-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background:
+    /* TOP */
+    linear-gradient(
+      90deg,
+      rgba(201, 161, 59, 0.1) 0%,
+      rgba(201, 161, 59, 0.18) 25%,
+      rgba(242, 209, 122, 1) 40%,
+      rgba(242, 209, 122, 0.85) 47%,
+      rgba(201, 161, 59, 0.35) 65%,
+      rgba(201, 161, 59, 0.1) 100%
+    )
+    top / 100% 1px no-repeat,
+    /* RIGHT */
+    linear-gradient(
+      180deg,
+      rgba(201, 161, 59, 0.08) 0%,
+      rgba(201, 161, 59, 0.3) 25%,
+      rgba(242, 209, 122, 0.95) 55%,
+      rgba(201, 161, 59, 0.3) 75%,
+      rgba(201, 161, 59, 0.08) 100%
+    )
+    right / 1px 100% no-repeat,
+    /* BOTTOM */
+    linear-gradient(
+      90deg,
+      rgba(201, 161, 59, 0.1) 0%,
+      rgba(201, 161, 59, 0.45) 30%,
+      rgba(242, 209, 122, 1) 58%,
+      rgba(201, 161, 59, 0.25) 78%,
+      rgba(201, 161, 59, 0.1) 100%
+    )
+    bottom / 100% 1px no-repeat,
+    /* LEFT */
+    linear-gradient(
+      180deg,
+      rgba(201, 161, 59, 0.1) 0%,
+      rgba(242, 209, 122, 0.75) 35%,
+      rgba(201, 161, 59, 0.25) 55%,
+      rgba(201, 161, 59, 0.08) 100%
+    )
+    left / 1px 100% no-repeat;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.youtube_ellipse-one {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #00e5ff;
+  opacity: 0.15;
+  filter: blur(30px);
+}
+
+.youtube_ellipse-two {
+  position: absolute;
+  top: -10px;
+  left: -18px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #ff0000;
+  opacity: 0.25;
+  filter: blur(30px);
+}
+
+.youtube_ellipse-three {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #f59e0b;
+  opacity: 0.2;
+  filter: blur(30px);
+}
+
+.youtube_ellipse-four {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #9d4edd;
+  opacity: 0.2;
+  filter: blur(30px);
+}
+
+.youtube_ellipse-five {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #00e5ff;
+  opacity: 0.2;
+  filter: blur(30px);
+}
+
+.yellow-one,
+.yellow-two,
+.yellow-three {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  width: 100px;
+  height: 4px;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.yellow-two {
+  top: 100%;
+}
+
+.yellow-three {
+  width: 4px;
+  height: 100px;
+  left: 100%;
+  top: 35%;
+}
+
+.bg-glow-blue-left {
+  width: 600px;
+  height: 600px;
+  position: absolute;
+  filter: blur(150px);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.bg-glow-blue-right {
+  width: 600px;
+  height: 600px;
+  position: absolute;
+  left: 1159px;
+  top: 200px;
+  filter: blur(150px);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.rectangless_graff {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+}
+
+.rectangless_graff svg {
+  width: 100%;
+}
+
+.open-ecosystem_card_frame {
+  width: 248px;
+  height: 125px;
+  gap: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame_block {
+  width: 56px;
+  height: 56px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.0314);
+  border: 1px solid rgba(255, 255, 255, 0.1255);
+}
+
+.frame_block-title {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: normal;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.7px;
+}
+
+.frame_block-text {
+  font-family: "Lato";
+  font-size: $card-font-size;
+  line-height: 145%;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.frame_block-link {
+  margin-top: 17px;
+  font-family: "Lato";
+  font-size: 15px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  transition: padding-left 0.5s ease-out;
+}
+
+.read_more-text-dark:hover {
+  color: #ffcd29 !important;
+  cursor: pointer;
+  padding-left: 15px;
+  svg {
+    path {
+      stroke: #ffcd29 !important;
+    }
+  }
+}
+
+.read_more-text-light:hover {
+  color: #0082cc !important;
+  cursor: pointer;
+  padding-left: 15px;
+  svg {
+    path {
+      stroke: #0082cc !important;
+    }
+  }
+}
+
+.spx-widget {
+  z-index: 1;
+  width: 220px;
+  height: 162px;
+  position: absolute;
+  left: 68px;
+  top: 330px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.251);
+  transform: rotate(-17.46deg);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  opacity: 0.4;
+  border-radius: 12px;
+}
+
+.spx-widget_title {
+  display: flex;
+  justify-content: space-between;
+  p {
+    font-family: "Lato";
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 150%;
+    color: #cccccc;
+    margin: 0;
+  }
+}
+
+.spx-widget_price1,
+.bitcoin0widget_svg-price {
+  font-family: "Big Shoulders Display";
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 150%;
+  margin: 0;
+}
+
+.spx-widget_price2 {
+  font-family: "Geist";
+  font-size: 11px;
+  line-height: 150%;
+  color: #00c853;
+  margin: 0;
+}
+
+.spx-widget_chart2 {
+  border-top: 1px solid #222222;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.spx-widget_chart2_item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.spx-widget_chart2_item-label,
+.spx-widget_chart2_item-value {
+  font-family: "Geist";
+  font-size: 10px;
+  line-height: 150%;
+  margin: 0;
+}
+
+.spx-widget_chart2_item-value {
+  color: #cccccc;
+}
+
+.bitcoin-widget {
+  z-index: 2;
+  position: absolute;
+  left: 904px;
+  top: 384px;
+  transform: rotate(7.03deg);
+  width: 240px;
+  height: 133px;
+  display: flex;
+  border-radius: 12px;
+  flex-direction: column-reverse;
+  opacity: 0.3;
+  padding: 0 16px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.251);
+}
+
+.bitcoin0widget_svg-change {
+  width: 208px;
+  height: 16px;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  top: 15px;
+}
+
+.bitcoin0widget_svg-change-value {
+  font-family: "Geist";
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 150%;
+  margin: 0;
+}
+
+.bitcoin0widget_svg-change-label {
+  font-family: "Geist";
+  font-size: 11px;
+  font-weight: semibold;
+  line-height: 150%;
+  color: #00c853;
+  margin: 0;
+}
+
+.bitcoin0widget_svg {
+  position: relative;
+  top: 10px;
+}
+
+.bitcoin0widget_svg-price {
+  position: relative;
+  top: 20px;
+}
+
+.numbers-widget {
+  position: absolute;
+  right: 14px;
+  top: 80px;
+  z-index: 1;
+}
+
+.uah-widget {
+  width: 150px;
+  height: 58px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  filter: blur(2px);
+  transform: rotate(15deg);
+  position: absolute;
+  left: 210px;
+  top: 745px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.uah-widget_first {
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  line-height: 20px;
+}
+
+.uah-widget_first-label {
+  font-family: "Lato";
+  font-weight: bold;
+  font-size: 14px;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+.uah-widget_first-price {
+  font-family: "Geist";
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.uah-widget_two {
+  color: #00e676;
+  font-family: "Geist";
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+}
+
+.bitcoin-widget_svg-phone {
+  display: none;
+}
+
+@media (max-width: 766px) {
+  .open-ecosystem {
+    padding: 0 20px;
+    margin-bottom: 72px;
+  }
+
+  .open-ecosystem_title-block {
+    // Keep the original mobile title width with the shorter subtitle.
+    width: min(100%, $mobile-title-width);
+    margin-top: 70px;
+  }
+
+  .open-ecosystem_label {
+    width: 220px;
+    height: 30px;
+  }
+
+  .open-ecosystem_header {
+    font-size: 38px;
+    margin-top: 40px;
+    height: fit-content;
+  }
+
+  .open-ecosystem_text {
+    width: 85%;
+    margin-top: 25px;
+  }
+
+  .open-ecosystem_btn {
+    width: 227px;
+    margin: 45px auto 20px;
+  }
+
+  .youtube_ellipse-one,.youtube_ellipse-two,.youtube_ellipse-three,.youtube_ellipse-four,.youtube_ellipse-five {
+    width: 60px;
+    height: 60px;
+  }
+
+  .youtube_ellipse-two {
+    opacity: 0.35;
+  }
+
+  .open-ecosystem_card-light {
+    border: 1px solid #0183cd;
+  }
+
+  .bg-glow-blue-left {
+    left: -291px !important;
+    top: 84px !important;
+  }
+
+  .bg-glow-blue-right {
+    left: 165px !important;
+    top: 84px !important;
+  }
+
+  .rectangless_graff {
+    display: none;
+  }
+
+  .spx-widget {
+    width: 88px;
+    height: 64px;
+    padding: 6px;
+    border-radius: 5px;
+    opacity: 40%;
+    gap: 2px;
+    left: 0px;
+    top: 260px;
+    svg {
+      width: 6px;
+      height: 17px;
+    }
+  }
+
+  .spx-widget_title {
+    height: 6px;
+  }
+
+  .spx-widget_title p {
+    font-size: 5px;
+  }
+
+  .spx-widget_price1 {
+    font-size: 11px;
+  }
+
+  .spx-widget_price2 {
+    font-size: 4px;
+  }
+
+  .spx-widget_chart2 {
+    padding-top: 2px;
+    margin-top: 2px;
+    gap: 1px;
+  }
+
+  .spx-widget_chart2_item-label, .spx-widget_chart2_item-value {
+    font-size: 4px;
+  }
+
+  .spx-widget_chart2 {
+    border-top: 0.4px solid #222222;
+  }
+
+  .bitcoin-widget {
+    border-radius: 5px;
+    width: 104px;
+    height: 57px;
+    left: 6px;
+    top: 49px;
+    padding: 0 6px;
+  }
+
+  .bitcoin0widget_svg {
+    display: none;
+  }
+
+  .bitcoin-widget_svg-phone {
+    display: block;
+    position: relative;
+    top: 7px;
+  }
+
+  .bitcoin0widget_svg-price {
+    font-size: 10px;
+    position: relative;
+    top: 10px;
+  }
+
+  .bitcoin0widget_svg-change-value, .bitcoin0widget_svg-change-label {
+    font-size: 5px;
+  }
+
+  .bitcoin0widget_svg-change {
+    width: 90px;
+    position: relative;
+    top: 10px;
+  }
+
+  .numbers-widget {
+    right: 0;
+    top: 66px;
+  }
+
+  .uah-widget {
+    display: none;
+  }
+}
+
+.what-is-arapov-trade {
+  position: relative;
+}
+
+.lato-regular {
+  font-family: "Lato";
+  font-weight: 400;
+  font-style: normal;
+}
+
+.flex-row-f {
+  position: relative;
+  height: fit-content;
+  z-index: 241;
+}
+
+.flex-row-e {
+  width: 81.26%;
+  height: fit-content;
+  margin: 0 auto;
+  display: flex;
+  padding-top: 64px;
+  justify-content: space-between;
+}
+
+.coins {
+  position: absolute;
+  width: 12.1%;
+  height: 12.68%;
+  top: -60px;
+  left: -60px;
+  background: url(/assets/redesignArapovTrade/img/Coins.png) no-repeat center;
+  background-size: 100% 100%;
+  z-index: 209;
+}
+
+.image {
+  border-radius: 20px;
+  width: 377px;
+  height: 576px;
+  transition:
+    background-image 1s ease,
+    width 0.3s ease;
+  z-index: 210;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  margin-top: 80px;
+}
+
+.shadow-dark {
+  box-shadow: 0 0 10px #f7b709;
+}
+
+.zagolovok {
+  width: 678px;
+  font-family: Advent Pro;
+  font-size: 60px;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: -0.67px;
+  z-index: 300;
+  position: relative;
+  line-height: normal;
+  margin-bottom: 35px;
+  transition:
+    color 0.5s ease,
+    width 0.3s ease;
+}
+
+.navchannya-treidzingu-z-nulya {
+  color: #ffffff;
+  font-family: Advent Pro;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 90px;
+  text-align: left;
+  letter-spacing: -0.67px;
+}
+
+.posibnik-dlya-pochatkivtsiv {
+  color: #fcda35;
+  font-family: Advent Pro;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: left;
+  letter-spacing: -0.67px;
+}
+
+.tekst-opisanye {
+  display: flex;
+  justify-content: space-between;
+  width: 675px;
+  color: #ffffff;
+  font-family: "Lato";
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 150%;
+  text-align: left;
+  z-index: 237;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.pochaty-navchannya {
+  padding: 15px 45px;
+  color: #03314b;
+  font-family: "Lato";
+  font-size: 18px;
+  font-weight: 400;
+  z-index: 236;
+}
+
+.authot_button_block {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  height: 56px;
+}
+
+.bg-shape-1 {
+  position: absolute;
+  width: 1626px;
+  height: 1526.4px;
+  top: -67.437px;
+  left: 237px;
+  background: url(/assets/redesignArapovTrade/img/Top_Right-shape.webp) no-repeat
+    center;
+  background-size: cover;
+  z-index: 206;
+}
+
+.mask-gradient {
+  position: absolute;
+  width: 100%;
+  height: $mask-height;
+  top: 150px;
+  left: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.001) 50%,
+    rgba(0, 0, 0, 0.9) 62%,
+    rgba(0, 0, 0, 0.95) 80%,
+    #000 100%
+    );
+  background-size: cover;
+  z-index: 211;
+}
+
+.flex-row-ba {
+  position: relative;
+  width: 100%;
+  height: fit-content;
+  margin: 150px auto 150px;
+  z-index: 444;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  position: relative;
+  width: 1166px;
+  margin: 0 auto;
+  height: fit-content;
+  z-index: 188;
+}
+
+.left {
+  flex-shrink: 0;
+  position: relative;
+  width: 480.9px;
+  height: fit-content;
+  z-index: 189;
+}
+
+.right {
+  flex-shrink: 0;
+  position: relative;
+  width: 633px;
+  height: fit-content;
+  z-index: 199;
+}
+
+.dorogiy-chitachu {
+  position: relative;
+  width: fit-content;
+  height: fit-content;
+  margin: 0 0 0 0;
+  font-family: Advent Pro;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: $intro-line-height;
+  text-overflow: initial;
+  white-space: normal;
+  z-index: 203;
+}
+
+.dorogiy {
+  position: relative;
+  font-family: Advent Pro;
+  font-size: 50px;
+  font-weight: 600;
+  text-align: justify;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.chitachu {
+  position: relative;
+  font-family: Advent Pro;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 56px;
+  text-align: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text_second-block {
+  position: relative;
+  width: 95%;
+  height: fit-content;
+  margin: 16px 0 0px 0;
+  font-family: "Lato" !important;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 150%;
+  text-align: left;
+  z-index: 202;
+}
+
+.learning-materials {
+  position: relative;
+  color: #ffffff;
+  font-family: Lato;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+  text-align: left;
+}
+
+.youtube-channel {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+  z-index: 200;
+  border-radius: 8px;
+  cursor: pointer;
+  justify-content: center;
+  padding: 15px 45px;
+  align-items: center;
+  transition: all 0.3s ease;
+  gap: 10.667px;
+  margin-top: 30px;
+  display: flex;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+  width: auto;
+  padding: 0 10px;
+  color: #1f233d;
+  font-family: Open Sans;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  z-index: 201;
+}
+
+.btn-section-one {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  position: relative;
+  z-index: 235;
+  border-radius: 10.667px;
+  overflow: hidden;
+}
+
+.podrobnee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  transition: all 0.3s ease;
+  z-index: 231;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.podrobnee-dark {
+  border: 2px solid #fcda35;
+  background: #22190d;
+}
+
+.podrobnee-light {
+  border: 2px solid #0082cc;
+  background: #f5f5f5;
+}
+
+.podrobnee-light .text-p {
+  color: #0082cc;
+}
+
+.podrobnee-dark .text-p {
+  color: #fcdb35;
+}
+
+@media (min-width: 767px) and (max-width: 1200px) {
+  .follow-us-block {
+    margin-top: 20px;
+  }
+
+  .youtube-channel {
+    padding: 10px 30px;
+    font-size: 16px;
+    font-family: "Lato";
+  }
+
+  .primary-button {
+    font-size: 16px;
+  }
+
+  .hero-section-main {
+    margin-top: 35px;
+  }
+
+  .text-block_one-block {
+    width: 100%;
+    height: fit-content;
+  }
+
+  .flex-row-e {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 0 0 0;
+    height: auto;
+    margin: 0 0 0 20px;
+  }
+
+  .flex-row-f {
+    width: 100%;
+    height: auto;
+  }
+
+  .coins {
+    width: 96px;
+    height: 85px;
+    position: absolute;
+    top: -80px;
+    left: -13px;
+  }
+
+  .zagolovok {
+    line-height: 50px;
+    width: 424px;
+    height: 130px;
+    margin-bottom: 15px;
+    z-index: 300;
+  }
+
+  .navchannya-treidzingu-z-nulya,
+  .posibnik-dlya-pochatkivtsiv {
+    font-size: 40px;
+    line-height: 36px;
+  }
+
+  .tekst-opisanye {
+    width: 75%;
+    font-size: 16px;
+    line-height: 22px;
+    justify-content: space-evenly;
+    text-align: left;
+  }
+
+  .pochaty-navchannya {
+    font-family: "Lato";
+    font-weight: 600;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image {
+    width: 256px;
+    height: 391px;
+    position: absolute;
+    right: 21px;
+    top: 148px;
+    background-repeat: no-repeat !important;
+    background-size: 107% 105% !important;
+    background-position: center !important;
+    margin-top: 50px;
+  }
+
+  .authot_button_block {
+    flex-direction: row;
+    height: 44px;
+    margin: 0;
+  }
+
+  .flex-row-ba {
+    width: 100%;
+    height: auto;
+    margin: 50px auto 0 !important;
+  }
+
+  .row {
+    width: 90%;
+    flex-direction: column-reverse;
+    align-items: center;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .left {
+    width: 500px;
+    height: fit-content;
+    margin: 50px 0;
+    position: relative;
+  }
+
+  .right {
+    width: 100%;
+    height: auto;
+    position: relative;
+    margin-top: 50px;
+  }
+
+  .dorogiy-chitachu {
+    width: 100%;
+    font-size: 28px;
+    text-align: start;
+    margin: 10px 0;
+  }
+
+  .text_second-block {
+    width: 95%;
+    height: auto;
+    font-size: 16px;
+    line-height: 22px;
+    text-align: start;
+  }
+}
+
+@media (max-width: 766px) {
+  .youtube-channel {
+    margin: 0 auto;
+    font-size: 16px;
+    font-family: "Lato";
+    width: 100%;
+    padding: 10px 0;
+    justify-content: center;
+  }
+
+  .primary-button {
+    font-size: 16px;
+  }
+
+  .hero-section-main {
+    margin-top: 0;
+  }
+
+  .text-block_one-block {
+    margin-bottom: 20px;
+  }
+
+  .flex-row-e {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    margin: 0;
+    padding: 20px 0 0 0;
+    width: 100%;
+  }
+
+  .flex-row-f {
+    width: 100%;
+    height: auto;
+  }
+
+  .coins {
+    width: clamp(70px, 13vw + 20px, 96px);
+    height: clamp(60px, 11vh + 15px, 85px);
+    position: absolute;
+    top: clamp(-50px, -10vh - 10px, -80px);
+    left: clamp(-10px, -1.5vw, -13px);
+  }
+
+  .zagolovok {
+    font-size: 35px;
+    width: 100%;
+    height: auto;
+    min-height: 95px;
+    margin: 0;
+  }
+
+  .navchannya-treidzingu-z-nulya,
+  .posibnik-dlya-pochatkivtsiv {
+    font-size: 30px;
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+  }
+
+  .tekst-opisanye {
+    width: 100%;
+    font-size: 16px;
+    line-height: 150%;
+    text-align: left;
+    justify-content: space-evenly;
+    margin-bottom: 10px;
+  }
+
+  .btn-section-one {
+    width: 100%;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .pochaty-navchannya {
+    font-size: 16px;
+    font-family: "Lato";
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .image {
+    background: url(/assets/redesignArapovTrade/img/image-phone-main.svg);
+    width: 265px;
+    height: 391px;
+    margin-top: 0;
+    background-repeat: no-repeat !important;
+    background-size: 107% 105% !important;
+    background-position: center !important;
+  }
+
+  .authot_button_block {
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .flex-row-ba {
+    width: 100%;
+    height: auto;
+    margin-top: 80px;
+    margin-bottom: 0;
+  }
+
+  .row {
+    width: 100%;
+    height: 100%;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .left {
+    width: 95%;
+    margin-top: 50px;
+    position: relative;
+    height: fit-content;
+  }
+
+  .right {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .dorogiy-chitachu {
+    width: 100%;
+    font-size: clamp(24px, 3.7vw + 10px, 28px);
+    text-align: start;
+    margin-top: 0px;
+  }
+
+  .dorogiy,
+  .chitachu {
+    font-size: 32px;
+    text-align: center;
+    line-height: 40px;
+  }
+
+  .text_second-block {
+    width: 100%;
+    height: auto;
+    font-size: clamp(14px, 2.1vw + 5px, 16px);
+    line-height: clamp(20px, 2.9vw, 22px);
+    text-align: start;
+  }
+
+  .phone {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-family: "Lato";
+    font-size: 16px;
+    gap: 10px;
+    padding: 10px 0;
+  }
+}
+
+.follow-us-block {
+  position: relative;
+  top: 0;
+  margin: 25px 0;
+}
+
+.image-wrapper {
+  padding: 10px;
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.5);
+  border-radius: 20px 20px 20px 20px;
+}
+
+.author-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(160deg, #e9edf3, #d7dee8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .author-photo {
+    aspect-ratio: 1 / 1.2;
+    margin: 0 auto;
+  }
+}

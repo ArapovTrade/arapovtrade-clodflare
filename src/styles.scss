@@ -19,7 +19,16 @@ $projectArapov-theme: mat.define-theme(
 
  
 :root {
-  @include mat.all-component-themes($projectArapov-theme);
+  // Articles use expansion panels. The library paginator also uses a page-size select,
+  // a form field, navigation buttons and tooltips.
+  @include mat.core-theme($projectArapov-theme);
+  @include mat.tooltip-theme($projectArapov-theme);
+  @include mat.form-field-theme($projectArapov-theme);
+  @include mat.select-theme($projectArapov-theme);
+  @include mat.paginator-theme($projectArapov-theme);
+  @include mat.button-theme($projectArapov-theme);
+  @include mat.icon-button-theme($projectArapov-theme);
+  @include mat.expansion-theme($projectArapov-theme);
 }
 
 
