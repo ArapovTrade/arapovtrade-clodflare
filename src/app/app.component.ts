@@ -2,7 +2,7 @@ import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
 import { aboutMetadata } from './servises/about-metadata';
-import { library } from './servises/library-metadata.service';
+import { library } from './servises/library-metadata';
 import { courseMetadata } from './servises/course-metadata';
 import {
   Component,

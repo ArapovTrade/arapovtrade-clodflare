@@ -29,6 +29,7 @@ export class LanguagePreload implements PreloadingStrategy {
       targets.add(language);
       targets.add(section ?? '');
       if (page) targets.add(page);
+      else if (section) targets.add(section + '/');
     }
     if (!targets.size) return;
     this.targets = targets;
@@ -40,8 +41,8 @@ export class LanguagePreload implements PreloadingStrategy {
   }
 
   preload(route: Route, load: () => Observable<unknown>): Observable<unknown> {
-    // The site root is a standalone component. Empty child paths load author pages.
-    const key = route.path === '' && route.loadComponent ? '/' : route.path;
+    // The site root, author pages and catalogue all use an empty route path.
+    const key = route.data?.['preloadKey'] ?? (route.path === '' && route.loadComponent ? '/' : route.path);
     if (key === undefined || !this.targets?.has(key)) return EMPTY;
     return defer(load).pipe(catchError(() => EMPTY));
   }

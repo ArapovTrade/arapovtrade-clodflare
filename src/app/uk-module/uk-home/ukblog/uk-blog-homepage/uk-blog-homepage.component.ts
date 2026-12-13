@@ -1,21 +1,21 @@
-import { injectTargetScroll } from '../../../../servises/target-scroll';
-import {
-  ChangeDetectorRef,
-  Component,
-  OnInit,
-} from '@angular/core';
-import { MatPaginatorIntl } from '@angular/material/paginator';
-import { Router } from '@angular/router';
-import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
-import { ArticlesService } from '../../../../servises/articles.service';
-import { PageEvent } from '@angular/material/paginator';
-import { LangService } from '../../../../servises/lang.service';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
-declare var AOS: any;
+import { artickle, ArticlesService } from '../../../../servises/articles.service';
+import { LangService } from '../../../../servises/lang.service';
+import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
+import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
+import { injectTargetScroll } from '../../../../servises/target-scroll';
 import { ThemeservService } from '../../../../servises/themeserv.service';
-import { artickle } from '../../../../servises/articles.service';
-import { ActivatedRoute } from '@angular/router';
+
+declare var AOS: any;
+
 @Component({
+  standalone: true,
+  imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
   providers: [MatPaginatorIntl],
   selector: 'app-uk-blog-homepage',
   templateUrl: './uk-blog-homepage.component.html',

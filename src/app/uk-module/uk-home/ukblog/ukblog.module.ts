@@ -1,20 +1,22 @@
-import { LibrarySidebarDirective } from '../../../servises/library-sidebar.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UkBlogHomepageComponent } from './uk-blog-homepage/uk-blog-homepage.component';
-import { RouterModule } from '@angular/router';
-import { Routes } from '@angular/router';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { MatExpansionModule } from '@angular/material/expansion';
+import { RouterModule, Routes } from '@angular/router';
 import { CoverComponent } from './cover/cover.component';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const routes: Routes = [
   {
     path: '',  
     component: CoverComponent,
     children: [
-      { path: '', component: UkBlogHomepageComponent },
+      {
+        path: '',
+        pathMatch: 'full',
+        data: { preloadKey: 'freestudying/' },
+        loadComponent: () =>
+          import('./uk-blog-homepage/uk-blog-homepage.component').then(
+            (m) => m.UkBlogHomepageComponent,
+          ),
+      },
       {
         path: 'freeeducation', //45 1   
         loadChildren: () =>
@@ -1747,15 +1749,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [UkBlogHomepageComponent, CoverComponent],
-  imports: [
-    LibrarySidebarDirective,
-    CommonModule,
-    MatExpansionModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatPaginatorModule,
-    RouterModule.forChild(routes),
-  ],
+  declarations: [CoverComponent],
+  imports: [CommonModule, RouterModule.forChild(routes)],
 })
 export class UkblogModule {}

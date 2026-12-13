@@ -16,9 +16,9 @@ describe('Language menu preloading', () => {
     strategy = TestBed.inject(LanguagePreload);
   });
 
-  function wouldLoad(path: string, standalone = false) {
+  function wouldLoad(path: string, standalone = false, preloadKey?: string) {
     let loaded = false;
-    const route = standalone ? { path, loadComponent: () => class {} } : { path };
+    const route = standalone ? { path, data: { preloadKey }, loadComponent: () => class {} } : { path };
     strategy.preload(route, () => defer(() => {
       loaded = true;
       return EMPTY;
@@ -32,10 +32,19 @@ describe('Language menu preloading', () => {
     for (const path of ['uk', 'en', 'ru', 'freestudying', 'price-action']) expect(wouldLoad(path)).toBeTrue();
     for (const path of ['', 'books', 'volume-analysis', 'main']) expect(wouldLoad(path)).toBeFalse();
     expect(wouldLoad('', true)).toBeFalse();
+    expect(wouldLoad('', true, 'freestudying/')).toBeFalse();
     strategy.prepare(article);
     expect(preloader).toHaveBeenCalledTimes(1);
     done.complete();
     expect(wouldLoad('price-action')).toBeFalse();
+  });
+
+  it('warms the catalogue only for translations of the catalogue', () => {
+    strategy.prepare(['/uk/freestudying', '/en/freestudying']);
+    expect(wouldLoad('freestudying')).toBeTrue();
+    expect(wouldLoad('', true, 'freestudying/')).toBeTrue();
+    expect(wouldLoad('', true)).toBeFalse();
+    expect(wouldLoad('')).toBeFalse();
   });
 
   it('distinguishes the Ukrainian home page from the author pages', () => {
@@ -43,6 +52,7 @@ describe('Language menu preloading', () => {
     expect(wouldLoad('', true)).toBeTrue();
     expect(wouldLoad('')).toBeFalse();
     expect(wouldLoad('main')).toBeTrue();
+    expect(wouldLoad('', true, 'freestudying/')).toBeFalse();
   });
 
   it('warms the author modules without starting the standalone home page', () => {
