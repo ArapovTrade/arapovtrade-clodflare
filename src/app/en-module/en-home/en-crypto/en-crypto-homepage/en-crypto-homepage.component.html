@@ -2235,39 +2235,37 @@ risk → practice.
           class="buttons-row"
           style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
         >
-          <div
+          <a
+            routerLink="/en/freestudying/freeeducation"
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
               'gradient-block-blue': !isDark,
             }"
           >
-            <a
-              [ngStyle]="{ cursor: 'pointer' }"
-              routerLink="/en/freestudying/freeeducation"
+            <span
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
               I'm a beginner
-            </a>
-          </div>
+            </span>
+          </a>
 
-          <div
+          <a
+            routerLink="/en/freestudying/practic"
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
               'gradient-block-blue': !isDark,
             }"
           >
-            <a
-              [ngStyle]="{ cursor: 'pointer' }"
-              routerLink="/en/freestudying/practic"
+            <span
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
               I already trade
-            </a>
-          </div>
+            </span>
+          </a>
         </div>
       </div>
     </div>

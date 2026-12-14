@@ -2258,39 +2258,37 @@
           class="buttons-row"
           style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
         >
-          <div
+          <a
+            routerLink="/ru/freestudying/freeeducation"
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
               'gradient-block-blue': !isDark,
             }"
           >
-            <a
-              [ngStyle]="{ cursor: 'pointer' }"
-              routerLink="/ru/freestudying/freeeducation"
+            <span
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
               Я новичок
-            </a>
-          </div>
+            </span>
+          </a>
 
-          <div
+          <a
+            routerLink="/ru/freestudying/practic"
             [ngClass]="{
               'youtube-channel': true,
               'gradient-block-orange': isDark,
               'gradient-block-blue': !isDark,
             }"
           >
-            <a
-              [ngStyle]="{ cursor: 'pointer' }"
-              routerLink="/ru/freestudying/practic"
+            <span
               class="primary-button"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
             >
               Я уже торгую
-            </a>
-          </div>
+            </span>
+          </a>
         </div>
       </div>
     </div>
