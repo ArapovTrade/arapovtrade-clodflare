@@ -54,12 +54,17 @@ for (const name of ['banner_books', 'tradingview-record']) {
 }
 add(design + '/courses-main-page-phone.png', design + '/courses-main-page-phone-337.webp', 337, 89);
 
+// The workplace SVG embeds a photograph. Render its mask at sufficient resolution first.
+for (const width of [764, 1146]) {
+  add(design + '/six-block-main-img.svg', design + '/six-block-main-img-' + width + '.webp', width, 88);
+}
+
 function author(file, width, quality) {
   const name = path.parse(file).name + (width ? '-' + width : '');
   add(design + '/' + file, design + '/author-webp/' + name + '.webp', width, quality);
 }
 for (const width of [335, 612]) author('igor-arapov-portrait.png', width, 90);
-for (const width of [529, 794, 1058, 1587]) author('igor-arapov-laptop.jpg', width, 87);
+for (const width of [529, 672, 794, 1058, 1587]) author('igor-arapov-laptop.jpg', width, 87);
 for (const name of ['author-page_main-block_bg', 'author-page_main-block_bg-image', 'author-page_second-block_bg']) {
   for (const theme of ['', '-light']) author(name + theme + '.png');
 }
@@ -79,7 +84,8 @@ async function prepare() {
   if (!jobs.size) throw new Error('No matching image references');
   for (const [dest, { src, width, quality, visibleWidth }] of jobs) {
     const target = path.join(assets, dest);
-    let input = sharp(path.join(assets, src));
+    const optionsSVG = src.endsWith('.svg') ? { density: 180 } : undefined;
+    let input = sharp(path.join(assets, src), optionsSVG);
     if (width) input = input.resize({ width, withoutEnlargement: true });
     if (visibleWidth) {
       const { width: originalWidth, height } = await input.metadata();

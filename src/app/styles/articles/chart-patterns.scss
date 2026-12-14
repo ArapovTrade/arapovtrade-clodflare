@@ -788,3 +788,15 @@ letter-spacing: 0px;
   line-height: 120%;
 }
 
+
+// Keep the opening paragraph stable while regular and italic Lato load separately.
+@media (max-width: 766px) {
+  main[lang="uk"] article > p:first-child {
+    font-family: Lato, Arial, sans-serif;
+
+    :is(strong, dfn) {
+      font-family: Lato, 'Lato Article Fallback', Arial, sans-serif;
+      line-height: 1.2;
+    }
+  }
+}
