@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, PRIMARY_OUTLET, Router, UrlSegment } from '@angular/router';
 import { injectArticleNavigation } from './article-navigation';
 import { ArticlesService } from './articles.service';
+import { libraryGroups } from './library-groups';
 
 describe('Article navigation', () => {
   let router: Router;
@@ -46,17 +47,16 @@ describe('Article navigation', () => {
     it(`opens each ${language} category from an article even if it is already selected`, () => {
       const navigate = spyOn(router, 'navigate').and.resolveTo(true);
       const links = open(`${library}/bitcoin-guide#topic-03`);
-      const groups = { uk: articles.groups, ru: articles.groupsRus, en: articles.groupsEng }[language];
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.addEventListener('change', links.onGroupChange);
-      for (const value of groups) {
-        checkbox.value = value;
+      for (const group of libraryGroups) {
+        checkbox.value = group[language];
         for (const checked of [true, false]) {
           checkbox.checked = checked;
           checkbox.dispatchEvent(new Event('change'));
           expect(navigate.calls.mostRecent().args).toEqual([[library], {
-            queryParams: { group: value },
+            queryParams: { group: group.slug },
           }]);
         }
       }

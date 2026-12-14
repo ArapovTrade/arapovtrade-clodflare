@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { libraryGroups } from './library-groups';
+
 export interface artickle {
   titleUkr: string;
   titleRus: string;
@@ -23,50 +25,10 @@ export interface artickle {
   providedIn: 'root',
 })
 export class ArticlesService {
-  groups = [
-    'Об`ємний аналіз ринку',
-    'Концепція Смарт Мані',
-    'Трейдинг для початківців',
-    'Психологія трейдингу',
-    'Словник трейдера',
-    'Технічний аналіз',
-    'Фундаментальний аналіз',
-    'Криптовалюта',
-    'Приклади угод',
-  ];
-  groupsRus = [
-    'Объемный анализ рынка',
-    'Концепция Смарт Мани',
-    'Трейдинг для начинающих',
-    'Психология трейдинга',
-    'Словарь трейдера',
-    'Технический анализ',
-    'Фундаментальный анализ',
-    'Криптовалюта',
-    'Примеры сделок',
-  ];
-  groupsEng = [
-    'Market Volume Analysis',
-    'Smart Money Concept',
-    'Trading for Beginners',
-    'Trading Psychology',
-    'Trader`s Dictionary',
-    'Technical Analysis',
-    'Fundamental Analysis',
-    'Cryptocurrency',
-    'Trade Examples',
-  ];
-
+  groups = libraryGroups.map(group => group.uk);
+  groupsRus = libraryGroups.map(group => group.ru);
+  groupsEng = libraryGroups.map(group => group.en);
   selectedGroups: string[] = [];
-  // Group labels are translated in the same order. Accept links shared in another language.
-  localizedGroup(label: string | null, target: string[]): string | undefined {
-    if (!label) return undefined;
-    for (const names of [this.groups, this.groupsRus, this.groupsEng]) {
-      const index = names.indexOf(label);
-      if (index !== -1) return target[index];
-    }
-    return undefined;
-  }
 
   getArticleByLink(link: string) {
     return (

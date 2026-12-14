@@ -276,10 +276,4 @@ export class RuCryptoHomepageComponent
 
     this.document.head.appendChild(script);
   }
-
-  protected goToGroup(text: string) {
-    this.router.navigate(['/ru/freestudying'], {
-      queryParams: { group: text },
-    });
-  }
 }

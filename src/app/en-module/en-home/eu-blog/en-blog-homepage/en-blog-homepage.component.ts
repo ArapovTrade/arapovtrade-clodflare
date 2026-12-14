@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { artickle, ArticlesService } from '../../../../servises/articles.service';
 import { LangService } from '../../../../servises/lang.service';
+import { injectLibraryFilter } from '../../../../servises/library-filter';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
 import { injectTargetScroll } from '../../../../servises/target-scroll';
@@ -22,6 +23,8 @@ declare var AOS: any;
   styleUrl: './en-blog-homepage.component.scss',
 })
 export class EnBlogHomepageComponent implements OnInit {
+  private readonly libraryFilter = injectLibraryFilter('en');
+  readonly onGroupChange = this.libraryFilter.onGroupChange;
   private readonly scrollToTarget = injectTargetScroll();
   protected readonly covers = this.artickleServ.libraryCovers('en');
   constructor(
@@ -83,8 +86,7 @@ export class EnBlogHomepageComponent implements OnInit {
     this.lang.setNumber(3);
     this.enGroups = this.artickleServ.getEnglishGroups();
     let previousGroup: string | undefined;
-    this.activateRout.queryParamMap.subscribe(params => {
-      const group = this.artickleServ.localizedGroup(params.get('group'), this.enGroups);
+    this.libraryFilter.selected$.subscribe(group => {
       this.applyGroup(group);
       if (group !== previousGroup && !this.activateRout.snapshot.fragment) {
         this.scrollToTarget('scrollToTop');
@@ -113,15 +115,6 @@ export class EnBlogHomepageComponent implements OnInit {
 
   grr!: any;
   checkedGroup!: any;
-  onGroupChange(event: Event) {
-    const value = (event.target as HTMLInputElement).value;
-    const group = this.artickleServ.selectedGroups.includes(value) ? null : value;
-    this.router.navigate([], {
-      relativeTo: this.activateRout,
-      queryParams: { group },
-      queryParamsHandling: 'merge',
-    });
-  }
 
   private applyGroup(group?: string) {
     this.artickleServ.selectedGroups = group ? [group] : [];

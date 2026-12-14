@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ArticlesService } from './articles.service';
+import { findLibraryGroup } from './library-groups';
 
 /** One instance per article. The router activates a new component for each slug. */
 export function injectArticleNavigation() {
@@ -24,7 +25,7 @@ export function injectArticleNavigation() {
       // From an article, even the current category is a destination.
       // The catalogue handles toggling its own filter separately.
       const { value } = event.target as HTMLInputElement;
-      return router.navigate([library], { queryParams: { group: value } });
+      return router.navigate([library], { queryParams: { group: findLibraryGroup(value)?.slug } });
     },
   };
 }

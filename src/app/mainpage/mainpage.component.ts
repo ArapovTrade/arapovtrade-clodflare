@@ -324,14 +324,4 @@ this.meta.updateTag({
 
   this.document.head.appendChild(script);
 }
-
-
-
-
-   protected goToGroup(text:string){
-     this.router.navigate(['/uk/freestudying'], {
-      queryParams: { group: text },
-    });
-   }
-
 }
