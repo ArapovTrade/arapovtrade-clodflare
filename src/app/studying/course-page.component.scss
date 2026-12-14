@@ -430,6 +430,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     // Keep the stacked layout stable as mobile browser bars move during scroll.
     min-height: 100vh;
     min-height: 100svh;
+    background-position: 0 0, center top;
   }
 
   .author-page_main-block {

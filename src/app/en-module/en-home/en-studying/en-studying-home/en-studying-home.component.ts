@@ -10,7 +10,6 @@ import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../../../../servises/lang.service';
 import { Subscription } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
-declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
 @Component({
@@ -185,18 +184,6 @@ this.meta.updateTag({
   toggleTheme() {
     this.isDark = !this.isDark;
     this.themeService.setTheme(this.isDark);
-
-    this.refreshAOS();
-  }
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
   }
 
   toggleDropdown() {

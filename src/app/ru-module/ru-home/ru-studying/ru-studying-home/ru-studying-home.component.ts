@@ -1,5 +1,4 @@
 import {
-  AfterViewInit,
   ChangeDetectorRef,
   Component,
   Inject,
@@ -11,7 +10,6 @@ import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../../../../servises/lang.service';
 import { Subscription } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
-declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
 @Component({
@@ -20,7 +18,7 @@ import { ThemeservService } from '../../../../servises/themeserv.service';
   styleUrl: '../../../../studying/studying-shell.scss',
 })
 export class RuStudyingHomeComponent
-  implements OnInit, AfterViewInit, OnDestroy
+  implements OnInit, OnDestroy
 {
   constructor(
     private router: Router,
@@ -33,17 +31,6 @@ export class RuStudyingHomeComponent
     private lang: LangService,
   ) {}
 
-  ngAfterViewInit() {
-    setTimeout(() => {
-      if (typeof AOS !== 'undefined') {
-        AOS.init({
-          duration: 1000,
-          once: false,
-          offset: 100,
-        });
-      }
-    }, 500); // Задержка 0.5s
-  }
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) {
@@ -197,18 +184,6 @@ this.meta.updateTag({
   toggleTheme() {
     this.isDark = !this.isDark;
     this.themeService.setTheme(this.isDark);
-
-    this.refreshAOS();
-  }
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
   }
 
   toggleDropdown() {
