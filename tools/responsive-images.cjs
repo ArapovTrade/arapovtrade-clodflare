@@ -10,9 +10,9 @@ const assets = 'public/assets';
 const design = 'redesignArapovTrade/img';
 const jobs = new Map();
 
-function add(src, dest, width, quality) {
+function add(src, dest, width, quality, visibleWidth) {
   if (process.argv[2] && path.basename(src) !== process.argv[2]) return;
-  jobs.set(dest, { src, width, quality });
+  jobs.set(dest, { src, width, quality, visibleWidth });
 }
 
 const covers = new Set(['imbalanceandfvg-ru.png']);
@@ -65,12 +65,27 @@ for (const name of ['author-page_main-block_bg', 'author-page_main-block_bg-imag
 }
 for (const theme of ['', '-dark']) author('section-two_image-block_shape-one' + theme + '.png', null, 93);
 
+// Both book and author pages anchor the artwork at the left edge. Keep its
+// intrinsic size for background-size: cover, but omit pixels outside the viewport.
+for (const theme of ['', '-light']) {
+  const name = 'author-page_main-block_bg-image' + theme;
+  for (const [variant, visibleWidth] of [['phone', 540], ['mobile', 960]]) {
+    add(design + '/' + name + '.png', design + '/author-webp/' + name + '-' + variant + '.webp',
+      null, null, visibleWidth);
+  }
+}
+
 async function prepare() {
   if (!jobs.size) throw new Error('No matching image references');
-  for (const [dest, { src, width, quality }] of jobs) {
+  for (const [dest, { src, width, quality, visibleWidth }] of jobs) {
     const target = path.join(assets, dest);
     let input = sharp(path.join(assets, src));
     if (width) input = input.resize({ width, withoutEnlargement: true });
+    if (visibleWidth) {
+      const { width: originalWidth, height } = await input.metadata();
+      input = input.extract({ left: 0, top: 0, width: visibleWidth, height })
+        .extend({ right: originalWidth - visibleWidth, background: { r: 0, g: 0, b: 0, alpha: 0 } });
+    }
     const options = quality ? { quality, effort: 5, smartSubsample: true } : { lossless: true, effort: 6 };
     const { data, info } = await input.webp(options).toBuffer({ resolveWithObject: true });
     if (width && info.width !== width) throw new Error('Check srcset width for ' + src);

@@ -1,3 +1,5 @@
+@use 'styles/mobile-cover-art';
+
 // Shared by the three localized author components.
 .main-container {
   --profile-ink: #0c263a;
@@ -278,7 +280,7 @@
     aspect-ratio: 529 / 749;
   }
 
-  @each $name in author-page_main-block_bg, author-page_main-block_bg-image, author-page_second-block_bg {
+  @each $name in author-page_main-block_bg, author-page_second-block_bg {
     $selector: if($name == author-page_second-block_bg, section-two-bg, $name);
     .#{$selector} {
       @include author-mobile-background("#{$name}-light");

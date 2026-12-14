@@ -3,11 +3,13 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-ROOT = Path(__file__).resolve().parents[1] / "public/assets/fonts/Lato"
-# Latin, Russian, Ukrainian, punctuation, currencies and the symbols in lessons.
-# styles.scss falls back to the unchanged full face for all other characters.
-RANGES = "0020-00FF,0100-017F,02BC,0300-0308,0327,0391-03C9,0400-045F,0490-0491,2000-206F,2080-2089,20A0-20CF,2116,2122,2190-2199,2212,221A,221E,2248,2260,2264-2265"
-CHARSET = subset.parse_unicodes(RANGES)
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / "public/assets/fonts/Lato"
+# Keep one source of truth for the browser and the subset. Uncommon characters
+# still use the complete original face declared before the UI font.
+CSS = (REPO / "src/styles.scss").read_text()
+RANGES = CSS.split("$lato-ui-range:", 1)[1].split(";", 1)[0]
+CHARSET = subset.parse_unicodes(RANGES.replace("U+", ""))
 
 
 def make_subset(style):
@@ -16,7 +18,8 @@ def make_subset(style):
     options = subset.Options()
     options.name_IDs = ["*"]
     options.name_languages = ["*"]
-    options.layout_features = ["*"]
+    # Preserve normal shaping, kerning, hinting and tabular numbers used by the course.
+    options.layout_features.append("tnum")
     options.recalc_timestamp = False
     subsetter = subset.Subsetter(options=options)
     subsetter.populate(unicodes=CHARSET)

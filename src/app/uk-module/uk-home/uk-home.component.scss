@@ -389,9 +389,40 @@ width: 139%;
 }
 }
 
-//Медиа запрос для мобилки
+// Advent Pro delivers Cyrillic and digits separately. Match each run's width
+// so the date stays on the same line as the name whenever both fit.
+$author-bold: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
+  local('Roboto-Bold'), local('Liberation Sans Bold'), local('Arial');
+
+@font-face {
+  font-family: 'Author Heading UK';
+  src: $author-bold;
+  font-weight: 600;
+  size-adjust: 74.2%;
+  unicode-range: U+0400-04FF;
+}
+
+@font-face {
+  font-family: 'Author Date UK';
+  src: $author-bold;
+  font-weight: 600;
+  size-adjust: 80.8%;
+}
 
 @media (max-width: 766px) {
+  .author-page_main-block_title-block {
+    font-family: 'Advent Pro', 'Author Date UK', Arial, sans-serif;
+
+    h1 {
+      font-family: 'Advent Pro', 'Author Heading UK', Arial, sans-serif;
+    }
+  }
+
+  .author-page_main-block_description-text,
+  .author-profiles a {
+    font-family: 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+  }
+
   .header-new_block{
     padding: 0 20px;
   }

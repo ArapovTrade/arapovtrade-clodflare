@@ -1,0 +1,15 @@
+// Match the theme in the inline background, retaining the original shorthand
+// as a fallback. The mobile files have the same dimensions and alignment.
+$dir: '/assets/redesignArapovTrade/img';
+@each $limit, $variant in (766px: mobile, 480px: phone) {
+  @media (max-width: $limit) {
+    @each $name in author-page_main-block_bg-image, author-page_main-block_bg-image-light {
+      .author-page_main-block_bg-image[style*='#{$name}.'] {
+        background-image: image-set(
+          url('#{$dir}/author-webp/#{$name}-#{$variant}.webp') type('image/webp'),
+          url('#{$dir}/#{$name}.png') type('image/png')
+        ) !important;
+      }
+    }
+  }
+}
