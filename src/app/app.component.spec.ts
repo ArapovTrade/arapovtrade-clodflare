@@ -69,6 +69,39 @@ describe('Page navigation', () => {
     }
   });
 
+  for (const [language, authorName] of [['ru', 'Автор курса'], ['uk', 'Автор курсу'], ['en', 'Course author']]) {
+    it(`keeps the ${language} author once between home and each section in breadcrumbs`, async () => {
+      TestBed.overrideTemplate(AppComponent, progress);
+      const fixture = TestBed.createComponent(AppComponent);
+      fixture.detectChanges();
+      const router = TestBed.inject(Router);
+      const home = language === 'uk' ? '' : '/' + language + '/main';
+      const author = '/' + language;
+      const library = author + '/freestudying';
+      const books = author + '/books';
+      const trails = [
+        [home],
+        [home, author],
+        [home, author, library],
+        [home, author, library, library + '/ai-in-trading'],
+        [home, author, books, books + '/osnovy-treydinga'],
+        [home, author, author + '/studying'],
+      ];
+      router.resetConfig(trails.map(trail => ({ path: trail.at(-1)!.slice(1), pathMatch: 'full', children: [] })));
+      for (const trail of trails) {
+        const path = trail.at(-1)!;
+        await router.navigateByUrl((path || '/') + (path === library ? '?group=technical-analysis' : ''));
+        const scripts = document.head.querySelectorAll('script#page-breadcrumbs');
+        expect(scripts.length).toBe(1);
+        const items = JSON.parse(scripts[0].textContent!).itemListElement;
+        expect(items.map((item: { item: string }) => item.item)).toEqual(
+          trail.map(url => 'https://arapovtrade.com' + url)
+        );
+        if (path !== home) expect(items[1].name).toBe(authorName);
+      }
+    });
+  }
+
   it('shows the first results when a footer link points at the current catalogue', async () => {
     TestBed.overrideTemplate(AppComponent, '<div id="scrollToTop"></div>' + progress);
     const fixture = TestBed.createComponent(AppComponent);

@@ -553,9 +553,9 @@ export class AppComponent implements OnInit, OnDestroy {
     const local = site + '/' + lang;
     const [, section, slug] = path.split('/');
     const trail = [{ name: names['main'], item: lang === 'uk' ? site : local + '/main' }];
-    if (path && !section) trail.push({ name: names['author'], item: local });
-    if (section && section !== 'main') {
-      trail.push({ name: names[section] || pageName, item: local + '/' + section });
+    if (path && section !== 'main') {
+      trail.push({ name: names['author'], item: local });
+      if (section) trail.push({ name: names[section] || pageName, item: local + '/' + section });
       if (slug) trail.push({ name: names[slug] || pageName, item: site + '/' + path });
     }
     this.document.getElementById('page-breadcrumbs')?.remove();
