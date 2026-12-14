@@ -60,6 +60,17 @@ $projectArapov-theme: mat.define-theme(
 @include lato-face('Light', 300);
 @include lato-face('SemiBoldItalic', 500, italic);
 
+// Match Lato's line wrapping while the article font downloads.
+@font-face {
+  font-family: 'Lato Article Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 99%;
+}
+
+:where(.free-courses_main-container main article) p {
+  font-family: 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+}
+
  .main-container, .main-container   {
   max-width: 1580px;
  }
