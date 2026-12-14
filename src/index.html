@@ -6,10 +6,14 @@
     <meta name="robots" content="index, follow" />
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-
-  
-
+    <!-- Keep fallback metrics available before the external stylesheet loads. -->
+    <style>
+      @font-face {
+        font-family: 'Lato Article Fallback';
+        src: local('Arial'), local('Liberation Sans');
+        size-adjust: 99%;
+      }
+    </style>
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <!-- <link

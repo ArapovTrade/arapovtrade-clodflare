@@ -5,18 +5,32 @@ import { BEFORE_APP_SERIALIZED, ServerModule } from '@angular/platform-server';
 import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
 
-// Use the rendered home page's mobile source so the preload matches its theme and breakpoint.
-function preloadMobileNumbers(doc: Document) {
+// Reuse the rendered mobile source so the preload matches the theme and breakpoint.
+function preloadMobileImage(doc: Document) {
   return () => {
-    const source = doc.querySelector('picture.numbers-widget source[media][srcset]');
+    const image = doc.querySelector('img[fetchpriority="high"]');
+    const source = image?.parentElement?.tagName === 'PICTURE'
+      ? image.parentElement.querySelector('source[media][srcset]')
+      : image;
     const viewport = doc.head.querySelector('meta[name="viewport"]');
-    if (!source || !viewport) return;
+    const candidates = source?.getAttribute('srcset')?.trim();
+    if (!source || !viewport || !candidates) return;
 
     const link = doc.createElement('link');
     link.setAttribute('rel', 'preload');
     link.setAttribute('as', 'image');
-    link.setAttribute('href', source.getAttribute('srcset')!);
-    link.setAttribute('media', source.getAttribute('media')!);
+    const media = source.getAttribute('media');
+    if (media) link.setAttribute('media', media);
+    // Let the browser choose the same candidate as the image, including on high-DPI screens.
+    const sizes = source.getAttribute('sizes');
+    if (sizes) {
+      link.setAttribute('imagesrcset', candidates);
+      link.setAttribute('imagesizes', sizes);
+    } else if (!/[\s,]/.test(candidates)) {
+      link.setAttribute('href', candidates);
+    } else {
+      return;
+    }
     link.setAttribute('fetchpriority', 'high');
     doc.head.insertBefore(link, viewport.nextSibling);
   };
@@ -28,7 +42,7 @@ function preloadMobileNumbers(doc: Document) {
     ServerModule,
   ],
   providers: [
-    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileNumbers, deps: [DOCUMENT] },
+    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileImage, deps: [DOCUMENT] },
   ],
   bootstrap: [AppComponent],
 })

@@ -39,6 +39,21 @@ for (const theme of ['', '-light']) {
   const name = design + '/free-courses-page_main-block_bg' + theme;
   add(name + '.webp', name + '-mobile.webp', 832, 83);
 }
+const bookCovers = [
+  'cover_en.jpg', 'cover_en_amazon.png', 'cover_kdp-en.jpg',
+  'IMG000.jpg', 'cover_tom2.jpg', 'cover_psychology.jpg',
+  'cover_osnovy_treidynhu_ua.jpg', 'cover_ukr.png', 'Cover_Psihologiya_Ukrainian.jpg',
+];
+for (const file of bookCovers) {
+  for (const width of [336, 672, 1008]) {
+    add(design + '/' + file, design + '/book-webp/' + path.parse(file).name + '-' + width + '.webp', width, 88);
+  }
+}
+for (const name of ['banner_books', 'tradingview-record']) {
+  add('img/content/' + name + '.png', 'img/content/' + name + '.webp', null, 89);
+}
+add(design + '/courses-main-page-phone.png', design + '/courses-main-page-phone-337.webp', 337, 89);
+
 function author(file, width, quality) {
   const name = path.parse(file).name + (width ? '-' + width : '');
   add(design + '/' + file, design + '/author-webp/' + name + '.webp', width, quality);

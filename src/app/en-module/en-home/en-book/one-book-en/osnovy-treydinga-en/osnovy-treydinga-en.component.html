@@ -261,12 +261,18 @@
     <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
       <div class="author-page_main-block_image-block">
         <img
-          [src]="
-            isDark
-              ? '/assets/redesignArapovTrade/img/cover_en.jpg'
-              : '/assets/redesignArapovTrade/img/cover_en.jpg'
+          src="/assets/redesignArapovTrade/img/cover_en.jpg"
+          srcset="
+            /assets/redesignArapovTrade/img/book-webp/cover_en-336.webp 336w,
+            /assets/redesignArapovTrade/img/book-webp/cover_en-672.webp 672w,
+            /assets/redesignArapovTrade/img/book-webp/cover_en-1008.webp 1008w
           "
+          sizes="(max-width: 766px) 335px, 330px"
+          width="1400"
+          height="2240"
           alt="Trading Fundamentals"
+          loading="eager"
+          fetchpriority="high"
         />
         <div
           [ngClass]="{
@@ -411,16 +417,16 @@
       class="author-page_main-block_bg"
       [ngStyle]="{
         background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg.png)  no-repeat center'
-          : 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) no-repeat center',
+          ? 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg.webp)  no-repeat center'
+          : 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-light.webp) no-repeat center',
       }"
     ></div>
     <div
       class="author-page_main-block_bg-image"
       [ngStyle]="{
         background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image.png) no-repeat'
-          : 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) no-repeat',
+          ? 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image.webp) no-repeat'
+          : 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image-light.webp) no-repeat',
       }"
     ></div>
   </div>
