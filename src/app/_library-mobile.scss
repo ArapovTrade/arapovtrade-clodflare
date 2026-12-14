@@ -222,6 +222,16 @@
   }
 
   @media (max-width: 540px) {
+    // Keep the highlighted phrase on its own line while Advent Pro loads,
+    // including on phones without the local fallback fonts.
+    .author-page_main-block_title-block {
+      font-size: clamp(26px, 8.5vw, 30px);
+
+      > span:first-child {
+        display: block;
+      }
+    }
+
     .author-page_main-block_bg {
       background-image: url('/assets/redesignArapovTrade/img/free-courses-page_main-block_bg-light-416.webp');
 
