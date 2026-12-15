@@ -1,5 +1,6 @@
 // Optional maintenance tool. Run from the repo root with sharp available:
 //   node tools/responsive-images.cjs [original-file-name]
+//   node tools/responsive-images.cjs --verify-full  (read-only, full-size article art)
 // The generated WebP files are checked in. Normal builds don't need sharp.
 // Keep the original extension in derivative names to distinguish e.g. x.jpg and x.png.
 const fs = require('node:fs');
@@ -9,9 +10,14 @@ const sharp = require('sharp');
 const assets = 'public/assets';
 const design = 'redesignArapovTrade/img';
 const jobs = new Map();
+const verifyFull = process.argv[2] === '--verify-full';
+
+function fullSize(dest) {
+  return /^img\/(reading|covers)\/full\//.test(dest);
+}
 
 function add(src, dest, width, quality, visibleWidth) {
-  if (process.argv[2] && path.basename(src) !== process.argv[2]) return;
+  if (verifyFull ? !fullSize(dest) : process.argv[2] && path.basename(src) !== process.argv[2]) return;
   jobs.set(dest, { src, width, quality, visibleWidth });
 }
 
@@ -26,10 +32,13 @@ for (const file of covers) {
   }
 }
 
-// Article templates only request smaller versions of selected heavy images.
+// Mobile sources use fixed widths. Desktop diagrams keep all original pixels.
 for (const file of fs.readdirSync('src/app', { recursive: true })) {
-  if (!file.endsWith('.html')) continue;
+  if (!/\.(html|scss)$/.test(file)) continue;
   const text = fs.readFileSync(path.join('src/app', file), 'utf8');
+  for (const [url, image] of text.matchAll(/img\/(?:reading|covers)\/full\/([\w.-]+)\.webp/g)) {
+    add('img/content/' + image, url);
+  }
   for (const [url, width, image] of text.matchAll(/img\/reading\/(\d+)\/([\w.-]+)\.webp/g)) {
     add('img/content/' + image, url, Number(width), image.endsWith('.webp') ? 88 : 89);
   }
@@ -80,12 +89,33 @@ for (const theme of ['', '-light']) {
   }
 }
 
+// Check unconverted pixels and the embedded profile independently. Matching
+// dimensions alone will not catch loss of contrast in a line or a small label.
+async function checkFullSize(original, data) {
+  const decode = file => sharp(file, { ignoreIcc: true });
+  const a = await decode(original).metadata();
+  const b = await decode(data).metadata();
+  const profile = meta => meta.icc ?? Buffer.alloc(0);
+  const pixels = file => decode(file).ensureAlpha().raw().toBuffer();
+  if (a.width !== b.width || a.height !== b.height || (a.orientation ?? 1) !== (b.orientation ?? 1)
+    || !profile(a).equals(profile(b)) || !(await pixels(original)).equals(await pixels(data))) {
+    throw new Error('Changed article illustration: ' + original);
+  }
+  if (data.length >= fs.statSync(original).size) throw new Error('No size saving: ' + original);
+}
+
 async function prepare() {
   if (!jobs.size) throw new Error('No matching image references');
   for (const [dest, { src, width, quality, visibleWidth }] of jobs) {
     const target = path.join(assets, dest);
+    const original = path.join(assets, src);
+    if (verifyFull) {
+      await checkFullSize(original, fs.readFileSync(target));
+      continue;
+    }
     const optionsSVG = src.endsWith('.svg') ? { density: 180 } : undefined;
-    let input = sharp(path.join(assets, src), optionsSVG);
+    let input = sharp(original, optionsSVG);
+    if (fullSize(dest) && (await input.metadata()).hasProfile) input.keepIccProfile();
     if (width) input = input.resize({ width, withoutEnlargement: true });
     if (visibleWidth) {
       const { width: originalWidth, height } = await input.metadata();
@@ -94,11 +124,12 @@ async function prepare() {
     }
     const options = quality ? { quality, effort: 5, smartSubsample: true } : { lossless: true, effort: 6 };
     const { data, info } = await input.webp(options).toBuffer({ resolveWithObject: true });
+    if (fullSize(dest)) await checkFullSize(original, data);
     if (width && info.width !== width) throw new Error('Check srcset width for ' + src);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, data);
   }
-  console.log('Generated WebP files:', jobs.size);
+  console.log(verifyFull ? 'Verified full-size article files:' : 'Generated WebP files:', jobs.size);
 }
 
 prepare().catch(error => { console.error(error); process.exitCode = 1; });
