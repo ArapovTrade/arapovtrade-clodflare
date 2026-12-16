@@ -224,13 +224,6 @@ this.meta.updateTag({
 
   }
 
-  scrollToRegistration() {
-    const element = document.getElementById('registration');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   navigateToStudy() {
     this.router.navigateByUrl('/en/studying');
   }

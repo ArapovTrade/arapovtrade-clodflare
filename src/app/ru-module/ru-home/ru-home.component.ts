@@ -228,13 +228,6 @@ this.meta.updateTag({
 
   }
 
-  scrollToRegistration() {
-    const element = document.getElementById('registration');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   navigateToStudy() {
     this.router.navigateByUrl('/ru/studying');
   }
@@ -323,14 +316,6 @@ this.meta.updateTag({
 
     this.flag = true;
     this.flagTrue = false;
-  }
-
-  //
-  scrollToRegistrationRu() {
-    const element = document.getElementById('registrationRu');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   }
 
   /**
