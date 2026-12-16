@@ -335,10 +335,10 @@ export class ArticlesService {
       id: 88,
     },
     {
-      titleUkr: 'Як розігнати депозит зі 100 до 1 000 доларів? Чи реально це?',
+      titleUkr: 'Як розігнати депозит зі 100 до 1\u00a0000 доларів? Чи реально це?',
       linkUkr: 'how-to-grow-a-trading-account-from-100-to-1000',
       imgUkr: '/assets/img/content/small-account-growth.webp',
-      titleRus: 'Как разогнать депозит со 100 до 1 000 долларов? Реально ли это?',
+      titleRus: 'Как разогнать депозит со 100 до 1\u00a0000 долларов? Реально ли это?',
       titleEn: 'Can You Grow a Trading Account From $100 to $1,000?',
       descrUkr:
         'Розберемо угоду на рахунку зі 100 доларами. Перевірте, коли можна купити третю акцію, як урахувати комісії та що зміниться після збитку.',
@@ -346,8 +346,8 @@ export class ArticlesService {
         'Walk through a trade with a $100 account. Find out when you can afford a third share, how commissions affect the trade and when to cut your position size.',
       descrRus:
         'Разберём сделку на счёте в 100 долларов. Проверьте, когда можно купить третью акцию, как учесть комиссии и что изменится после убытка.',
-      realTitleRus: 'Как разогнать депозит со 100 до 1 000 долларов? Реально ли это?',
-      realTitleUkr: 'Як розігнати депозит зі 100 до 1 000 доларів? Чи реально це?',
+      realTitleRus: 'Как разогнать депозит со 100 до 1\u00a0000 долларов? Реально ли это?',
+      realTitleUkr: 'Як розігнати депозит зі 100 до 1\u00a0000 доларів? Чи реально це?',
       realTitleEn: 'Can You Grow a Trading Account From $100 to $1,000?',
       groupsRus: ['Трейдинг для начинающих'],
       groupsUkr: ['Трейдинг для початківців'],
