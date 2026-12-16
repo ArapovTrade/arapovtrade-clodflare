@@ -311,6 +311,13 @@ $author-bold: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'),
   size-adjust: 80.8%;
 }
 
+// Keep the name on one line while Advent Pro loads its Cyrillic subset.
+@media (min-width: 1201px) {
+  .author-page_main-block_title-block h1 {
+    font-family: 'Advent Pro', 'Author Heading UK', Arial, sans-serif;
+  }
+}
+
 @media (max-width: 766px) {
   .author-page_main-block_title-block {
     font-family: 'Advent Pro', 'Author Date UK', Arial, sans-serif;
