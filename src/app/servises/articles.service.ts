@@ -15,6 +15,7 @@ export interface artickle {
   imgUkr: string;
   imgUk?: string;
   imgEn?: string;
+  cardImage?: string;
   groupsUkr: string[];
   groupsRus: string[];
   groupsEng: string[];
@@ -81,7 +82,11 @@ export class ArticlesService {
 
       const filename = src.slice('/assets/img/content/'.length);
       const thumbnail = `/assets/img/covers/544/${filename}.webp 544w`;
-      const srcset = `${thumbnail}, /assets/img/covers/896/${filename}.webp 896w`;
+      // A card may have its own photo while search and the article keep the original.
+      const cardFile = article.cardImage ?? `${filename}.webp`;
+      const large = `/assets/img/covers/896/${cardFile}`;
+      const srcset = `/assets/img/covers/544/${cardFile} 544w, ${large} 896w`;
+      if (article.cardImage) src = large;
       return [article.linkUkr, { src, thumbnail, srcset }];
     }));
   }
@@ -131,6 +136,7 @@ export class ArticlesService {
       titleUkr: 'Як заробити на трейдингу і як стати трейдером з нуля',
       linkUkr: 'how-to-make-money-trading',
       imgUkr: '/assets/img/content/trading-income.webp',
+      cardImage: 'trading-income-card.webp',
       titleRus: 'Как заработать на трейдинге и как стать трейдером с нуля',
       titleEn: 'How to Make Money Trading and Become a Trader',
       descrUkr:
@@ -151,6 +157,7 @@ export class ArticlesService {
       titleUkr: 'Чи можна жити з трейдингу і скільки для цього потрібно грошей',
       linkUkr: 'can-you-make-a-living-from-trading',
       imgUkr: '/assets/img/content/living-from-trading.webp',
+      cardImage: 'living-from-trading-card.webp',
       titleRus: 'Можно ли жить за счёт трейдинга и сколько для этого нужно денег',
       titleEn: 'Can You Trade for a Living? How Much Money Do You Need?',
       descrUkr:
