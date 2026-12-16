@@ -432,6 +432,27 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'how-to-grow-a-trading-account-from-100-to-1000',
+        loadComponent: () =>
+          import('./how-to-grow-a-trading-account-from-100-to-1000/how-to-grow-a-trading-account-from-100-to-1000.component').then(
+            (m) => m.BeginnerDepositRuComponent,
+          ),
+      },
+      {
+        path: 'how-to-choose-a-cryptocurrency-for-trading',
+        loadComponent: () =>
+          import('./how-to-choose-a-cryptocurrency-for-trading/how-to-choose-a-cryptocurrency-for-trading.component').then(
+            (m) => m.BeginnerCryptoRuComponent,
+          ),
+      },
+      {
+        path: 'where-does-trading-profit-come-from',
+        loadComponent: () =>
+          import('./where-does-trading-profit-come-from/where-does-trading-profit-come-from.component').then(
+            (m) => m.BeginnerPaysRuComponent,
+          ),
+      },
+      {
         path: 'trading-styles', //42 1
         loadChildren: () =>
           import('./fourty-two-ru-blog/fourty-two-ru-blog.module').then(

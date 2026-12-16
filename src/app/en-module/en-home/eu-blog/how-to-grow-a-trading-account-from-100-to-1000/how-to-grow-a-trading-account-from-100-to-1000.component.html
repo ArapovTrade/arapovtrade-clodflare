@@ -1,0 +1,89 @@
+<app-library-article lang="en" published="2026-12-16">
+<article>
+<section>
+<p>You opened a trading account with $100. You bought two shares and made $3 on the trade. Next time you’d like to buy three shares so you can earn more if the price rises by the same amount. You have enough cash to buy all three. But what happens to your account if the price falls?</p>
+<p>How can you use your profits to grow your account? You leave the money you earn in the account and buy more shares as your balance grows. Each extra share also adds to your potential loss. Let’s use a <a href="/en/freestudying/trading-for-beginners#topic-07" class="linkrefinto"><strong>demo account</strong></a> to see when we can buy that third share while risking the same percentage of our balance.</p>
+</section>
+<section>
+<h2 id="topic-01">How to choose an entry point</h2>
+<p>Find $30 on the chart. Twice the stock reached that price and turned back down. On the third attempt, it broke above $30. What will we do if it comes back to that level?</p>
+<a class="trade-chart" href="/assets/img/content/guide-deposit-position-en.svg" target="_blank" rel="noopener"><img class="pictureImg" src="/assets/img/content/guide-deposit-position-en.svg" alt="The price stalled at $30 twice. After the breakout we buy at $30 on the return to that level. Our target is the previous high of $32. The stop is at the recent low of $29.50." width="1240" height="698" loading="lazy" decoding="async"></a>
+<p>Before the breakout, sellers kept the price from rising above $30. Now we want to see whether buyers will step in at $30 and stop the decline. Our plan is to buy at $30 if the stock <a href="/en/freestudying/breakout-strategy#topic-04" class="linkrefinto"><strong>retests that level</strong></a>. If the price keeps climbing without coming back to $30, we’ll skip the trade.</p>
+<p>On the left of the chart, you can see an earlier high of $32. That’s where we plan to sell for a profit. If the price falls to the last low before the breakout, we’ll close the trade at a loss. That’s why we set our <a href="/en/freestudying/order-types#topic-04" class="linkrefinto"><strong>stop-loss order</strong></a> at $29.50.</p>
+</section>
+<section>
+<h2 id="topic-02">How many shares can you buy with $100?</h2>
+<p>We can afford three shares at $30 each. Now let’s check how much we could lose if the stop triggers. In this example, we’re willing to risk 2% of our account balance on one trade. For now, that’s $2.</p>
+<p>Suppose our broker charges 50 cents to buy the shares and another 50 cents to sell them, regardless of how many we trade. Commissions take up $1 of the $2 we’re willing to risk. That leaves $1 to cover a drop in the price. If we sell at $29.50, we’ll lose 50 cents on each share.</p>
+<p>Divide $1 by 50 cents. We can buy two shares under our rule. Compare the results for two and three shares after commissions.</p>
+<table>
+<thead><tr><th scope="col">Buy at $30</th><th scope="col">Sell at $32</th><th scope="col">Sell at $29.50</th></tr></thead>
+<tbody>
+<tr><th scope="row">2 shares</th><td>+$3</td><td>−$2</td></tr>
+<tr><th scope="row">3 shares</th><td>+$5</td><td>−$2.50</td></tr>
+</tbody>
+</table>
+<p>The third share could earn us another $2. It would also bring our potential loss to $2.50. So we buy two shares for $60. The table assumes we can sell at the prices we planned. In a live trade, the shares could sell below our stop price and we’d lose more.</p>
+</section>
+<section>
+<h2 id="topic-03">When can you increase your position size?</h2>
+<p>Suppose we sell both shares at $32 each. We pay the broker $1 out of our $4 profit. Our balance is now $103, and 2% of that is $2.06. A potential loss of $2.50 is still over our limit.</p>
+<p>When can we buy the third share? For $2.50 to equal 2% of our balance, we need $125 in the account. Suppose we earn another $22 over the next few trades and reach $125. With the same prices and commissions, we can now buy three shares.</p>
+<p>What if our first three-share trade ends with a sale at the stop price? Our balance falls to $122.50. Select that amount below and check how many shares we can buy next time.</p>
+<div class="experiment" id="position-demo">
+  <strong id="position-title">How much is in the demo account?</strong>
+  <div class="options" role="group" aria-labelledby="position-title">
+    @for (amount of example.balances; track amount) {
+      <button type="button" [attr.aria-pressed]="example.balance() === amount"
+              (click)="example.balance.set(amount)">{{ example.money(amount) }}</button>
+    }
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    @if (example.result(); as result) {
+    Two percent of your balance is {{ result.budget }}. After commissions, that leaves {{ result.afterFees }} for a drop in price.
+    @if (result.byRisk > result.shares) {
+      The 2% rule allows {{ result.byRisk }} shares, but you can only afford <strong>{{ result.shares }} shares</strong> without borrowing.
+    } @else {
+      At $0.50 of risk per share, you can buy <strong>{{ result.shares }} shares</strong>.
+    }
+    Selling at $32 gives you a profit of {{ result.profit }}. Selling at $29.50 gives you a loss of {{ result.loss }}.
+    }
+  </output>
+</div>
+<p>After that loss, we’re back to buying two shares. What if the balance eventually reaches $250? Select that amount to see how the result changes. The same move from $30 to $32 could now earn us $15 instead of $3.</p>
+<p>At $500, we run into another limit. Our risk calculation allows for 18 shares, but buying them would cost $540 plus commission. With our own cash, we can buy at most 16 shares. That’s why we check both the potential loss and the purchase cost when we <a href="/en/freestudying/risk-management#topic-02" class="linkrefinto"><strong>calculate position size</strong></a>.</p>
+</section>
+<section>
+<h2 id="topic-04">What to check before you start trading more shares</h2>
+<p>Suppose we make five trades with two shares each time. We earn $3 on each of the first two trades and lose $2 on each of the next three. We finish with the same $100 we started with. We have no profits to reinvest yet.</p>
+<p>Try <a href="/en/freestudying/trading-system#topic-06" class="linkrefinto"><strong>testing your plan on a demo account</strong></a>. Start with the same number of shares on every trade. Record your buying and selling prices and subtract commissions using <a href="/en/freestudying/platforms-broker#topic-05" class="linkrefinto"><strong>your broker’s fee schedule</strong></a>. Add up the results and note the lowest balance along the way.</p>
+<p>If you made a profit across the series, go through those trades again. This time, after each sale, use our rule to work out how many shares you could buy on the next trade. Did buying more shares help your account grow faster? Compare how much you earned in each case and how far your balance fell from its previous high along the way.</p>
+</section>
+<section>
+<h2 id="topic-05">Frequently asked questions</h2>
+<mat-accordion>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Is it realistic to turn $100 into $1,000 in a year?</mat-panel-title></mat-expansion-panel-header>
+    <p>Without deposits or withdrawals, you’d need to earn $900 after expenses. If you reinvested all your profits and your account grew at a steady rate, that would take about 21.15% a month. You can’t count on that return. Buying more shares to speed things up could cost you your entire balance.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can I grow a trading account without leverage?</mat-panel-title></mat-expansion-panel-header>
+    <p>Yes, in our example we used only our own money. Our first purchase cost $60 plus 50 cents in commission. We waited for the account balance to grow before increasing the number of shares we bought.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>What are the risks of using leverage to grow a small account?</mat-panel-title></mat-expansion-panel-header>
+    <p>Borrowing lets you buy more shares. The same drop in price then costs you more of your own money. When you buy shares on margin, you can lose more than you deposited.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Should I double my risk after every losing trade?</mat-panel-title></mat-expansion-panel-header>
+    <p>See how long your money would last with this <a href="/en/freestudying/averaging-martingale#topic-03" class="linkrefinto"><strong>martingale strategy</strong></a>. If you lose $5, $10, $20 and $40 in a row, you have $25 left from your original $100. Doubling again would mean risking $80. You don’t have that much left.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How can I tell if another trader grew their account by trading?</mat-panel-title></mat-expansion-panel-header>
+    <p>Compare the account statement with the record of deposits and withdrawals. Suppose the balance rose from $100 to $1,000. If the trader added $900 and made no withdrawals, the trades earned them nothing.</p>
+  </mat-expansion-panel>
+</mat-accordion>
+</section>
+<section><h2 id="topic-06">About the author</h2> <p><a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/about#topic-08"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. ORCID: 0009-0003-0430-778X.</p> </section>
+</article>
+</app-library-article>

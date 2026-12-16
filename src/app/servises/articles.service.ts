@@ -335,6 +335,66 @@ export class ArticlesService {
       id: 88,
     },
     {
+      titleUkr: 'Як розігнати депозит зі 100 до 1 000 доларів? Чи реально це?',
+      linkUkr: 'how-to-grow-a-trading-account-from-100-to-1000',
+      imgUkr: '/assets/img/content/small-account-growth.webp',
+      titleRus: 'Как разогнать депозит со 100 до 1 000 долларов? Реально ли это?',
+      titleEn: 'Can You Grow a Trading Account From $100 to $1,000?',
+      descrUkr:
+        'Розберемо угоду на рахунку зі 100 доларами. Перевірте, коли можна купити третю акцію, як урахувати комісії та що зміниться після збитку.',
+      descrEn:
+        'Walk through a trade with a $100 account. Find out when you can afford a third share, how commissions affect the trade and when to cut your position size.',
+      descrRus:
+        'Разберём сделку на счёте в 100 долларов. Проверьте, когда можно купить третью акцию, как учесть комиссии и что изменится после убытка.',
+      realTitleRus: 'Как разогнать депозит со 100 до 1 000 долларов? Реально ли это?',
+      realTitleUkr: 'Як розігнати депозит зі 100 до 1 000 доларів? Чи реально це?',
+      realTitleEn: 'Can You Grow a Trading Account From $100 to $1,000?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 89,
+    },
+    {
+      titleUkr: 'Як вибрати криптовалюту для трейдингу?',
+      linkUkr: 'how-to-choose-a-cryptocurrency-for-trading',
+      imgUkr: '/assets/img/content/crypto-pair-guide.webp',
+      titleRus: 'Как выбрать криптовалюту для трейдинга?',
+      titleEn: 'How Do You Choose a Cryptocurrency to Trade?',
+      descrUkr:
+        'Чому монета, яка зросла на 18% за добу, майже не рухається ввечері? Порівняйте три пари за обігом, зміною ціни за годину й витратами на купівлю та продаж.',
+      descrEn:
+        'A coin is up 18% in a day but barely moves when you trade. Compare three pairs by turnover, hourly price range and the cost of buying and selling.',
+      descrRus:
+        'Почему монета с ростом на 18% за сутки почти не двигается вечером? Сравните три пары по обороту, движению цены за час и расходам на покупку и продажу.',
+      realTitleRus: 'Как выбрать криптовалюту для трейдинга?',
+      realTitleUkr: 'Як вибрати криптовалюту для трейдингу?',
+      realTitleEn: 'How Do You Choose a Cryptocurrency to Trade?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 90,
+    },
+    {
+      titleUkr: 'Звідки беруться гроші на біржі й хто платить трейдеру?',
+      linkUkr: 'where-does-trading-profit-come-from',
+      imgUkr: '/assets/img/content/trading-profit-sources.webp',
+      titleRus: 'Откуда берутся деньги на бирже и кто платит трейдеру?',
+      titleEn: 'Where Does Money in the Stock Market Come From and Who Pays Traders?',
+      descrUkr:
+        'Ви продали акцію з прибутком. Чи означає це, що покупець втратив гроші? Розглянемо три угоди з однією акцією, дивіденди й розрахунки за ф’ючерсом.',
+      descrEn:
+        'If you sell a share at a profit, does the buyer lose money? Follow one share through three trades and compare the proceeds with dividends and futures gains.',
+      descrRus:
+        'Вы продали акцию с прибылью. Означает ли это, что покупатель потерял деньги? Разберём три сделки с одной акцией, дивиденды и расчёты по фьючерсу.',
+      realTitleRus: 'Откуда берутся деньги на бирже и кто платит трейдеру?',
+      realTitleUkr: 'Звідки беруться гроші на біржі й хто платить трейдеру?',
+      realTitleEn: 'Where Do Trading Profits Come From?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 91,
+    },
+    {
       titleUkr: 'Торгові платформи та брокер: як обрати',
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',
