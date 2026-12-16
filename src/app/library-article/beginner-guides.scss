@@ -1,0 +1,105 @@
+article {
+  .trade-chart {
+    display: block;
+    max-width: 800px;
+    margin: 1em auto;
+    cursor: zoom-in;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      margin: 0;
+    }
+  }
+
+  table {
+    width: 100%;
+    margin: 1.4em auto;
+    border-collapse: collapse;
+    font: 400 18px/1.5 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #0c263a;
+
+    th, td {
+      padding: .65em .75em;
+      border-bottom: 1px solid rgba(70, 144, 190, .35);
+      text-align: right;
+    }
+    th:first-child { text-align: left; }
+    tbody th { font-weight: normal; }
+    thead { background: rgba(0, 130, 204, .09); }
+    tfoot { font-weight: bold; }
+  }
+
+  .choices {
+    details {
+      margin: 12px 0;
+      border: 1px solid #cde3f3;
+      border-radius: 10px;
+      padding: 0 18px;
+      scroll-margin-top: 18px;
+    }
+    summary {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      list-style: none;
+      padding: 16px 0;
+      color: #005d90;
+      font: 700 18px/1.4 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+      cursor: pointer;
+
+      &::-webkit-details-marker { display: none; }
+      &:focus-visible { outline: 2px solid currentColor; }
+      span {
+        padding: .2em .55em;
+        margin-left: auto;
+        font-size: 15px;
+        white-space: nowrap;
+        background: #eaf6fd;
+        border-radius: 5px;
+      }
+      &::after { content: '+'; min-width: 15px; text-align: center; }
+    }
+    details[open] summary::after { content: '−'; }
+    .trade-chart { margin-top: 0; }
+  }
+}
+
+:host-context(.dark-theme-main-cont) article {
+  table { color: white; }
+  thead { background: rgba(255, 218, 88, .09); }
+  .choices {
+    details { border-color: #686448; }
+    summary { color: #ffcd29; }
+    summary span { background: #322d1c; }
+  }
+}
+
+@media (max-width: 680px) {
+  article {
+    table {
+      font-size: clamp(13px, 3.8vw, 15px);
+      line-height: 1.35;
+      th, td { padding: .7em .22em; }
+    }
+    .choices {
+      details { padding: 0 13px; }
+      summary {
+        display: grid;
+        grid-template-columns: 1fr 16px;
+        gap: 5px;
+        font-size: 16px;
+        span {
+          grid-area: 1 / 1;
+          margin-left: 0;
+          width: fit-content;
+          font-size: 14px;
+        }
+        &::after { grid-area: 1 / 2 / 3; }
+      }
+    }
+  }
+}

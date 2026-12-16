@@ -355,6 +355,41 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'best-trading-indicators-for-beginners',
+        loadComponent: () =>
+          import('./best-trading-indicators-for-beginners/best-trading-indicators-for-beginners.component').then(
+            (m) => m.BeginnerIndicatorsEnComponent,
+          ),
+      },
+      {
+        path: 'simple-trading-strategies-for-beginners',
+        loadComponent: () =>
+          import('./simple-trading-strategies-for-beginners/simple-trading-strategies-for-beginners.component').then(
+            (m) => m.BeginnerStrategiesEnComponent,
+          ),
+      },
+      {
+        path: 'telegram-trading-signals',
+        loadComponent: () =>
+          import('./telegram-trading-signals/telegram-trading-signals.component').then(
+            (m) => m.BeginnerSignalsEnComponent,
+          ),
+      },
+      {
+        path: 'can-you-make-money-with-a-trading-bot',
+        loadComponent: () =>
+          import('./can-you-make-money-with-a-trading-bot/can-you-make-money-with-a-trading-bot.component').then(
+            (m) => m.BeginnerBotEnComponent,
+          ),
+      },
+      {
+        path: 'why-beginner-traders-lose-money',
+        loadComponent: () =>
+          import('./why-beginner-traders-lose-money/why-beginner-traders-lose-money.component').then(
+            (m) => m.BeginnerLossesEnComponent,
+          ),
+      },
+      {
         path: 'trading-styles', //42
         loadChildren: () =>
           import('./fourty-two-en-blog/fourty-two-en-blog.module').then(

@@ -168,6 +168,106 @@ export class ArticlesService {
       id: 80,
     },
     {
+      titleUkr: 'Найкращі індикатори для трейдингу. З чого почати новачкові?',
+      linkUkr: 'best-trading-indicators-for-beginners',
+      imgUkr: '/assets/img/content/best-indicators-guide.webp',
+      titleRus: 'Лучшие индикаторы для трейдинга. С чего начать новичку?',
+      titleEn: 'The Best Trading Indicators for Beginners',
+      descrUkr:
+        'З чого почати на першому графіку? Порівняйте середню ціну й обсяг торгів. Дізнайтеся, на які запитання відповідають RSI, MACD і ще шість індикаторів.',
+      descrEn:
+        'Start with a moving average and trading volume on one stock chart. Explore eight more questions you can answer with RSI, MACD and other indicators.',
+      descrRus:
+        'С чего начать на первом графике? Сравните среднюю цену и объём торгов. Узнайте, на какие вопросы отвечают RSI, MACD и ещё шесть индикаторов.',
+      realTitleRus: 'Лучшие индикаторы для трейдинга. С чего начать новичку?',
+      realTitleUkr: 'Найкращі індикатори для трейдингу. З чого почати?',
+      realTitleEn: 'Best Trading Indicators for Beginners',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 81,
+    },
+    {
+      titleUkr: '3 прості стратегії трейдингу для початківців',
+      linkUkr: 'simple-trading-strategies-for-beginners',
+      imgUkr: '/assets/img/content/simple-strategies-guide.webp',
+      titleRus: '3 простые стратегии трейдинга для начинающих',
+      titleEn: '3 Simple Trading Strategies for Beginners',
+      descrUkr:
+        'Як відрізнити відкат від пробою та відскоку від підтримки? Розгляньте три графіки й перевірте, коли варто переглянути план угоди.',
+      descrEn:
+        'Compare a pullback, a breakout and a bounce off support on three stock charts. See when each setup applies and what would invalidate the trade.',
+      descrRus:
+        'Как отличить откат от пробоя и отскока от поддержки? Разберите три графика и проверьте, когда стоит пересмотреть план сделки.',
+      realTitleRus: '3 простые стратегии трейдинга для начинающих',
+      realTitleUkr: '3 прості стратегії трейдингу для початківців',
+      realTitleEn: '3 Simple Trading Strategies for Beginners',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 82,
+    },
+    {
+      titleUkr: 'Чи можна заробити на торгових сигналах із Telegram?',
+      linkUkr: 'telegram-trading-signals',
+      imgUkr: '/assets/img/content/telegram-signals-guide.webp',
+      titleRus: 'Можно ли заработать на сигналах для трейдинга из Telegram?',
+      titleEn: 'Can You Make Money From Trading Signals on Telegram?',
+      descrUkr:
+        'Чотири сигнали з п’яти досягли цілі. Чому підписник втратив гроші? Розберемо угоди за тиждень і перевіримо, чи варто платити за доступ до каналу.',
+      descrEn:
+        'Four out of five signals hit their targets. Why did a subscriber lose money? Check entry prices, fees and timing before paying for a Telegram channel.',
+      descrRus:
+        'Четыре сигнала из пяти достигли цели. Почему подписчик потерял деньги? Разберём сделки за неделю и проверим, стоит ли платить за доступ к каналу.',
+      realTitleRus: 'Можно ли заработать на торговых сигналах из Telegram?',
+      realTitleUkr: 'Чи можна заробити на торгових сигналах із Telegram?',
+      realTitleEn: 'Can You Make Money From Telegram Trading Signals?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 83,
+    },
+    {
+      titleUkr: 'Чи можна заробити на торговому боті?',
+      linkUkr: 'can-you-make-money-with-a-trading-bot',
+      imgUkr: '/assets/img/content/trading-bot-guide.webp',
+      titleRus: 'Можно ли заработать на торговом боте?',
+      titleEn: 'Can You Make Money With a Trading Bot?',
+      descrUkr:
+        'Бот закрив десять угод із прибутком. Чому з 1 000 доларів залишилося 965? Порівняємо результат бота зі звичайним зберіганням монет і врахуємо комісії.',
+      descrEn:
+        'A crypto bot closed ten winning trades but the account fell from $1,000 to $965. Compare trading with holding the same coins and account for fees.',
+      descrRus:
+        'Бот закрыл десять сделок с прибылью. Почему из 1 000 долларов осталось 965? Сравним результат бота с обычным хранением монет и учтём комиссии.',
+      realTitleRus: 'Можно ли заработать на торговом боте?',
+      realTitleUkr: 'Чи можна заробити на торговому боті?',
+      realTitleEn: 'Can You Make Money With a Trading Bot?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 84,
+    },
+    {
+      titleUkr: 'Чому трейдери-початківці втрачають гроші',
+      linkUkr: 'why-beginner-traders-lose-money',
+      imgUkr: '/assets/img/content/beginner-losses-guide.webp',
+      titleRus: 'Почему начинающие трейдеры теряют деньги',
+      titleEn: 'Why Beginner Traders Lose Money',
+      descrUkr:
+        'Як одна збиткова угода перекреслила п’ять прибуткових? Змініть кількість акцій у прикладі й перевірте, скільки грошей залишиться на рахунку.',
+      descrEn:
+        'How can one losing trade wipe out five wins? Change the number of shares in the example to see how buying more as the price falls affects your balance.',
+      descrRus:
+        'Как одна убыточная сделка перечеркнула пять прибыльных? Измените число акций в примере и посмотрите, сколько денег останется на счёте.',
+      realTitleRus: 'Почему начинающие трейдеры теряют деньги',
+      realTitleUkr: 'Чому трейдери-початківці втрачають гроші',
+      realTitleEn: 'Why Do Beginner Traders Lose Money?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 85,
+    },
+    {
       titleUkr: 'Торгові платформи та брокер: як обрати',
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',

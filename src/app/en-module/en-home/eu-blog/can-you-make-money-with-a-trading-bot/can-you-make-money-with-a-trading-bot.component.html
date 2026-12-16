@@ -1,0 +1,51 @@
+<app-library-article lang="en" published="2026-12-16">
+<article>
+<section>
+<p>You start a trading bot on a crypto exchange. It completes ten trades and makes a profit on every one. Then you check your account and see that your $1,000 is now worth $965. Where did the other $35 go?</p>
+<p>Let’s open the bot’s report. First, we’ll work out how much it earned from buying and selling. Then we’ll check the value of the coins you still hold.</p>
+</section>
+<section>
+<h2 id="topic-01">How a trading bot makes money as prices move</h2>
+<p>A bot sends orders to the exchange according to rules you set. In our example, it buys one coin for $100 and sells it for $102. Then it waits for the price to fall back to $100. A bot <a href="/en/freestudying/ai-in-trading#topic-01" class="linkrefinto"><strong>doesn’t need artificial intelligence</strong></a> to follow those rules.</p>
+<p>Suppose you start the day with $500 in cash and five coins worth $100 each. Your account is worth $1,000 in total. The bot uses the cash to buy one extra coin at a time and sells it when the price rises.</p>
+<p>The price moves from $100 to $102 ten times, and the bot buys and sells one coin each time. It earns $20 before paying $5 in trading fees. You set a limit of ten trades for the day, so the bot stops after the tenth sale. You now have $515 in cash and your original five coins.</p>
+</section>
+<section>
+<h2 id="topic-02">How can the bot make a profit while your account loses money?</h2>
+<p>By evening the price has dropped to $90 per coin. Your five coins are now worth $450. Add your $515 in cash and you get $965. The coins lost $50 in value. The bot’s profit covered $15 of that loss.</p>
+<p>What price would bring your account back to $1,000? With $515 in cash, you need your five coins to be worth $485. Divide $485 by five and you get $97 per coin. Here’s how the result changes with the coin price.</p>
+<table>
+<thead><tr><th scope="col">Coin price</th><th scope="col">Five coins</th><th scope="col">Account value</th><th scope="col">Net change</th></tr></thead>
+<tbody>
+<tr><th scope="row">$90</th><td>$450</td><td>$965</td><td>−$35</td></tr>
+<tr><th scope="row">$97</th><td>$485</td><td>$1,000</td><td>$0</td></tr>
+<tr><th scope="row">$100</th><td>$500</td><td>$1,015</td><td>+$15</td></tr>
+</tbody>
+</table>
+<p>In every row, you still own all five coins. To estimate how much cash you’d get by selling them, check <a href="/en/freestudying/market-microstructure#topic-01" class="linkrefinto"><strong>what price buyers are offering</strong></a> and how many coins they’ll buy at that price. Remember to subtract the fee for the sale.</p>
+</section>
+<section>
+<h2 id="topic-03">How much would you have without the bot?</h2>
+<p>Let’s go back to the $90 price. If you’d simply <a href="/en/freestudying/how-to-make-money-with-crypto#topic-02" class="linkrefinto"><strong>held your coins</strong></a> and kept the $500 in cash, you’d have ended the day with $950. Using the bot left you $15 better off than holding. You still lost $35 over the day.</p>
+<p>When you read a bot’s report, ask yourself two questions. How much have I made or lost since I started the bot? How much would I have now if I’d left the same cash and coins untouched? Even when your account grows, comparing it with simply holding lets you <a href="/en/freestudying/trading-system#topic-08" class="linkrefinto"><strong>judge how much the strategy helped</strong></a>.</p>
+</section>
+<section>
+<h2 id="topic-04">Frequently asked questions</h2>
+<mat-accordion>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How much can a trading bot earn in a month?</mat-panel-title></mat-expansion-panel-header>
+    <p>There’s no fixed monthly income. In our example, the price reached both the buy and sell levels ten times. Next month it could fall below $100 right after the bot buys a coin. The coin could keep losing value while the bot waits to sell at $102.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Where can I see how much my trading bot actually earned?</mat-panel-title></mat-expansion-panel-header>
+    <p>Look for the overall profit or loss for the period in the bot’s report. Some exchanges call it Total P&amp;L. Check whether it includes trading fees and changes in the value of the coins you still hold. If it already includes fees, don’t subtract them again.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Is it worth paying for a trading bot?</mat-panel-title></mat-expansion-panel-header>
+    <p>Compare the cost of the service with how much the bot added over the same period. In our example, the bot improved the result by $15. If the service cost $20 for that day, simply holding would have left you $5 ahead of the bot.</p>
+  </mat-expansion-panel>
+</mat-accordion>
+</section>
+<section><h2 id="topic-05">About the author</h2> <p><a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/about#topic-08"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. ORCID: 0009-0003-0430-778X.</p> </section>
+</article>
+</app-library-article>
