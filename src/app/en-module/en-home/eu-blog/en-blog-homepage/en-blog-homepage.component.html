@@ -229,11 +229,14 @@
       </div>
     </div>
     <div class="author-page_main-block_image-block">
-      <img
-        src="/assets/redesignArapovTrade/img/free_courses_img.png"
-        width="554" height="496"
-        alt="" loading="lazy" decoding="async"
-      />
+      <picture>
+        <source media="(min-width: 1201px)" type="image/webp" srcset="/assets/redesignArapovTrade/img/free_courses_img.webp" />
+        <img
+          src="/assets/redesignArapovTrade/img/free_courses_img.png"
+          width="554" height="496"
+          alt="" loading="lazy" fetchpriority="high" decoding="async"
+        />
+      </picture>
     </div>
   </div>
   <div class="coins"></div>

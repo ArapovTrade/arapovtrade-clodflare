@@ -12,8 +12,10 @@ const design = 'redesignArapovTrade/img';
 const jobs = new Map();
 const verifyFull = process.argv[2] === '--verify-full';
 
+const libraryArt = new Set(['free_courses_img', 'Mask_group_archive'].map(name => design + '/' + name + '.webp'));
+
 function fullSize(dest) {
-  return /^img\/(reading|covers)\/full\//.test(dest);
+  return libraryArt.has(dest) || /^img\/(reading|covers)\/full\//.test(dest);
 }
 
 function add(src, dest, width, quality, visibleWidth) {
@@ -44,6 +46,7 @@ for (const file of fs.readdirSync('src/app', { recursive: true })) {
   }
 }
 
+for (const dest of libraryArt) add(dest.replace(/\.webp$/, '.png'), dest);
 for (const theme of ['', '-light']) {
   const name = design + '/free-courses-page_main-block_bg' + theme;
   add(name + '.webp', name + '-mobile.webp', 832, 83);
@@ -123,6 +126,8 @@ async function prepare() {
         .extend({ right: originalWidth - visibleWidth, background: { r: 0, g: 0, b: 0, alpha: 0 } });
     }
     const options = quality ? { quality, effort: 5, smartSubsample: true } : { lossless: true, effort: 6 };
+    // Preserve the original RGBA channels, including colours under transparent pixels.
+    if (libraryArt.has(dest)) Object.assign(options, { exact: true, quality: 100 });
     const { data, info } = await input.webp(options).toBuffer({ resolveWithObject: true });
     if (fullSize(dest)) await checkFullSize(original, data);
     if (width && info.width !== width) throw new Error('Check srcset width for ' + src);
