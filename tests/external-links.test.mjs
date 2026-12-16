@@ -6,32 +6,53 @@ import { fileURLToPath } from 'node:url';
 import { HtmlParser } from '@angular/compiler';
 
 const app = fileURLToPath(new URL('../src/app/', import.meta.url));
+const navigation = new Set(['nav', 'aside', 'header', 'footer']);
 
-function* anchors(nodes) {
+function* anchors(nodes, inArticle = false, inNavigation = false) {
   for (const node of nodes) {
-    if (node.name === 'a' && node.attrs) yield node;
-    if (node.children) yield* anchors(node.children);
+    if (node.name === 'a' && node.attrs) {
+      yield { node, inText: inArticle && !inNavigation };
+    }
+    if (node.children) {
+      yield* anchors(node.children, inArticle || node.name === 'article',
+        inNavigation || navigation.has(node.name));
+    }
   }
 }
 
-test('external web links keep the original tab open', () => {
+function isReadingLink(href) {
+  if (!href) return false;
+  const url = new URL(href, 'https://arapovtrade.com/');
+  if (!['http:', 'https:'].includes(url.protocol)) return false;
+  return !['arapovtrade.com', 'www.arapovtrade.com'].includes(url.hostname)
+    || /^\/(ru|uk|en)\/freestudying\//.test(url.pathname);
+}
+
+test('only library and external links in article text open a new tab', () => {
   const parser = new HtmlParser();
   const issues = [];
+  let articleLinks = 0;
   for (const file of readdirSync(app, { recursive: true })) {
     if (!file.endsWith('.html')) continue;
     const template = readFileSync(join(app, file), 'utf8');
-    const { rootNodes } = parser.parse(template, file);
-    for (const node of anchors(rootNodes)) {
+    const { rootNodes, errors } = parser.parse(template, file);
+    assert.equal(errors.length, 0, file);
+    for (const { node, inText } of anchors(rootNodes)) {
       const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
-      if (!attrs.href) continue;
-      const url = new URL(attrs.href, 'https://arapovtrade.com/');
-      if (!['https:', 'http:'].includes(url.protocol)) continue;
-      if (['arapovtrade.com', 'www.arapovtrade.com'].includes(url.hostname)) continue;
+      const location = file + ':' + (node.sourceSpan.start.line + 1);
+      if ('[target]' in attrs || '[attr.target]' in attrs) issues.push(location);
+      if (!inText || !isReadingLink(attrs.href)) {
+        if (attrs.target && attrs.target !== '_self') issues.push(location);
+        continue;
+      }
+      articleLinks++;
       const rel = (attrs.rel ?? '').toLowerCase().split(/\s+/);
-      if (attrs.target !== '_blank' || (!rel.includes('noopener') && !rel.includes('noreferrer'))) {
-        issues.push(file + ':' + (node.sourceSpan.start.line + 1) + ' ' + attrs.href);
+      if (attrs.target !== '_blank' || (!rel.includes('noopener') && !rel.includes('noreferrer'))
+        || /\b(navigateTo|scrollToFragment)\(/.test(attrs['(click)'] ?? '')) {
+        issues.push(location + ' ' + attrs.href);
       }
     }
   }
+  assert.ok(articleLinks > 0, 'Expected links in article text');
   assert.deepEqual(issues, []);
 });
