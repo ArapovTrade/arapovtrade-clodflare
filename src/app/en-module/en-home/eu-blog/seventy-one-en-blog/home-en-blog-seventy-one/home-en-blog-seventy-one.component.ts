@@ -57,7 +57,7 @@ export class HomeEnBlogSeventyOneComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Explore the ArapovTrade knowledge map: market mechanics, technical and volume analysis, Wyckoff, Smart Money, risk and crypto. Concepts, connections and sources.',
+        'Use the ArapovTrade knowledge map to find related articles on market mechanics, technical and volume analysis, risk management and cryptocurrency.',
     });
     this.meta.updateTag({ name: 'author', content: 'Igor Arapov' });
    this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });

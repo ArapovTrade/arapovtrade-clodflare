@@ -2,6 +2,7 @@ import { tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tr
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
+import { legalMetadata } from './servises/legal-metadata';
 import { aboutMetadata } from './servises/about-metadata';
 import { library, libraryPageModified } from './servises/library-metadata';
 import { courseMetadata } from './servises/course-metadata';
@@ -206,6 +207,7 @@ export class AppComponent implements OnInit, OnDestroy {
         const link = segments[segments.length - 1] || '';
         const article = this.artickle.getArticleByLink(link) || null;
         const book = bookMetadata[urlPath];
+        const pageMetadata = book ?? legalMetadata[urlPath];
         const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === 'tradingview-record';
         const langCode = urlPath.startsWith('uk')
           ? 'uk'
@@ -248,8 +250,8 @@ export class AppComponent implements OnInit, OnDestroy {
           title = 'Навчання трейдингу з наставником | Ігор Арапов';
         } else if (segments[1] === 'studying' && segments[0] === 'en') {
           title = 'Trading Course with a Mentor | Igor Arapov';
-        } else if (book) {
-          title = book.title;
+        } else if (pageMetadata) {
+          title = pageMetadata.title;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'
@@ -304,7 +306,7 @@ export class AppComponent implements OnInit, OnDestroy {
           description = article[titleDescr];
         } else if (segments[0] == '') {
           description =
-            'Навчання трейдингу з нуля. Безкоштовний курс із 32 розділів, статті, відео та книги';
+            'Почніть навчання трейдингу з нуля. Ігор Арапов пояснює, як працює біржа та як планувати угоди. Безкоштовний курс із 32 розділів, статті, відео й книги.';
         } else if (segments[1] === 'studying' && segments[0] === 'ru') {
           description =
             'Персональное обучение трейдингу с практикующим наставником: анализ рынка, торговая система, риск-менеджмент и практика под руководством трейдера.';
@@ -314,8 +316,8 @@ export class AppComponent implements OnInit, OnDestroy {
         } else if (segments[1] === 'studying' && segments[0] === 'en') {
           description =
             'Personal trading education with an experienced mentor: market analysis, trading system, risk management and practical training with a trader.';
-        } else if (book) {
-          description = book.description;
+        } else if (pageMetadata) {
+          description = pageMetadata.description;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'freeeducation'

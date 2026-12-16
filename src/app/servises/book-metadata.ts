@@ -6,12 +6,12 @@ export const bookMetadata: Readonly<Record<string, {
 }>> = {
   'en/books': {
     title: "Trading Books by Igor Arapov — Trading Fundamentals Series",
-    description: "The \"Trading Fundamentals\" series by Igor Arapov — 9 editions in English, Russian, and Ukrainian with international ISBNs (Bowker USA) and DOI (Zenodo/CERN). Volume analysis, Wyckoff method, Smart Money concept, trading psychology. Held in the collection of the Vernadsky National Library of Ukraine.",
+    description: "Download Igor Arapov’s three free trading books. Learn how to read price charts, analyze trading volume and manage your emotions when trading.",
     cover: "/assets/redesignArapovTrade/img/cover_en.jpg",
   },
   'en/books/osnovy-treydinga': {
     title: "Trading Fundamentals — Free Book by Igor Arapov",
-    description: "Free book by Igor Arapov for beginners: exchange mechanics, technical analysis, support and resistance levels, order types, risk management. ISBN 979-8-90243-734-5",
+    description: "In this free book for beginners, Igor Arapov explains how exchanges work, how to read price charts and how to identify support and resistance levels.",
     cover: "/assets/redesignArapovTrade/img/cover_en.jpg",
   },
   'en/books/osnovy-treydinga-tom-two': {
@@ -26,42 +26,42 @@ export const bookMetadata: Readonly<Record<string, {
   },
   'ru/books': {
     title: "Книги по трейдингу Игоря Арапова — серия «Основы трейдинга»",
-    description: "Серия книг «Основы трейдинга» Игоря Арапова — 9 изданий на русском, украинском и английском языках с международными ISBN (Bowker USA) и DOI (Zenodo/CERN). Объёмный анализ, метод Вайкоффа, Smart Money, психология трейдинга. Хранятся в фонде Национальной библиотеки Украины имени Вернадского.",
+    description: "Скачайте три бесплатные книги Игоря Арапова по трейдингу. Узнайте, как читать графики, анализировать объёмы торгов и управлять эмоциями.",
     cover: "/assets/redesignArapovTrade/img/IMG000.jpg",
   },
   'ru/books/osnovy-treydinga': {
     title: "Основы трейдинга — Бесплатная книга Игоря Арапова",
-    description: "Бесплатная книга Игоря Арапова для начинающих: механика биржи, технический анализ, уровни поддержки и сопротивления, типы ордеров, управление рисками. ISBN 979-8-90243-075-9",
+    description: "В бесплатной книге «Основы трейдинга» Игорь Арапов объясняет, как устроена биржа, как читать графики и находить уровни поддержки и сопротивления.",
     cover: "/assets/redesignArapovTrade/img/IMG000.jpg",
   },
   'ru/books/osnovy-treydinga-tom-two': {
     title: "Основы трейдинга. Том 2 — Бесплатная книга Игоря Арапова",
-    description: "Бесплатная книга Игоря Арапова: объёмный анализ, метод Вайкоффа, Smart Money, охота за ликвидностью, торговая система с положительным ожиданием. ISBN 979-8-90243-078-0",
+    description: "Во втором томе книги «Основы трейдинга» Игорь Арапов разбирает откаты, пробои и ложные пробои на примерах сделок с Bitcoin, Nasdaq и EUR/USD.",
     cover: "/assets/redesignArapovTrade/img/cover_tom2.jpg",
   },
   'ru/books/psihologiya-treydinga': {
     title: "Психология трейдинга — Бесплатная книга Игоря Арапова",
-    description: "Бесплатная книга Игоря Арапова: страх, жадность, тильт, FOMO — практическое руководство по управлению эмоциями и психологии успешного трейдера. ISBN 979-8-90243-081-0",
+    description: "Как страх, жадность и FOMO влияют на решения трейдера? В бесплатной книге Игорь Арапов объясняет, как распознать тильт и справиться с эмоциями.",
     cover: "/assets/redesignArapovTrade/img/cover_psychology.jpg",
   },
   'uk/books': {
     title: "Книги з трейдингу Ігоря Арапова — серія «Основи трейдингу»",
-    description: "Серія книг «Основи трейдингу» Ігоря Арапова — 9 видань українською, російською та англійською мовами з міжнародними ISBN (Bowker USA) та DOI (Zenodo/CERN). Об`ємний аналіз, метод Вайкоффа, Smart Money, психологія трейдингу. Зберігаються у фонді Національної бібліотеки України імені В. І. Вернадського.",
+    description: "Завантажте три безкоштовні книги Ігоря Арапова з трейдингу. Дізнайтеся, як читати графіки, аналізувати обсяги торгів і керувати емоціями.",
     cover: "/assets/redesignArapovTrade/img/cover_osnovy_treidynhu_ua.jpg",
   },
   'uk/books/osnovy-treydinga': {
     title: "Основи трейдингу — Безкоштовна книга Ігоря Арапова",
-    description: "Безкоштовна книга Ігоря Арапова для початківців: механіка біржі, технічний аналіз, рівні підтримки та опору, типи ордерів, управління ризиками. ISBN 979-8-90243-730-7",
+    description: "У безкоштовній книзі «Основи трейдингу» Ігор Арапов пояснює, як працює біржа, як читати графіки та знаходити рівні підтримки й опору.",
     cover: "/assets/redesignArapovTrade/img/cover_osnovy_treidynhu_ua.jpg",
   },
   'uk/books/osnovy-treydinga-tom-two': {
     title: "Основи трейдингу. Том 2 — Безкоштовна книга Ігоря Арапова",
-    description: "Безкоштовна книга Ігоря Арапова: об`ємний аналіз, метод Вайкоффа, Smart Money, полювання за ліквідністю, торгова система з позитивним очікуванням. ISBN 979-8-90243-732-1",
+    description: "У другому томі книги «Основи трейдингу» Ігор Арапов розбирає відкати, пробої та хибні пробої на прикладах угод із Bitcoin, Nasdaq та EUR/USD.",
     cover: "/assets/redesignArapovTrade/img/cover_ukr.png",
   },
   'uk/books/psihologiya-treydinga': {
     title: "Психологія трейдингу — Безкоштовна книга Ігоря Арапова",
-    description: "Безкоштовна книга Ігоря Арапова: страх, жадібність, тілт, FOMO — практичний посібник з управління емоціями та психологією успішного трейдера. ISBN 979-8-90243-504-4",
+    description: "Як страх, жадібність і FOMO впливають на рішення трейдера? У безкоштовній книзі Ігор Арапов пояснює, як розпізнати тільт і керувати емоціями.",
     cover: "/assets/redesignArapovTrade/img/Cover_Psihologiya_Ukrainian.jpg",
   },
 };

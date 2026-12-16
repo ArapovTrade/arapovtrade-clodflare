@@ -58,7 +58,7 @@ export class HomeEnBlogTwentyEightComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn how to read company accounts, interpret economic releases and compare expectations with results without turning an assessment into a guaranteed trade entry.',
+        'Why can a share price fall after strong earnings? Learn how to read financial statements and compare economic data with market expectations.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

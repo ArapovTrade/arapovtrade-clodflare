@@ -55,7 +55,7 @@ export class HomeUkBlogSeventyComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Bitcoin, альткоїни та ринкові цикли — питання та відповіді | ArapovTrade',
+      'Bitcoin, альткоїни та ринкові цикли — FAQ | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

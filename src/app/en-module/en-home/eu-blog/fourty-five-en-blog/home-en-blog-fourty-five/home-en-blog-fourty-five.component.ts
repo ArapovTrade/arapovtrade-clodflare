@@ -61,7 +61,7 @@ export class HomeEnBlogFourtyFiveComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn what RSI measures, how Wilder\u2019s calculation works, and how to interpret extreme readings and divergence. Check settings and limitations before using a signal.',
+        'Learn how to calculate RSI using Wilder’s method, what the 30 and 70 levels mean and how to spot divergence between RSI and price.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

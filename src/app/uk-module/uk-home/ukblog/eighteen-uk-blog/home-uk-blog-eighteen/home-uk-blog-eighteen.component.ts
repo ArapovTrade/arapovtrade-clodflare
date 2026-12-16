@@ -67,7 +67,7 @@ export class HomeUkBlogEighteenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Як перевірити забезпечення USDT, USDC і DAI, умови погашення, ринкову ціну та мережу переказу.',
+        'Чим відрізняються USDT, USDC і DAI? Як перевірити забезпечення та умови погашення стейблкоїна? Чому його ціна може впасти нижче долара?',
     });
 
     this.gerRandom();

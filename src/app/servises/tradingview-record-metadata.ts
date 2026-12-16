@@ -11,6 +11,6 @@ export const tradingViewRecordMetadata = {
   },
   en: {
     title: 'Igor Arapov on TradingView: Public Market Analysis',
-    description: 'How to check Igor Arapov’s dated TradingView ideas, Bitcoin, oil and currency examples, Editors’ Picks and the difference between analysis and account performance.',
+    description: 'Compare Igor Arapov’s TradingView ideas for Bitcoin, oil and currencies with later price moves. Learn why published charts alone cannot prove trading returns.',
   },
 } as const;

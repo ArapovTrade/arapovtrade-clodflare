@@ -130,7 +130,7 @@ export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': 'https://arapovtrade.com/#website',
-      url: 'https://arapovtrade.com/ru/main',
+      url: 'https://arapovtrade.com/',
       name: 'ArapovTrade',
       alternateName: 'Обучение трейдингу',
       description:

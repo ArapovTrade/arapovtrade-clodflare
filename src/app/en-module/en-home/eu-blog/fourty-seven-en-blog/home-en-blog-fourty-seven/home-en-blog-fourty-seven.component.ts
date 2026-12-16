@@ -61,7 +61,7 @@ export class HomeEnBlogFourtySevenComponent implements OnInit {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn how MACD, its signal line and histogram are calculated. Distinguish zero crossings, divergence, settings and platform displays before testing a trade condition.',
+        'See how the MACD line, signal line and histogram are calculated. Compare settings and learn to spot zero crossings and divergence on a chart.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });

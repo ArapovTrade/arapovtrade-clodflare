@@ -59,7 +59,7 @@ export class EnCryptoHomepageComponent
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn to trade from scratch. A free 32-section course, articles, videos, and books',
+        'Learn to trade from scratch with Igor Arapov’s free course. Its 32 sections explain how exchanges work, how to read charts and how to plan a trade.',
     });
 
     this.meta.updateTag({
@@ -304,7 +304,7 @@ this.meta.updateTag({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': 'https://arapovtrade.com/#website',
-      url: 'https://arapovtrade.com/en',
+      url: 'https://arapovtrade.com/',
       name: 'ArapovTrade',
       alternateName: 'Trading Education',
       description:

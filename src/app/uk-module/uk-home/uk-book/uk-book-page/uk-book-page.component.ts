@@ -141,7 +141,7 @@ export class UkBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': 'https://arapovtrade.com/#website',
-      url: 'https://arapovtrade.com',
+      url: 'https://arapovtrade.com/',
       name: 'ArapovTrade',
       alternateName: 'Навчання трейдингу',
       description:

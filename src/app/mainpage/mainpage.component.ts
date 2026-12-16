@@ -61,7 +61,7 @@ export class MainpageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Навчання трейдингу з нуля. Безкоштовний курс із 32 розділів, статті, відео та книги',
+        'Почніть навчання трейдингу з нуля. Ігор Арапов пояснює, як працює біржа та як планувати угоди. Безкоштовний курс із 32 розділів, статті, відео й книги.',
     });
 
     this.meta.updateTag({
@@ -310,7 +310,7 @@ this.meta.updateTag({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': 'https://arapovtrade.com/#website',
-    url: 'https://arapovtrade.com/uk',
+    url: 'https://arapovtrade.com/',
     name: 'ArapovTrade',
     alternateName: 'Навчання трейдингу',
     description:

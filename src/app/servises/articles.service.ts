@@ -281,7 +281,7 @@ export class ArticlesService {
       titleRus: 'Можно ли заработать на трейдинге с телефона?',
       titleEn: 'Can You Make Money Trading on Your Phone?',
       descrUkr:
-        'Ви подали заявку на десять акцій, але після втрати зв’язку бачите лише чотири. Як перевірити заявку в застосунку, уникнути повторної купівлі й порахувати прибуток?',
+        'Ви подали заявку на десять акцій, а в портфелі лише чотири. Як перевірити стан заявки з телефона, уникнути повторної купівлі й порахувати прибуток?',
       descrEn:
         'You ordered ten shares but see only four after losing your connection. Learn to check the order on your phone, avoid buying twice and calculate your profit.',
       descrRus:
@@ -1758,7 +1758,7 @@ export class ArticlesService {
   realTitleRus:
     'Начало торговли и торговая система — вопросы и ответы | ArapovTrade',
   realTitleUkr:
-    'Початок торгівлі та торгова система — питання та відповіді | ArapovTrade',
+    'Початок торгівлі та торгова система — FAQ | ArapovTrade',
   realTitleEn:
     'Getting Started and Trading Systems — Q&A | ArapovTrade',
   imgUkr:
@@ -1848,7 +1848,7 @@ export class ArticlesService {
   titleRus: 'Устройство финансовых рынков',
   titleEn: 'How Financial Markets Work',
   descrUkr:
-    'Питання та відповіді про біржу, книгу ордерів, типи заявок, Forex, кредитне плече, фʼючерси, опціони, облігації та макроекономіку. Посилання на докладні матеріали.',
+    'Як працює біржа, що показує біржовий стакан і як діє кредитне плече? Відповіді на запитання про Forex, ф’ючерси, опціони й облігації.',
   descrRus:
     'Вопросы и ответы о бирже, стакане, типах ордеров, Forex, кредитном плече, фьючерсах, опционах, облигациях и макроэкономике. Ссылки на подробные материалы.',
   realTitleRus:
@@ -1872,13 +1872,13 @@ export class ArticlesService {
   titleRus: 'Объёмный анализ, Вайкофф и Smart Money',
   titleEn: 'Volume Analysis, Wyckoff and Smart Money',
   descrUkr:
-    'Питання та відповіді про обʼєми, профіль ринку, метод Вайкоффа, накопичення, розподіл, Smart Money, ліквідність, Order Block і FVG. Посилання на докладні матеріали.',
+    'Як читати обсяги торгів і розпізнати фази накопичення та розподілу за Вайкоффом? Відповіді на запитання про Smart Money, ліквідність, ордер-блоки та FVG.',
   descrRus:
-    'Вопросы и ответы об объёмах, профиле рынка, методе Вайкоффа, накоплении, распределении, Smart Money, ликвидности, Order Block и FVG. Ссылки на подробные материалы.',
+    'Как читать объёмы торгов и распознать фазы накопления и распределения по Вайкоффу? Ответы на вопросы о Smart Money, ликвидности, ордер-блоках и FVG.',
   realTitleRus:
-    'Объёмный анализ, Вайкофф и Smart Money — вопросы и ответы | ArapovTrade',
+    'Объёмный анализ, Вайкофф и Smart Money — FAQ | ArapovTrade',
   realTitleUkr:
-    'Обʼємний аналіз, Вайкофф і Smart Money — питання та відповіді | ArapovTrade',
+    'Об’ємний аналіз, Вайкофф і Smart Money — FAQ | ArapovTrade',
   realTitleEn:
     'Volume Analysis, Wyckoff and Smart Money — Q&A | ArapovTrade',
   imgUkr:
@@ -1900,7 +1900,7 @@ export class ArticlesService {
   descrRus:
     'Вопросы и ответы о криптокошельках, seed-фразах, стейблкоинах, DeFi, стейкинге, токеномике, фьючерсах, арбитраже и мошенничестве. Ссылки на подробные материалы.',
   realTitleRus:
-    'Криптовалюты: устройство и безопасность — вопросы и ответы | ArapovTrade',
+    'Устройство и безопасность криптовалют — FAQ | ArapovTrade',
   realTitleUkr:
     'Криптовалюти: устрій і безпека — питання та відповіді | ArapovTrade',
   realTitleEn:
@@ -1926,7 +1926,7 @@ export class ArticlesService {
   realTitleRus:
     'Bitcoin, альткоины и рыночные циклы — вопросы и ответы | ArapovTrade',
   realTitleUkr:
-    'Bitcoin, альткоїни та ринкові цикли — питання та відповіді | ArapovTrade',
+    'Bitcoin, альткоїни та ринкові цикли — FAQ | ArapovTrade',
   realTitleEn:
     'Bitcoin, Altcoins and Market Cycles — Q&A | ArapovTrade',
   imgUkr:
@@ -1943,7 +1943,7 @@ export class ArticlesService {
   titleUkr: 'Карта знань із трейдингу',
   linkUkr: 'library-knowledge-map',
   descrEn:
-    'Explore the ArapovTrade knowledge map: market mechanics, technical and volume analysis, Wyckoff, Smart Money, risk and crypto. Concepts, connections and sources.',
+    'Use the ArapovTrade knowledge map to find related articles on market mechanics, technical and volume analysis, risk management and cryptocurrency.',
   titleRus: 'Карта знаний по трейдингу',
   titleEn: 'Trading Knowledge Map',
   descrUkr:

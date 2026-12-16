@@ -142,7 +142,7 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': 'https://arapovtrade.com/#website',
-      url: 'https://arapovtrade.com/en/main',
+      url: 'https://arapovtrade.com/',
       name: 'ArapovTrade',
       alternateName: 'Trading education',
       description:

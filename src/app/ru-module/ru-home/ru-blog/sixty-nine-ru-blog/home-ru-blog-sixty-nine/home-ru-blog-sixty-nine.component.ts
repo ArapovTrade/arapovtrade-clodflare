@@ -56,7 +56,7 @@ export class HomeRuBlogSixtyNineComponent {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Криптовалюты: устройство и безопасность — вопросы и ответы | ArapovTrade',
+      'Устройство и безопасность криптовалют — FAQ | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

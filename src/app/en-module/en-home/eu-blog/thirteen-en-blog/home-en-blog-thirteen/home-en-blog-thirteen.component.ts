@@ -55,7 +55,7 @@ export class HomeEnBlogThirteenComponent implements OnInit {
     this.checkedGroup = this.artickleServ.selectedGroups;
 
     this.titleService.setTitle(
-      'Crypto Perpetual Futures: Funding, Margin and Liquidation | ArapovTrade',
+      'Crypto Perpetual Futures: Funding, Margin and Liquidation',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

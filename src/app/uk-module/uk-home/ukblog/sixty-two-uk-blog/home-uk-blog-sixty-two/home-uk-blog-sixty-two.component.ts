@@ -55,7 +55,7 @@ export class HomeUkBlogSixtyTwoComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Початок торгівлі та торгова система — питання та відповіді | ArapovTrade',
+      'Початок торгівлі та торгова система — FAQ | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

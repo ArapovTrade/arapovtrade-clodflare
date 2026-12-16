@@ -55,13 +55,13 @@ export class HomeRuBlogSixtyEightComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Объёмный анализ, Вайкофф и Smart Money — вопросы и ответы | ArapovTrade',
+      'Объёмный анализ, Вайкофф и Smart Money — FAQ | ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
       content:
-        'Вопросы и ответы об объёмах, профиле рынка, методе Вайкоффа, накоплении, распределении, Smart Money, ликвидности, Order Block и FVG. Ссылки на подробные материалы.',
+        'Как читать объёмы торгов и распознать фазы накопления и распределения по Вайкоффу? Ответы на вопросы о Smart Money, ликвидности, ордер-блоках и FVG.',
     });
 
      this.meta.updateTag({ name: 'datePublished', content: '2026-10-04' });
