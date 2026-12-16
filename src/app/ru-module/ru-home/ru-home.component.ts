@@ -19,6 +19,8 @@ import { FormControl, Validators } from '@angular/forms';
 import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
 import { LangService } from '../../servises/lang.service';
 
+const PROFILE_MODIFIED = '2026-12-16T16:06:27+02:00';
+
 @Component({
   selector: 'app-ru-home',
   templateUrl: './ru-home.component.html',
@@ -83,7 +85,7 @@ export class RuHomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-30' });
 
-    this.meta.updateTag({ name: 'dateModified', content: '2026-10-12' });
+    this.meta.updateTag({ name: 'dateModified', content: PROFILE_MODIFIED.slice(0, 10) });
      
     this.meta.updateTag({
       name: 'description',
@@ -794,7 +796,7 @@ this.meta.updateTag({
         },
 
         dateCreated: '2020-01-01T00:00:00+02:00',
-        dateModified: '2026-10-02T00:00:00+03:00',
+        dateModified: PROFILE_MODIFIED,
       },
 
       {
