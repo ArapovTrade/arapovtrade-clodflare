@@ -1,0 +1,91 @@
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { Component, Input, OnInit, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ArticlesService } from '../servises/articles.service';
+import { injectArticleNavigation } from '../servises/article-navigation';
+import { ThemeservService } from '../servises/themeserv.service';
+import { libraryGroups } from '../servises/library-groups';
+
+const labels = {
+  ru: {
+    title: 'titleRus', description: 'descrRus', categories: 'groupsRus',
+    previous: 'ПРЕДЫДУЩАЯ', next: 'СЛЕДУЮЩАЯ', article: 'СТАТЬЯ',
+    filter: 'Фильтр по категориям', popular: 'Популярное',
+    projects: 'Наши проекты доступны каждому желающему',
+    choose: 'Выберите интересующую вас тему и начните обучение',
+    books: 'Книги по трейдингу', courses: 'Профессиональные курсы', basic: 'Базовый курс',
+  },
+  uk: {
+    title: 'titleUkr', description: 'descrUkr', categories: 'groupsUkr',
+    previous: 'ПОПЕРЕДНЯ', next: 'НАСТУПНА', article: 'СТАТТЯ',
+    filter: 'Фільтр за категоріями', popular: 'Популярне',
+    projects: 'Наші проєкти доступні всім охочим',
+    choose: 'Вибирайте цікаву вам тему та починайте навчання',
+    books: 'Книги з трейдингу', courses: 'Професійні курси', basic: 'Базовий курс',
+  },
+  en: {
+    title: 'titleEn', description: 'descrEn', categories: 'groupsEng',
+    previous: 'PREVIOUS', next: 'NEXT', article: 'ARTICLE',
+    filter: 'Filter by category', popular: 'Popular',
+    projects: 'Our projects are available to everyone',
+    choose: 'Choose a topic that interests you and start learning',
+    books: 'Trading Books', courses: 'Professional courses', basic: 'Basic course',
+  },
+} as const;
+
+@Component({
+  standalone: true,
+  selector: 'app-library-article',
+  imports: [CommonModule, RouterLink],
+  templateUrl: './library-article.component.html',
+  styleUrl: './library-article.component.scss',
+})
+export class LibraryArticleComponent implements OnInit {
+  @Input({ required: true }) lang!: keyof typeof labels;
+  @Input({ required: true }) published!: string;
+  private readonly document = inject(DOCUMENT);
+  private readonly articles = inject(ArticlesService);
+  private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
+  readonly article = this.articles.getArticleByLink(this.slug)!;
+  readonly mobileCover = this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
+  readonly navigation = injectArticleNavigation();
+  readonly dark = toSignal(inject(ThemeservService).getTheme(), { initialValue: false });
+  readonly popular = this.articles.getRandomUkArticles();
+  readonly selected = this.articles.selectedGroups;
+  readonly groups = libraryGroups;
+  readonly counts: Record<string, number> = {};
+
+  get text() { return labels[this.lang]; }
+
+  ngOnInit() {
+    for (const item of this.articles.ukrArtickles) {
+      for (const group of item[this.text.categories]) {
+        this.counts[group] = (this.counts[group] ?? 0) + 1;
+      }
+    }
+    const site = 'https://arapovtrade.com';
+    const url = site + '/' + this.lang + '/freestudying/' + this.slug;
+    const script = this.document.createElement('script');
+    script.id = 'library-guide-article';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      '@id': url + '#article',
+      url,
+      headline: this.article[this.text.title],
+      description: this.article[this.text.description],
+      datePublished: this.published,
+      dateModified: this.published,
+      articleSection: this.article[this.text.categories][0],
+      inLanguage: this.lang,
+      image: site + this.article.imgUkr,
+      author: { '@type': 'Person', '@id': site + '/#person', name: 'Igor Arapov', url: site + '/' + this.lang },
+      publisher: { '@id': site + '/#organization' },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url, breadcrumb: { '@id': url + '#breadcrumb' } },
+    });
+    this.document.getElementById(script.id)?.remove();
+    this.document.head.appendChild(script);
+  }
+}

@@ -1,0 +1,96 @@
+<app-library-article lang="en" published="2026-12-16">
+<article>
+<section id="topic-01">
+<p>Imagine you’ve spent the past six months paying for rent, groceries and transportation out of your trading account. You’ve been taking out $500 a month. That adds up to $3,000 in six months. How much of that money did you actually earn?</p>
+<p>Say you started with $10,000. You made no deposits over those six months, and now you have $8,000 left. Add back the $3,000 you took out and you get $11,000. You earned $1,000 and spent $2,000 of your savings.</p>
+<p>Could trading replace your paycheck? Your profits would have to cover your bills even in months when you lose money. How can you check before you decide to quit your job? Let’s look at two trading accounts.</p>
+</section>
+<section><h2 id="topic-02">How much of your monthly budget would trading need to cover?</h2>
+<p>Start by working out how much of your spending you’ll need to cover with trading profits. Suppose you spend $800 a month. You earn $300 from other sources. That leaves you with $500 to take out of your trading account each month.</p>
+<p>Now look at <a class="linkrefinto" href="/en/freestudying/trading-system#topic-08"><strong>your trading results</strong></a> and compare that figure with your profits. To take out $500 a month and end the year with your starting balance intact, you’d need to earn $6,000 after costs and taxes. How much is that as a percentage of your starting balance?</p>
+<table>
+  <thead><tr><th scope="col">Starting balance</th><th scope="col">Annual withdrawals</th><th scope="col">Share of starting balance</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">$10,000</th><td>$6,000</td><td>60%</td></tr>
+    <tr><th scope="row">$20,000</th><td>$6,000</td><td>30%</td></tr>
+    <tr><th scope="row">$30,000</th><td>$6,000</td><td>20%</td></tr>
+    <tr><th scope="row">$60,000</th><td>$6,000</td><td>10%</td></tr>
+  </tbody>
+</table>
+<p>If you start with $10,000, that $6,000 amounts to 60% of your account. With $30,000, the same expenses come to 20%. If you made $4,000 on that account last year, you’d have fallen $2,000 short. But what if your profits cover your expenses for the whole period and most of the money comes in at the end?</p>
+</section>
+<section><h2 id="topic-03">Why can you turn a profit and still come up short?</h2>
+<p>Imagine two accounts that start with $30,000 each. Each has three months with a 4% gain, two months with no gain or loss and one month with a 2% loss. The first account has its three winning months at the start. The second has them at the end.</p>
+<p>These monthly returns are hypothetical. They already include trading costs and taxes. Each month, we calculate the gain or loss using the balance at the start of that month.</p>
+<p>Leave the money in both accounts and each will have $33,071 at the end of June. The profit on each account is just over the $3,000 you need to cover six months of expenses. Now let’s see what happens if you take out $500 at the end of every month.</p>
+<a class="trade-chart" href="/assets/img/content/living-from-trading-example-en.svg" target="_blank" rel="noopener"><img class="pictureImg" src="/assets/img/content/living-from-trading-example-en.svg" alt="Both accounts started at $30,000. After six monthly withdrawals of $500, the first held $30,061 and the second held $29,823." width="1240" height="698" loading="lazy" decoding="async"></a>
+<p>Each month, we add the profit or subtract the loss before taking out the money for living expenses. Look at January. In the first account, we earned $1,200, took out $500 and finished the month with $30,700. In the second, we lost $600 and still took out $500. That left us with $28,900 going into February.</p>
+<table>
+  <thead><tr><th scope="col">Month</th><th scope="col">Account 1</th><th scope="col">Account 2</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">January</th><td>+4% · $30,700</td><td>−2% · $28,900</td></tr>
+    <tr><th scope="row">February</th><td>+4% · $31,428</td><td>0% · $28,400</td></tr>
+    <tr><th scope="row">March</th><td>+4% · $32,185</td><td>0% · $27,900</td></tr>
+    <tr><th scope="row">April</th><td>0% · $31,685</td><td>+4% · $28,516</td></tr>
+    <tr><th scope="row">May</th><td>0% · $31,185</td><td>+4% · $29,157</td></tr>
+    <tr><th scope="row">June</th><td>−2% · $30,061</td><td>+4% · $29,823</td></tr>
+  </tbody>
+</table>
+<p class="table-note">Each row shows the monthly return and the balance after the $500 withdrawal. Only the displayed balances are rounded.</p>
+<p>By the start of April, the second account was down to $27,900. That’s when its three profitable months began. A 4% gain in April earned $1,116, while the same 4% earned $1,200 in the first account in January. As losses and withdrawals shrink your balance, each percentage point you earn brings in fewer dollars.</p>
+<p>Over six months, we took $3,000 out of each account. The first account ended up $61 above its starting balance. The second finished $177 below it. In the second case, we used $177 of our savings to pay the bills.</p>
+</section>
+<section><h2 id="topic-04">Will your trading profits cover your monthly expenses?</h2>
+<p>Try changing the amount you take out each month. Start with $500, then select $400. Watch what happens to the balance in the second account, the one that lost money in January.</p>
+<div class="experiment">
+  <strong id="exercise-question">How much will you withdraw at the end of each month?</strong>
+  <div class="options" role="group" aria-labelledby="exercise-question">
+    <button type="button" [attr.aria-pressed]="example.withdrawal() === 0" (click)="example.withdrawal.set(0)">$0</button>
+    <button type="button" [attr.aria-pressed]="example.withdrawal() === 400" (click)="example.withdrawal.set(400)">$400</button>
+    <button type="button" [attr.aria-pressed]="example.withdrawal() === 500" (click)="example.withdrawal.set(500)">$500</button>
+    <button type="button" [attr.aria-pressed]="example.withdrawal() === 600" (click)="example.withdrawal.set(600)">$600</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    <strong>@if (example.withdrawal() === 0) { No withdrawals. } @else { Over six months you withdrew {{ example.money(example.withdrawal() * 6) }} from each account. }</strong><br>
+    Account 1 has {{ example.money(example.first()) }} left. Account 2 has {{ example.money(example.second()) }}.
+    @if (example.withdrawal() === 0) { Without withdrawals, the order of returns made no difference. }
+    @else if (example.second() < 30000) { Account 2 is {{ example.money(example.difference()) }} below its starting balance of $30,000. }
+    @else { Account 2 is {{ example.money(example.difference()) }} above its starting balance of $30,000. }
+  </output>
+</div>
+<p>Taking out $400 a month leaves you with $30,473 in the second account at the end of June, up from $29,823. You took out $600 less over six months, yet the account ended up with about $650 more. Where did the extra $50 come from?</p>
+<p>Each month, you left an extra $100 in the account. By April, when the account started making money, you had an extra $300 to trade with. That money earned you another $12 in April alone. Even a small amount of income from a side job can help pay the bills and leave you with more money to trade.</p>
+</section>
+<section><h2 id="topic-05">How to check whether trading could replace your paycheck</h2>
+<p>Open your <a class="linkrefinto" href="/en/freestudying/trading-system#topic-07"><strong>trading journal</strong></a> and gather all the brokerage statements you have. Write down each month’s profit or loss after <a class="linkrefinto" href="/en/freestudying/platforms-broker#topic-05"><strong>commissions and other costs</strong></a>. List deposits separately. Otherwise, it’s easy to count money you transferred from your paycheck as trading profit.</p>
+<p>Now imagine the paychecks stop coming. In which months would your trading profits have covered your bills? How much would you have needed from savings before the next profitable month? Find the longest stretch when your profits fell short of your expenses.</p>
+<p>If you already take money out regularly, here’s how to work out what you earned. Add all your withdrawals for the period to your ending balance. Subtract your starting balance and any deposits you made during that time. For both balances, use the full value of the account, including any open positions. If you paid taxes on your trading profits out of a separate account, subtract those taxes too.</p>
+<p>Think back to the first example. You took out $500 a month but earned only $1,000 over six months. That works out to about $167 a month. Trading covered a third of what you needed, and you drew the remaining $333 a month from savings. Over those six months, trading couldn’t replace your paycheck.</p>
+</section>
+<section><h2 id="topic-06">Frequently asked questions</h2>
+<mat-accordion>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you make a steady monthly income from trading?</mat-panel-title></mat-expansion-panel-header>
+    <p>A profitable month is no guarantee you’ll make money the next month. In our example, the trader earned $1,200 in January and lost money in June. Yet the trader took out $500 in both months. Regular withdrawals alone tell you little about how steady the profits are.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How much money do you need to take out $1,000 a month?</mat-panel-title></mat-expansion-panel-header>
+    <p>You’ll need $12,000 over the course of a year. If you start with $60,000 and want to finish with the same amount, you’ll need to earn 20% of your starting balance after costs and taxes. The size of your account alone can’t guarantee that return.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you trade for a living with a $1,000 account?</mat-panel-title></mat-expansion-panel-header>
+    <p>If you need $500 a month for expenses, you’d have to earn half your starting balance in the first month just to keep your $1,000 intact. Two months of breaking even would empty the account at that withdrawal rate. A losing month could leave you out of money even sooner.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Why keep savings separate from your trading account?</mat-panel-title></mat-expansion-panel-header>
+    <p>Imagine going three months without earning anything from trading. If your living expenses are $500 a month, you’ll need $1,500 to pay the bills. Having that money set aside means you won’t have to take it out of your trading account during a <a class="linkrefinto" href="/en/freestudying/risk-management#topic-04"><strong>losing streak</strong></a>.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you trade while working a full-time job?</mat-panel-title></mat-expansion-panel-header>
+    <p>Yes, if your <a class="linkrefinto" href="/en/freestudying/trading-styles#topic-06"><strong>trading style</strong></a> fits the hours you have available to check charts and place orders. Start by tracking your actual trading results and living expenses. That way you can see how much of your spending trading already covers while you still have a paycheck.</p>
+  </mat-expansion-panel>
+</mat-accordion>
+</section>
+<section><h2 id="topic-07">About the author</h2> <p><a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/about#topic-08"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. ORCID: 0009-0003-0430-778X.</p> </section>
+</article>
+</app-library-article>

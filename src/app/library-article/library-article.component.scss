@@ -1,0 +1,50 @@
+@use '../styles/articles/trading-for-beginners';
+
+.hero-content > picture.hero-section {
+  display: block;
+  background: none;
+  padding: 0;
+  img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
+}
+.next-page-block {
+  background: rgba(255, 255, 255, .05);
+  .shadow-box-light { border: 1px solid rgba(0, 130, 204, .15); }
+  .shadow-box-dark { border: 1px solid #2e2e2e; }
+}
+.main-container_side-bar_groups {
+  --accent: #0082cc;
+  color: #0c263a;
+  &.dark { --accent: #ffcd29; color: white; }
+  hr { border: 1px solid var(--accent); width: 100%; }
+}
+.side-bar_groups-wrapper.shadow-box-light { background: white; }
+.side-bar_groups-wrapper.shadow-box-dark { background: black; }
+.main-container_side-bar_groups a.side-bar_groups-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 400;
+  &:hover, &.current { color: var(--accent) !important; }
+}
+.our_projects_container {
+  color: white;
+  a.our_projects_buttons-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    height: auto;
+    font: 400 16px/1.5 Lato, sans-serif;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #015f95;
+    background: rgba(0, 130, 204, .2);
+    &:hover { background: #015f95; }
+  }
+}
+.dark a.our_projects_buttons-item {
+  border-color: #6e4d00;
+  background: rgba(255, 205, 41, .2);
+  &:hover { background: #6e4d00; }
+}

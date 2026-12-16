@@ -1,0 +1,81 @@
+<app-library-article lang="en" published="2026-12-16">
+<article>
+<section id="topic-01">
+<p>You spend $100 on crypto. A month later, your coins are worth $120. Do you sell now or hold on to them? If you sell and buy the same number of coins back at a lower price, how much cash will you have left?</p>
+<p>Let’s compare three ways to make money with the same cryptocurrency. First, we’ll hold the coins for three months. Then we’ll try selling high and buying back at a lower price. Finally, we’ll work out the dollar value of the extra coins we could earn by staking.</p>
+</section>
+<section><h2 id="topic-02">How do you make money when the price goes up?</h2>
+<p>Look at the chart. In January, one coin cost $10. The price rose to $12 in February, then fell back to $10 in March. In April, you could sell each coin for $11. At what price would you have sold yours?</p>
+<a class="trade-chart" href="/assets/img/content/crypto-income-example-en.svg" target="_blank" rel="noopener"><img class="pictureImg" src="/assets/img/content/crypto-income-example-en.svg" alt="One coin cost $10 in January, $12 in February, $10 in March and $11 in April." width="1240" height="698" loading="lazy" decoding="async"></a>
+<p>We’ll use a fictional coin for this example. In January, we used our $100 to buy 10 coins at $10 each on the <a class="linkrefinto" href="/en/freestudying/derivatives-futures-spot#topic-03"><strong>spot market</strong></a>. That means we now own the coins. To keep the math simple, we’ll assume there’s no fee for the first purchase and a $1 fee each time we buy or sell after that. All figures are before taxes.</p>
+<p>Suppose you held your coins until April. You sold all 10 for $11 each and received $110. After the fee, you had $109 left. The rise in price earned you $9.</p>
+</section>
+<section><h2 id="topic-03">How much can you make by selling and buying back at a lower price?</h2>
+<p>Let’s go back to February. You sold all 10 coins for $12 each and received $119 after the fee. If you’d kept the cash, you’d still have $119 in April.</p>
+<p>Now suppose you bought 10 coins again in March at $10 each. You paid $101 including the fee. You had your 10 coins back, plus $18 in cash. When you sold the coins in April, you received $109 after the fee, just as you did in the first example. Add the $18 you had left over and you end up with $127.</p>
+</section>
+<section><h2 id="topic-04">How much can you earn from staking?</h2>
+<p>What if you could earn extra coins while you waited until April to sell? On some networks, participants called validators earn rewards for checking transactions. One way to get a share of those rewards is through <a class="linkrefinto" href="/en/freestudying/crypto-staking#topic-01"><strong>staking</strong></a>. You choose a validator and let them count your coins toward their stake in the network.</p>
+<p>Suppose your staking rewards after fees came to 0.2 coins by April. All 10.2 coins are now available to sell. At $11 each, 10.2 coins are worth $112.20. After the sale fee, you have $111.20. Here’s how much cash you’d have in each case on the day you sell.</p>
+<table>
+  <thead><tr><th scope="col">Strategy</th><th scope="col">Final balance</th><th scope="col">Profit</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Held until April</th><td>$109</td><td>$9</td></tr>
+    <tr><th scope="row">Sold and bought back</th><td>$127</td><td>$27</td></tr>
+    <tr><th scope="row">Staked the coins</th><td>$111.20</td><td>$11.20</td></tr>
+  </tbody>
+</table>
+<p>Compare the first and third rows. In both cases, you made $9 from the rise in price. Staking added another $2.20. If you might need the money sooner, check <a class="linkrefinto" href="/en/freestudying/crypto-staking#topic-04"><strong>how long it takes to withdraw your staked coins</strong></a> before you start. The price may change while you wait.</p>
+</section>
+<section><h2 id="topic-05">What if the price never falls back to $10?</h2>
+<p>Looking at the whole chart, it’s easy to pick February as the time to sell. But back in February, you had no way of knowing what the price would be in March. Imagine you’ve just sold your 10 coins and have $119 in cash. What’s the most you can pay per coin and still buy all 10 back?</p>
+<div class="experiment">
+  <strong id="exercise-question">How much would you pay per coin to buy all 10 back?</strong>
+  <div class="options" role="group" aria-labelledby="exercise-question">
+    <button type="button" [attr.aria-pressed]="example.price() === 1000" (click)="example.price.set(1000)">$10</button>
+    <button type="button" [attr.aria-pressed]="example.price() === 1180" (click)="example.price.set(1180)">$11.80</button>
+    <button type="button" [attr.aria-pressed]="example.price() === 1190" (click)="example.price.set(1190)">$11.90</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true">
+    @switch (example.price()) {
+      @case (1000) { <strong>10 × $10 + $1 = $101.</strong> You get all 10 coins back and have $18 left. }
+      @case (1180) { <strong>10 × $11.80 + $1 = $119.</strong> You spend all $119 to get your 10 coins back. The two fees use up the entire price difference. }
+      @case (1190) { <strong>10 × $11.90 + $1 = $120.</strong> You’re $1 short once you include the fee. The price fell, but the sale proceeds won’t buy all 10 coins back. }
+    }
+  </output>
+</div>
+<p>Set aside $1 for the purchase fee. That leaves $118 for 10 coins, or $11.80 each. At that price, you can buy all 10 back, but you’ll have no cash left. If the price falls only to $11.90, buying 10 coins will cost $120 including the fee. You’ll be $1 short.</p>
+<p>The price fell just as you expected, but the drop didn’t cover both fees. So before you sell, work out how much cash you’ll receive after the sale fee. Subtract the fee for the next purchase and divide what’s left by the number of coins you sold. In our example, you need a price below $11.80 to get all 10 coins back and have cash left over. If the price keeps rising, you may never get the chance to buy back at a lower price.</p>
+</section>
+<section><h2 id="topic-06">How to practice without risking money</h2>
+<p>Pick one coin and write down today’s price. Imagine you’ve bought $100 worth of it. If you decide to sell, write down the selling price and what you’d be willing to pay to buy the coins back. You can practice with a notebook or a <a class="linkrefinto" href="/en/freestudying/freeeducation#demoschet"><strong>demo account</strong></a>.</p>
+<p>At the end of the week, see how your trades compare with simply holding the coins. For both calculations, imagine selling any coins you still own at the same end-of-week price. Account for the fees and add any cash left in the account. If you never bought the coins back, your final balance is just the cash from the sale.</p>
+<p>Remember how we turned $100 into $127 in our example? You’d have earned $9 of that $27 profit just by holding the coins until April. Selling in February and buying back in March earned you the other $18. Now you can use your own figures to see whether the extra trades were worth it.</p>
+</section>
+<section><h2 id="topic-07">Frequently asked questions</h2>
+<mat-accordion>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you earn crypto without investing any money?</mat-panel-title></mat-expansion-panel-header>
+    <p>A demo account uses virtual money, so you can’t withdraw the profits. One way to earn crypto without buying it is to accept it as payment for work you do. If someone asks you to send money before they’ll release your earnings, check for <a class="linkrefinto" href="/en/freestudying/crypto-risks-scams#topic-03"><strong>signs of a scam</strong></a>.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How much can you make with $100 in crypto?</mat-panel-title></mat-expansion-panel-header>
+    <p>In our example, buying in January and selling in April earned you $9. If the price had fallen to $9 in April, selling your 10 coins would have brought in $89 after the fee. You’d have lost $11 of your original $100.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Do you have to buy a whole bitcoin?</mat-panel-title></mat-expansion-panel-header>
+    <p>You can buy a fraction of a bitcoin. For example, if one bitcoin cost $100,000, you could buy 0.001 BTC for $100 before fees. Check the minimum purchase amount on the exchange you plan to use.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Which cryptocurrency should a beginner start with?</mat-panel-title></mat-expansion-panel-header>
+    <p>For your first practice trade, try following one pair, such as bitcoin against the US dollar. Open the chart and check <a class="linkrefinto" href="/en/freestudying/market-microstructure#topic-01"><strong>the prices you can buy and sell at</strong></a> right now. You’ll see why the price of the last trade on the chart can differ from the price you’d pay.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How do I choose a crypto exchange?</mat-panel-title></mat-expansion-panel-header>
+    <p>First, check that the exchange serves your country and offers a withdrawal method you can use. Compare how many coins you’d get for the same amount of money on each exchange after all fees. Before you buy, decide <a class="linkrefinto" href="/en/freestudying/crypto-basics#topic-03"><strong>where you’ll store your crypto</strong></a>.</p>
+  </mat-expansion-panel>
+</mat-accordion>
+</section>
+<section><h2 id="topic-08">About the author</h2> <p><a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/about#topic-08"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. ORCID: 0009-0003-0430-778X.</p> </section>
+</article>
+</app-library-article>

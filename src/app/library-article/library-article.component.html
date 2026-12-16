@@ -1,0 +1,79 @@
+<section id="hero">
+  <div class="container">
+    <div class="section-i">
+      <div class="section-content">
+        <div class="hero-content">
+          <picture class="m-right hero-section">
+            <source media="(max-width: 766px)" [srcset]="mobileCover">
+            <img [src]="article.imgUkr" alt="" width="1672" height="941" fetchpriority="high">
+          </picture>
+          <div class="free-courses_main-container">
+            <main [attr.lang]="lang">
+              <header><h1>{{ article[text.title] }}</h1></header>
+              <ng-content />
+              <div class="next-page-block">
+                <a [routerLink]="navigation.previous" rel="prev" class="previous_page" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
+                  <svg class="previous_page_svg" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true">
+                    <path d="M4.75 0.75L0.75 4.75L4.75 8.75" stroke="#BBC2C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="previous_page_text-block">{{ text.previous }} <span class="page_none_block">{{ text.article }}</span></span>
+                </a>
+                <a [routerLink]="navigation.next" rel="next" class="next_page" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
+                  <span class="previous_page_text-block">{{ text.next }} <span class="page_none_block">{{ text.article }}</span></span>
+                  <svg class="previous_page_svg" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true">
+                    <path d="M0.75 0.75L4.75 4.75L0.75 8.75" stroke="#BBC2C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </main>
+            <aside class="free-courses_main-container_side-bar">
+              <div class="main-container_side-bar_groups" [class.dark]="dark()">
+                <div class="groups_phone">
+                  <div class="side-bar_groups-wrapper" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
+                    <div class="side-bar_groups-title">{{ text.filter }}<hr></div>
+                    @for (group of groups; track group.slug) {
+                      <a class="side-bar_groups-item" [routerLink]="['/', lang, 'freestudying']"
+                         [queryParams]="{ group: group.slug }" [class.current]="selected.includes(group[lang])">
+                        <span class="group-name-with-count">
+                          <span>{{ group[lang] }}</span><span class="article-count">{{ counts[group[lang]] || 0 }}</span>
+                        </span>
+                      </a>
+                    }
+                  </div>
+                </div>
+                <div class="side-bar_groups-wrapper random-pages_container" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
+                  <div class="side-bar_groups-title">{{ text.popular }}<hr></div>
+                  <div class="articles-list">
+                    @for (item of popular; track item.linkUkr) {
+                      <div class="article-item">
+                        <a [routerLink]="['/', lang, 'freestudying', item.linkUkr]" class="article-link">
+                          <img [src]="item.imgUkr" [alt]="item[text.title]" loading="lazy" class="article-img" width="63" height="63">
+                          <span class="article-title" [ngClass]="dark() ? 'article-title_dark' : 'article-title_light'">{{ item[text.title] }}</span>
+                        </a>
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="side-bar_groups-wrapper our_projects_container" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
+                  <div class="banner">
+                    <img [src]="dark() ? '/assets/redesignArapovTrade/img/banner.png' : '/assets/redesignArapovTrade/img/banner-light.jpg'" alt="" width="328" height="512" loading="lazy">
+                  </div>
+                  <div class="mask-our_project"></div>
+                  <div class="side-bar_groups-title">{{ text.projects }}<hr></div>
+                  <div class="our_projects_block">
+                    <div class="our_projects_title">{{ text.choose }}</div>
+                    <div class="our_projects_buttons">
+                      <a class="our_projects_buttons-item" [href]="'/' + lang + '/books'" target="_blank" rel="noopener">{{ text.books }}</a>
+                      <a class="our_projects_buttons-item" [href]="'/' + lang + '/studying'" target="_blank" rel="noopener">{{ text.courses }}</a>
+                      <a class="our_projects_buttons-item" [href]="'/' + lang + '/freestudying/freeeducation'" target="_blank" rel="noopener">{{ text.basic }}</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

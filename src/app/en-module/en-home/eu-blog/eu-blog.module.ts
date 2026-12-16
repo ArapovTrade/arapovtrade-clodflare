@@ -123,6 +123,13 @@ const routes: Routes = [
             (m) => m.ElevenEnBlogModule,
           ),
       },
+      {
+        path: 'how-to-make-money-with-crypto',
+        loadComponent: () =>
+          import('./how-to-make-money-with-crypto/how-to-make-money-with-crypto.component').then(
+            (m) => m.CryptoIncomeEnComponent,
+          ),
+      },
       // {
       //   path: 'crypto-perpetuals-margin', //12
       //   loadChildren: () =>
@@ -338,6 +345,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('./how-to-make-money-trading/how-to-make-money-trading.module').then(
             (m) => m.HowToMakeMoneyTradingEnModule,
+          ),
+      },
+      {
+        path: 'can-you-make-a-living-from-trading',
+        loadComponent: () =>
+          import('./can-you-make-a-living-from-trading/can-you-make-a-living-from-trading.component').then(
+            (m) => m.TradingForALivingEnComponent,
           ),
       },
       {

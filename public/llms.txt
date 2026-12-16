@@ -82,6 +82,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
 - [How to Make Money Trading and Become a Trader](https://arapovtrade.com/en/freestudying/how-to-make-money-trading): Follow a stock trade on a chart, compare returns across account sizes and practise with a free chart exercise.
+- [Can You Trade for a Living? How Much Money Do You Need?](https://arapovtrade.com/en/freestudying/can-you-make-a-living-from-trading): Compare six months of trading returns with and without withdrawals for living expenses.
 - [Platforms and Brokers](https://arapovtrade.com/en/freestudying/platforms-broker): Choosing a trading platform and a broker.
 - [Trading Styles](https://arapovtrade.com/en/freestudying/trading-styles): Scalping, day trading, swing and position trading compared.
 - [Building a Trading System](https://arapovtrade.com/en/freestudying/trading-system): Assembling structure, volume, entries and exits into one system.
@@ -145,6 +146,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 ## Cryptocurrency
 
 - [Cryptocurrency Basics](https://arapovtrade.com/en/freestudying/crypto-basics): Entry point to crypto markets.
+- [How to Make Money With Cryptocurrency as a Beginner](https://arapovtrade.com/en/freestudying/how-to-make-money-with-crypto): Compare holding, trading and staking a fictional coin with $100, including the cost of buying back after fees.
 - [Bitcoin Guide](https://arapovtrade.com/en/freestudying/bitcoin-guide): Bitcoin as a trading instrument.
 - [Bitcoin ETF](https://arapovtrade.com/en/freestudying/bitcoin-etf): Spot ETFs and what they changed.
 - [Bitcoin Halving](https://arapovtrade.com/en/freestudying/bitcoin-halving): The halving cycle and its effects.

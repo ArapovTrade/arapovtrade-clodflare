@@ -148,6 +148,26 @@ export class ArticlesService {
       id: 78,
     },
     {
+      titleUkr: 'Чи можна жити з трейдингу і скільки для цього потрібно грошей',
+      linkUkr: 'can-you-make-a-living-from-trading',
+      imgUkr: '/assets/img/content/living-from-trading.webp',
+      titleRus: 'Можно ли жить за счёт трейдинга и сколько для этого нужно денег',
+      titleEn: 'Can You Trade for a Living? How Much Money Do You Need?',
+      descrUkr:
+        'Чи може дохід від трейдингу замінити зарплату? Порівняємо два рахунки за пів року й порахуємо, чи вистачить прибутку, якщо щомісяця знімати по 500 доларів.',
+      descrEn:
+        'Could trading replace your paycheck? Follow two accounts for six months and see how taking out $500 a month affects your balance when losses come first.',
+      descrRus:
+        'Можно ли заменить зарплату доходом от трейдинга? Сравним два счёта за полгода и посчитаем, хватит ли прибыли, если каждый месяц снимать по 500 долларов.',
+      realTitleRus: 'Можно ли жить за счёт трейдинга и сколько денег нужно',
+      realTitleUkr: 'Чи можна жити з трейдингу і скільки грошей потрібно',
+      realTitleEn: 'Can You Trade for a Living? How Much Money Do You Need?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 80,
+    },
+    {
       titleUkr: 'Торгові платформи та брокер: як обрати',
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',
@@ -707,6 +727,26 @@ export class ArticlesService {
       groupsUkr: ['Криптовалюта'],
       groupsEng: ['Cryptocurrency'],
       id: 28,
+    },
+    {
+      titleUkr: 'Як заробити на криптовалюті з нуля',
+      linkUkr: 'how-to-make-money-with-crypto',
+      imgUkr: '/assets/img/content/crypto-income.webp',
+      titleRus: 'Как заработать на криптовалюте с нуля',
+      titleEn: 'How to Make Money With Cryptocurrency as a Beginner',
+      descrUkr:
+        'Як заробити на криптовалюті, якщо у вас є 100 доларів? Порівняємо зберігання монет, активну торгівлю та стейкінг. Порахуємо прибуток після сплати комісій.',
+      descrEn:
+        'What could you earn with $100 in crypto? Compare holding, trading and staking the same coin. See how fees affect your profit and try a practice trade.',
+      descrRus:
+        'Что принесёт больше денег на одних и тех же 100 долларах? Сравним покупку криптовалюты, активную торговлю и стейкинг. Посчитаем прибыль после комиссий.',
+      realTitleRus: 'Как заработать на криптовалюте с нуля | ArapovTrade',
+      realTitleUkr: 'Як заробити на криптовалюті з нуля | ArapovTrade',
+      realTitleEn: 'How to Make Money With Cryptocurrency | ArapovTrade',
+      groupsRus: ['Криптовалюта'],
+      groupsUkr: ['Криптовалюта'],
+      groupsEng: ['Cryptocurrency'],
+      id: 79,
     },
     {
       titleUkr: 'Безстрокові ф’ючерси та маржинальна торгівля в крипті',

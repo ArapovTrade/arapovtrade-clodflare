@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 698" role="img" aria-label="Цена одной монеты в январе 10 долларов, в феврале 12, в марте снова 10 и в апреле 11." fill="#091965" font-family="Arial, sans-serif" style="font-variant-numeric:tabular-nums" width="1240" height="698">
+  <defs>
+    <radialGradient id="p0" cx="34%" cy="22%" r="80%">
+      <stop stop-color="#fff"/>
+      <stop offset=".32" stop-color="#087bff" stop-opacity=".7"/>
+      <stop offset=".9" stop-color="#087bff"/>
+      <stop offset="1" stop-color="#087bff"/>
+    </radialGradient>
+    <radialGradient id="p1" cx="34%" cy="22%" r="80%">
+      <stop stop-color="#fff"/>
+      <stop offset=".32" stop-color="#00a465" stop-opacity=".7"/>
+      <stop offset=".9" stop-color="#00a465"/>
+      <stop offset="1" stop-color="#00a465"/>
+    </radialGradient>
+    <radialGradient id="p2" cx="34%" cy="22%" r="80%">
+      <stop stop-color="#fff"/>
+      <stop offset=".32" stop-color="#ef2b40" stop-opacity=".7"/>
+      <stop offset=".9" stop-color="#ef2b40"/>
+      <stop offset="1" stop-color="#ef2b40"/>
+    </radialGradient>
+  </defs>
+  <rect width="1240" height="698" fill="#fff"/>
+  <text x="620" y="93" text-anchor="middle" font-size="41" fill="#091965">Цена одной монеты</text>
+  <line x1="89" y1="195" x2="1153" y2="195" stroke="#b9dcff" stroke-width="2" stroke-dasharray="8 9" stroke-linecap="round"/>
+  <line x1="89" y1="329" x2="1153" y2="329" stroke="#b9dcff" stroke-width="2" stroke-dasharray="8 9" stroke-linecap="round"/>
+  <line x1="89" y1="463" x2="1153" y2="463" stroke="#b9dcff" stroke-width="2" stroke-dasharray="8 9" stroke-linecap="round"/>
+  <line x1="131" y1="463" x2="458" y2="195" stroke="#087bff" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+  <line x1="458" y1="195" x2="784" y2="463" stroke="#087bff" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+  <line x1="784" y1="463" x2="1110" y2="329" stroke="#087bff" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+  <circle cx="131" cy="463" r="11" fill="url(#p1)" stroke="white" stroke-width="2"/>
+  <text x="131" y="434" text-anchor="middle" font-size="29" fill="#091965">10 $</text>
+  <text x="131" y="532" text-anchor="middle" font-size="25" fill="#091965">Январь</text>
+  <circle cx="458" cy="195" r="11" fill="url(#p2)" stroke="white" stroke-width="2"/>
+  <text x="458" y="166" text-anchor="middle" font-size="29" fill="#091965">12 $</text>
+  <text x="458" y="532" text-anchor="middle" font-size="25" fill="#091965">Февраль</text>
+  <circle cx="784" cy="463" r="11" fill="url(#p1)" stroke="white" stroke-width="2"/>
+  <text x="784" y="434" text-anchor="middle" font-size="29" fill="#091965">10 $</text>
+  <text x="784" y="532" text-anchor="middle" font-size="25" fill="#091965">Март</text>
+  <circle cx="1110" cy="329" r="11" fill="url(#p2)" stroke="white" stroke-width="2"/>
+  <text x="1110" y="300" text-anchor="middle" font-size="29" fill="#091965">11 $</text>
+  <text x="1110" y="532" text-anchor="middle" font-size="25" fill="#091965">Апрель</text>
+  <text x="620" y="615" text-anchor="middle" font-size="25" fill="#091965">В марте десять монет снова стоят 100 $</text>
+</svg>
