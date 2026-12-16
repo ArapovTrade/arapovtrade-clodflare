@@ -1,3 +1,4 @@
+import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import { aboutMetadata } from '../../../../../servises/about-metadata';
 import {
@@ -76,15 +77,7 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
 
   hoveredIndex: number | null = null;
 
-  projects = [
-    { title: 'Книги з трейдингу', link: 'https://arapovtrade.com/uk/books' },
-    { title: 'Професійні курси', link: 'https://arapovtrade.com/uk/studying' },
-    {
-      title: 'Базовий курс',
-      link: 'https://arapovtrade.com/uk/freestudying/freeeducation',
-    },
-     
-  ];
+  readonly projects = libraryProjects('uk');
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;

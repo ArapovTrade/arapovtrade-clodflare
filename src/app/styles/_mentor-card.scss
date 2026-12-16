@@ -1,0 +1,65 @@
+.mentor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 25px;
+  padding: 34px 18px;
+  width: 100%;
+  border-radius: 15px;
+  text-align: center;
+  color: #0c263a;
+  background: rgba(0, 131, 205, .08);
+
+  &.shadow-box-light { border: 1px solid #c5e2f2; }
+  &.shadow-box-dark {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid #46483a;
+    color: white;
+  }
+
+  .mentor-title {
+    font: 600 30px/1.2 Lato, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    font: 400 18px/1.5 Lato, sans-serif;
+    text-wrap: pretty;
+  }
+
+  .mentor-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    padding: 12px 10px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font: 700 17px/1.4 Lato, sans-serif;
+    text-wrap: balance;
+    &:focus-visible { outline: 2px solid #006399; outline-offset: 4px; }
+  }
+
+  &.shadow-box-dark .mentor-link {
+    color: #03314b !important;
+    &:focus-visible { outline-color: #ffcd29; }
+  }
+
+  @media (max-width: 359px) {
+    padding-inline: 12px;
+    .mentor-link { font-size: 15px; }
+  }
+
+  @media (min-width: 767px) and (max-width: 1200px) {
+    width: 45%;
+    min-height: 530px;
+    margin-top: 0;
+    gap: 32px;
+  }
+}

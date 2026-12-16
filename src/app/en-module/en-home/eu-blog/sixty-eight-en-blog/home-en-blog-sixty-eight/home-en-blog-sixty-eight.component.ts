@@ -1,3 +1,4 @@
+import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectTargetScroll } from '../../../../../servises/target-scroll';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -81,14 +82,7 @@ export class HomeEnBlogSixtyEightComponent {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
   hoveredIndex: number | null = null;
-  projects = [
-    { title: 'Trading Books', link: 'https://arapovtrade.com/en/books' },
-    { title: 'Professional courses', link: 'https://arapovtrade.com/en/studying' },
-    {
-      title: 'Basic course',
-      link: 'https://arapovtrade.com/en/freestudying/freeeducation',
-    },
-  ];
+  readonly projects = libraryProjects('en');
   paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 10;

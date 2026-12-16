@@ -1,3 +1,4 @@
+import { projectLabels } from '../servises/library-projects';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { Component, Input, OnInit, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -14,7 +15,7 @@ const labels = {
     filter: 'Фильтр по категориям', popular: 'Популярное',
     projects: 'Наши проекты доступны каждому желающему',
     choose: 'Выберите интересующую вас тему и начните обучение',
-    books: 'Книги по трейдингу', courses: 'Профессиональные курсы', basic: 'Базовый курс',
+    ...projectLabels.ru,
   },
   uk: {
     title: 'titleUkr', description: 'descrUkr', categories: 'groupsUkr',
@@ -22,7 +23,7 @@ const labels = {
     filter: 'Фільтр за категоріями', popular: 'Популярне',
     projects: 'Наші проєкти доступні всім охочим',
     choose: 'Вибирайте цікаву вам тему та починайте навчання',
-    books: 'Книги з трейдингу', courses: 'Професійні курси', basic: 'Базовий курс',
+    ...projectLabels.uk,
   },
   en: {
     title: 'titleEn', description: 'descrEn', categories: 'groupsEng',
@@ -30,7 +31,7 @@ const labels = {
     filter: 'Filter by category', popular: 'Popular',
     projects: 'Our projects are available to everyone',
     choose: 'Choose a topic that interests you and start learning',
-    books: 'Trading Books', courses: 'Professional courses', basic: 'Basic course',
+    ...projectLabels.en,
   },
 } as const;
 

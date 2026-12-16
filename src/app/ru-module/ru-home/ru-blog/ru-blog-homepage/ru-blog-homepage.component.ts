@@ -1,3 +1,4 @@
+import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -113,17 +114,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
   hoveredIndex: number | null = null;
 
-  projects = [
-    { title: 'Книги по трейдингу', link: 'https://arapovtrade.com/ru/books' },
-    {
-      title: 'Профессиональные курсы',
-      link: 'https://arapovtrade.com/ru/studying',
-    },
-    {
-      title: 'Базовый курс',
-      link: 'https://arapovtrade.com/ru/freestudying/freeeducation',
-    },
-  ];
+  readonly projects = libraryProjects('ru');
 
   grr!: any;
   checkedGroup!: any;

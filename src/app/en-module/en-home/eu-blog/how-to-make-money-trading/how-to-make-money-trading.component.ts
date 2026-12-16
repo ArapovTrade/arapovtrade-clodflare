@@ -1,3 +1,4 @@
+import { libraryProjects } from '../../../../servises/library-projects';
 import { DOCUMENT } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -19,11 +20,7 @@ export class HowToMakeMoneyTradingEnComponent implements OnInit {
   readonly checkedGroup = this.articles.selectedGroups;
   readonly popularArticles = this.articles.getRandomUkArticles();
   readonly articleCounts: Record<string, number> = {};
-  readonly projects = [
-    { title: 'Trading Books', link: 'https://arapovtrade.com/en/books' },
-    { title: 'Professional courses', link: 'https://arapovtrade.com/en/studying' },
-    { title: 'Basic course', link: 'https://arapovtrade.com/en/freestudying/freeeducation' },
-  ];
+  readonly projects = libraryProjects('en');
   hoveredIndex: number | null = null;
 
   get isDark(): boolean {
