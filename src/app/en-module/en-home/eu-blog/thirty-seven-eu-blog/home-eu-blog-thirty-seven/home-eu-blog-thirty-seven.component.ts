@@ -64,7 +64,7 @@ export class HomeEuBlogThirtySevenComponent implements OnInit {
         'Learn what a terminal and broker do, practise order handling on a demo account, and check the provider, fees, data and withdrawal terms before depositing.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
 
     this.gerRandom();
   }
@@ -222,7 +222,7 @@ export class HomeEuBlogThirtySevenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-16T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/platforms-broker',

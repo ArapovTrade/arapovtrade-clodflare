@@ -63,7 +63,7 @@ export class HomeEnBlogSixteenComponent implements OnInit {
         'Learn how gas fees and staking affect the supply of ETH, what Layer 2 does on Ethereum and how to read the ETH/BTC price ratio.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-11' });
 
     this.gerRandom();
   }
@@ -222,7 +222,7 @@ export class HomeEnBlogSixteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-11T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/ethereum-guide',

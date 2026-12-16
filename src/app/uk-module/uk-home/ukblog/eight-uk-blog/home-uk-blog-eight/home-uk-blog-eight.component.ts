@@ -64,7 +64,7 @@ export class HomeUkBlogEightComponent implements OnInit {
     );
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-11' });
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
 
@@ -244,7 +244,7 @@ export class HomeUkBlogEightComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-11T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/bitcoin-guide',

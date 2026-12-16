@@ -63,7 +63,7 @@ export class HomeEnBlogFiveteenComponent implements OnInit {
         'Learn how staking rewards work, who controls withdrawals, and how validator penalties, waiting periods and liquid tokens affect access to your coins.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
 
     this.gerRandom();
   }
@@ -222,7 +222,7 @@ export class HomeEnBlogFiveteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-16T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/crypto-staking',

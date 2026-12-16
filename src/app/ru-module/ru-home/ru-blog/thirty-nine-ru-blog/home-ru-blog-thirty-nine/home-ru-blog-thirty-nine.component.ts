@@ -64,7 +64,7 @@ export class HomeRuBlogThirtyNineComponent implements OnInit {
         'Риск-менеджмент в трейдинге: допустимая потеря, стоп-лосс, размер позиции и общий риск открытых сделок. Как учитывать расходы и серию убытков.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
 
     this.gerRandom();
   }
@@ -237,7 +237,7 @@ export class HomeRuBlogThirtyNineComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-16T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/risk-management',

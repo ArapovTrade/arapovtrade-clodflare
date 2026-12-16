@@ -61,7 +61,6 @@ export class HomeEnBlogSeventyOneComponent {
     });
     this.meta.updateTag({ name: 'author', content: 'Igor Arapov' });
    this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-10-05' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://arapovtrade.com/assets/img/content/library-knowledge-map-v2.jpg',

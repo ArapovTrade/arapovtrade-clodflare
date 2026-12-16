@@ -62,7 +62,7 @@ export class HomeEnBlogTwentyFourComponent implements OnInit {
         'Learn the Wyckoff cycle, accumulation and distribution phases, springs and UTADs. Use price and volume to test an interpretation rather than assume a reversal.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -221,7 +221,7 @@ export class HomeEnBlogTwentyFourComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/wyckoff-method',

@@ -3,7 +3,7 @@ import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
 import { aboutMetadata } from './servises/about-metadata';
-import { library } from './servises/library-metadata';
+import { library, libraryPageModified } from './servises/library-metadata';
 import { courseMetadata } from './servises/course-metadata';
 import {
   Component,
@@ -428,6 +428,8 @@ export class AppComponent implements OnInit, OnDestroy {
         this.generateBreadcrumbs(langCode, urlPath, pageName);
         if (segments[1] === 'freestudying' &&
             (link.startsWith('trading-faq') || link === 'library-knowledge-map')) {
+          const dateModified = libraryPageModified[link]?.[langCode];
+          if (dateModified) this.meta.updateTag({ name: 'dateModified', content: dateModified });
           this.document.getElementById('library-page')?.remove();
           const script = this.document.createElement('script');
           script.id = 'library-page';
@@ -436,7 +438,7 @@ export class AppComponent implements OnInit, OnDestroy {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
             '@id': url + '#page',
-            name: pageName, url, inLanguage: langCode,
+            name: pageName, url, inLanguage: langCode, dateModified,
             isPartOf: { '@id': `https://arapovtrade.com/${langCode}/freestudying#collection` },
             breadcrumb: { '@id': url + '#breadcrumb' },
           });

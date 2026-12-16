@@ -66,7 +66,7 @@ export class HomeRuBlogFiftyFiveComponent implements OnInit {
         'Как читать свечные паттерны на графике, чем поглощение отличается от харами и что показывают тени свечи. Разбор примера у уровня поддержки.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -238,7 +238,7 @@ export class HomeRuBlogFiftyFiveComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/candlestick-patterns',

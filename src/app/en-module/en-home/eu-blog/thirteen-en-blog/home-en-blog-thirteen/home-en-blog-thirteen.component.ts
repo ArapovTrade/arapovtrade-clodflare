@@ -64,7 +64,7 @@ export class HomeEnBlogThirteenComponent implements OnInit {
         'See who pays funding on crypto perpetual futures, how margin works and why a position can be liquidated before a stop order triggers.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -223,7 +223,7 @@ export class HomeEnBlogThirteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id':

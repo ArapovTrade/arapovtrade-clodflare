@@ -274,6 +274,7 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
         {
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
+          dateModified: '2026-12-12',
           url: 'https://arapovtrade.com/ru/freestudying/about',
           name: 'Про ArapovTrade',
           headline: aboutMetadata.ru.title,

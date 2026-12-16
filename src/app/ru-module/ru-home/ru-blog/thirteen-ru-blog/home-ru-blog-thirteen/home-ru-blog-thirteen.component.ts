@@ -66,7 +66,7 @@ export class HomeRuBlogThirteenComponent implements OnInit {
         'Как работают бессрочные фьючерсы, фандинг, маржа и плечо. От чего зависит ликвидация и почему цена её запуска может отличаться от последней сделки.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -238,7 +238,7 @@ export class HomeRuBlogThirteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id':

@@ -67,7 +67,6 @@ export class HomeUkBlogSixtyOneComponent {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-04' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-10-04' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://arapovtrade.com/assets/img/content/trading-faq.jpg',

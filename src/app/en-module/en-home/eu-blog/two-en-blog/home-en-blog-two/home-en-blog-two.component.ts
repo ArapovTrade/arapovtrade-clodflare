@@ -63,7 +63,7 @@ export class HomeEnBlogTwoComponent implements OnInit {
         'Learn where orders may cluster around highs and lows, how stops can affect a breakout, and how to check a liquidity sweep without assuming a reversal.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -223,7 +223,7 @@ export class HomeEnBlogTwoComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/liquidity-pools',

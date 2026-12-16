@@ -61,7 +61,7 @@ export class HomeEnBlogThreeComponent implements OnInit {
         'Learn how to mark an order-block candidate, check a return and define failure. Understand mitigation, breaker blocks and why a candle does not reveal remaining bank orders.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
 
     this.gerRandom();
   }
@@ -220,7 +220,7 @@ export class HomeEnBlogThreeComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-13T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/order-block',

@@ -64,7 +64,7 @@ export class HomeRuBlogFiftySixComponent implements OnInit {
         'Как проверить пробой уровня и ретест, отличить возврат за границу от продолжения и задать условия входа и стопа. Почему один объём не подтверждает пробой.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
 
     this.gerRandom();
   }
@@ -237,7 +237,7 @@ export class HomeRuBlogFiftySixComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-16T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/breakout-strategy',

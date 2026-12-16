@@ -64,7 +64,7 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
         'Fibonacci levels: how to draw the retracement grid, the key 0.382, 0.5, 0.618 levels and why they mark zones of interest, not a signal.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-12' });
 
     this.gerRandom();
   }
@@ -223,7 +223,7 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-06-25T00:00:00Z',
+          dateModified: '2026-12-12T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/fibonacci-levels',
