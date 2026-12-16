@@ -390,6 +390,27 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'can-you-make-money-trading-on-your-phone',
+        loadComponent: () =>
+          import('./can-you-make-money-trading-on-your-phone/can-you-make-money-trading-on-your-phone.component').then(
+            (m) => m.BeginnerPhoneEnComponent,
+          ),
+      },
+      {
+        path: 'is-there-a-trading-strategy-that-never-loses',
+        loadComponent: () =>
+          import('./is-there-a-trading-strategy-that-never-loses/is-there-a-trading-strategy-that-never-loses.component').then(
+            (m) => m.BeginnerWinEnComponent,
+          ),
+      },
+      {
+        path: 'can-you-lose-more-than-you-invest-in-trading',
+        loadComponent: () =>
+          import('./can-you-lose-more-than-you-invest-in-trading/can-you-lose-more-than-you-invest-in-trading.component').then(
+            (m) => m.BeginnerDebtEnComponent,
+          ),
+      },
+      {
         path: 'trading-styles', //42
         loadChildren: () =>
           import('./fourty-two-en-blog/fourty-two-en-blog.module').then(

@@ -1,0 +1,63 @@
+<app-library-article lang="en" published="2026-12-16">
+<article>
+<section>
+<p>Someone offers to sell you a trading strategy. The sales page shows nine trades from last week. The trader made $9 on each one. What’s the first thing I’d ask the seller?</p>
+<p>“Were those all the trades you made that week?” If there were ten, the missing trade could change the whole picture. No strategy can guarantee a profit on every trade. So how do sellers manage to advertise a 100% win rate?</p>
+</section>
+<section>
+<h2 id="topic-01">How can one trade wipe out a week’s profits?</h2>
+<p>Suppose the seller sends you the full report. On the tenth trade, the trader bought ten shares at $40 each and sold them at $31. That’s a loss of $9 per share. With $1 in total commissions for buying and selling, the loss came to $91.</p>
+<p>The nine winning trades earned the trader $81 after commissions. That left a $10 loss for the week. Now compare that result with a second trader who lost money on six out of ten trades that same week.</p>
+<table>
+<thead><tr><th scope="col">Weekly results</th><th scope="col">First trader</th><th scope="col">Second trader</th></tr></thead>
+<tbody>
+<tr><th scope="row">Winning trades</th><td>9 at $9 each</td><td>4 at $15 each</td></tr>
+<tr><th scope="row">Losing trades</th><td>1 at $91</td><td>6 at $5 each</td></tr>
+<tr><th scope="row">Win rate</th><td>90%</td><td>40%</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total after commissions</th><td>−$10</td><td>+$30</td></tr></tfoot>
+</table>
+<p>The second trader made $60 on four trades and lost $30 on the other six. The percentage of trades that earn a profit is called the win rate. With a win rate of just 40%, the second trader still came out $30 ahead.</p>
+</section>
+<section>
+<h2 id="topic-02">Why does the chart suggest a profit when the report shows a loss?</h2>
+<p>Sometimes a seller shows you how the strategy would have performed last week. You check the chart and see that the stock did reach the profit target after every purchase. Can you count all those trades as wins?</p>
+<p>Suppose you bought ten shares at $40 each when the market opened. The rules say to sell as soon as the price rises to $41 or falls to $39. Assume you sell at exactly $41 or $39, whichever the stock reaches first. You pay a total of $1 in commissions to buy and sell.</p>
+<p>The stock traded as high as $42 and as low as $38 that day. It closed at $40.50. Look at the two different paths the price could have taken to produce the same <a href="/en/freestudying/chart-reading#topic-02" class="linkrefinto"><strong>daily candlestick</strong></a>.</p>
+<a class="trade-chart" href="/assets/img/content/guide-win-price-paths-en.svg" target="_blank" rel="noopener"><img class="pictureImg" src="/assets/img/content/guide-win-price-paths-en.svg" alt="Both sessions opened at $40 and closed at $40.50. On the left, the price reached $41 first. On the right, it fell to $39 first. Dashes show price moves after the sale." width="1240" height="698" loading="lazy" decoding="async"></a>
+<p>In the first case, you sold at $41 and made $9 after commissions. In the second, the price hit your <a href="/en/freestudying/order-types#topic-04" class="linkrefinto"><strong>stop-loss</strong></a> at $39 first. You lost $11 including commissions. The stock later climbed to $42, but you’d already sold your shares.</p>
+<p>Which price did the stock reach first? Check the one-minute chart for that day. If the stock first hit both levels in the same minute, that candle won’t tell you which came first either. Calculate your weekly result twice, once with a $9 gain on that trade and once with an $11 loss. If the week’s profit turns into a loss, the daily chart alone can’t tell you whether the strategy made money.</p>
+</section>
+<section>
+<h2 id="topic-03">How can you test a trading strategy before buying it?</h2>
+<p>Ask the seller to show you the most recent losing trade. At what price did they plan to sell if the stock fell? What price did they actually get? If the report shows no losses, check which positions are still open. In my <a href="/en/freestudying/can-you-make-money-with-a-trading-bot#topic-02" class="linkrefinto"><strong>trading bot example</strong></a>, the loss on one open position exceeded all the profits from closed trades.</p>
+<p>If you know the <a href="/en/freestudying/trading-system#topic-06" class="linkrefinto"><strong>entry and exit rules</strong></a>, try them on a demo account. Before buying any shares, write down why you’re buying, your profit target and your stop price. At the end of the week, add up the results of every trade after commissions. In our example, even ten $9 wins wouldn’t cover one $91 loss. To see whether the strategy made money, compare your total gains with your total losses.</p>
+</section>
+<section>
+<h2 id="topic-04">Frequently asked questions</h2>
+<mat-accordion>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you have a 100% win rate in trading?</mat-panel-title></mat-expansion-panel-header>
+    <p>Yes, if every trade you closed during the period was profitable. Suppose the first trader in the table made all nine winning trades between Monday and Thursday. End the report on Thursday and Friday’s loss disappears from the results.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>What win rate do you need to make money trading?</mat-panel-title></mat-expansion-panel-header>
+    <p>There’s no single percentage. The larger your average loss compared with your average win, the more often you need to win. Suppose you make $9 on each win and lose $11 on each loss after costs. Win five out of ten trades and you’ll make $45 but lose $55. Win six out of ten and you’ll make $54, lose $44 and finish $10 ahead.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can you avoid losses by moving your stop to break-even?</mat-panel-title></mat-expansion-panel-header>
+    <p>The price could fall as soon as you buy. Even if you have time to <a href="/en/freestudying/trade-management#topic-03" class="linkrefinto"><strong>move your stop to your entry price</strong></a>, your shares could still sell for less. If you sell at exactly what you paid, you still have commissions to cover.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>Can averaging down turn every losing trade into a winner?</mat-panel-title></mat-expansion-panel-header>
+    <p>Buying more shares at a lower price brings down your <a href="/en/freestudying/averaging-martingale#topic-01" class="linkrefinto"><strong>average cost per share</strong></a>. You also own more shares. If the stock keeps falling, each further $1 drop costs you more money.</p>
+  </mat-expansion-panel>
+  <mat-expansion-panel class="highlight-box owl_link-box">
+    <mat-expansion-panel-header><mat-panel-title>How many losses in a row mean you should change your strategy?</mat-panel-title></mat-expansion-panel-header>
+    <p>There’s no single number. First compare your actual purchases and sales with what the strategy called for. If you consistently sold later than planned, work out how much those delays cost you.</p>
+  </mat-expansion-panel>
+</mat-accordion>
+</section>
+<section><h2 id="topic-05">About the author</h2> <p><a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/about#topic-08"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. ORCID: 0009-0003-0430-778X.</p> </section>
+</article>
+</app-library-article>

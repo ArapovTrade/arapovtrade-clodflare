@@ -275,6 +275,66 @@ export class ArticlesService {
       id: 85,
     },
     {
+      titleUkr: 'Чи можна заробити на трейдингу з телефона?',
+      linkUkr: 'can-you-make-money-trading-on-your-phone',
+      imgUkr: '/assets/img/content/phone-trading-guide.webp',
+      titleRus: 'Можно ли заработать на трейдинге с телефона?',
+      titleEn: 'Can You Make Money Trading on Your Phone?',
+      descrUkr:
+        'Ви подали заявку на десять акцій, але після втрати зв’язку бачите лише чотири. Як перевірити заявку в застосунку, уникнути повторної купівлі й порахувати прибуток?',
+      descrEn:
+        'You ordered ten shares but see only four after losing your connection. Learn to check the order on your phone, avoid buying twice and calculate your profit.',
+      descrRus:
+        'Вы подали заявку на десять акций, но после обрыва связи видите только четыре. Как проверить заявку в приложении, избежать повторной покупки и посчитать прибыль?',
+      realTitleRus: 'Можно ли заработать на трейдинге с телефона?',
+      realTitleUkr: 'Чи можна заробити на трейдингу з телефона?',
+      realTitleEn: 'Can You Make Money Trading on Your Phone?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 86,
+    },
+    {
+      titleUkr: 'Чи існують безпрограшні стратегії трейдингу?',
+      linkUkr: 'is-there-a-trading-strategy-that-never-loses',
+      imgUkr: '/assets/img/content/trading-win-rate-guide.webp',
+      titleRus: 'Существуют ли беспроигрышные стратегии трейдинга?',
+      titleEn: 'Is There a Trading Strategy That Never Loses?',
+      descrUkr:
+        'Чому трейдер із дев’ятьма прибутковими угодами з десяти втратив гроші? Як перевірити звіт і з’ясувати, чи спрацював стоп до того, як ціна досягла цілі?',
+      descrEn:
+        'How can a trader win nine trades out of ten and still lose money? Check a trading record and see why the order in which prices hit a stop or target matters.',
+      descrRus:
+        'Почему трейдер с девятью прибыльными сделками из десяти потерял деньги? Как проверить отчёт и узнать, успел ли сработать стоп до того, как цена достигла цели?',
+      realTitleRus: 'Существуют ли беспроигрышные стратегии трейдинга?',
+      realTitleUkr: 'Чи існують безпрограшні стратегії трейдингу?',
+      realTitleEn: 'Is There a Trading Strategy That Never Loses?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 87,
+    },
+    {
+      titleUkr: 'Чи можна втратити на трейдингу більше, ніж вклав?',
+      linkUkr: 'can-you-lose-more-than-you-invest-in-trading',
+      imgUkr: '/assets/img/content/margin-debt-guide.webp',
+      titleRus: 'Можно ли потерять в трейдинге больше, чем вложил?',
+      titleEn: 'Can You Lose More Than You Invest in Trading?',
+      descrUkr:
+        'Як втратити 2 400 доларів, маючи на рахунку 2 000? Чому стоп не вберіг від боргу та коли діє захист від від’ємного балансу?',
+      descrEn:
+        'How can you lose $2,400 on a $2,000 deposit? See why a stop order can leave you owing your broker money and when negative balance protection applies.',
+      descrRus:
+        'Как потерять 2 400 долларов при депозите в 2 000? Разберём, почему стоп не спас от долга и когда действует защита от отрицательного баланса.',
+      realTitleRus: 'Можно ли потерять в трейдинге больше, чем вложил?',
+      realTitleUkr: 'Чи можна втратити на трейдингу більше, ніж вклав?',
+      realTitleEn: 'Can You Lose More Than You Invest in Trading?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 88,
+    },
+    {
       titleUkr: 'Торгові платформи та брокер: як обрати',
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',
