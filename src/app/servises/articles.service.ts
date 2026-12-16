@@ -128,6 +128,26 @@ export class ArticlesService {
       id: 1,
     },
     {
+      titleUkr: 'Як заробити на трейдингу і як стати трейдером з нуля',
+      linkUkr: 'how-to-make-money-trading',
+      imgUkr: '/assets/img/content/trading-income.webp',
+      titleRus: 'Как заработать на трейдинге и как стать трейдером с нуля',
+      titleEn: 'How to Make Money Trading and Become a Trader',
+      descrUkr:
+        'Як заробити на трейдингу та з чого почати навчання? На графіку розберемо купівлю й продаж акцій, порахуємо прибуток і запропонуємо перше завдання.',
+      descrEn:
+        'How do traders make money? Follow a stock trade on a chart, calculate your profit after fees and try a trading exercise with free lessons for beginners.',
+      descrRus:
+        'Как заработать на трейдинге и с чего начать обучение? На графике разберём покупку и продажу акций, посчитаем прибыль и предложим первое задание.',
+      realTitleRus: 'Как заработать на трейдинге и как стать трейдером с нуля',
+      realTitleUkr: 'Як заробити на трейдингу і як стати трейдером з нуля',
+      realTitleEn: 'How to Make Money Trading and Become a Trader',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 78,
+    },
+    {
       titleUkr: 'Торгові платформи та брокер: як обрати',
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',

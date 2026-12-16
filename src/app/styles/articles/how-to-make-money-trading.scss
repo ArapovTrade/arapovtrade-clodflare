@@ -1,0 +1,63 @@
+@use './trading-for-beginners';
+
+.hero-content > .m-right.hero-section {
+  background-image: url(/assets/img/content/trading-income.webp);
+  background-size: cover;
+  background-position: center 31%;
+
+  @media (max-width: 766px) {
+    background-image: url(/assets/img/covers/896/trading-income.webp.webp);
+  }
+}
+
+article .trade-chart {
+  display: block;
+  max-width: 800px;
+  width: 100%;
+  margin: 1em auto;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+  }
+}
+
+article table {
+  margin: 1.4em auto;
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 18px/1.5 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #0c263a;
+
+  th, td {
+    padding: 0.65em 0.75em;
+    border-bottom: 1px solid rgba(70, 144, 190, 0.35);
+    text-align: right;
+    vertical-align: middle;
+  }
+
+  th:first-child { text-align: left; }
+  tbody th { font-weight: normal; }
+  thead, &.with-total tbody tr:last-child {
+    background: rgba(0, 130, 204, 0.09);
+    th, td { font-weight: bold; }
+  }
+
+  @media (max-width: 520px) {
+    font-size: 15px;
+    line-height: 1.35;
+    th, td { padding: 0.7em 0.28em; }
+  }
+}
+
+:host-context(.dark-theme-main-cont) article table {
+  color: #fff;
+  thead, &.with-total tbody tr:last-child {
+    background: rgba(255, 218, 88, 0.09);
+  }
+}

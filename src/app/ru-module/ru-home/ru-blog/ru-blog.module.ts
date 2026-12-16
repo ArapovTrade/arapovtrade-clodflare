@@ -355,6 +355,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'how-to-make-money-trading',
+        loadChildren: () =>
+          import('./how-to-make-money-trading/how-to-make-money-trading.module').then(
+            (m) => m.HowToMakeMoneyTradingRuModule,
+          ),
+      },
+      {
         path: 'trading-styles', //42 1
         loadChildren: () =>
           import('./fourty-two-ru-blog/fourty-two-ru-blog.module').then(
