@@ -230,7 +230,7 @@ export class HomeEnBlogTwentySixComponent implements OnInit {
           },
           image: {
             '@type': 'ImageObject',
-            url: 'https://arapovtrade.com/assets/img/content/emotionsaffect.webp',
+            url: 'https://arapovtrade.com/assets/img/content/emotionsaffect44.webp',
             width: 1600,
             height: 600,
           },

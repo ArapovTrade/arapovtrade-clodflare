@@ -1,3 +1,4 @@
+import { tradingViewRecordImage, tradingViewRecordMetadata } from '../../../../../servises/tradingview-record-metadata';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -59,13 +60,10 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
 
-    this.titleService.setTitle(
-      'Ігор Арапов на TradingView: публічні розбори | ArapovTrade',
-    );
+    this.titleService.setTitle(tradingViewRecordMetadata.uk.title);
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Як перевірити датований аналіз Ігоря Арапова на TradingView: конкретні картки, редакційний відбір, початкові умови та рух ціни після публікації.',
+      content: tradingViewRecordMetadata.uk.description,
     });
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -289,16 +287,12 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
         '@type': 'Article',
         '@id': 'https://arapovtrade.com/uk/freestudying/tradingview-record#article',
         url: 'https://arapovtrade.com/uk/freestudying/tradingview-record',
-        headline:
-          "242 ідеї, 5 років публічного аналізу та кілька Editor's Pick: повний трек-рекорд Ігоря Арапова на TradingView",
-        description:
-          'Повний розбір кожної категорії контенту, опублікованого Ігорем Араповим на TradingView з жовтня 2021 по лютий 2026 року: Bitcoin, золото, форекс, фондові індекси, нафта, альткоїни, освітні серії.',
+        headline: tradingViewRecordMetadata.uk.title,
+        description: tradingViewRecordMetadata.uk.description,
         inLanguage: 'uk',
         datePublished: '2026-02-21T00:00:00Z',
-        dateModified: '2026-02-21T00:00:00Z',
-        image: [
-          'https://arapovtrade.com/assets/img/content/tradingview-record.png',
-        ],
+        dateModified: '2026-12-13T00:00:00Z',
+        image: [`https://arapovtrade.com${tradingViewRecordImage}`],
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': 'https://arapovtrade.com/uk/freestudying/tradingview-record',

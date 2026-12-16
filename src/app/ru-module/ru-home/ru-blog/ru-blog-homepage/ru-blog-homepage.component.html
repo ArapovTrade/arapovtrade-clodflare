@@ -452,6 +452,8 @@
       'shadow-box-light': !isDark,
     }"
     [class.open]="groupsMenuOpen"
+    (keydown.escape)="closeGroupsMenu(groupToggle)"
+    (focusout)="onGroupsFocusOut($event)"
     [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
   >
     <div
@@ -468,9 +470,12 @@
     </div>
 
     <div (click)="$event.stopPropagation()">
-      <!-- Инпут с лупой -->
-      <div
-        (click)="toggleGroupsMenu($event)"
+      <button
+        #groupToggle
+        type="button"
+        aria-controls="library-categories"
+        [attr.aria-expanded]="groupsMenuOpen"
+        (click)="groupToggle.focus({ preventScroll: true }); groupsMenuOpen = !groupsMenuOpen"
         [ngClass]="{
           'search-input-wrapper': true,
           'group-input-wrapper': true,
@@ -481,8 +486,7 @@
         }"
       >
         <span [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >Выбрать категорию
-        </span>
+          >{{ grr?.[0] || 'Выбрать категорию' }}</span>
         <span class="search-icon"
           ><img
             [ngStyle]="{
@@ -494,15 +498,15 @@
                 : '/assets/redesignArapovTrade/img/fa8-solid_angle-down.png'
             "
             width="12" [attr.height]="isDark ? 16 : 7"
-            alt="ico"
+            alt=""
         /></span>
-      </div>
-
-      <!-- Блок с результатами -->
+      </button>
     </div>
     <!-- Список групп -->
     <div
       class="groups_menu-wrapper"
+      id="library-categories"
+      [attr.inert]="groupsMenuOpen ? null : ''"
       [ngStyle]="{
         background: isDark ? '#1A1A1A' : '#ffffff',
         border: isDark
@@ -525,9 +529,7 @@
             type="checkbox"
             [checked]="grr.includes(group)"
             [value]="group"
-            (change)="
-              onGroupChange($event); toggleGroupsMenu($event)
-            "
+            (change)="onGroupChange($event); closeGroupsMenu(groupToggle)"
             [class.checked-class]="checkedGroup.includes(group)"
           />
           <div class="group-name-with-count">
@@ -570,7 +572,7 @@
               >
                 <img
                   width="1600" height="600"
-                  sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 300px, 345px"
+                  sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 450px, 518px"
                   [attr.srcset]="covers[article.linkUkr].srcset"
                   [src]="covers[article.linkUkr].src"
                   [alt]="article.titleRus"

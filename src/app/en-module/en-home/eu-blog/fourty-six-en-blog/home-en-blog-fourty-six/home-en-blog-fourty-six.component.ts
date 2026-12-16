@@ -64,7 +64,7 @@ export class HomeEnBlogFourtySixComponent implements OnInit {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-27' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-04-15' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-06-25' });
 
     this.gerRandom();
   }
@@ -223,7 +223,7 @@ export class HomeEnBlogFourtySixComponent implements OnInit {
               url: 'https://arapovtrade.com/assets/img/favicon.ico',
             },
           },
-          datePublished: '2026-06-25T00:00:00Z',
+          datePublished: '2025-01-27T00:00:00Z',
           dateModified: '2026-06-25T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',

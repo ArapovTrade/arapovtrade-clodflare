@@ -7,6 +7,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { artickle, ArticlesService } from '../../../../servises/articles.service';
 import { LangService } from '../../../../servises/lang.service';
+import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
@@ -25,6 +26,7 @@ declare var AOS: any;
 })
 export class RuBlogHomepageComponent implements OnInit {
   private readonly libraryFilter = injectLibraryFilter('ru');
+  private readonly restorePosition = injectLibraryPosition(() => this.currentPage);
   readonly onGroupChange = this.libraryFilter.onGroupChange;
   private readonly scrollToTarget = injectTargetScroll();
   protected readonly covers = this.artickleServ.libraryCovers('ru');
@@ -97,8 +99,10 @@ export class RuBlogHomepageComponent implements OnInit {
     this.rusGroups = this.artickleServ.getRussianGroups();
     let previousGroup: string | undefined;
     this.libraryFilter.selected$.subscribe(group => {
-      this.applyGroup(group);
-      if (group !== previousGroup && !this.activateRout.snapshot.fragment) {
+      const fragment = this.activateRout.snapshot.fragment;
+      const restoredPage = fragment ? undefined : this.restorePosition();
+      this.applyGroup(group, restoredPage);
+      if (restoredPage === undefined && group !== previousGroup && !fragment) {
         this.scrollToTarget('scrollToTop');
       }
       previousGroup = group;
@@ -119,11 +123,11 @@ export class RuBlogHomepageComponent implements OnInit {
   grr!: any;
   checkedGroup!: any;
 
-  private applyGroup(group?: string) {
+  private applyGroup(group?: string, page = 0) {
     this.artickleServ.selectedGroups = group ? [group] : [];
     this.grr = this.artickleServ.selectedGroups;
     this.filteredArticles = this.artickleServ.russianssArticles();
-    this.currentPage = 0;
+    this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
     this.updatePaginatedArticles();
   }
 
@@ -238,15 +242,23 @@ export class RuBlogHomepageComponent implements OnInit {
 
   onSearchChange() {
     this.isFocused = true;
-    // Логика асинхронного поиска
+    const query = normalizeLibrarySearch(this.searchQuery);
     const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      a.titleRus.toLowerCase().includes(this.searchQuery.toLowerCase()),
+      normalizeLibrarySearch(a.titleRus).includes(query),
     );
     this.displayedArticles = filtered.slice(0, this.maxResults);
   }
 
   groupsMenuOpen = false;
-  toggleGroupsMenu(event: Event) {
-    this.groupsMenuOpen = !this.groupsMenuOpen;
+
+  closeGroupsMenu(trigger: HTMLButtonElement) {
+    this.groupsMenuOpen = false;
+    trigger.focus({ preventScroll: true });
+  }
+
+  onGroupsFocusOut(event: FocusEvent) {
+    if (event.relatedTarget instanceof Node && !(event.currentTarget as HTMLElement).contains(event.relatedTarget)) {
+      this.groupsMenuOpen = false;
+    }
   }
 }

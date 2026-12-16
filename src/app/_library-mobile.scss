@@ -1,4 +1,47 @@
 @mixin layout($locale, $title-scale) {
+  // Leave the edge labels inside the 16:9 card when cropping wide covers.
+  .free-courses_item_img {
+    a[href$="/chart-patterns"] img,
+    a[href$="/crypto-basics"] img,
+    a[href$="/liquidity-pools"] img,
+    a[href$="/volume-analysis"] img {
+      object-position: 42% center;
+    }
+
+    a[href$="/imbalance-fvg"] img {
+      object-position: 80% center;
+    }
+  }
+
+  .groups_menu button.group-input-wrapper {
+    width: 100%;
+    min-height: 56px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .groups_menu:not(.open) .groups_menu-wrapper {
+    visibility: hidden;
+  }
+
+  .groups_menu button:focus-visible,
+  .groups_menu-item input:focus-visible + .group-name-with-count,
+  .side-bar_groups-item input:focus-visible + .group-name-with-count {
+    outline: 2px solid #0082cc;
+    outline-offset: 3px;
+  }
+
+  .groups_menu-item input:checked + .group-name-with-count span:first-child {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .groups_menu-item .group-name-with-count {
+    gap: 8px;
+  }
+
   // Match each translated title's width while Advent Pro loads.
   @font-face {
     font-family: 'Library Heading #{$locale}';
@@ -205,13 +248,6 @@
 
     .artickle-block_item .free-courses_item_img {
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-
-    // The 8:3 source covers a 16:9 frame, so sizes in the templates uses 1.5 × frame width.
-    .artickle-block_item .free-courses_item_img img {
-      object-fit: cover;
     }
 
     .artickle-block_item .free-courses_item-title_block {

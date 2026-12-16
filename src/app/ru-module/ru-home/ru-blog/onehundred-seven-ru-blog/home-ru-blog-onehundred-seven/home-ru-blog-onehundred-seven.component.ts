@@ -1,3 +1,4 @@
+import { tradingViewRecordImage, tradingViewRecordMetadata } from '../../../../../servises/tradingview-record-metadata';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -49,13 +50,10 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
     this.removeSelectedSchemas();
     this.setArticleSchema();
 
-    this.titleService.setTitle(
-      'Игорь Арапов на TradingView: публичные разборы рынка',
-    );
+    this.titleService.setTitle(tradingViewRecordMetadata.ru.title);
     this.meta.updateTag({
       name: 'description',
-      content:
-        'Как читать публичные идеи Игоря Арапова на TradingView: датированные графики, разборы Bitcoin, нефти и валют, отметки Editors’ Picks и границы такого архива.',
+      content: tradingViewRecordMetadata.ru.description,
     });
 
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
@@ -221,16 +219,12 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
         {
           '@type': 'Article',
           url: 'https://arapovtrade.com/ru/freestudying/tradingview-record',
-          headline:
-            "242 идеи, 5 лет публичного анализа и несколько Editor's Pick: полный трек-рекорд Игоря Арапова на TradingView",
-          description:
-            'Полный разбор каждой категории контента, опубликованного на TradingView с октября 2021 по февраль 2026 года: Bitcoin, золото, форекс, фондовые индексы, нефть, альткоины, образовательные серии.',
+          headline: tradingViewRecordMetadata.ru.title,
+          description: tradingViewRecordMetadata.ru.description,
           inLanguage: 'ru',
           datePublished: '2026-02-21T00:00:00Z',
-          dateModified: '2026-02-21T00:00:00Z',
-          image: [
-            'https://arapovtrade.com/assets/img/content/tradingview-record.png',
-          ],
+          dateModified: '2026-12-13T00:00:00Z',
+          image: [`https://arapovtrade.com${tradingViewRecordImage}`],
           mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': 'https://arapovtrade.com/ru/freestudying/tradingview-record',

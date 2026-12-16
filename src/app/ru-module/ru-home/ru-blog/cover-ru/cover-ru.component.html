@@ -69,7 +69,7 @@
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
-          <button aria-label="Язык" [attr.aria-expanded]="dropdownOpen"
+          <button [attr.aria-label]="currentLang.toUpperCase() + ', сменить язык'" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"

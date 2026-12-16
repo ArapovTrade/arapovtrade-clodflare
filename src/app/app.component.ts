@@ -1,3 +1,4 @@
+import { tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
@@ -205,6 +206,7 @@ export class AppComponent implements OnInit, OnDestroy {
         const link = segments[segments.length - 1] || '';
         const article = this.artickle.getArticleByLink(link) || null;
         const book = bookMetadata[urlPath];
+        const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === 'tradingview-record';
         const langCode = urlPath.startsWith('uk')
           ? 'uk'
           : urlPath == ''
@@ -253,16 +255,8 @@ export class AppComponent implements OnInit, OnDestroy {
           segments[2] === 'freeeducation'
         ) {
           title = courseMetadata[langCode].title;
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'tradingview-record'
-        ) {
-          title =
-            segments[0] === 'ru'
-              ? '242 идеи, 5 лет публичного анализа: трек-рекорд Игоря Арапова на TradingView'
-              : segments[0] === 'uk'
-                ? '242 ідеї, 5 років публічного аналізу та кілька Editor`s Pick: повний трек-рекорд Ігоря Арапова на TradingView'
-                : '242 Ideas, 5 Years of Public Analysis: Igor Arapov`s Complete TradingView Track Record';
+        } else if (isTradingViewRecord) {
+          title = tradingViewRecordMetadata[langCode].title;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'curriculum'
@@ -327,16 +321,8 @@ export class AppComponent implements OnInit, OnDestroy {
           segments[2] === 'freeeducation'
         ) {
           description = courseMetadata[langCode].description;
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'tradingview-record'
-        ) {
-          description =
-            segments[0] === 'ru'
-              ? 'Полный разбор всего опубликованного на TradingView с 2021 по 2026 год. Bitcoin, золото, форекс, индексы, нефть, образовательный курс по методу Вайкоффа.'
-              : segments[0] === 'uk'
-                ? 'Повний розбір усього опублікованого на TradingView з 2021 по 2026 рік. Bitcoin, золото, форекс, індекси, нафта, освітній курс з методу Вайкоффа.'
-                : 'A full breakdown of everything published on TradingView from 2021 to 2026. Bitcoin, gold, forex, indices, crude oil, and a complete Wyckoff Method educational curriculum.';
+        } else if (isTradingViewRecord) {
+          description = tradingViewRecordMetadata[langCode].description;
         } else if (
           segments[1] === 'freestudying' &&
           segments[2] === 'fullvideocourse'
@@ -384,7 +370,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
         const image =
           book?.cover || article?.imgUkr ||
-          '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png';
+          (isTradingViewRecord ? tradingViewRecordImage : '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png');
         const url = `https://arapovtrade.com/${urlPath}`;
 
         this.titleService.setTitle(title);
@@ -396,7 +382,7 @@ export class AppComponent implements OnInit, OnDestroy {
           property: 'og:description',
           content: description,
         });
-        this.meta.updateTag({ property: 'og:type', content: article ? 'article' : book && segments.length === 3 ? 'book' : 'website' });
+        this.meta.updateTag({ property: 'og:type', content: article || isTradingViewRecord ? 'article' : book && segments.length === 3 ? 'book' : 'website' });
         // Image metadata belongs to the current page, not the previous route.
         for (const property of ['width', 'height', 'type', 'alt', 'secure_url']) {
           this.meta.removeTag(`property="og:image:${property}"`);
