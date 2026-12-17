@@ -1,0 +1,64 @@
+.quotes, .tick {
+  margin: 1.25rem auto;
+  max-width: 620px;
+  font-variant-numeric: tabular-nums;
+  color: #0b344f;
+}
+
+.quotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  > div {
+    padding: 12px 5px;
+    background: #eef7ff;
+    border-radius: 10px;
+    text-align: center;
+    color: #005596;
+    &:last-child { background: #e7faf4; color: #006a57; }
+  }
+  small { font-size: clamp(14px, 3vw, 17px); }
+  b { display: block; font-size: clamp(22px, 5vw, 28px); }
+}
+
+.tick {
+  background: #fff;
+  border: 1px solid #d2e5f2;
+  border-radius: 12px;
+  padding: clamp(5px, 1.6vw, 16px);
+  box-sizing: border-box;
+  break-inside: avoid;
+  figcaption { display: flex; justify-content: space-between; padding: 6px; font: 700 16px/1.35 Lato, sans-serif; }
+  svg { display: block; width: 100%; height: auto; }
+  .guides { stroke: #d2e5f2; fill: none; }
+  .ask { display: none; }
+  &.show .ask { display: inline; }
+  button {
+    display: block;
+    margin: 4px auto 8px;
+    padding: 10px 16px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    font: 700 16px/1.4 Lato, sans-serif;
+    cursor: pointer;
+    color: white;
+    background: #0065a1;
+    &:hover, &[aria-pressed='true'] { background: #006c5b; }
+    &:focus-visible { outline: 2px solid #063e5f; outline-offset: 3px; }
+  }
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: .9em 1em;
+  border-left: 4px solid #0082cc;
+  background: rgba(0, 130, 204, .08);
+  font: inherit;
+  line-height: 1.6;
+}
+
+@media print {
+  .tick .ask { display: inline; }
+  .tick button { display: none; }
+}

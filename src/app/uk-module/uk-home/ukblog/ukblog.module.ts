@@ -234,6 +234,13 @@ const routes: Routes = [
             (m) => m.TwentyThreeUkBlogModule,
           ),
       },
+      {
+        path: 'why-traders-buy-high-and-sell-low',
+        loadComponent: () =>
+          import('./why-traders-buy-high-and-sell-low/why-traders-buy-high-and-sell-low.component').then(
+            (m) => m.PriceAndVolumeUkComponent,
+          ),
+      },
       {  
         path: 'wyckoff-method', //24 1
         loadChildren: () =>
@@ -246,6 +253,20 @@ const routes: Routes = [
         loadComponent: () =>
           import('./what-to-do-if-you-blow-your-trading-account/what-to-do-if-you-blow-your-trading-account.component').then(
             (m) => m.TradingAccountLossUkComponent,
+          ),
+      },
+      {
+        path: 'why-traders-sell-winners-and-hold-losers',
+        loadComponent: () =>
+          import('./why-traders-sell-winners-and-hold-losers/why-traders-sell-winners-and-hold-losers.component').then(
+            (m) => m.DispositionEffectUkComponent,
+          ),
+      },
+      {
+        path: 'how-to-stop-overtrading',
+        loadComponent: () =>
+          import('./how-to-stop-overtrading/how-to-stop-overtrading.component').then(
+            (m) => m.OvertradingUkComponent,
           ),
       },
       {
@@ -295,6 +316,13 @@ const routes: Routes = [
         loadComponent: () =>
           import('./holding-trades-overnight-and-over-the-weekend/holding-trades-overnight-and-over-the-weekend.component').then(
             (m) => m.HoldingTradesOvernightUkComponent,
+          ),
+      },
+      {
+        path: 'stop-loss-bid-ask',
+        loadComponent: () =>
+          import('./stop-loss-bid-ask/stop-loss-bid-ask.component').then(
+            (m) => m.StopLossBidAskUkComponent,
           ),
       },
       {
@@ -449,6 +477,13 @@ const routes: Routes = [
         loadComponent: () =>
           import('./can-you-lose-more-than-you-invest-in-trading/can-you-lose-more-than-you-invest-in-trading.component').then(
             (m) => m.BeginnerDebtUkComponent,
+          ),
+      },
+      {
+        path: 'trading-without-a-stop-loss',
+        loadComponent: () =>
+          import('./trading-without-a-stop-loss/trading-without-a-stop-loss.component').then(
+            (m) => m.NoStopLossUkComponent,
           ),
       },
       {

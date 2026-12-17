@@ -335,6 +335,26 @@ export class ArticlesService {
       id: 88,
     },
     {
+      titleUkr: 'Не поставив стоп-лос, а ціна пішла проти мене. Що тепер робити?',
+      linkUkr: 'trading-without-a-stop-loss',
+      imgUkr: '/assets/img/content/trading-without-stop-loss.webp',
+      titleRus: 'Не поставил стоп-лосс, а цена пошла против меня. Что теперь делать?',
+      titleEn: 'I didn’t set a stop-loss and the price moved against me. What now?',
+      descrUkr:
+        'На прикладі 20 акцій розберімо, як перевірити заявки, порахувати можливі втрати й визначити, чи настав час продавати за вашим планом.',
+      descrEn:
+        'A stock falls from $82 to $78. See how to check your orders, calculate the loss on 20 shares and tell a sell stop from a rule based on the candle close.',
+      descrRus:
+        'На примере 20 акций разберём, как проверить заявки, посчитать убыток и понять, когда по плану пора закрыть сделку. Чем стоп отличается от выхода по свече?',
+      realTitleRus: 'Что делать, если не поставил стоп-лосс и цена падает?',
+      realTitleUkr: 'Що робити, якщо не поставив стоп-лос і ціна падає?',
+      realTitleEn: 'What to do if you missed your exit without a stop-loss',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 99,
+    },
+    {
       titleUkr: 'Як розігнати депозит зі 100 до 1\u00a0000 доларів? Чи реально це?',
       linkUkr: 'how-to-grow-a-trading-account-from-100-to-1000',
       imgUkr: '/assets/img/content/small-account-growth.webp',
@@ -1446,6 +1466,26 @@ export class ArticlesService {
       id: 94,
     },
     {
+      titleUkr: 'Чому спрацював стоп-лос, хоча ціна на графіку не дійшла до нього?',
+      linkUkr: 'stop-loss-bid-ask',
+      imgUkr: '/assets/img/content/bid-ask-stop-loss.webp',
+      titleRus: 'Почему сработал стоп-лосс, хотя на графике цена до него не дошла?',
+      titleEn: 'Why did my stop-loss trigger when the chart never reached it?',
+      descrUkr:
+        'На графіку EUR/USD порівняйте ціни Bid і Ask. Дізнайтеся, як перевірити спрацювання стопа в MetaTrader 5 та відрізнити спред від прослизання.',
+      descrEn:
+        'See how the Ask triggered a stop at 1.1050 while the Bid was 1.1048. Check the spread and slippage using tick history in MetaTrader 5.',
+      descrRus:
+        'Сравните цены Bid и Ask на графике EUR/USD. Узнайте, как проверить срабатывание стоп-лосса в MetaTrader 5 и отличить спред от проскальзывания.',
+      realTitleRus: 'Почему сработал стоп-лосс без касания цены на графике?',
+      realTitleUkr: 'Чому спрацював стоп-лос у MetaTrader 5? Ціни Bid і Ask',
+      realTitleEn: 'Why did my stop-loss trigger? Bid and Ask in MetaTrader 5',
+      groupsRus: ['Словарь трейдера'],
+      groupsUkr: ['Словник трейдера'],
+      groupsEng: ['Trader`s Dictionary'],
+      id: 98,
+    },
+    {
       titleUkr: 'Деривативи, ф’ючерси та спот',
       linkUkr: 'derivatives-futures-spot',
       imgUkr: '/assets/img/content/derivatives-futures-spot.jpeg',
@@ -1649,6 +1689,26 @@ export class ArticlesService {
       id: 61,
     },
     {
+      titleUkr: 'Чому я купую на піку й продаю на дні? Що можна побачити за обсягами торгів?',
+      linkUkr: 'why-traders-buy-high-and-sell-low',
+      imgUkr: '/assets/img/content/price-and-volume-wyckoff.webp',
+      titleRus: 'Почему я покупаю на пике и продаю на дне? Что можно увидеть по объёмам?',
+      titleEn: 'Why do I buy at the top and sell at the bottom? What can volume tell me?',
+      descrUkr:
+        'Хто продає акції під час зростання й купує, коли ціна падає? На прикладі угоди за 60 і 47 доларів порівняємо обсяг та рух ціни за методом Вайкоффа.',
+      descrEn:
+        'You bought at $60 and sold at $47. Use the Wyckoff method to compare volume with price changes and see what you could have known at the time.',
+      descrRus:
+        'Кто продаёт акции на росте и покупает при падении? На примере сделки по 60 и 47 долларов разберём, как Вайкофф сравнивал объём и движение цены.',
+      realTitleRus: 'Почему я покупаю на пике и продаю на дне? Анализ объёмов',
+      realTitleUkr: 'Чому я купую на піку й продаю на дні? Аналіз обсягів',
+      realTitleEn: 'Buying at the top and selling at the bottom explained',
+      groupsRus: ['Объемный анализ рынка'],
+      groupsUkr: ['Об`ємний аналіз ринку'],
+      groupsEng: ['Market Volume Analysis'],
+      id: 97,
+    },
+    {
       titleUkr: 'Метод Вайкоффа',
       linkUkr: 'wyckoff-method',
       imgUkr: '/assets/img/content/wyckoffmethod.webp',
@@ -1729,6 +1789,46 @@ export class ArticlesService {
       groupsUkr: ['Психологія трейдингу'],
       groupsEng: ['Trading Psychology'],
       id: 93,
+    },
+    {
+      titleUkr: 'Чому я швидко забираю прибуток, а збиткову угоду тримаю до останнього?',
+      linkUkr: 'why-traders-sell-winners-and-hold-losers',
+      imgUkr: '/assets/img/content/selling-winners-holding-losers.webp',
+      titleRus: 'Почему я быстро забираю прибыль, а убыточную сделку держу до последнего?',
+      titleEn: 'Why do I take profits too early and hold on to losing trades?',
+      descrUkr:
+        'Чому ми поспішаємо забрати прибуток, а збиткову угоду тримаємо до останнього? На прикладі двох угод розберемо, як працює ефект диспозиції.',
+      descrEn:
+        'Two trades in the same stock show how the disposition effect can lead you to take a $12 profit early and let a $36 loss grow to $60.',
+      descrRus:
+        'Почему при прибыли хочется продать акции, а при убытке ждать? На примере двух сделок разберём эффект диспозиции и покажем, как проверить себя по журналу.',
+      realTitleRus: 'Почему я рано забираю прибыль и долго держу убыток?',
+      realTitleUkr: 'Чому я рано фіксую прибуток і довго тримаю збиткову угоду?',
+      realTitleEn: 'Why traders sell winners early and hold on to losers',
+      groupsRus: ['Психология трейдинга'],
+      groupsUkr: ['Психологія трейдингу'],
+      groupsEng: ['Trading Psychology'],
+      id: 95,
+    },
+    {
+      titleUkr: 'Як перестати відкривати зайві угоди й порушувати свій торговий план?',
+      linkUkr: 'how-to-stop-overtrading',
+      imgUkr: '/assets/img/content/overtrading-plan.webp',
+      titleRus: 'Как перестать открывать лишние сделки и нарушать свой торговый план?',
+      titleEn: 'How can I stop overtrading and stick to my trading plan?',
+      descrUkr:
+        'На прикладі трьох акцій розберемо, як дочекатися сигналу, не торгувати з нудьги й перевірити за журналом, скільки коштують зайві угоди.',
+      descrEn:
+        'Three stocks, two price alerts and a cutoff time show how to avoid rushed trades and use your journal to check whether you’re following your plan.',
+      descrRus:
+        'На примере трёх акций разберём, как дождаться сигнала, перестать торговать от скуки и проверить по журналу, сколько стоят сделки вне плана.',
+      realTitleRus: 'Как перестать открывать лишние сделки в трейдинге?',
+      realTitleUkr: 'Як уникати зайвих угод і дотримуватися торгового плану',
+      realTitleEn: 'How to stop overtrading and stick to your plan',
+      groupsRus: ['Психология трейдинга'],
+      groupsUkr: ['Психологія трейдингу'],
+      groupsEng: ['Trading Psychology'],
+      id: 96,
     },
     {
       titleUkr: 'Усереднення та мартингейл у трейдингу',

@@ -91,6 +91,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Can You Make Money Trading on Your Phone?](https://arapovtrade.com/en/freestudying/can-you-make-money-trading-on-your-phone): You ordered ten shares but see only four after losing your connection. Learn to check the order on your phone, avoid buying twice and calculate your profit.
 - [Is There a Trading Strategy That Never Loses?](https://arapovtrade.com/en/freestudying/is-there-a-trading-strategy-that-never-loses): How can a trader win nine trades out of ten and still lose money? Check a trading record and see why the order in which prices hit a stop or target matters.
 - [Can You Lose More Than You Invest in Trading?](https://arapovtrade.com/en/freestudying/can-you-lose-more-than-you-invest-in-trading): How can you lose $2,400 on a $2,000 deposit? See why a stop order can leave you owing your broker money and when negative balance protection applies.
+- [What to do if you missed your exit without a stop-loss](https://arapovtrade.com/en/freestudying/trading-without-a-stop-loss): Calculate losses on 20 shares and compare a price stop with a candle-close rule.
 - [Can You Grow a Trading Account From $100 to $1,000?](https://arapovtrade.com/en/freestudying/how-to-grow-a-trading-account-from-100-to-1000): Walk through a trade with a $100 account. Find out when you can afford a third share, how commissions affect the trade and when to cut your position size.
 - [How Do You Choose a Cryptocurrency to Trade?](https://arapovtrade.com/en/freestudying/how-to-choose-a-cryptocurrency-for-trading): A coin is up 18% in a day but barely moves when you trade. Compare three pairs by turnover, hourly price range and the cost of buying and selling.
 - [Where Does Money in the Stock Market Come From and Who Pays Traders?](https://arapovtrade.com/en/freestudying/where-does-trading-profit-come-from): If you sell a share at a profit, does the buyer lose money? Follow one share through three trades and compare the proceeds with dividends and futures gains.
@@ -101,6 +102,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 ## Core Method: Volume and Wyckoff
 
 - [Volume Market Analysis](https://arapovtrade.com/en/freestudying/volume-analysis): Reading the balance of buyers and sellers through trade volume.
+- [Buying at the top and selling at the bottom explained](https://arapovtrade.com/en/freestudying/why-traders-buy-high-and-sell-low): Compare price and volume with the Wyckoff method in a trade from $60 to $47.
 - [Wyckoff Method](https://arapovtrade.com/en/freestudying/wyckoff-method): How large players accumulate and distribute, and the traces they leave.
 
 ## Smart Money Concept
@@ -139,6 +141,8 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Trading Psychology](https://arapovtrade.com/en/freestudying/trading-psychology): Cognitive biases, fear, greed and discipline.
 - [Six Months of Losses. Should I Keep Trading?](https://arapovtrade.com/en/freestudying/should-i-keep-trading-after-six-months-of-losses): Comparing early entries in a trading journal and deciding when to take a break.
 - [What to Do If You Blow Your Trading Account](https://arapovtrade.com/en/freestudying/what-to-do-if-you-blow-your-trading-account): Check for open orders and debts, calculate the loss and stop chasing it.
+- [Why traders sell winners early and hold on to losers](https://arapovtrade.com/en/freestudying/why-traders-sell-winners-and-hold-losers): Compare two trades to spot the disposition effect and review your exit decisions.
+- [How to stop overtrading and stick to your plan](https://arapovtrade.com/en/freestudying/how-to-stop-overtrading): Use price alerts, entry rules and a trading journal to identify trades outside your plan.
 - [Averaging and Martingale](https://arapovtrade.com/en/freestudying/averaging-martingale): Why these approaches destroy accounts.
 
 ## Markets and Instruments
@@ -148,6 +152,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Order Types](https://arapovtrade.com/en/freestudying/order-types): Market, limit, stop and conditional orders.
 - [Forex Guide](https://arapovtrade.com/en/freestudying/forex-guide): Currency-pair trading and its specifics.
 - [Can You Hold a Trade Overnight or Over the Weekend?](https://arapovtrade.com/en/freestudying/holding-trades-overnight-and-over-the-weekend): Check trading hours, stop orders and overnight costs and compare the effect of a weekend price gap on 12 shares.
+- [Why did my stop-loss trigger? Bid and Ask in MetaTrader 5](https://arapovtrade.com/en/freestudying/stop-loss-bid-ask): Use an interactive EUR/USD chart to check a short position’s stop price against Bid and Ask.
 - [Derivatives, Futures and Spot](https://arapovtrade.com/en/freestudying/derivatives-futures-spot): Instrument types and how they differ.
 - [Trading vs Investing](https://arapovtrade.com/en/freestudying/trading-vs-investing): Two different approaches to the market.
 - [Fundamental Analysis](https://arapovtrade.com/en/freestudying/fundamental-analysis): Economic factors that move markets.
