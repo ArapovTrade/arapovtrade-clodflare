@@ -147,6 +147,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Market Microstructure](https://arapovtrade.com/en/freestudying/market-microstructure): Order flow, the order book and price formation.
 - [Order Types](https://arapovtrade.com/en/freestudying/order-types): Market, limit, stop and conditional orders.
 - [Forex Guide](https://arapovtrade.com/en/freestudying/forex-guide): Currency-pair trading and its specifics.
+- [Can You Hold a Trade Overnight or Over the Weekend?](https://arapovtrade.com/en/freestudying/holding-trades-overnight-and-over-the-weekend): Check trading hours, stop orders and overnight costs and compare the effect of a weekend price gap on 12 shares.
 - [Derivatives, Futures and Spot](https://arapovtrade.com/en/freestudying/derivatives-futures-spot): Instrument types and how they differ.
 - [Trading vs Investing](https://arapovtrade.com/en/freestudying/trading-vs-investing): Two different approaches to the market.
 - [Fundamental Analysis](https://arapovtrade.com/en/freestudying/fundamental-analysis): Economic factors that move markets.

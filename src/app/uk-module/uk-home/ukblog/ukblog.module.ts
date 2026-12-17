@@ -291,6 +291,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'holding-trades-overnight-and-over-the-weekend',
+        loadComponent: () =>
+          import('./holding-trades-overnight-and-over-the-weekend/holding-trades-overnight-and-over-the-weekend.component').then(
+            (m) => m.HoldingTradesOvernightUkComponent,
+          ),
+      },
+      {
         path: 'derivatives-futures-spot', //30 1
         loadChildren: () =>
           import('./thirty-uk-blog/thirty-uk-blog.module').then(

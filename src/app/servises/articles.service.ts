@@ -1426,6 +1426,26 @@ export class ArticlesService {
       id: 51,
     },
     {
+      titleUkr: 'Чи можна залишати угоду відкритою на ніч і на вихідні?',
+      linkUkr: 'holding-trades-overnight-and-over-the-weekend',
+      imgUkr: '/assets/img/content/holding-trades-overnight.webp',
+      titleRus: 'Можно ли оставлять сделку открытой на ночь и на выходные?',
+      titleEn: 'Can You Hold a Trade Overnight or Over the Weekend?',
+      descrUkr:
+        'Що перевірити перед закриттям торгів? На прикладі 12 акцій розберемо, як геп впливає на збиток, коли спрацює стоп і скільки коштує перенесення позиції.',
+      descrEn:
+        'Can you leave a trade open over the weekend? See how a price gap affects a stop-loss, compare outcomes for 12 shares and check overnight charges.',
+      descrRus:
+        'Что проверить перед закрытием торгов? На примере 12 акций разберём, как гэп влияет на убыток, когда сработает стоп и сколько стоит перенос позиции.',
+      realTitleRus: 'Можно ли оставлять сделку на ночь и на выходные?',
+      realTitleUkr: 'Чи можна залишати угоду на ніч і на вихідні?',
+      realTitleEn: 'Can You Hold a Trade Overnight or Over the Weekend?',
+      groupsRus: ['Словарь трейдера'],
+      groupsUkr: ['Словник трейдера'],
+      groupsEng: ['Trader`s Dictionary'],
+      id: 94,
+    },
+    {
       titleUkr: 'Деривативи, ф’ючерси та спот',
       linkUkr: 'derivatives-futures-spot',
       imgUkr: '/assets/img/content/derivatives-futures-spot.jpeg',
