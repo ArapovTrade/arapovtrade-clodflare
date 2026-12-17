@@ -109,6 +109,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 
 - [Smart Money Concepts Guide](https://arapovtrade.com/en/freestudying/smart-money-guide): How large participants drive price and take retail liquidity.
 - [Order Blocks](https://arapovtrade.com/en/freestudying/order-block): Institutional order zones.
+- [Should You Re-Enter a Trade After a Stop-Loss?](https://arapovtrade.com/en/freestudying/re-entering-a-trade-after-a-stop-loss): Check the price and volume after a liquidity sweep, recalculate position size and compare the potential reward with the remaining risk.
 - [Liquidity Pools](https://arapovtrade.com/en/freestudying/liquidity-pools): Where stop clusters and liquidity sit.
 - [Imbalance and FVG](https://arapovtrade.com/en/freestudying/imbalance-fvg): Fair value gaps and imbalance.
 

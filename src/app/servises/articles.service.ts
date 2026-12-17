@@ -1588,6 +1588,26 @@ export class ArticlesService {
       id: 56,
     },
     {
+      titleUkr: 'Спрацював стоп, а ціна розвернулася. Чи варто входити знову?',
+      linkUkr: 're-entering-a-trade-after-a-stop-loss',
+      imgUkr: '/assets/img/content/reentry-after-stop-loss.webp',
+      titleRus: 'Выбило по стопу, а цена развернулась. Стоит ли входить снова?',
+      titleEn: 'My stop triggered and the price reversed. Should I buy again?',
+      descrUkr:
+        'Акція повернулася до ціни купівлі після стопа. Перевірте сигнал для повторного входу, розмір позиції та співвідношення ризику й прибутку.',
+      descrEn:
+        'A stock returns to $31 after your stop triggers at $29. Check the new signal, daily loss limit and potential reward before buying again.',
+      descrRus:
+        'Цена вернулась к точке входа после стопа. На примере сделки с акциями проверяем сигнал, считаем риск и сравниваем цели для повторной покупки.',
+      realTitleRus: 'Стоит ли снова входить в сделку после стоп-лосса?',
+      realTitleUkr: 'Чи варто знову входити в угоду після стопа?',
+      realTitleEn: 'Should You Re-Enter a Trade After a Stop-Loss?',
+      groupsRus: ['Концепция Смарт Мани'],
+      groupsUkr: ['Концепція Смарт Мані'],
+      groupsEng: ['Smart Money Concept'],
+      id: 100,
+    },
+    {
       titleUkr: 'Пули ліквідності: що це і як працюють',
       linkUkr: 'liquidity-pools',
       imgUkr: '/assets/img/content/liquiditypools.png',

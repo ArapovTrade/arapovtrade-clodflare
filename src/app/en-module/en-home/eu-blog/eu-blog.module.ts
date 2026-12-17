@@ -54,6 +54,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 're-entering-a-trade-after-a-stop-loss',
+        loadComponent: () =>
+          import('./re-entering-a-trade-after-a-stop-loss/re-entering-a-trade-after-a-stop-loss.component').then(
+            (m) => m.ReentryAfterStopLossEnComponent,
+          ),
+      },
+      {
         path: 'liquidity-pools', //2
         loadChildren: () =>
           import('./two-en-blog/two-en-blog.module').then(
