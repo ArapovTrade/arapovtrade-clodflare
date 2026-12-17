@@ -51,6 +51,15 @@ export class LibraryArticleComponent implements OnInit {
   private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
   readonly article = this.articles.getArticleByLink(this.slug)!;
   readonly mobileCover = this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
+  // Reuse the card sizes on narrow screens. Above the mobile breakpoint
+  // the full-size image remains available to high-density screens.
+  readonly compactCover = this.article.imgUkr.endsWith('/crypto-pair-guide.webp');
+  readonly mobileSrcset = this.compactCover
+    ? `${this.mobileCover.replace('/896/', '/544/')} 544w, ${this.mobileCover} 896w`
+    : this.mobileCover;
+  readonly desktopSrcset = this.compactCover
+    ? `${this.mobileCover} 896w, ${this.article.imgUkr} 1672w`
+    : null;
   readonly navigation = injectArticleNavigation();
   readonly dark = toSignal(inject(ThemeservService).getTheme(), { initialValue: false });
   readonly popular = this.articles.getRandomUkArticles();

@@ -4,8 +4,9 @@
       <div class="section-content">
         <div class="hero-content">
           <picture class="m-right hero-section">
-            <source media="(max-width: 766px)" [srcset]="mobileCover">
-            <img [src]="article.imgUkr" alt="" width="1672" height="941" fetchpriority="high">
+            <source media="(max-width: 766px)" [srcset]="mobileSrcset" [attr.sizes]="compactCover ? '100vw' : null">
+            <img [attr.srcset]="desktopSrcset" [attr.sizes]="compactCover ? '100vw' : null"
+                 [src]="article.imgUkr" alt="" width="1672" height="941" fetchpriority="high">
           </picture>
           <div class="free-courses_main-container">
             <main [attr.lang]="lang">
@@ -47,7 +48,7 @@
                     @for (item of popular; track item.linkUkr) {
                       <div class="article-item">
                         <a [routerLink]="['/', lang, 'freestudying', item.linkUkr]" class="article-link">
-                          <img [src]="item.imgUkr" [alt]="item[text.title]" loading="lazy" class="article-img" width="63" height="63">
+                          <img [attr.srcset]="item.sidebarSrcset" [src]="item.imgUkr" [alt]="item[text.title]" loading="lazy" class="article-img" width="63" height="63">
                           <span class="article-title" [ngClass]="dark() ? 'article-title_dark' : 'article-title_light'">{{ item[text.title] }}</span>
                         </a>
                       </div>

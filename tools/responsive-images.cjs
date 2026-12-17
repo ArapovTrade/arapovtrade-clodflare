@@ -1,6 +1,7 @@
 // Optional maintenance tool. Run from the repo root with sharp available:
 //   node tools/responsive-images.cjs [original-file-name]
 //   node tools/responsive-images.cjs --verify-full  (read-only, full-size article art)
+//   node tools/responsive-images.cjs --sidebar (only the small sidebar copies)
 // The generated WebP files are checked in. Normal builds don't need sharp.
 // Keep the original extension in derivative names to distinguish e.g. x.jpg and x.png.
 const fs = require('node:fs');
@@ -18,9 +19,12 @@ function fullSize(dest) {
   return libraryArt.has(dest) || /^img\/(reading|covers)\/full\//.test(dest);
 }
 
-function add(src, dest, width, quality, visibleWidth) {
-  if (verifyFull ? !fullSize(dest) : process.argv[2] && path.basename(src) !== process.argv[2]) return;
-  jobs.set(dest, { src, width, quality, visibleWidth });
+function add(src, dest, width, quality, visibleWidth, square = false) {
+  const filter = process.argv[2];
+  if (verifyFull && !fullSize(dest)) return;
+  if (filter === '--sidebar' && !square) return;
+  if (filter && !verifyFull && filter !== '--sidebar' && path.basename(src) !== filter) return;
+  jobs.set(dest, { src, width, quality, visibleWidth, square });
 }
 
 const covers = new Set(['imbalanceandfvg-ru.png']);
@@ -34,6 +38,13 @@ for (const file of covers) {
   }
 }
 
+// Match the centered object-fit: cover crop. The original is still served at 3x.
+for (const file of ['stockorderbook.webp', 'volmarketanalisys.webp', 'trading-faq.webp', 'library-knowledge-map-v2.webp']) {
+  for (const width of file === 'stockorderbook.webp' ? [70] : [70, 140]) {
+    add('img/sidebar/' + file, 'img/sidebar/' + width + '/' + file, width, null, null, true);
+  }
+}
+
 // Mobile sources use fixed widths. Desktop diagrams keep all original pixels.
 for (const file of fs.readdirSync('src/app', { recursive: true })) {
   if (!/\.(html|scss)$/.test(file)) continue;
@@ -42,7 +53,10 @@ for (const file of fs.readdirSync('src/app', { recursive: true })) {
     add('img/content/' + image, url);
   }
   for (const [url, width, image] of text.matchAll(/img\/reading\/(\d+)\/([\w.-]+)\.webp/g)) {
-    add('img/content/' + image, url, Number(width), image.endsWith('.webp') ? 88 : 89);
+    const losslessChart = /^trading-income-example-(en|ru|uk)\.webp$/.test(image);
+    // The original 896px charts were rendered separately. Keep those exact pixels.
+    if (losslessChart && width === '896' && fs.existsSync(path.join(assets, url))) continue;
+    add('img/content/' + image, url, Number(width), losslessChart ? null : image.endsWith('.webp') ? 88 : 89);
   }
 }
 
@@ -109,7 +123,7 @@ async function checkFullSize(original, data) {
 
 async function prepare() {
   if (!jobs.size) throw new Error('No matching image references');
-  for (const [dest, { src, width, quality, visibleWidth }] of jobs) {
+  for (const [dest, { src, width, quality, visibleWidth, square }] of jobs) {
     const target = path.join(assets, dest);
     const original = path.join(assets, src);
     if (verifyFull) {
@@ -119,6 +133,10 @@ async function prepare() {
     const optionsSVG = src.endsWith('.svg') ? { density: 180 } : undefined;
     let input = sharp(original, optionsSVG);
     if (fullSize(dest) && (await input.metadata()).hasProfile) input.keepIccProfile();
+    if (square) {
+      const { width: w, height: h } = await input.metadata();
+      input = input.extract({ left: Math.floor((w - h) / 2), top: 0, width: h, height: h });
+    }
     if (width) input = input.resize({ width, withoutEnlargement: true });
     if (visibleWidth) {
       const { width: originalWidth, height } = await input.metadata();
@@ -128,7 +146,12 @@ async function prepare() {
     const options = quality ? { quality, effort: 5, smartSubsample: true } : { lossless: true, effort: 6 };
     // Preserve the original RGBA channels, including colours under transparent pixels.
     if (libraryArt.has(dest)) Object.assign(options, { exact: true, quality: 100 });
+    if (width && !quality) options.quality = 100;
+    const reference = width && !quality ? await input.clone().raw().toBuffer() : null;
     const { data, info } = await input.webp(options).toBuffer({ resolveWithObject: true });
+    if (reference && (!reference.equals(await sharp(data).raw().toBuffer()) || data.length >= fs.statSync(original).size)) {
+      throw new Error('Lossless derivative failed pixel or size check: ' + dest);
+    }
     if (fullSize(dest)) await checkFullSize(original, data);
     if (width && info.width !== width) throw new Error('Check srcset width for ' + src);
     fs.mkdirSync(path.dirname(target), { recursive: true });

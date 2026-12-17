@@ -102,8 +102,16 @@ export class ArticlesService {
     return this.ukrArtickles
       .filter(article => Object.hasOwn(thumbnails, article.linkUkr))
       .map(article => {
-        const thumbnail = '/assets/img/sidebar/' + thumbnails[article.linkUkr];
-        return { ...article, imgUkr: thumbnail, imgUk: thumbnail, imgEn: thumbnail };
+        const file = thumbnails[article.linkUkr];
+        const thumbnail = '/assets/img/sidebar/' + file;
+        // At 3x the visible square already uses all 210 original rows.
+        // For the order book, the original is also smaller than a lossless 2x copy.
+        const sidebarSrcset = [
+          `/assets/img/sidebar/70/${file} 1x`,
+          ...(file === 'stockorderbook.webp' ? [] : [`/assets/img/sidebar/140/${file} 2x`]),
+          `${thumbnail} 3x`,
+        ].join(', ');
+        return { ...article, imgUkr: thumbnail, imgUk: thumbnail, imgEn: thumbnail, sidebarSrcset };
       });
   }
 

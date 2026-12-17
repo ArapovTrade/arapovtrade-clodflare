@@ -856,6 +856,7 @@
               class="article-link"
             >
               <img
+                [attr.srcset]="article.sidebarSrcset"
                 [src]="article.imgUk ?? article.imgUkr"
                 [alt]="article.titleUkr"
                 loading="lazy"

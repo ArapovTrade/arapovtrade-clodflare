@@ -12,7 +12,12 @@ describe('Sidebar thumbnails', () => {
     for (const card of sidebar) {
       const source = originals.find(article => article.linkUkr === card.linkUkr);
       expect(card.imgUkr).toMatch(/^\/assets\/img\/sidebar\/[\w-]+\.webp$/);
-      expect(card).toEqual({ ...source!, imgUkr: card.imgUkr, imgUk: card.imgUkr, imgEn: card.imgUkr });
+      const { sidebarSrcset, ...rest } = card;
+      expect(rest).toEqual({ ...source!, imgUkr: card.imgUkr, imgUk: card.imgUkr, imgEn: card.imgUkr });
+      const file = card.imgUkr.split('/').pop();
+      expect(sidebarSrcset).toContain(`/assets/img/sidebar/70/${file} 1x`);
+      expect(sidebarSrcset.includes(' 2x')).toBe(card.linkUkr !== 'market-microstructure');
+      expect(sidebarSrcset.endsWith(card.imgUkr + ' 3x')).toBeTrue();
     }
     expect(service.ukrArtickles).toEqual(originals);
   });
