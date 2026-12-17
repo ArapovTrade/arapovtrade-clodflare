@@ -219,7 +219,7 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
       '@graph': [
         {
           '@type': 'AboutPage',
-          dateModified: '2026-12-16',
+          dateModified: '2026-12-17',
           url: 'https://arapovtrade.com/en/freestudying/about',
           name: 'About ArapovTrade',
           headline: aboutMetadata.en.title,
