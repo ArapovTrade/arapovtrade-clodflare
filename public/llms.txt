@@ -138,6 +138,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Trade Management](https://arapovtrade.com/en/freestudying/trade-management): Managing a position after entry.
 - [Trading Psychology](https://arapovtrade.com/en/freestudying/trading-psychology): Cognitive biases, fear, greed and discipline.
 - [Six Months of Losses. Should I Keep Trading?](https://arapovtrade.com/en/freestudying/should-i-keep-trading-after-six-months-of-losses): Comparing early entries in a trading journal and deciding when to take a break.
+- [What to Do If You Blow Your Trading Account](https://arapovtrade.com/en/freestudying/what-to-do-if-you-blow-your-trading-account): Check for open orders and debts, calculate the loss and stop chasing it.
 - [Averaging and Martingale](https://arapovtrade.com/en/freestudying/averaging-martingale): Why these approaches destroy accounts.
 
 ## Markets and Instruments

@@ -1691,6 +1691,26 @@ export class ArticlesService {
       id: 92,
     },
     {
+      titleUkr: 'Що робити, якщо злив депозит у трейдингу?',
+      linkUkr: 'what-to-do-if-you-blow-your-trading-account',
+      imgUkr: '/assets/img/content/trading-account-loss.webp',
+      titleRus: 'Что делать, если слил депозит в трейдинге?',
+      titleEn: 'What to Do If You Blow Your Trading Account',
+      descrUkr:
+        'Втратили весь депозит? Дізнайтеся, як перевірити відкриті угоди й активні заявки, порахувати збитки та зупинитися, коли хочеться відігратися.',
+      descrEn:
+        'Lost all the money in your trading account? Check for open orders and debt, review your trades and learn how to stop chasing losses before you deposit more.',
+      descrRus:
+        'Потеряли весь депозит? Узнайте, как проверить открытые сделки и активные заявки, посчитать убытки и вовремя остановиться, если хочется отыграться.',
+      realTitleRus: 'Что делать, если слил депозит в трейдинге?',
+      realTitleUkr: 'Що робити, якщо злив депозит у трейдингу?',
+      realTitleEn: 'What to Do If You Blow Your Trading Account',
+      groupsRus: ['Психология трейдинга'],
+      groupsUkr: ['Психологія трейдингу'],
+      groupsEng: ['Trading Psychology'],
+      id: 93,
+    },
+    {
       titleUkr: 'Усереднення та мартингейл у трейдингу',
       linkUkr: 'averaging-martingale',
       imgUkr: '/assets/img/content/averagingintrading.webp',

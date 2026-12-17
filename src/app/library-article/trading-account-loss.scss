@@ -1,0 +1,31 @@
+@use './beginner-guides';
+
+article .ledger {
+  margin: 1.4em 0;
+  font: 400 18px/1.5 'Lato', 'Lato Article Fallback', Arial, sans-serif;
+  color: #0c263a;
+
+  figcaption { font-weight: 700; }
+  table { margin: 12px 0; }
+  :is(th, td):nth-child(2) { text-align: left; }
+  :is(th, td):last-child, b { white-space: nowrap; }
+  th[scope='row'] { font-weight: 400; }
+  .pos { color: #007357; }
+  .neg { color: #b83349; }
+  .tint { background: #eef9f6; }
+  small { display: block; font-size: 14px; }
+}
+
+:host-context(.dark-theme-main-cont) article .ledger {
+  color: white;
+  .pos { color: #74e5bb; }
+  .neg { color: #ff9fa7; }
+  .tint { background: rgba(35, 170, 132, .14); }
+}
+
+@media (max-width: 680px) {
+  article .ledger {
+    font-size: 16px;
+    b { display: block; }
+  }
+}

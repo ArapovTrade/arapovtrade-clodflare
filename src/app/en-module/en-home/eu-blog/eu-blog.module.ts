@@ -222,6 +222,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'what-to-do-if-you-blow-your-trading-account',
+        loadComponent: () =>
+          import('./what-to-do-if-you-blow-your-trading-account/what-to-do-if-you-blow-your-trading-account.component').then(
+            (m) => m.TradingAccountLossEnComponent,
+          ),
+      },
+      {
         path: 'averaging-martingale', //25
         loadChildren: () =>
           import('./twenty-five-en-blog/twenty-five-en-blog.module').then(
