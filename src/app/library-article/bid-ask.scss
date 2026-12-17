@@ -22,6 +22,7 @@
 }
 
 .tick {
+  position: relative;
   background: #fff;
   border: 1px solid #d2e5f2;
   border-radius: 12px;
@@ -31,10 +32,25 @@
   figcaption { display: flex; justify-content: space-between; padding: 6px; font: 700 16px/1.35 Lato, sans-serif; }
   svg { display: block; width: 100%; height: auto; }
   .guides { stroke: #d2e5f2; fill: none; }
-  .ask { display: none; }
-  &.show .ask { display: inline; }
-  button {
+  // The price switch works before Angular has finished loading.
+  .ask-toggle {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .ask,
+  .ask-toggle:not(:checked) ~ .toggleAsk span:last-child,
+  .ask-toggle:checked ~ .toggleAsk span:first-child { display: none; }
+  .ask-toggle:checked ~ svg .ask { display: inline; }
+  .ask-toggle:focus-visible ~ .toggleAsk { outline: 2px solid #063e5f; outline-offset: 3px; }
+  .toggleAsk {
     display: block;
+    width: fit-content;
+    box-sizing: border-box;
+    text-align: center;
     margin: 4px auto 8px;
     padding: 10px 16px;
     min-height: 44px;
@@ -44,9 +60,8 @@
     cursor: pointer;
     color: white;
     background: #0065a1;
-    &:hover, &[aria-pressed='true'] { background: #006c5b; }
-    &:focus-visible { outline: 2px solid #063e5f; outline-offset: 3px; }
   }
+  .toggleAsk:hover, .ask-toggle:checked ~ .toggleAsk { background: #006c5b; }
 }
 
 blockquote {
@@ -60,5 +75,5 @@ blockquote {
 
 @media print {
   .tick .ask { display: inline; }
-  .tick button { display: none; }
+  .tick .toggleAsk, .tick .ask-toggle { display: none; }
 }

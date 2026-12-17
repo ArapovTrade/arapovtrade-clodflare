@@ -12,6 +12,4 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
     '../../../../library-article/bid-ask.scss',
   ],
 })
-export class StopLossBidAskRuComponent {
-  showAsk = false;
-}
+export class StopLossBidAskRuComponent {}

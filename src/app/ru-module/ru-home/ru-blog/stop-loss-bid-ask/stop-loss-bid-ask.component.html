@@ -15,7 +15,8 @@
 <h2 id="topic-02">Почему стоп сработал в 10:15</h2>
 <p>Вы продали евро по курсу 1,1030 и поставили стоп на 1,1050. Если цена Ask поднимется до этого уровня или выше, стоп сработает. При этом цена Bid может оставаться ниже.</p>
 <p>На учебном графике показаны котировки через каждые пять секунд. Синяя линия показывает Bid, по которой строится свеча. Пунктиром отмечен стоп. Нажмите кнопку под графиком, чтобы увидеть, как менялась цена Ask за те же 40 секунд.</p>
-<figure class="tick" [class.show]="showAsk"><figcaption>EUR/USD <span>Первые 40 секунд</span></figcaption>
+<figure class="tick"><figcaption>EUR/USD <span>Первые 40 секунд</span></figcaption>
+<input type="checkbox" id="show-ask" class="ask-toggle" autocomplete="off">
 <svg viewBox="0 0 360 209" role="img" aria-label="В 10:15:20 цена Bid выросла до 1,1048, а цена покупки Ask достигла уровня стопа 1,1050.">
 <g class="guides"><path d="M8 37H297M8 75H297M8 113H297M8 151H297"/><path d="M147 20V167" stroke-dasharray="3 4"/></g>
 <g fill="#35556e" text-anchor="end" font-size="12"><text x="353" y="41">1,1050</text><text x="353" y="79">1,1048</text><text x="353" y="117">1,1046</text><text x="353" y="155">1,1044</text></g>
@@ -23,7 +24,7 @@
 <g font-size="11.5" fill="#3e5d72"><text x="8" y="192">10:15:00</text><text x="147" text-anchor="middle" y="192">10:15:20</text><text x="297" text-anchor="end" y="192">10:15:40</text></g>
 <g stroke="#006bb6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 151L43 132L78 132L112 94L147 75L182 94L216 113L251 113L287 132"/><circle cx="147" cy="75" r="4.5" fill="white"/></g><text x="153" y="68" font-size="12" font-weight="700" fill="#0062a0">Bid</text>
 <g class="ask"><g stroke="#008070" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 113L43 94L78 94L112 56L147 37L182 56L216 75L251 75L287 94"/><circle cx="147" cy="37" r="4.5" fill="white"/></g><text x="156" y="26" font-size="12" font-weight="700" fill="#007061">Ask</text></g></svg>
-<button type="button" class="toggleAsk" [attr.aria-pressed]="showAsk" (click)="showAsk = !showAsk">{{ showAsk ? 'Скрыть цену покупки Ask' : 'Показать цену покупки Ask' }}</button>
+<label class="toggleAsk" for="show-ask"><span>Показать цену покупки Ask</span><span>Скрыть цену покупки Ask</span></label>
 </figure>
 <p>В 10:15:20 зелёная линия Ask коснулась уровня стопа 1,1050. В этот момент синяя линия Bid была на отметке 1,1048. Разница в два пипса объясняет, почему на графике Bid вы не видите касания стопа.</p>
 </section>

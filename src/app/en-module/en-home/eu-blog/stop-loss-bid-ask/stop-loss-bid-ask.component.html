@@ -15,7 +15,8 @@
 <h2 id="topic-02">Why did the stop trigger at 10:15?</h2>
 <p>You sold euros at 1.1030 and set a stop at 1.1050 to buy them back. The stop triggers when the Ask reaches or exceeds 1.1050. The Bid can still be below that level.</p>
 <p>This example shows prices sampled every five seconds for 40 seconds. The blue line shows the Bid. Use the button below the chart to add the Ask in green. The dashed red line marks your stop.</p>
-<figure class="tick" [class.show]="showAsk"><figcaption>EUR/USD <span>First 40 seconds</span></figcaption>
+<figure class="tick"><figcaption>EUR/USD <span>First 40 seconds</span></figcaption>
+<input type="checkbox" id="show-ask" class="ask-toggle" autocomplete="off">
 <svg viewBox="0 0 360 209" role="img" aria-label="At 10:15:20, the Bid rose to 1.1048 and the Ask reached the stop at 1.1050.">
 <g class="guides"><path d="M8 37H297M8 75H297M8 113H297M8 151H297"/><path d="M147 20V167" stroke-dasharray="3 4"/></g>
 <g fill="#35556e" text-anchor="end" font-size="12"><text x="353" y="41">1.1050</text><text x="353" y="79">1.1048</text><text x="353" y="117">1.1046</text><text x="353" y="155">1.1044</text></g>
@@ -23,7 +24,7 @@
 <g font-size="11.5" fill="#3e5d72"><text x="8" y="192">10:15:00</text><text x="147" text-anchor="middle" y="192">10:15:20</text><text x="297" text-anchor="end" y="192">10:15:40</text></g>
 <g stroke="#006bb6" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 151L43 132L78 132L112 94L147 75L182 94L216 113L251 113L287 132"/><circle cx="147" cy="75" r="4.5" fill="white"/></g><text x="153" y="68" font-size="12" font-weight="700" fill="#0062a0">Bid</text>
 <g class="ask"><g stroke="#008070" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 113L43 94L78 94L112 56L147 37L182 56L216 75L251 75L287 94"/><circle cx="147" cy="37" r="4.5" fill="white"/></g><text x="156" y="26" font-size="12" font-weight="700" fill="#007061">Ask</text></g></svg>
-<button type="button" class="toggleAsk" [attr.aria-pressed]="showAsk" (click)="showAsk = !showAsk">{{ showAsk ? 'Hide Ask price' : 'Show Ask price' }}</button>
+<label class="toggleAsk" for="show-ask"><span>Show Ask price</span><span>Hide Ask price</span></label>
 </figure>
 <p>At 10:15:20, the Ask reached 1.1050 and triggered the stop. The Bid at that moment was 1.1048, two pips lower. That was the spread. The chart shows only one quote every five seconds, so it can miss price changes between samples.</p>
 </section>
