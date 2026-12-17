@@ -229,6 +229,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'should-i-keep-trading-after-six-months-of-losses',
+        loadComponent: () =>
+          import('./should-i-keep-trading-after-six-months-of-losses/should-i-keep-trading-after-six-months-of-losses.component').then(
+            (m) => m.SixMonthsOfLossesEnComponent,
+          ),
+      },
+      {
         path: 'trading-psychology', //26
         loadChildren: () =>
           import('./twenty-six-en-blog/twenty-six-en-blog.module').then(

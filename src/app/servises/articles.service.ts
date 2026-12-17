@@ -1671,6 +1671,26 @@ export class ArticlesService {
       id: 63,
     },
     {
+      titleUkr: 'Пів року торгую в мінус. Як зрозуміти, чи варто продовжувати?',
+      linkUkr: 'should-i-keep-trading-after-six-months-of-losses',
+      imgUkr: '/assets/img/content/trading-after-six-months.webp',
+      titleRus: 'Полгода торгую в минус. Как понять, стоит ли продолжать?',
+      titleEn: 'I’ve Been Losing Money for Six Months. Should I Keep Trading?',
+      descrUkr:
+        'Як оцінити свій прогрес за пів року торгівлі зі збитками? Порівняйте перші й останні угоди, знайдіть повторні помилки та вирішіть, коли зробити перерву.',
+      descrEn:
+        'Still losing money after six months of trading? Compare your trades, spot recurring mistakes and decide whether to keep practicing or take a break.',
+      descrRus:
+        'Как оценить прогресс, если полгода торгуете в минус? Сравните первые и последние сделки, найдите повторяющиеся ошибки и решите, когда стоит сделать перерыв.',
+      realTitleRus: 'Полгода торгую в минус. Стоит ли продолжать?',
+      realTitleUkr: 'Пів року торгую в мінус. Чи варто продовжувати?',
+      realTitleEn: 'Six Months of Losses. Should I Keep Trading?',
+      groupsRus: ['Психология трейдинга'],
+      groupsUkr: ['Психологія трейдингу'],
+      groupsEng: ['Trading Psychology'],
+      id: 92,
+    },
+    {
       titleUkr: 'Усереднення та мартингейл у трейдингу',
       linkUkr: 'averaging-martingale',
       imgUkr: '/assets/img/content/averagingintrading.webp',
