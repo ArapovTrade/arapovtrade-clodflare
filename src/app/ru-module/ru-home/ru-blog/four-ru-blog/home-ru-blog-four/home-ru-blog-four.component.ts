@@ -66,7 +66,7 @@ export class HomeRuBlogFourComponent implements OnInit {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
 
     this.gerRandom();
   }
@@ -239,7 +239,7 @@ export class HomeRuBlogFourComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-17T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/smart-money-guide',

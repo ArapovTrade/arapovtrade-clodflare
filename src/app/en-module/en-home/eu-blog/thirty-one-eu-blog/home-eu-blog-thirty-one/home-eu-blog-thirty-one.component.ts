@@ -64,7 +64,7 @@ export class HomeEuBlogThirtyOneComponent implements OnInit {
         'Read a currency pair, work out what a pip is worth for your lot size and see how spreads and overnight swaps affect the cost of a forex trade.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
 
     this.gerRandom();
   }
@@ -224,7 +224,7 @@ export class HomeEuBlogThirtyOneComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-17T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/forex-guide',

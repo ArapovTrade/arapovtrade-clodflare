@@ -65,7 +65,7 @@ export class HomeEuBlogFiftyFiveComponent implements OnInit {
         'Read candle bodies and wicks, compare hammers, doji and engulfing patterns, and see how I check a pin bar near support or resistance.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
 
     this.gerRandom();
   }
@@ -225,7 +225,7 @@ export class HomeEuBlogFiftyFiveComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-17T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/candlestick-patterns',

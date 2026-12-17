@@ -66,7 +66,7 @@ export class HomeRuBlogThirtyOneComponent implements OnInit {
         'Что такое рынок Forex, кто его участники, как устроены валютные пары и торговые сессии и с чего начать торговлю валютой.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
 
     this.gerRandom();
   }
@@ -238,7 +238,7 @@ export class HomeRuBlogThirtyOneComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-17T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/forex-guide',

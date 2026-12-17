@@ -45,6 +45,7 @@ const labels = {
 export class LibraryArticleComponent implements OnInit {
   @Input({ required: true }) lang!: keyof typeof labels;
   @Input({ required: true }) published!: string;
+  @Input() modified?: string;
   private readonly document = inject(DOCUMENT);
   private readonly articles = inject(ArticlesService);
   private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
@@ -78,7 +79,7 @@ export class LibraryArticleComponent implements OnInit {
       headline: this.article[this.text.title],
       description: this.article[this.text.description],
       datePublished: this.published,
-      dateModified: this.published,
+      dateModified: this.modified ?? this.published,
       articleSection: this.article[this.text.categories][0],
       inLanguage: this.lang,
       image: site + this.article.imgUkr,
