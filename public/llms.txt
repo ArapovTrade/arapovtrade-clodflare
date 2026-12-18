@@ -117,6 +117,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 ## Technical Analysis
 
 - [Chart Reading](https://arapovtrade.com/en/freestudying/chart-reading): Market phases, trend and range, and how to read structure.
+- [Support and Resistance Levels](https://arapovtrade.com/en/freestudying/support-and-resistance-levels): Three candlestick charts show how to draw price zones, compare bounces and recognise a retest after a break below support.
 - [Chart Patterns](https://arapovtrade.com/en/freestudying/chart-patterns): Classic price patterns and their meaning.
 - [Candlestick Patterns](https://arapovtrade.com/en/freestudying/candlestick-patterns): Price Action patterns and how to read them.
 - [Breakout Strategy](https://arapovtrade.com/en/freestudying/breakout-strategy): Trading breakouts and avoiding false ones.

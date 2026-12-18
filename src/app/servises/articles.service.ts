@@ -636,6 +636,26 @@ export class ArticlesService {
       id: 10,
     },
     {
+      titleUkr: 'Як правильно будувати рівні підтримки та опору на графіку?',
+      linkUkr: 'support-and-resistance-levels',
+      imgUkr: '/assets/img/content/support-resistance-zones.webp',
+      titleRus: 'Как правильно строить уровни поддержки и сопротивления на графике?',
+      titleEn: 'How to Draw Support and Resistance Levels on a Chart',
+      descrUkr:
+        'Як побудувати рівні підтримки та опору? На трьох графіках визначимо межі зон, порівняємо відскоки й розберемо, як підтримка може стати опором.',
+      descrEn:
+        'Learn to draw support and resistance zones, compare three bounces from the same price and see how support can turn into resistance after a break.',
+      descrRus:
+        'Как найти уровни поддержки и сопротивления? На трёх графиках разберём, где провести границы зон, как сравнить отскоки и что происходит при ретесте.',
+      realTitleRus: 'Уровни поддержки и сопротивления на графике',
+      realTitleUkr: 'Як будувати рівні підтримки та опору на графіку',
+      realTitleEn: 'How to Draw Support and Resistance Levels on a Chart',
+      groupsRus: ['Технический анализ'],
+      groupsUkr: ['Технічний аналіз'],
+      groupsEng: ['Technical Analysis'],
+      id: 102,
+    },
+    {
       titleUkr: 'Графічні патерни в трейдингу',
       linkUkr: 'chart-patterns',
       imgUkr: '/assets/img/content/keypraicepattern.webp',

@@ -64,7 +64,7 @@ export class HomeUkBlogFiftySixComponent implements OnInit {
         'Як перевірити стратегію торгівлі на пробої рівня. Чим ретест відрізняється від хибного пробою, що показує обсяг і коли ціна спростовує сценарій.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-18' });
 
     this.gerRandom();
   }
@@ -236,7 +236,7 @@ export class HomeUkBlogFiftySixComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-17T00:00:00Z',
+          dateModified: '2026-12-18T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/breakout-strategy',

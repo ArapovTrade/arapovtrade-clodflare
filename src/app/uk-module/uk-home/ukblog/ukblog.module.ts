@@ -606,6 +606,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'support-and-resistance-levels',
+        loadComponent: () =>
+          import('./support-and-resistance-levels/support-and-resistance-levels.component').then(
+            (m) => m.SupportResistanceUkComponent,
+          ),
+      },
+      {
         path: 'chart-patterns', //54 1
         loadChildren: () =>
           import('./fifty-four-uk-blog/fifty-four-uk-blog.module').then(
