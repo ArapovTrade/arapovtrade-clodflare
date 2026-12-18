@@ -141,6 +141,26 @@ export class ArticlesService {
       id: 1,
     },
     {
+      titleUkr: 'Скільки часу потрібно, щоб навчитися трейдингу з нуля?',
+      linkUkr: 'how-long-does-it-take-to-learn-trading',
+      imgUkr: '/assets/img/content/learning-trading-time.webp',
+      titleRus: 'Сколько времени нужно, чтобы научиться трейдингу с нуля?',
+      titleEn: 'How long does it take to learn to trade from scratch?',
+      descrUkr:
+        'Чого можна навчитися за перший місяць і скільки часу займуть 100 угод на деморахунку? Розберемо на прикладі, як оцінити результати торгівлі.',
+      descrEn:
+        'What can you learn in your first month of trading? See how long 100 demo trades can take and how to use a trading journal to measure your progress.',
+      descrRus:
+        'Что можно освоить за первый месяц и сколько времени займут 100 сделок на демосчёте? Разберём на примере, как оценить результаты торговли по дневнику.',
+      realTitleRus: 'Сколько времени нужно, чтобы научиться трейдингу с нуля?',
+      realTitleUkr: 'Скільки часу потрібно, щоб навчитися трейдингу з нуля?',
+      realTitleEn: 'How Long Does It Take to Learn to Trade from Scratch?',
+      groupsRus: ['Трейдинг для начинающих'],
+      groupsUkr: ['Трейдинг для початківців'],
+      groupsEng: ['Trading for Beginners'],
+      id: 101,
+    },
+    {
       titleUkr: 'Як заробити на трейдингу і як стати трейдером з нуля',
       linkUkr: 'how-to-make-money-trading',
       imgUkr: '/assets/img/content/trading-income.webp',

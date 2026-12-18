@@ -417,6 +417,13 @@ const routes: Routes = [
           ),
       }, 
       {
+        path: 'how-long-does-it-take-to-learn-trading',
+        loadComponent: () =>
+          import('./how-long-does-it-take-to-learn-trading/how-long-does-it-take-to-learn-trading.component').then(
+            (m) => m.LearnTradingTimeUkComponent,
+          ),
+      },
+      {
         path: 'how-to-make-money-trading',
         loadChildren: () =>
           import('./how-to-make-money-trading/how-to-make-money-trading.module').then(

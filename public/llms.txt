@@ -81,6 +81,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with live chart examples.
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
+- [How Long Does It Take to Learn to Trade from Scratch?](https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading): Estimate how long 100 demo trades will take and use a trading journal to check your progress.
 - [How to Make Money Trading and Become a Trader](https://arapovtrade.com/en/freestudying/how-to-make-money-trading): Follow a stock trade on a chart, compare returns across account sizes and practise with a free chart exercise.
 - [Can You Trade for a Living? How Much Money Do You Need?](https://arapovtrade.com/en/freestudying/can-you-make-a-living-from-trading): Compare six months of trading returns with and without withdrawals for living expenses.
 - [The Best Trading Indicators for Beginners](https://arapovtrade.com/en/freestudying/best-trading-indicators-for-beginners): Start with a moving average and trading volume on one stock chart. Explore eight more questions you can answer with RSI, MACD and other indicators.
