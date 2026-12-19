@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" stroke-linejoin="round">
+  <title id="title">Побудова зони підтримки</title>
+  <desc id="desc">Нижній лівий кут прямокутника на першому мінімумі 49,80 долара, верхній правий — на другому мінімумі 50,20. Пунктир показує, як продовжити зону праворуч, зберігаючи обидві межі.</desc>
+  <rect width="1080" height="480" rx="24" fill="#f6fafd"/>
+  <g text-anchor="middle" font-size="34" font-weight="700" fill="#11324d">
+    <text x="175" y="63">Перший мінімум</text>
+    <text x="535" y="63">Другий мінімум</text>
+  </g>
+  <rect x="175" y="311" width="360" height="92" fill="#c5efe5" stroke="#087967" stroke-width="4"/>
+  <path d="M535 311H895V403H535" stroke="#087967" stroke-dasharray="13 10" stroke-width="4" fill="none"/>
+  <g fill="#066456" font-size="36" font-weight="700" text-anchor="end">
+    <text x="1046" y="323">50,20 $</text>
+    <text x="1046" y="415">49,80 $</text>
+  </g>
+  <g stroke-width="4.5">
+    <path d="M85 103V149 M130 110V244 M175 182V403 M490 104V191 M535 132V311" stroke="#d34b56"/>
+    <path fill="#d34b56" d="M71 99h28v24H71z M116 122h28v82h-28z M161 214h28v42h-28z M476 129h28v62h-28z M521 155h28v78h-28z"/>
+    <path d="M220 104V286 M265 105V196 M445 101V125 M580 99V286 M625 100V143" stroke="#078875"/>
+    <path fill="#078875" d="M206 155h28v85h-28z M251 103h28v48h-28z M431 100h28v9h-28z M566 127h28v143h-28z M611 100h28v19h-28z"/>
+  </g>
+  <g stroke="#057562" stroke-width="5" fill="white">
+    <circle cx="175" cy="403" r="10"/>
+    <circle cx="535" cy="311" r="10"/>
+  </g>
+  <g fill="#006daf">
+    <text x="792" y="265" text-anchor="middle" font-size="35" font-weight="700">Тягніть праворуч</text>
+    <rect x="523" y="345" width="24" height="24" rx="4" stroke="#fff" stroke-width="3"/>
+    <path d="M592 357H835 M814 337L835 357 814 377" fill="none" stroke="#0074bd" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="M537 359L544 419 558 404 574 435 588 428 572 397 594 395Z" fill="#133753" stroke="white" stroke-width="4"/>
+</svg>

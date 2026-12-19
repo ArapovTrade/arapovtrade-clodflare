@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Боковий діапазон</title>
+  <desc id="desc">У боковому діапазоні ціна двічі зростає від підтримки біля 50 доларів до опору біля 55.</desc>
+  <rect width="600" height="480" fill="#f6fafd"/>
+  <text x="300" y="60" text-anchor="middle" font-size="32" font-weight="700" fill="#11324d">Боковий діапазон</text>
+  <g font-size="26" text-anchor="middle">
+    <text x="300" y="123" fill="#a13a45">Опір · 55 $</text>
+    <text x="300" y="443" fill="#087365">Підтримка · 50 $</text>
+  </g>
+  <g stroke-dasharray="7 8" stroke-width="2">
+    <path d="M38 153H562" stroke="#d5878b"/>
+    <path d="M38 392H562" stroke="#58a99e"/>
+  </g>
+  <g fill="none">
+    <path d="M44 218 73 280 96 256 142 392 199 220 221 240 267 153 296 196 324 282 340 267 392 392" stroke="#385875" stroke-width="5"/>
+    <path d="M392 392 440 311 457 325 501 196 517 210 552 153" stroke="#007bc8" stroke-width="8"/>
+  </g>
+  <g fill="#fff" stroke-width="4.5">
+    <circle cx="142" cy="392" r="8" stroke="#128675"/>
+    <circle cx="267" cy="153" r="8" stroke="#ba4e55"/>
+    <circle cx="392" cy="392" r="8" stroke="#128675"/>
+    <circle cx="552" cy="153" r="8" stroke="#ba4e55"/>
+  </g>
+</svg>

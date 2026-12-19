@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <title id="title">Downtrend</title>
+  <desc id="desc">In a downtrend, the price falls from $65 to $55, bounces to $58 and drops to $50 before returning to former support at $55.</desc>
+  <rect width="600" height="480" fill="#f6fafd"/>
+  <text x="300" y="60" text-anchor="middle" font-size="32" font-weight="700" fill="#11324d">Downtrend</text>
+  <g stroke-dasharray="7 8" stroke-width="2">
+    <path d="M38 302H310" stroke="#58a99e"/>
+    <path d="M310 302H562" stroke="#d5878b"/>
+  </g>
+  <g fill="none">
+    <path d="M58 122 102 176 122 167 157 266 184 302 210 273 227 280 260 248 297 273 341 343 361 329 405 392" stroke="#385875" stroke-width="5"/>
+    <path d="M405 392 450 358 468 365 548 302" stroke="#007bc8" stroke-width="8"/>
+  </g>
+  <g fill="#fff" stroke-width="4.5">
+    <circle cx="184" cy="302" r="8" stroke="#128675"/>
+    <circle cx="405" cy="392" r="8" stroke="#385875"/>
+    <circle cx="548" cy="302" r="8" stroke="#ba4e55"/>
+  </g>
+  <g font-size="26" text-anchor="middle" fill="#365571">
+    <text x="65" y="101">$65</text>
+    <text x="260" y="222">$58</text>
+    <text x="405" y="443">$50</text>
+    <text x="184" y="348" fill="#087365">$55</text>
+    <text x="556" y="226" text-anchor="end" fill="#a13a45">Former support</text>
+    <text x="556" y="270" text-anchor="end" fill="#a13a45">$55</text>
+  </g>
+</svg>
