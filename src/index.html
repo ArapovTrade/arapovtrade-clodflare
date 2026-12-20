@@ -78,14 +78,12 @@
     <script>
       (() => {
         const pending = [];
-        const controls = 'button.menu-btn,button.lang-btn,button.icon-btn,.popup-button button,button[data-choice],.group-input-wrapper,mat-expansion-panel-header,:is(.side-bar_groups-item,.groups_menu-item) input[type=checkbox]';
+        const controls = 'button.menu-btn,button.lang-btn,button.icon-btn,.popup-button button,button[data-choice],.group-input-wrapper,:is(.side-bar_groups-item,.groups_menu-item) input[type=checkbox]';
         const search = '.search-input-wrapper input[type=text]';
         let field, query;
         function hold(event) {
           const control = event.target.closest?.(controls);
           if (!control || control.closest('a[href]')) return;
-          if (event.type === 'keydown' && !(control.matches('mat-expansion-panel-header') &&
-            (event.key === 'Enter' || event.key === ' '))) return;
           event.preventDefault();
           event.stopPropagation();
           if (pending.length < 20) pending.push(control);
@@ -96,11 +94,9 @@
           query = field.value;
         }
         document.addEventListener('click', hold, true);
-        document.addEventListener('keydown', hold, true);
         document.addEventListener('input', remember, true);
         document.addEventListener('arapov:ready', () => {
           document.removeEventListener('click', hold, true);
-          document.removeEventListener('keydown', hold, true);
           document.removeEventListener('input', remember, true);
           const active = document.activeElement;
           // Let the form finish writing its initial value before restoring an early query.

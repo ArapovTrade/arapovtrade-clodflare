@@ -321,7 +321,7 @@
      >
      starts with what trading is, then guides you through choosing a broker
      and an initial trading style. For a step-by-step path from scratch, go to
-     the structured course for beginners.
+     the <a class="linkrefinto" href="/en/freestudying/freeeducation#start">structured course for beginners</a>.
    </p>
  </div>
 </div>
@@ -541,7 +541,10 @@
 <div class="free-courses_main-container">
   <div class="free-courses_main-container_artickle-block" id="scrollToTop">
     <div class="item-flex">
-      <ng-template #articleTemplate let-article>
+      <div
+        *ngFor="let article of filteredArticles; index as i"
+        [class.off-page]="i < currentPage * pageSize || i >= (currentPage + 1) * pageSize"
+      >
         <div
            
           class="artickle-block_item shadow-box-dark"
@@ -562,15 +565,18 @@
                 hreflang="en"
                 itemprop="url"
               >
-                <img
-                  width="1600" height="600"
-                  sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 450px, 518px"
-                  [attr.srcset]="covers[article.linkUkr].srcset"
-                  [src]="covers[article.linkUkr].src"
-                  [alt]="article.titleEn"
-                  itemprop="image"
-                  loading="lazy"
-                />
+                <picture>
+                  <source media="(scripting: none)" srcset="/assets/tv/idle.svg" />
+                  <img
+                    width="1600" height="600"
+                    sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 450px, 518px"
+                    [attr.srcset]="covers[article.linkUkr].srcset"
+                    [src]="covers[article.linkUkr].src"
+                    [alt]="article.titleEn"
+                    itemprop="image"
+                    loading="lazy" decoding="async"
+                  />
+                </picture>
               </a>
             </div>
             <div
@@ -599,6 +605,7 @@
               [ngStyle]="{ color: isDark ? '#A6A6A6' : '#0C263A' }"
             >
               <a
+                [attr.aria-label]="'Full article — ' + article.titleEn"
                 [routerLink]="article.linkUkr"
                 [attr.href]="article.linkUkr"
                 hreflang="en"
@@ -632,13 +639,6 @@
 
            
         </div>
-      </ng-template>
-
-      <div *ngFor="let article of paginatedArticles">
-        <ng-container
-          *ngTemplateOutlet="articleTemplate; context: { $implicit: article }"
-        >
-        </ng-container>
       </div>
     </div>
 

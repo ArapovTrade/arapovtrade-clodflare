@@ -19,7 +19,7 @@ $projectArapov-theme: mat.define-theme(
 
  
 :root {
-  // Articles use expansion panels. The library paginator also uses a page-size select,
+  // The library paginator uses a page-size select,
   // a form field, navigation buttons and tooltips.
   @include mat.core-theme($projectArapov-theme);
   @include mat.tooltip-theme($projectArapov-theme);
@@ -28,7 +28,6 @@ $projectArapov-theme: mat.define-theme(
   @include mat.paginator-theme($projectArapov-theme);
   @include mat.button-theme($projectArapov-theme);
   @include mat.icon-button-theme($projectArapov-theme);
-  @include mat.expansion-theme($projectArapov-theme);
 }
 
 
@@ -2721,32 +2720,6 @@ body {
   margin-bottom: 30px;
 }
 
-//
-@media screen and (max-width: 600px) {
-  .mat-expansion-panel-header {
-    height: auto !important; 
-     
-    padding: 0px 12px !important; 
-     
-  }
-}
-.mat-panel-title{
-padding: 0 10px !important;
-}
-.mat-expansion-panel{
-  pad: 10px!important;
-}
-.mat-expansion-panel-header{
-padding: 0 10px;
-}
-.mat-content{
-  padding:10px 15px !important;
-}
-.mat-expansion-indicator svg {
-  margin: 10px !important;
-}
-
-
 .orderList_pad{
   padding: 0 0 0 60px !important;
 }
@@ -4285,34 +4258,81 @@ font-size: 16px;
 
 
 
-.light-theme-main-cont .container .owl_link-box{
-   .mat-expansion-indicator svg{
-  fill: black !important;
+// Article FAQs use native disclosures, including before Angular starts.
+.library-faq {
+  > details {
+    box-shadow: 0 3px 1px -2px #0003, 0 2px 2px #00000024, 0 1px 5px #0000001f;
+
+    &:first-child { border-radius: 12px 12px 0 0; }
+    &:last-child { border-radius: 0 0 12px 12px; }
+    &[open] {
+      margin-block: 16px;
+      border-radius: 12px;
+    }
+    &:first-child { margin-top: 0; }
+    &:last-child { margin-bottom: 0; }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    min-height: 48px;
+    padding: 10px 42px 10px 39px;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+    font: 500 16px/24px Roboto, sans-serif;
+    letter-spacing: .009em;
+
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    &::after {
+      content: "";
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    @media (max-width: 600px) {
+      padding-inline: 27px 30px;
+    }
+  }
+
+  > details[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .library-faq-answer {
+    padding: 0 24px 16px;
+    font: 400 16px/24px Roboto, sans-serif;
+    letter-spacing: .031em;
+
+    p { font-size: 16px !important; }
+  }
 }
-   .mat-content mat-panel-title{
-        background: linear-gradient(90deg, #0183cd, #03324c);
-    -webkit-background-clip: text;
+
+@media (forced-colors: none) {
+  .light-theme-main-cont .library-faq summary > span {
+    background: linear-gradient(90deg, #0183cd, #03324c);
     background-clip: text;
+    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-   .mat-expansion-panel-body p{
-    color: #0C263A !important; 
-    font-size: 16px !important;
-  }
-   
-}
-.dark-theme-main-cont .container .owl_link-box{
-  .mat-expansion-indicator svg{
-  fill: white !important;
-}
-   .mat-content mat-panel-title{
-    color:rgba(214, 185, 0, 1) !important;
-  }
-     .mat-expansion-panel-body p{
-    color: white !important; 
-    font-size: 16px !important;
+
+  .dark-theme-main-cont .library-faq summary > span {
+    color: #d6b900;
   }
 }
+
 .img_title_block{
 width: 80%;
 margin: 20px auto 50px !important;
@@ -4324,15 +4344,6 @@ margin: 20px auto 50px !important;
       }
           gap: 20px;
     }
-
-        .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:not([aria-disabled=true]):hover {
-          background: none !important;
-        }
- 
- 
-
-
-
 
 .zagolovok{
   margin: 0;
@@ -4791,5 +4802,51 @@ body:has(.popup-mainBlock) {
 
   app-root:has(.dark-theme-main-cont .next-page-block, .open-ecosystem-dark .open-ecosystem_cards) .contact-dock .scroll-to-top {
     background: #212205;
+  }
+}
+
+// Keep library navigation and contact links available without scripting.
+.library-languages-closed,
+.library-contacts {
+  display: none;
+}
+
+@media (scripting: none) {
+  .langAndThere_block:has(.library-languages) {
+    width: auto;
+    .lang-btn, .wrapper, .menu-switcher {
+      display: none;
+    }
+  }
+
+  .lang-switcher .library-languages {
+    display: flex;
+    position: static;
+    margin: 0;
+    box-shadow: none;
+    li {
+      padding: 6px 8px;
+      font-size: 15px !important;
+    }
+  }
+
+  app-root:has(.library-languages) .popup-button {
+    display: none;
+  }
+
+  .library-contacts {
+    display: block;
+    margin: 24px auto;
+    color: #0c263a;
+    text-align: center;
+    summary {
+      cursor: pointer;
+    }
+    a {
+      display: inline-block;
+      padding: 12px;
+      color: #006399;
+      text-decoration: underline;
+    }
   }
 }

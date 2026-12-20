@@ -1,4 +1,31 @@
 @mixin layout($locale, $title-scale) {
+  // Keep every card and its links in the prerendered catalogue.
+  .item-flex > .off-page {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .item-flex > .off-page {
+      display: block;
+    }
+
+    // Native lazy loading is disabled without scripts. The picture supplies a
+    // single empty resource, so the text catalogue needs no cover downloads.
+    .free-courses_item_img,
+    .mobile_menu,
+    .menu_desktop,
+    .groups_phone,
+    .custom-paginator {
+      display: none;
+    }
+
+    .artickle-block_item .free-courses_item-title_block {
+      min-height: 0;
+      max-height: none;
+      overflow-wrap: anywhere;
+    }
+  }
+
   // Leave the edge labels inside the 16:9 card when cropping wide covers.
   .free-courses_item_img {
     a[href$="/chart-patterns"] img,
@@ -19,6 +46,11 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
+  }
+
+  // Tab must reach the first category as soon as the button expands the list.
+  .groups_menu .groups_menu-wrapper {
+    transition-property: opacity, transform;
   }
 
   .groups_menu:not(.open) .groups_menu-wrapper {

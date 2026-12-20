@@ -30,12 +30,62 @@ const escapeHtml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&l
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const time = (n: number) => [Math.floor(n / 60), n % 60].map(v => String(v).padStart(2, '0')).join(':');
 
+// Ordered by publication time. A later review is linked in both directions,
+// whether it confirmed or changed the author's original view.
+const followUps = [
+  { ids: ['vepNI4Yi', 'MjtFk3DP', 'QeM2eUdR'],
+    ru: 'BTC · Слабый спрос', en: 'BTC · Weak demand', uk: 'BTC · Слабкий попит' },
+  { ids: ['NWe4DLEu', 'RMkRIPc5'],
+    ru: 'BTC · Перед заседанием ФРС', en: 'BTC · Before the Fed meeting', uk: 'BTC · Перед засіданням ФРС' },
+  { ids: ['ZBVkijH9', 'NS7yQxj8'],
+    ru: 'BTC · Пересмотр сценария', en: 'BTC · Revised outlook', uk: 'BTC · Перегляд сценарію' },
+  { ids: ['YW8vcs9w', 'hnaP9dP2'],
+    ru: 'BTC · От роста к снижению', en: 'BTC · From bullish to bearish', uk: 'BTC · Від зростання до зниження' },
+  { ids: ['T3j5shMU', 'ijLCybYf'],
+    ru: 'BTC · Слабость покупателей', en: 'BTC · Weak buying pressure', uk: 'BTC · Слабкість покупців' },
+  { ids: ['DMx1c3CE', 's0bfc4xD'],
+    ru: 'BTC · Пересмотр сценария', en: 'BTC · Revised outlook', uk: 'BTC · Перегляд сценарію' },
+  { ids: ['JUhFQW7u', 'bpgbM2VX', '4ZlCruvU'],
+    ru: 'BTC · Крупные покупатели', en: 'BTC · Large buyers', uk: 'BTC · Великі покупці' },
+  { ids: ['fLPC3ZAS', 'nBMOEkCz'],
+    ru: 'BTC · Поддержка у 46\u202f000', en: 'BTC · Support at 46,000', uk: 'BTC · Підтримка біля 46\u202f000' },
+  { ids: ['qqV32C32', 'Df4Uu1n0'],
+    ru: 'BTC · Проверка поддержки', en: 'BTC · Testing support', uk: 'BTC · Перевірка підтримки' },
+  { ids: ['5zKU7Eqr', 'mlM7ECqc'],
+    ru: 'BTC · Уровень 32\u202f000', en: 'BTC · The 32,000 level', uk: 'BTC · Рівень 32\u202f000' },
+  { ids: ['46LVqpKu', 'zVesAoz3', 'HoK14M9U', 'LMy0uGjN'],
+    ru: 'BTC · Пробой сопротивления', en: 'BTC · Breaking resistance', uk: 'BTC · Пробій опору' },
+  { ids: ['enDXJuc4', 'XFciigjC'],
+    ru: 'BTC · Доллар и переговоры', en: 'BTC · The dollar and US–Iran talks', uk: 'BTC · Долар і переговори' },
+  { ids: ['7ixjakV6', 't7dkQezp', 'E5NO8Hca', 'cVCa9eIL'],
+    ru: 'BTC · Решение ФРС в сентябре', en: 'BTC · The September Fed decision', uk: 'BTC · Рішення ФРС у вересні' },
+  { ids: ['SOGqr3SG', 'X8C7ZgOL'],
+    ru: 'BTC · Спрос у 60\u202f000', en: 'BTC · Demand at 60,000', uk: 'BTC · Попит біля 60\u202f000' },
+];
+
 // Only read the edition for the current route. All entries are present before pagination.
 const editions = { ru: () => import('./ru'), uk: () => import('./uk'), en: () => import('./en') };
 export async function renderArchive(lang: Locale) {
   const { default: { labels: l, intro, supplement, commentary } } = await editions[lang]();
   const calendar = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang,
     { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+  const dateLabel = (id: string) => calendar.format(new Date(publications[id].date)).replace(/ (г|р)\.$/, '');
+  const series = new Map<string, string>();
+  for (const group of followUps) {
+    const sameDay = new Set(group.ids.map(id => publications[id].date.slice(0, 10))).size < group.ids.length;
+    const linkToReview = (id: string | undefined, previous: boolean) => {
+      if (!id) return '';
+      const stamp = dateLabel(id) + (sameDay ? ', ' + publications[id].date.slice(11, 16) + ' UTC' : '');
+      const caption = previous ? '← ' + stamp : stamp + ' →';
+      return `<a href="/${lang}/freestudying/arapov-tradingview-ideas-6-years#idea-${id}">${caption}</a>`;
+    };
+    const title = escapeHtml(group[lang]);
+    group.ids.forEach((id, i) => {
+      const adjacent = linkToReview(group.ids[i - 1], true) + linkToReview(group.ids[i + 1], false);
+      series.set(id, `<nav class="series" aria-label="${title}"><b>${title}</b>${adjacent}</nav>`);
+    });
+  }
+
   function link(path: string, text: string) {
     if (!/^[a-z0-9-]+(?:#[\w-]+)?$/.test(path)) throw Error('Invalid theory link ' + path);
     return `<a class="concept" href="/${lang}/freestudying/${path}" target="_blank" rel="noopener">${text}</a>`;
@@ -48,12 +98,13 @@ export async function renderArchive(lang: Locale) {
         !p.url.includes('/' + id + '-') || !c || p.cues?.length !== c.notes?.length) {
       throw Error('Incomplete TradingView record ' + id);
     }
-    const date = calendar.format(new Date(p.date)).replace(/ (г|р)\.$/, '');
+    const date = dateLabel(id);
     const translation = lang === 'ru' ? undefined : c.translation;
     if (lang !== 'ru' && (!translation?.title.trim() || !translation.description.trim())) {
       throw Error('Missing ' + lang + ' TradingView translation for ' + id);
     }
-    const title = escapeHtml(translation?.title ?? p.title);
+    // Omit text emoticons on the site while keeping the archived titles intact.
+    const title = escapeHtml((translation?.title ?? p.title).replace(/ *:(?:\)|-\/)(?=\s|$)/g, ''));
     const description = escapeHtml(translation?.description ?? p.original);
     const instrument = escapeHtml(translation?.instrument ?? p.extra);
     const ticker = escapeHtml(p.ticker);
@@ -102,7 +153,7 @@ export async function renderArchive(lang: Locale) {
 <details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle" lang="${lang}">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
 <div class="entrybody"><h4 id="title-${id}" lang="${lang}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
 <div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b>${prose(c.analysis)}</p>${outlook}</div></div>
-${c.extra ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="${lang}">${description}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
+${c.extra ?? ''}${series.get(id) ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="${lang}">${description}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
   }
   const groups = new Map<string, string[]>();
   for (const [id, p] of Object.entries(publications).sort((a, b) => a[1].date.localeCompare(b[1].date))) {

@@ -1,5 +1,5 @@
 import { injectTargetScroll } from '../../../../servises/target-scroll';
-import { translatedFragment } from '../../../../servises/library-fragments';
+import { currentLibraryFragment, translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
   ChangeDetectorRef,
@@ -57,7 +57,8 @@ export class CoverComponent implements OnInit, OnDestroy {
   }
 
   languageFragment(lang: string): string | undefined {
-    return translatedFragment(this.route.snapshot.fragment, 'uk', lang);
+    const fragment = currentLibraryFragment(this.document.location, this.route.snapshot.fragment);
+    return translatedFragment(fragment, 'uk', lang);
   }
 
   languagePath(lang: string): string {

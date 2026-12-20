@@ -66,7 +66,7 @@ export class UkBlogHomepageComponent implements OnInit {
   dropdownOpen = false;
   menuOpen: boolean = false;
 
-  filteredArticles: any = [];
+  filteredArticles: artickle[] = [];
   ukrGroups: any = [];
   ngOnInit(): void {
     this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
@@ -116,23 +116,15 @@ export class UkBlogHomepageComponent implements OnInit {
     this.grr = this.artickleServ.selectedGroups;
     this.filteredArticles = this.artickleServ.ukrainiansArticles();
     this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
-    this.updatePaginatedArticles();
+    this.checkedGroup = this.artickleServ.selectedGroups;
   }
 
-  paginatedArticles = []; // Статьи для отображения на текущей странице
   currentPage = 0;
   pageSize = 72;
   onPageChange(event: PageEvent) {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;
-    this.updatePaginatedArticles();
     this.scrollToTarget('scrollToTop');
-  }
-  updatePaginatedArticles() {
-    const startIndex = this.currentPage * this.pageSize;
-    const endIndex = startIndex + this.pageSize;
-    this.paginatedArticles = this.filteredArticles.slice(startIndex, endIndex);
-    this.checkedGroup = this.artickleServ.selectedGroups;
   }
 
   navigateToStudy() {

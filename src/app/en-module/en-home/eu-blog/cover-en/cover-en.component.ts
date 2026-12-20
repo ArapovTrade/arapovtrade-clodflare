@@ -1,5 +1,5 @@
 import { injectTargetScroll } from '../../../../servises/target-scroll';
-import { translatedFragment } from '../../../../servises/library-fragments';
+import { currentLibraryFragment, translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { ChangeDetectorRef, Component, Renderer2, RendererFactory2, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -50,7 +50,8 @@ dropdownOpen = false;
   }
 
   languageFragment(lang: string): string | undefined {
-    return translatedFragment(this.route.snapshot.fragment, 'en', lang, this.router.url);
+    const fragment = currentLibraryFragment(this.document.location, this.route.snapshot.fragment);
+    return translatedFragment(fragment, 'en', lang, this.router.url);
   }
 
   languagePath(lang: string): string {

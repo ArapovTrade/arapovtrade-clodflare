@@ -1,5 +1,19 @@
 // The English FAQ has its own question numbering. Only link reviewed pairs.
 const questions: Record<string, string> = {
+  'f002': 'f002',
+  'f004': 'f004',
+  'f018': 'f018',
+  'f021': 'f021',
+  'f033': 'f033',
+  'f042': 'f042',
+  'f047': 'f047',
+  'f049': 'f049',
+  'f070': 'f070',
+  'f071': 'f071',
+  'f074': 'f074',
+  'f088': 'f088',
+  'f095': 'f095',
+  'n010': 'n010',
   'p001-s06': 'trading-for-beginners-06',
   'p001-s09': 'trading-for-beginners-09',
   'p002-s06': 'platforms-broker-06',
@@ -37,11 +51,21 @@ const questions: Record<string, string> = {
 };
 const reverse = new Map(Object.entries(questions).map(([id, english]) => [english, id]));
 const topics: Record<string, string> = {
+  'p025-s05': 'topic-fibonacci-levels',
   'en-order-types-02': 'topic-order-types',
   'f046': 'topic-crypto-storage',
   'p012-s01': 'topic-trading-indicators',
   'p045-s02': 'topic-order-types',
 };
+
+// Archive pagination and review links update the address with pushState,
+// so the Angular route may still hold the previous review's fragment.
+export function currentLibraryFragment(location: Pick<Location, 'pathname' | 'hash'> | null,
+                                       snapshot: string | null): string | null {
+  if (!location?.pathname.endsWith('/freestudying/arapov-tradingview-ideas-6-years')) return snapshot;
+  const id = location.hash.slice(1).split('?', 1)[0];
+  return /^[\w-]+$/.test(id) ? id : null;
+}
 
 export function translatedFragment(fragment: string | null, from: string, to: string, path = ''): string | undefined {
   if (!fragment || from === to) return fragment || undefined;
@@ -52,7 +76,12 @@ export function translatedFragment(fragment: string | null, from: string, to: st
   }
   if (!fragment.startsWith('question-')) return fragment;
   const key = fragment.slice('question-'.length);
-  if ((key.startsWith('p') || key.startsWith('f')) && to !== 'en') return fragment;
+  // RU covers partial closing here. UK and EN discuss hedging.
+  if (key === 'p007-s08' || key === 'en-trade-management-08') {
+    if (from === 'ru' || to === 'ru') return 'topic-trade-management';
+    return to === 'en' ? 'question-en-trade-management-08' : 'question-p007-s08';
+  }
+  if (to !== 'en' && (key.startsWith('p') || key.startsWith('f') || key === 'n010')) return fragment;
   const translated = to === 'en' ? questions[key] : reverse.get(key.slice(3));
   if (translated) return (to === 'en' ? 'question-en-' : 'question-') + translated;
   // No direct equivalent. Keep the common topic when possible.

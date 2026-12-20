@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { EMPTY } from 'rxjs';
-import { translatedFragment } from './library-fragments';
+import { currentLibraryFragment, translatedFragment } from './library-fragments';
 import { ServLangueageService } from './serv-langueage.service';
 import { PageNotFoundComponent } from '../page-not-found/page-not-found.component';
 
@@ -28,6 +28,22 @@ describe('Localized links', () => {
     expect(translatedFragment(ru, 'ru', 'uk')).toBe(ru);
     expect(translatedFragment('topic-03', 'uk', 'en')).toBe('topic-03');
     expect(translatedFragment(null, 'uk', 'en')).toBeUndefined();
+  });
+
+  it('keeps the current review when the archive updates its own history', () => {
+    const pathname = '/ru/freestudying/arapov-tradingview-ideas-6-years';
+    expect(currentLibraryFragment({ pathname, hash: '#idea-nBMOEkCz' }, 'idea-fLPC3ZAS')).toBe('idea-nBMOEkCz');
+    expect(currentLibraryFragment({ pathname, hash: '' }, 'idea-fLPC3ZAS')).toBeNull();
+    expect(currentLibraryFragment(null, 'topic-03')).toBe('topic-03');
+  });
+
+  it('distinguishes shared questions from similar numbering', () => {
+    expect(translatedFragment('question-f004', 'uk', 'en')).toBe('question-en-f004');
+    expect(translatedFragment('question-en-n010', 'en', 'ru')).toBe('question-n010');
+    expect(translatedFragment('question-p025-s05', 'uk', 'en')).toBe('topic-fibonacci-levels');
+    expect(translatedFragment('question-p007-s08', 'uk', 'en')).toBe('question-en-trade-management-08');
+    expect(translatedFragment('question-p007-s08', 'ru', 'uk')).toBe('topic-trade-management');
+    expect(translatedFragment('question-en-trade-management-08', 'en', 'ru')).toBe('topic-trade-management');
   });
 
   it('falls back to a shared section or clears an unavailable anchor', () => {

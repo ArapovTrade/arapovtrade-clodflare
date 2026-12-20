@@ -52,7 +52,8 @@
 <h2 id="topic-05" style="margin: 32px 0 24px;">Что показывают цена, стакан и лента сделок</h2>
 <p style="margin: 0 0 24px;"><strong>Bid</strong> обозначает лучшую доступную цену покупки в выбранном наборе котировок, <strong>Ask</strong> обозначает лучшую цену продажи. Разница между ними называется спредом. <strong>Last</strong> показывает цену последней заключённой сделки. Последняя сделка уже состоялась, поэтому купить сейчас по её цене может быть невозможно.</p>
 <p style="margin: 0 0 24px;">Биржевой стакан показывает отображаемые заявки на покупку и продажу, сгруппированные по ценам или представленные отдельно. Глубина зависит от подписки на данные и возможностей терминала. Стакан не показывает все намерения участников: часть объёма может быть скрыта, заявки могут отменяться, а многие стоп-приказы не отображаются в нём как обычные ожидающие заявки.</p>
-<p style="margin: 0 0 24px;"><strong>Лента сделок</strong> показывает уже совершённые операции: время, цену и количество. Стакан отвечает на вопрос «что сейчас предлагают», лента отвечает на вопрос «что уже исполнилось». Предположим, по лучшей цене продажи стоят две заявки. Если снять одну, объём на этом уровне уменьшится, а цена останется прежней. Если снять и вторую, лучшей станет следующая доступная цена продажи. В ленте при этом не появится ни одной новой сделки.</p>
+<p style="margin: 0 0 24px;"><strong>Лента сделок</strong> показывает уже совершённые операции: время, цену и количество. Стакан отвечает на вопрос «что сейчас предлагают», лента отвечает на вопрос «что уже исполнилось». Предположим, по лучшей цене продажи стоят две заявки. Если снять одну, объём на этом уровне уменьшится, а цена останется прежней. Если снять и вторую, лучшей станет следующая доступная цена продажи. В ленте при этом не появится ни одной новой сделки. Посмотрим, <a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/chart-reading#topic-02" target="_blank" rel="noopener">как из цен сделок за один период получается свеча</a>.</p>
+<p style="margin: 0 0 24px;">Сколько биткоинов можно продать по цене последней сделки? В <a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/arapov-tradingview-ideas-6-years#idea-PTHs4U8x" target="_blank" rel="noopener">разборе от 18 декабря 2021 года</a> я объяснил, почему ответ зависит от того, сколько монет покупатели готовы взять по этой цене сейчас.</p>
 <p style="margin: 0 0 24px;">Для чтения графика проверьте источник и вид цены. Биржевой график может строиться по Last, а другой сервис показывать Bid, Ask или расчётную цену. Сравнивать такие графики как полностью одинаковые нельзя. Полный разбор данных стакана и ленты находится в статье о <a href="https://arapovtrade.com/ru/freestudying/market-microstructure#topic-05" target="_blank" rel="noopener">микроструктуре рынка</a>.</p>
 <!-- RU educational illustration: exchange-quotes-ru.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/exchange-quotes-ru.webp.webp 672w, /assets/img/reading/896/exchange-quotes-ru.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/exchange-quotes-ru.webp" width="1200" height="752" alt="Bid и Ask обозначают лучшие цены покупки и продажи, Last последнюю сделку; стакан показывает заявки, лента уже исполненные операции." class="pictureImg" loading="lazy" style="display: block; width: 100%; max-width: 800px; height: auto; max-height: none; object-fit: contain; margin: 28px auto;"></picture></div>
@@ -70,7 +71,7 @@
 <section>
 <h2 id="topic-07" style="margin: 32px 0 24px;">Что происходит после исполнения: клиринг и расчёты</h2>
 <p style="margin: 0 0 24px;"><strong>Клиринг</strong> определяет обязательства сторон по заключённым сделкам. В системах с центральным контрагентом эта организация становится стороной сделки для участников клиринга: покупателем для продавца и продавцом для покупателя. Для управления риском используются обеспечение, то есть залог, лимиты и другие защитные механизмы по правилам конкретного рынка.</p>
-<p style="margin: 0 0 24px;"><strong>Расчёты</strong> выполняют эти обязательства: <a class="linkrefinto" href="/ru/freestudying/where-does-trading-profit-come-from#topic-01" target="_blank" rel="noopener">передают деньги, ценные бумаги</a> или предусмотренные контрактом суммы. Их срок и порядок зависят от инструмента и площадки. Сделка, отображённая в терминале, не означает, что все последующие расчёты уже завершены.</p>
+<p style="margin: 0 0 24px;"><strong>Расчёты</strong> выполняют эти обязательства: передают деньги, ценные бумаги или предусмотренные контрактом суммы. Их срок и порядок зависят от инструмента и площадки. Сделка, отображённая в терминале, не означает, что все последующие расчёты уже завершены. На примере продажи акции разберём, <a class="linkrefinto" href="https://arapovtrade.com/ru/freestudying/where-does-trading-profit-come-from#topic-01" target="_blank" rel="noopener">кто переводит деньги продавцу</a>.</p>
 <p style="margin: 0 0 24px;">Центральный клиринг снижает риск неисполнения обязательств контрагентом, но не убирает рыночный убыток, операционные сбои и все риски участников.</p>
 <!-- RU educational illustration: exchange-clearing-ru.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/exchange-clearing-ru.webp.webp" /><img src="/assets/img/content/exchange-clearing-ru.webp" width="1280" height="801" alt="Клиринг определяет обязательства, расчёты их выполняют; центральный контрагент становится покупателем для продавца и продавцом для покупателя." class="pictureImg" loading="lazy" style="display: block; width: 100%; max-width: 800px; height: auto; max-height: none; object-fit: contain; margin: 28px auto;"></picture></div>
@@ -103,30 +104,20 @@
 </section>
 <section class="faq-section">
 <h2 id="topic-11" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2>
-<mat-accordion>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Как устроена биржа и какую роль выполняет брокер?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Биржа организует торговлю и сопоставляет встречные заявки по своим правилам. Брокер обслуживает счёт клиента и передаёт либо исполняет его распоряжения. По условиям счёта нужно проверить, на какой площадке и с какой стороной заключается сделка.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Откуда берётся цена на биржевом графике?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Если график строится по Last, он показывает цены заключённых сделок. Bid и Ask являются котировками покупки и продажи, поэтому они могут отличаться от Last. Тип цены и источник данных надо проверять в настройках графика.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>Чем стакан отличается от ленты сделок?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Стакан показывает отображаемые заявки, лента показывает уже исполненные сделки. Заявку могут изменить или отменить. Доступная глубина стакана зависит от потока данных; скрытые части заявок в нём не видны как полный объём.</p></div>
-</mat-expansion-panel>
-</mat-accordion>
+<div class="library-faq">
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>Как устроена биржа и какую роль выполняет брокер?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Биржа организует торговлю и сопоставляет встречные заявки по своим правилам. Брокер обслуживает счёт клиента и передаёт либо исполняет его распоряжения. По условиям счёта нужно проверить, на какой площадке и с какой стороной заключается сделка.</p></div></div>
+</details>
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>Откуда берётся цена на биржевом графике?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Если график строится по Last, он показывает цены заключённых сделок. Bid и Ask являются котировками покупки и продажи, поэтому они могут отличаться от Last. Тип цены и источник данных надо проверять в настройках графика.</p></div></div>
+</details>
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>Чем стакан отличается от ленты сделок?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p style="margin: 0 0 24px;">Стакан показывает отображаемые заявки, лента показывает уже исполненные сделки. Заявку могут изменить или отменить. Доступная глубина стакана зависит от потока данных; скрытые части заявок в нём не видны как полный объём.</p></div></div>
+</details>
+</div>
 </section>
 <section>
 <h2 id="topic-12" style="margin: 32px 0 24px;">Об авторе</h2>

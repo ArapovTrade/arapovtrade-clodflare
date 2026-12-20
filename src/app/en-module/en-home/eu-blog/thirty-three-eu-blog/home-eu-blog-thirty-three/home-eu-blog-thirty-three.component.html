@@ -24,6 +24,7 @@
 </section><section><h2 id="topic-02">What an order book shows</h2>
 <p>The <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Order book"><strong>order book</strong></dfn> lists visible buy and sell orders by price. Each row usually shows the combined quantity offered at that level, measured in shares, contracts or other units. This is quantity waiting to trade, not completed trading volume.</p>
 <p>A row showing 500 contracts might combine several orders. It does not mean 500 traders. Even a feed showing individual orders may leave the owners and their reasons for trading unknown.</p>
+<p>In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-QH9ws0Vv" target="_blank" rel="noopener">21 April 2023 Bitcoin analysis</a>, a cluster of limit orders between 28,000 and 30,000 led me to suspect that large traders had already sold their Bitcoin.</p>
 <p>Your display may show only a few price levels or arrive with a delay. Hidden orders and interest on other venues may be absent. Check the market, data subscription, displayed depth and delay before interpreting a screenshot as the whole market.</p>
 <p>Participants add, change and cancel orders. A large row can disappear without becoming a trade. Compare changes in the book with actual executions; otherwise an ordinary cancellation can look like buying or selling that never happened.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/stockorderbook1-en.png.webp 672w, /assets/img/reading/1000/stockorderbook1-en.png.webp 1000w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/stockorderbook1-en.png.webp" /><img class="pictureImg" src="/assets/img/content/stockorderbook1-en.png" width="1000" height="563" alt="Buying and selling sides of an order book" loading="lazy" /></picture>
@@ -65,21 +66,11 @@
 <p>For practice, choose one instrument and record the data source. Compare the best bid and ask, nearby quantity and subsequent trades. If an order executes at an unexpected price, check its size, changes in the book and feed delay. If a limit does not trade, check the queue and order conditions rather than relying on a candle touching the level.</p>
 <p>The optional video <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=298s" target="_blank" rel="noopener noreferrer">Limit and market orders</a> illustrates how one participant offers a price and another accepts it. Use the written mechanics first, then compare what changed in the book with what actually traded.</p>
 </section>
-<section class="faq-section"><h2 id="topic-08">Frequently asked questions</h2><mat-accordion>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                   ><mat-expansion-panel-header><mat-panel-title>What is market microstructure?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>Market microstructure describes the way orders interact and trades are executed. It explains where available prices come from and why an execution can differ from the price expected from a chart.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>How do bid and ask differ from the last price?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>The bid is the best buying offer and the ask the best selling offer in the selected book. The last price belongs to a completed trade. Offers can change afterwards, so it does not promise the next execution price.</p></div></mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   ><mat-expansion-panel-header><mat-panel-title>Why can one order trade at several prices?</mat-panel-title></mat-expansion-panel-header><div class="highlight-box owl_link-box"><p>There may be too little opposing quantity at the first price. A market order can then trade against the next levels, where permitted. A limit restricts acceptable prices but may leave quantity unexecuted.</p></div></mat-expansion-panel>
-</mat-accordion></section>
+<section class="faq-section"><h2 id="topic-08">Frequently asked questions</h2><div class="library-faq">
+<details class="highlight-box owl_link-box" name="article-faq"><summary><span>What is market microstructure?</span></summary><div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>Market microstructure describes the way orders interact and trades are executed. It explains where available prices come from and why an execution can differ from the price expected from a chart.</p></div></div></details>
+<details class="highlight-box owl_link-box" name="article-faq"><summary><span>How do bid and ask differ from the last price?</span></summary><div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>The bid is the best buying offer and the ask the best selling offer in the selected book. The last price belongs to a completed trade. Offers can change afterwards, so it does not promise the next execution price.</p></div></div></details>
+<details class="highlight-box owl_link-box" name="article-faq"><summary><span>Why can one order trade at several prices?</span></summary><div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>There may be too little opposing quantity at the first price. A market order can then trade against the next levels, where permitted. A limit restricts acceptable prices but may leave quantity unexecuted.</p></div></div></details>
+</div></section>
 <section><h2 id="topic-09">About the author</h2><p><a class="linkrefinto" href="https://arapovtrade.com/en"><strong><em>Igor Arapov</em></strong></a>, a practising trader since 2013 and author of the ArapovTrade library. <a class="linkrefinto" href="https://orcid.org/0009-0003-0430-778X" target="_blank" rel="noopener noreferrer">ORCID: 0009-0003-0430-778X</a>.</p></section>
 </article>
 

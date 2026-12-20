@@ -110,8 +110,8 @@
           </button>
 
           <ul
-            class="dropdown"
-            *ngIf="dropdownOpen"
+            class="dropdown library-languages"
+            [class.library-languages-closed]="!dropdownOpen"
             [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
           >
             <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
@@ -311,6 +311,13 @@
   <router-outlet> </router-outlet>
 
   <!-- Footer -->
+  <details class="library-contacts">
+    <summary>Помощь</summary>
+    <a href="https://telegram.me/+380506308200" rel="noopener noreferrer">Telegram</a>
+    <a href="viber://chat?number=+380506308200">Viber</a>
+    <a href="https://wa.me/+380506308200" rel="noopener noreferrer">WhatsApp</a>
+  </details>
+
   <div class="footer">
     <div class="footer-main-block">
       <div class="logo-body">

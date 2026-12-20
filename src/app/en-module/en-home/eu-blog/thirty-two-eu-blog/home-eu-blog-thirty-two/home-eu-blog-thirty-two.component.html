@@ -43,7 +43,8 @@
 <section><h2 id="topic-05">Quotes, the order book and the trade tape</h2>
 <p><strong>Bid</strong> is the highest available buying quote in the displayed data; <strong>Ask</strong> is the lowest selling quote. The difference is the spread. <strong>Last</strong> is the price of the most recent completed trade. That trade is in the past, so its price may no longer be available for your next order.</p>
 <p>The order book displays buying and selling instructions, commonly grouped by price. Your subscription and platform determine how much depth you see. This is not a complete list of everyone’s intentions: some quantity is hidden, instructions can be withdrawn, and many stop orders do not appear as ordinary waiting orders.</p>
-<p>The trade tape records completed trades, with their prices and quantities. The book shows what is currently offered; the tape shows what has executed. Creating or cancelling a waiting order can change a quote without producing a new trade.</p>
+<p>The trade tape records completed trades, with their prices and quantities. The book shows what is currently offered; the tape shows what has executed. Creating or cancelling a waiting order can change a quote without producing a new trade. See <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/chart-reading#topic-02" target="_blank" rel="noopener">how the prices of trades in one period form a candlestick</a>.</p>
+<p>How much bitcoin could I sell at the last traded price? In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-PTHs4U8x" target="_blank" rel="noopener">review on 18 December 2021</a>, I explained why the answer depends on how much buyers are willing to take at that price now.</p>
 <!-- English educational illustration: exchange-quotes-records-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/exchange-quotes-records-en.webp.webp" /><img loading="lazy" src="/assets/img/content/exchange-quotes-records-en.webp" width="2800" height="2100" alt="Quotes, instructions and completed trades" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;"></picture>
 
@@ -57,7 +58,7 @@
 </section>
 <section><h2 id="topic-07">What are clearing and settlement?</h2>
 <p><strong>Clearing</strong> establishes the obligations created by completed trades. In a system with a central counterparty, that organisation becomes <a class="linkrefinto" href="https://www.cmegroup.com/education/courses/clearing/what-is-clearing" target="_blank" rel="noopener noreferrer">the buyer to the seller and seller to the buyer</a> for its clearing participants. It uses rules, limits and collateral, funds or eligible assets pledged against obligations, to manage the risk of a participant failing to perform.</p>
-<p><strong>Settlement</strong> fulfils the obligations by <a class="linkrefinto" href="/en/freestudying/where-does-trading-profit-come-from#topic-01" target="_blank" rel="noopener">transferring money, securities</a> or contractually specified payments. Its timing and procedure depend on the product and market. Seeing an executed trade in the terminal does not mean that every later transfer is already complete.</p>
+<p><strong>Settlement</strong> fulfils the obligations by transferring money, securities or contractually specified payments. Its timing and procedure depend on the product and market. Seeing an executed trade in the terminal does not mean that every later transfer is already complete. A share sale illustrates <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/where-does-trading-profit-come-from#topic-01" target="_blank" rel="noopener">who pays the seller</a>.</p>
 <!-- English educational illustration: exchange-settlement-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/exchange-settlement-en.webp.webp" /><img loading="lazy" src="/assets/img/content/exchange-settlement-en.webp" width="1280" height="802" alt="After execution" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;"></picture>
 
@@ -78,37 +79,27 @@
 <p>Before sending an order, compare the time with the present spread and available quantity. After a break or around important news, quotes can change before execution. A familiar session name does not promise a good fill, and greater activity does not make a trade profitable.</p>
 </section>
 <section><h2 id="topic-10">Checking order execution on a demo account</h2>
-<p>In my course section on exchange orders, I distinguish Bid, Ask and Last before connecting the order book with price movement. The practical task is to separate the price of a completed trade from the terms available for another one. Choosing a trade still requires the trading system's conditions; understanding an order does not supply a reason to enter.</p>
+<p>In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/freeeducation#ordertypes" target="_blank" rel="noopener">course section on exchange orders</a>, I distinguish Bid, Ask and Last before connecting the order book with price movement. The practical task is to separate the price of a completed trade from the terms available for another one. Choosing a trade still requires the trading system's conditions; understanding an order does not supply a reason to enter.</p>
 <p>Start by observing without a real order. Choose the instrument and data source, identify Bid, Ask and Last, and compare book updates with the trade tape. Note delayed data or unavailable depth: those conditions limit what you can check about live execution.</p>
 <p>Then use a demo account using virtual money to compare an instruction with its result. Check the requested and filled quantity, status, <a class="linkrefinto" href="/en/freestudying/can-you-make-money-trading-on-your-phone#topic-04" target="_blank" rel="noopener">execution price and fee</a>. Demo execution can be simulated and differ from the live market. The optional video <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=298s" target="_blank" rel="noopener noreferrer">Limit and market orders</a> illustrates the order-book mechanism.</p>
 </section>
 
 <section class="faq-section">
 <h2 id="topic-11">Frequently asked questions</h2>
-<mat-accordion>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                   >
-<mat-expansion-panel-header><mat-panel-title>How does a financial exchange work?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>A financial exchange brings buy and sell orders together under common trading rules. It matches compatible orders by price and the venue’s rules for allocating available quantity. Clearing establishes what the parties owe after a trade executes.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>How is an exchange different from a broker?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>The exchange operates a trading venue and sets its rules. The broker serves the account holder and handles instructions. Check the account terms to establish where and with whom your trade executes.</p></div>
-</mat-expansion-panel>
-<mat-expansion-panel
-                     class="highlight-box owl_link-box"
-                     (opened)="panelOpenState.set(true)"
-                     (closed)="panelOpenState.set(false)"
-                   >
-<mat-expansion-panel-header><mat-panel-title>How is an order book different from a trade tape?</mat-panel-title></mat-expansion-panel-header>
-<div class="highlight-box owl_link-box"><p>The book displays buying and selling instructions; the tape records completed trades. Instructions can be withdrawn, and some quantity is hidden. A displayed book depends on the data available to your platform.</p></div>
-</mat-expansion-panel>
-</mat-accordion>
+<div class="library-faq">
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>How does a financial exchange work?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>A financial exchange brings buy and sell orders together under common trading rules. It matches compatible orders by price and the venue’s rules for allocating available quantity. Clearing establishes what the parties owe after a trade executes.</p></div></div>
+</details>
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>How is an exchange different from a broker?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>The exchange operates a trading venue and sets its rules. The broker serves the account holder and handles instructions. Check the account terms to establish where and with whom your trade executes.</p></div></div>
+</details>
+<details class="highlight-box owl_link-box" name="article-faq">
+<summary><span>How is an order book different from a trade tape?</span></summary>
+<div class="library-faq-answer"><div class="highlight-box owl_link-box"><p>The book displays buying and selling instructions; the tape records completed trades. Instructions can be withdrawn, and some quantity is hidden. A displayed book depends on the data available to your platform.</p></div></div>
+</details>
+</div>
 </section>
 <section>
 <h2 id="topic-12">About the author</h2>
