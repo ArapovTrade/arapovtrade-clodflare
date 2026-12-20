@@ -2,7 +2,7 @@
 
 .hero-section {
     --article-cover-ratio: 1614 / 358;
-    background: url(/assets/img/content/tradingview-record.png) no-repeat bottom right;
+    background: url(/assets/img/content/tradingview-record.webp) no-repeat bottom right;
     background-size: 100% 100%;
     color: white;
     height: 100px;
@@ -374,7 +374,7 @@ width: 86%;
       height: 100%;
       width: 100%;
       img{
-            border-radius: 20px; object-fit: fill; height: 100%; width: 100%;
+            border-radius: 20px; object-fit: cover; height: 100%; width: 100%;
       }
     }
     .our_projects_block{

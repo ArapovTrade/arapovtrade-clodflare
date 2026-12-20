@@ -43,6 +43,25 @@ function prerenderArchive(doc: Document) {
     const host = doc.querySelector<HTMLElement>('[data-tv-archive]');
     const code = host?.getAttribute('data-tv-archive');
     if (host && (code === 'ru' || code === 'uk' || code === 'en')) {
+      // Discover above-the-fold assets before parsing the archive's body.
+      const afterViewport = doc.head.querySelector('meta[name="viewport"]')?.nextSibling ?? null;
+      for (const [as, href] of [
+        ['style', '/assets/tv/archive.css'],
+        ['font', '/assets/fonts/Lato/ArapovUI-Regular.woff2'],
+        ['font', '/assets/fonts/Lato/ArapovUI-SemiBold.woff2'],
+        ['image', '/assets/img/content/tradingview-record.webp'],
+      ]) {
+        const link = doc.createElement('link');
+        link.setAttribute('rel', 'preload');
+        link.setAttribute('as', as);
+        link.setAttribute('href', href);
+        if (as === 'font') {
+          link.setAttribute('type', 'font/woff2');
+          link.setAttribute('crossorigin', 'anonymous');
+        }
+        if (as === 'image') link.setAttribute('fetchpriority', 'high');
+        doc.head.insertBefore(link, afterViewport);
+      }
       const { renderArchive } = await import('./tradingview/render');
       host.innerHTML = await renderArchive(code);
     }

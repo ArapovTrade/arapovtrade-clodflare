@@ -1,7 +1,22 @@
+/* Use the site's compact Lato faces. Arrows and stars fall back to a system
+   font instead of triggering another pair of full font downloads. */
+@font-face {
+  font-family: ArchiveUI;
+  src: url('/assets/fonts/Lato/ArapovUI-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: ArchiveUI;
+  src: url('/assets/fonts/Lato/ArapovUI-SemiBold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
 .tv-book{& *{box-sizing:border-box;letter-spacing:normal}
 
 &{--text:#102f46;--head:#043d61;--blue:#006aa6;--stroke:#d5e4ed;--light:#f3f8fc;--green:#057666;--rail:72px}
-&{margin:0;color:var(--text);font:18px/1.54 Lato,Arial,sans-serif;background:#fff}
+&{margin:0;color:var(--text);font:18px/1.54 ArchiveUI,Arial,sans-serif;background:#fff}
 button,select,input{font:inherit;color:inherit;border:0;background:transparent}input,select,button,summary{cursor:pointer}input[type=search]{cursor:text}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover,summary:hover{color:#004776}button:focus-visible,a:focus-visible,summary:focus-visible,:focus-visible{outline:3px solid #159ad7;outline-offset:3px}
 [hidden],.js{display:none!important}&.ready .js:not([hidden]){display:var(--display,block)!important}img{max-width:100%;display:block;height:auto}
@@ -257,17 +272,17 @@ footer{padding:30px 0 52px;font-size:15px}
 .notes-only .video-still figcaption{margin:13px 0 0}.original-chart{display:block;text-align:center;margin:8px 0;color:#43647d;font-size:14px}.entrygrid>.message:only-child,.pick>span:only-child{grid-column:1/-1}
 
 }
-.tv-location{font:600 15px/1.4 Lato,sans-serif;margin:0 0 15px;display:flex;align-items:center;gap:12px}
+.tv-location{font:600 15px/1.4 ArchiveUI,sans-serif;margin:0 0 15px;display:flex;align-items:center;gap:12px}
 .tv-location a,.tv-location span{color:#006ca7}.tv-location a:hover{text-decoration:underline}
 
 main#start{container-type:inline-size;min-width:0}
-.tv-book{font-family:Lato,Arial,sans-serif;max-width:100%;min-width:0;color:#0c263a}
+.tv-book{font-family:ArchiveUI,Arial,sans-serif;max-width:100%;min-width:0;color:#0c263a}
 .tv-book .library .intro{padding-top:8px}.tv-book :is(h1,h2,h3,h4,button,input,select,summary,p,span,a){font-family:inherit}
 .tv-book .library .intro p{font-size:19px;line-height:1.56}
 .tv-book .from-site{margin:35px 0 14px}
 .tv-book .from-site details{border-top:1px solid #d6e5f3}
 .tv-book .from-site summary{padding:15px 0;font-size:18px;font-weight:700;color:#005e99}
-.tv-book .from-site p{font:400 17px/1.52 Lato,sans-serif;margin:0 0 15px}
+.tv-book .from-site p{font:400 17px/1.52 ArchiveUI,sans-serif;margin:0 0 15px}
 .tv-book .message .concept,.tv-book .idea-note .concept,.tv-book .intro a,.tv-book .source a,.tv-book .intext,.tv-book .related a,.tv-book .from-site a,.tv-book .route a{color:#0061a4;text-decoration:underline;text-underline-offset:3px}
 .tv-book .card[open] .rowtitle{display:none}
 .tv-book .concept:hover{color:#002d49}
@@ -290,13 +305,29 @@ main#start{container-type:inline-size;min-width:0}
 .tv-book .fields select{appearance:auto}
 .tv-book #viewer{position:fixed;margin:auto;padding:0;width:94vw;max-width:94vw}
 .tv-book .sr-only,.tv-book.ready .yearblock h3{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
+/* Reserve space for the search and pagination while the archive initializes.
+   With scripts disabled, retain native navigation and all year headings. */
+@media (scripting: enabled) {
+  .tv-book:not(.ready) :is(.filters, .page-info, .rail button).js:not([hidden]) {
+    display:var(--display,block)!important;
+    visibility:hidden;
+  }
+  .tv-book:not(.ready) .yearblock h3 {
+    position:absolute;
+    width:1px;
+    height:1px;
+    clip-path:inset(50%);
+    overflow:hidden;
+    margin:0;
+  }
+}
 .tv-book .dialogbar{padding:10px}
 @container(max-width:750px){.tv-book .entrygrid{display:block}.tv-book .modes{justify-content:space-between;gap:6px}.tv-book .modes a{font-size:14px}.tv-book .library .intro p{font-size:17px}.tv-book .entry .row{gap:6px}.tv-book .modes span,.tv-book .modes em{display:none}.tv-location{font-size:14px}}
 @container(max-width:365px){.tv-book .modes a{font-size:12px}.tv-book .entry .row{font-size:15px}.tv-book .library .intro p{font-size:16px}}
-.tv-book .entrybody h4 a,.tv-book h2,.tv-book .case h3,.tv-book .words h4{font-family:"Advent Pro",Lato,sans-serif;font-weight:700;letter-spacing:0}
+.tv-book .entrybody h4 a,.tv-book h2,.tv-book .case h3,.tv-book .words h4{font-family:"Advent Pro",ArchiveUI,sans-serif;font-weight:700;letter-spacing:0}
 .tv-book .entrybody h4 a{font-size:27px;line-height:1.19}
 .tv-book .entrybody h4,.tv-book .case h3,.tv-book .words h4{letter-spacing:0}
-.tv-book .modes a em{font-family:Lato,sans-serif;letter-spacing:0}
+.tv-book .modes a em{font-family:ArchiveUI,sans-serif;letter-spacing:0}
 .tv-book .yearblock,.tv-book .card,.tv-book .entry{max-width:100%}
 .tv-book .entrybody h4{padding:0}
 .tv-book .intro p,.tv-book .entrybody p{overflow-wrap:anywhere}
