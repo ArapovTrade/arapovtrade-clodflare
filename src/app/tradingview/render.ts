@@ -11,6 +11,7 @@ export interface Publication {
   cues?: ([number] | [number, number, number])[];
 }
 interface Commentary {
+  translation?: { title: string; description: string; instrument?: string };
   analysis: string; outlook?: string; absent?: boolean;
   notes?: string[]; detail?: string; related?: Record<string, string>;
   extra?: string;
@@ -47,7 +48,13 @@ export async function renderArchive(lang: Locale) {
       throw Error('Incomplete TradingView record ' + id);
     }
     const date = calendar.format(new Date(p.date)).replace(/ (г|р)\.$/, '');
-    const title = escapeHtml(p.title);
+    const translation = lang === 'ru' ? undefined : c.translation;
+    if (lang !== 'ru' && (!translation?.title.trim() || !translation.description.trim())) {
+      throw Error('Missing ' + lang + ' TradingView translation for ' + id);
+    }
+    const title = escapeHtml(translation?.title ?? p.title);
+    const description = escapeHtml(translation?.description ?? p.original);
+    const instrument = escapeHtml(translation?.instrument ?? p.extra);
     const ticker = escapeHtml(p.ticker);
     const symbol = escapeHtml(p.symbol);
     const isLesson = p.kind === 'education';
@@ -86,11 +93,11 @@ export async function renderArchive(lang: Locale) {
     const related = c.related ? `<div class="related"><b>${l.related}</b>${Object.entries(c.related)
       .map(([path, text]) => link(path, escapeHtml(text))).join('')}</div>` : '';
     const detail = c.detail ? `<details class="fold"><summary>${l.details}</summary><p>${prose(c.detail)}</p></details>` : '';
-    return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}" data-pick="${p.pick ? 1 : 0}" data-extra="${escapeHtml(p.extra)}">
-<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle" lang="ru">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
-<div class="entrybody"><h4 id="title-${id}" lang="ru"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
+    return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}" data-pick="${p.pick ? 1 : 0}" data-extra="${instrument}">
+<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle" lang="${lang}">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
+<div class="entrybody"><h4 id="title-${id}" lang="${lang}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
 <div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b>${prose(c.analysis)}</p>${outlook}</div></div>
-${c.extra ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="ru">${escapeHtml(p.original)}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
+${c.extra ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="${lang}">${description}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
   }
   const groups = new Map<string, string[]>();
   for (const [id, p] of Object.entries(publications).sort((a, b) => a[1].date.localeCompare(b[1].date))) {
