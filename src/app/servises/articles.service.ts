@@ -1,4 +1,4 @@
-import { tradingViewRecordImage, tradingViewRecordMetadata as record } from './tradingview-record-metadata';
+import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata as record } from './tradingview-record-metadata';
 import { Injectable } from '@angular/core';
 import { libraryGroups } from './library-groups';
 
@@ -1940,7 +1940,7 @@ export class ArticlesService {
       id: 65,
     },
     {
-      linkUkr: 'tradingview-record',
+      linkUkr: tradingViewRecordSlug,
       titleRus: record.ru.title,
       titleUkr: record.uk.title,
       titleEn: record.en.title,

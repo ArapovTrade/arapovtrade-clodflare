@@ -220,7 +220,7 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
   //     '@graph': [
   //       {
   //         '@type': 'Article',
-  //         url: 'https://arapovtrade.com/uk/freestudying/tradingview-record',
+  //         url: 'https://arapovtrade.com/uk/freestudying/arapov-tradingview-ideas-6-years',
   //         headline:
   //           "242 ідеї, 5 років публічного аналізу та кілька Editor's Pick: повний трек-рекорд Ігоря Арапова на TradingView",
   //         description:
@@ -287,8 +287,8 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
     '@graph': [
       {
         '@type': 'Article',
-        '@id': 'https://arapovtrade.com/uk/freestudying/tradingview-record#article',
-        url: 'https://arapovtrade.com/uk/freestudying/tradingview-record',
+        '@id': 'https://arapovtrade.com/uk/freestudying/arapov-tradingview-ideas-6-years#article',
+        url: 'https://arapovtrade.com/uk/freestudying/arapov-tradingview-ideas-6-years',
         headline: tradingViewRecordMetadata.uk.heading,
         description: tradingViewRecordMetadata.uk.description,
         inLanguage: 'uk',
@@ -298,7 +298,7 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
         image: [`https://arapovtrade.com${tradingViewRecordImage}`],
         mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': 'https://arapovtrade.com/uk/freestudying/tradingview-record',
+          '@id': 'https://arapovtrade.com/uk/freestudying/arapov-tradingview-ideas-6-years',
         },
         author: {
             '@type': 'Person',

@@ -1,3 +1,4 @@
+import { tradingViewRecordSlug } from '../../../servises/tradingview-record-metadata';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
@@ -33,7 +34,12 @@ const routes: Routes = [
           ),
       },
       {
-        path: 'tradingview-record', //107 1
+        path: 'tradingview-record',
+        pathMatch: 'full',
+        redirectTo: tradingViewRecordSlug,
+      },
+      {
+        path: tradingViewRecordSlug, //107 1
         loadChildren: () =>
           import('../ru-blog/onehundred-seven-ru-blog/onehundred-seven-ru-blog.module').then(
             (m) => m.OnehundredSevenRuBlogModule,

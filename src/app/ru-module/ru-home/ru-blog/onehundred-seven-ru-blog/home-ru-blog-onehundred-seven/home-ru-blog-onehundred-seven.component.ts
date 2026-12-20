@@ -220,7 +220,7 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          url: 'https://arapovtrade.com/ru/freestudying/tradingview-record',
+          url: 'https://arapovtrade.com/ru/freestudying/arapov-tradingview-ideas-6-years',
           headline: tradingViewRecordMetadata.ru.heading,
           description: tradingViewRecordMetadata.ru.description,
           inLanguage: 'ru',
@@ -230,7 +230,7 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
           image: [`https://arapovtrade.com${tradingViewRecordImage}`],
           mainEntityOfPage: {
           '@type': 'WebPage',
-          '@id': 'https://arapovtrade.com/ru/freestudying/tradingview-record',
+          '@id': 'https://arapovtrade.com/ru/freestudying/arapov-tradingview-ideas-6-years',
         },
         author: {
             '@type': 'Person',

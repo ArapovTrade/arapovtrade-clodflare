@@ -1,8 +1,13 @@
-// Two incomplete addresses reported by Search Console. Match only the known aliases.
+// Match only known aliases, including the former TradingView archive URLs.
 const aliases = new Map([
   ['/main', '/'],
   ['/ru/freestudying/platforms-', '/ru/freestudying/platforms-broker'],
 ]);
+for (const locale of ['ru', 'en', 'uk', '']) {
+  const prefix = locale ? '/' + locale : '';
+  aliases.set(prefix + '/freestudying/tradingview-record',
+    (prefix || '/uk') + '/freestudying/arapov-tradingview-ideas-6-years');
+}
 
 const legacyPath = /^\/(?:freestudying(?:\/[a-z0-9-]+)?|books(?:\/[a-z0-9-]+)?|studying|disclaimer|privacy-policy)\/?$/;
 

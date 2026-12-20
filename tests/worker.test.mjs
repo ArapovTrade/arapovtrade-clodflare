@@ -78,3 +78,24 @@ test('old bookmarks keep tracking parameters and land on their exact replacement
   }
   assert.equal((await visit('/ru/freestudying/platforms-other')).status, 404);
 });
+
+test('old TradingView links redirect once to the same language and preserve the query', async () => {
+  const slug = 'arapov-tradingview-ideas-6-years';
+  const query = '?ref=author&label=a%20b';
+  for (const prefix of ['/ru', '/en', '/uk', '']) {
+    const old = prefix + '/freestudying/tradingview-record';
+    const target = (prefix || '/uk') + '/freestudying/' + slug;
+    assert(!paths.has(old));
+    assert(paths.has(target));
+    for (const method of ['GET', 'HEAD']) {
+      for (const suffix of ['', '/']) {
+        const res = await visit(old + suffix + query, method);
+        assert.equal(res.status, 301);
+        assert.equal(res.headers.get('location'), site + target + query);
+        assert.equal((await visit(target + query, method)).status, 200);
+      }
+    }
+    assert.equal((await visit(old + '-other')).status, 404);
+    assert.equal((await visit(old, 'POST')).status, 404);
+  }
+});

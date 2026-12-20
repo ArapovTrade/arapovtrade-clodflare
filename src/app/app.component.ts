@@ -1,4 +1,4 @@
-import { tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
+import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
 import { bookMetadata } from './servises/book-metadata';
@@ -208,7 +208,7 @@ export class AppComponent implements OnInit, OnDestroy {
         const article = this.artickle.getArticleByLink(link) || null;
         const book = bookMetadata[urlPath];
         const pageMetadata = book ?? legalMetadata[urlPath];
-        const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === 'tradingview-record';
+        const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === tradingViewRecordSlug;
         const langCode = urlPath.startsWith('uk')
           ? 'uk'
           : urlPath == ''
@@ -521,21 +521,21 @@ export class AppComponent implements OnInit, OnDestroy {
         studying: 'Навчання трейдингу', books: 'Усі книги', disclaimer: 'Відмова від відповідальності',
         'privacy-policy': 'Політика конфіденційності', about: 'Про платформу',
         'osnovy-treydinga': 'Основи трейдингу', 'osnovy-treydinga-tom-two': 'Основи трейдингу. Практика',
-        'psihologiya-treydinga': 'Психологія трейдингу', 'tradingview-record': 'Архів аналізу на TradingView',
+        'psihologiya-treydinga': 'Психологія трейдингу', [tradingViewRecordSlug]: 'Архів аналізу на TradingView',
       },
       ru: {
         main: 'Главная', author: 'Автор курса', freestudying: 'Библиотека по трейдингу',
         studying: 'Обучение трейдингу', books: 'Все книги', disclaimer: 'Отказ от ответственности',
         'privacy-policy': 'Политика конфиденциальности', about: 'О платформе',
         'osnovy-treydinga': 'Основы трейдинга', 'osnovy-treydinga-tom-two': 'Основы трейдинга. Практика',
-        'psihologiya-treydinga': 'Психология трейдинга', 'tradingview-record': 'Архив анализа на TradingView',
+        'psihologiya-treydinga': 'Психология трейдинга', [tradingViewRecordSlug]: 'Архив анализа на TradingView',
       },
       en: {
         main: 'Home', author: 'Course author', freestudying: 'Trading education library',
         studying: 'Trading courses', books: 'Trading books', disclaimer: 'Disclaimer',
         'privacy-policy': 'Privacy policy', about: 'About ArapovTrade',
         'osnovy-treydinga': 'Trading Fundamentals', 'osnovy-treydinga-tom-two': 'Trading Fundamentals, Volume 2',
-        'psihologiya-treydinga': 'Trading Psychology', 'tradingview-record': 'TradingView analysis archive',
+        'psihologiya-treydinga': 'Trading Psychology', [tradingViewRecordSlug]: 'TradingView analysis archive',
       },
     };
     const names = labels[lang];
