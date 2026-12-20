@@ -25,9 +25,18 @@ function activate(step,scroll){
 }
 for(const c of cases){
  const s=$$('.step',c);
- const idx=()=>s.findIndex(el=>!el.hidden);
- $('.back',c).onclick=()=>{if(idx()>0)visit(s[idx()-1].id)};
- $('.more',c).onclick=()=>{visit(idx()===s.length-1?'list-'+c.dataset.year:s[idx()+1].id)};
+ function move(delta){
+  const step=s[s.findIndex(el=>!el.hidden)+delta];
+  if(step){
+   visit(step.id);
+   $('.dates a[aria-current]',c).focus();
+  }else if(delta>0){
+   visit('list-'+c.dataset.year);
+   focusFirstResult();
+  }
+ }
+ $('.back',c).onclick=()=>move(-1);
+ $('.more',c).onclick=()=>move(1);
  for (const p of $$('.pointers',c))p.hidden=false;
  for(const btn of $$('.pointers button',c)){
   btn.onclick=()=>{
@@ -200,10 +209,15 @@ for(const a of $$('[data-go]'))a.onclick=ev=>{
  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
  ev.preventDefault();yr=a.dataset.go;filter(false);
 };
+function focusFirstResult(){
+ // The page buttons are replaced during draw(). Start at the new rows.
+ $('.entry:not([hidden]) .row',archive)?.focus();
+}
 function turn(n){
  if(n<1||n>pageCount||page===n)return;
  page=n;
  visit(hashForList(),{panel:!panel.hidden});
+ focusFirstResult();
 }
 previous.onclick=()=>turn(page-1);
 next.onclick=()=>turn(page+1);

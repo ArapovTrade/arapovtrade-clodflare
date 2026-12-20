@@ -44,19 +44,17 @@
 <p>Попробуйте изменить сумму, которую нужно снимать каждый месяц. Сначала выберите 500 долларов, а затем 400. Посмотрите, как изменится остаток на втором счёте, где убыток пришёлся на январь.</p>
 <div class="experiment">
   <strong id="exercise-question">Сколько снимать в конце каждого месяца?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 0" (click)="example.withdrawal.set(0)">0 $</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 400" (click)="example.withdrawal.set(400)">400 $</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 500" (click)="example.withdrawal.set(500)">500 $</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 600" (click)="example.withdrawal.set(600)">600 $</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    <strong>@if (example.withdrawal() === 0) { Деньги со счетов не снимали. } @else { За полгода сняли с каждого счёта по {{ example.money(example.withdrawal() * 6) }}. }</strong><br>
-    На первом осталось {{ example.money(example.first()) }}, на втором {{ example.money(example.second()) }}.
-    @if (example.withdrawal() === 0) { Без снятий порядок месяцев не повлиял на итог. }
-    @else if (example.second() < 30000) { На втором счёте до начальных 30 000 $ не хватает {{ example.money(example.difference()) }}. }
-    @else { На втором счёте сверх начальных 30 000 $ осталось {{ example.money(example.difference()) }}. }
-  </output>
+  <app-exercise-options [options]="example.options" [selected]="example.withdrawal">
+    <ng-template let-withdrawal>
+      @if (example.result(withdrawal); as result) {
+        <strong>@if (withdrawal === 0) { Деньги со счетов не снимали. } @else { За полгода сняли с каждого счёта по {{ example.money(withdrawal * 6) }}. }</strong><br>
+        На первом осталось {{ example.money(result.first) }}, на втором {{ example.money(result.second) }}.
+        @if (withdrawal === 0) { Без снятий порядок месяцев не повлиял на итог. }
+        @else if (result.second < 30000) { На втором счёте до начальных 30 000 $ не хватает {{ example.money(result.difference) }}. }
+        @else { На втором счёте сверх начальных 30 000 $ осталось {{ example.money(result.difference) }}. }
+      }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>Если снимать по 400 долларов, к концу июня на втором счёте останется 30 473 доллара вместо 29 823. За полгода вы сняли на 600 долларов меньше, а на счёте осталось примерно на 650 долларов больше. Откуда взялись ещё 50 долларов?</p>
 <p>Каждый месяц вы оставляли на счёте дополнительные 100 долларов. К апрелю, когда началась прибыльная серия, на счёте уже было на 300 долларов больше. Только за апрель эти деньги принесли ещё 12 долларов. Так даже небольшая подработка, которая покрывает часть расходов, меняет сумму, с которой вы продолжаете торговать.</p>

@@ -1,11 +1,12 @@
-import { computed, signal } from '@angular/core';
+import { signal } from '@angular/core';
 
 /** A $30 entry, a $29.50 stop and a $32 target. Amounts are in cents. */
 export class AccountExample {
   readonly balances = [10000, 10300, 12500, 12250, 25000, 50000];
   readonly balance = signal(12500);
-  readonly result = computed(() => {
-    const cash = this.balance();
+  readonly options = this.balances.map(value => ({ value, label: this.money(value) }));
+
+  result(cash: number) {
     const budget = Math.floor(cash * 2 / 100);
     const feePerOrder = 50;
     const fees = feePerOrder * 2;
@@ -23,7 +24,7 @@ export class AccountExample {
       profit: this.money(shares * (target - entry) - fees),
       loss: this.money(shares * (entry - stop) + fees),
     };
-  });
+  }
 
   constructor(private readonly lang: 'ru' | 'uk' | 'en') {}
 

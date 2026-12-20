@@ -524,7 +524,7 @@
             type="checkbox"
             [checked]="grr.includes(group)"
             [value]="group"
-            (change)="onGroupChange($event); closeGroupsMenu(groupToggle)"
+            (change)="onGroupChange($event); groupsMenuOpen = false; catalogResults.focus({ preventScroll: true })"
             [class.checked-class]="checkedGroup.includes(group)"
           />
           <div class="group-name-with-count">

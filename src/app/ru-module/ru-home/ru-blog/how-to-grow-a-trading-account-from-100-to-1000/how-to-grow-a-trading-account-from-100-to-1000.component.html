@@ -33,23 +33,19 @@
 <p>А если первая же сделка с тремя акциями закроется по стопу? На счёте останется 122 доллара 50 центов. Выберите эту сумму и проверьте, сколько акций мы сможем купить в следующий раз.</p>
 <div class="experiment" id="position-demo">
   <strong id="position-title">Сколько денег на учебном счёте?</strong>
-  <div class="options" role="group" aria-labelledby="position-title">
-    @for (amount of example.balances; track amount) {
-      <button type="button" [attr.aria-pressed]="example.balance() === amount"
-              (click)="example.balance.set(amount)">{{ example.money(amount) }}</button>
-    }
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    @if (example.result(); as result) {
-    2% от суммы на счёте составляют {{ result.budget }}. Из них 1 $ уйдёт на комиссии. На падение цены остаётся {{ result.afterFees }}.
-    @if (result.byRisk > result.shares) {
-      По правилу 2% можно купить {{ result.byRisk }} акций, но своих денег хватит только на <strong>{{ result.shares }} акций</strong>.
-    } @else {
-      При потере 0,50 $ на акцию можно купить <strong>{{ result.shares }} {{ result.shares < 5 ? 'акции' : 'акций' }}</strong>.
-    }
-    При продаже по 32 $ заработаем {{ result.profit }}, а при продаже по 29,50 $ потеряем {{ result.loss }}.
-    }
-  </output>
+  <app-exercise-options [options]="example.options" [selected]="example.balance" labelledBy="position-title">
+    <ng-template let-amount>
+      @if (example.result(amount); as result) {
+      2% от суммы на счёте составляют {{ result.budget }}. Из них 1 $ уйдёт на комиссии. На падение цены остаётся {{ result.afterFees }}.
+      @if (result.byRisk > result.shares) {
+        По правилу 2% можно купить {{ result.byRisk }} акций, но своих денег хватит только на <strong>{{ result.shares }} акций</strong>.
+      } @else {
+        При потере 0,50 $ на акцию можно купить <strong>{{ result.shares }} {{ result.shares < 5 ? 'акции' : 'акций' }}</strong>.
+      }
+      При продаже по 32 $ заработаем {{ result.profit }}, а при продаже по 29,50 $ потеряем {{ result.loss }}.
+      }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>После убытка мы снова покупаем только две акции. <a class="linkrefinto" href="/ru/freestudying/what-to-do-if-you-blow-your-trading-account#topic-02" target="_blank" rel="noopener">Не спешите пополнять счёт</a> только ради того, чтобы снова купить три акции. А если со временем депозит вырастет до 250 долларов? Выберите эту сумму и посмотрите, как изменится результат сделки. На том же росте цены с 30 до 32 долларов мы сможем заработать уже 15 долларов вместо трёх.</p>
 <p>При депозите в 500 долларов появляется ещё одно ограничение. По нашему правилу мы могли бы взять 18 акций, но на покупку понадобилось бы 540 долларов плюс комиссия. На свои деньги мы купим максимум 16 акций. Поэтому при <a href="/ru/freestudying/risk-management#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>расчёте размера позиции</strong></a> мы проверяем и возможный убыток, и стоимость покупки.</p>

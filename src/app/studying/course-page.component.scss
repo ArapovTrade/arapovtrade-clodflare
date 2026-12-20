@@ -221,12 +221,12 @@
 
 .plan { font: 400 17px/1.47 Lato, sans-serif; margin: 0; color: #334f65; }
 
-.answer-buttons {
+.answers-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 
-  button {
+  > button, > label {
     min-height: 47px;
     padding: 9px 7px;
     background: #f1f9fe;
@@ -236,7 +236,12 @@
     border-radius: 10px;
 
     &:hover { background: #dff2fe; border-color: #128acb; }
-    &[aria-pressed='true'] { background: #006da7; border-color: #006da7; color: white; }
+  }
+
+  > [aria-pressed='true'], input:checked + label {
+    background: #006da7;
+    border-color: #006da7;
+    color: white;
   }
 }
 
@@ -246,12 +251,65 @@
   margin: 12px 0 0;
 }
 
-.revealed #result {
+figcaption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+
+  span:last-child { display: none; }
+}
+
+.work-demo.revealed, .work-demo:has(input:checked) {
+  --course-preview: none;
+  --course-close: inline;
+  figcaption span:first-child { display: none; }
+  figcaption span:last-child { display: inline; }
+}
+
+.native-answers { display: none; }
+
+:host(:not(.exercise-ready)) {
+  .native-answers + .answer-buttons,
+  .work-demo:has(input:checked) > .feedback {
+    display: none;
+  }
+
+  .native-answers {
+    display: grid;
+    row-gap: 0;
+
+    input {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+
+    label {
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    input:focus-visible + label { outline: 3px solid #077baf; outline-offset: 4px; }
+    .feedback, .follow-up { grid-column: 1 / -1; }
+    p, .follow-up { display: none; }
+    #enter-early:checked ~ .feedback #early-result,
+    #wait-close:checked ~ .feedback #wait-result { display: block; }
+    input:checked ~ .follow-up { display: flex; }
+    button { text-decoration: underline; }
+  }
+}
+
+.revealed #result, .native-answers p {
   border-left: 3px solid #17aba9;
   padding-left: 12px;
   color: #0c3049;
   font-size: 16px;
-  margin-top: 16px;
+  margin: 16px 0 0;
+  line-height: 1.45;
+  font-family: Lato, sans-serif;
 }
 
 .follow-up {
@@ -505,8 +563,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   #practice h2 { font-size: clamp(23px, 6.4vw, 28px); }
   #practice h2 span { display: block; }
   #practice figure { margin: 16px 0; }
-  .answer-buttons { gap: 8px; grid-template-columns: .91fr 1.09fr; }
-  .answer-buttons button { font-size: 15px; padding: 8px 3px; }
+  .answers-grid { column-gap: 8px; grid-template-columns: .91fr 1.09fr; }
+  .answers-grid > button, .answers-grid label { font-size: 15px; padding: 8px 3px; }
   #result { font-size: 14px; }
   .units summary { font-size: 16px; }
   .units details p { font-size: 15px; padding-right: 0; }
@@ -521,6 +579,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   :host([lang='ru']) .course-formats > span { padding-inline: 2px; }
   .course-formats > span { padding-inline: 5px; }
   .course-formats b, .course-formats small { font-size: 12px; }
-  .answer-buttons button { font-size: 14px; }
+  .answers-grid > button, .answers-grid label { font-size: 14px; }
   .work-demo, .syllabus { padding-inline: 14px; }
 }

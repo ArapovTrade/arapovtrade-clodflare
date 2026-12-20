@@ -15,10 +15,9 @@
 .bull rect { fill: url(#course-bull) #10a06a; }
 .bear rect { fill: url(#course-bear) #eb4d57; }
 
-.post,
-.revealed .pre {
-  display: none;
-}
+.pre { display: var(--course-preview, inline); }
+.post { display: var(--course-close, none); }
+.revealed .pre { display: none; }
 
 .revealed .post {
   display: inline;

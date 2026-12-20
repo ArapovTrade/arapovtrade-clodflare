@@ -33,23 +33,19 @@
 <p>What if our first three-share trade ends with a sale at the stop price? Our balance falls to $122.50. Select that amount below and check how many shares we can buy next time.</p>
 <div class="experiment" id="position-demo">
   <strong id="position-title">How much is in the demo account?</strong>
-  <div class="options" role="group" aria-labelledby="position-title">
-    @for (amount of example.balances; track amount) {
-      <button type="button" [attr.aria-pressed]="example.balance() === amount"
-              (click)="example.balance.set(amount)">{{ example.money(amount) }}</button>
-    }
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    @if (example.result(); as result) {
-    Two percent of your balance is {{ result.budget }}. After commissions, that leaves {{ result.afterFees }} for a drop in price.
-    @if (result.byRisk > result.shares) {
-      The 2% rule allows {{ result.byRisk }} shares, but you can only afford <strong>{{ result.shares }} shares</strong> without borrowing.
-    } @else {
-      At $0.50 of risk per share, you can buy <strong>{{ result.shares }} shares</strong>.
-    }
-    Selling at $32 gives you a profit of {{ result.profit }}. Selling at $29.50 gives you a loss of {{ result.loss }}.
-    }
-  </output>
+  <app-exercise-options [options]="example.options" [selected]="example.balance" labelledBy="position-title">
+    <ng-template let-amount>
+      @if (example.result(amount); as result) {
+      Two percent of your balance is {{ result.budget }}. After commissions, that leaves {{ result.afterFees }} for a drop in price.
+      @if (result.byRisk > result.shares) {
+        The 2% rule allows {{ result.byRisk }} shares, but you can only afford <strong>{{ result.shares }} shares</strong> without borrowing.
+      } @else {
+        At $0.50 of risk per share, you can buy <strong>{{ result.shares }} shares</strong>.
+      }
+      Selling at $32 gives you a profit of {{ result.profit }}. Selling at $29.50 gives you a loss of {{ result.loss }}.
+      }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>After that loss, we’re back to buying two shares. <a class="linkrefinto" href="/en/freestudying/what-to-do-if-you-blow-your-trading-account#topic-02" target="_blank" rel="noopener">Think twice before depositing more money</a> just to buy three shares again. What if the balance eventually reaches $250? Select that amount to see how the result changes. The same move from $30 to $32 could now earn us $15 instead of $3.</p>
 <p>At $500, we run into another limit. Our risk calculation allows for 18 shares, but buying them would cost $540 plus commission. With our own cash, we can buy at most 16 shares. That’s why we check both the potential loss and the purchase cost when we <a href="/en/freestudying/risk-management#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>calculate position size</strong></a>.</p>

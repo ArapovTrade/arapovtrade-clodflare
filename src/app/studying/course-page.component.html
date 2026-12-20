@@ -65,10 +65,27 @@
       <div class="tagline">{{ copy.exerciseLabel }}</div>
       <h2 id="example-heading">{{ copy.question }} <span>{{ copy.questionAccent }}</span></h2>
       <p class="plan">{{ copy.plan }}</p>
-      <figure [attr.aria-label]="choice ? copy.chartAfter : copy.chartBefore">
+      <figure aria-labelledby="exercise-description">
         <app-candle-chart [level]="copy.level" [revealed]="choice !== null" />
+        <figcaption id="exercise-description">
+          <span>{{ copy.chartBefore }}</span>
+          <span>{{ copy.chartAfter }}</span>
+        </figcaption>
       </figure>
-      <div class="answer-buttons" role="group" [attr.aria-label]="copy.choiceLabel">
+      <form class="answers-grid native-answers" [attr.aria-label]="copy.choiceLabel" autocomplete="off">
+        <input type="radio" name="decision" id="enter-early" />
+        <label for="enter-early">{{ copy.early }}</label>
+        <input type="radio" name="decision" id="wait-close" />
+        <label for="wait-close">{{ copy.wait }}</label>
+        <div aria-live="polite" aria-atomic="true" class="feedback">
+          <p id="early-result">{{ copy.earlyResult }}</p>
+          <p id="wait-result">{{ copy.waitResult }}</p>
+        </div>
+        <div class="follow-up">
+          <button type="reset">{{ copy.reset }}</button>
+        </div>
+      </form>
+      <div class="answers-grid answer-buttons" role="group" [attr.aria-label]="copy.choiceLabel">
         <button #early type="button" data-choice="early" [attr.aria-pressed]="choice === 'early'"
                 (click)="choice = 'early'">{{ copy.early }}</button>
         <button type="button" data-choice="wait" [attr.aria-pressed]="choice === 'wait'"

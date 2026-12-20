@@ -25,17 +25,13 @@
 <p>Вернёмся к моменту, когда акция стоила 19 долларов. Вы ещё не знаете, куда пойдёт цена. Зато уже знаете, по какой цене собираетесь продать акции, если падение продолжится. Попробуйте изменить размер второй покупки и сравните результат.</p>
 <div class="experiment">
   <strong id="exercise-question">Сколько акций докупим по 19 $?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="added() === 0" (click)="added.set(0)">Ни одной</button>
-    <button type="button" [attr.aria-pressed]="added() === 5" (click)="added.set(5)">5 акций</button>
-    <button type="button" [attr.aria-pressed]="added() === 10" (click)="added.set(10)">10 акций</button>
-    <button type="button" [attr.aria-pressed]="added() === 20" (click)="added.set(20)">20 акций</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    При продаже по 18 $ убыток за сделку составит {{ loss() }} $. На счёте останется {{ balance() }} $.
-    @if (added() === 0) { За неделю вы вернётесь к исходным 500 $. }
-    @else { Итог недели с учётом первых пяти сделок составит −{{ added() }} $. }
-  </output>
+  <app-exercise-options [options]="options" [selected]="added">
+    <ng-template let-amount>
+      При продаже по 18 $ убыток за сделку составит {{ loss(amount) }} $. На счёте останется {{ 520 - loss(amount) }} $.
+      @if (amount === 0) { За неделю вы вернётесь к исходным 500 $. }
+      @else { Итог недели с учётом первых пяти сделок составит −{{ amount }} $. }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>Первые десять акций уже давали весь запланированный убыток в 20 долларов при продаже по 18. Каждая новая акция по 19 добавляла к нему ещё доллар. Если вы хотите покупать в несколько приёмов, заранее посчитайте, <a target="_blank" rel="noopener" href="/ru/freestudying/risk-management#topic-02" class="linkrefinto"><strong>сколько акций можно купить</strong></a> за все эти приёмы вместе.</p>
 </section>

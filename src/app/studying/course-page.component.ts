@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
@@ -46,6 +47,22 @@ export class CoursePageComponent {
   constructor() {
     const host: HTMLElement = inject(ElementRef).nativeElement;
     const destroy = inject(DestroyRef);
+    const changes = inject(ChangeDetectorRef);
+
+    // Keep the native exercise available until the live controls work, even if a bundle fails.
+    afterNextRender(() => {
+      const picked = host.querySelector<HTMLInputElement>('.native-answers input:checked');
+      const restoreFocus = picked === document.activeElement;
+      host.classList.add('exercise-ready');
+      if (picked) {
+        this.choice = picked.id === 'enter-early' ? 'early' : 'wait';
+        changes.markForCheck();
+        if (restoreFocus) {
+          host.querySelector<HTMLButtonElement>(`[data-choice="${this.choice}"]`)?.focus({ preventScroll: true });
+        }
+        picked.checked = false;
+      }
+    });
     const zone = inject(NgZone);
 
     // Prevent the floating site buttons from covering the quiz or lesson controls.

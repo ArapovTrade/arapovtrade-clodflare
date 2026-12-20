@@ -25,17 +25,13 @@
 <p>Повернімося до моменту, коли акція коштувала 19 доларів. Ви ще не знаєте, куди рушить ціна. Зате вже вирішили, за якою ціною продасте акції, якщо вони й далі дешевшатимуть. Спробуйте змінити кількість акцій, які ви докупите, і порівняйте результати.</p>
 <div class="experiment">
   <strong id="exercise-question">Скільки акцій докупимо по 19 $?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="added() === 0" (click)="added.set(0)">Жодної</button>
-    <button type="button" [attr.aria-pressed]="added() === 5" (click)="added.set(5)">5 акцій</button>
-    <button type="button" [attr.aria-pressed]="added() === 10" (click)="added.set(10)">10 акцій</button>
-    <button type="button" [attr.aria-pressed]="added() === 20" (click)="added.set(20)">20 акцій</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    Якщо продати акції по 18 $, збиток від угоди становитиме {{ loss() }} $. На рахунку залишиться {{ balance() }} $.
-    @if (added() === 0) { Ви закінчите тиждень із початковими 500 $. }
-    @else { З урахуванням перших п’яти угод за тиждень ви втратите {{ added() }} $. }
-  </output>
+  <app-exercise-options [options]="options" [selected]="added">
+    <ng-template let-amount>
+      Якщо продати акції по 18 $, збиток від угоди становитиме {{ loss(amount) }} $. На рахунку залишиться {{ 520 - loss(amount) }} $.
+      @if (amount === 0) { Ви закінчите тиждень із початковими 500 $. }
+      @else { З урахуванням перших п’яти угод за тиждень ви втратите {{ amount }} $. }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>Ви були готові втратити 20 доларів. Саме стільки ви втратили б, якби продали по 18 доларів лише перші десять акцій. Кожна додаткова акція по 19 доларів збільшувала цей збиток ще на долар. Якщо плануєте купувати акції частинами, заздалегідь порахуйте, <a href="/uk/freestudying/risk-management#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>скільки акцій можна купити</strong></a> загалом.</p>
 </section>

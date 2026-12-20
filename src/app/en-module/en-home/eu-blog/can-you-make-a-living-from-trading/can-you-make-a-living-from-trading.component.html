@@ -44,19 +44,17 @@
 <p>Try changing the amount you take out each month. Start with $500, then select $400. Watch what happens to the balance in the second account, the one that lost money in January.</p>
 <div class="experiment">
   <strong id="exercise-question">How much will you withdraw at the end of each month?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 0" (click)="example.withdrawal.set(0)">$0</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 400" (click)="example.withdrawal.set(400)">$400</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 500" (click)="example.withdrawal.set(500)">$500</button>
-    <button type="button" [attr.aria-pressed]="example.withdrawal() === 600" (click)="example.withdrawal.set(600)">$600</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    <strong>@if (example.withdrawal() === 0) { No withdrawals. } @else { Over six months you withdrew {{ example.money(example.withdrawal() * 6) }} from each account. }</strong><br>
-    Account 1 has {{ example.money(example.first()) }} left. Account 2 has {{ example.money(example.second()) }}.
-    @if (example.withdrawal() === 0) { Without withdrawals, the order of returns made no difference. }
-    @else if (example.second() < 30000) { Account 2 is {{ example.money(example.difference()) }} below its starting balance of $30,000. }
-    @else { Account 2 is {{ example.money(example.difference()) }} above its starting balance of $30,000. }
-  </output>
+  <app-exercise-options [options]="example.options" [selected]="example.withdrawal">
+    <ng-template let-withdrawal>
+      @if (example.result(withdrawal); as result) {
+        <strong>@if (withdrawal === 0) { No withdrawals. } @else { Over six months you withdrew {{ example.money(withdrawal * 6) }} from each account. }</strong><br>
+        Account 1 has {{ example.money(result.first) }} left. Account 2 has {{ example.money(result.second) }}.
+        @if (withdrawal === 0) { Without withdrawals, the order of returns made no difference. }
+        @else if (result.second < 30000) { Account 2 is {{ example.money(result.difference) }} below its starting balance of $30,000. }
+        @else { Account 2 is {{ example.money(result.difference) }} above its starting balance of $30,000. }
+      }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>Taking out $400 a month leaves you with $30,473 in the second account at the end of June, up from $29,823. You took out $600 less over six months, yet the account ended up with about $650 more. Where did the extra $50 come from?</p>
 <p>Each month, you left an extra $100 in the account. By April, when the account started making money, you had an extra $300 to trade with. That money earned you another $12 in April alone. Even a small amount of income from a side job can help pay the bills and leave you with more money to trade.</p>

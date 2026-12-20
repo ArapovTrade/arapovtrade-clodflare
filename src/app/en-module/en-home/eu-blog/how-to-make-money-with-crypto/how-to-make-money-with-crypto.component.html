@@ -31,18 +31,15 @@
 <p>Looking at the whole chart, it’s easy to pick February as the time to sell. But back in February, you had no way of knowing what the price would be in March. Imagine you’ve just sold your 10 coins and have $119 in cash. What’s the most you can pay per coin and still buy all 10 back?</p>
 <div class="experiment">
   <strong id="exercise-question">How much would you pay per coin to buy all 10 back?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="example.price() === 1000" (click)="example.price.set(1000)">$10</button>
-    <button type="button" [attr.aria-pressed]="example.price() === 1180" (click)="example.price.set(1180)">$11.80</button>
-    <button type="button" [attr.aria-pressed]="example.price() === 1190" (click)="example.price.set(1190)">$11.90</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    @switch (example.price()) {
-      @case (1000) { <strong>10 × $10 + $1 = $101.</strong> You get all 10 coins back and have $18 left. }
-      @case (1180) { <strong>10 × $11.80 + $1 = $119.</strong> You spend all $119 to get your 10 coins back. The two fees use up the entire price difference. }
-      @case (1190) { <strong>10 × $11.90 + $1 = $120.</strong> You’re $1 short once you include the fee. The price fell, but the sale proceeds won’t buy all 10 coins back. }
-    }
-  </output>
+  <app-exercise-options [options]="example.options" [selected]="example.price">
+    <ng-template let-price>
+      @switch (price) {
+        @case (1000) { <strong>10 × $10 + $1 = $101.</strong> You get all 10 coins back and have $18 left. }
+        @case (1180) { <strong>10 × $11.80 + $1 = $119.</strong> You spend all $119 to get your 10 coins back. The two fees use up the entire price difference. }
+        @case (1190) { <strong>10 × $11.90 + $1 = $120.</strong> You’re $1 short once you include the fee. The price fell, but the sale proceeds won’t buy all 10 coins back. }
+      }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>Set aside $1 for the purchase fee. That leaves $118 for 10 coins, or $11.80 each. At that price, you can buy all 10 back, but you’ll have no cash left. If the price falls only to $11.90, buying 10 coins will cost $120 including the fee. You’ll be $1 short.</p>
 <p>The price fell just as you expected, but the drop didn’t cover both fees. So before you sell, work out how much cash you’ll receive after the sale fee. Subtract the fee for the next purchase and divide what’s left by the number of coins you sold. In our example, you need a price below $11.80 to get all 10 coins back and have cash left over. If the price keeps rising, you may never get the chance to buy back at a lower price.</p>

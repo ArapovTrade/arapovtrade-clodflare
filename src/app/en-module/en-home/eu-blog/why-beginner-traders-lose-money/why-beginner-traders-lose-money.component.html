@@ -25,17 +25,13 @@
 <p>Go back to the moment when the stock was trading at $19. You don’t yet know which way the price will move. You do know the price at which you plan to sell if the stock keeps falling. Try changing the number of shares you buy the second time and compare the results.</p>
 <div class="experiment">
   <strong id="exercise-question">How many more shares will you buy at $19?</strong>
-  <div class="options" role="group" aria-labelledby="exercise-question">
-    <button type="button" [attr.aria-pressed]="added() === 0" (click)="added.set(0)">None</button>
-    <button type="button" [attr.aria-pressed]="added() === 5" (click)="added.set(5)">5 shares</button>
-    <button type="button" [attr.aria-pressed]="added() === 10" (click)="added.set(10)">10 shares</button>
-    <button type="button" [attr.aria-pressed]="added() === 20" (click)="added.set(20)">20 shares</button>
-  </div>
-  <output aria-live="polite" aria-atomic="true">
-    Selling at $18 means a loss of ${{ loss() }} on this trade. You’ll have ${{ balance() }} left.
-    @if (added() === 0) { You’ll end the week with the same $500 you started with. }
-    @else { After the gains on your first five trades, you’ll be down ${{ added() }} for the week. }
-  </output>
+  <app-exercise-options [options]="options" [selected]="added">
+    <ng-template let-amount>
+      Selling at $18 means a loss of ${{ loss(amount) }} on this trade. You’ll have ${{ 520 - loss(amount) }} left.
+      @if (amount === 0) { You’ll end the week with the same $500 you started with. }
+      @else { After the gains on your first five trades, you’ll be down ${{ amount }} for the week. }
+    </ng-template>
+  </app-exercise-options>
 </div>
 <p>You were willing to lose $20. Selling just the first ten shares at $18 would have cost you that much. Each additional share bought at $19 adds another dollar to that loss. If you plan to buy in stages, work out <a href="/en/freestudying/risk-management#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>how many shares you can buy</strong></a> in total before you place the first order.</p>
 </section>
