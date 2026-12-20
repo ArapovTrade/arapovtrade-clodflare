@@ -1,3 +1,4 @@
+import { frameInstruments } from './frame-instruments';
 import { publications } from './publications';
 
 export type Locale = 'ru' | 'uk' | 'en';
@@ -64,11 +65,12 @@ export async function renderArchive(lang: Locale) {
     const outcome = p.kind === 'market' ? l.outlook : l.conclusion;
     const outlook = !c.outlook ? '' : c.absent ? `<p class="absent">${prose(c.outlook)}</p>` :
       `<p class="expect"><b>${outcome}</b>${prose(c.outlook)}</p>`;
-    function picture([w, h]: number[], at?: number) {
+    const instruments = frameInstruments[id];
+    function picture([w, h]: number[], at?: number, frameTicker = ticker) {
       const image = at === undefined ? `images/${id}.webp` : `moments/${id}-${at}.webp`;
-      const label = at === undefined ? l.zoom : l.zoomFrame + ' ' + time(at);
+      const label = at === undefined ? l.zoom : l.zoomFrame + ' ' + time(at) + ' · ' + frameTicker;
       const alt = at === undefined ? `${l.name} · TradingView · ${title} · ${date}` :
-        `${l.frame} ${time(at)} · ${ticker} · ${p.date.slice(0, 10)}`;
+        `${l.frame} ${time(at)} · ${frameTicker} · ${p.date.slice(0, 10)}`;
       // When scripting is off, browsers ignore lazy loading. CSS loads the preview
       // only for an open card. The link still opens the original with attribution.
       return `<a class="zoom" href="/assets/tv/chart#${image}" aria-label="${label}"><picture><source media="(scripting: none)" srcset="/assets/tv/idle.svg"><img width="${w}" height="${h}" src="/assets/tv/s/${image}" srcset="/assets/tv/t/${image} 1.5x" loading="lazy" decoding="async" alt="${alt}"></picture>${at === undefined ? '' : '<span aria-hidden="true">⤢</span>'}</a>`;
@@ -78,9 +80,12 @@ export async function renderArchive(lang: Locale) {
     if (p.cues) {
       const captions = p.cues.map((cue, i) => {
         const sec = cue[0];
-        const illustration = cue.length === 3 ? picture(cue.slice(1), sec) : p.duration ?
+        const frameTicker = escapeHtml(instruments?.[sec] ?? p.ticker);
+        // Never substitute a different market's cover for an unillustrated timestamp.
+        const illustration = cue.length === 3 ? picture(cue.slice(1), sec, frameTicker) : p.duration && !instruments ?
           `${picture(p.size)}<small class="original-chart">${l.sourceChart}</small>` : '';
-        return `<figure class="video-still">${illustration}<figcaption><time class="frame-time" datetime="PT${sec}S">${time(sec)}</time><span class="idea-note">${prose(c.notes![i])}</span></figcaption></figure>`;
+        const market = instruments && cue.length === 3 ? `<strong>${frameTicker}</strong> · ` : '';
+        return `<figure class="video-still">${illustration}<figcaption><time class="frame-time" datetime="PT${sec}S">${time(sec)}</time><span class="idea-note">${market}${prose(c.notes![i])}</span></figcaption></figure>`;
       }).join('');
       if (p.duration) {
         const buttons = [...p.cues.map(([s]) => time(s)), l.chart].map((label, i) =>

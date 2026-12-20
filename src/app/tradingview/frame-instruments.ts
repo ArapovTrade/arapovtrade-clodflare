@@ -1,0 +1,30 @@
+// A TradingView post can cover multiple markets. These labels refer to the
+// chart visible at the given second, independently of the post's main ticker.
+export const frameInstruments: Partial<Record<string, Record<number, string>>> = {
+  M2rmhdf6: { 19: 'DOTUSDT', 119: 'DOTUSDT' },
+  JYjEdLNf: { 52: 'NQH2022', 313: 'CLH2022' },
+  Kv22LKaT: { 320: 'NQH2022' },
+  Und7P9pz: { 161: 'CLH2022', 185: 'GCJ2022' },
+  zcq4rNTQ: { 360: 'GCJ2022', 553: 'CLJ2022' },
+  tAtUWtWW: { 46: 'DX1!', 99: 'BTCUSDT' },
+  hZhbSc2M: { 7: 'DXY', 54: 'DXY', 296: 'BTCUSDT' },
+  '9XzSEzZH': { 173: 'BTCUSDT' },
+  // At 05:19 the tab has switched to BTCUSDT, but the chart still shows Nasdaq.
+  '2uKxkRgq': { 29: 'DXY', 319: 'E-mini Nasdaq-100' },
+  rj6Bg3cc: { 36: 'USDRUB_TOD', 57: 'USDRUB_TOD' },
+  hx37FW2v: { 29: 'DX1!', 35: 'DX1!', 66: 'DX1!' },
+  iQqyCzZA: { 30: 'DXY' },
+  obQRLsik: { 12: 'DXY', 206: 'CL1!' },
+  GTLkOD0u: { 16: 'EURUSD', 86: 'NQ1!' },
+  pA6DZyTw: { 31: 'NQ1!', 181: 'NQ1!' },
+  a0zvkHNz: { 316: 'BTCUSDT' },
+  JsZrVJkn: { 71: '6S1!', 305: 'DXY' },
+  Tr8e84U7: { 110: 'DX1!', 401: 'BTCUSDT', 846: '6B1!' },
+  FjcB6GtY: { 43: 'DXY' },
+  qy5wRXNT: { 16: 'DX1!', 81: 'DX1!' },
+  w64prC4t: { 11: 'GC1!' },
+  Y940jtFY: { 194: 'DX1!', 207: 'DX1!' },
+  igRjj6Z1: { 18: '6J1!' },
+  '7ijxUXmX': { 4: 'DX1!', 272: 'DX1!' },
+  ExMN4JKC: { 626: 'GC1!' },
+};
