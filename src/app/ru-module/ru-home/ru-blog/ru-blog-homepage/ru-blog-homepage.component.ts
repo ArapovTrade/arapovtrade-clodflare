@@ -98,10 +98,11 @@ export class RuBlogHomepageComponent implements OnInit {
 
     this.rusGroups = this.artickleServ.getRussianGroups();
     let previousGroup: string | undefined;
-    this.libraryFilter.selected$.subscribe(group => {
-      const fragment = this.activateRout.snapshot.fragment;
-      const restoredPage = fragment ? undefined : this.restorePosition();
-      this.applyGroup(group, restoredPage);
+    this.libraryFilter.selection$.subscribe(([group, fragment]) => {
+      const page = !group && fragment?.match(/^page-([1-9]\d*)$/);
+      const restoredPage = fragment && !page ? undefined : this.restorePosition();
+      this.applyGroup(group, restoredPage ?? (page ? Number(page[1]) - 1 : 0));
+      if (page && restoredPage === undefined) this.scrollToTarget('scrollToTop');
       if (restoredPage === undefined && group !== previousGroup && !fragment) {
         this.scrollToTarget('scrollToTop');
       }
@@ -136,6 +137,12 @@ export class RuBlogHomepageComponent implements OnInit {
   onPageChange(event: PageEvent) {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;
+    void this.router.navigate([], {
+      relativeTo: this.activateRout,
+      fragment: this.currentPage ? 'page-' + (this.currentPage + 1) : undefined,
+      queryParamsHandling: 'preserve',
+      replaceUrl: true,
+    });
     this.scrollToTarget('scrollToTop');
   }
   navigateToStudy() {

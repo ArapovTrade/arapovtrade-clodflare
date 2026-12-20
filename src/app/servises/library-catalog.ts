@@ -7,7 +7,7 @@ export function normalizeLibrarySearch(value: string): string {
   return value.trim().toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, ' ');
 }
 
-/** Keep the reader's place on this history entry without changing the catalogue URL. */
+/** Keep the reader's place on this history entry including the scroll offset within a page. */
 export function injectLibraryPosition(currentPage: () => number) {
   const view = inject(DOCUMENT).defaultView;
   const router = inject(Router);

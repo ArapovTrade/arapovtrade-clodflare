@@ -1,6 +1,6 @@
 import { afterNextRender, inject, Injector } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { distinctUntilChanged, map } from 'rxjs';
+import { combineLatest, distinctUntilChanged, map } from 'rxjs';
 import { findLibraryGroup } from './library-groups';
 
 export function injectLibraryFilter(language: 'uk' | 'ru' | 'en') {
@@ -41,5 +41,7 @@ export function injectLibraryFilter(language: 'uk' | 'ru' | 'en') {
     });
   }
 
-  return { selected$, onGroupChange };
+  // Changing only the page in the URL does not emit a new category.
+  const selection$ = combineLatest([selected$, route.fragment]);
+  return { selected$, selection$, onGroupChange };
 }

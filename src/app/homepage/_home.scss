@@ -1395,3 +1395,17 @@ $intro-line-height: null !default;
     margin: 0 auto;
   }
 }
+
+// These sample quotes decorate the cover. Suppress them when the labels would shrink to 4px.
+@media (max-width: 766px) {
+  .spx-widget[aria-hidden], .bitcoin-widget[aria-hidden], .uah-widget[aria-hidden] {
+    display: none;
+  }
+}
+@media (min-width: 767px) {
+  .uah-widget[aria-hidden] {
+    width: 208px;
+    .uah-widget_first { width: auto; }
+    .uah-widget_first-label { font-size: 12px; }
+  }
+}

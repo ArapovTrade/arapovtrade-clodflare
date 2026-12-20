@@ -21,8 +21,26 @@ describe('Library category URLs', () => {
     }
     expect(findLibraryGroup('Технический анализ')?.slug).toBe('technical-analysis');
     expect(findLibraryGroup('Психологія трейдингу')?.slug).toBe('trading-psychology');
+    expect(findLibraryGroup('Trader`s Dictionary')?.slug).toBe('traders-dictionary');
+    expect(findLibraryGroup('Об`ємний аналіз ринку')?.slug).toBe('market-volume-analysis');
+    expect(findLibraryGroup("Trader's Dictionary")?.slug).toBe('traders-dictionary');
     expect(findLibraryGroup('unknown')).toBeUndefined();
     expect(findLibraryGroup(null)).toBeUndefined();
+  });
+
+  it('keeps track of a bookmarked page when only the fragment changes', () => {
+    const fragment = new BehaviorSubject<string | null>(null);
+    const queryParamMap = new BehaviorSubject(convertToParamMap({}));
+    const route = { fragment, queryParamMap };
+    TestBed.configureTestingModule({ providers: [{ provide: ActivatedRoute, useValue: route }] });
+    const fixture = TestBed.createComponent(FilterHost);
+    const pages: (string | null)[] = [];
+    const subscription = fixture.componentInstance.filter.selection$.subscribe(([, value]) => pages.push(value));
+    fragment.next('page-2');
+    fragment.next('page-1');
+    fragment.next(null);
+    expect(pages).toEqual([null, 'page-2', 'page-1', null]);
+    subscription.unsubscribe();
   });
 
   it('replaces legacy labels once, preserves URL context and toggles the local filter', () => {

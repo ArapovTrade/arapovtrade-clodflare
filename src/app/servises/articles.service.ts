@@ -860,7 +860,7 @@ export class ArticlesService {
       realTitleEn:
         'VWAP Indicator: Volume Weighted Average Price | ArapovTrade',
       groupsRus: ['Объемный анализ рынка'],
-      groupsUkr: ['Об`ємний аналіз ринку'],
+      groupsUkr: ['Об’ємний аналіз ринку'],
       groupsEng: ['Market Volume Analysis'],
       id: 20,
     },
@@ -1431,7 +1431,7 @@ export class ArticlesService {
       realTitleEn: 'How an Exchange Works | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 48,
     },
     {
@@ -1451,7 +1451,7 @@ export class ArticlesService {
       realTitleEn: 'Market Microstructure: Order Book and Tape | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 49,
     },
     {
@@ -1471,7 +1471,7 @@ export class ArticlesService {
       realTitleEn: 'Types of Orders on the Exchange | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 50,
     },
     {
@@ -1491,7 +1491,7 @@ export class ArticlesService {
       realTitleEn: 'Forex Market: How It Works and How to Trade | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 51,
     },
     {
@@ -1511,7 +1511,7 @@ export class ArticlesService {
       realTitleEn: 'Can You Hold a Trade Overnight or Over the Weekend?',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 94,
     },
     {
@@ -1531,7 +1531,7 @@ export class ArticlesService {
       realTitleEn: 'Why did my stop-loss trigger? Bid and Ask in MetaTrader 5',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 98,
     },
     {
@@ -1551,7 +1551,7 @@ export class ArticlesService {
       realTitleEn: 'Derivatives, Futures and Spot | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 52,
     },
     {
@@ -1571,7 +1571,7 @@ export class ArticlesService {
       realTitleEn: 'Trader vs Investor: What’s the Difference | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
-      groupsEng: ['Trader`s Dictionary'],
+      groupsEng: ['Trader’s Dictionary'],
       id: 53,
     },
     {
@@ -1753,7 +1753,7 @@ export class ArticlesService {
       realTitleUkr: 'Об’ємний аналіз ринку | ArapovTrade',
       realTitleEn: 'Market Volume Analysis | ArapovTrade',
       groupsRus: ['Объемный анализ рынка'],
-      groupsUkr: ['Об`ємний аналіз ринку'],
+      groupsUkr: ['Об’ємний аналіз ринку'],
       groupsEng: ['Market Volume Analysis'],
       id: 61,
     },
@@ -1773,7 +1773,7 @@ export class ArticlesService {
       realTitleUkr: 'Чому я купую на піку й продаю на дні? Аналіз обсягів',
       realTitleEn: 'Buying at the top and selling at the bottom explained',
       groupsRus: ['Объемный анализ рынка'],
-      groupsUkr: ['Об`ємний аналіз ринку'],
+      groupsUkr: ['Об’ємний аналіз ринку'],
       groupsEng: ['Market Volume Analysis'],
       id: 97,
     },
@@ -1793,7 +1793,7 @@ export class ArticlesService {
       realTitleUkr: 'Метод Вайкоффа | ArapovTrade',
       realTitleEn: 'Wyckoff Method | ArapovTrade',
       groupsRus: ['Объемный анализ рынка'],
-      groupsUkr: ['Об`ємний аналіз ринку'],
+      groupsUkr: ['Об’ємний аналіз ринку'],
       groupsEng: ['Market Volume Analysis'],
       id: 62,
     },

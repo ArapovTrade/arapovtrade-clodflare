@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="340" viewBox="0 0 580 340" role="img" aria-labelledby="title desc">
+  <title id="title">ATR в долларах и период в барах</title>
+  <desc id="desc">Три доллара на ценовой шкале — расстояние от 101 до 104 долларов. Период 14 на часовом графике означает 14 часовых баров, на дневном — 14 дневных.</desc>
+  <rect width="580" height="340" fill="white" rx="16"/>
+  <g font-family="Arial, sans-serif" fill="#0c263a">
+    <text x="290" y="41" text-anchor="middle" font-size="26" font-weight="bold" fill="#003e63">ATR = 3 доллара</text>
+    <path d="M80 78H500" stroke="#0070ac" stroke-width="6"/>
+    <path d="M80 65v26m140-26v26m140-26v26m140-26v26" stroke="#0070ac" stroke-width="4"/>
+    <g font-size="24" text-anchor="middle">
+      <text x="80" y="123">101 $</text>
+      <text x="220" y="123">102 $</text>
+      <text x="360" y="123">103 $</text>
+      <text x="500" y="123">104 $</text>
+    </g>
+    <path d="M26 151H554" stroke="#cce2f2" stroke-width="2"/>
+    <text x="290" y="195" text-anchor="middle" font-size="26" font-weight="bold" fill="#003e63">Период ATR — 14 баров</text>
+    <g font-size="23">
+      <text x="27" y="247">14 часовых</text>
+      <text x="27" y="305">14 дневных</text>
+    </g>
+    <g stroke-width="30" stroke-dasharray="21 6">
+      <path d="M177 239h372" stroke="#0070ac"/>
+      <path d="M177 297h372" stroke="#00816f"/>
+    </g>
+  </g>
+</svg>

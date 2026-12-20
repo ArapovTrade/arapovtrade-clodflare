@@ -539,10 +539,11 @@
 </div>
 
 <div class="free-courses_main-container">
-  <div class="free-courses_main-container_artickle-block" id="scrollToTop">
+  <div class="free-courses_main-container_artickle-block" id="scrollToTop" #catalogResults tabindex="-1">
     <div class="item-flex">
       <div
         *ngFor="let article of filteredArticles; index as i"
+        [attr.id]="i > 0 && i % pageSize === 0 ? 'page-' + (i / pageSize + 1) : null"
         [class.off-page]="i < currentPage * pageSize || i >= (currentPage + 1) * pageSize"
       >
         <div
@@ -648,7 +649,7 @@
       [pageSize]="pageSize"
       [length]="filteredArticles.length"
       aria-label="Select page"
-      (page)="onPageChange($event)"
+      (page)="onPageChange($event); catalogResults.focus({ preventScroll: true })"
       [ngClass]="{
         'custom-paginator': true,
         'custom-paginator-dark  ': isDark,

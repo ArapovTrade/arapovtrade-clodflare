@@ -4715,6 +4715,18 @@ body:has(.popup-mainBlock) {
   background-position: center;
 }
 
+// Keep the entire illustration in view and leave room for the introduction on short screens.
+@media (min-width: 1100px) and (max-height: 850px) {
+  #hero .hero-content:has(> .free-courses_main-container) {
+    > .m-right.hero-section,
+    > picture > img.hero-section-new {
+      width: 100%;
+      max-width: 124vh;
+      margin-inline: auto;
+    }
+  }
+}
+
 .free-courses_main-container main .next-page-block {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));

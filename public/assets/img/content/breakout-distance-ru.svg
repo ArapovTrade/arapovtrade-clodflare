@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="304" viewBox="0 0 580 304" role="img" aria-labelledby="title desc">
+  <title id="title">От входа до стопа и цели</title>
+  <desc id="desc">Покупка по 102 доллара. До стопа на 99 долларах три деления, до цели на 111 долларах девять. Каждое деление равно одному доллару на акцию.</desc>
+  <rect width="580" height="304" fill="white" rx="16"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#0c263a">
+    <g font-size="24" font-weight="700">
+      <text x="62" y="40" fill="#a22d37">Стоп</text>
+      <text x="176" y="40">Вход</text>
+      <text x="518" y="40" fill="#007464">Цель</text>
+    </g>
+    <g font-size="25">
+      <text x="62" y="77">99 $</text>
+      <text x="176" y="77">102 $</text>
+      <text x="518" y="77">111 $</text>
+    </g>
+    <path d="M62 115H176" stroke="#bb3b4b" stroke-width="24"/>
+    <path d="M176 115H518" stroke="#00816f" stroke-width="24"/>
+    <path d="M100 102v26m38-26v26m76-26v26m38-26v26m38-26v26m38-26v26m38-26v26m38-26v26m38-26v26m38-26v26" stroke="white" stroke-width="3"/>
+    <path d="M62 95v40m114-40v40m342-40v40" stroke="#0c263a" stroke-width="3"/>
+    <g font-size="26" font-weight="bold">
+      <text x="119" y="166" fill="#a22d37">3 $</text>
+      <text x="347" y="166" fill="#007464">9 $</text>
+    </g>
+    <text x="290" y="211" font-size="23">Одно деление — 1 $ на акцию</text>
+    <rect x="28" y="233" width="524" height="53" rx="10" fill="#edf6fe"/>
+    <text x="290" y="267" font-size="24" fill="#003e63" font-weight="bold">Прибыль к риску до расходов — 3 к 1</text>
+  </g>
+</svg>

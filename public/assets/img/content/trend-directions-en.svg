@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="384" viewBox="0 0 600 384" role="img" aria-labelledby="heading">
+<title id="heading">Up moves and down moves before and after a trend reversal</title>
+<rect width="600" height="384" fill="white" rx="16"/>
+<g font-family="Arial, sans-serif">
+<path d="M139 35L167 18" fill="none" stroke="#007764" stroke-width="6" stroke-linecap="round"/>
+<text x="181" y="35" font-size="23" fill="#007764" font-weight="700" text-anchor="start">Up move</text>
+<path d="M333 18L361 35" fill="none" stroke="#b3324a" stroke-width="6" stroke-linecap="round"/>
+<text x="375" y="35" font-size="23" fill="#b3324a" font-weight="700" text-anchor="start">Down move</text>
+<path d="M22 59L578 59" fill="none" stroke="#d9e6ee" stroke-width="1" stroke-linecap="round"/>
+<path d="M21 140L579 140" fill="none" stroke="#e7eef3" stroke-width="1" stroke-linecap="round"/>
+<path d="M21 190L579 190" fill="none" stroke="#e7eef3" stroke-width="1" stroke-linecap="round"/>
+<path d="M21 240L579 240" fill="none" stroke="#e7eef3" stroke-width="1" stroke-linecap="round"/>
+<path d="M21 290L579 290" fill="none" stroke="#e7eef3" stroke-width="1" stroke-linecap="round"/>
+<text x="153" y="102" font-size="25" fill="#103551" font-weight="700" text-anchor="middle">Uptrend</text>
+<path d="M24 348L43 330" fill="none" stroke="#007764" stroke-width="4" stroke-linecap="round"/>
+<text x="51" y="347" font-size="21" fill="#007764" font-weight="600" text-anchor="start">Impulse</text>
+<path d="M163 330L182 348" fill="none" stroke="#b3324a" stroke-width="4" stroke-linecap="round"/>
+<text x="190" y="347" font-size="21" fill="#b3324a" font-weight="600" text-anchor="start">Pullback</text>
+<text x="447" y="102" font-size="25" fill="#103551" font-weight="700" text-anchor="middle">Downtrend</text>
+<path d="M318 348L337 330" fill="none" stroke="#007764" stroke-width="4" stroke-linecap="round"/>
+<text x="345" y="347" font-size="21" fill="#007764" font-weight="600" text-anchor="start">Pullback</text>
+<path d="M457 330L476 348" fill="none" stroke="#b3324a" stroke-width="4" stroke-linecap="round"/>
+<text x="484" y="347" font-size="21" fill="#b3324a" font-weight="600" text-anchor="start">Impulse</text>
+<path d="M23 290L71 220" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M71 220L91 244" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M91 244L141 170" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M141 170L168 204" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M168 204L211 144" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M211 144L243 170" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M243 170L300 120" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M300 120L351 194" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M351 194L380 164" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M380 164L430 241" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M430 241L459 212" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M459 212L515 278" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M515 278L543 249" fill="none" stroke="#007764" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M543 249L577 295" fill="none" stroke="#b3324a" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="300" cy="120" r="6" fill="white" stroke="#103551" stroke-width="3"/>
+</g>
+</svg>
