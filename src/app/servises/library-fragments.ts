@@ -58,6 +58,13 @@ const topics: Record<string, string> = {
   'p045-s02': 'topic-order-types',
 };
 
+// The catalogue owns page fragments. A second scroll to the first card
+// would override the position restored on Back or Forward.
+export function libraryPageIndex(fragment: string | null): number | undefined {
+  const page = fragment?.match(/^page-([1-9]\d*)$/);
+  return page ? Number(page[1]) - 1 : undefined;
+}
+
 // Archive pagination and review links update the address with pushState,
 // so the Angular route may still hold the previous review's fragment.
 export function currentLibraryFragment(location: Pick<Location, 'pathname' | 'hash'> | null,

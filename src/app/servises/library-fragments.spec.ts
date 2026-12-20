@@ -1,10 +1,18 @@
 import { Router } from '@angular/router';
 import { EMPTY } from 'rxjs';
-import { currentLibraryFragment, translatedFragment } from './library-fragments';
+import { currentLibraryFragment, libraryPageIndex, translatedFragment } from './library-fragments';
 import { ServLangueageService } from './serv-langueage.service';
 import { PageNotFoundComponent } from '../page-not-found/page-not-found.component';
 
 describe('Localized links', () => {
+  it('reserves numbered catalogue fragments and keeps article anchors separate', () => {
+    expect(libraryPageIndex('page-1')).toBe(0);
+    expect(libraryPageIndex('page-2')).toBe(1);
+    for (const fragment of [null, 'topic-04', 'idea-nBMOEkCz', 'page-0', 'page-2-notes']) {
+      expect(libraryPageIndex(fragment)).toBeUndefined();
+    }
+  });
+
   it('uses the path for the form language and the 404 return link', () => {
     const source = { url: '/', events: EMPTY };
     const router = source as unknown as Router;

@@ -9,6 +9,7 @@ import { artickle, ArticlesService } from '../../../../servises/articles.service
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
+import { libraryPageIndex } from '../../../../servises/library-fragments';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
 import { injectTargetScroll } from '../../../../servises/target-scroll';
@@ -88,10 +89,10 @@ export class UkBlogHomepageComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     let previousGroup: string | undefined;
     this.libraryFilter.selection$.subscribe(([group, fragment]) => {
-      const page = !group && fragment?.match(/^page-([1-9]\d*)$/);
-      const restoredPage = fragment && !page ? undefined : this.restorePosition();
-      this.applyGroup(group, restoredPage ?? (page ? Number(page[1]) - 1 : 0));
-      if (page && restoredPage === undefined) this.scrollToTarget('scrollToTop');
+      const page = group ? undefined : libraryPageIndex(fragment);
+      const restoredPage = fragment && page === undefined ? undefined : this.restorePosition();
+      this.applyGroup(group, restoredPage ?? page ?? 0);
+      if (page !== undefined && restoredPage === undefined) this.scrollToTarget('scrollToTop');
       if (restoredPage === undefined && group !== previousGroup && !fragment) {
         this.scrollToTarget('scrollToTop');
       }

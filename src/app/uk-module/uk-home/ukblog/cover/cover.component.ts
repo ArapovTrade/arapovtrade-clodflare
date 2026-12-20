@@ -1,5 +1,5 @@
 import { injectTargetScroll } from '../../../../servises/target-scroll';
-import { currentLibraryFragment, translatedFragment } from '../../../../servises/library-fragments';
+import { currentLibraryFragment, libraryPageIndex, translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
   ChangeDetectorRef,
@@ -125,7 +125,7 @@ export class CoverComponent implements OnInit, OnDestroy {
       this.searchSer.setLange(this.checkLang);
     });
     this.route.fragment.pipe(takeUntil(this.destroy$)).subscribe((fragment) => {
-      if (fragment) {
+      if (fragment && libraryPageIndex(fragment) === undefined) {
         this.scrollToFragment(fragment);
       }
     });
