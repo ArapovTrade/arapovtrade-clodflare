@@ -65,7 +65,7 @@ export class HomeUkBlogSixtyFourComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'П’ять розборів Nasdaq, Bitcoin і ф’ючерса євро: умови входу, захист і пропуск угоди. Вінрейт, Profit Factor та просадка у звіті.',
+        'П’ять розборів Nasdaq, Bitcoin і ф’ючерса на євро: умови входу, захист і пропуск угоди. Вінрейт, Profit Factor та просадка у звіті.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
 

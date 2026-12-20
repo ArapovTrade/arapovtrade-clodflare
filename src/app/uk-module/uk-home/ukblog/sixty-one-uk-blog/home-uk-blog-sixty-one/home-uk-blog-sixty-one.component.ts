@@ -63,7 +63,7 @@ export class HomeUkBlogSixtyOneComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Відповіді на питання про трейдінг: пристрій біржі, технічний та об`ємний аналіз, Вайкофф, Smart Money, ризик та криптовалюти. Посилання на детальні матеріали.',
+        'Відповіді на питання про трейдинг: пристрій біржі, технічний та об’ємний аналіз, Вайкофф, Smart Money, ризик та криптовалюти. Посилання на детальні матеріали.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-04' });

@@ -1239,11 +1239,11 @@ export class ArticlesService {
       titleRus: 'Что такое XRP и чем он отличается от Ripple',
       titleEn: 'What is XRP, and how does it differ from Ripple?',
       descrUkr:
-        'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
+        'Що таке XRP і мережа XRP Ledger, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
       descrEn:
-        'What XRP and the Ripple network are, how cross-border payments work, the impact of the SEC case and the risks for traders.',
+        'What XRP and the XRP Ledger are, how cross-border payments work, the impact of the SEC case and the risks for traders.',
       descrRus:
-        'Что такое XRP и сеть Ripple, как работают трансграничные платежи, влияние судебного дела SEC и риски для трейдеров.',
+        'Что такое XRP и сеть XRP Ledger, как работают трансграничные платежи, влияние судебного дела SEC и риски для трейдеров.',
       realTitleRus: 'XRP (Ripple): что это и как работает | ArapovTrade',
       realTitleUkr: 'XRP (Ripple): що це і як працює | ArapovTrade',
       realTitleEn: 'XRP (Ripple): What It Is and How It Works | ArapovTrade',
@@ -1976,7 +1976,7 @@ export class ArticlesService {
       titleRus: 'Вопросы и ответы по трейдингу',
       titleEn: 'Trading Q&A',
       descrUkr:
-        'Відповіді на питання про трейдінг: пристрій біржі, технічний та об`ємний аналіз, Вайкофф, Smart Money, ризик та криптовалюти. Посилання на детальні матеріали.',
+        'Відповіді на питання про трейдинг: пристрій біржі, технічний та об’ємний аналіз, Вайкофф, Smart Money, ризик та криптовалюти. Посилання на детальні матеріали.',
       descrRus:
         'Ответы на вопросы о трейдинге: устройство биржи, технический и объёмный анализ, Вайкофф, Smart Money, риск и криптовалюты. Ссылки на подробные материалы.',
       realTitleRus: 'Вопросы и ответы по трейдингу — библиотека ArapovTrade',
