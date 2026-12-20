@@ -1,0 +1,21 @@
+// Dated links sit between the lesson and its self-check.
+.free-courses_main-container main article > p.course-practice {
+  border-inline-start: 3px solid #7db8d8;
+  padding-inline-start: 1rem;
+  text-align: start;
+
+  span {
+    display: block;
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 3px;
+  }
+
+  time {
+    white-space: nowrap;
+  }
+
+  a {
+    text-wrap: pretty;
+  }
+}
