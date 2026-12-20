@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { BEFORE_APP_SERIALIZED, ServerModule } from '@angular/platform-server';
+import { readFile } from 'node:fs/promises';
 
 import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
@@ -46,7 +47,6 @@ function prerenderArchive(doc: Document) {
       // Discover above-the-fold assets before parsing the archive's body.
       const afterViewport = doc.head.querySelector('meta[name="viewport"]')?.nextSibling ?? null;
       for (const [as, href] of [
-        ['style', '/assets/tv/archive.css'],
         ['font', '/assets/fonts/Lato/ArapovUI-Regular.woff2'],
         ['font', '/assets/fonts/Lato/ArapovUI-SemiBold.woff2'],
         ['image', '/assets/img/content/tradingview-record.webp'],
@@ -62,7 +62,16 @@ function prerenderArchive(doc: Document) {
         if (as === 'image') link.setAttribute('fetchpriority', 'high');
         doc.head.insertBefore(link, afterViewport);
       }
-      const { renderArchive } = await import('./tradingview/render');
+      // Inline the same stylesheet used on client-side navigation so the
+      // first paragraph can paint without waiting for a blocking CSS request.
+      const [css, { renderArchive }] = await Promise.all([
+        readFile('public/assets/tv/archive.css', 'utf8'),
+        import('./tradingview/render'),
+      ]);
+      const style = doc.createElement('style');
+      style.id = 'tv-archive-style';
+      style.textContent = css;
+      doc.head.appendChild(style);
       host.innerHTML = await renderArchive(code);
     }
   };

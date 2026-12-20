@@ -39,7 +39,16 @@ for(const c of cases){
 }
 const entries=$$('.entry'),groups=$$('.yearblock'),fields=Object.fromEntries($$('[data-tvf]').map(el=>[el.dataset.tvf,el]));
 const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim();
-const terms=entries.map(el=>norm([$('h4',el).textContent,el.dataset.symbol,el.dataset.extra,$('.original',el).textContent,$('.message',el).textContent,...$$('.idea-note',el).map(n=>n.textContent)].join(' ')));
+// Index only records that need text matching. Paging and filters work without it.
+const terms=new WeakMap();
+function searchText(el){
+ if(!terms.has(el)){
+  terms.set(el,norm([$('h4',el).textContent,el.dataset.symbol,el.dataset.extra,
+   $('.original',el).textContent,$('.message',el).textContent,
+   ...$$('.idea-note',el).map(n=>n.textContent)].join(' ')));
+ }
+ return terms.get(el);
+}
 const pageSize=8, panes=$$('.pane'), modes=$$('.modes a'), archive=$('#archive'), pages=$('.pages');
 const previous=$('.prev'), next=$('.next'), filterBtn=$('#filter-toggle'), panel=$('#filter-panel');
 let yr='',page=1,pageCount=1;
@@ -92,12 +101,15 @@ function paginator(){
  pages.innerHTML=html+button(page+1,'→',ui[3]);
 }
 function draw(target){
- const words=norm(fields.q.value).split(' ');
- const results=entries.filter((el,i)=>{
+ const query=norm(fields.q.value);
+ const words=query?query.split(' '):[];
+ const filters=['symbol','kind','media'].filter(k=>fields[k].value);
+ const method=fields.method.value, pick=fields.pick.checked;
+ const results=!(yr||pick||filters.length||method||query)?entries:entries.filter(el=>{
   const d=el.dataset;
-  return (!yr||yr===d.year)&&(!fields.pick.checked||d.pick==='1')&&
-   ['symbol','kind','media'].every(k=>!fields[k].value||d[k]===fields[k].value)&&
-   (!fields.method.value||d.method.split(' ').includes(fields.method.value))&&words.every(w=>terms[i].includes(w));
+  return (!yr||yr===d.year)&&(!pick||d.pick==='1')&&
+   filters.every(k=>d[k]===fields[k].value)&&
+   (!method||d.method.split(' ').includes(method))&&words.every(w=>searchText(el).includes(w));
  });
  if(target&&!results.includes(target)){loadFilters();return draw(target)}
  const n=results.length;
@@ -105,9 +117,19 @@ function draw(target){
  page=target?1+Math.floor(results.indexOf(target)/pageSize):Math.min(pageCount,page);
  const first=(page-1)*pageSize,visible=new Set(results.slice(first,first+pageSize));
  for(const el of entries){
-  el.hidden=!visible.has(el);
-  const card=$('.card',el);
-  if(card.open!==(el===target))card.open=el===target;
+  const hide=!visible.has(el);
+  if(el.hidden!==hide)el.hidden=hide;
+ }
+ const open=$('.card[open]',archive);
+ const selected=target?$('.card',target):null;
+ if(open&&open!==selected)open.open=false;
+ if(selected){
+  const bar=$('.cuebar',selected);
+  if(bar&&!initialized.has(bar)){
+   choose(bar,bar.firstElementChild);
+   initialized.add(bar);
+  }
+  selected.open=true;
  }
  for(const s of groups)s.hidden=!$('.entry:not([hidden])',s);
  for(const a of $$('[data-go]'))marker(a,a.dataset.go===yr);
@@ -226,7 +248,8 @@ const choose=(bar,button)=>{
  const figures=bar.nextElementSibling.children;
  [...bar.children].forEach((el,i)=>{el.setAttribute('aria-pressed',String(el===button));figures[i].hidden=el!==button});
 };
-root.querySelectorAll('.cuebar').forEach(bar=>choose(bar,bar.firstElementChild));
+// Closed cards need no frame updates. Keep the selection when a card reopens.
+const initialized=new WeakSet();
 root.addEventListener('click',ev=>{
  const button=ev.target.closest('.cuebar button');
  if(button){choose(button.parentElement,button);return}
