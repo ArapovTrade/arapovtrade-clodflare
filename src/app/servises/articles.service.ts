@@ -448,7 +448,7 @@ export class ArticlesService {
       linkUkr: 'platforms-broker',
       imgUkr: '/assets/img/content/platforms-broker.jpeg',
       titleRus: 'Торговые платформы и брокер: как выбрать',
-      titleEn: 'Trading Platforms and Broker: How to Choose',
+      titleEn: 'Trading Platforms and Brokers: How to Choose',
       descrUkr:
         'Як обрати брокера і торгову платформу: регуляція, комісії, виконання ордерів і на що дивитися новачку, щоб не натрапити на кухню.',
       descrEn:
@@ -457,7 +457,7 @@ export class ArticlesService {
         'Как выбрать брокера и торговую платформу: регуляция, комиссии, исполнение ордеров и на что смотреть новичку, чтобы не попасть на кухню.',
       realTitleRus: 'Торговые платформы и брокер: как выбрать | ArapovTrade',
       realTitleUkr: 'Торгові платформи та брокер: як обрати | ArapovTrade',
-      realTitleEn: 'Trading Platforms and Broker: How to Choose | ArapovTrade',
+      realTitleEn: 'Trading Platforms and Brokers: How to Choose | ArapovTrade',
       groupsRus: ['Трейдинг для начинающих'],
       groupsUkr: ['Трейдинг для початківців'],
       groupsEng: ['Trading for Beginners'],
@@ -844,10 +844,10 @@ export class ArticlesService {
       id: 19,
     },
     {
-      titleUkr: 'Індикатор VWAP: середньозважена за обсягом',
+      titleUkr: 'Індикатор VWAP: середньозважена за обсягом ціна',
       linkUkr: 'vwap-indicator',
       imgUkr: '/assets/img/content/vwap1.jpg',
-      titleRus: 'Индикатор VWAP: средневзвешенная по объёму',
+      titleRus: 'Индикатор VWAP: средневзвешенная по объёму цена',
       titleEn: 'VWAP Indicator: Volume Weighted Average Price',
       descrUkr:
         'Що таке VWAP, як рахується середньозважена за обсягом ціна, навіщо її використовують інституціонали і як застосовувати у внутрішньоденній торгівлі.',
@@ -855,8 +855,8 @@ export class ArticlesService {
         'What VWAP is, how the volume-weighted average price is calculated, why institutions use it and how to apply it in intraday trading.',
       descrRus:
         'Что такое VWAP, как считается средневзвешенная по объёму цена, зачем её используют институционалы и как применять во внутридневной торговле.',
-      realTitleRus: 'Индикатор VWAP: средневзвешенная по объёму | ArapovTrade',
-      realTitleUkr: 'Індикатор VWAP: середньозважена за обсягом | ArapovTrade',
+      realTitleRus: 'Индикатор VWAP: средневзвешенная по объёму цена | ArapovTrade',
+      realTitleUkr: 'Індикатор VWAP: середньозважена за обсягом ціна | ArapovTrade',
       realTitleEn:
         'VWAP Indicator: Volume Weighted Average Price | ArapovTrade',
       groupsRus: ['Объемный анализ рынка'],
@@ -1559,7 +1559,7 @@ export class ArticlesService {
       linkUkr: 'trading-vs-investing',
       imgUkr: '/assets/img/content/tradingandinvestments.webp',
       titleRus: 'Трейдер и инвестор: в чём разница',
-      titleEn: 'Trader vs Investor: What’s the Difference',
+      titleEn: 'Trader vs Investor: What’s the Difference?',
       descrUkr:
         'Чим трейдер відрізняється від інвестора, що краще — трейдинг чи інвестиції, у чому різниця в горизонті, ризиках і підході до ринку.',
       descrEn:
@@ -1568,7 +1568,7 @@ export class ArticlesService {
         'Чем трейдер отличается от инвестора, что лучше — трейдинг или инвестиции, в чём разница в горизонте, рисках и подходе к рынку.',
       realTitleRus: 'Трейдер и инвестор: в чём разница | ArapovTrade',
       realTitleUkr: 'Трейдер та інвестор: у чому різниця | ArapovTrade',
-      realTitleEn: 'Trader vs Investor: What’s the Difference | ArapovTrade',
+      realTitleEn: 'Trader vs Investor: What’s the Difference? | ArapovTrade',
       groupsRus: ['Словарь трейдера'],
       groupsUkr: ['Словник трейдера'],
       groupsEng: ['Trader’s Dictionary'],

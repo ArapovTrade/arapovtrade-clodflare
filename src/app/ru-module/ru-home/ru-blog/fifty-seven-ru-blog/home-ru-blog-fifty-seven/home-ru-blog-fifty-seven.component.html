@@ -20,7 +20,7 @@
 <p>На свечном графике часто используют приближённый расчёт. Для каждого бара берут типичную цену HLC3: сумму максимума, минимума и закрытия делят на три. Затем умножают её на весь объём бара. Такой VWAP не обязан совпадать с точной средней отдельных сделок: HLC3 не сохраняет распределение их цен внутри свечи. При другом таймфрейме результат этого приближения тоже может измениться.</p>
 <figure class="ru-learning-figure"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/vwap-indicator-bar-ru.webp.webp" /><img src="/assets/img/content/vwap-indicator-bar-ru.webp" width="2200" height="1100" alt="Точный расчёт по сделкам отличается от барного приближения через HLC3 и объём бара." loading="lazy" decoding="async" style="display:block;max-width:100%;width:800px;height:auto;margin:0 auto;"></picture></figure>
 
-<p>Разберём учебный пример с двумя сделками акции. Сначала 100 акций проданы по 100 долларов, затем 300 по 102 доллара. Общий объём составляет 400 акций, сумма произведений цены и объёма 40 600 долларов. VWAP = 40 600 / 400 = 101,50 доллара.</p>
+<p>Разберём учебный пример с двумя сделками с акциями. Сначала 100 акций проданы по 100 долларов, затем 300 по 102 доллара. Общий объём составляет 400 акций, сумма произведений цены и объёма 40 600 долларов. VWAP = 40 600 / 400 = 101,50 доллара.</p>
 <p>Простая средняя двух цен равна 101 доллару. VWAP ближе к 102, поскольку по этой цене прошёл больший объём. На схеме ниже показан расчёт по этим двум условным сделкам.</p>
 <figure class="ru-learning-figure"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/vwap-indicator-weighted-ru.webp.webp 672w, /assets/img/reading/896/vwap-indicator-weighted-ru.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/vwap-indicator-weighted-ru.webp" width="1402" height="1122" alt="100 акций по 100 и 300 по 102 доллара дают VWAP 101,50 против простой средней 101; больший объём имеет больший вес." loading="lazy" decoding="async" style="display:block;max-width:100%;width:800px;height:auto;margin:0 auto;"></picture></figure>
 
@@ -335,7 +335,7 @@
                      class="our_projects_title"
                      [ngStyle]="{ color: '#ffffff' }"
                    >
-                     Выбирайте интересующую Вас тему и начинайте увлекательно
+                     Выбирайте интересующую Вас тему и начинайте увлекательное
                      обучение
                    </div>
 
