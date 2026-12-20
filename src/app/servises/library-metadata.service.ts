@@ -47,7 +47,7 @@ export class LibraryMetadataService {
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      dateModified: '2026-12-18',
+      dateModified: '2026-12-20',
       '@id': url + '#collection',
       name: title, description, url, inLanguage: lang, image,
       isPartOf: { '@id': site + '/#website' },

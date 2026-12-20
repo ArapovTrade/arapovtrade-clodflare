@@ -13,7 +13,7 @@ export function injectArticleNavigation() {
   const library = `/${language ?? 'uk'}/freestudying`;
   const index = articles.findIndex(article => article.linkUkr === slug);
 
-  // The course, about page and public record sit outside the circular reading list.
+  // The course and about page sit outside the circular reading list.
   // From those pages, enter the list at its last or first article respectively.
   const previous = index > 0 ? articles[index - 1] : articles.at(-1);
   const next = articles[index + 1] ?? articles[0];

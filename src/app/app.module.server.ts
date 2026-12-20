@@ -36,12 +36,26 @@ function preloadMobileImage(doc: Document) {
   };
 }
 
+// Insert the article after Angular has serialized its hydration instructions.
+// Only the three TradingView routes need the archive data.
+function prerenderArchive(doc: Document) {
+  return async () => {
+    const host = doc.querySelector<HTMLElement>('[data-tv-archive]');
+    const code = host?.getAttribute('data-tv-archive');
+    if (host && (code === 'ru' || code === 'uk' || code === 'en')) {
+      const { renderArchive } = await import('./tradingview/render');
+      host.innerHTML = await renderArchive(code);
+    }
+  };
+}
+
 @NgModule({
   imports: [
     AppModule,
     ServerModule,
   ],
   providers: [
+    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderArchive, deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileImage, deps: [DOCUMENT] },
   ],
   bootstrap: [AppComponent],

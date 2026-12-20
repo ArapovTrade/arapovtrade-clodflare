@@ -16,7 +16,7 @@ declare var AOS: any;
 import { LangService } from '../../servises/lang.service';
 import { ThemeservService } from '../../servises/themeserv.service';
 
-const PROFILE_MODIFIED = '2026-12-16T16:06:27+02:00';
+const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
 
 @Component({
   selector: 'app-uk-home',

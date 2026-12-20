@@ -1,3 +1,4 @@
+import { tradingViewRecordImage, tradingViewRecordMetadata as record } from './tradingview-record-metadata';
 import { Injectable } from '@angular/core';
 import { libraryGroups } from './library-groups';
 
@@ -1937,6 +1938,23 @@ export class ArticlesService {
       groupsUkr: ['Приклади угод'],
       groupsEng: ['Trade Examples'],
       id: 65,
+    },
+    {
+      linkUkr: 'tradingview-record',
+      titleRus: record.ru.title,
+      titleUkr: record.uk.title,
+      titleEn: record.en.title,
+      descrRus: record.ru.description,
+      descrUkr: record.uk.description,
+      descrEn: record.en.description,
+      realTitleRus: record.ru.title,
+      realTitleUkr: record.uk.title,
+      realTitleEn: record.en.title,
+      imgUkr: tradingViewRecordImage,
+      groupsRus: ['Примеры сделок'],
+      groupsUkr: ['Приклади угод'],
+      groupsEng: ['Trade Examples'],
+      id: 103,
     },
 
  

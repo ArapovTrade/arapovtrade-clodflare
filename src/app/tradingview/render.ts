@@ -1,0 +1,104 @@
+import { publications } from './publications';
+
+export type Locale = 'ru' | 'uk' | 'en';
+export interface Publication {
+  symbol: string; ticker: string; extra: string; method: string;
+  kind: 'market' | 'education' | 'other';
+  media: 'video.other' | 'article';
+  pick?: boolean; date: string; title: string; url: string; original: string;
+  size: [number, number];
+  duration?: string;
+  cues?: ([number] | [number, number, number])[];
+}
+interface Commentary {
+  analysis: string; outlook?: string; absent?: boolean;
+  notes?: string[]; detail?: string; related?: Record<string, string>;
+  extra?: string;
+}
+export interface Edition {
+  intro: string; supplement: string;
+  commentary: Record<string, Commentary>;
+  labels: Record<'market' | 'education' | 'other' | 'video' | 'article' | 'review' |
+    'frames' | 'chart' | 'zoom' | 'sourceChart' | 'reel' | 'analysis' | 'outlook' |
+    'lesson' | 'conclusion' | 'about' | 'pick' | 'original' | 'related' | 'close' |
+    'details' | 'frame' | 'zoomFrame' | 'name', string>;
+}
+
+const escapeHtml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const time = (n: number) => [Math.floor(n / 60), n % 60].map(v => String(v).padStart(2, '0')).join(':');
+
+// Only read the edition for the current route. All entries are present before pagination.
+const editions = { ru: () => import('./ru'), uk: () => import('./uk'), en: () => import('./en') };
+export async function renderArchive(lang: Locale) {
+  const { default: { labels: l, intro, supplement, commentary } } = await editions[lang]();
+  const calendar = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang,
+    { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+  function link(path: string, text: string) {
+    if (!/^[a-z0-9-]+(?:#[\w-]+)?$/.test(path)) throw Error('Invalid theory link ' + path);
+    return `<a class="concept" href="/${lang}/freestudying/${path}" target="_blank" rel="noopener">${text}</a>`;
+  }
+  const prose = (text: string) => escapeHtml(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+    (_, caption, path) => link(path, caption));
+
+  function entry(id: string, p: Publication, c: Commentary) {
+    if (!/^[\w-]{8}$/.test(id) || !p.url.startsWith('https://ru.tradingview.com/chart/') ||
+        !p.url.includes('/' + id + '-') || !c || p.cues?.length !== c.notes?.length) {
+      throw Error('Incomplete TradingView record ' + id);
+    }
+    const date = calendar.format(new Date(p.date)).replace(/ (г|р)\.$/, '');
+    const title = escapeHtml(p.title);
+    const ticker = escapeHtml(p.ticker);
+    const symbol = escapeHtml(p.symbol);
+    const isLesson = p.kind === 'education';
+    const isVideo = p.media === 'video.other';
+    const format = p.duration ? l.frames : isVideo ? l.review : l.article;
+    const analysis = p.kind === 'other' ? l.about : isLesson ? l.lesson : l.analysis;
+    const outcome = p.kind === 'market' ? l.outlook : l.conclusion;
+    const outlook = !c.outlook ? '' : c.absent ? `<p class="absent">${prose(c.outlook)}</p>` :
+      `<p class="expect"><b>${outcome}</b>${prose(c.outlook)}</p>`;
+    function picture([w, h]: number[], at?: number) {
+      const image = at === undefined ? `images/${id}.webp` : `moments/${id}-${at}.webp`;
+      const label = at === undefined ? l.zoom : l.zoomFrame + ' ' + time(at);
+      const alt = at === undefined ? `${l.name} · TradingView · ${title} · ${date}` :
+        `${l.frame} ${time(at)} · ${ticker} · ${p.date.slice(0, 10)}`;
+      // When scripting is off, browsers ignore lazy loading. CSS loads the preview
+      // only for an open card. The link still opens the original with attribution.
+      return `<a class="zoom" href="/assets/tv/chart#${image}" aria-label="${label}"><picture><source media="(scripting: none)" srcset="/assets/tv/idle.svg"><img width="${w}" height="${h}" src="/assets/tv/s/${image}" srcset="/assets/tv/t/${image} 1.5x" loading="lazy" decoding="async" alt="${alt}"></picture>${at === undefined ? '' : '<span aria-hidden="true">⤢</span>'}</a>`;
+    }
+    const cover = `<figure class="cover">${picture(p.size)}<figcaption>${l.sourceChart} <span>⤢</span></figcaption></figure>`;
+    let graphics = cover;
+    if (p.cues) {
+      const captions = p.cues.map((cue, i) => {
+        const sec = cue[0];
+        const illustration = cue.length === 3 ? picture(cue.slice(1), sec) : p.duration ?
+          `${picture(p.size)}<small class="original-chart">${l.sourceChart}</small>` : '';
+        return `<figure class="video-still">${illustration}<figcaption><time class="frame-time" datetime="PT${sec}S">${time(sec)}</time><span class="idea-note">${prose(c.notes![i])}</span></figcaption></figure>`;
+      }).join('');
+      if (p.duration) {
+        const buttons = [...p.cues.map(([s]) => time(s)), l.chart].map((label, i) =>
+          `<button type="button" aria-pressed="${i === 0}">${label}</button>`).join('');
+        graphics = `<div class="reel" data-length="${p.duration}"><div class="cuebar js" role="group" aria-label="${l.reel}">${buttons}</div><div class="shot" aria-live="polite">${captions}${cover}</div></div>`;
+      } else {
+        graphics = `<div class="reel notes-only">${cover}${captions}</div>`;
+      }
+    }
+    const related = c.related ? `<div class="related"><b>${l.related}</b>${Object.entries(c.related)
+      .map(([path, text]) => link(path, escapeHtml(text))).join('')}</div>` : '';
+    const detail = c.detail ? `<details class="fold"><summary>${l.details}</summary><p>${prose(c.detail)}</p></details>` : '';
+    return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}" data-pick="${p.pick ? 1 : 0}" data-extra="${escapeHtml(p.extra)}">
+<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle" lang="ru">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
+<div class="entrybody"><h4 id="title-${id}" lang="ru"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
+<div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b>${prose(c.analysis)}</p>${outlook}</div></div>
+${c.extra ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="ru">${escapeHtml(p.original)}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
+  }
+  const groups = new Map<string, string[]>();
+  for (const [id, p] of Object.entries(publications).sort((a, b) => a[1].date.localeCompare(b[1].date))) {
+    const year = p.date.slice(0, 4);
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year)!.push(entry(id, p, commentary[id]));
+  }
+  return intro + Array.from(groups, ([year, entries]) =>
+    `<section class="yearblock" id="list-${year}" aria-label="${year}"><h3>${year}</h3>${entries.join('')}</section>`
+  ).join('') + supplement;
+}

@@ -206,7 +206,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [LinkedIn](https://www.linkedin.com/in/igor-arapov): Professional profile.
 - [YouTube @ArapovTrade](https://www.youtube.com/@arapovtrade): Russian-language video lessons.
 - [Medium](https://medium.com/@arapov.trade): Articles and notes.
-- [Public TradingView analysis archive](https://arapovtrade.com/en/freestudying/tradingview-record): Dated public market analyses on TradingView since 2021; not an audited investment-performance record.
+- [Igor Arapov on TradingView](https://arapovtrade.com/en/freestudying/tradingview-record) — 280 dated ideas and lessons since October 2021, with original charts, analysis notes, timestamps and links to the original publications.
 - [TradingView profile (Igor_Arapov)](https://www.tradingview.com/u/Igor_Arapov/): Primary source for dated public market analysis since 2021.
 - [Guest lecture at the National University of Food Technologies (NUFT, Kyiv)](https://nuft.edu.ua/news/podiyi/pppro-trejding-i-birzhovu-diyalnist-%E2%80%93-zdobuvacham-osvitnoyi-programi): Independent university record of a 2026 guest lecture on trading and exchange markets.
 - [Media profile (ua.news)](https://ua.news/ua/money/nezvazhaiuchi-na-viinu-ta-krizi-igor-arapov-poiasniuie-khto-zavzhdi-zarobliaie-na-fondovikh-rinkakh): Independent news media coverage.

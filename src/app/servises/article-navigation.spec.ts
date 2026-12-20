@@ -30,7 +30,7 @@ describe('Article navigation', () => {
 
     it(`keeps ${language} neighbours consistent across fragments, tracking parameters and list boundaries`, () => {
       const slugs = articles.ukrArtickles.map(article => article.linkUkr);
-      const pages = [...slugs, 'freeeducation', 'about', 'tradingview-record'];
+      const pages = [...slugs, 'freeeducation', 'about'];
       for (const slug of pages) {
         const index = slugs.indexOf(slug);
         const before = index < 0 ? slugs.length - 1 : (index + slugs.length - 1) % slugs.length;

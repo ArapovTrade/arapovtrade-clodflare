@@ -1,3 +1,4 @@
+import { injectTradingViewArchive } from '../../../../../tradingview/archive';
 import { tradingViewRecordImage, tradingViewRecordMetadata } from '../../../../../servises/tradingview-record-metadata';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
@@ -25,6 +26,7 @@ import { Router } from '@angular/router';
 })
 export class HomeRuBlogOnehundredSevenComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
+  private readonly archive = injectTradingViewArchive('ru');
 
   constructor(
     private meta: Meta,
@@ -219,11 +221,12 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
         {
           '@type': 'Article',
           url: 'https://arapovtrade.com/ru/freestudying/tradingview-record',
-          headline: tradingViewRecordMetadata.ru.title,
+          headline: tradingViewRecordMetadata.ru.heading,
           description: tradingViewRecordMetadata.ru.description,
           inLanguage: 'ru',
           datePublished: '2026-02-21T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-20T00:00:00Z',
+          articleSection: 'Примеры сделок',
           image: [`https://arapovtrade.com${tradingViewRecordImage}`],
           mainEntityOfPage: {
           '@type': 'WebPage',
