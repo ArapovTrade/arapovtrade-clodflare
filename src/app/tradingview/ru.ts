@@ -95,7 +95,7 @@ const edition: Edition = {
 <div class="words"><h4>Какой факт заставил меня пересмотреть вывод?</h4>
 <p>10 мая биткоин закрыл день на 82 210 USDT. Уже 17 мая закрытие составило 77 458. Цена снова оказалась под уровнем, который я считал поддержкой.</p>
 <p>К 7 июня на графике видно, как после неудачной попытки закрепиться выше 80 000 цена вернулась к нижней границе диапазона. В этом обзоре я снова говорю о медвежьей фазе. Разница между двумя разборами в том, что покупатели смогли пробить уровень, но не смогли его удержать.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-ZRKeo2bs">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/breakout-strategy">Пробой и ретест ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/breakout-strategy">Пробой и ретест</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2025" id="year-2025" aria-labelledby="ht2025">
 <div class="over">Золото <i></i> 2025</div>
@@ -123,7 +123,7 @@ const edition: Edition = {
 <div class="words"><h4>Что видно под уровнем?</h4>
 <p>Цена вышла ниже поддержки. Внизу на графике я обвёл столбец объёма. Теперь посмотрите прямо над ним. После резкого снижения золото вернулось к прежней границе.</p>
 <p>Можно ли по этому столбцу определить, сколько позиций закрыли принудительно? Нет. В обзоре я рассматривал ликвидации как одну из возможных причин продаж. На графике мы видим объём и то, как далеко продавцам удалось продвинуть цену.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-5H1eQ5j6">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/volume-analysis">Объёмный анализ рынка ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/volume-analysis">Объёмный анализ рынка</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2024" id="year-2024" aria-labelledby="ht2024">
 <div class="over">BTC / USDT <i></i> 2024</div>
@@ -151,7 +151,7 @@ const edition: Edition = {
 <div class="words"><h4>Что изменилось к 14 февраля?</h4>
 <p>На четырёхчасовом графике виден новый максимум. Синим я отметил один из возможных путей цены при возврате вниз. На дату записи справа от последних свечей оставалось свободное место.</p>
 <p>Теперь можно проверить этот вариант. Через семь дней биткоин закрылся на 51 849 USDT, через 30 дней — на 69 500. Глубокого снижения к отмеченным на рисунке минимумам за этот период не произошло.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-nD5XCvH1">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/chart-reading">Как читать график ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/chart-reading">Как читать график</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2023" id="year-2023" aria-labelledby="ht2023">
 <div class="over">BTC / USDT <i></i> 2023</div>
@@ -190,7 +190,7 @@ const edition: Edition = {
 <div class="words"><h4>На каком объёме начался следующий отскок?</h4>
 <p>На часовом графике видно, как после очередного снижения покупатели снова попытались перехватить инициативу. Цена пошла вверх, а объём по мере роста уменьшался.</p>
 <p>В обзоре я допускал подъём к ближайшему сопротивлению. Для вывода о смене тренда мне нужно было увидеть, что покупатели способны продолжить движение и после этого отскока.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-iUFVw0uJ">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/wyckoff-method">Метод Вайкоффа ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/wyckoff-method">Метод Вайкоффа</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2022" id="year-2022" aria-labelledby="ht2022">
 <div class="over">BTC / USDT <i></i> 2022</div>
@@ -240,7 +240,7 @@ const edition: Edition = {
 <div class="words"><h4>Что изменилось за один день?</h4>
 <p>Вечером прошла распродажа на объёме. 2 июня я уже сомневался, что рост от 30 000 продолжится. В новом обзоре я выделил 28 400 как уровень, пробой которого мог ускорить снижение.</p>
 <p>18 июня минимум на Binance составил 17 622 USDT. Цена приблизилась к области, которую я отмечал в мае. По дороге я успел пересмотреть локальный сценарий роста. Если оставить только первый и последний график, эта часть анализа потеряется.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-Dzp85051">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/support-and-resistance-levels">Уровни поддержки и сопротивления ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/support-and-resistance-levels">Уровни поддержки и сопротивления</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2021" id="year-2021" aria-labelledby="ht2021">
 <div class="over">BTC / USDT <i></i> 2021</div>
@@ -268,7 +268,7 @@ const edition: Edition = {
 <div class="words"><h4>Почему я назвал этот рост ловушкой для покупателей?</h4>
 <p>Внутри обведённого участка цена резко поднялась и почти сразу вернулась обратно. Покупатели, которые вошли во время этого роста, вскоре увидели цену ниже своих покупок.</p>
 <p>В правой части графика видно, как ускорились продажи. Но на этом проверку заканчивать рано. Через неделю после первой публикации биткоин закрылся выше, чем 24 октября. На трёхминутном графике и за целую неделю мы оцениваем разные движения.</p><a class="intext" href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-q4JzQsQn">Исходное описание и график</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/price-action">Price Action ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/ru/freestudying/price-action">Price Action</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Предыдущая публикация">←</button><button class="more" type="button"></button></div></div></section></div></section>
 <section id="paths" class="pane">
 <h2>Как менялся мой взгляд на рынок</h2>

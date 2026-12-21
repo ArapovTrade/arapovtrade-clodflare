@@ -95,7 +95,7 @@ const edition: Edition = {
 <div class="words"><h4>What made me reconsider my conclusion?</h4>
 <p>On May 10, Bitcoin closed the day at 82,210 USDT. By May 17, it had closed at 77,458. Price was back below the level I’d seen as support.</p>
 <p>By June 7, the chart showed that after failing to hold above 80,000, price had returned to the bottom of the range. In this review, I’m talking about a bearish phase again. What changed between the two reviews? Buyers managed to break through the level but couldn’t hold it.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-ZRKeo2bs">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/breakout-strategy">Breakout and retest ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/breakout-strategy">Breakout and retest</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2025" id="year-2025" aria-labelledby="ht2025">
 <div class="over">Gold <i></i> 2025</div>
@@ -123,7 +123,7 @@ const edition: Edition = {
 <div class="words"><h4>What can we see below the level?</h4>
 <p>Price moved below support. I circled a volume bar at the bottom of the chart. Now look directly above it. After a sharp drop, gold returned to the previous boundary.</p>
 <p>Can we tell from that bar how many positions were forcibly closed? No. In the review, I considered liquidations as one possible cause of the selling. What the chart shows is volume and how far sellers managed to push price.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-5H1eQ5j6">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/volume-analysis">Market volume analysis ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/volume-analysis">Market volume analysis</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2024" id="year-2024" aria-labelledby="ht2024">
 <div class="over">BTC / USDT <i></i> 2024</div>
@@ -151,7 +151,7 @@ const edition: Edition = {
 <div class="words"><h4>What had changed by February 14?</h4>
 <p>The four-hour chart shows a new high. I drew one possible path for a pullback in blue. At the time of recording, the space to the right of the latest candles was still empty.</p>
 <p>We can now check that scenario. Seven days later, Bitcoin closed at 51,849 USDT. After 30 days, it closed at 69,500. There was no deep decline to the lows I’d marked on the chart during that period.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-nD5XCvH1">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/chart-reading">How to read a chart ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/chart-reading">How to read a chart</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2023" id="year-2023" aria-labelledby="ht2023">
 <div class="over">BTC / USDT <i></i> 2023</div>
@@ -190,7 +190,7 @@ const edition: Edition = {
 <div class="words"><h4>How much volume was there when the next bounce began?</h4>
 <p>The hourly chart shows buyers trying to regain control after another decline. Price started rising, but volume fell as the rally progressed.</p>
 <p>In the review, I thought a rise to the nearest resistance was possible. Before calling a trend change, I needed to see that buyers could keep the move going beyond that bounce.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-iUFVw0uJ">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/wyckoff-method">Wyckoff method ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/wyckoff-method">Wyckoff method</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2022" id="year-2022" aria-labelledby="ht2022">
 <div class="over">BTC / USDT <i></i> 2022</div>
@@ -240,7 +240,7 @@ const edition: Edition = {
 <div class="words"><h4>What changed in one day?</h4>
 <p>That evening, the market sold off on heavy volume. By 2 June, I doubted the rally from 30,000 would continue. In my new review, I marked 28,400 as the level where a breakdown could accelerate the decline.</p>
 <p>On 18 June, Bitcoin hit a low of 17,622 USDT on Binance. Price had come close to the area I marked in May. Along the way, I’d revised my short-term bullish outlook. If you look only at the first and last charts, you miss that part of the analysis.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-Dzp85051">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/support-and-resistance-levels">Support and resistance levels ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/support-and-resistance-levels">Support and resistance levels</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section>
 <section class="case" data-year="2021" id="year-2021" aria-labelledby="ht2021">
 <div class="over">BTC / USDT <i></i> 2021</div>
@@ -268,7 +268,7 @@ const edition: Edition = {
 <div class="words"><h4>Why did I call this rally a bull trap?</h4>
 <p>In the circled area, price shot up and almost immediately fell back. Buyers who entered during that rally soon saw price drop below their entry points.</p>
 <p>On the right of the chart, you can see selling accelerate. But it’s too early to stop checking. A week after my first post, Bitcoin closed higher than on 24 October. A three-minute chart and a full week show us different moves.</p><a class="intext" href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-q4JzQsQn">Post description and chart</a></div></section>
-<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/price-action">Price Action ↗</a>
+<div class="footcase"><a target="_blank" rel="noopener" href="/en/freestudying/price-action">Price Action</a>
 <div class="stepnav" hidden><button class="back" type="button" aria-label="Previous publication">←</button><button class="more" type="button"></button></div></div></section></div></section>
 <section id="paths" class="pane">
 <h2>How my market outlook changed</h2>

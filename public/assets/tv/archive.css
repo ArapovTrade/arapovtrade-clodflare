@@ -69,7 +69,13 @@ details[open]>summary:after{content:'−'}
 .fields{display:grid;grid-template-columns:1.25fr 1.5fr 1fr 1fr;gap:12px;margin:12px 0}
 .fields label{font-size:14px;font-weight:600;min-width:0}.filters input[type=search],select{display:block;width:100%;border:1px solid #b8d1e0;border-radius:7px;background:white;padding:0 12px;font-size:16px;height:44px;min-width:0;font-weight:400}select{margin-top:4px;text-overflow:ellipsis}
 .filters small{display:block;font-size:14px}.meta{gap:8px 16px;flex-wrap:wrap;font-size:14px;font-weight:600}.honor{color:#845300;background:#fff4da;padding:3px 8px;border-radius:5px}
-.entry h4{font-size:clamp(22px,2.25vw,29px);margin:8px 0 20px}.entry h4 a{text-decoration:none;color:var(--head)}.entry h4 a:after{content:' ↗';font-size:.65em;color:var(--blue)}.entry h4 a:hover{text-decoration:underline}
+.entry h4{font-size:clamp(22px,2.25vw,29px);margin:8px 0 20px}.entry h4 a{text-decoration:none;color:var(--head)}.entry h4 a:hover{text-decoration:underline}
+/* Word joiner keeps the SVG arrow with the final word on narrow screens. */
+.entry h4 a::after,.footcase>a::after{
+  content:"\2060";
+  padding-inline-end:.82em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M4 2h10v10' fill='none' stroke='%23007db7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center/.66em .66em;
+}
 .entrygrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start;margin-bottom:18px}
 figure{margin:0}.entrygrid figure img,.frames img{width:100%;object-fit:contain;border:1px solid var(--stroke);border-radius:9px;max-height:340px}
 figcaption{font-size:13px;margin-top:6px;display:flex;justify-content:space-between;align-items:center}figcaption span{font-size:18px}
