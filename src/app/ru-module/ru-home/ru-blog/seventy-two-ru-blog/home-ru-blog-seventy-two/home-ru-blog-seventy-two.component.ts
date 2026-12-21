@@ -220,6 +220,7 @@ export class HomeRuBlogSeventyTwoComponent {
       '@graph': [
         {
           '@type': 'Article',
+          inLanguage: 'ru',
           headline: 'Price Action: структура рынка, уровни и свечные реакции',
           description:
             'Как Price Action связывает структуру рынка, уровни поддержки и сопротивления и свечные реакции. Откаты, пробои, подтверждение сценария и контроль риска.',

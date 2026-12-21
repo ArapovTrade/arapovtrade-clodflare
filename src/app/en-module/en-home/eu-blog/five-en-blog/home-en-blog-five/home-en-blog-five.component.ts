@@ -204,7 +204,7 @@ export class HomeEnBlogFiveComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'XRP (Ripple) in Trading: What Makes Its Analysis Different',
+            'What is XRP, and how does it differ from Ripple?',
           description:
             'What XRP and the Ripple network are, how cross-border payments work, the impact of the SEC case and the risks for traders.',
            author: {

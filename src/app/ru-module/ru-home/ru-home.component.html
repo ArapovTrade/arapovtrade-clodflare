@@ -60,8 +60,9 @@
     </div>
   </div>
 
+  <main>
   <div class="author-page_section-one">
-    <div class="header-new_block" data-aos="fade-down" data-aos-delay="300">
+    <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
       <div class="header-logo-block">
         <div
           class="header-logo"
@@ -78,7 +79,7 @@
         >
       </div>
 
-      <div class="nav-bar">
+      <nav aria-label="Основное меню" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
@@ -117,7 +118,7 @@
             </a>
           </li>
         </ul>
-      </div>
+      </nav>
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
@@ -269,7 +270,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </header>
     <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
       <div class="author-page_main-block_image-block">
         <picture class="author-photo">
@@ -1085,7 +1086,8 @@
   </div>
 
   <!-- Footer -->
-  <div class="footer">
+  </main>
+  <footer class="footer">
     <div class="footer-main-block">
       <div class="logo-body">
         <div class="frame-29">
@@ -1396,5 +1398,5 @@
         'bg-shapes-footer-light': !isDark,
       }"
     ></div>
-  </div>
+  </footer>
 </div>

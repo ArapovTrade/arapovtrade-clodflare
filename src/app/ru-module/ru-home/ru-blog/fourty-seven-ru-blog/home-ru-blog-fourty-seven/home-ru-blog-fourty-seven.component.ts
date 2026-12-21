@@ -220,7 +220,7 @@ export class HomeRuBlogFourtySevenComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Индикатор MACD в трейдинге: почему он работает хуже ожиданий',
+            'Индикатор MACD: что показывает и как читать сигналы',
           description:
             'Индикатор MACD: настройки, сигнальная линия и гистограмма, пересечения и дивергенции. Как читать сигналы и не попадать на ложные.',
            author: {

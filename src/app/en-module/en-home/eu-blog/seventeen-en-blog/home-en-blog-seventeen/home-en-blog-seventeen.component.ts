@@ -201,7 +201,7 @@ export class HomeEnBlogSeventeenComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            "Memecoins: What They Are and Why It's a Casino, Not an Investment",
+            "Memecoins: what they are and what can cause losses",
           description:
             'What memecoins are, what holds their price up, why it is pure speculation on hype and how not to be left holding a worthless token.',
            author: {

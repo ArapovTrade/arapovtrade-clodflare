@@ -204,7 +204,7 @@ export class HomeEnBlogTwentyComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Storing Crypto Safely: Where to Keep Your Coins in 2026',
+          headline: 'How to store cryptocurrency and protect wallet access',
           description:
             'How to safely store cryptocurrency: hot and cold wallets, the seed phrase, hardware wallets and rules for protecting assets from theft.',
            author: {

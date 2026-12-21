@@ -204,7 +204,7 @@ export class HomeEuBlogThirtyFourComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Order Types on the Exchange: Every Order and How to Use It',
+            'Trading order types: market, limit and stop orders',
           description:
             'Types of orders on the exchange: market, limit, stop and stop-limit. How they differ, when to use them and how they get filled.',
            author: {

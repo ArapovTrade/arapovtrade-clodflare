@@ -229,7 +229,7 @@ export class HomeRuBlogEightComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Bitcoin в трейдинге: как анализировать и торговать BTC в 2026 году',
+            'Торговля Bitcoin: как анализировать BTC и планировать сделку',
           description:
             'Что такое биткоин, как работает блокчейн, майнинг и ограниченная эмиссия, в чём ценность BTC и какие риски у первой криптовалюты.',
            author: {

@@ -217,7 +217,7 @@ export class HomeUkBlogSeventeenComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Мемкоїни: що це і чому це казино, а не інвестиція',
+          headline: 'Мемкоїни: випуск, продаж і ризик втрати коштів',
           description:
             'Що таке мемкоїни, на чому тримається їхня ціна, чому це чиста спекуляція на хайпі і як не лишитися зі знеціненим токеном на руках.',
           author: {

@@ -220,7 +220,7 @@ export class HomeUkBlogThirtySixComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Копітрейдинг: що це і чому це не трейдинг',
+          headline: 'Копітрейдинг: як повторюються угоди та їхній ризик',
           description:
             'Що таке копітрейдинг, як копіювати угоди успішних трейдерів, у чому плюси, ризики і чому сліпе копіювання часто веде до втрат.',
           author: {

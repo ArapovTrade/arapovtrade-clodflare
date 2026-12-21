@@ -80,6 +80,8 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 
 - [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with live chart examples.
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
+- [Trading Knowledge Map](https://arapovtrade.com/en/freestudying/library-knowledge-map): Four study routes connecting the library topics.
+- [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): Books, course materials and publication records.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
 - [How Long Does It Take to Learn to Trade from Scratch?](https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading): Estimate how long 100 demo trades will take and use a trading journal to check your progress.
 - [How to Make Money Trading and Become a Trader](https://arapovtrade.com/en/freestudying/how-to-make-money-trading): Follow a stock trade on a chart, compare returns across account sizes and practise with a free chart exercise.
@@ -120,6 +122,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 - [Support and Resistance Levels](https://arapovtrade.com/en/freestudying/support-and-resistance-levels): Three candlestick charts show how to draw price zones, compare bounces and recognise a retest after a break below support.
 - [Chart Patterns](https://arapovtrade.com/en/freestudying/chart-patterns): Classic price patterns and their meaning.
 - [Candlestick Patterns](https://arapovtrade.com/en/freestudying/candlestick-patterns): Price Action patterns and how to read them.
+- [Price Action](https://arapovtrade.com/en/freestudying/price-action): How candle reactions at support and resistance fit the market structure.
 - [Breakout Strategy](https://arapovtrade.com/en/freestudying/breakout-strategy): Trading breakouts and avoiding false ones.
 - [Fibonacci Levels](https://arapovtrade.com/en/freestudying/fibonacci-levels): Retracement and extension levels.
 - [Elliott Waves](https://arapovtrade.com/en/freestudying/elliott-waves): Wave structure of price movement.

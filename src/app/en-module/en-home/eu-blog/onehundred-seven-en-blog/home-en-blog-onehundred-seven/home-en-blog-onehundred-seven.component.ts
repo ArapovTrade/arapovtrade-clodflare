@@ -229,9 +229,9 @@ export class HomeEnBlogOnehundredSevenComponent implements OnInit {
           dateModified: '2026-12-20T00:00:00Z',
           articleSection: 'Trade Examples',
           image: [`https://arapovtrade.com${tradingViewRecordImage}`],
-          mainEntity: {
+          mainEntityOfPage: {
             '@type': 'WebPage',
-          '@id': 'https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years',
+            '@id': 'https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years',
           },
           author: {
              '@type': 'Person',

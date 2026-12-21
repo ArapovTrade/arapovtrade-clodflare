@@ -202,7 +202,7 @@ export class HomeEnBlogTenComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            "Crypto Arbitrage: What It Is and Why It Doesn't Work for Beginners",
+            "Crypto arbitrage: prices, execution and costs",
           description:
             'What crypto arbitrage is, how people earn on price differences between exchanges, what types of arbitrage exist and where the risks hide.',
            author: {

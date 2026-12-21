@@ -219,7 +219,7 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Індикатор ATR у трейдингу: волатильність і фіксація прибутку',
+            'Індикатор ATR: істинний діапазон, розрахунок та захисний вихід',
           description:
             'Що таке індикатор ATR (Average True Range), як він вимірює волатильність і як використати його для розрахунку стопів та розміру позиції.',
           author: {

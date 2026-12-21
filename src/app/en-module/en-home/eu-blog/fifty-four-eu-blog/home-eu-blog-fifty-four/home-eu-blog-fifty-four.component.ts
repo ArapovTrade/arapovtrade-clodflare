@@ -201,7 +201,7 @@ export class HomeEuBlogFiftyFourComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            "Do Chart Patterns Work? What's Real and What's a Coin Flip",
+            "Chart patterns: how to recognise and check a setup",
           description:
             'Chart patterns in technical analysis: triangles, flags, head and shoulders, double top. How to spot them and trade the breakouts.',
            author: {

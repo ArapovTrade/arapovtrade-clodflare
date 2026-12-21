@@ -205,7 +205,7 @@ export class HomeEnBlogFourtySevenComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'MACD indicator explained: why it works worse than you expect',
+            'MACD indicator: calculation, signals and settings',
           description:
             'The MACD indicator: settings, signal line and histogram, crossovers and divergences. How to read its signals and avoid false ones.',
            author: {

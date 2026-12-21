@@ -203,7 +203,7 @@ export class HomeEuBlogThirtySixComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: "Copy trading: what it is and why it's not really trading",
+          headline: "Copy Trading: How It Works and What to Check",
           description:
             'What copy trading is, how to copy the trades of successful traders, the pros, the risks and why blind copying often leads to losses.',
            author: {

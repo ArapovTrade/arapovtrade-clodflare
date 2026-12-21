@@ -357,6 +357,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
         {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/ru/freestudying/freeeducation#article',
+          inLanguage: 'ru',
           headline:
             'Бесплатный курс по трейдингу для начинающих - Игорь Арапов',
           description: courseMetadata.ru.description,

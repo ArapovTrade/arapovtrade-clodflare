@@ -18,18 +18,21 @@ $projectArapov-theme: mat.define-theme(
 );
 
  
-:root {
-  // The library paginator uses a page-size select,
-  // a form field, navigation buttons and tooltips.
+// Material is used by the library paginator. Its tooltip renders in the CDK
+// overlay, outside the catalogue. Keep these selectors global for SPA navigation.
+mat-paginator.custom-paginator,
+.cdk-overlay-container {
   @include mat.core-theme($projectArapov-theme);
-  @include mat.tooltip-theme($projectArapov-theme);
-  @include mat.form-field-theme($projectArapov-theme);
-  @include mat.select-theme($projectArapov-theme);
-  @include mat.paginator-theme($projectArapov-theme);
-  @include mat.button-theme($projectArapov-theme);
-  @include mat.icon-button-theme($projectArapov-theme);
 }
 
+.cdk-overlay-container {
+  @include mat.tooltip-theme($projectArapov-theme);
+}
+
+mat-paginator.custom-paginator {
+  @include mat.paginator-theme($projectArapov-theme);
+  @include mat.icon-button-theme($projectArapov-theme);
+}
 
 // English, Russian, Ukrainian, accented names and symbols used in lessons.
 // tools/subset-fonts.py builds all five UI faces from this same list.
@@ -69,7 +72,7 @@ $lato-ui-range: U+0020-007E, U+00A0, U+00A7, U+00A9, U+00AB, U+00AD-00AE, U+00B0
   font-family: 'Lato', 'Lato Article Fallback', Arial, sans-serif;
 }
 
- .main-container, .main-container   {
+ .main-container {
   max-width: 1580px;
  }
  .desktop-nav,.author-page_main-block{
@@ -83,11 +86,6 @@ html {
 
 body {
   margin: 0;
-}
-body.loading {
-  filter: blur(5px);
-  pointer-events: none;
-  z-index: 10000;
 }
 *,
 *::after,

@@ -218,7 +218,7 @@ export class HomeUkBlogFiveComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'XRP (Ripple) у трейдингу: особливості аналізу',
+          headline: 'Що таке XRP і чим він відрізняється від Ripple',
           description:
             'Що таке XRP і мережа Ripple, як працюють транскордонні платежі, вплив судової справи SEC та ризики для трейдерів.',
           author: {

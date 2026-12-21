@@ -3,6 +3,7 @@
   [ngStyle]="{ 'background-color': isDark ? '#141500' : '#FFFFFF' }"
 >
   <div>
+    <main aria-labelledby="what-is-arapov-trade">
     <div
       [ngClass]="{
         'open-ecosystem': true,
@@ -11,7 +12,7 @@
       }"
     >
       <div>
-        <div class="header-new_block">
+        <header class="header-new_block">
           <div class="header-logo-block">
             <div
               class="header-logo"
@@ -28,7 +29,7 @@
             >
           </div>
 
-          <div class="nav-bar">
+          <nav aria-label="Головне меню" class="nav-bar">
             <!-- Список для десктопа -->
             <ul
               class="nav-list desktop-nav"
@@ -71,7 +72,7 @@
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           <div class="langAndThere_block">
             <div class="lang-switcher" [class.open]="dropdownOpen">
@@ -233,7 +234,7 @@
               </button>
             </div>
           </div>
-        </div>
+        </header>
 
         <div class="mask_drop-menu" *ngIf="menuOpen">
           <div
@@ -2288,7 +2289,8 @@
       </div>
     </div>
 
-    <div class="footer">
+    </main>
+    <footer class="footer">
       <div class="footer-main-block">
         <div class="logo-body">
           <div class="frame-29">
@@ -2456,6 +2458,6 @@
           'bg-shapes-footer-light': !isDark,
         }"
       ></div>
-    </div>
+    </footer>
   </div>
 </div>

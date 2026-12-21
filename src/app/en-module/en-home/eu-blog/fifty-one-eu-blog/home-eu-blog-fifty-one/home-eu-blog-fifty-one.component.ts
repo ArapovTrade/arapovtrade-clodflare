@@ -203,7 +203,7 @@ export class HomeEuBlogFiftyOneComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'The ATR Indicator in Trading: Volatility and Locking In Profit',
+            'ATR indicator: what it measures and how to use it',
           description:
             'What the ATR (Average True Range) indicator is, how it measures volatility and how to use it to set stops and calculate position size.',
            author: {

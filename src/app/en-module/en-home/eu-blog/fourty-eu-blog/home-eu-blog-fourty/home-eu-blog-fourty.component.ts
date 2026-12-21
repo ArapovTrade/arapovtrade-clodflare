@@ -201,7 +201,7 @@ export class HomeEuBlogFourtyComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Trade management in trading: take-profit, break-even, trailing and hedge',
+            'Trade Management: Profit Targets, Break-Even Stops and Partial Exits',
           description:
             'How to manage a trade after entry: moving to breakeven, partial closing, trailing stop and the discipline of exiting by plan, not emotion.',
            author: {

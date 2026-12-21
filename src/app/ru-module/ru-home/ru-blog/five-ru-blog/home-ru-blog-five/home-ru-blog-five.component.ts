@@ -219,7 +219,7 @@ export class HomeRuBlogFiveComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'XRP (Ripple) в трейдинге: особенности анализа',
+          headline: 'Что такое XRP и чем он отличается от Ripple',
           description:
             'Что такое XRP и сеть Ripple, как работают трансграничные платежи, влияние судебного дела SEC и риски для трейдеров.',
            author: {

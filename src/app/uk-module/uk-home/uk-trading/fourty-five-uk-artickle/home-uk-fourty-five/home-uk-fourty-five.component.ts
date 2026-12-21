@@ -261,6 +261,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
         {
           '@type': 'Article',
           '@id': 'https://arapovtrade.com/uk/freestudying/freeeducation#article',
+          inLanguage: 'uk',
           headline:
             'Безкоштовний курс з трейдингу для початківців - Ігор Арапов',
           description: courseMetadata.uk.description,

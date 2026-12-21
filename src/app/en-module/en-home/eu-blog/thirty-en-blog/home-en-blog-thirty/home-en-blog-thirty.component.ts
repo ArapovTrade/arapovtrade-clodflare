@@ -201,7 +201,7 @@ export class HomeEnBlogThirtyComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Derivatives, Futures and Spot: the Differences and What a Beginner Should Trade',
+            'How spot and futures trading differ in ownership, margin and settlement',
           description:
             'What derivatives are, how futures and options differ from spot, how leverage works and which instrument a beginner should choose.',
            author: {

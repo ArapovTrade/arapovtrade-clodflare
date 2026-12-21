@@ -221,6 +221,7 @@ export class HomeUkBlogSeventyTwoComponent {
       '@graph': [
         {
           '@type': 'Article',
+          inLanguage: 'uk',
           headline: 'Price Action: структура ринку, рівні та свічкові реакції',
           description:
             'Як Price Action поєднує структуру ринку, рівні підтримки й опору та свічкові реакції. Відкати, пробої, підтвердження сценарію та контроль ризику.',

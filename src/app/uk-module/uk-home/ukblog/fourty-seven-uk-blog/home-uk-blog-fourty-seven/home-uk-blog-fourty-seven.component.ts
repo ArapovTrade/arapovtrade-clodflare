@@ -220,7 +220,7 @@ export class HomeUkBlogFourtySevenComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Індикатор MACD: чому він працює гірше за очікування',
+          headline: 'Індикатор MACD: лінії, гістограма та перевірка сигналів',
           description:
             'Індикатор MACD: налаштування, сигнальна лінія та гістограма, перетини та дивергенції. Як читати сигнали і не потрапляти на хибні.',
           author: {

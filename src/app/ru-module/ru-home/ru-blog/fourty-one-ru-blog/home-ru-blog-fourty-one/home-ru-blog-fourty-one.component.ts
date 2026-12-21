@@ -218,7 +218,7 @@ export class HomeRuBlogFourtyOneComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Трейдинг с нуля для новичка: с чего начать в 2026 году',
+          headline: 'С чего начать самостоятельное обучение трейдингу',
           description:
             'Трейдинг для начинающих с нуля: как устроены рынки, какие нужны навыки, первые шаги и типичные ошибки новичков. Гайд от arapovtrade.com',
            author: {

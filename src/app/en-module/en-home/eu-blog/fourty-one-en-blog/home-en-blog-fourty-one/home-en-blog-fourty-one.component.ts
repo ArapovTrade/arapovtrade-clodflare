@@ -203,7 +203,7 @@ export class HomeEnBlogFourtyOneComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Trading From Scratch for Beginners: Where to Start in 2026',
+            'Trading for Beginners: From the Basics to Your First Demo Trade',
           description:
             'Trading for beginners from scratch: how markets work, what skills you need, first steps and typical beginner mistakes. A guide from arapovtrade.com',
            author: {

@@ -203,7 +203,7 @@ export class HomeEuBlogFiftyNineComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'AI in Trading and Price Prediction: What Neural Networks Can Do and Where Their Limit Is',
+            'AI in trading: uses, testing and limitations',
           description:
             'What neural networks really can do on the market, what is beyond them, why AI does not predict the future and how to use it as a tool, not an oracle.',
            author: {

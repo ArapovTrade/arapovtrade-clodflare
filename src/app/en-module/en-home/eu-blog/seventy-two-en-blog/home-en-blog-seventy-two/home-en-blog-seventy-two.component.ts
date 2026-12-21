@@ -203,6 +203,7 @@ export class HomeEnBlogSeventyTwoComponent {
       '@graph': [
         {
           '@type': 'Article',
+          inLanguage: 'en',
           headline: 'Price Action: Market Structure, Levels and Candlestick Reactions',
           description:
             'Learn how Price Action connects market structure, support and resistance, and candlestick reactions. Explore pullbacks, breakouts, confirmation and risk.',

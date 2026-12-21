@@ -217,7 +217,7 @@ export class HomeRuBlogThirtyFourComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Ордера на бирже: все типы заявок и как их применять',
+          headline: 'Что такое ордер в трейдинге и какие бывают типы',
           description:
             'Виды ордеров на бирже: рыночный, лимитный, стоп и стоп-лимитный. Чем отличаются, когда применять и как они исполняются.',
            author: {

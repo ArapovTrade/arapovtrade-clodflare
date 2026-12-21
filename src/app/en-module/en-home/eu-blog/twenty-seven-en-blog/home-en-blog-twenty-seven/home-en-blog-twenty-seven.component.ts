@@ -203,7 +203,7 @@ export class HomeEnBlogTwentySevenComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Trading assets: gold, oil and stock indices by volume and levels',
+            'Trading gold, oil and stock indices explained',
           description:
             'How to trade gold, oil and stock indices: the fundamental drivers, the features of each instrument and approaches to analysis.',
            author: {

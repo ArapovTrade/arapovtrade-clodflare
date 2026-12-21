@@ -203,7 +203,7 @@ export class HomeEnBlogTwentySixComponent implements OnInit {
         {
           '@type': 'Article',
           headline:
-            'Trading Psychology: Why It Beats Strategy and How to Keep Emotions Under Control',
+            'Trading Psychology: Fear, Greed and Following Your Rules',
           description:
             'How emotions affect trading: fear, greed, FOMO and tilt. The cognitive biases and the techniques that help you trade by the system.',
            author: {

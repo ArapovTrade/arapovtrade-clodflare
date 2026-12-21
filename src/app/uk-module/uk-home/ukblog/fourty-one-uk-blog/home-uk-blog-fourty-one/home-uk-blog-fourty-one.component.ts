@@ -218,7 +218,7 @@ export class HomeUkBlogFourtyOneComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Трейдинг з нуля для новачка: з чого почати у 2026 році',
+          headline: 'З чого почати трейдинг і як тренуватися на деморахунку',
           description:
             'Трейдинг для початківців з нуля: як влаштовані ринки, які потрібні навички, перші кроки та типові помилки новачків. Гайд від arapovtrade.com.',
           author: {

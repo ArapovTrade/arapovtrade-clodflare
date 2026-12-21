@@ -58,8 +58,9 @@
       </ul>
     </div>
   </div>
+  <main>
   <app-course-page locale="uk" [dark]="isDark">
-    <div class="header-new_block">
+    <header class="header-new_block">
       <div class="header-logo-block">
         <div
           class="header-logo"
@@ -76,7 +77,7 @@
         >
       </div>
 
-      <div class="nav-bar">
+      <nav aria-label="Головне меню" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
@@ -109,7 +110,7 @@
             </a>
           </li>
         </ul>
-      </div>
+      </nav>
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
@@ -261,10 +262,11 @@
           </button>
         </div>
       </div>
-    </div>
+    </header>
   </app-course-page>
 
-  <div class="footer">
+  </main>
+  <footer class="footer">
     <div class="footer-main-block">
       <div class="logo-body">
         <div class="frame-29">
@@ -435,5 +437,5 @@
         'bg-shapes-footer-light': !isDark,
       }"
     ></div>
-  </div>
+  </footer>
 </div>

@@ -9,7 +9,7 @@
   }"
 >
   <div class="author-page_section-one">
-    <div class="header-new_block" data-aos="fade-down" data-aos-delay="300">
+    <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
       <div class="header-logo-block">
         <div
           class="header-logo"
@@ -26,7 +26,7 @@
         >
       </div>
 
-      <div class="nav-bar">
+      <nav aria-label="Основное меню" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
           [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
@@ -65,7 +65,7 @@
             </a>
           </li>
         </ul>
-      </div>
+      </nav>
 
       <div class="langAndThere_block">
         <div class="lang-switcher" [class.open]="dropdownOpen">
@@ -232,7 +232,7 @@
           </button>
         </div>
       </div>
-    </div>
+    </header>
   </div>
   <div class="mask_drop-menu" *ngIf="menuOpen">
     <div
@@ -318,7 +318,7 @@
     <a href="https://wa.me/+380506308200" rel="noopener noreferrer">WhatsApp</a>
   </details>
 
-  <div class="footer">
+  <footer class="footer">
     <div class="footer-main-block">
       <div class="logo-body">
         <div class="frame-29">
@@ -461,5 +461,5 @@
         'bg-shapes-footer-light': !isDark,
       }"
     ></div>
-  </div>
+  </footer>
 </div>

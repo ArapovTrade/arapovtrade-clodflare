@@ -217,7 +217,7 @@ export class HomeRuBlogSeventeenComponent implements OnInit {
       '@graph': [
         {
           '@type': 'Article',
-          headline: 'Мемкоины: что это и почему это казино, а не инвестиция',
+          headline: 'Мемкоины: что это и какие есть риски',
           description:
             'Что такое мемкоины, на чём держится их цена, почему это чистая спекуляция на хайпе и как не остаться с обесценившимся токеном на руках.',
            author: {
