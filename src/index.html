@@ -113,8 +113,47 @@
       })();
     </script>
     <app-root></app-root>
-    
+    <script>
+      (() => {
+        const id = 'G-NSN8GDFD5F';
+        if (location.hostname !== 'arapovtrade.com') return;
 
-    
+        function startAnalytics() {
+          if (window['ga-disable-' + id] || navigator.globalPrivacyControl ||
+              navigator.doNotTrack === '1') return;
+
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('consent', 'default', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          window.gtag('js', new Date());
+          // The GA4 stream already measures history changes on Angular navigation.
+          window.gtag('config', id, {
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(tag);
+        }
+
+        function scheduleAnalytics() {
+          if (window.requestIdleCallback) {
+            window.requestIdleCallback(startAnalytics, { timeout: 1500 });
+          } else {
+            window.setTimeout(startAnalytics, 0);
+          }
+        }
+
+        document.addEventListener('arapov:ready', () => {
+          if (document.readyState === 'complete') scheduleAnalytics();
+          else window.addEventListener('load', scheduleAnalytics, { once: true });
+        }, { once: true });
+      })();
+    </script>
   </body>
 </html>
