@@ -71,7 +71,7 @@ details[open]>summary:after{content:'−'}
 .filters small{display:block;font-size:14px}.meta{gap:8px 16px;flex-wrap:wrap;font-size:14px;font-weight:600}.honor{color:#845300;background:#fff4da;padding:3px 8px;border-radius:5px}
 .entry h4{font-size:clamp(22px,2.25vw,29px);margin:8px 0 20px}.entry h4 a{text-decoration:none;color:var(--head)}.entry h4 a:hover{text-decoration:underline}
 /* Word joiner keeps the SVG arrow with the final word on narrow screens. */
-.entry h4 a::after,.footcase>a::after{
+.footcase>a::after{
   content:"\2060";
   padding-inline-end:.82em;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 14 2M4 2h10v10' fill='none' stroke='%23007db7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center/.66em .66em;
