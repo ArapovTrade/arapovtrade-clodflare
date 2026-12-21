@@ -65,7 +65,7 @@ export class HomeUkBlogElevenComponent implements OnInit {
         'Криптовалюта, блокчейн, монети й токени. Як перевірити біржу, зберігання та умови першої угоди й почати з навчальної практики.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
 
     this.gerRandom();
   }
@@ -237,7 +237,7 @@ export class HomeUkBlogElevenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/crypto-basics',

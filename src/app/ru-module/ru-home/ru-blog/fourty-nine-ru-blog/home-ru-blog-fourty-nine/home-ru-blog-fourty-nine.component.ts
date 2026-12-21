@@ -67,7 +67,7 @@ export class HomeRuBlogFourtyNineComponent implements OnInit {
         'Уровни Фибоначчи: как строить сетку коррекции, ключевые уровни 0.382, 0.5, 0.618 и почему это ориентир для зон интереса, а не сигнал.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
 
     this.gerRandom();
   }
@@ -238,7 +238,7 @@ export class HomeRuBlogFourtyNineComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/fibonacci-levels',

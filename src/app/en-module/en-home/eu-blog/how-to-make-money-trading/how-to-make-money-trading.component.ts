@@ -50,7 +50,7 @@ export class HowToMakeMoneyTradingEnComponent implements OnInit {
       headline: article.titleEn,
       description: article.descrEn,
       datePublished: '2026-12-16',
-      dateModified: '2026-12-17',
+      dateModified: '2026-12-21',
       articleSection: article.groupsEng[0],
       inLanguage: 'en',
       image: site + article.imgUkr,

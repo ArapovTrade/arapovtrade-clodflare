@@ -68,7 +68,7 @@ export class HomeUkBlogSeventyTwoComponent {
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-20' });
 
-  this.meta.updateTag({ name: 'dateModified', content: '2026-12-20' });
+  this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
     
 
     this.gerRandom();
@@ -242,7 +242,7 @@ export class HomeUkBlogSeventyTwoComponent {
             },
           },
           datePublished: '2026-10-20T00:00:00Z',
-          dateModified: '2026-12-20T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
 
           image: {
             '@type': 'ImageObject',

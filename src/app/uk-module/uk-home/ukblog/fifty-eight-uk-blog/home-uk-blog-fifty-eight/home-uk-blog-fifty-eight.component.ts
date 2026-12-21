@@ -62,7 +62,7 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
         'Індикатор Ішимоку: хмара Кумо, лінії Tenkan і Kijun, визначення тренду та сигналів. Як читати систему і не перевантажувати графік.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
 
     this.gerRandom();
   }
@@ -234,7 +234,7 @@ export class HomeUkBlogFiftyEightComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/ichimoku-cloud',

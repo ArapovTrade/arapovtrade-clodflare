@@ -66,7 +66,7 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
         'Як розрахувати ATR, врахувати розрив між свічками й порівняти відстань до стоп-лосу з недавнім розмахом ціни. Чому ATR не показує напрямку руху.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-12' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
 
     this.gerRandom();
   }
@@ -239,7 +239,7 @@ export class HomeUkBlogFiftyOneComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-12T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/atr-indicator',

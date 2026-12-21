@@ -64,7 +64,7 @@ export class HomeEuBlogFiftySevenComponent implements OnInit {
         'See how volume-weighted average price (VWAP) is calculated and how choosing a new starting point for Anchored VWAP changes the line on a TradingView chart.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
 
     this.gerRandom();
   }
@@ -224,7 +224,7 @@ export class HomeEuBlogFiftySevenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-21T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/vwap-indicator',
