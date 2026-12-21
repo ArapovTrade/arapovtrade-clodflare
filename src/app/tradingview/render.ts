@@ -88,7 +88,7 @@ export async function renderArchive(lang: Locale) {
 
   function link(path: string, text: string) {
     if (!/^[a-z0-9-]+(?:#[\w-]+)?$/.test(path)) throw Error('Invalid theory link ' + path);
-    return `<a class="concept" href="/${lang}/freestudying/${path}" target="_blank" rel="noopener">${text}</a>`;
+    return `<a href="/${lang}/freestudying/${path}" target="_blank" rel="noopener">${text}</a>`;
   }
   const prose = (text: string) => escapeHtml(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g,
     (_, caption, path) => link(path, caption));
@@ -122,9 +122,10 @@ export async function renderArchive(lang: Locale) {
       const label = at === undefined ? l.zoom : l.zoomFrame + ' ' + time(at) + ' · ' + frameTicker;
       const alt = at === undefined ? `${l.name} · TradingView · ${title} · ${date}` :
         `${l.frame} ${time(at)} · ${frameTicker} · ${p.date.slice(0, 10)}`;
-      // When scripting is off, browsers ignore lazy loading. CSS loads the preview
-      // only for an open card. The link still opens the original with attribution.
-      return `<a class="zoom" href="/assets/tv/chart#${image}" aria-label="${label}"><picture><source media="(scripting: none)" srcset="/assets/tv/idle.svg"><img width="${w}" height="${h}" src="/assets/tv/s/${image}" srcset="/assets/tv/t/${image} 1.5x" loading="lazy" decoding="async" alt="${alt}"></picture>${at === undefined ? '' : '<span aria-hidden="true">⤢</span>'}</a>`;
+      // No-script browsers ignore lazy loading. open-cards.css supplies the
+      // preview on disclosure. The original and its attribution stay linked.
+      // The optional high-DPI candidate is added only when opening the card.
+      return `<a class="zoom" href="/assets/tv/chart#${image}" aria-label="${label}"><picture><source media="(scripting: none)" srcset="/assets/tv/idle.svg"><img width="${w}" height="${h}" src="/assets/tv/s/${image}" loading="lazy" decoding="async" alt="${alt}"></picture></a>`;
     }
     const cover = `<figure class="cover">${picture(p.size)}<figcaption>${l.sourceChart} <span>⤢</span></figcaption></figure>`;
     let graphics = cover;
@@ -136,12 +137,10 @@ export async function renderArchive(lang: Locale) {
         const illustration = cue.length === 3 ? picture(cue.slice(1), sec, frameTicker) : p.duration && !instruments ?
           `${picture(p.size)}<small class="original-chart">${l.sourceChart}</small>` : '';
         const market = instruments && cue.length === 3 ? `<strong>${frameTicker}</strong> · ` : '';
-        return `<figure class="video-still">${illustration}<figcaption><time class="frame-time" datetime="PT${sec}S">${time(sec)}</time><span class="idea-note">${market}${prose(c.notes![i])}</span></figcaption></figure>`;
+        return `<figure>${illustration}<figcaption><time datetime="PT${sec}S">${time(sec)}</time><span>${market}${prose(c.notes![i])}</span></figcaption></figure>`;
       }).join('');
       if (p.duration) {
-        const buttons = [...p.cues.map(([s]) => time(s)), l.chart].map((label, i) =>
-          `<button type="button" aria-pressed="${i === 0}">${label}</button>`).join('');
-        graphics = `<div class="reel" data-length="${p.duration}"><div class="cuebar js" role="group" aria-label="${l.reel}">${buttons}</div><div class="shot" aria-live="polite">${captions}${cover}</div></div>`;
+        graphics = `<div class="reel" data-length="${p.duration}"><div class="shot" aria-live="polite">${captions}${cover}</div></div>`;
       } else {
         graphics = `<div class="reel notes-only">${cover}${captions}</div>`;
       }
@@ -149,11 +148,11 @@ export async function renderArchive(lang: Locale) {
     const related = c.related ? `<div class="related"><b>${l.related}</b>${Object.entries(c.related)
       .map(([path, text]) => link(path, escapeHtml(text))).join('')}</div>` : '';
     const detail = c.detail ? `<details class="fold"><summary>${l.details}</summary><p>${prose(c.detail)}</p></details>` : '';
-    return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}" data-pick="${p.pick ? 1 : 0}" data-extra="${instrument}">
-<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle" lang="${lang}">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
-<div class="entrybody"><h4 id="title-${id}" lang="${lang}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
+    return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}"${p.pick ? ' data-pick="1"' : ''} data-extra="${instrument}">
+<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
+<div class="entrybody"><h4 id="title-${id}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
 <div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b>${prose(c.analysis)}</p>${outlook}</div></div>
-${c.extra ?? ''}${series.get(id) ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original" lang="${lang}">${description}</p></details>${related}<button type="button" class="js collapse">${l.close}</button></div></details></article>`;
+${c.extra ?? ''}${series.get(id) ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original">${description}</p></details>${related}</div></details></article>`;
   }
   const groups = new Map<string, string[]>();
   for (const [id, p] of Object.entries(publications).sort((a, b) => a[1].date.localeCompare(b[1].date))) {
@@ -161,7 +160,10 @@ ${c.extra ?? ''}${series.get(id) ?? ''}${detail}<details class="fold"><summary>$
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year)!.push(entry(id, p, commentary[id]));
   }
-  return intro + Array.from(groups, ([year, entries]) =>
+  // Keep controls used only by the interactive viewer out of every closed
+  // entry. All chart links, times and annotations are ordinary HTML above.
+  const controls = `<template class="entry-controls"><div class="cuebar js" role="group" aria-label="${l.reel}"><button type="button">${l.chart}</button></div><button type="button" class="js collapse">${l.close}</button></template>`;
+  return intro + controls + Array.from(groups, ([year, entries]) =>
     `<section class="yearblock" id="list-${year}" aria-label="${year}"><h3>${year}</h3>${entries.join('')}</section>`
   ).join('') + supplement;
 }

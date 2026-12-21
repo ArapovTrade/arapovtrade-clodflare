@@ -54,7 +54,7 @@ function searchText(el){
  if(!terms.has(el)){
   terms.set(el,norm([$('h4',el).textContent,el.dataset.symbol,el.dataset.extra,
    $('.original',el).textContent,$('.message',el).textContent,
-   ...$$('.idea-note',el).map(n=>n.textContent)].join(' ')));
+   ...$$('.reel figcaption time + span',el).map(n=>n.textContent)].join(' ')));
  }
  return terms.get(el);
 }
@@ -133,11 +133,7 @@ function draw(target){
  const selected=target?$('.card',target):null;
  if(open&&open!==selected)open.open=false;
  if(selected){
-  const bar=$('.cuebar',selected);
-  if(bar&&!initialized.has(bar)){
-   choose(bar,bar.firstElementChild);
-   initialized.add(bar);
-  }
+  prepareCard(selected);
   selected.open=true;
  }
  for(const s of groups)s.hidden=!$('.entry:not([hidden])',s);
@@ -262,8 +258,29 @@ const choose=(bar,button)=>{
  const figures=bar.nextElementSibling.children;
  [...bar.children].forEach((el,i)=>{el.setAttribute('aria-pressed',String(el===button));figures[i].hidden=el!==button});
 };
-// Closed cards need no frame updates. Keep the selection when a card reopens.
-const initialized=new WeakSet();
+// Build just the controls for the opened card. Reopening it keeps its frame.
+const controls=$('template.entry-controls',archive).content;
+function prepareCard(card){
+ if($('.collapse',card))return;
+ // Supply the same high-density preview before the browser sees the open
+ // card. With scripts disabled the base preview comes from open-cards.css.
+ for(const img of $$('.zoom img',card)){
+  img.srcset=img.getAttribute('src').replace('/assets/tv/s/','/assets/tv/t/')+' 1.5x';
+ }
+ const shot=$('.shot',card);
+ if(shot){
+  const bar=$('.cuebar',controls).cloneNode(true);
+  const chart=bar.firstElementChild;
+  for(const time of $$('figcaption time',shot)){
+   const button=chart.cloneNode(false);
+   button.textContent=time.textContent;
+   bar.insertBefore(button,chart);
+  }
+  shot.before(bar);
+  choose(bar,bar.firstElementChild);
+ }
+ $('.entrybody',card).append($('.collapse',controls).cloneNode(true));
+}
 root.addEventListener('click',ev=>{
  const button=ev.target.closest('.cuebar button');
  if(button){choose(button.parentElement,button);return}
