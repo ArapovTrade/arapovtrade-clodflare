@@ -1,0 +1,156 @@
+{
+  "description": "Exact Google Fonts WOFF2 files referenced by the previous production build. SIL OFL 1.1 licenses in each family directory. No changes to font binaries or unicode-range declarations.",
+  "css_sha256": "3cd579407b402132b3eba1cfba2ce4d136729dd374ca74df0a23475b880215be",
+  "files": [
+    {
+      "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4jMm4bHQ.woff2",
+      "path": "adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4jMm4bHQ.woff2",
+      "bytes": 18144,
+      "sha256": "aac885531abb49268ee1a0f33fceac64b2a6b541377fa6a3d1e760aedcce14a5"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4kMm4bHQ.woff2",
+      "path": "adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4kMm4bHQ.woff2",
+      "bytes": 16000,
+      "sha256": "daf472da3ccdf0f2562149b128747a36919cf747b2c8ecb6e7f4faa90b69f426"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4nMm4.woff2",
+      "path": "adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4nMm4.woff2",
+      "bytes": 32208,
+      "sha256": "7d0b4af97a6a5d09646c8fa656913324939c5330b98de94729346be6452df371"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4pMm4bHQ.woff2",
+      "path": "adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4pMm4bHQ.woff2",
+      "bytes": 17316,
+      "sha256": "d96f7b818fef206ab446d70f9d1427f33b5dc2290f56f42c3fe10350d406ec42"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4qMm4bHQ.woff2",
+      "path": "adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4qMm4bHQ.woff2",
+      "bytes": 14812,
+      "sha256": "eab2128c8feabe6414748fddc1536a0aa24030ded0d3a7e38284caafc7c50f86"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1cw9DuHpM.woff2",
+      "path": "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1cw9DuHpM.woff2",
+      "bytes": 9868,
+      "sha256": "4d97fd473083e39c42204492f23626787ea036cbb45dc3c9c926114dd62c2700"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1cwtDuHpM.woff2",
+      "path": "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1cwtDuHpM.woff2",
+      "bytes": 29556,
+      "sha256": "2239cea544338b4de9b0344f8ce6b2aed761afe2173d40edd6a7cf49fb9308f7"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2",
+      "path": "bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2",
+      "bytes": 35436,
+      "sha256": "698f9960927e7b5a0c38e5bf388cd0a6e42d855062fe70366cf5057664e39401"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2",
+      "path": "geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2",
+      "bytes": 7420,
+      "sha256": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2",
+      "path": "geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2",
+      "bytes": 16512,
+      "sha256": "824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2",
+      "path": "geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2",
+      "bytes": 8004,
+      "sha256": "8fa40e5d248247735eb97a0bd593b8852440430600d6ba01364c31fe0abc1fe1"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2",
+      "path": "geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2",
+      "bytes": 15084,
+      "sha256": "6894439694946a589d157ece003086960a6a4013d74a813dab7602efdb3d8c09"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2",
+      "path": "geist/v5/gyByhwUxId8gMEwcGFU.woff2",
+      "bytes": 29400,
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4gaVI.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4gaVI.woff2",
+      "bytes": 18620,
+      "sha256": "a97a6ed7ef9f75c495e9224f5c59b2271d826e4a4345b738b390b0c76cc9f412"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4iaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4iaVIGxA.woff2",
+      "bytes": 8032,
+      "sha256": "0025ca3b76a91e56521236d78fc3b643145d86dbd20c2804f7ae47829e947421"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4jaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4jaVIGxA.woff2",
+      "bytes": 9460,
+      "sha256": "472831a27e9a639033913d4c72563578ad6d6ea77a5b57b03186d3a624c3194b"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4kaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4kaVIGxA.woff2",
+      "bytes": 11100,
+      "sha256": "08aec93f48938879be79e48f8e7c7af47fa288741bedeb9679835a21f9b49f95"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4saVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4saVIGxA.woff2",
+      "bytes": 3748,
+      "sha256": "39f3e62840bd86db41b487a16c24bf3235445e9acdcca48bbc2c5bf561aebdee"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4taVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4taVIGxA.woff2",
+      "bytes": 18008,
+      "sha256": "ef9e1a4ed554bd2f0a8102e856ab399cc7e162b2263667bebc2e6d28b337cf19"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4uaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4uaVIGxA.woff2",
+      "bytes": 15280,
+      "sha256": "6dbc7eadcc20f0d1f2dccddd62a5431e66e8f7bd675c3a5147270325fe1555a4"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4vaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x4vaVIGxA.woff2",
+      "bytes": 8676,
+      "sha256": "724dd98beeedf4319054f4dad30f605cf3d21649d1b4d0c4666237179e02dc36"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x5OaVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x5OaVIGxA.woff2",
+      "bytes": 10676,
+      "sha256": "32f17f449eae80819de68d5472d085a4264e82ac20680722f153d5d1385439bc"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x5caVIGxA.woff2",
+      "path": "opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1x5caVIGxA.woff2",
+      "bytes": 19632,
+      "sha256": "98cc3a868365cc47e298127e7b41ea6553fb21cd757c08ac4a1db06e78f9b92a"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "path": "sora/v17/xMQbuFFYT72XzQUpDg.woff2",
+      "bytes": 33652,
+      "sha256": "fa26406eeda9a3c6ec3d9ea8813c3045d6dc755e30c716d5c094e8ef43be5a7f"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQspDre2.woff2",
+      "path": "sora/v17/xMQbuFFYT72XzQspDre2.woff2",
+      "bytes": 15548,
+      "sha256": "c163c536f68befd99a83d4f17e8b88030e7f54229688a45c44f70c7149db7385"
+    }
+  ]
+}

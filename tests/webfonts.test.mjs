@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const base = 'public/assets/fonts/google-webfonts';
+const inventory = JSON.parse(readFileSync('tools/google-webfonts-provenance.json', 'utf8'));
+const css = readFileSync(join(base, 'webfonts.css'), 'utf8');
+const head = readFileSync('src/index.html', 'utf8').split('</head>')[0];
+const hash = data => createHash('sha256').update(data).digest('hex');
+
+test('all original Google font faces are local and the shared stylesheet is versioned', () => {
+  assert.equal(hash(css), inventory.css_sha256);
+  assert.equal((css.match(/@font-face\s*\{/g) || []).length, 30);
+  assert.equal((head.match(/\/assets\/fonts\/google-webfonts\/webfonts\.css\?v=/g) || []).length, 1);
+  assert.ok(head.includes('/assets/fonts/google-webfonts/webfonts.css?v=' + hash(css).slice(0, 12)));
+  assert.doesNotMatch(head, /fonts\.(googleapis|gstatic)\.com/);
+  assert.doesNotMatch(css, /https?:\/\//);
+  assert.deepEqual(new Set([...css.matchAll(/url\(\/assets\/fonts\/google-webfonts\/([^\)]+)\)/g)].map(m => m[1])), new Set(inventory.files.map(f => f.path)));
+});
+
+test('vendored font files match the exact recorded WOFF2 bytes and retain SIL OFL licenses', () => {
+  assert.equal(inventory.files.length, 25);
+  for (const entry of inventory.files) {
+    assert.match(entry.source, /^https:\/\/fonts\.gstatic\.com\/s\//);
+    const font = readFileSync(join(base, entry.path));
+    assert.equal(font.subarray(0, 4).toString(), 'wOF2');
+    assert.equal(font.length, entry.bytes);
+    assert.equal(hash(font), entry.sha256);
+    assert.match(readFileSync(join(base, entry.path.split('/')[0], 'OFL.txt'), 'utf8'), /SIL OPEN FONT LICENSE/);
+  }
+});
