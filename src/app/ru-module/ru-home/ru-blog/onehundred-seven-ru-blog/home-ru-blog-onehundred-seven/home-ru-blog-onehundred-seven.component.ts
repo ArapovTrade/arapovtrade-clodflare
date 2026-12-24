@@ -238,6 +238,7 @@ export class HomeRuBlogOnehundredSevenComponent implements OnInit {
             name: 'Igor Arapov',
             url: 'https://arapovtrade.com/ru',
           },
+          publisher: { '@id': 'https://arapovtrade.com/#organization' },
           about: [
             { '@type': 'Thing', name: 'Трейдинг' },
             { '@type': 'Thing', name: 'Технический анализ' },
