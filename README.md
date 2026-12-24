@@ -27,3 +27,21 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 # ArapovTestNew
 # arapovtrade-clodflare
+
+### Static asset retention across deployments
+
+`npm run build` builds the current 327-route static site and then runs
+`tools/retain-bundles.mjs`. This preserves exact, content-hashed root-level
+JavaScript/CSS assets from the current live deployment for 30 days after
+retirement. The small `/assets/build-retention.json` inventory (noindex) is
+generated during the build and reused on the next deployment. On the first
+deployment, the script discovers the existing live import graph from the
+homepage. It only fetches files that are missing from the new build, verifies
+content type and checksums, and never copies HTML or fabricates missing assets.
+
+A failed or inconsistent live asset check stops the deployment; the previous
+version remains live. Retry after resolving the reported issue. Use
+`ng build` alone for offline, local-only Angular work, not a production deploy.
+The retention limits intentionally stop an unexpectedly large release instead
+of silently evicting still-valid old assets. Historical files already absent
+before this mechanism cannot be restored automatically.

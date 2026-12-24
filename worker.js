@@ -22,7 +22,10 @@ export default {
     // The old prerender also emitted Ukrainian routes without their /uk prefix.
     // Redirect only when the localized page exists, keeping the query string.
     const path = url.pathname.replace(/\/$/, '');
-    const destination = aliases.get(path) ?? (legacyPath.test(path) ? '/uk' + path : null);
+    // Some AI clients include the closing Markdown link punctuation from llms.txt.
+    // Accept only this observed suffix on English library URLs, and only for real pages.
+    const malformedLlms = url.pathname.match(/^(\/en\/freestudying\/[a-z0-9-]+)(?:\)|%29)(?::|%3[aA])$/);
+    const destination = aliases.get(path) ?? malformedLlms?.[1] ?? (legacyPath.test(path) ? '/uk' + path : null);
     if (destination) {
       const target = new URL(url);
       target.pathname = destination;

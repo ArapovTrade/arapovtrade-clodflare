@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, readFile, readdir, rm } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import { retainBundles, MANIFEST } from '../tools/retain-bundles.mjs';
+
+const time = new Date('2026-12-24T06:40:00Z');
+const currentMain = 'main-AAAAAAAA.js';
+const oldMain = 'main-BBBBBBBB.js';
+const shared = 'chunk-CCCCCCCC.js';
+const oldChunk = 'chunk-DDDDDDDD.js';
+const style = 'styles-EEEEEEEE.css';
+const retainedChunk = 'chunk-FFFFFFFF.js';
+const expiredChunk = 'chunk-GGGGGGGG.js';
+const currentBytes = 'import("./chunk-CCCCCCCC.js");';
+const oldBytes = 'import("./chunk-DDDDDDDD.js"); import("./chunk-CCCCCCCC.js");';
+const sharedBytes = 'export const n = 1;';
+const olderBytes = 'export const n = 2;';
+const styleBytes = 'body{color:#000}';
+function meta(name, bytes) {
+  return { name, size: Buffer.byteLength(bytes), sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+const definePage = (main) => '<html><link rel="stylesheet" href="' + style + '"><script src="' + main + '"></script></html>';
+async function fixture(t) {
+  const dir = await mkdtemp(join(tmpdir(), 'arapov-retention-test-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  await Promise.all([
+    writeFile(join(dir, currentMain), currentBytes),
+    writeFile(join(dir, shared), sharedBytes),
+    writeFile(join(dir, style), styleBytes),
+    writeFile(join(dir, 'index.html'), definePage(currentMain)),
+  ]);
+  return dir;
+}
+function response(text, type = 'application/javascript', status = 200) {
+  return new Response(text, { status, headers: { 'Content-Type': type } });
+}
+function mock(routes) {
+  const calls = [];
+  const fetcher = async (url, options) => {
+    assert.equal(url.origin, 'https://example.test');
+    assert.equal(options.redirect, 'error');
+    calls.push(url.pathname);
+    if (!Object.hasOwn(routes, url.pathname)) throw new Error('Unmocked request ' + url.pathname);
+    return routes[url.pathname]();
+  };
+  return { calls, fetcher };
+}
+function makeManifest() {
+  return {
+    schema: 1,
+    active: [meta(oldMain, oldBytes), meta(shared, sharedBytes), meta(oldChunk, olderBytes), meta(style, styleBytes)],
+    retained: [
+      { ...meta(retainedChunk, 'older-but-valid'), expiresAt: '2027-01-09T06:00:00Z' },
+      { ...meta(expiredChunk, 'expired'), expiresAt: '2026-12-23T06:00:00Z' },
+    ],
+  };
+}
+
+test('bootstrap follows the previous import graph and only fetches changed files', async t => {
+  const dir = await fixture(t);
+  const { fetcher, calls } = mock({
+    [MANIFEST]: () => response('missing', 'text/plain', 404),
+    '/': () => response(definePage(oldMain), 'text/html'),
+    ['/' + oldMain]: () => response(oldBytes),
+    ['/' + oldChunk]: () => response(olderBytes),
+  });
+  const m = await retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} });
+  assert.equal(m.active.length, 3);
+  assert.deepEqual(m.retained.map(e => e.name).sort(), [oldMain, oldChunk].sort());
+  assert.equal(m.retained[0].expiresAt, '2027-01-23T06:40:00.000Z');
+  assert.equal(await readFile(join(dir, oldMain), 'utf8'), oldBytes);
+  assert.equal(await readFile(join(dir, oldChunk), 'utf8'), olderBytes);
+  assert.equal(await readFile(join(dir, 'index.html'), 'utf8'), definePage(currentMain));
+  assert(!calls.includes('/' + shared));
+  assert(!calls.includes('/' + style));
+  assert.equal(calls.filter(p => p === '/').length, 2);
+});
+
+test('subsequent deployments retain previous files, preserve their expiry and drop expired ones', async t => {
+  const dir = await fixture(t);
+  const manifest = JSON.stringify(makeManifest());
+  const { fetcher, calls } = mock({
+    [MANIFEST]: () => response(manifest, 'application/json'),
+    ['/' + oldMain]: () => response(oldBytes),
+    ['/' + oldChunk]: () => response(olderBytes),
+    ['/' + retainedChunk]: () => response('older-but-valid'),
+  });
+  const m = await retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} });
+  assert.equal(m.active.length, 3);
+  assert.equal(m.retained.length, 3);
+  assert.equal(m.retained.find(e => e.name === retainedChunk).expiresAt, '2027-01-09T06:00:00Z');
+  assert.equal(m.retained.find(e => e.name === oldMain).expiresAt, '2027-01-23T06:40:00.000Z');
+  assert(!calls.includes('/' + expiredChunk));
+  assert(!calls.includes('/' + shared));
+  assert(!(await readdir(dir)).includes(expiredChunk));
+  assert.equal(await readFile(join(dir, retainedChunk), 'utf8'), 'older-but-valid');
+});
+
+test('invalid paths or checksums refuse the build and never write a bogus asset', async t => {
+  const dir = await fixture(t);
+  const invalid = makeManifest();
+  invalid.active.push(meta('../unsafe.js', 'unsafe'));
+  const malicious = mock({ [MANIFEST]: () => response(JSON.stringify(invalid), 'application/json') });
+  await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: malicious.fetcher, now: time }), /Invalid asset name/);
+  assert.deepEqual(malicious.calls, [MANIFEST]);
+  const manifest = JSON.stringify(makeManifest());
+  const wrong = mock({
+    [MANIFEST]: () => response(manifest, 'application/json'),
+    ['/' + oldMain]: () => response('wrong bytes'),
+  });
+  await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: wrong.fetcher, now: time }), /checksum mismatch/);
+  assert(!(await readdir(dir)).includes(oldMain));
+});
+
+test('HTML masquerading as a missing bundle and a changing live release are rejected', async t => {
+  const dir = await fixture(t);
+  const manifest = JSON.stringify(makeManifest());
+  const htmlInstead = mock({
+    [MANIFEST]: () => response(manifest, 'application/json'),
+    ['/' + oldMain]: () => response('<html>not found</html>', 'text/html'),
+  });
+  await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: htmlInstead.fetcher, now: time }), /Unexpected content type/);
+  let count = 0;
+  const changing = mock({
+    [MANIFEST]: () => response(++count === 1 ? manifest : manifest + '\n', 'application/json'),
+    ['/' + oldMain]: () => response(oldBytes),
+    ['/' + oldChunk]: () => response(olderBytes),
+    ['/' + retainedChunk]: () => response('older-but-valid'),
+  });
+  await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: changing.fetcher, now: time }), /deployment changed/);
+  assert(!(await readdir(dir)).includes(oldMain));
+});

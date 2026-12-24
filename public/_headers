@@ -1,2 +1,5 @@
 /index.csr
   X-Robots-Tag: noindex
+
+/assets/build-retention.json
+  X-Robots-Tag: noindex

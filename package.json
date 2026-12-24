@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
-   "build": "ng build",
+   "build": "ng build && node tools/retain-bundles.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:projectArapov": "node dist/project-arapov/server/server.mjs"

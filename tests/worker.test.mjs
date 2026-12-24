@@ -99,3 +99,24 @@ test('old TradingView links redirect once to the same language and preserve the 
     assert.equal((await visit(old, 'POST')).status, 404);
   }
 });
+
+test('malformed llms.txt links redirect only their exact punctuation to existing English articles', async () => {
+  const llms = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+  const targets = [...new Set([...llms.matchAll(/\(https:\/\/arapovtrade\.com(\/en\/freestudying\/[a-z0-9-]+)\):/g)].map(m => m[1]))];
+  assert(targets.length >= 28, 'the tested set includes the observed malformed links');
+  for (const target of targets) {
+    assert(paths.has(target));
+    for (const suffix of ['):', '%29%3A', '%29:', ')%3a']) {
+      for (const method of ['GET', 'HEAD']) {
+        const res = await visit(target + suffix + '?ref=llms', method);
+        assert.equal(res.status, 301, target + suffix);
+        assert.equal(res.headers.get('location'), site + target + '?ref=llms');
+      }
+    }
+  }
+  for (const path of ['/en/freestudying/missing):', '/ru/freestudying/telegram-trading-signals):',
+    '/en/freestudying/telegram-trading-signals)', '/en/freestudying/telegram-trading-signals):/', '/assets/missing.js):']) {
+    assert.equal((await visit(path)).status, 404, path);
+  }
+  assert.equal((await visit('/en/freestudying/telegram-trading-signals):', 'POST')).status, 404);
+});
