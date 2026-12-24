@@ -56,7 +56,7 @@ describe('Article navigation', () => {
           checkbox.checked = checked;
           checkbox.dispatchEvent(new Event('change'));
           expect(navigate.calls.mostRecent().args).toEqual([[library], {
-            queryParams: { group: group.slug },
+            fragment: 'group-' + group.slug,
           }]);
         }
       }

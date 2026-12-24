@@ -17,3 +17,13 @@ export function findLibraryGroup(value: string | null) {
     label === group.slug || label === group.uk || label === group.ru || label === group.en
   );
 }
+
+// Category filters are UI state, not separate indexable documents.
+export function libraryGroupFragment(value: string | null): string | undefined {
+  const group = findLibraryGroup(value);
+  return group ? `group-${group.slug}` : undefined;
+}
+
+export function libraryGroupFromFragment(fragment: string | null) {
+  return libraryGroups.find(group => fragment === `group-${group.slug}`);
+}

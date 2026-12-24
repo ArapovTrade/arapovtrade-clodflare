@@ -34,7 +34,7 @@
                     <div class="side-bar_groups-title">{{ text.filter }}<hr></div>
                     @for (group of groups; track group.slug) {
                       <a class="side-bar_groups-item" [routerLink]="['/', lang, 'freestudying']"
-                         [queryParams]="{ group: group.slug }" [class.current]="selected.includes(group[lang])">
+                         [fragment]="'group-' + group.slug" [class.current]="selected.includes(group[lang])">
                         <span class="group-name-with-count">
                           <span>{{ group[lang] }}</span><span class="article-count">{{ counts[group[lang]] || 0 }}</span>
                         </span>

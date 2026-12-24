@@ -543,6 +543,10 @@
 
 <div class="free-courses_main-container">
   <div class="free-courses_main-container_artickle-block" id="scrollToTop" #catalogResults tabindex="-1">
+    <!-- Functional native targets for the non-indexable category filter fragments. -->
+    <div aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+      <span *ngFor="let category of categoryAnchors" [attr.id]="'group-' + category.slug"></span>
+    </div>
     <div class="item-flex">
       <div
         *ngFor="let article of filteredArticles; index as i"

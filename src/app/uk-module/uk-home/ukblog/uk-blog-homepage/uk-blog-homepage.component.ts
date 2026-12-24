@@ -9,6 +9,7 @@ import { artickle, ArticlesService } from '../../../../servises/articles.service
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
+import { libraryGroups, libraryGroupFromFragment } from '../../../../servises/library-groups';
 import { libraryPageIndex } from '../../../../servises/library-fragments';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
@@ -29,6 +30,7 @@ export class UkBlogHomepageComponent implements OnInit {
   private readonly libraryFilter = injectLibraryFilter('uk');
   private readonly restorePosition = injectLibraryPosition(() => this.currentPage);
   readonly onGroupChange = this.libraryFilter.onGroupChange;
+  readonly categoryAnchors = libraryGroups;
   private readonly scrollToTarget = injectTargetScroll();
   protected readonly covers = this.artickleServ.libraryCovers('uk');
 
@@ -128,7 +130,8 @@ export class UkBlogHomepageComponent implements OnInit {
     this.pageSize = event.pageSize;
     void this.router.navigate([], {
       relativeTo: this.activateRout,
-      fragment: this.currentPage ? 'page-' + (this.currentPage + 1) : undefined,
+      fragment: libraryGroupFromFragment(this.activateRout.snapshot.fragment)
+        ? (this.activateRout.snapshot.fragment ?? undefined) : this.currentPage ? 'page-' + (this.currentPage + 1) : undefined,
       queryParamsHandling: 'preserve',
       replaceUrl: true,
     });
