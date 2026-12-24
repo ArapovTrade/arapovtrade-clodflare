@@ -242,10 +242,12 @@
     <div class="author-page_main-block_image-block">
       <picture>
         <source media="(min-width: 1201px)" type="image/webp" srcset="/assets/redesignArapovTrade/img/free_courses_img.webp" />
+        <!-- The decorative hero is hidden up to 1200px. Avoid fetching its fallback even without JS. -->
+        <source media="(max-width: 1200px)" type="image/gif" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
         <img
           src="/assets/redesignArapovTrade/img/free_courses_img.png"
           width="554" height="496"
-          alt="" loading="lazy" fetchpriority="high" decoding="async"
+          alt="" loading="eager" fetchpriority="high" decoding="async"
         />
       </picture>
     </div>
