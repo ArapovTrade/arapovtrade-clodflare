@@ -120,37 +120,39 @@
       <section class="replay-trade">
         <h4 class="replay-trade-title"><button type="button" class="replay-trade-toggle" [attr.aria-expanded]="tradeExpanded()" aria-controls="replay-trade-content" (click)="tradeExpanded.set(!tradeExpanded())"><span>{{tr.title}}</span><span aria-hidden="true">{{tradeExpanded()?'⌄':'›'}}</span></button></h4>
         <div id="replay-trade-content" [hidden]="!tradeExpanded()">
-        <div class="replay-trade-head"><div>@if(!confirmed()){<p>{{tr.intro}}</p>}@else if(!activeTradePlan()){<p role="status">{{tr.noTrade}}</p>}</div>
-          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}@else if(!activeTradePlan()){<button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}
-        </div>
-        @if(tradeEnabled()){
           <div id="replay-trade-fields">
-            <fieldset class="replay-scenario"><legend>{{tr.side}}</legend><div class="replay-trade-sides">
-              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()" (click)="setTradeSide('long')">{{tr.long}}</button>
-              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()" (click)="setTradeSide('short')">{{tr.short}}</button>
-            </div></fieldset>
             <div class="replay-trade-entry"><span>{{quoteLabel(tr.entry)}}: <strong>{{price(tradeEntry())}} {{quoteDisplay}}</strong></span><small>{{tr.entryNote}}</small></div>
             <div class="replay-trade-fields">
               <div><label for="replay-equity">{{moneyLabel(tr.equity)}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
               <div><label for="replay-size">{{moneyLabel(tr.positionSize)}}</label><input id="replay-size" inputmode="decimal" type="text" [value]="tradeSize()" [readonly]="confirmed()" (input)="setTradeValue('size',$any($event.target).value)"/></div>
               <div><label for="replay-fee">{{tr.fee}}</label><input id="replay-fee" inputmode="decimal" type="text" [value]="tradeFee()" [readonly]="confirmed()" (input)="setTradeValue('fee',$any($event.target).value)"/></div>
               </div>
+            @if(calculatorPlan();as preview){
+              <dl class="replay-metrics replay-trade-metrics replay-volume-preview">
+                <div><dt>{{tr.quantity}}, {{baseAsset()}}</dt><dd>{{quantity(preview.quantity)}}</dd></div>
+              </dl>
+            }@else if(!confirmed()){<p class="replay-error" role="status">{{tradeError()}}</p>}
+            <button type="button" class="replay-quiet replay-exact-toggle" [attr.aria-expanded]="manualLevelsExpanded()" aria-controls="replay-exact-levels" (click)="manualLevelsExpanded.set(!manualLevelsExpanded())">{{tr.exactLevels}} {{manualLevelsExpanded()?'⌄':'›'}}</button>
+            <div id="replay-exact-levels" [hidden]="!manualLevelsExpanded()">
+            <fieldset class="replay-scenario"><legend>{{tr.side}}</legend><div class="replay-trade-sides">
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()" (click)="setTradeSide('long')">{{tr.long}}</button>
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()" (click)="setTradeSide('short')">{{tr.short}}</button>
+            </div></fieldset>
             <div class="replay-trade-fields replay-trade-levels">
               <div><label for="replay-stop">{{quoteLabel(tr.stop)}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
               <div><label for="replay-target">{{quoteLabel(tr.target)}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
             </div>
-            @if(activeTradePlan();as plan){
-              <dl class="replay-metrics replay-trade-metrics">
-                <div><dt>{{tr.quantity}}, {{baseAsset()}}</dt><dd>{{quantity(plan.quantity)}}</dd></div>
-                <div><dt>{{moneyLabel(tr.notional)}}</dt><dd>{{number(plan.notional,2)}} {{moneyUnit}}</dd></div>
-                @if(plan.riskPercent!==null){<div><dt>{{tr.risk}}</dt><dd>{{number(plan.riskPercent,2)}} %</dd></div>}
-                @if(plan.plannedLoss!==null){<div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</dd></div>}
-                @if(plan.plannedProfit!==null){<div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>}
-              </dl>
-            }@else if(!confirmed()){@if(tradeStop()||tradeTarget()){<p class="replay-error" role="status">{{tradeError()}}</p>}@else{<small class="replay-muted">{{tr.enterLevels}}</small>}}
-            @if(confirmed()&&activeTradePlan()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
+              @if(activeTradePlan();as plan){
+                @if(plan.riskPercent!==null||plan.plannedLoss!==null||plan.plannedProfit!==null){
+                  <dl class="replay-metrics replay-trade-metrics">
+                    @if(plan.riskPercent!==null){<div><dt>{{tr.risk}}</dt><dd>{{number(plan.riskPercent,2)}} %</dd></div>}
+                    @if(plan.plannedLoss!==null){<div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</dd></div>}
+                    @if(plan.plannedProfit!==null){<div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>}
+                  </dl>
+                }
+              }@else if(!confirmed()&&(tradeStop()||tradeTarget())){<p class="replay-error" role="status">{{tradeError()}}</p>}
+            </div>
           </div>
-        }
         </div>
       </section>
     </div>

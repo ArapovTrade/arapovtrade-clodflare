@@ -84,13 +84,14 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly visibleIndex=signal(cases[0].cutoffIndex);
  readonly confirmed=signal(false);readonly recent=signal(false);
  readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
- readonly tradeExpanded=signal(false);readonly tradeEnabled=signal(true);readonly tradeSide=signal<TradeSide>('long');
+ readonly tradeExpanded=signal(false);readonly manualLevelsExpanded=signal(false);readonly tradeEnabled=signal(true);readonly tradeSide=signal<TradeSide>('long');
  readonly tradeEquity=signal('10000');readonly tradeSize=signal('1000');readonly tradeFee=signal('0.1');
  readonly tradeStop=signal('');readonly tradeTarget=signal('');
  readonly quickTrade=signal(false);readonly quickStage=signal<'stop'|'target'|null>(null);
  readonly quickError=signal<'area'|'side'|null>(null);
 
  readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
+ readonly calculatorPlan=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planMarketPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:null,target:null});});
  readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
  readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),size=n(this.tradeSize()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(size>0))return this.tr.badPosition;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(size*(1+fee/100)>eq+4*Number.EPSILON*eq)return this.tr.positionTooLarge;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
  readonly activeTradePlan=computed(()=>{
@@ -251,7 +252,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
  nextCase(){this.newCase();this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();}}

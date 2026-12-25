@@ -57,7 +57,7 @@ test('the calculator starts collapsed and the first replay step locks the trade,
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
- assert.match(html,/@else if\(!activeTradePlan\(\)\)\{<p role="status">\{\{tr.noTrade\}\}/);
+ assert.doesNotMatch(html,/toggleTrade\(\)|tr.enable|tr.disable/);
  assert.match(html,/<div class="replay-decision"/);
  assert.doesNotMatch(html,/@if\(!confirmed\(\)\|\|tradeEnabled\(\)\)/);
  assert.ok(html.includes('id="replay-size"'));
@@ -83,14 +83,14 @@ const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getTex
 const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
 const positionExports={};
 new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
-const harnessCode='class ReplayHarness { '+['tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const harnessCode='class ReplayHarness { '+['calculatorPlan','tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
 const computed=fn=>fn;
 const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
 const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade','valueTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade,positionExports.valueTrade);
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
- Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
 test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
@@ -259,4 +259,9 @@ test('terminal panel sits below playback controls and original screenshot is rep
 
 test('trainer open button is primary and expanded collapse button is transparent secondary',()=>{
  assert.match(html,/\[class\.replay-primary\]="!expanded\(\)" \[class\.replay-secondary\]="expanded\(\)"/);
+});
+
+test('calculator preview computes position volume without opening a trade and exact inputs remain optional',()=>{
+ const h=makeHarness();assert.equal(h.calculatorPlan().quantity,10);assert.equal(h.activeTradePlan(),null);h.setTradeValue('size','500');assert.equal(h.calculatorPlan().quantity,5);h.reveal(1);assert.equal(h.tradeResult(),null);h.reset();assert.equal(h.manualLevelsExpanded(),false);
+ assert.match(html,/id="replay-exact-levels" \[hidden\]="!manualLevelsExpanded\(\)"/);assert.match(html,/calculatorPlan\(\);as preview/);
 });
