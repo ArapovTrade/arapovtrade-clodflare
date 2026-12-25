@@ -10,6 +10,7 @@ import { aboutMetadata } from './servises/about-metadata';
 import { library, libraryPageModified } from './servises/library-metadata';
 import { courseMetadata } from './servises/course-metadata';
 import {
+  ApplicationRef,
   Component,
   OnInit,
   ElementRef,
@@ -25,7 +26,7 @@ import {
   DOCUMENT
 } from '@angular/core';
 import { NavigationEnd, NavigationSkipped, NavigationSkippedCode, Router } from '@angular/router';
-import { takeUntil } from 'rxjs/operators';
+import { take, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { ArticlesService } from './servises/articles.service';
 import { LangService } from './servises/lang.service';
@@ -81,14 +82,26 @@ export class AppComponent implements OnInit, OnDestroy {
     private readonly injector: Injector,
     private readonly zone: NgZone,
     private readonly learningProgress: LearningProgressService,
+    private readonly applicationRef: ApplicationRef,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
     afterNextRender(() => this.zone.runOutsideAngular(() => this.trackReadingProgress()));
     afterNextRender(() => {
       this.learningProgress.init();
-      this.zone.runOutsideAngular(() => {
-        this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
-        this.stopLinkTargets = installLinkTargets(this.document);
+      // The first root render can precede lazy-route hydration. Inserting
+      // progress controls into the SSR article before hydration completes
+      // changes Angular's expected DOM sequence and can break the template.
+      // Let Angular finish its own stable cleanup, then enhance the live DOM.
+      this.applicationRef.isStable.pipe(filter(Boolean), take(1), takeUntil(this.destroy$)).subscribe(() => {
+        this.zone.runOutsideAngular(() => {
+          const view = this.document.defaultView;
+          if (!view) return;
+          this.learningFrame = view.requestAnimationFrame(() => {
+            this.learningFrame = undefined;
+            this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
+            this.stopLinkTargets = installLinkTargets(this.document);
+          });
+        });
       });
     });
   }
@@ -608,6 +621,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     this.stopTracking?.();
+    if (this.learningFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.learningFrame);
     this.stopLearning?.();
     this.stopLinkTargets?.();
     this.learningProgress.destroy();
@@ -819,6 +833,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
   @ViewChild('backToTop', { static: true }) private backToTop!: ElementRef<HTMLElement>;
   @ViewChild('progressPath', { static: true }) private progressPath!: ElementRef<SVGCircleElement>;
   private stopTracking?: () => void;
+  private learningFrame?: number;
   private stopLearning?: () => void;
   private stopLinkTargets?: () => void;
 
