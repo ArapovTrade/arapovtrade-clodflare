@@ -8,6 +8,9 @@
   --lp-text:#eef5fa;--lp-muted:#b7c9d7;--lp-link:#ffcd29;--lp-line:#345164;--lp-border:#3e637a;
   --lp-panel:#122c40;--lp-card:#19384d;--lp-select:#244658;--lp-button-text:#0c263a;
 }
+// Keep the viewport stable when the selected route changes the document height.
+// Scoped to the interactive routes page; other pages retain browser anchoring.
+@media(scripting:enabled){html:has(.learning-panel){overflow-anchor:none}}
 .learning-panel {overflow-anchor:none;background:var(--lp-panel);border:1px solid var(--lp-border);border-radius:15px;padding:22px 24px;margin:24px 0 30px;box-shadow:0 4px 15px rgba(0,61,100,.045);}
 .learning-panel *, .learning-mark *{box-sizing:border-box}
 .learning-panel [hidden],.learning-mark [hidden]{display:none!important}

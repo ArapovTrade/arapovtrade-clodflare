@@ -54,3 +54,9 @@ test('all existing route targets and anchors are present in prerendered HTML whe
     }
   }
 });
+
+
+test('route selection suppresses browser scroll anchoring only on the interactive learning map', () => {
+  const styles = readFileSync(root+'src/app/learning/learning.scss','utf8');
+  assert.match(styles, /@media\(scripting:enabled\)\{html:has\(\.learning-panel\)\{overflow-anchor:none\}\}/);
+});
