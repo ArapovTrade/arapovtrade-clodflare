@@ -40,11 +40,17 @@ export function createReplayModel(source:ReplaySourceCase):ReplayCase {
      const t=(step+MODEL_INITIAL)/MODEL_INITIAL*(visual.activity.length-1);
      const i=Math.floor(t),j=Math.min(i+1,visual.activity.length-1);
      const baseline=visual.activity[i]+(visual.activity[j]-visual.activity[i])*(t-i);
-     activity=Math.round(Math.max(4,Math.min(100,baseline*(.72+random()*.56)+impulse*6)));
+     // Preserve the relative volume profile sampled from the original visible chart.
+     void random();activity=Math.round(Math.max(4,Math.min(100,baseline)));
    }else{
      activity=Math.round(10+random()*30+impulse*46);
    }
-   rows.push(['S'+step,open,high,low,close,activity]);
+   const reviewed=step<=0?visual.verifiedBars?.find(b=>b.index===step+MODEL_INITIAL):undefined;
+   if(reviewed){
+     const [o,h,l,c]=reviewed.ohlc;
+     if(![o,h,l,c].every(valid)||h<Math.max(o,c)||l>Math.min(o,c)||c!==close||!reviewed.reference)throw new Error('Invalid source bar: '+source.id+' '+step);
+     rows.push(['S'+step,o,h,l,c,activity]);
+   }else rows.push(['S'+step,open,high,low,close,activity]);
  };
  // Each case has its own reviewed turning points. No generic trend from a
  // historic support to an arbitrary entry and no randomly reversed scenario.

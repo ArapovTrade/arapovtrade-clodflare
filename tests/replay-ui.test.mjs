@@ -53,5 +53,18 @@ test('the calculator opens immediately and the first replay step locks the trade
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
+ assert.ok(html.includes('id="replay-size"'));
+ assert.match(source,/planFixedPosition\(/);
+ assert.match(html,/plan.riskPercent/);
  assert.ok(html.includes('selected().thesis[lang].split'));
+});
+
+test('interactive chart renders author levels and selected source observations before replay',()=>{
+ assert.match(html,/graph\(\).authorLevels/);
+ assert.match(html,/graph\(\).highlights/);
+ assert.match(html,/class="replay-author-label"/);
+ assert.match(html,/class="replay-focus-outline"/);
+ assert.doesNotMatch(html,/class="replay-outcome-chart"/);
+ assert.match(html,/selected\(\).outcome.sourceUrl/);
+ assert.match(source,/this.controlGroups\(\).flatMap/);
 });

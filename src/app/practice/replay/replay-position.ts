@@ -5,9 +5,14 @@ export interface TradeInputs {
   side: TradeSide; equity: number; riskPercent: number; feePercent: number;
   entry: number; stop: number; target: number;
 }
+export interface FixedTradeInputs extends Omit<TradeInputs,'riskPercent'> {
+  /** Position value in quote currency at the planned entry, before commission. */
+  positionSize: number;
+}
 export interface TradePlan extends TradeInputs {
   quantity: number; notional: number; riskBudget: number; plannedLoss: number; plannedProfit: number;
 }
+export interface FixedTradePlan extends TradePlan { positionSize: number; }
 export type TradeExitReason = 'stop'|'target'|'ambiguous'|'marked';
 export interface TradeResult {
   reason: TradeExitReason; date: string; exit: number; gross: number; fees: number; net: number; equityPercent: number;
@@ -24,6 +29,23 @@ export function planTrade(i: TradeInputs):TradePlan|null {
   if(!Number.isFinite(quantity)||quantity<=0)return null;
   return {...i,quantity,notional:quantity*i.entry,riskBudget,plannedLoss:quantity*lossPerUnit,
     plannedProfit:quantity*((i.target-i.entry)*sign-(i.entry+i.target)*f)};
+}
+/** Plan a fixed-notional position. Stop/target change money risk, never quantity. */
+export function planFixedPosition(i: FixedTradeInputs):FixedTradePlan|null {
+  if(![i.equity,i.positionSize,i.feePercent,i.entry,i.stop,i.target].every(Number.isFinite))return null;
+  if(i.equity<=0||i.equity>1e9||i.positionSize<=0||i.feePercent<0||i.feePercent>5||i.entry<=0||i.stop<=0||i.target<=0)return null;
+  if(i.side!=='long'&&i.side!=='short')return null;
+  if(i.side==='long' ? !(i.stop<i.entry&&i.entry<i.target) : !(i.target<i.entry&&i.entry<i.stop))return null;
+  const f=i.feePercent/100, sign=i.side==='long'?1:-1;
+  // Require the position and entry commission to fit the account; do not silently resize.
+  const cost=i.positionSize*(1+f);
+  if(!Number.isFinite(cost)||cost>i.equity+4*Number.EPSILON*i.equity)return null;
+  const quantity=i.positionSize/i.entry;
+  const plannedLoss=quantity*(Math.abs(i.entry-i.stop)+(i.entry+i.stop)*f);
+  const plannedProfit=quantity*((i.target-i.entry)*sign-(i.entry+i.target)*f);
+  const riskPercent=100*(plannedLoss/i.equity);
+  if(!(quantity>0)||![quantity,plannedLoss,plannedProfit,riskPercent].every(Number.isFinite))return null;
+  return {...i,riskPercent,quantity,notional:i.positionSize,riskBudget:plannedLoss,plannedLoss,plannedProfit};
 }
 export function evaluateTrade(plan:TradePlan, candles:readonly ReplayCandle[]):TradeResult|null {
   if(!candles.length)return null;

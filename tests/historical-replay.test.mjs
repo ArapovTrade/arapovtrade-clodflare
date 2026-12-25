@@ -59,6 +59,8 @@ test('publication boundary is not replaced by a forecast level',()=>{
 test('all 2100 illustrative candles have proportionate upper and lower wicks',()=>{
  for(const c of historicalReplay.cases)for(const [step,o,h,lo,cl] of c.candles){
   const body=Math.abs(cl-o),mid=(o+cl)/2;
+  const source=c.visual.verifiedBars?.find(b=>b.index===Number(step.slice(1))+49);
+  if(source){assert.deepEqual([o,h,lo,cl],source.ohlc);assert.ok(source.reference);continue;}
   const limit=.63*Math.max(body,mid*.00005)+mid*1e-12;
   assert.ok(h-Math.max(o,cl)<=limit,c.id+' '+step+' upper wick');
   assert.ok(Math.min(o,cl)-lo<=limit,c.id+' '+step+' lower wick');
@@ -111,4 +113,25 @@ test('all locales expose ordinary practice and trainer links, unique entry ancho
   assert.ok(homepage.includes(labels[l]),l+' homepage case count');
   const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#historical-replay'),l);
  }
+});
+
+test('all scenarios contain individually matched source focus and the original author prices',()=>{
+ const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
+ assert.equal(Object.keys(replayFocus).length,30);
+ for(const c of historicalReplay.cases){
+  const f=replayFocus[c.id];assert.ok(f);
+  for(const a of [f,...(f.extra??[])]){assert.ok(a.from>=0&&a.to<=49&&a.from<=a.to);for(const l of langs)assert.ok(a.label[l]);}
+  assert.ok(c.anchors.every(a=>a.price>0));
+ }
+ const btc=historicalReplay.cases.find(c=>c.id==='gT5r62Pj');
+ assert.deepEqual(btc.candles[45].slice(1,5),[94628,95369,94041.60,94156.21]);
+ assert.equal(replayFocus[btc.id].from,45);
+ const gold=historicalReplay.cases.find(c=>c.id==='igRjj6Z1');
+ assert.deepEqual(gold.candles[47].slice(1,5),[3260.9,3270.4,3251.8,3257.8]);
+ const bottoms=historicalReplay.cases.find(c=>c.id==='NmUjTewM').candles;
+ assert.ok(bottoms[40][3]<bottoms[41][3]&&bottoms[43][3]<bottoms[42][3]&&bottoms[47][3]>bottoms[43][3]);
+ const tops=historicalReplay.cases.find(c=>c.id==='xHOC4JNX').candles;
+ assert.ok(tops[44][2]>tops[45][2]&&tops[47][2]>tops[46][2]&&tops[47][2]>tops[48][2]);
+ const higher=historicalReplay.cases.find(c=>c.id==='dI0hzk2D').candles;
+ assert.ok(higher[46][3]>higher[38][3]);
 });

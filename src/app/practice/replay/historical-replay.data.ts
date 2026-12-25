@@ -18,6 +18,7 @@ export interface ReplayVisualContext {
   readonly observed:readonly number[];
   readonly continuation:readonly number[];
   readonly activity:readonly number[];
+  readonly verifiedBars?:readonly Readonly<{index:number;ohlc:readonly [number,number,number,number];reference:string}>[];
 }
 export interface ReplaySourceCase {
   readonly visual:ReplayVisualContext;

@@ -2,9 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, DOCUMENT, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayLanguage, ReplayControl } from './historical-replay.data';
+import { replayFocus } from './replay-focus.data';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
-import { evaluateTrade, planTrade, TradeSide } from './replay-position';
+import { evaluateTrade, planFixedPosition, TradeSide } from './replay-position';
 import { tradeLabels } from './replay-position.labels';
 import { learningRoutes } from '../../learning/learning-routes.data';
 
@@ -80,25 +81,47 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
  readonly hovered=signal<number|null>(null);
  readonly tradeEnabled=signal(true);readonly tradeSide=signal<TradeSide>('long');
- readonly tradeEquity=signal('10000');readonly tradeRisk=signal('1');readonly tradeFee=signal('0.1');
+ readonly tradeEquity=signal('10000');readonly tradeSize=signal('1000');readonly tradeFee=signal('0.1');
  readonly tradeStop=signal('');readonly tradeTarget=signal('');
  readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
- readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planTrade({side:this.tradeSide(),equity:n(this.tradeEquity()),riskPercent:n(this.tradeRisk()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
- readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),risk=n(this.tradeRisk()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(risk>0&&risk<=100))return this.tr.badRisk;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
+ readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
+ readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),size=n(this.tradeSize()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(size>0))return this.tr.badPosition;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(size*(1+fee/100)>eq+4*Number.EPSILON*eq)return this.tr.positionTooLarge;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
  readonly tradeResult=computed(()=>{const plan=this.tradePlan();return plan&&this.confirmed()?evaluateTrade(plan,this.selected().candles.slice(this.selected().cutoffIndex+1,this.visibleIndex()+1)):null;});
  readonly finished=computed(()=>this.confirmed()&&this.visibleIndex()>=this.selectedMeta().revealIndex);
  readonly daysRevealed=computed(()=>this.visibleIndex()-this.selectedMeta().cutoffIndex);
  readonly maxDays=computed(()=>this.selectedMeta().revealIndex-this.selectedMeta().cutoffIndex);
  readonly canReveal=computed(()=>this.ready()&&!this.finished()&&(this.confirmed()||!this.tradeEnabled()||this.tradePlan()!==null));
- readonly rows=computed(()=>replaySlice(this.selected(),this.visibleIndex(),this.recent()));
+ readonly focus=computed(()=>replayFocus[this.selectedId()]);
+ readonly rows=computed(()=>{
+  const all=replaySlice(this.selected(),this.visibleIndex(),false);
+  const window=this.focus()?.window??0;
+  return this.recent()?all.slice(window?Math.max(0,50-window):-30):all;
+ });
+ readonly authorControls=computed(()=>{
+  const source=this.focus()?.sourceLevels??[];
+  const main=this.controlGroups().flatMap(group=>group.values.map(values=>({kind:group.kind,prices:values})))
+   .filter(a=>!source.some(s=>s.kind===a.kind&&a.prices.every(p=>s.prices.includes(p))));
+  const priorities={support:0,resistance:0,invalidation:1,reference:2,target:3};
+  const seen=new Set<string>();
+  return [...source,...main.sort((a,b)=>priorities[a.kind]-priorities[b.kind])].filter(a=>{
+   const key=a.prices.join(':');if(seen.has(key))return false;seen.add(key);return true;
+  });
+ });
  readonly latest=computed(()=>this.selected().candles[this.visibleIndex()]);
  readonly activeCandle=computed(()=>this.rows()[this.hovered()??this.rows().length-1]??this.latest());
  readonly progress=computed(()=>100*this.completed().length/cases.length);
  readonly graph=computed(()=>{
-  const rows=this.rows(),w=this.width(),h=this.height(),left=8,right=this.axisPrecision()>=6?86:68,top=10,bottom=30;
+  const rows=this.rows(),w=this.width(),h=this.height(),left=8,right=this.axisPrecision()>=6?86:68,top=25,bottom=30;
   const volumeH=Math.max(38,Math.round(h*.18)),volumeBase=h-bottom,plotW=Math.max(110,w-left-right),plotH=Math.max(110,h-top-bottom-volumeH-10);
   const maxVolume=Math.max(1,...rows.map(r=>r[5]));
-  const lower=Math.min(...rows.map(r=>r[3])),upper=Math.max(...rows.map(r=>r[2]));
+  const author=this.authorControls();
+  const rowLow=Math.min(...rows.map(r=>r[3])),rowHigh=Math.max(...rows.map(r=>r[2]));
+  const localSpan=Math.max(rowHigh-rowLow,rowHigh*.001);
+  const allControlPrices=author.flatMap(a=>a.prices);
+  // A magnified source pattern should not be flattened by a distant forecast.
+  // Unseen levels remain explicitly labeled with an arrow, and full view plots all prices.
+  const controlPrices=allControlPrices.filter(p=>p>=rowLow-1.25*localSpan&&p<=rowHigh+1.25*localSpan);
+  const lower=Math.min(rowLow,...controlPrices),upper=Math.max(rowHigh,...controlPrices);
   const padding=Math.max(1e-10,(upper-lower)*.06,upper*.0005),lo=lower-padding,hi=upper+padding,span=hi-lo;
   const y=(price:number)=>top+(hi-price)*plotH/span;
   const spacing=plotW/rows.length,bodyW=Math.max(1.5,Math.min(12,spacing*.64));
@@ -107,7 +130,42 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
   const levels=(this.tradeEnabled()?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]).filter((x):x is {type:'stop'|'target',price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi).map(x=>({...x,y:y(x.price),labelY:y(x.price)})).sort((a,b)=>a.y-b.y);
   if(levels.length===2&&levels[1].y-levels[0].y<20){const center=Math.max(top+20,Math.min(top+plotH-20,(levels[0].y+levels[1].y)/2));levels[0].labelY=center-10;levels[1].labelY=center+10;}
-  return {w,h,left,right,top,bottom,plotW,plotH,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks,dates,levels};
+  // Draw documented support, resistance and forecast levels with prices, keeping labels separated.
+  const authorLevels=author.map((a,i)=>{
+   const below=Math.max(...a.prices)<lo,above=Math.min(...a.prices)>hi,clipped=below||above;
+   const ys=a.prices.map(p=>Math.max(top,Math.min(top+plotH,y(p)))),y1=Math.min(...ys),y2=Math.max(...ys);
+   const label=this.cat[a.kind]+': '+this.controlPrices([a.prices])+(below?' ↓':above?' ↑':'');
+   return {...a,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,clipped};
+  }).sort((a,b)=>a.center-b.center);
+  for(let i=0;i<authorLevels.length;i++)authorLevels[i].labelY=Math.max(top+9,i?authorLevels[i-1].labelY+15:top+9,authorLevels[i].center);
+  if(authorLevels.length&&authorLevels.at(-1)!.labelY>top+plotH-7){
+   authorLevels.at(-1)!.labelY=top+plotH-7;
+   for(let i=authorLevels.length-2;i>=0;i--)authorLevels[i].labelY=Math.min(authorLevels[i].labelY,authorLevels[i+1].labelY-15);
+  }
+  const focusData=this.focus(), regions=focusData?[focusData,...(focusData.extra??[])]:[];
+  const highlights=regions.map((f,i)=>{
+   const items=candles.filter(c=>{const index=Number(c.r[0].slice(1))+49;return index>=f.from&&index<=f.to;});
+   if(!items.length)return null;
+   const x1=Math.max(left,items[0].x-spacing*.52),x2=Math.min(left+plotW,items.at(-1)!.x+spacing*.52);
+   const volume=f.kind==='volume';
+   const y1=volume?volumeBase-Math.max(...items.map(c=>c.volumeHeight))-3:Math.max(top,Math.min(...items.map(c=>c.wickTop))-5);
+   const y2=volume?volumeBase:Math.min(top+plotH,Math.max(...items.map(c=>c.wickBottom))+5);
+   const label=f.label[this.lang],labelW=Math.min(plotW,Math.max(45,label.length*6.2+12));
+   const lx=Math.max(left,Math.min(x1+(x2-x1-labelW)/2,left+plotW-labelW));
+   return {i,kind:f.kind,x:x1,y:y1,width:Math.max(4,x2-x1),height:Math.max(7,y2-y1),label,labelW,lx,ly:volume?Math.max(volumeBase-volumeH+3,y1+2):Math.max(top-17,y1-16),primary:i===0};
+  }).filter(x=>x!==null);
+  // In narrow views, move overlapping annotations to another nearby row
+  // rather than losing the labels for secondary author observations.
+  for(let i=0;i<highlights.length;i++){
+    const f=highlights[i],prior=highlights.slice(0,i);
+    const overlap=(yy:number)=>prior.some(a=>f.lx<a.lx+a.labelW&&f.lx+f.labelW>a.lx&&yy<a.ly+16&&yy+16>a.ly);
+    if(overlap(f.ly)){
+     const candidates=[f.y+f.height+2,f.ly-16,f.ly-32,f.ly+16,f.ly+32].filter(yy=>yy>=top-17&&yy+15<=volumeBase);
+     const target=candidates.find(yy=>!overlap(yy));
+     if(target!==undefined)f.ly=target;
+    }
+  }
+  return {w,h,left,right,top,bottom,plotW,plotH,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks,dates,levels,authorLevels,highlights};
  });
  private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private anchorAlignment?:AbortController;
  @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){
@@ -148,7 +206,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.hovered.set(null);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(!!this.focus()?.window);this.hovered.set(null);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');}
  nextCase(){const pool=this.candidates();if(pool.length){this.newCase();this.scrollToTrainer();}}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();}}
@@ -179,7 +237,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
  toggleTrade(){if(!this.confirmed())this.tradeEnabled.update(v=>!v);}
  setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
- setTradeValue(field:'equity'|'risk'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;({equity:this.tradeEquity,risk:this.tradeRisk,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
+ setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
  tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
 
  chartPointer(event:PointerEvent){const el=event.currentTarget as SVGSVGElement,rect=el.getBoundingClientRect(),g=this.graph();if(!rect.width)return;const x=(event.clientX-rect.left)*g.w/rect.width;this.hovered.set(Math.max(0,Math.min(g.candles.length-1,Math.floor((x-g.left)/g.spacing))));}
