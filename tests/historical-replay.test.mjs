@@ -7,19 +7,31 @@ const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 function values(p){const code=ts.transpileModule(read(p),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const exports={};new Function('exports',code)(exports);return exports;}
 const {historicalReplay}=values('src/app/practice/replay/historical-replay.data.ts');
+const {replayMetadata}=values('src/app/practice/replay/historical-replay.metadata.ts');
 const {planTrade,evaluateTrade}=values('src/app/practice/replay/replay-position.ts');
 const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
 const langs=['ru','uk','en'];
 const approximate=(a,b)=>assert.ok(Math.abs(a-b)<0.01,a+' != '+b);
-test('ten distinct historical cases, verified cutoff and actual OHLC statistics',()=>{
- const cases=historicalReplay.cases;assert.equal(cases.length,10);assert.equal(new Set(cases.map(c=>c.id)).size,10);assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),508);
- for(const c of cases){assert.equal(c.cutoffIndex,29);assert.equal(c.revealIndex,c.candles.length-1);assert.equal(Date.parse(c.candles[29][0])+86400000,Date.parse(c.publishedAt.slice(0,10)));
+test('fifty distinct historical cases, verified cutoff and actual OHLC statistics',()=>{
+ const cases=historicalReplay.cases;assert.equal(cases.length,50);assert.equal(new Set(cases.map(c=>c.id)).size,50);assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),2543);
+ assert.equal(new Set(cases.map(c=>c.symbol)).size,7);assert.equal(new Set(cases.map(c=>c.primaryCategory)).size,6);
+ for(const c of cases){assert.equal(c.cutoffIndex,29);assert.match(c.symbol,/^BINANCE:[A-Z]+USDT$/);assert.ok(c.routeIds.length);assert.equal(c.timeframe,"1d");assert.equal(c.timezone,"UTC");assert.equal(c.revealIndex,c.candles.length-1);assert.equal(Date.parse(c.candles[29][0])+86400000,Date.parse(c.publishedAt.slice(0,10)));
  assert.match(c.sourceUrl,/^https:\/\/ru\.tradingview\.com\/chart\//);assert.ok(c.candleSourceUrls.length);
  for(const l of langs)for(const k of ['title','originalTitle','prompt','thesis','feedback'])assert.ok(c[k][l].length>5,c.id+' '+k+' '+l);
  for(let i=0;i<c.candles.length;i++){const [d,o,h,lo,cl,v]=c.candles[i];assert.ok(lo>0&&lo<=Math.min(o,cl)&&h>=Math.max(o,cl)&&v>=0);if(i)assert.equal(Date.parse(d)-Date.parse(c.candles[i-1][0]),86400000);}
- const future=c.candles.slice(c.cutoffIndex+1);approximate(c.stats.windowLow,Math.min(...future.map(r=>r[3])));approximate(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
- approximate(c.stats.initialClose,c.candles[29][4]);approximate(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));}
+ const future=c.candles.slice(c.cutoffIndex+1);assert.equal(c.stats.windowLow,Math.min(...future.map(r=>r[3])));assert.equal(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
+ assert.equal(c.stats.initialClose,c.candles[29][4]);assert.equal(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));}
  assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
+});
+test('lightweight metadata is exact and contains no future candles or answers',()=>{
+ assert.equal(replayMetadata.length,50);
+ for(const m of replayMetadata){const c=historicalReplay.cases.find(c=>c.id===m.id);assert.ok(c);for(const [k,v] of Object.entries(m))assert.deepEqual(v,c[k]);assert.ok(!('candles' in m)&&!('stats' in m)&&!('feedback' in m));}
+ for(const route of routes)assert.ok(replayMetadata.some(c=>c.routeIds.includes(route.id)),route.id);
+});
+test('fractional-price positions retain crypto precision and actual fee P&L',()=>{
+ const p=planTrade({side:'long',equity:10000,riskPercent:1,feePercent:.1,entry:.00000091,stop:.00000080,target:.00000105});
+ assert.ok(p);assert.ok(p.quantity>1e8);approximate(p.plannedLoss,100);
+ const r=evaluateTrade(p,[['2023-05-01',.00000091,.0000011,.00000089,.00000105,1e10]]);assert.equal(r.reason,'target');assert.equal(r.exit,.00000105);approximate(r.net,p.plannedProfit);
 });
 const defaultInputs={side:'long',equity:10000,riskPercent:1,feePercent:.1,entry:100,stop:95,target:110};
 test('position size uses account risk, stop distance, fees and no leverage cap',()=>{

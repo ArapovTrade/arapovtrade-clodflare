@@ -21,6 +21,14 @@ function preloadMobileImage(doc: Document) {
     const link = doc.createElement('link');
     link.setAttribute('rel', 'preload');
     link.setAttribute('as', 'image');
+    // The workshop uses one identical lightweight SVG on every viewport:
+    // a plain href allows immediate discovery and reuse by both picture candidates.
+    if (image?.parentElement?.classList.contains('workshop-cover') && !/[\s,]/.test(candidates)) {
+      link.setAttribute('href', candidates);
+      link.setAttribute('fetchpriority', 'high');
+      doc.head.insertBefore(link, viewport.nextSibling);
+      return;
+    }
     const media = source.getAttribute('media');
     if (media) link.setAttribute('media', media);
     // Let the browser choose the same candidate as the image, including on high-DPI screens.

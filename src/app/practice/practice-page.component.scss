@@ -18,3 +18,6 @@
 .practice-card-mini{height:4px;background:var(--pp-line);border-radius:99px;overflow:hidden;margin-top:3px}
 .practice-card-mini>span{display:block;height:100%;background:var(--pp-link);border-radius:99px}
 @media(max-width:650px){.practice-selector-panel{padding:14px 12px;margin:18px 0 24px}.practice-selector-panel .practice-grid{gap:7px}.practice-selector-panel .practice-grid .practice-card{padding:10px 12px}.practice-selector-panel .practice-section-title{margin:18px 0 10px!important}}
+
+/* Decorative symbols use the system glyph rather than fetching the full Lato face. */
+.practice-chevron,.practice-ui-icon{font-family:Arial,sans-serif!important}
