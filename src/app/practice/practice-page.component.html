@@ -27,5 +27,6 @@
     <div class="practice-pagination" [hidden]="!ready()"><button type="button" class="practice-secondary" [disabled]="currentIndex()===0" (click)="step(-1)">← {{t.prev}}</button><span>{{currentIndex()+1}} / {{listLength(route.id,mode())}}</span><button type="button" class="practice-primary" [disabled]="currentIndex()+1>=listLength(route.id,mode())" (click)="step(1)">{{t.next}} →</button></div>
     <p class="practice-note" [hidden]="!ready() || (mode()==='practice'?practiceDone(route.id)!==tasks[route.id].length:selfDone(route.id)!==questions[route.id].length)">{{t.finish}}</p>
   </details>}
+<app-historical-replay [lang]="lang" [routeId]="selectedRoute()"></app-historical-replay>
 </article>
 </app-library-article>

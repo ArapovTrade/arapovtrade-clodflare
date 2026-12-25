@@ -77,6 +77,7 @@
         </ol>
         <div class="learning-actions learning-practice-actions">
           <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
+          <a class="learning-button learning-replay-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#replay-route-'+route.id">{{ labels.replay }} →</a>
         </div>
         <div class="learning-support"><a [routerLink]="['/',lang,'freestudying',route.faq]">{{ labels.faq }}</a>
           @if (route.id === 'crypto') { <a [routerLink]="['/',lang,'freestudying','trading-faq-bitcoin-altcoins']">Bitcoin &amp; altcoins · FAQ</a> }

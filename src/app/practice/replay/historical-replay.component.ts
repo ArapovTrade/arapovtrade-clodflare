@@ -1,0 +1,124 @@
+import { CommonModule } from '@angular/common';
+import { Component, DOCUMENT, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { historicalReplay, ReplayCase, ReplayCandle, ReplayLanguage } from './historical-replay.data';
+import { evaluateTrade, planTrade, TradeSide } from './replay-position';
+import { tradeLabels } from './replay-position.labels';
+import { learningRoutes } from '../../learning/learning-routes.data';
+
+export const REPLAY_KEY = 'arapov-replay-v1';
+const cases = historicalReplay.cases;
+const CASE_IDS = new Set(cases.map(c => c.id));
+const recommendations: Record<string, readonly string[]> = {
+ beginner: ['mHCWLVux','Pv1KLL6s','gT5r62Pj'], markets: ['Pv1KLL6s','ifjxh1l3','afYYfSjs'],
+ price: ['Pv1KLL6s','afYYfSjs','gT5r62Pj'], indicators: ['gT5r62Pj','ifjxh1l3','Pv1KLL6s'],
+ volume: ['q4JzQsQn','NmUjTewM','fLPC3ZAS'], system: ['nBMOEkCz','3zPxKczv','mHCWLVux'],
+ risk: ['ifjxh1l3','afYYfSjs','mHCWLVux'], psychology: ['nBMOEkCz','fLPC3ZAS','3zPxKczv'],
+ crypto: ['mHCWLVux','q4JzQsQn','gT5r62Pj'], expectations: ['3zPxKczv','q4JzQsQn','nBMOEkCz']
+};
+const labels = {
+ ru: {title:'Тренажёр исторических графиков',intro:'Оцените рыночную ситуацию без знания будущего. Выберите сценарий, обозначьте уровни и сравните своё решение с дальнейшим движением цены и историческим разбором. Рассчитайте учебную позицию и её результат с учётом стопа, цели и комиссии.',start:'Начать тренажёр',collapse:'Свернуть тренажёр',all:'Выберите историческую ситуацию',recommended:'Для этого учебного маршрута',completed:'Разобрано',of:'из',save:'Прогресс сохраняется в браузере.',unavailable:'Сохранение в браузере недоступно.',case:'Историческая ситуация',publication:'Дата публикации',visible:'Последняя открытая свеча',timeframe:'Дневной график · UTC · BTCUSDT (Binance Spot)',instruction:'Будущие свечи скрыты. Оцените только то, что известно на графике.',graph:'Исторический свечной график BTCUSDT',selectDirection:'Какой сценарий вы рассматриваете?',up:'Рост',down:'Снижение',range:'Диапазон',wait:'Ожидание',support:'Поддержка, USDT',resistance:'Сопротивление, USDT',markSupport:'Поставить поддержку на графике',markResistance:'Поставить сопротивление на графике',cancelLevel:'Отменить выбор уровня',levelHint:'Выберите уровень и нажмите на график или введите цену вручную.',levelError:'Поддержка должна быть ниже сопротивления. Укажите две положительные цены.',condition:'При каком условии вы пересмотрите сценарий?',conditionPlaceholder:'Например, закрепление цены за уровнем…',confirm:'Зафиксировать сценарий',confirmed:'Сценарий зафиксирован',revealDay:'+1 день',revealWeek:'+7 дней',revealAll:'До конца периода',again:'Начать заново',allCandles:'Весь период',recent:'Последние 30 свечей',open:'Открытие',high:'Максимум',low:'Минимум',close:'Закрытие',volume:'Объём BTC',result:'Разбор ситуации',your:'Ваш сценарий',observed:'Фактическое движение',startClose:'Начальная цена',endClose:'Итоговая цена',periodLow:'Минимум периода',periodHigh:'Максимум периода',change:'Изменение цены',supportReached:'Цена достигла поддержки или опустилась ниже.',supportNot:'Цена не достигла указанной поддержки.',resistanceReached:'Цена достигла сопротивления или поднялась выше.',resistanceNot:'Цена не достигла указанного сопротивления.',original:'Исходный сценарий публикации',conclusion:'Что произошло дальше',tradingview:'Оригинальная публикация на TradingView',theory:'Повторить теорию',candles:'Данные свечей Binance',nextCase:'Следующий кейс →',nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',dateBefore:'Показано',dateAfter:'Дней открыто',invalidCondition:'Укажите условие пересмотра сценария.'},
+ uk: {title:'Тренажер історичних графіків',intro:'Оцініть ринкову ситуацію без знання майбутнього. Оберіть сценарій, позначте рівні та порівняйте своє рішення з подальшим рухом ціни й історичним розбором. Розрахуйте навчальну позицію та її результат з урахуванням стопа, цілі й комісії.',start:'Почати тренажер',collapse:'Згорнути тренажер',all:'Оберіть історичну ситуацію',recommended:'Для цього навчального маршруту',completed:'Розібрано',of:'з',save:'Прогрес зберігається в браузері.',unavailable:'Збереження в браузері недоступне.',case:'Історична ситуація',publication:'Дата публікації',visible:'Остання відкрита свічка',timeframe:'Денний графік · UTC · BTCUSDT (Binance Spot)',instruction:'Майбутні свічки приховані. Оцініть лише те, що відомо на графіку.',graph:'Історичний свічковий графік BTCUSDT',selectDirection:'Який сценарій ви розглядаєте?',up:'Зростання',down:'Зниження',range:'Діапазон',wait:'Очікування',support:'Підтримка, USDT',resistance:'Опір, USDT',markSupport:'Позначити підтримку на графіку',markResistance:'Позначити опір на графіку',cancelLevel:'Скасувати вибір рівня',levelHint:'Оберіть рівень і натисніть на графік або введіть ціну вручну.',levelError:'Підтримка має бути нижчою за опір. Вкажіть дві додатні ціни.',condition:'За якої умови ви переглянете сценарій?',conditionPlaceholder:'Наприклад, закріплення ціни за рівнем…',confirm:'Зафіксувати сценарій',confirmed:'Сценарій зафіксовано',revealDay:'+1 день',revealWeek:'+7 днів',revealAll:'До кінця періоду',again:'Почати заново',allCandles:'Увесь період',recent:'Останні 30 свічок',open:'Відкриття',high:'Максимум',low:'Мінімум',close:'Закриття',volume:'Обсяг BTC',result:'Розбір ситуації',your:'Ваш сценарій',observed:'Фактичний рух',startClose:'Початкова ціна',endClose:'Підсумкова ціна',periodLow:'Мінімум періоду',periodHigh:'Максимум періоду',change:'Зміна ціни',supportReached:'Ціна досягла підтримки або опустилася нижче.',supportNot:'Ціна не досягла зазначеної підтримки.',resistanceReached:'Ціна досягла опору або піднялася вище.',resistanceNot:'Ціна не досягла зазначеного опору.',original:'Початковий сценарій публікації',conclusion:'Що сталося далі',tradingview:'Оригінальна публікація на TradingView',theory:'Повторити теорію',candles:'Дані свічок Binance',nextCase:'Наступний кейс →',nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',dateBefore:'Показано',dateAfter:'Днів відкрито',invalidCondition:'Вкажіть умову перегляду сценарію.'},
+ en: {title:'Historical Chart Trainer',intro:'Assess a market situation without knowing what happens next. Choose a scenario, mark price levels and compare your decision with subsequent price movement and the historical analysis. Calculate a practice position and its outcome with a stop, target and fees.',start:'Start chart trainer',collapse:'Collapse trainer',all:'Choose a historical scenario',recommended:'For this learning route',completed:'Reviewed',of:'of',save:'Progress is saved in your browser.',unavailable:'Browser storage is unavailable.',case:'Historical scenario',publication:'Publication date',visible:'Last revealed candle',timeframe:'Daily chart · UTC · BTCUSDT (Binance Spot)',instruction:'Future candles are hidden. Work only with the information visible on the chart.',graph:'Historical BTCUSDT candlestick chart',selectDirection:'Which scenario do you consider?',up:'Rise',down:'Decline',range:'Range',wait:'Wait',support:'Support, USDT',resistance:'Resistance, USDT',markSupport:'Mark support on the chart',markResistance:'Mark resistance on the chart',cancelLevel:'Cancel level selection',levelHint:'Select a level and tap the chart, or enter a price manually.',levelError:'Support must be below resistance. Enter two positive prices.',condition:'What would make you revise your scenario?',conditionPlaceholder:'For example, a close beyond the level…',confirm:'Lock in scenario',confirmed:'Scenario locked',revealDay:'+1 day',revealWeek:'+7 days',revealAll:'Reveal full period',again:'Start again',allCandles:'Full period',recent:'Latest 30 candles',open:'Open',high:'High',low:'Low',close:'Close',volume:'BTC volume',result:'Scenario review',your:'Your scenario',observed:'Actual price movement',startClose:'Starting price',endClose:'Ending price',periodLow:'Period low',periodHigh:'Period high',change:'Price change',supportReached:'Price reached or fell below your support level.',supportNot:'Price did not reach your support level.',resistanceReached:'Price reached or rose above your resistance level.',resistanceNot:'Price did not reach your resistance level.',original:'Original publication scenario',conclusion:'What happened next',tradingview:'Original TradingView publication',theory:'Review the theory',candles:'Binance candle data',nextCase:'Next case →',nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',dateBefore:'Visible',dateAfter:'Days revealed',invalidCondition:'Enter a condition for revising your scenario.'}
+} as const;
+
+type Scenario = ''|'up'|'down'|'range'|'wait';
+type Level = 'support'|'resistance';
+export function parseReplayCompleted(raw:string|null):string[] {
+ try { const value = JSON.parse(raw || '[]'); return Array.isArray(value) ? [...new Set(value.filter((x:unknown): x is string => typeof x==='string'&&CASE_IDS.has(x)))] : []; }
+ catch {return [];}
+}
+export function replayPrice(text:string):number|null {
+ const normalized=text.trim().replace(/\s/g,'').replace(',','.');
+ if(!/^\d+(?:\.\d{1,8})?$/.test(normalized))return null;
+ const n=Number(normalized);return Number.isFinite(n)&&n>0&&n<1e9?n:null;
+}
+export function replaySlice(c:ReplayCase,index:number, recent:boolean):readonly ReplayCandle[] {
+ const rows=c.candles.slice(0,Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1);return recent?rows.slice(-30):rows;
+}
+@Component({selector:'app-historical-replay',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./historical-replay.component.html',styleUrl:'./historical-replay.component.scss'})
+export class HistoricalReplayComponent implements OnChanges,OnDestroy {
+ @Input({required:true}) lang:ReplayLanguage='ru';
+ @Input({required:true}) routeId='beginner';
+ private readonly document=inject(DOCUMENT);
+ readonly cases=cases;readonly routes=learningRoutes;readonly scenarios=['up','down','range','wait'] as const;
+ readonly selectedId=signal(cases[0].id);readonly expanded=signal(false);readonly ready=signal(false);
+ readonly selected=computed(()=>cases.find(c=>c.id===this.selectedId())??cases[0]);
+ readonly visibleIndex=signal(cases[0].cutoffIndex);readonly scenario=signal<Scenario>('');
+ readonly support=signal('');readonly resistance=signal('');readonly condition=signal('');
+ readonly armed=signal<Level|null>(null);readonly confirmed=signal(false);readonly recent=signal(false);
+ readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
+ readonly hovered=signal<number|null>(null);
+ readonly tradeEnabled=signal(false);readonly tradeSide=signal<TradeSide>('long');
+ readonly tradeEquity=signal('10000');readonly tradeRisk=signal('1');readonly tradeFee=signal('0.1');
+ readonly tradeStop=signal('');readonly tradeTarget=signal('');
+ readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
+ readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planTrade({side:this.tradeSide(),equity:n(this.tradeEquity()),riskPercent:n(this.tradeRisk()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
+ readonly tradeResult=computed(()=>{const plan=this.tradePlan();return plan&&this.confirmed()?evaluateTrade(plan,this.selected().candles.slice(this.selected().cutoffIndex+1,this.visibleIndex()+1)):null;});
+ readonly finished=computed(()=>this.confirmed()&&this.visibleIndex()>=this.selected().revealIndex);
+ readonly daysRevealed=computed(()=>this.visibleIndex()-this.selected().cutoffIndex);
+ readonly maxDays=computed(()=>this.selected().revealIndex-this.selected().cutoffIndex);
+ readonly supportPrice=computed(()=>replayPrice(this.support()));readonly resistancePrice=computed(()=>replayPrice(this.resistance()));
+ readonly levelsValid=computed(()=>{const a=this.supportPrice(),b=this.resistancePrice();return a!==null&&b!==null&&a<b;});
+ readonly canConfirm=computed(()=>this.ready()&&!this.confirmed()&&this.scenario()!==''&&this.levelsValid()&&this.condition().trim().length>0&&(!this.tradeEnabled()||this.tradePlan()!==null));
+ readonly rows=computed(()=>replaySlice(this.selected(),this.visibleIndex(),this.recent()));
+ readonly latest=computed(()=>this.selected().candles[this.visibleIndex()]);
+ readonly activeCandle=computed(()=>this.rows()[this.hovered()??this.rows().length-1]??this.latest());
+ readonly progress=computed(()=>100*this.completed().length/cases.length);
+ readonly graph=computed(()=>{
+  const rows=this.rows(),w=this.width(),h=this.height(),left=8,right=68,top=10,bottom=30;
+  const volumeH=Math.max(38,Math.round(h*.18)),volumeBase=h-bottom,plotW=Math.max(110,w-left-right),plotH=Math.max(110,h-top-bottom-volumeH-10);
+  const maxVolume=Math.max(1,...rows.map(r=>r[5]));
+  const lower=Math.min(...rows.map(r=>r[3])),upper=Math.max(...rows.map(r=>r[2]));
+  const padding=Math.max(10,(upper-lower)*.06),lo=lower-padding,hi=upper+padding,span=hi-lo;
+  const y=(price:number)=>top+(hi-price)*plotH/span;
+  const spacing=plotW/rows.length,bodyW=Math.max(1.5,Math.min(12,spacing*.64));
+  const candles=rows.map((r,i)=>({r,x:left+(i+.5)*spacing,wickTop:y(r[2]),wickBottom:y(r[3]),bodyTop:y(Math.max(r[1],r[4])),bodyHeight:Math.max(1.2,Math.abs(y(r[1])-y(r[4]))),volumeHeight:Math.max(1,volumeH*r[5]/maxVolume),color:r[4]>=r[1]?'var(--replay-up)':'var(--replay-down)'}));
+  const ticks=Array.from({length:5},(_,i)=>({price:hi-span*i/4,y:top+plotH*i/4}));
+  const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
+  const levels=[{type:'support' as const,price:this.supportPrice()},{type:'resistance' as const,price:this.resistancePrice()}].filter((x):x is {type:Level,price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi).map(x=>({...x,y:y(x.price)}));
+  return {w,h,left,right,top,bottom,plotW,plotH,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks,dates,levels};
+ });
+ private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;
+ @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){
+  this.observer?.disconnect();if(!ref||typeof ResizeObserver==='undefined')return;
+  this.observer=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r&&r.width>0&&r.height>0){this.width.set(Math.max(240,Math.round(r.width)));this.height.set(Math.max(200,Math.round(r.height)));}});this.observer.observe(ref.nativeElement);
+ }
+ constructor(){afterNextRender(()=>{const view=this.document.defaultView;if(!view)return;this.loadProgress();this.ready.set(true);this.hashListener=()=>this.handleHash();this.storageListener=e=>{if(e.key===REPLAY_KEY||e.key===null)this.loadProgress();};view.addEventListener('hashchange',this.hashListener);view.addEventListener('storage',this.storageListener);this.handleHash();});}
+ ngOnChanges(changes:SimpleChanges){if(changes['routeId'])this.chooseCase(this.recommended[0]?.id??cases[0].id);}
+ get t(){return labels[this.lang];}
+ get tr(){return tradeLabels[this.lang];}
+ get recommended(){const ids=recommendations[this.routeId]??recommendations['beginner'];return ids.map(id=>cases.find(c=>c.id===id)).filter((c):c is ReplayCase=>!!c);}
+ get selectedRouteTitle(){return this.routes.find(r=>r.id===this.routeId)?.title[this.lang]??'';}
+ get locale(){return this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US';}
+ number(n:number, digits=0){return new Intl.NumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(n);}
+ date(s:string){return new Intl.DateTimeFormat(this.locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(new Date(s.slice(0,10)+'T00:00:00Z'));}
+ shortDate(s:string){return this.lang==='en'?s.slice(5):s.slice(8,10)+'.'+s.slice(5,7);}
+ signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
+ done(id:string){return this.completed().includes(id);}
+ chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
+ reset(){const c=this.selected();this.visibleIndex.set(c.cutoffIndex);this.scenario.set('');this.support.set('');this.resistance.set('');this.condition.set('');this.armed.set(null);this.confirmed.set(false);this.recent.set(false);this.hovered.set(null);this.tradeEnabled.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');}
+ nextCase(){const index=cases.findIndex(c=>c.id===this.selectedId());this.chooseCase(cases[(index+1)%cases.length].id);this.scrollToTrainer();}
+ toggle(){this.expanded.update(v=>!v);}
+ private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&recommendations[id])this.chooseCase(recommendations[id][0]);this.expanded.set(true);this.scrollToTrainer();}}
+ private scrollToTrainer(){const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
+ private loadProgress(){try{this.completed.set(parseReplayCompleted(this.document.defaultView?.localStorage.getItem(REPLAY_KEY)??null));this.persistent.set(true);}catch{this.persistent.set(false);}}
+ private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
+ chooseScenario(value:Scenario){if(!this.confirmed())this.scenario.set(value);}
+ toggleTrade(){if(this.confirmed())return;this.tradeEnabled.update(v=>!v);if(this.tradeEnabled()){this.tradeSide.set(this.scenario()==='down'?'short':'long');this.useTradeLevels();}}
+ setTradeSide(side:TradeSide){if(!this.confirmed()){this.tradeSide.set(side);this.useTradeLevels();}}
+ useTradeLevels(){if(this.confirmed())return;const long=this.tradeSide()==='long';this.tradeStop.set(long?this.support():this.resistance());this.tradeTarget.set(long?this.resistance():this.support());}
+ setTradeValue(field:'equity'|'risk'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;({equity:this.tradeEquity,risk:this.tradeRisk,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
+ tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
+
+ setLevel(type:Level,value:string){if(this.confirmed())return;(type==='support'?this.support:this.resistance).set(value);}
+ setCondition(value:string){if(!this.confirmed())this.condition.set(value.slice(0,220));}
+ arm(type:Level){if(!this.confirmed())this.armed.update(v=>v===type?null:type);}
+ chartPointer(event:PointerEvent){const el=event.currentTarget as SVGSVGElement,rect=el.getBoundingClientRect(),g=this.graph();if(!rect.width)return;const x=(event.clientX-rect.left)*g.w/rect.width;this.hovered.set(Math.max(0,Math.min(g.candles.length-1,Math.floor((x-g.left)/g.spacing))));}
+ chartClick(event:MouseEvent){const level=this.armed();if(!level||this.confirmed())return;const rect=(event.currentTarget as SVGSVGElement).getBoundingClientRect(),g=this.graph();if(!rect.width||!rect.height)return;const y=(event.clientY-rect.top)*g.h/rect.height,x=(event.clientX-rect.left)*g.w/rect.width;if(y<g.top||y>g.top+g.plotH||x<g.left||x>g.left+g.plotW)return;const price=g.hi-(y-g.top)*g.span/g.plotH;this.setLevel(level,String(Math.round(price)));this.armed.set(null);}
+ confirm(){if(this.canConfirm()){this.confirmed.set(true);this.armed.set(null);}}
+ reveal(step:number){if(!this.confirmed()||this.finished())return;const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);this.visibleIndex.set(to);this.hovered.set(null);if(to===this.selected().revealIndex)this.storeCompletion();}
+ get supportReached(){const n=this.supportPrice();return n!==null&&this.selected().stats.windowLow<=n;}
+ get resistanceReached(){const n=this.resistancePrice();return n!==null&&this.selected().stats.windowHigh>=n;}
+ ngOnDestroy(){const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();}
+}

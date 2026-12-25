@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {test} from 'node:test';
+import ts from 'typescript';
+import {parse} from 'parse5';
+const root=new URL('../',import.meta.url);
+const read=p=>readFileSync(new URL(p,root),'utf8');
+function values(p){const code=ts.transpileModule(read(p),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const exports={};new Function('exports',code)(exports);return exports;}
+const {historicalReplay}=values('src/app/practice/replay/historical-replay.data.ts');
+const {planTrade,evaluateTrade}=values('src/app/practice/replay/replay-position.ts');
+const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
+const langs=['ru','uk','en'];
+const approximate=(a,b)=>assert.ok(Math.abs(a-b)<0.01,a+' != '+b);
+test('ten distinct historical cases, verified cutoff and actual OHLC statistics',()=>{
+ const cases=historicalReplay.cases;assert.equal(cases.length,10);assert.equal(new Set(cases.map(c=>c.id)).size,10);assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),508);
+ for(const c of cases){assert.equal(c.cutoffIndex,29);assert.equal(c.revealIndex,c.candles.length-1);assert.equal(Date.parse(c.candles[29][0])+86400000,Date.parse(c.publishedAt.slice(0,10)));
+ assert.match(c.sourceUrl,/^https:\/\/ru\.tradingview\.com\/chart\//);assert.ok(c.candleSourceUrls.length);
+ for(const l of langs)for(const k of ['title','originalTitle','prompt','thesis','feedback'])assert.ok(c[k][l].length>5,c.id+' '+k+' '+l);
+ for(let i=0;i<c.candles.length;i++){const [d,o,h,lo,cl,v]=c.candles[i];assert.ok(lo>0&&lo<=Math.min(o,cl)&&h>=Math.max(o,cl)&&v>=0);if(i)assert.equal(Date.parse(d)-Date.parse(c.candles[i-1][0]),86400000);}
+ const future=c.candles.slice(c.cutoffIndex+1);approximate(c.stats.windowLow,Math.min(...future.map(r=>r[3])));approximate(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
+ approximate(c.stats.initialClose,c.candles[29][4]);approximate(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));}
+ assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
+});
+const defaultInputs={side:'long',equity:10000,riskPercent:1,feePercent:.1,entry:100,stop:95,target:110};
+test('position size uses account risk, stop distance, fees and no leverage cap',()=>{
+ const p=planTrade(defaultInputs);assert.ok(p);approximate(p.plannedLoss,100);approximate(p.quantity,100/5.195);assert.ok(p.notional*(1+.001)<=10000);
+ const capped=planTrade({...defaultInputs,stop:99.99});assert.ok(capped.notional*(1+.001)<=10000.000001);
+ for(const i of [{stop:101},{target:99},{feePercent:-1},{riskPercent:0},{equity:NaN}])assert.equal(planTrade({...defaultInputs,...i}),null);
+ assert.ok(planTrade({...defaultInputs,side:'short',stop:105,target:90}));
+});
+test('long and short outcomes, gaps, same candle uncertainty, fees and mark-to-market',()=>{
+ const p=planTrade(defaultInputs),s=planTrade({...defaultInputs,side:'short',stop:105,target:90});
+ const row=(o,h,l,c)=>['2022-01-01',o,h,l,c,1];
+ assert.equal(evaluateTrade(p,[]),null);
+ const gain=evaluateTrade(p,[row(100,111,98,109)]);assert.equal(gain.reason,'target');assert.equal(gain.exit,110);approximate(gain.net,p.plannedProfit);
+ const loss=evaluateTrade(p,[row(100,102,94,96)]);assert.equal(loss.reason,'stop');approximate(loss.net,-p.plannedLoss);
+ const gap=evaluateTrade(p,[row(90,92,89,91)]);assert.equal(gap.exit,90);assert.ok(gap.net<-p.plannedLoss);
+ const both=evaluateTrade(p,[row(100,111,94,105)]);assert.equal(both.reason,'ambiguous');assert.equal(both.exit,95);
+ const marked=evaluateTrade(p,[row(100,104,98,102)]);assert.equal(marked.reason,'marked');approximate(marked.net,p.quantity*(2-.202));
+ assert.equal(evaluateTrade(s,[row(100,101,89,91)]).reason,'target');assert.equal(evaluateTrade(s,[row(100,106,99,101)]).reason,'stop');
+ assert.equal(evaluateTrade(s,[row(108,110,107,109)]).exit,108);
+ assert.equal(evaluateTrade(s,[row(100,106,89,100)]).reason,'ambiguous');
+ const later=evaluateTrade(p,[row(100,111,98,109),row(90,92,89,91)]);assert.equal(later.reason,'target');assert.equal(later.exit,110);
+});
+function nodes(html){const out=[];function walk(n){out.push({...n,attrs:Object.fromEntries((n.attrs||[]).map(a=>[a.name,a.value]))});for(const ch of n.childNodes??[])walk(ch);}walk(parse(html));return out;}
+test('all locales expose ordinary practice and trainer links, unique entry anchors and original sources in static HTML',()=>{
+ const dist='dist/project-arapov/browser/';
+ if(!existsSync(new URL(dist,root)))return;
+ for(const l of langs){
+  const practice=l+'/freestudying/trading-practice',map=l+'/freestudying/library-knowledge-map';
+  const p=nodes(read(dist+practice+'/index.html')),m=nodes(read(dist+map+'/index.html'));
+  assert.equal(p.filter(n=>n.attrs.id==='historical-replay').length,1,l);
+  assert.equal(p.filter(n=>n.attrs.id==='historical-replay-panel').length,0,'no future candles present in static interface');
+  for(const r of routes){assert.equal(p.filter(n=>n.attrs.id==='replay-route-'+r.id).length,1,l+r.id);assert.ok(m.some(n=>n.attrs.href==='/'+practice+'#replay-route-'+r.id&&n.attrs.class?.includes('learning-replay-button')),l+r.id);}
+  for(const c of historicalReplay.cases){assert.ok(p.some(n=>n.attrs.href===c.sourceUrl),l+c.id);assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);}
+  const home=nodes(read(dist+(l==='uk'?'index.html':l+'/main/index.html')));assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#historical-replay'),l);
+ }
+});

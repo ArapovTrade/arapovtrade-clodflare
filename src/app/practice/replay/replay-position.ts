@@ -1,0 +1,46 @@
+import type { ReplayCandle } from './historical-replay.data';
+
+export type TradeSide = 'long'|'short';
+export interface TradeInputs {
+  side: TradeSide; equity: number; riskPercent: number; feePercent: number;
+  entry: number; stop: number; target: number;
+}
+export interface TradePlan extends TradeInputs {
+  quantity: number; notional: number; riskBudget: number; plannedLoss: number; plannedProfit: number;
+}
+export type TradeExitReason = 'stop'|'target'|'ambiguous'|'marked';
+export interface TradeResult {
+  reason: TradeExitReason; date: string; exit: number; gross: number; fees: number; net: number; equityPercent: number;
+}
+export function planTrade(i: TradeInputs):TradePlan|null {
+  if(![i.equity,i.riskPercent,i.feePercent,i.entry,i.stop,i.target].every(Number.isFinite))return null;
+  if(i.equity<=0||i.equity>1e9||i.riskPercent<=0||i.riskPercent>100||i.feePercent<0||i.feePercent>5||i.entry<=0||i.stop<=0||i.target<=0)return null;
+  if(i.side==='long' ? !(i.stop<i.entry&&i.entry<i.target) : !(i.target<i.entry&&i.entry<i.stop))return null;
+  const f=i.feePercent/100, sign=i.side==='long'?1:-1;
+  const riskBudget=i.equity*i.riskPercent/100;
+  const lossPerUnit=Math.abs(i.entry-i.stop)+(i.entry+i.stop)*f;
+  // Use no leverage. Reserve the entry fee in addition to position notional.
+  const quantity=Math.min(riskBudget/lossPerUnit,i.equity/(i.entry*(1+f)));
+  if(!Number.isFinite(quantity)||quantity<=0)return null;
+  return {...i,quantity,notional:quantity*i.entry,riskBudget,plannedLoss:quantity*lossPerUnit,
+    plannedProfit:quantity*((i.target-i.entry)*sign-(i.entry+i.target)*f)};
+}
+export function evaluateTrade(plan:TradePlan, candles:readonly ReplayCandle[]):TradeResult|null {
+  if(!candles.length)return null;
+  const long=plan.side==='long', sign=long?1:-1;
+  let reason:TradeExitReason='marked', date=candles[candles.length-1][0], exit=candles[candles.length-1][4];
+  for(const c of candles){
+    const [day,open,high,low]=c;
+    // Opening gaps are filled at the observed open, not an unobserved stop price.
+    const openStop=long?open<=plan.stop:open>=plan.stop;
+    const openTarget=long?open>=plan.target:open<=plan.target;
+    const stopTouched=long?low<=plan.stop:high>=plan.stop;
+    const targetTouched=long?high>=plan.target:low<=plan.target;
+    if(openStop||openTarget){reason=openStop?'stop':'target';exit=open;date=day;break;}
+    if(stopTouched&&targetTouched){reason='ambiguous';exit=plan.stop;date=day;break;}
+    if(stopTouched||targetTouched){reason=stopTouched?'stop':'target';exit=stopTouched?plan.stop:plan.target;date=day;break;}
+  }
+  const gross=plan.quantity*(exit-plan.entry)*sign, fees=plan.quantity*(plan.entry+exit)*plan.feePercent/100;
+  const net=gross-fees;
+  return {reason,date,exit,gross,fees,net,equityPercent:100*net/plan.equity};
+}

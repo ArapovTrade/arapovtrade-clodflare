@@ -6,6 +6,7 @@ import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, courseCha
 import { LearningProgressService } from '../learning/learning-progress.service';
 import { PracticeTask, practiceTasks } from './practice.data';
 import { selfChecks, SelfCheck } from './selfcheck.data';
+import { HistoricalReplayComponent } from './replay/historical-replay.component';
 import { practiceVisuals } from './practice-visuals.data';
 
 export const PRACTICE_SLUG = 'trading-practice';
@@ -25,7 +26,7 @@ export function parsePracticeState(raw: string|null): PracticeState {
  } catch{return {choices:{},known:[]};}
 }
 @Component({
-    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, HistoricalReplayComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
@@ -72,7 +73,7 @@ export class PracticePageComponent implements OnDestroy {
  selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
  private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
  private save(choices:Record<string,number>,known:string[]){this.state.set({choices,known});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify(this.state()));this.persistent.set(true);}catch{this.persistent.set(false);}}
- private syncHash(){const id=this.document.defaultView?.location.hash.replace(/^#practice-(?:route|topic)-/,'');const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];this.select(route.id,false);}
+ private syncHash(){const id=this.document.defaultView?.location.hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];this.select(route.id,false);}
  select(id:string,changeHash=true){if(!this.routes.some(r=>r.id===id))return;this.selectedRoute.set(id);this.mode.set('self');this.currentIndex.set(this.firstIncomplete(id,'self'));const view=this.document.defaultView;if(changeHash&&view)view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-topic-'+id);}
  chooseRoute(route:LearningRoute,event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;event.preventDefault();this.select(route.id);const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.getElementById('practice-topic-'+route.id);if(el&&el.getBoundingClientRect().top>view.innerHeight*.8)view.scrollTo({top:Math.max(0,view.scrollY+el.getBoundingClientRect().top-70),behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
  firstIncomplete(id:string,kind:'practice'|'self'){const list=kind==='practice'?this.tasks[id]:this.questions[id];const index=list.findIndex(t=>kind==='practice'?this.state().choices[t.id]!==validPractice.get(t.id)?.correct:!this.state().known.includes(t.id));return Math.max(0,index);}

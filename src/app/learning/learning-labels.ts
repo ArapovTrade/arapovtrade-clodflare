@@ -6,7 +6,7 @@ export const learningLabels = {
   completed:'Маршрут изучен', review:'Повторить маршрут', save:'Прогресс сохраняется автоматически. Без регистрации.',
   unavailable:'Сохранение недоступно в этом браузере. Прогресс действует до закрытия страницы.',
   browserNote:'Прогресс хранится локально в этом браузере. На другом устройстве он не переносится.',
-  course:'Глава курса', article:'Статья', faq:'Вопросы и ответы по теме', practice:'Архив практических разборов', workshop:'Перейти к практике', map:'К маршрутам обучения', returnRoute:'Вернуться к маршруту',
+  course:'Глава курса', article:'Статья', faq:'Вопросы и ответы по теме', practice:'Архив практических разборов', workshop:'Перейти к практике', replay:'Тренажёр графиков', map:'К маршрутам обучения', returnRoute:'Вернуться к маршруту',
   markArticle:'Отметить как изученную', markedArticle:'Статья изучена', markChapter:'Отметить главу как изученную', markedChapter:'Глава изучена',
   undo:'Отменить отметку', articleTitle:'Закончили изучение статьи?', articleSub:'Отметьте её, чтобы сохранить свой прогресс.',
   of:'из', available:'Учебные материалы'
@@ -17,7 +17,7 @@ export const learningLabels = {
   completed:'Маршрут вивчено', review:'Повторити маршрут', save:'Прогрес зберігається автоматично. Без реєстрації.',
   unavailable:'Збереження недоступне в цьому браузері. Прогрес діє до закриття сторінки.',
   browserNote:'Прогрес зберігається локально в цьому браузері. На інший пристрій він не переноситься.',
-  course:'Розділ курсу', article:'Стаття', faq:'Запитання та відповіді за темою', practice:'Архів практичних розборів', workshop:'Перейти до практики', map:'До навчальних маршрутів', returnRoute:'Повернутися до маршруту',
+  course:'Розділ курсу', article:'Стаття', faq:'Запитання та відповіді за темою', practice:'Архів практичних розборів', workshop:'Перейти до практики', replay:'Тренажер графіків', map:'До навчальних маршрутів', returnRoute:'Повернутися до маршруту',
   markArticle:'Позначити як вивчену', markedArticle:'Статтю вивчено', markChapter:'Позначити розділ як вивчений', markedChapter:'Розділ вивчено',
   undo:'Скасувати позначку', articleTitle:'Закінчили вивчення статті?', articleSub:'Позначте її, щоб зберегти свій прогрес.',
   of:'з', available:'Навчальні матеріали'
@@ -28,7 +28,7 @@ export const learningLabels = {
   completed:'Route completed', review:'Review route', save:'Progress is saved automatically. No registration.',
   unavailable:'Saving is unavailable in this browser. Progress lasts until you close the page.',
   browserNote:'Progress is stored locally in this browser and does not transfer to another device.',
-  course:'Course chapter', article:'Article', faq:'Questions and answers on this topic', practice:'Practical analysis archive', workshop:'Go to practice', map:'Learning routes', returnRoute:'Return to route',
+  course:'Course chapter', article:'Article', faq:'Questions and answers on this topic', practice:'Practical analysis archive', workshop:'Go to practice', replay:'Chart trainer', map:'Learning routes', returnRoute:'Return to route',
   markArticle:'Mark as studied', markedArticle:'Article studied', markChapter:'Mark chapter as studied', markedChapter:'Chapter studied',
   undo:'Undo completion', articleTitle:'Finished studying this article?', articleSub:'Mark it to save your progress.',
   of:'of', available:'Learning materials'

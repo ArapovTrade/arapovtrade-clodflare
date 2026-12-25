@@ -1,0 +1,122 @@
+<section id="historical-replay" class="replay-section" [attr.aria-label]="t.title">
+  @for(route of routes;track route.id){<span class="replay-entry-anchor" [id]="'replay-route-'+route.id" aria-hidden="true"></span>}
+  <div class="replay-head">
+    <div><h2>{{t.title}}</h2><p>{{t.intro}}</p></div>
+    <div class="replay-total" [attr.aria-label]="t.completed"><strong>{{completed().length}} / {{cases.length}}</strong><small>{{t.completed}}</small></div>
+  </div>
+  <div class="replay-progress" role="progressbar" [attr.aria-label]="t.completed" aria-valuemin="0" [attr.aria-valuemax]="cases.length" [attr.aria-valuenow]="completed().length"><span [style.width.%]="progress()"></span></div>
+  <div class="replay-start" [hidden]="!ready()">
+    <button type="button" class="replay-primary" [attr.aria-expanded]="expanded()" aria-controls="historical-replay-panel" (click)="toggle()">{{expanded()?t.collapse:t.start}} {{expanded()?'↑':'↓'}}</button>
+    <small>{{persistent()?t.save:t.unavailable}}</small>
+  </div>
+  <div class="replay-nojs"><p>{{t.nojs}}</p><ul>@for(c of cases;track c.id){<li><a [href]="c.sourceUrl">{{date(c.publishedAt)}} · {{c.originalTitle[lang]}}</a></li>}</ul></div>
+  @if(expanded()){
+  <div id="historical-replay-panel" class="replay-card">
+    <div class="replay-selector">
+      <label for="replay-case">{{t.all}}</label>
+      <select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
+        @for(c of cases;track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{date(c.publishedAt)}} · {{c.title[lang]}}</option>}
+      </select>
+      @if(recommended.length){<small class="replay-muted">{{t.recommended}}: {{selectedRouteTitle}}</small><div class="replay-recommended">
+        @for(c of recommended;track c.id){<button type="button" class="replay-chip" [attr.aria-pressed]="selectedId()===c.id" (click)="chooseCase(c.id)">{{c.title[lang]}}</button>}
+      </div>}
+    </div>
+    <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selected())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{selected().prompt[lang]}}</p></div></div>
+    <div class="replay-chart-block">
+      <div class="replay-chart-head"><div><strong>BTCUSDT</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
+      <div class="replay-chart-tools">
+        <span>{{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}}</span>
+        @if(daysRevealed()>0){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="recent.set(!recent());hovered.set(null)">{{recent()?t.allCandles:t.recent}}</button>}
+      </div>
+      <div class="replay-chart" #chartWrap>
+        <svg [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+date(latest()[0])" (pointermove)="chartPointer($event)" (pointerleave)="hovered.set(null)" (click)="chartClick($event)" [class.replay-armed]="armed()!==null">
+          <title>{{t.graph}} · {{date(latest()[0])}}</title>
+          <rect x="0" y="0" [attr.width]="graph().w" [attr.height]="graph().h" fill="var(--replay-chart-bg)"/>
+          @for(tick of graph().ticks;track $index){
+            <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right+3" [attr.y1]="tick.y" [attr.y2]="tick.y" stroke="var(--replay-grid)" stroke-width="1"/>
+            <text [attr.x]="graph().w-graph().right+7" [attr.y]="tick.y+4" class="replay-axis">{{number(tick.price)}}</text>
+          }
+          @for(tick of graph().dates;track $index){<line [attr.x1]="tick.x" [attr.x2]="tick.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-grid)" stroke-width="1"/><text [attr.x]="tick.x" [attr.y]="graph().h-7" [attr.text-anchor]="$first?'start':$last?'end':'middle'" class="replay-axis">{{shortDate(tick.date)}}</text>}
+          @for(c of graph().candles;track c.r[0]){<line [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
+          <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
+          @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
+          @for(level of graph().levels;track level.type){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.type==='support'?'var(--replay-support)':'var(--replay-resistance)'" stroke-width="1.6" stroke-dasharray="6 4"/><rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.y-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.type==='support'?'var(--replay-support)':'var(--replay-resistance)'"/><text [attr.x]="graph().w-graph().right+5" [attr.y]="level.y+4" class="replay-level-label">{{number(level.price)}}</text>}
+          @if(hovered()!==null){<line [attr.x1]="graph().candles[hovered()!]?.x" [attr.x2]="graph().candles[hovered()!]?.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-axis)" stroke-width="1" stroke-dasharray="3 3"/>}
+        </svg>
+      </div>
+      <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{number(activeCandle()[1],2)}}</dd></div><div><dt>{{t.high}}</dt><dd>{{number(activeCandle()[2],2)}}</dd></div><div><dt>{{t.low}}</dt><dd>{{number(activeCandle()[3],2)}}</dd></div><div><dt>{{t.close}}</dt><dd>{{number(activeCandle()[4],2)}}</dd></div></dl>
+    </div>
+    <div class="replay-decision" [class.replay-locked]="confirmed()">
+      <fieldset class="replay-scenario"><legend>{{t.selectDirection}}</legend><div class="replay-options">@for(option of scenarios;track option){<button type="button" class="replay-option" [attr.aria-pressed]="scenario()===option" [disabled]="confirmed()" (click)="chooseScenario(option)">{{t[option]}}</button>}</div></fieldset>
+      <div class="replay-levels">
+        <div><label for="replay-support">{{t.support}}</label><input id="replay-support" inputmode="decimal" type="text" maxlength="18" [value]="support()" [readonly]="confirmed()" (input)="setLevel('support',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='support'" [disabled]="confirmed()" (click)="arm('support')">{{t.markSupport}}</button></div>
+        <div><label for="replay-resistance">{{t.resistance}}</label><input id="replay-resistance" inputmode="decimal" type="text" maxlength="18" [value]="resistance()" [readonly]="confirmed()" (input)="setLevel('resistance',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='resistance'" [disabled]="confirmed()" (click)="arm('resistance')">{{t.markResistance}}</button></div>
+      </div>
+      @if(!confirmed()){<small class="replay-muted">{{t.levelHint}}</small>@if(armed()){<button type="button" class="replay-quiet" (click)="armed.set(null)">{{t.cancelLevel}}</button>}@if(support()&&resistance()&&!levelsValid()){<p class="replay-error" role="status">{{t.levelError}}</p>}}
+      <label for="replay-condition">{{t.condition}}</label><textarea id="replay-condition" rows="2" maxlength="220" [placeholder]="t.conditionPlaceholder" [value]="condition()" [readonly]="confirmed()" (input)="setCondition($any($event.target).value)"></textarea>
+      <section class="replay-trade">
+        <div class="replay-trade-head"><div><h4>{{tr.title}}</h4><p>{{tr.intro}}</p></div>
+          <button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" [disabled]="confirmed()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>
+        </div>
+        @if(tradeEnabled()){
+          <div id="replay-trade-fields">
+            <fieldset class="replay-scenario"><legend>{{tr.side}}</legend><div class="replay-trade-sides">
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()" (click)="setTradeSide('long')">{{tr.long}}</button>
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()" (click)="setTradeSide('short')">{{tr.short}}</button>
+            </div></fieldset>
+            <div class="replay-trade-entry"><span>{{tr.entry}}: <strong>{{number(tradeEntry(),2)}} USDT</strong></span><small>{{tr.entryNote}}</small></div>
+            <div class="replay-trade-fields">
+              <div><label for="replay-equity">{{tr.equity}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
+              <div><label for="replay-risk">{{tr.risk}}</label><input id="replay-risk" inputmode="decimal" type="text" [value]="tradeRisk()" [readonly]="confirmed()" (input)="setTradeValue('risk',$any($event.target).value)"/></div>
+              <div><label for="replay-fee">{{tr.fee}}</label><input id="replay-fee" inputmode="decimal" type="text" [value]="tradeFee()" [readonly]="confirmed()" (input)="setTradeValue('fee',$any($event.target).value)"/></div>
+              <div><label for="replay-stop">{{tr.stop}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
+              <div><label for="replay-target">{{tr.target}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
+              <button type="button" class="replay-secondary" [disabled]="confirmed()" (click)="useTradeLevels()">{{tr.levels}}</button>
+            </div>
+            @if(tradePlan();as plan){
+              <dl class="replay-metrics replay-trade-metrics">
+                <div><dt>{{tr.quantity}}</dt><dd>{{number(plan.quantity,6)}}</dd></div>
+                <div><dt>{{tr.notional}}</dt><dd>{{number(plan.notional,2)}} USDT</dd></div>
+                <div><dt>{{tr.budget}}</dt><dd>{{number(plan.riskBudget,2)}} USDT</dd></div>
+                <div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} USDT</dd></div>
+                <div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} USDT</dd></div>
+              </dl>
+            }@else{<p class="replay-error" role="status">{{tr.invalid}}</p>}
+            @if(confirmed()){<small class="replay-muted">✓ {{tr.frozen}}</small>}
+          </div>
+        }
+      </section>
+      <div class="replay-action-row">@if(!confirmed()){<button type="button" class="replay-primary" [disabled]="!canConfirm()" (click)="confirm()">{{t.confirm}}</button>}@else{<span class="replay-confirmed" role="status">✓ {{t.confirmed}}</span><button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}</div>
+    </div>
+    <div class="replay-reveal" [attr.aria-label]="t.dateAfter">
+      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(1)">{{t.revealDay}}</button>
+      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(7)">{{t.revealWeek}}</button>
+      <button type="button" class="replay-primary" [disabled]="!confirmed()||finished()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
+    </div>
+    @if(tradeResult();as result){
+      <section class="replay-result replay-trade-result" aria-live="polite">
+        <h3>{{tr.result}}</h3>
+        <p><strong>{{tradeReason(result.reason)}}</strong> · {{date(result.date)}}</p>
+        <dl class="replay-metrics replay-trade-metrics">
+          <div><dt>{{tr.exit}}</dt><dd>{{number(result.exit,2)}} USDT</dd></div>
+          <div><dt>{{tr.gross}}</dt><dd>{{number(result.gross,2)}} USDT</dd></div>
+          <div><dt>{{tr.fees}}</dt><dd>{{number(result.fees,2)}} USDT</dd></div>
+          <div><dt>{{tr.net}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{number(result.net,2)}} USDT</dd></div>
+          <div><dt>{{tr.percent}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{signed(result.equityPercent)}}</dd></div>
+        </dl>
+        <small class="replay-muted">{{tr.note}}</small>
+      </section>
+    }
+    @if(finished()){
+      <section class="replay-result" aria-live="polite"><h3>{{t.result}}</h3>
+        <dl class="replay-metrics"><div><dt>{{t.startClose}}</dt><dd>{{number(selected().stats.initialClose,2)}}</dd></div><div><dt>{{t.endClose}}</dt><dd>{{number(selected().stats.endClose,2)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{number(selected().stats.windowLow,2)}}<small>{{date(selected().stats.lowDate)}}</small></dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{number(selected().stats.windowHigh,2)}}<small>{{date(selected().stats.highDate)}}</small></dd></div></dl>
+        @if(scenario();as choice){<p><strong>{{t.your}}:</strong> {{t[choice]}}. {{condition()}}</p>}
+        <ul><li>{{supportReached?t.supportReached:t.supportNot}}</li><li>{{resistanceReached?t.resistanceReached:t.resistanceNot}}</li></ul>
+        <h4>{{t.original}}</h4><p><strong>{{selected().originalTitle[lang]}}</strong></p><p>{{selected().thesis[lang]}}</p>
+        <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
+        <nav class="replay-sources" [attr.aria-label]="t.candles"><a [href]="selected().sourceUrl">{{t.tradingview}} ↗</a><a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a>@for(url of selected().candleSourceUrls;track url;let i=$index){<a [href]="url">{{t.candles}} · {{i+1}} ↗</a>}</nav>
+        <button type="button" class="replay-primary" (click)="nextCase()">{{t.nextCase}}</button>
+      </section>
+    }
+  </div>}
+</section>
