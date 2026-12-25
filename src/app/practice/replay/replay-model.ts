@@ -35,8 +35,15 @@ export function createReplayModel(source:ReplaySourceCase):ReplayCase {
  const push=(step:number,close:number)=>{
    const prev=rows.at(-1)?.[4]??initialStart;
    const open=prev*(1+(random()-.5)*wobble*.12);
-   const high=Math.max(open,close)*(1+wobble*(.08+random()*.45));
-   const low=Math.min(open,close)*(1-wobble*(.08+random()*.45));
+   // Bound each wick by the candle body, with a very small floor for
+   // near-doji candles. Volatility alone must not create long needles.
+   const mid=(open+close)/2,body=Math.abs(close-open);
+   const wickBase=Math.max(body,mid*Math.min(wobble*.025,.00005));
+   const wickCap=mid*wobble*.16;
+   const upperWick=Math.min(wickCap,wickBase*(.08+random()*.55));
+   const lowerWick=Math.min(wickCap,wickBase*(.08+random()*.55));
+   const high=Math.max(open,close)+upperWick;
+   const low=Math.min(open,close)-lowerWick;
    // Unitless illustrative activity, not market volume.
    const activity=Math.round(18+random()*60+Math.min(22,Math.abs(close/open-1)/Math.max(wobble,1e-9)*10));
    rows.push(['S'+step,open,high,low,close,activity]);

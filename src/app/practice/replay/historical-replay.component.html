@@ -57,7 +57,6 @@
         </svg>
       </div>
       <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
-      <p class="replay-muted replay-model-note">{{cat.modelNote}}</p>
     </div>
     <aside class="replay-original-context" [attr.aria-label]="t.original">
       <h4>{{t.original}} · {{date(selected().publishedAt)}}</h4>

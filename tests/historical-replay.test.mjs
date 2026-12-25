@@ -33,6 +33,14 @@ test('80 author-stated models with control prices, independent candles and no ma
  assert.deepEqual(createReplayModel(source),c);}
  assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
 });
+test('all 4000 illustrative candles have proportionate upper and lower wicks',()=>{
+ for(const c of historicalReplay.cases)for(const [step,o,h,lo,cl] of c.candles){
+  const body=Math.abs(cl-o),mid=(o+cl)/2;
+  const limit=.63*Math.max(body,mid*.00005)+mid*1e-12;
+  assert.ok(h-Math.max(o,cl)<=limit,c.id+' '+step+' upper wick');
+  assert.ok(Math.min(o,cl)-lo<=limit,c.id+' '+step+' lower wick');
+ }
+});
 test('lightweight metadata is exact and contains no future candles or answers',()=>{
  assert.equal(replayMetadata.length,80);
  for(const m of replayMetadata){const c=historicalReplay.cases.find(c=>c.id===m.id);assert.ok(c);for(const [k,v] of Object.entries(m))assert.deepEqual(v,c[k]);assert.ok(!('candles' in m)&&!('stats' in m)&&!('feedback' in m));}
