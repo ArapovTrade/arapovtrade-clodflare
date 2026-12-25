@@ -71,11 +71,11 @@ export function installLearningControls(document: Document, router: Router, prog
     actions.append(button);
     const map = document.createElement('a');
     map.className = 'learning-button learning-map-link learning-button-secondary';
-    map.addEventListener('click', event => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      void router.navigateByUrl(learningReturnHref(lang, key, progress.active()));
-    });
+    // This control is inserted outside Angular's template lifecycle. Let the
+    // ordinary same-tab href load a fresh document instead of navigating the
+    // router outside Angular's zone, which could leave the old article visible.
+    // The selected route and progress are already saved locally.
+    map.href = learningReturnHref(lang, key, progress.active());
     actions.append(map);
     block.append(actions);
     controls.push({button,key,lang,chapter,total,map});

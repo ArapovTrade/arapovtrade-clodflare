@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Injector, OnDestroy, afterNextRender } from '@angular/core';
+import { Component, Input, Injector, NgZone, OnDestroy, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticlesService } from '../servises/articles.service';
 import { LearningProgressService } from './learning-progress.service';
@@ -15,18 +15,25 @@ import { courseChapterTitles, learningRoutes, learningUnitIds, legacyLearningDom
 export class LearningRoutesComponent implements OnDestroy {
   private scrollFrame = 0;
   private scrollCancel?: AbortController;
+  private hashChange?: () => void;
   @Input({required: true}) lang!: LearningLanguage;
   @Input() dark = false;
   readonly routes = learningRoutes;
   readonly total = learningUnitIds.size;
   readonly key = unitKey;
   readonly target = unitTarget;
-  constructor(readonly progress: LearningProgressService, private readonly articles: ArticlesService, private readonly injector: Injector) {
+  constructor(readonly progress: LearningProgressService, private readonly articles: ArticlesService, private readonly injector: Injector, private readonly zone: NgZone) {
     afterNextRender(() => {
       this.progress.init();
-      const hash = location.hash;
-      if (hash.startsWith('#learning-route-')) this.progress.choose(hash.slice('#learning-route-'.length));
-      else if (legacyLearningDomains[hash.slice(1)]) this.progress.choose(legacyLearningDomains[hash.slice(1)]);
+      // Hash-only navigation (bookmarks, browser Back/Forward and direct route
+      // references) does not recreate the component. Keep route selection in sync.
+      this.hashChange = () => this.zone.run(() => {
+        const hash = location.hash;
+        if (hash.startsWith('#learning-route-')) this.progress.choose(hash.slice('#learning-route-'.length));
+        else if (legacyLearningDomains[hash.slice(1)]) this.progress.choose(legacyLearningDomains[hash.slice(1)]);
+      });
+      window.addEventListener('hashchange', this.hashChange);
+      this.hashChange();
     });
   }
   get labels() { return learningLabels[this.lang]; }
@@ -49,6 +56,12 @@ export class LearningRoutesComponent implements OnDestroy {
     event.preventDefault();
     this.cancelRouteScroll();
     this.progress.choose(route.id);
+    // Update the address without triggering a native jump or adding history entries.
+    const view = document.defaultView;
+    const fragment = '#learning-route-' + route.id;
+    if (view && view.location.hash !== fragment) {
+      view.history.replaceState(view.history.state, '', view.location.pathname + view.location.search + fragment);
+    }
     // Wait for Angular to reveal the chosen route before measuring its position.
     // Scroll the window only; scrollIntoView can jump nested containers in Safari.
     afterNextRender(() => {
@@ -89,7 +102,10 @@ export class LearningRoutesComponent implements OnDestroy {
     if (this.scrollFrame) document.defaultView?.cancelAnimationFrame(this.scrollFrame);
     this.scrollFrame = 0;
   }
-  ngOnDestroy() { this.cancelRouteScroll(); }
+  ngOnDestroy() {
+    this.cancelRouteScroll();
+    if (this.hashChange) document.defaultView?.removeEventListener('hashchange', this.hashChange);
+  }
   legacyAliases(id: string): string[] { return Object.keys(legacyLearningDomains).filter(alias => legacyLearningDomains[alias] === id); }
   routeHref(id: string) { return '/' + this.lang + '/freestudying/library-knowledge-map#learning-route-' + id; }
 }
