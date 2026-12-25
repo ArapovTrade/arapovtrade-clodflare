@@ -57,6 +57,7 @@ const labels = {
   allCandles:'Весь период',
   recent:'Последние 30 свечей',
   recentShort:'30 свечей',
+  outsideWindow:'За пределами видимого периода',
   result:'Разбор ситуации',
   change:'Изменение цены',
   original:'Исходный сценарий публикации',
@@ -94,6 +95,7 @@ const labels = {
   allCandles:'Увесь період',
   recent:'Останні 30 свічок',
   recentShort:'30 свічок',
+  outsideWindow:'Поза видимим періодом',
   result:'Розбір ситуації',
   change:'Зміна ціни',
   original:'Початковий сценарій публікації',
@@ -131,6 +133,7 @@ const labels = {
   allCandles:'Full period',
   recent:'Latest 30 candles',
   recentShort:'30 candles',
+  outsideWindow:'Outside visible period',
   result:'Scenario review',
   change:'Price change',
   original:'Original publication scenario',
@@ -330,6 +333,11 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    if(winner){f.lx=winner.x;f.ly=winner.y;}
   }
   return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
+ });
+ // Keep every source annotation's legend slot stable as the 30-candle window
+ // advances. A dimmed label means its marked candles are outside the viewport.
+ readonly chartFocusKey=computed(()=>{
+  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:r.label[this.lang],visible:g.highlights.some(h=>h.i===i)})):[];
  });
  readonly quickEntryY=computed(()=>{const g=this.graph();return g.top+(g.hi-this.tradeEntry())*g.plotH/g.span;});
  readonly showTradeEntry=computed(()=>this.quickTrade()||!!this.tradePlan());

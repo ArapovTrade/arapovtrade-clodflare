@@ -192,3 +192,19 @@
  .replay-terminal .replay-position-plan{font-size:11px;margin:5px 0 0}
 }
 @media(max-width:350px){.replay-reveal>.replay-primary,.replay-reveal>.replay-secondary{font-size:12px}.replay-terminal .replay-position-metrics dd{font-size:12px}.replay-terminal .replay-position-pnl dd{font-size:14px}}
+
+/* Keep the replay's geometry invariant while the learner taps forward. The
+   optional level prompt occupies the existing tools row, never a new row. */
+.replay-step-hint-short{display:none}
+.replay-chart-block .replay-chart-tools{min-height:46px}
+.replay-chart-block .replay-quick-trade{box-sizing:border-box;min-height:40px}
+.replay-chart-block .replay-locked-entry{min-height:40px}
+.replay-chart-key .replay-key-outside{color:var(--replay-muted)}
+.replay-key-outside .replay-key-badge{border-style:dashed;color:var(--replay-muted);border-color:var(--replay-muted)}
+@media(max-width:650px){
+ .replay-step-hint-long{display:none}
+ .replay-step-hint-short{display:inline}
+ .replay-chart-block .replay-chart-tools{min-height:32px;line-height:1.2}
+ .replay-chart-block .replay-quick-trade{padding:0 8px 4px;min-height:44px}
+ .replay-chart-block .replay-locked-entry{min-height:44px}
+}

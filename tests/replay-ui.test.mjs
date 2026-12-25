@@ -295,3 +295,17 @@ test('mobile terminal compacts controls and position details without reducing th
  assert.match(css,/replay-position-metrics dd\{[^}]*white-space:normal;overflow-wrap:anywhere/);
  assert.match(html,/replay-reveal-short/);assert.match(html,/replay-terminal-locked/);
 });
+
+
+test('replay controls reserve the same toolbar height and legend slots throughout playback',()=>{
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
+ assert.match(css,/replay-chart-block \.replay-quick-trade\{padding:0 8px 4px;min-height:44px/);
+ assert.match(css,/replay-chart-block \.replay-locked-entry\{min-height:44px/);
+ assert.match(html,/replay-step-hint-short/);
+ const code='class LegendHarness { '+member('chartFocusKey')+' }';
+ const Legend=new Function('computed',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return LegendHarness;')(computed);
+ const h=new Legend();h.lang='ru';h.focus=()=>({label:{ru:'Первый'},extra:[{label:{ru:'Второй'}}]});
+ let visible=[{i:0},{i:1}];h.graph=()=>({authorLevels:[{},{}],highlights:visible});
+ assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:true},{marker:'4',label:'Второй',visible:true}]);
+ visible=[{i:1}];assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:false},{marker:'4',label:'Второй',visible:true}]);
+});
