@@ -38,9 +38,9 @@
           }
           @for(tick of graph().dates;track $index){<line [attr.x1]="tick.x" [attr.x2]="tick.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-grid)" stroke-width="1"/><text [attr.x]="tick.x" [attr.y]="graph().h-7" [attr.text-anchor]="$first?'start':$last?'end':'middle'" class="replay-axis">{{shortDate(tick.date)}}</text>}
           @for(a of graph().authorLevels;track a.i){
-            @if(!a.clipped&&a.y2-a.y1>1){<rect class="replay-author-zone" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
-            @if(!a.clipped){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>}
-            @if(!a.clipped&&a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
+            @if(a.y2-a.y1>1){<rect class="replay-author-zone" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
+            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>
+            @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
           @for(f of graph().highlights;track f.i){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
           @for(c of graph().candles;track c.r[0]){<line [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}

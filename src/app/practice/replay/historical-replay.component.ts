@@ -120,11 +120,9 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const maxVolume=Math.max(1,...rows.map(r=>r[5]));
   const author=this.authorControls();
   const rowLow=Math.min(...rows.map(r=>r[3])),rowHigh=Math.max(...rows.map(r=>r[2]));
-  const localSpan=Math.max(rowHigh-rowLow,rowHigh*.001);
-  const allControlPrices=author.flatMap(a=>a.prices);
-  // A magnified source pattern should not be flattened by a distant forecast.
-  // Unseen levels remain explicitly labeled with an arrow, and full view plots all prices.
-  const controlPrices=allControlPrices.filter(p=>p>=rowLow-.65*localSpan&&p<=rowHigh+.65*localSpan);
+  // Fit every documented level and target, even in the 30-candle view.
+  // The domain uses revealed candles and original analysis only, never future candles.
+  const controlPrices=author.flatMap(a=>a.prices);
   const lower=Math.min(rowLow,...controlPrices),upper=Math.max(rowHigh,...controlPrices);
   const padding=Math.max(1e-10,(upper-lower)*.06,upper*.0005),lo=lower-padding,hi=upper+padding,span=hi-lo;
   const y=(price:number)=>top+(hi-price)*plotH/span;
@@ -137,11 +135,10 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   if(levels.length===2&&levels[1].y-levels[0].y<20){const center=Math.max(top+20,Math.min(top+plotH-20,(levels[0].y+levels[1].y)/2));levels[0].labelY=center-10;levels[1].labelY=center+10;}
   // Draw documented support, resistance and forecast levels with prices, keeping labels separated.
   const authorLevels=author.map((a,i)=>{
-   const below=Math.max(...a.prices)<lo,above=Math.min(...a.prices)>hi,clipped=below||above;
-   const ys=a.prices.map(p=>Math.max(top,Math.min(top+plotH,y(p)))),y1=Math.min(...ys),y2=Math.max(...ys);
-   const label=this.cat[a.kind]+': '+this.controlPrices([a.prices])+(below?' ↓':above?' ↑':'');
+   const ys=a.prices.map(y),y1=Math.min(...ys),y2=Math.max(...ys);
+   const label=this.cat[a.kind]+': '+this.controlPrices([a.prices]);
    const marker=String(i+1),displayLabel=compact?marker:label,labelWidth=compact?20:Math.min(plotW-8,Math.max(36,label.length*6.4+12));
-   return {...a,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth,clipped};
+   return {...a,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth};
   }).sort((a,b)=>a.center-b.center);
   for(let i=0;i<authorLevels.length;i++)authorLevels[i].labelY=Math.max(top+9,i?authorLevels[i-1].labelY+19:top+9,authorLevels[i].center);
   if(authorLevels.length&&authorLevels.at(-1)!.labelY>top+plotH-7){

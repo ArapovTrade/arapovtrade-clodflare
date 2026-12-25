@@ -175,3 +175,19 @@ test('final review contains only the conclusion, signed price change and source 
  assert.doesNotMatch(finished,/replay-metrics|t.conclusion|stats.(initialClose|endClose|windowLow|windowHigh)/);
  assert.ok(finished.indexOf('feedback')<finished.indexOf('replay-period-change'));
 });
+
+test('chart domain includes every documented price and draws a dashed target even far outside current candles',()=>{
+ assert.match(source,/const controlPrices=author.flatMap\(a=>a.prices\)/);
+ assert.match(source,/Math.min\(rowLow,\.\.\.controlPrices\),upper=Math.max\(rowHigh,\.\.\.controlPrices\)/);
+ assert.doesNotMatch(source,/localSpan|clipped/);
+ assert.doesNotMatch(html,/a.clipped/);
+ const graphCode='class GraphHarness { '+member('graph')+' }';
+ const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
+ for(const w of [280,900]){
+  const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},controlPrices:values=>values.flat().join('–')});
+  const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);
+  for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
+  const target=a.authorLevels.find(l=>l.kind==='target');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
+ }
+});
