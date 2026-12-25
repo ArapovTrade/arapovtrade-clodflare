@@ -1,4 +1,4 @@
-<section id="historical-replay" class="replay-section" [attr.aria-label]="t.title">
+<section id="historical-replay" class="replay-section" [class.replay-expanded]="expanded()" [attr.aria-label]="t.title">
   @for(route of routes;track route.id){<span class="replay-entry-anchor" [id]="'replay-route-'+route.id" aria-hidden="true"></span>}
   <div class="replay-intro-panel">
   <div class="replay-head">
