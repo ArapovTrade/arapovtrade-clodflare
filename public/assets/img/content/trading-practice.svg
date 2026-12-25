@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="Trading practice: candlestick analysis and study notebook">
 <defs>
- <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4fbfd"/><stop offset="1" stop-color="#c6e5ef"/></linearGradient>
- <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#dcecf0"/><stop offset="1" stop-color="#b2d3df"/></linearGradient>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#faf8ee"/><stop offset="1" stop-color="#dce0d0"/></linearGradient>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#e6ddcf"/><stop offset="1" stop-color="#c7bba6"/></linearGradient>
  <linearGradient id="case" x2="1" y2="1"><stop stop-color="#385f78"/><stop offset=".45" stop-color="#102e44"/><stop offset="1" stop-color="#18394e"/></linearGradient>
  <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#17394f"/><stop offset="1" stop-color="#092236"/></linearGradient>
  <linearGradient id="base" x2="0" y2="1"><stop stop-color="#a2b9c4"/><stop offset=".4" stop-color="#d3e0e5"/><stop offset="1" stop-color="#8ba8b9"/></linearGradient>
  <linearGradient id="paper" x2="1" y2=".25"><stop stop-color="#fffdfa"/><stop offset=".85" stop-color="#f3f5ef"/><stop offset="1" stop-color="#dae4e2"/></linearGradient>
  <linearGradient id="paper2" x2="1" y2=".25"><stop stop-color="#e1e8e6"/><stop offset=".15" stop-color="#f8faf5"/><stop offset="1" stop-color="#fffdfa"/></linearGradient>
  <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#0d6b99"/><stop offset="1" stop-color="#113147"/></linearGradient>
- <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#98c6d7" stroke-opacity=".20"/></pattern>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a5a998" stroke-opacity=".15"/></pattern>
  <pattern id="screenGrid" width="65" height="47" patternUnits="userSpaceOnUse"><path d="M65 0H0V47" stroke="#5d859a" stroke-opacity=".28" fill="none"/></pattern>
  <filter id="shadow" x="-35%" y="-60%" width="180%" height="230%"><feDropShadow dx="0" dy="19" stdDeviation="20" flood-color="#103b54" flood-opacity=".23"/></filter>
  <filter id="smallShadow" x="-35%" y="-60%" width="180%" height="230%"><feDropShadow dx="1" dy="6" stdDeviation="6" flood-color="#183d54" flood-opacity=".20"/></filter>
 </defs>
 <rect width="1600" height="600" fill="url(#bg)"/>
 <rect width="1600" height="600" fill="url(#grid)"/>
-<circle cx="1460" cy="120" r="245" fill="#b9dce7" opacity=".3"/>
-<circle cx="123" cy="459" r="220" fill="#d2e9ed" opacity=".6"/>
+<circle cx="1460" cy="120" r="245" fill="#c8cebb" opacity=".30"/>
+<circle cx="123" cy="459" r="220" fill="#e2d7c3" opacity=".38"/>
 <path d="M0 394 Q500 371 800 391T1600 400V600H0Z" fill="url(#desk)"/>
-<path d="M0 394Q500 371 800 391T1600 400" stroke="#acced9" stroke-width="3" fill="none"/>
+<path d="M0 394Q500 371 800 391T1600 400" stroke="#c2b9a6" stroke-width="3" fill="none"/>
 <!-- Laptop: screen and chart -->
 <g transform="translate(155 80)" filter="url(#shadow)">
  <rect x="32" y="0" width="746" height="405" rx="24" fill="url(#case)" stroke="#58798c" stroke-width="3"/>
