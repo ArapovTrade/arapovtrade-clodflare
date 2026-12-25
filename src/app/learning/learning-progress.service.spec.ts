@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { LearningProgressService, LEARNING_STORAGE_KEY, parseLearningState } from './learning-progress.service';
 import { learningRoutes } from './learning-routes.data';
-import { learningReturnHref } from './learning-controls';
+import { articleCompletionAnchor, learningReturnHref } from './learning-controls';
 
 describe('Learning progress', () => {
   beforeEach(() => localStorage.removeItem(LEARNING_STORAGE_KEY));
@@ -11,6 +11,16 @@ describe('Learning progress', () => {
     expect(parseLearningState('{')).toEqual({completed: [],active:'beginner'});
     expect(parseLearningState(JSON.stringify({completed:['article:chart-reading','article:chart-reading','untrusted',42],active:'invalid'})))
       .toEqual({completed:['article:chart-reading'],active:'beginner'});
+  });
+
+  it('places completion immediately before the FAQ block in all three languages', () => {
+    for (const name of ['Часто задаваемые вопросы', 'Частые вопросы', 'Часті запитання', 'Поширені запитання', 'Frequently Asked Questions']) {
+      const article = document.createElement('article');
+      article.innerHTML = '<p>Theory</p><section><h2>' + name + '</h2><p>Question</p></section><h2>Author</h2>';
+      expect(articleCompletionAnchor(article)).toBe(article.querySelector('section'));
+      article.innerHTML = '<p>Theory</p><h2>' + name + '</h2><p>Question</p><h2>Author</h2>';
+      expect(articleCompletionAnchor(article)).toBe(article.querySelector('h2'));
+    }
   });
 
   it('returns to the selected route for its chapters and shared articles, otherwise to the route list', () => {

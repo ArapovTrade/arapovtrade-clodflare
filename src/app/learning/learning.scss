@@ -94,3 +94,15 @@
 .learning-fragment-alias{position:absolute;top:0;left:0;width:0;height:0;scroll-margin-top:24px}
 
 .learning-secondary-nav{display:flex;gap:10px 22px;flex-wrap:wrap;margin:18px 0 32px;font:400 15px/1.5 Lato,Arial,sans-serif}
+
+/* A compact byline rather than a separate repeated author section. */
+.free-courses_main-container main .article-author-compact {
+  font-family: Lato, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 16px 0 20px;
+  overflow-wrap: anywhere;
+}
+.free-courses_main-container main .article-author-compact em {font: inherit; font-style: italic;}
+.free-courses_main-container main .article-author-compact a {font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px;}

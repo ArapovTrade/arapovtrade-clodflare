@@ -10,6 +10,16 @@ export function learningReturnHref(lang: LearningLanguage, key: string, active: 
   return '/' + lang + '/freestudying/library-knowledge-map#' + fragment;
 }
 
+/** The theory ends before the optional FAQ and author information. */
+export function articleCompletionAnchor(article: HTMLElement): HTMLElement | null {
+  const faq = Array.from(article.querySelectorAll<HTMLElement>('h2,h3,h4')).find(heading =>
+    /^(?:часто задаваемые вопросы|частые вопросы|часті запитання|поширені запитання|frequently asked questions)$/i.test((heading.textContent ?? '').trim().replace(/\s+/g, ' ')));
+  if (!faq) return null;
+  // Most articles group the FAQ into its own section; others use a bare heading.
+  const parent = faq.parentElement;
+  return parent && parent !== article && parent.tagName === 'SECTION' ? parent : faq;
+}
+
 /** Browser-only progressive enhancement. The original articles and course HTML remain unchanged. */
 export function installLearningControls(document: Document, router: Router, progress: LearningProgressService): () => void {
   const view = document.defaultView;
@@ -84,7 +94,9 @@ export function installLearningControls(document: Document, router: Router, prog
     const article = document.querySelector<HTMLElement>('main[lang="' + lang + '"] article');
     if (!article) return;
     if (articleUnitSlugs.has(slug)) {
-      article.after(makeControl(lang, 'article:' + slug, false));
+      const marker = makeControl(lang, 'article:' + slug, false);
+      const faq = articleCompletionAnchor(article);
+      if (faq) faq.before(marker); else article.after(marker);
     } else if (slug === 'freeeducation') {
       const headings = Array.from(article.querySelectorAll<HTMLElement>('h2'));
       headings.forEach((heading,index) => {
