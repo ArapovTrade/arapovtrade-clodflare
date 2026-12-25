@@ -1900,24 +1900,19 @@
                 </p>
 
                 <div class="authot_button_block" id="choseTheWay">
-                  <div
-
+                  <a
                     [ngClass]="{
                       'btn-section-one': true,
                       'gradient-block-orange': isDark,
                       'gradient-block-blue': !isDark,
                     }"
+                    routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
                   >
-                    <a
-                      [ngStyle]="{ cursor: 'pointer' }"
-                      routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
-                      ><span
+                    <span
                         class="pochaty-navchannya"
                         [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-                        >Обрати напрямок</span
-                      ></a
-                    >
-                  </div>
+                        >Обрати напрямок</span>
+                  </a>
 
                   <div
                     (click)="

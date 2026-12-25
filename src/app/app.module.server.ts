@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 
 import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
+import { normalizeLinkTargets } from './servises/link-targets';
 
 // Reuse the rendered mobile source so the preload matches the theme and breakpoint.
 function preloadMobileImage(doc: Document) {
@@ -73,6 +74,7 @@ function prerenderArchive(doc: Document) {
       style.textContent = css;
       doc.head.appendChild(style);
       host.innerHTML = await renderArchive(code);
+      normalizeLinkTargets(host);
     }
   };
 }
@@ -83,6 +85,7 @@ function prerenderArchive(doc: Document) {
     ServerModule,
   ],
   providers: [
+    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: (doc: Document) => () => normalizeLinkTargets(doc), deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderArchive, deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileImage, deps: [DOCUMENT] },
   ],

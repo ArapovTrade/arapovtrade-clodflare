@@ -1,5 +1,6 @@
 import { LearningProgressService } from './learning/learning-progress.service';
 import { installLearningControls } from './learning/learning-controls';
+import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
@@ -85,6 +86,7 @@ export class AppComponent implements OnInit, OnDestroy {
       this.learningProgress.init();
       this.zone.runOutsideAngular(() => {
         this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
+        this.stopLinkTargets = installLinkTargets(this.document);
       });
     });
   }
@@ -584,6 +586,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.stopTracking?.();
     this.stopLearning?.();
+    this.stopLinkTargets?.();
     this.learningProgress.destroy();
     clearTimeout(this.sendingTimeout);
     this.requestId++;
@@ -793,6 +796,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
   @ViewChild('progressPath', { static: true }) private progressPath!: ElementRef<SVGCircleElement>;
   private stopTracking?: () => void;
   private stopLearning?: () => void;
+  private stopLinkTargets?: () => void;
 
   private trackReadingProgress() {
     const view = this.document.defaultView;
