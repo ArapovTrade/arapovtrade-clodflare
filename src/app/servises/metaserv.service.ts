@@ -4,9 +4,10 @@ import {
   Inject,
   Renderer2,
   RendererFactory2,
+  DOCUMENT
 } from '@angular/core';
 
-import { DOCUMENT } from '@angular/common';
+
 @Injectable({
   providedIn: 'root',
 })

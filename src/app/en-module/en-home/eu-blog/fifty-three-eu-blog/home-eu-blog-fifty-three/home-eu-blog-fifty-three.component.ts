@@ -7,8 +7,9 @@ import {
   Inject,
   Renderer2,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
@@ -17,9 +18,10 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
-  selector: 'app-home-eu-blog-fifty-three',
-  templateUrl: './home-eu-blog-fifty-three.component.html',
-  styleUrl: '../../../../../styles/articles/chart-reading.scss',
+    selector: 'app-home-eu-blog-fifty-three',
+    templateUrl: './home-eu-blog-fifty-three.component.html',
+    styleUrl: '../../../../../styles/articles/chart-reading.scss',
+    standalone: false
 })
 export class HomeEuBlogFiftyThreeComponent implements OnInit {
   readonly navigation = injectArticleNavigation();

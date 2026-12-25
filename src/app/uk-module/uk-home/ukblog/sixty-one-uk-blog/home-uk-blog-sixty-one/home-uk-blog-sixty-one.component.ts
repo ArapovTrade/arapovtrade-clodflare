@@ -7,8 +7,9 @@ import {
   ChangeDetectorRef,
   Inject,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
@@ -18,9 +19,10 @@ import { ActivatedRoute } from '@angular/router';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
-  selector: 'app-home-uk-blog-sixty-one',
-  templateUrl: './home-uk-blog-sixty-one.component.html',
-  styleUrl: './home-uk-blog-sixty-one.component.scss',
+    selector: 'app-home-uk-blog-sixty-one',
+    templateUrl: './home-uk-blog-sixty-one.component.html',
+    styleUrl: './home-uk-blog-sixty-one.component.scss',
+    standalone: false
 })
 export class HomeUkBlogSixtyOneComponent {
   readonly navigation = injectArticleNavigation();

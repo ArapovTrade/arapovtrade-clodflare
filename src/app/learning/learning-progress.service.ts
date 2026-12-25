@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, Inject, signal, computed, NgZone } from '@angular/core';
+
+import { Injectable, Inject, signal, computed, NgZone, DOCUMENT } from '@angular/core';
 import { learningRoutes, learningUnitIds, LearningRoute, routeTokens, unitKey } from './learning-routes.data';
 
 export const LEARNING_STORAGE_KEY = 'arapov-learning-v1';

@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { afterNextRender, inject, Injector } from '@angular/core';
+
+import { afterNextRender, inject, Injector, DOCUMENT } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router } from '@angular/router';
 
@@ -21,7 +21,7 @@ export function injectLibraryPosition(currentPage: () => number) {
   });
 
   return (): number | undefined => {
-    const navigation = router.getCurrentNavigation() ?? router.lastSuccessfulNavigation;
+    const navigation = router.getCurrentNavigation() ?? router.lastSuccessfulNavigation();
     if (!view || navigation?.trigger !== 'popstate') return;
     const position = view.history.state?.libraryPosition;
     if (!Number.isInteger(position?.page) || position.page < 0 || !Number.isFinite(position.top)) return;

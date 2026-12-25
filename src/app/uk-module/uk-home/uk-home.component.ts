@@ -7,10 +7,11 @@ import {
   OnInit,
   Renderer2,
   RendererFactory2,
+  DOCUMENT
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Meta, Title } from '@angular/platform-browser';
-import { DOCUMENT } from '@angular/common';
+
 import { Router } from '@angular/router';
 declare var AOS: any;
 import { LangService } from '../../servises/lang.service';
@@ -19,9 +20,10 @@ import { ThemeservService } from '../../servises/themeserv.service';
 const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
 
 @Component({
-  selector: 'app-uk-home',
-  templateUrl: './uk-home.component.html',
-  styleUrls: ['./uk-home.component.scss', '../../author-profile.scss'],
+    selector: 'app-uk-home',
+    templateUrl: './uk-home.component.html',
+    styleUrls: ['./uk-home.component.scss', '../../author-profile.scss'],
+    standalone: false
 })
 export class UkHomeComponent implements OnInit, OnDestroy {
   private renderer: Renderer2;

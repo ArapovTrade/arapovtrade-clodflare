@@ -22,6 +22,7 @@ import {
   afterNextRender,
   HostListener,
   OnDestroy,
+  DOCUMENT
 } from '@angular/core';
 import { NavigationEnd, NavigationSkipped, NavigationSkippedCode, Router } from '@angular/router';
 import { takeUntil } from 'rxjs/operators';
@@ -36,13 +37,14 @@ import { ServLangueageService } from './servises/serv-langueage.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
 import { MetaservService } from './servises/metaserv.service';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from './servises/themeserv.service';
 import { Subscription } from 'rxjs';
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss',
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss',
+    standalone: false
 })
 export class AppComponent implements OnInit, OnDestroy {
   private lastPagePath?: string;
@@ -670,8 +672,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   @HostListener('keydown.tab', ['$event'])
   @HostListener('keydown.shift.tab', ['$event'])
-  onOverlayTab(event: KeyboardEvent) {
-    const current = event.target as HTMLElement;
+  onOverlayTab(event: Event) {
+    if (!(event instanceof KeyboardEvent) || !(event.target instanceof HTMLElement)) return;
+    const current = event.target;
     const dialog = current.closest('.popup-mainBlock');
     const menu = dialog ? null : this.document.querySelector('.mask_drop-menu');
     const overlay = dialog ?? menu;

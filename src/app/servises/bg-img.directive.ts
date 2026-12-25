@@ -2,7 +2,8 @@ import { Directive, ElementRef, Input, OnInit, OnChanges, PLATFORM_ID, Inject } 
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({
-  selector: '[lazyBackground]' 
+    selector: '[lazyBackground]',
+    standalone: false
 })
 export class BgImgDirective implements OnInit, OnChanges {
   @Input() lazyBackground!: string;

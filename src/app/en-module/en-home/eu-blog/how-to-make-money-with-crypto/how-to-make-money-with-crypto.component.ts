@@ -5,11 +5,10 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
 import { BuybackExample } from '../../../../library-article/income-examples';
 
 @Component({
-  standalone: true,
-  selector: 'app-en-how-to-make-money-with-crypto',
-  imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
-  templateUrl: './how-to-make-money-with-crypto.component.html',
-  styleUrl: '../../../../library-article/income-lesson.scss',
+    selector: 'app-en-how-to-make-money-with-crypto',
+    imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
+    templateUrl: './how-to-make-money-with-crypto.component.html',
+    styleUrl: '../../../../library-article/income-lesson.scss'
 })
 export class CryptoIncomeEnComponent {
   readonly example = new BuybackExample('en');

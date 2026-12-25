@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { afterNextRender, Inject, Injectable, Injector, NgZone } from '@angular/core';
+
+import { afterNextRender, Inject, Injectable, Injector, NgZone, DOCUMENT } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { BehaviorSubject, first, Observable } from 'rxjs';
 

@@ -8,8 +8,9 @@ import {
   Inject,
   Renderer2,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
@@ -20,9 +21,10 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
-  selector: 'app-home-en-fourty-five',
-  templateUrl: './home-en-fourty-five.component.html',
-  styleUrl: './home-en-fourty-five.component.scss',
+    selector: 'app-home-en-fourty-five',
+    templateUrl: './home-en-fourty-five.component.html',
+    styleUrl: './home-en-fourty-five.component.scss',
+    standalone: false
 })
 export class HomeEnFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
@@ -52,10 +54,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     this.setCourseSchema();
     this.setArticleSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
@@ -78,6 +77,12 @@ export class HomeEnFourtyFiveComponent implements OnInit {
       content: `https://arapovtrade.com/assets/img/content/freeeducationnew.webp`,
     });
     this.gerRandom();
+
+    // Populate the server-rendered sidebar before requesting an OnPush refresh.
+    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
+      this.isDark = data;
+      this.cdr.markForCheck();
+    });
 
     this.route.fragment.subscribe((fragment) => {
       if (fragment) {

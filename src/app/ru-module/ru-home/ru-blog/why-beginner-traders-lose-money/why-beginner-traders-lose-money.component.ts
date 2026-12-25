@@ -4,11 +4,10 @@ import { ExerciseOptionsComponent } from '../../../../library-article/exercise-o
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
 
 @Component({
-  standalone: true,
-  selector: 'app-ru-why-beginner-traders-lose-money',
-  imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
-  templateUrl: './why-beginner-traders-lose-money.component.html',
-  styleUrl: '../../../../library-article/income-lesson.scss',
+    selector: 'app-ru-why-beginner-traders-lose-money',
+    imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
+    templateUrl: './why-beginner-traders-lose-money.component.html',
+    styleUrl: '../../../../library-article/income-lesson.scss'
 })
 export class BeginnerLossesRuComponent {
   readonly added = signal(10);

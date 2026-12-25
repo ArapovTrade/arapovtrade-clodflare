@@ -1,13 +1,13 @@
 import { injectTargetScroll } from '../../../../servises/target-scroll';
 import { currentLibraryFragment, libraryPageIndex, translatedFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
-import { ChangeDetectorRef, Component, Renderer2, RendererFactory2, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Renderer2, RendererFactory2, Inject, OnDestroy, OnInit, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LangService } from '../../../../servises/lang.service';
 import { SearchServiceService } from '../../../../servises/search-service.service';
 import { ServLangueageService } from '../../../../servises/serv-langueage.service';
 import { Subject } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
+
 import { NavigationEnd } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
@@ -17,9 +17,10 @@ import { MetaservService } from '../../../../servises/metaserv.service';
 declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 @Component({
-  selector: 'app-cover-en',
-  templateUrl: './cover-en.component.html',
-  styleUrl: './cover-en.component.scss'
+    selector: 'app-cover-en',
+    templateUrl: './cover-en.component.html',
+    styleUrl: './cover-en.component.scss',
+    standalone: false
 })
 export class CoverEnComponent implements OnInit, OnDestroy {
 

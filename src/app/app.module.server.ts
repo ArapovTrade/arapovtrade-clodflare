@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { NgModule } from '@angular/core';
+
+import { NgModule, DOCUMENT } from '@angular/core';
 import { BEFORE_APP_SERIALIZED, ServerModule } from '@angular/platform-server';
 import { readFile } from 'node:fs/promises';
 

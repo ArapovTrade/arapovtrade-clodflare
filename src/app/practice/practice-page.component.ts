@@ -1,6 +1,6 @@
 import { LibraryArticleComponent } from '../library-article/library-article.component';
-import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, Inject, NgZone, OnDestroy, afterNextRender, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, Inject, NgZone, OnDestroy, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, courseChapterTitles } from '../learning/learning-routes.data';
 import { LearningProgressService } from '../learning/learning-progress.service';
@@ -24,7 +24,9 @@ export function parsePracticeState(raw: string|null): PracticeState {
   return {choices,known:Array.isArray(o?.known)?[...new Set<string>(o.known.filter((x:unknown):x is string=>typeof x==='string'&&validSelf.has(x)))]:[]};
  } catch{return {choices:{},known:[]};}
 }
-@Component({selector:'app-practice-page',standalone:true,imports:[CommonModule, RouterLink, LibraryArticleComponent],templateUrl:'./practice-page.component.html',styleUrl:'./practice-page.component.scss'})
+@Component({
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+})
 export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;

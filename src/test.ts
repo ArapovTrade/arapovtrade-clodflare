@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection, NgModule } from "@angular/core";
 import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -10,7 +11,11 @@ import {
 import { provideRouter, RouterModule } from '@angular/router';
 
 // Keep the CLI's strict template checks and dispose the test injector after each spec.
-TestBed.initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting(), {
+@NgModule({ providers: [ provideZoneChangeDetection() ] })
+export class ZoneChangeDetectionModule {}
+
+
+TestBed.initTestEnvironment([ZoneChangeDetectionModule, BrowserDynamicTestingModule], platformBrowserDynamicTesting(), {
   errorOnUnknownElements: true,
   errorOnUnknownProperties: true,
   teardown: { destroyAfterEach: true },

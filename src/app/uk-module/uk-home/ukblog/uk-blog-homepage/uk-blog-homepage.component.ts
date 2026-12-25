@@ -19,12 +19,11 @@ import { ThemeservService } from '../../../../servises/themeserv.service';
 declare var AOS: any;
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
-  providers: [MatPaginatorIntl],
-  selector: 'app-uk-blog-homepage',
-  templateUrl: './uk-blog-homepage.component.html',
-  styleUrl: './uk-blog-homepage.component.scss',
+    imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
+    providers: [MatPaginatorIntl],
+    selector: 'app-uk-blog-homepage',
+    templateUrl: './uk-blog-homepage.component.html',
+    styleUrl: './uk-blog-homepage.component.scss'
 })
 export class UkBlogHomepageComponent implements OnInit {
   private readonly libraryFilter = injectLibraryFilter('uk');

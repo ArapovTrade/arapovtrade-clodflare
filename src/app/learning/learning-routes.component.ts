@@ -7,10 +7,9 @@ import { learningLabels } from './learning-labels';
 import { courseChapterTitles, learningRoutes, learningUnitIds, legacyLearningDomains, LearningLanguage, LearningRoute, routeTokens, unitKey, unitTarget } from './learning-routes.data';
 
 @Component({
-  selector: 'app-learning-routes',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './learning-routes.component.html',
+    selector: 'app-learning-routes',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './learning-routes.component.html'
 })
 export class LearningRoutesComponent implements OnDestroy {
   private scrollFrame = 0;

@@ -9,13 +9,14 @@ import {
   Inject,
   OnDestroy,
   OnInit,
+  DOCUMENT
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LangService } from '../../../../servises/lang.service';
 import { SearchServiceService } from '../../../../servises/search-service.service';
 import { ServLangueageService } from '../../../../servises/serv-langueage.service';
 import { Subject } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
+
 import { NavigationEnd } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
@@ -26,9 +27,10 @@ declare var AOS: any;
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
 @Component({
-  selector: 'app-cover',
-  templateUrl: './cover.component.html',
-  styleUrl: './cover.component.scss',
+    selector: 'app-cover',
+    templateUrl: './cover.component.html',
+    styleUrl: './cover.component.scss',
+    standalone: false
 })
 export class CoverComponent implements OnInit, OnDestroy {
   dropdownOpen = false;

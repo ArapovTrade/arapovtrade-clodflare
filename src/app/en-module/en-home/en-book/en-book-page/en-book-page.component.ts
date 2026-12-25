@@ -6,18 +6,20 @@ import {
   ChangeDetectorRef,
   Inject,
   OnDestroy,
+  DOCUMENT
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { ThemeservService } from '../../../../servises/themeserv.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { DOCUMENT } from '@angular/common';
+
 
 @Component({
-  selector: 'app-en-book-page',
-  templateUrl: './en-book-page.component.html',
-  styleUrl: '../../../../styles/books.scss',
+    selector: 'app-en-book-page',
+    templateUrl: './en-book-page.component.html',
+    styleUrl: '../../../../styles/books.scss',
+    standalone: false
 })
 export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(

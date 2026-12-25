@@ -7,8 +7,9 @@ import {
   OnInit,
   Renderer2,
   RendererFactory2,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { Subscription } from 'rxjs';
 declare var AOS: any;
 import { ThemeservService } from '../../servises/themeserv.service';
@@ -22,9 +23,10 @@ import { LangService } from '../../servises/lang.service';
 const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
 
 @Component({
-  selector: 'app-en-home',
-  templateUrl: './en-home.component.html',
-  styleUrls: ['./en-home.component.scss', '../../author-profile.scss'],
+    selector: 'app-en-home',
+    templateUrl: './en-home.component.html',
+    styleUrls: ['./en-home.component.scss', '../../author-profile.scss'],
+    standalone: false
 })
 export class EnHomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private renderer: Renderer2;

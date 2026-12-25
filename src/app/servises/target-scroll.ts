@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { AfterRenderRef, Injectable, Injector, afterNextRender, inject } from '@angular/core';
+
+import { AfterRenderRef, Injectable, Injector, afterNextRender, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })

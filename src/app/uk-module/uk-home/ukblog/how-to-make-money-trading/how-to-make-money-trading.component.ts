@@ -1,15 +1,16 @@
 import { libraryProjects } from '../../../../servises/library-projects';
-import { DOCUMENT } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+
+import { Component, inject, OnInit, DOCUMENT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { injectArticleNavigation } from '../../../../servises/article-navigation';
 import { ArticlesService } from '../../../../servises/articles.service';
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
 @Component({
-  selector: 'app-uk-how-to-make-money-trading',
-  templateUrl: './how-to-make-money-trading.component.html',
-  styleUrl: '../../../../styles/articles/how-to-make-money-trading.scss',
+    selector: 'app-uk-how-to-make-money-trading',
+    templateUrl: './how-to-make-money-trading.component.html',
+    styleUrl: '../../../../styles/articles/how-to-make-money-trading.scss',
+    standalone: false
 })
 export class HowToMakeMoneyTradingUkComponent implements OnInit {
   private readonly document = inject(DOCUMENT);

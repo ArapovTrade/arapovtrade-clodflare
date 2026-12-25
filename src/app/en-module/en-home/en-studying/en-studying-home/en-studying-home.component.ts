@@ -4,18 +4,20 @@ import {
   Inject,
   OnDestroy,
   OnInit,
+  DOCUMENT
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../../../../servises/lang.service';
 import { Subscription } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../servises/themeserv.service';
 
 @Component({
-  selector: 'app-en-studying-home',
-  templateUrl: './en-studying-home.component.html',
-  styleUrl: '../../../../studying/studying-shell.scss',
+    selector: 'app-en-studying-home',
+    templateUrl: './en-studying-home.component.html',
+    styleUrl: '../../../../studying/studying-shell.scss',
+    standalone: false
 })
 export class EnStudyingHomeComponent
   implements OnInit, OnDestroy

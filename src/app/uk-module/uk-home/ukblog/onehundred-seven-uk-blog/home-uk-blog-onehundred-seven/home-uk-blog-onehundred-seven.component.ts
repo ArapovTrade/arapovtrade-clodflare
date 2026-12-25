@@ -9,8 +9,9 @@ import {
   Inject,
   Renderer2,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
@@ -20,9 +21,10 @@ import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-home-uk-blog-onehundred-seven',
-  templateUrl: './home-uk-blog-onehundred-seven.component.html',
-  styleUrl: './home-uk-blog-onehundred-seven.component.scss',
+    selector: 'app-home-uk-blog-onehundred-seven',
+    templateUrl: './home-uk-blog-onehundred-seven.component.html',
+    styleUrl: './home-uk-blog-onehundred-seven.component.scss',
+    standalone: false
 })
 export class HomeUkBlogOnehundredSevenComponent implements OnInit {
   readonly navigation = injectArticleNavigation();

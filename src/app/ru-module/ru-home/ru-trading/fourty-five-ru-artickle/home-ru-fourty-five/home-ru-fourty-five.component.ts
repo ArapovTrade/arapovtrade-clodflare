@@ -10,20 +10,22 @@ import {
   ChangeDetectionStrategy,
   AfterViewInit,
   Renderer2,
+  DOCUMENT
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-home-ru-fourty-five',
-  templateUrl: './home-ru-fourty-five.component.html',
-  styleUrl: './home-ru-fourty-five.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-home-ru-fourty-five',
+    templateUrl: './home-ru-fourty-five.component.html',
+    styleUrl: './home-ru-fourty-five.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   readonly navigation = injectArticleNavigation();
@@ -53,10 +55,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.setArticleSchema();
     this.setCourseSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
@@ -82,6 +81,12 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     });
 
     this.gerRandom();
+
+    // Populate the server-rendered sidebar before requesting an OnPush refresh.
+    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
+      this.isDark = data;
+      this.cdr.markForCheck();
+    });
 
     this.route.fragment.subscribe((fragment) => {
       if (fragment) {

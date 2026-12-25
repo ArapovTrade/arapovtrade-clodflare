@@ -8,6 +8,7 @@ import {
   signal,
   ChangeDetectorRef,
   Renderer2,
+  DOCUMENT
 } from '@angular/core';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
@@ -16,11 +17,12 @@ import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
+
 @Component({
-  selector: 'app-home-uk-fourty-five',
-  templateUrl: './home-uk-fourty-five.component.html',
-  styleUrl: './home-uk-fourty-five.component.scss',
+    selector: 'app-home-uk-fourty-five',
+    templateUrl: './home-uk-fourty-five.component.html',
+    styleUrl: './home-uk-fourty-five.component.scss',
+    standalone: false
 })
 export class HomeUkFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
@@ -51,10 +53,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
 
     this.setCourseSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
@@ -80,6 +79,12 @@ export class HomeUkFourtyFiveComponent implements OnInit {
     });
 
     this.gerRandom();
+
+    // Populate the server-rendered sidebar before requesting an OnPush refresh.
+    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
+      this.isDark = data;
+      this.cdr.markForCheck();
+    });
 
     this.route.fragment.subscribe((fragment) => {
       if (fragment) {

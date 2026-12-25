@@ -7,6 +7,7 @@ import {
   AfterViewInit,
   ChangeDetectorRef,
   OnDestroy,
+  DOCUMENT
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -14,12 +15,13 @@ import { ThemeservService } from '../../../../servises/themeserv.service';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { DOCUMENT } from '@angular/common';
+
 import { ActivatedRoute } from '@angular/router';
 @Component({
-  selector: 'app-en-crypto-homepage',
-  templateUrl: './en-crypto-homepage.component.html',
-  styleUrl: './en-crypto-homepage.component.scss',
+    selector: 'app-en-crypto-homepage',
+    templateUrl: './en-crypto-homepage.component.html',
+    styleUrl: './en-crypto-homepage.component.scss',
+    standalone: false
 })
 export class EnCryptoHomepageComponent
   implements OnInit, AfterViewInit, OnDestroy

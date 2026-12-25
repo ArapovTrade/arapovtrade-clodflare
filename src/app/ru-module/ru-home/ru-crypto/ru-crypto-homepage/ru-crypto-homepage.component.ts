@@ -7,6 +7,7 @@ import {
   ChangeDetectorRef,
   Inject,
   OnDestroy,
+  DOCUMENT
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
@@ -16,11 +17,12 @@ import { ThemeservService } from '../../../../servises/themeserv.service';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { DOCUMENT } from '@angular/common';
+
 @Component({
-  selector: 'app-ru-crypto-homepage',
-  templateUrl: './ru-crypto-homepage.component.html',
-  styleUrl: './ru-crypto-homepage.component.scss',
+    selector: 'app-ru-crypto-homepage',
+    templateUrl: './ru-crypto-homepage.component.html',
+    styleUrl: './ru-crypto-homepage.component.scss',
+    standalone: false
 })
 export class RuCryptoHomepageComponent
   implements OnInit, AfterViewInit, OnDestroy

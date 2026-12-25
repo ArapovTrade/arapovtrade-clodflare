@@ -3,10 +3,9 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
 
 @Component({
-  standalone: true,
-  selector: 'app-ru-why-traders-sell-winners-and-hold-losers',
-  imports: [LibraryArticleComponent, MatExpansionModule],
-  templateUrl: './why-traders-sell-winners-and-hold-losers.component.html',
-  styleUrl: '../../../../library-article/beginner-guides.scss',
+    selector: 'app-ru-why-traders-sell-winners-and-hold-losers',
+    imports: [LibraryArticleComponent, MatExpansionModule],
+    templateUrl: './why-traders-sell-winners-and-hold-losers.component.html',
+    styleUrl: '../../../../library-article/beginner-guides.scss'
 })
 export class DispositionEffectRuComponent {}

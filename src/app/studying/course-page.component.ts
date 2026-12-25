@@ -13,13 +13,12 @@ import { CandleChartComponent } from './candle-chart.component';
 import { courseCopy } from './course-copy';
 
 @Component({
-  selector: 'app-course-page',
-  standalone: true,
-  imports: [CandleChartComponent],
-  templateUrl: './course-page.component.html',
-  styleUrl: './course-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.dark]': 'dark', '[attr.lang]': 'locale' },
+    selector: 'app-course-page',
+    imports: [CandleChartComponent],
+    templateUrl: './course-page.component.html',
+    styleUrl: './course-page.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    host: { '[class.dark]': 'dark', '[attr.lang]': 'locale' }
 })
 export class CoursePageComponent {
   @Input({ required: true }) locale!: keyof typeof courseCopy;

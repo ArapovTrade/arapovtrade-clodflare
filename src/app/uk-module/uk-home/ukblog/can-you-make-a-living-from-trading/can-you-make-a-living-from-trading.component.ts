@@ -5,11 +5,10 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
 import { WithdrawalExample } from '../../../../library-article/income-examples';
 
 @Component({
-  standalone: true,
-  selector: 'app-uk-can-you-make-a-living-from-trading',
-  imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
-  templateUrl: './can-you-make-a-living-from-trading.component.html',
-  styleUrl: '../../../../library-article/income-lesson.scss',
+    selector: 'app-uk-can-you-make-a-living-from-trading',
+    imports: [LibraryArticleComponent, MatExpansionModule, ExerciseOptionsComponent],
+    templateUrl: './can-you-make-a-living-from-trading.component.html',
+    styleUrl: '../../../../library-article/income-lesson.scss'
 })
 export class TradingForALivingUkComponent {
   readonly example = new WithdrawalExample('uk');

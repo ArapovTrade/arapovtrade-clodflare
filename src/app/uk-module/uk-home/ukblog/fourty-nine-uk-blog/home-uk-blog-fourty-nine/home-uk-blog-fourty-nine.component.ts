@@ -7,8 +7,9 @@ import {
   Inject,
   Renderer2,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
@@ -17,9 +18,10 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
 
 @Component({
-  selector: 'app-home-uk-blog-fourty-nine',
-  templateUrl: './home-uk-blog-fourty-nine.component.html',
-  styleUrl: '../../../../../styles/articles/fibonacci-levels.scss',
+    selector: 'app-home-uk-blog-fourty-nine',
+    templateUrl: './home-uk-blog-fourty-nine.component.html',
+    styleUrl: '../../../../../styles/articles/fibonacci-levels.scss',
+    standalone: false
 })
 export class HomeUkBlogFourtyNineComponent implements OnInit {
   readonly navigation = injectArticleNavigation();

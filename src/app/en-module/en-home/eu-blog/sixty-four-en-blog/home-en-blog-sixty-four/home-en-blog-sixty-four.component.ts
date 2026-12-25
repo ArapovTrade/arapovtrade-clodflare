@@ -7,8 +7,9 @@ import {
   Inject,
   Renderer2,
   signal,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
@@ -17,9 +18,10 @@ import { ArticlesService } from '../../../../../servises/articles.service';
 import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-home-en-blog-sixty-four',
-  templateUrl: './home-en-blog-sixty-four.component.html',
-  styleUrl: './home-en-blog-sixty-four.component.scss',
+    selector: 'app-home-en-blog-sixty-four',
+    templateUrl: './home-en-blog-sixty-four.component.html',
+    styleUrl: './home-en-blog-sixty-four.component.scss',
+    standalone: false
 })
 export class HomeEnBlogSixtyFourComponent {
   readonly navigation = injectArticleNavigation();

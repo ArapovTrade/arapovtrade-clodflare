@@ -2,7 +2,8 @@
 @use "@angular/material" as mat;
 @use "./app/learning/learning";
  
-@include mat.core();
+@include mat.elevation-classes();
+@include mat.app-background();
 
  
 $projectArapov-theme: mat.define-theme(
@@ -23,7 +24,8 @@ $projectArapov-theme: mat.define-theme(
 // overlay, outside the catalogue. Keep these selectors global for SPA navigation.
 mat-paginator.custom-paginator,
 .cdk-overlay-container {
-  @include mat.core-theme($projectArapov-theme);
+  @include mat.elevation-classes();
+  @include mat.app-background();
 }
 
 .cdk-overlay-container {

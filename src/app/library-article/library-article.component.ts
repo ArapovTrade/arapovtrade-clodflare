@@ -1,6 +1,6 @@
 import { projectLabels } from '../servises/library-projects';
-import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit, inject, DOCUMENT } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ArticlesService } from '../servises/articles.service';
@@ -36,11 +36,10 @@ const labels = {
 } as const;
 
 @Component({
-  standalone: true,
-  selector: 'app-library-article',
-  imports: [CommonModule, RouterLink],
-  templateUrl: './library-article.component.html',
-  styleUrl: './library-article.component.scss',
+    selector: 'app-library-article',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './library-article.component.html',
+    styleUrl: './library-article.component.scss'
 })
 export class LibraryArticleComponent implements OnInit {
   @Input({ required: true }) lang!: keyof typeof labels;

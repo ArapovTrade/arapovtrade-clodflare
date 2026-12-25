@@ -7,6 +7,7 @@ import {
   AfterViewInit,
   ChangeDetectorRef,
   OnDestroy,
+  DOCUMENT
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -14,14 +15,13 @@ import { ThemeservService } from '../servises/themeserv.service';
 import { ContactDialogService } from '../servises/contact-dialog.service';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 @Component({
-  selector: 'app-mainpage',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './mainpage.component.html',
-  styleUrl: './mainpage.component.scss',
+    selector: 'app-mainpage',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './mainpage.component.html',
+    styleUrl: './mainpage.component.scss'
 })
 export class MainpageComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(

@@ -2,11 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { afterNextRender, Component, ContentChild, Input, signal, TemplateRef, WritableSignal } from '@angular/core';
 
 @Component({
-  standalone: true,
-  selector: 'app-exercise-options',
-  imports: [NgTemplateOutlet],
-  styleUrl: './exercise-options.component.scss',
-  template: `
+    selector: 'app-exercise-options',
+    imports: [NgTemplateOutlet],
+    styleUrl: './exercise-options.component.scss',
+    template: `
     @if (interactive()) {
       <div class="options" role="group" [attr.aria-labelledby]="labelledBy">
         @for (option of options; track option.value) {
@@ -27,7 +26,7 @@ import { afterNextRender, Component, ContentChild, Input, signal, TemplateRef, W
         }
       </div>
     }
-  `,
+  `
 })
 export class ExerciseOptionsComponent {
   @Input({ required: true }) options!: readonly { value: number; label: string }[];
