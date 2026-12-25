@@ -65,6 +65,11 @@ export function libraryPageIndex(fragment: string | null): number | undefined {
   return page ? Number(page[1]) - 1 : undefined;
 }
 
+// Trainer navigation is owned by its component, which expands after hydration.
+export function isReplayFragment(fragment: string | null): boolean {
+  return fragment === 'historical-replay' || /^replay-route-(?:beginner|markets|price|indicators|volume|system|risk|psychology|crypto|expectations)$/.test(fragment ?? '');
+}
+
 // Archive pagination and review links update the address with pushState,
 // so the Angular route may still hold the previous review's fragment.
 export function currentLibraryFragment(location: Pick<Location, 'pathname' | 'hash'> | null,

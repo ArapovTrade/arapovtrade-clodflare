@@ -11,7 +11,18 @@ export interface ReplayControl {
   readonly price:number; readonly kind:'reference'|'support'|'resistance'|'target'|'invalidation';
   readonly evidence:string; readonly sourceField:string;
 }
+/** Rounded swing landmarks reviewed against the original author's video.
+ * The continuation is an exercise, not a historical data series. */
+export interface ReplayVisualContext {
+  readonly sourceSecond:number;
+  readonly observed:readonly number[];
+  readonly continuation:readonly number[];
+  readonly activity:readonly number[];
+}
 export interface ReplaySourceCase {
+  readonly visual:ReplayVisualContext;
+  readonly sourceImageSize:readonly [number,number];
+  readonly outcome:Readonly<{id:string;publishedAt:string;sourceUrl:string;imageSize:readonly [number,number]}>;
   readonly id:string; readonly publishedAt:string; readonly sourceUrl:string; readonly authorArchiveUrl?:string;
   readonly theorySlug:string; readonly symbol:string; readonly quoteAsset:string; readonly primaryCategory:ReplayCategory;
   readonly routeIds:readonly string[]; readonly title:ReplayText; readonly originalTitle:ReplayText; readonly prompt:ReplayText;

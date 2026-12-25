@@ -1,8 +1,8 @@
-// Independent illustrative model. Inputs are author-stated control levels and
-// qualitative context only: no actual historic OHLC, volumes or timestamps.
+// Independent illustrative model from individually reviewed video swing landmarks.
+// No imported market OHLC or actual traded volumes. Both publication boundaries are visible author chart labels.
 import type { ReplayCase, ReplayCandle, ReplaySourceCase } from './historical-replay.data';
-export const MODEL_INITIAL = 29;
-export const MODEL_LAST = 49;
+export const MODEL_INITIAL = 49;
+export const MODEL_LAST = 69;
 function rng(id:string){
  let a=2166136261;for(let i=0;i<id.length;i++)a=Math.imul(a^id.charCodeAt(i),16777619);
  return ()=>{a+=0x6D2B79F5;let t=Math.imul(a^a>>>15,a|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
@@ -10,60 +10,61 @@ function rng(id:string){
 const logMix=(a:number,b:number,t:number)=>Math.exp(Math.log(a)*(1-t)+Math.log(b)*t);
 const valid=(p:number)=>Number.isFinite(p)&&p>0;
 export function createReplayModel(source:ReplaySourceCase):ReplayCase {
- const random=rng('arapov-educational-scenario-v1:'+source.id);
- const anchors=source.anchors.filter(a=>valid(a.price));
- if(!anchors.length)throw new Error('Missing documented control price: '+source.id);
- const reference=anchors.find(a=>a.kind==='reference')??anchors.find(a=>a.kind==='support'||a.kind==='resistance')??anchors[0];
- const entry=reference.price;
- const unique=[...new Set(anchors.map(a=>a.price))].sort((a,b)=>a-b);
- const nearby=unique.filter(p=>p>=entry*.65&&p<=entry*1.35);
- const fx=/^(?:FX|OANDA):/.test(source.symbol)||source.quoteAsset==='JPY'||/^CME:6/.test(source.symbol);
- const vol=fx ? .0025 : (/^(?:COMEX|CME_MINI|CME|ICEUS|ICEEUR|NYMEX|CAPITALCOM|CURRENCYCOM|CBOT_MINI):/.test(source.symbol) ? .006 : .02);
- const delta=nearby.filter(p=>p!==entry).map(p=>Math.abs(p/entry-1));
- const spread=Math.max(vol*2.5,Math.min(.20,delta.length?Math.min(...delta):vol*5));
- const wobble=Math.min(vol,Math.max(vol*.25,spread/5));
- const low=nearby.filter(p=>p<entry).at(-1),high=nearby.find(p=>p>entry);
- const setup=source.setup==='up'?1:source.setup==='down'?-1:0;
- const initialStart=setup===1?(low??entry*(1-spread)):setup===-1?(high??entry*(1+spread)):entry*(1+(random()-.5)*wobble);
- let direction=source.scenario==='up'?1:source.scenario==='down'?-1:source.scenario==='range'?0:random()<.4?1:random()<.7?-1:0;
- // Some independent teaching scenarios intentionally challenge the initial hypothesis.
- if(direction!==0&&random()<.28)direction=-direction;
- if(direction===0&&random()<.24)direction=random()<.5?1:-1;
- const known=direction>0?high:direction<0?low:undefined;
- const target=direction===0?entry*(1+(random()-.5)*wobble):(known??entry*(1+direction*spread*(.75+random()*.45)));
+ const random=rng('arapov-educational-scenario-video-v2:'+source.id);
+ const visual=source.visual;
+ if(!visual||!Number.isFinite(visual.sourceSecond)||visual.sourceSecond<0||
+    visual.observed.length<4||visual.observed.length>MODEL_INITIAL+1||
+    visual.continuation.length<2||visual.continuation.length>MODEL_LAST-MODEL_INITIAL||
+    ![...visual.observed,...visual.continuation].every(valid)||visual.activity.length<4||!visual.activity.every(a=>Number.isFinite(a)&&a>0&&a<=100))
+   throw new Error('Missing reviewed video context: '+source.id);
+ const entry=visual.observed.at(-1)!;
+ const initialStart=visual.observed[0];
+ const median=(values:number[])=>{const sorted=values.sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)]||0;};
+ const changes=visual.observed.slice(1).map((p,i)=>Math.abs(Math.log(p/visual.observed[i])));
+ const scale=Math.max(.0001,median(changes));
  const rows:ReplayCandle[]=[];
  const push=(step:number,close:number)=>{
    const prev=rows.at(-1)?.[4]??initialStart;
-   const open=prev*(1+(random()-.5)*wobble*.12);
-   // Bound each wick by the candle body, with a very small floor for
-   // near-doji candles. Volatility alone must not create long needles.
+   const open=prev*(1+(random()-.5)*Math.min(scale*.025,.001));
    const mid=(open+close)/2,body=Math.abs(close-open);
-   const wickBase=Math.max(body,mid*Math.min(wobble*.025,.00005));
-   const wickCap=mid*wobble*.16;
-   const upperWick=Math.min(wickCap,wickBase*(.08+random()*.55));
-   const lowerWick=Math.min(wickCap,wickBase*(.08+random()*.55));
+   const wickBase=Math.max(body,mid*.00004);
+   const wickCap=mid*Math.min(scale*.13,.008);
+   const upperWick=Math.min(wickCap,wickBase*(.08+random()*.48));
+   const lowerWick=Math.min(wickCap,wickBase*(.08+random()*.48));
    const high=Math.max(open,close)+upperWick;
    const low=Math.min(open,close)-lowerWick;
-   // Unitless illustrative activity, not market volume.
-   const activity=Math.round(18+random()*60+Math.min(22,Math.abs(close/open-1)/Math.max(wobble,1e-9)*10));
+   // Illustrative activity responds to the movement, rather than uniform bars.
+   const impulse=Math.min(1,Math.abs(Math.log(close/open))/Math.max(scale*.45,1e-8));
+   let activity:number;
+   if(step<=0){
+     const t=(step+MODEL_INITIAL)/MODEL_INITIAL*(visual.activity.length-1);
+     const i=Math.floor(t),j=Math.min(i+1,visual.activity.length-1);
+     const baseline=visual.activity[i]+(visual.activity[j]-visual.activity[i])*(t-i);
+     activity=Math.round(Math.max(4,Math.min(100,baseline*(.72+random()*.56)+impulse*6)));
+   }else{
+     activity=Math.round(10+random()*30+impulse*46);
+   }
    rows.push(['S'+step,open,high,low,close,activity]);
  };
- const wavePhase=random()*Math.PI*2;
- for(let i=0;i<=MODEL_INITIAL;i++){
-  const t=i/MODEL_INITIAL;
-  const envelope=Math.sin(Math.PI*t);
-  const wave=(Math.sin(t*5*Math.PI+wavePhase)*.65+(random()-.5)*.7)*wobble*envelope;
-  const close=i===MODEL_INITIAL?entry:logMix(initialStart,entry,t)*(1+wave);
-  push(i-MODEL_INITIAL,close);
- }
- for(let i=1;i<=MODEL_LAST-MODEL_INITIAL;i++){
-  const t=i/(MODEL_LAST-MODEL_INITIAL);
-  const envelope=Math.sin(Math.PI*t);
-  const pullback=Math.sin(t*4*Math.PI+wavePhase)*wobble*.85*envelope;
-  const noise=(random()-.5)*wobble*.65*envelope;
-  const close=i===MODEL_LAST-MODEL_INITIAL?target:logMix(entry,target,t)*(1+pullback+noise);
-  push(i,close);
- }
+ // Each case has its own reviewed turning points. No generic trend from a
+ // historic support to an arbitrary entry and no randomly reversed scenario.
+ // The point at the publication boundary is the chart's observed price area.
+ const paint=(knots:readonly number[],steps:number,offset:number,skipFirst=false)=>{
+   const positions=knots.map((_,i)=>Math.round(i*steps/(knots.length-1)));
+   let leg=0;
+   for(let i=skipFirst?1:0;i<=steps;i++){
+     while(leg<positions.length-2&&i>positions[leg+1])leg++;
+     const a=knots[leg],b=knots[leg+1];
+     if(i===positions[leg]){push(offset+i,a);continue;}
+     if(i===positions[leg+1]){push(offset+i,b);continue;}
+     const t=(i-positions[leg])/(positions[leg+1]-positions[leg]);
+     const span=Math.abs(Math.log(b/a));
+     const micro=(random()-.5)*Math.min(span*1.05,scale*.48)*Math.sin(Math.PI*t);
+     push(offset+i,logMix(a,b,t)*Math.exp(micro));
+   }
+ };
+ paint(visual.observed,MODEL_INITIAL,-MODEL_INITIAL);
+ paint([entry,...visual.continuation],MODEL_LAST-MODEL_INITIAL,0,true);
  const future=rows.slice(MODEL_INITIAL+1),end=future.at(-1)!;
  const lowRow=future.reduce((a,b)=>b[3]<a[3]?b:a),highRow=future.reduce((a,b)=>b[2]>a[2]?b:a);
  return {...source,cutoffIndex:MODEL_INITIAL,revealIndex:MODEL_LAST,candles:rows,feedback:source.lesson,

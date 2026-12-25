@@ -6,6 +6,7 @@ import {parse} from 'parse5';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 function values(p){const code=ts.transpileModule(read(p),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const exports={};new Function('exports',code)(exports);return exports;}
+const {publications}=values('src/app/tradingview/publications.ts');
 const {replaySources}=values('src/app/practice/replay/historical-replay-source.data.ts');
 const {createReplayModel}=values('src/app/practice/replay/replay-model.ts');
 const historicalReplay={kind:'educational-model',cases:replaySources.map(createReplayModel)};
@@ -14,26 +15,48 @@ const {planTrade,evaluateTrade}=values('src/app/practice/replay/replay-position.
 const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
 const langs=['ru','uk','en'];
 const approximate=(a,b)=>assert.ok(Math.abs(a-b)<0.01,a+' != '+b);
-test('80 author-stated models with control prices, independent candles and no market dataset',()=>{
+test('30 individually reviewed video-based models with control prices, independent candles and no market dataset',()=>{
  const cases=historicalReplay.cases;
- assert.equal(cases.length,80);assert.equal(new Set(cases.map(c=>c.id)).size,80);
- assert.equal(new Set(cases.map(c=>c.symbol)).size,19);assert.equal(new Set(cases.map(c=>c.primaryCategory)).size,6);
- assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),4000);
- assert.equal(replaySources.reduce((n,c)=>n+c.anchors.length,0),194);
+ assert.equal(cases.length,30);assert.equal(new Set(cases.map(c=>c.id)).size,30);
+ assert.equal(new Set(cases.map(c=>c.symbol)).size,6);assert.equal(new Set(cases.map(c=>c.primaryCategory)).size,6);
+ assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),2100);
+ assert.equal(replaySources.reduce((n,c)=>n+c.anchors.length,0),78);
  for(let j=0;j<cases.length;j++){const c=cases[j],source=replaySources[j];
- assert.equal(c.cutoffIndex,29);assert.equal(c.revealIndex,49);assert.ok(c.routeIds.length);
+ assert.equal(c.cutoffIndex,49);assert.equal(c.revealIndex,69);assert.ok(c.routeIds.length);
  assert.ok(!('candles' in source)&&!('stats' in source)&&!('candleSourceUrls' in source));
  assert.ok(source.anchors.every(a=>a.price>0&&a.evidence.length>0&&a.sourceField.length>0));
- assert.ok(source.anchors.some(a=>a.price===c.stats.initialClose));
+ assert.ok(source.visual.sourceSecond>=0);
+ assert.match(publications[source.id].media,/^video/);
+ assert.equal(publications[source.id].symbol,source.symbol);
+ assert.match(publications[source.outcome.id].media,/^video/);
+ assert.equal(publications[source.outcome.id].symbol,source.symbol);
+ assert.ok(source.outcome.publishedAt>source.publishedAt);
+ assert.equal(source.outcome.sourceUrl,publications[source.outcome.id].url);
+ assert.ok(existsSync(new URL('public/assets/tv/images/'+source.id+'.webp',root)));
+ assert.ok(existsSync(new URL('public/assets/tv/images/'+source.outcome.id+'.webp',root)));
+ assert.ok(source.visual.activity.length>=4&&source.visual.activity.every(a=>a>0&&a<=100));
+ assert.equal(source.visual.observed.at(-1),c.stats.initialClose);
+ assert.equal(source.visual.continuation.at(-1),c.stats.endClose);
+ const pre=source.visual.observed,post=[c.stats.initialClose,...source.visual.continuation];
+ for(let k=0;k<pre.length;k++)assert.equal(c.candles[Math.round(k*49/(pre.length-1))][4],pre[k],c.id+' observed point '+k);
+ for(let k=1;k<post.length;k++)assert.equal(c.candles[49+Math.round(k*20/(post.length-1))][4],post[k],c.id+' exercise point '+k);
  assert.match(c.sourceUrl,/^https:\/\/(?:ru|www)\.tradingview\.com\/chart\//);
  for(const l of langs)for(const k of ['title','originalTitle','prompt','thesis','feedback'])assert.ok(c[k][l].length>5,c.id+' '+k+' '+l);
- for(let i=0;i<c.candles.length;i++){const [step,o,h,lo,cl,v]=c.candles[i];assert.equal(step,'S'+(i-29));assert.ok([o,h,lo,cl,v].every(Number.isFinite));assert.ok(lo>0&&lo<=Math.min(o,cl)&&h>=Math.max(o,cl)&&v>=0);}
- const future=c.candles.slice(30);assert.equal(c.stats.windowLow,Math.min(...future.map(r=>r[3])));assert.equal(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
- assert.equal(c.stats.initialClose,c.candles[29][4]);assert.equal(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));
+ for(let i=0;i<c.candles.length;i++){const [step,o,h,lo,cl,v]=c.candles[i];assert.equal(step,'S'+(i-49));assert.ok([o,h,lo,cl,v].every(Number.isFinite));assert.ok(lo>0&&lo<=Math.min(o,cl)&&h>=Math.max(o,cl)&&v>=0);}
+ const future=c.candles.slice(50);assert.equal(c.stats.windowLow,Math.min(...future.map(r=>r[3])));assert.equal(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
+ assert.equal(c.stats.initialClose,c.candles[49][4]);assert.equal(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));
  assert.deepEqual(createReplayModel(source),c);}
  assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
 });
-test('all 4000 illustrative candles have proportionate upper and lower wicks',()=>{
+test('publication boundary is not replaced by a forecast level',()=>{
+ const c=historicalReplay.cases.find(c=>c.id==='bpgbM2VX');
+ assert.equal(c.stats.initialClose,48490.03);
+ assert.equal(c.stats.endClose,48677.99);
+ assert.ok(c.anchors.some(a=>a.kind==='support'&&a.price===45000));
+ assert.ok(c.candles.slice(0,50).some((r,i)=>i>0&&r[4]<c.candles[i-1][4]));
+ assert.ok(c.candles.slice(0,50).some((r,i)=>i>0&&r[4]>c.candles[i-1][4]));
+});
+test('all 2100 illustrative candles have proportionate upper and lower wicks',()=>{
  for(const c of historicalReplay.cases)for(const [step,o,h,lo,cl] of c.candles){
   const body=Math.abs(cl-o),mid=(o+cl)/2;
   const limit=.63*Math.max(body,mid*.00005)+mid*1e-12;
@@ -42,7 +65,7 @@ test('all 4000 illustrative candles have proportionate upper and lower wicks',()
  }
 });
 test('lightweight metadata is exact and contains no future candles or answers',()=>{
- assert.equal(replayMetadata.length,80);
+ assert.equal(replayMetadata.length,30);
  for(const m of replayMetadata){const c=historicalReplay.cases.find(c=>c.id===m.id);assert.ok(c);for(const [k,v] of Object.entries(m))assert.deepEqual(v,c[k]);assert.ok(!('candles' in m)&&!('stats' in m)&&!('feedback' in m));}
  for(const route of routes)assert.ok(replayMetadata.some(c=>c.routeIds.includes(route.id)),route.id);
 });
@@ -83,6 +106,9 @@ test('all locales expose ordinary practice and trainer links, unique entry ancho
   assert.equal(p.filter(n=>n.attrs.id==='historical-replay-panel').length,0,'model loaded only on interaction');
   for(const r of routes){assert.equal(p.filter(n=>n.attrs.id==='replay-route-'+r.id).length,1,l+r.id);assert.ok(m.some(n=>n.attrs.href==='/'+practice+'#replay-route-'+r.id&&n.attrs.class?.includes('learning-replay-button')),l+r.id);}
   for(const c of historicalReplay.cases){assert.ok(p.some(n=>n.attrs.href===c.sourceUrl),l+c.id);assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);}
-  const home=nodes(read(dist+(l==='uk'?'index.html':l+'/main/index.html')));assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#historical-replay'),l);
+  const homepage=read(dist+(l==='uk'?'index.html':l+'/main/index.html'));
+  const labels={ru:'30 учебных графиков',uk:'30 навчальних графіків',en:'30 educational charts'};
+  assert.ok(homepage.includes(labels[l]),l+' homepage case count');
+  const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#historical-replay'),l);
  }
 });

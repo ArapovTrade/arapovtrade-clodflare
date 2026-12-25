@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DOCUMENT, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayCategory, ReplayLanguage } from './historical-replay.data';
+import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayCategory, ReplayLanguage, ReplayControl } from './historical-replay.data';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
 import { evaluateTrade, planTrade, TradeSide } from './replay-position';
@@ -14,9 +14,9 @@ const categoryIds = ['trend','levels','volume','scenarios','risk','psychology'] 
 type CategoryFilter = 'all' | ReplayCategory;
 const CASE_IDS = new Set(cases.map(c => c.id));
 const labels = {
- ru: {title:'Тренажёр торговых сценариев',intro:'Изучайте авторские исторические разборы и принимайте решения на учебных графиках, построенных по контрольным уровням. Раскройте условные свечи и рассчитайте моделируемый результат сделки с учётом стопа, цели и комиссии.',start:'Начать тренажёр',collapse:'Свернуть тренажёр',all:'Выберите учебную ситуацию',recommended:'Для этого учебного маршрута',completed:'Разобрано',of:'из',save:'Прогресс сохраняется в браузере.',unavailable:'Сохранение в браузере недоступно.',case:'Учебная ситуация',publication:'Дата публикации',visible:'Последняя открытая свеча',timeframe:'Учебный график по историческому разбору',instruction:'Следующие учебные свечи скрыты. Модель использует контрольные уровни исходного разбора и собственные условные котировки.',graph:'Учебный свечной график',selectDirection:'Какой сценарий вы рассматриваете?',up:'Рост',down:'Снижение',range:'Диапазон',wait:'Ожидание',support:'Поддержка, USDT',resistance:'Сопротивление, USDT',markSupport:'Поставить поддержку на графике',markResistance:'Поставить сопротивление на графике',cancelLevel:'Отменить выбор уровня',levelHint:'Выберите уровень и нажмите на график или введите цену вручную.',levelError:'Поддержка должна быть ниже сопротивления. Укажите две положительные цены.',condition:'При каком условии вы пересмотрите сценарий?',conditionPlaceholder:'Например, закрепление цены за уровнем…',confirm:'Зафиксировать сценарий',confirmed:'Сценарий зафиксирован',revealDay:'+1 шаг',revealWeek:'+7 шагов',revealAll:'До конца периода',again:'Начать заново',allCandles:'Весь период',recent:'Последние 30 свечей',open:'Открытие',high:'Максимум',low:'Минимум',close:'Закрытие',volume:'Условная активность',result:'Разбор ситуации',your:'Ваш сценарий',observed:'Движение модели',startClose:'Начальная цена',endClose:'Итоговая цена',periodLow:'Минимум периода',periodHigh:'Максимум периода',change:'Изменение цены',supportReached:'Цена достигла поддержки или опустилась ниже.',supportNot:'Цена не достигла указанной поддержки.',resistanceReached:'Цена достигла сопротивления или поднялась выше.',resistanceNot:'Цена не достигла указанного сопротивления.',original:'Исходный сценарий публикации',conclusion:'Разбор учебной ситуации',tradingview:'Оригинальная публикация на TradingView',theory:'Повторить теорию',candles:'Материалы автора',nextCase:'Следующее задание →',nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',dateBefore:'Показано',dateAfter:'Шагов открыто',invalidCondition:'Укажите условие пересмотра сценария.'},
- uk: {title:'Тренажер торгових сценаріїв',intro:'Вивчайте авторські історичні розбори й ухвалюйте рішення на навчальних графіках, побудованих за контрольними рівнями. Розкрийте умовні свічки та розрахуйте змодельований результат угоди з урахуванням стопа, цілі й комісії.',start:'Почати тренажер',collapse:'Згорнути тренажер',all:'Оберіть навчальну ситуацію',recommended:'Для цього навчального маршруту',completed:'Розібрано',of:'з',save:'Прогрес зберігається в браузері.',unavailable:'Збереження в браузері недоступне.',case:'Навчальна ситуація',publication:'Дата публікації',visible:'Остання відкрита свічка',timeframe:'Навчальний графік за історичним розбором',instruction:'Наступні навчальні свічки приховані. Модель використовує контрольні рівні початкового розбору та власні умовні котирування.',graph:'Навчальний свічковий графік',selectDirection:'Який сценарій ви розглядаєте?',up:'Зростання',down:'Зниження',range:'Діапазон',wait:'Очікування',support:'Підтримка, USDT',resistance:'Опір, USDT',markSupport:'Позначити підтримку на графіку',markResistance:'Позначити опір на графіку',cancelLevel:'Скасувати вибір рівня',levelHint:'Оберіть рівень і натисніть на графік або введіть ціну вручну.',levelError:'Підтримка має бути нижчою за опір. Вкажіть дві додатні ціни.',condition:'За якої умови ви переглянете сценарій?',conditionPlaceholder:'Наприклад, закріплення ціни за рівнем…',confirm:'Зафіксувати сценарій',confirmed:'Сценарій зафіксовано',revealDay:'+1 крок',revealWeek:'+7 кроків',revealAll:'До кінця періоду',again:'Почати заново',allCandles:'Увесь період',recent:'Останні 30 свічок',open:'Відкриття',high:'Максимум',low:'Мінімум',close:'Закриття',volume:'Умовна активність',result:'Розбір ситуації',your:'Ваш сценарій',observed:'Рух моделі',startClose:'Початкова ціна',endClose:'Підсумкова ціна',periodLow:'Мінімум періоду',periodHigh:'Максимум періоду',change:'Зміна ціни',supportReached:'Ціна досягла підтримки або опустилася нижче.',supportNot:'Ціна не досягла зазначеної підтримки.',resistanceReached:'Ціна досягла опору або піднялася вище.',resistanceNot:'Ціна не досягла зазначеного опору.',original:'Початковий сценарій публікації',conclusion:'Розбір навчальної ситуації',tradingview:'Оригінальна публікація на TradingView',theory:'Повторити теорію',candles:'Матеріали автора',nextCase:'Наступне завдання →',nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',dateBefore:'Показано',dateAfter:'Кроків відкрито',invalidCondition:'Вкажіть умову перегляду сценарію.'},
- en: {title:'Trading Scenario Trainer',intro:'Study original historical analyses and make decisions on educational charts built around the stated control levels. Reveal simulated candles and calculate practice trade outcomes with a stop, target and fees.',start:'Start chart trainer',collapse:'Collapse trainer',all:'Choose a practice scenario',recommended:'For this learning route',completed:'Reviewed',of:'of',save:'Progress is saved in your browser.',unavailable:'Browser storage is unavailable.',case:'Practice scenario',publication:'Publication date',visible:'Last revealed candle',timeframe:'Educational chart based on a historical analysis',instruction:'Future practice candles are hidden. The model uses control levels from the original analysis and independently simulated prices.',graph:'Educational candlestick chart',selectDirection:'Which scenario do you consider?',up:'Rise',down:'Decline',range:'Range',wait:'Wait',support:'Support, USDT',resistance:'Resistance, USDT',markSupport:'Mark support on the chart',markResistance:'Mark resistance on the chart',cancelLevel:'Cancel level selection',levelHint:'Select a level and tap the chart, or enter a price manually.',levelError:'Support must be below resistance. Enter two positive prices.',condition:'What would make you revise your scenario?',conditionPlaceholder:'For example, a close beyond the level…',confirm:'Lock in scenario',confirmed:'Scenario locked',revealDay:'+1 step',revealWeek:'+7 steps',revealAll:'Reveal full period',again:'Start again',allCandles:'Full period',recent:'Latest 30 candles',open:'Open',high:'High',low:'Low',close:'Close',volume:'Simulated activity',result:'Scenario review',your:'Your scenario',observed:'Modeled price movement',startClose:'Starting price',endClose:'Ending price',periodLow:'Period low',periodHigh:'Period high',change:'Price change',supportReached:'Price reached or fell below your support level.',supportNot:'Price did not reach your support level.',resistanceReached:'Price reached or rose above your resistance level.',resistanceNot:'Price did not reach your resistance level.',original:'Original publication scenario',conclusion:'Practice scenario review',tradingview:'Original TradingView publication',theory:'Review the theory',candles:'Author materials',nextCase:'Next exercise →',nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',dateBefore:'Visible',dateAfter:'Steps revealed',invalidCondition:'Enter a condition for revising your scenario.'}
+ ru: {aboutTrainer:'Как работает тренажёр',title:'Тренажёр торговых сценариев',sourceChart:'График из исходного обзора',outcomeChart:'График из последующего обзора',outcomeSource:'Последующий обзор на TradingView',intro:'Принимайте решения на учебных графиках по авторским обзорам. Раскрывайте следующие свечи, сравнивайте итог с последующим обзором и рассчитывайте результат учебной сделки с учётом стопа, цели и комиссии.',start:'Начать тренажёр',collapse:'Свернуть тренажёр',all:'Выберите учебную ситуацию',recommended:'Для этого учебного маршрута',completed:'Разобрано',of:'из',save:'Прогресс сохраняется в браузере.',unavailable:'Сохранение в браузере недоступно.',case:'Учебная ситуация',publication:'Дата публикации',visible:'Последняя открытая свеча',timeframe:'Учебный график по историческому разбору',instruction:'Следующие свечи скрыты.',graph:'Учебный свечной график',selectDirection:'Какой сценарий вы рассматриваете?',up:'Рост',down:'Снижение',range:'Диапазон',wait:'Ожидание',support:'Поддержка, USDT',resistance:'Сопротивление, USDT',markSupport:'Поставить поддержку на графике',markResistance:'Поставить сопротивление на графике',cancelLevel:'Отменить выбор уровня',levelHint:'Выберите уровень и нажмите на график или введите цену вручную.',levelError:'Поддержка должна быть ниже сопротивления. Укажите две положительные цены.',condition:'При каком условии вы пересмотрите сценарий?',conditionPlaceholder:'Например, закрепление цены за уровнем…',confirm:'Зафиксировать сценарий',confirmed:'Сценарий зафиксирован',revealDay:'+1 шаг',revealWeek:'+7 шагов',revealAll:'До конца периода',again:'Начать заново',allCandles:'Весь период',recent:'Последние 30 свечей',open:'Открытие',high:'Максимум',low:'Минимум',close:'Закрытие',volume:'Условная активность',result:'Разбор ситуации',your:'Ваш сценарий',observed:'Движение модели',startClose:'Начальная цена',endClose:'Итоговая цена',periodLow:'Минимум периода',periodHigh:'Максимум периода',change:'Изменение цены',supportReached:'Цена достигла поддержки или опустилась ниже.',supportNot:'Цена не достигла указанной поддержки.',resistanceReached:'Цена достигла сопротивления или поднялась выше.',resistanceNot:'Цена не достигла указанного сопротивления.',original:'Исходный сценарий публикации',conclusion:'Разбор учебной ситуации',tradingview:'Оригинальная публикация на TradingView',theory:'Повторить теорию',candles:'Материалы автора',nextCase:'Следующее задание →',nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',dateBefore:'Показано',dateAfter:'Шагов открыто',invalidCondition:'Укажите условие пересмотра сценария.'},
+ uk: {aboutTrainer:'Як працює тренажер',title:'Тренажер торгових сценаріїв',sourceChart:'Графік із початкового огляду',outcomeChart:'Графік із наступного огляду',outcomeSource:'Наступний огляд на TradingView',intro:'Ухвалюйте рішення на навчальних графіках за авторськими оглядами. Відкривайте наступні свічки, порівнюйте підсумок з наступним оглядом і розраховуйте результат навчальної угоди з урахуванням стопа, цілі й комісії.',start:'Почати тренажер',collapse:'Згорнути тренажер',all:'Оберіть навчальну ситуацію',recommended:'Для цього навчального маршруту',completed:'Розібрано',of:'з',save:'Прогрес зберігається в браузері.',unavailable:'Збереження в браузері недоступне.',case:'Навчальна ситуація',publication:'Дата публікації',visible:'Остання відкрита свічка',timeframe:'Навчальний графік за історичним розбором',instruction:'Наступні свічки приховані.',graph:'Навчальний свічковий графік',selectDirection:'Який сценарій ви розглядаєте?',up:'Зростання',down:'Зниження',range:'Діапазон',wait:'Очікування',support:'Підтримка, USDT',resistance:'Опір, USDT',markSupport:'Позначити підтримку на графіку',markResistance:'Позначити опір на графіку',cancelLevel:'Скасувати вибір рівня',levelHint:'Оберіть рівень і натисніть на графік або введіть ціну вручну.',levelError:'Підтримка має бути нижчою за опір. Вкажіть дві додатні ціни.',condition:'За якої умови ви переглянете сценарій?',conditionPlaceholder:'Наприклад, закріплення ціни за рівнем…',confirm:'Зафіксувати сценарій',confirmed:'Сценарій зафіксовано',revealDay:'+1 крок',revealWeek:'+7 кроків',revealAll:'До кінця періоду',again:'Почати заново',allCandles:'Увесь період',recent:'Останні 30 свічок',open:'Відкриття',high:'Максимум',low:'Мінімум',close:'Закриття',volume:'Умовна активність',result:'Розбір ситуації',your:'Ваш сценарій',observed:'Рух моделі',startClose:'Початкова ціна',endClose:'Підсумкова ціна',periodLow:'Мінімум періоду',periodHigh:'Максимум періоду',change:'Зміна ціни',supportReached:'Ціна досягла підтримки або опустилася нижче.',supportNot:'Ціна не досягла зазначеної підтримки.',resistanceReached:'Ціна досягла опору або піднялася вище.',resistanceNot:'Ціна не досягла зазначеного опору.',original:'Початковий сценарій публікації',conclusion:'Розбір навчальної ситуації',tradingview:'Оригінальна публікація на TradingView',theory:'Повторити теорію',candles:'Матеріали автора',nextCase:'Наступне завдання →',nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',dateBefore:'Показано',dateAfter:'Кроків відкрито',invalidCondition:'Вкажіть умову перегляду сценарію.'},
+ en: {aboutTrainer:'How the trainer works',title:'Trading Scenario Trainer',sourceChart:'Chart from the original review',outcomeChart:'Chart from the subsequent review',outcomeSource:'Subsequent review on TradingView',intro:'Make decisions on educational charts based on the author’s analyses. Reveal the next candles, compare the result with the subsequent review and calculate practice trade outcomes with a stop, target and fees.',start:'Start chart trainer',collapse:'Collapse trainer',all:'Choose a practice scenario',recommended:'For this learning route',completed:'Reviewed',of:'of',save:'Progress is saved in your browser.',unavailable:'Browser storage is unavailable.',case:'Practice scenario',publication:'Publication date',visible:'Last revealed candle',timeframe:'Educational chart based on a historical analysis',instruction:'Future candles are hidden.',graph:'Educational candlestick chart',selectDirection:'Which scenario do you consider?',up:'Rise',down:'Decline',range:'Range',wait:'Wait',support:'Support, USDT',resistance:'Resistance, USDT',markSupport:'Mark support on the chart',markResistance:'Mark resistance on the chart',cancelLevel:'Cancel level selection',levelHint:'Select a level and tap the chart, or enter a price manually.',levelError:'Support must be below resistance. Enter two positive prices.',condition:'What would make you revise your scenario?',conditionPlaceholder:'For example, a close beyond the level…',confirm:'Lock in scenario',confirmed:'Scenario locked',revealDay:'+1 step',revealWeek:'+7 steps',revealAll:'Reveal full period',again:'Start again',allCandles:'Full period',recent:'Latest 30 candles',open:'Open',high:'High',low:'Low',close:'Close',volume:'Simulated activity',result:'Scenario review',your:'Your scenario',observed:'Modeled price movement',startClose:'Starting price',endClose:'Ending price',periodLow:'Period low',periodHigh:'Period high',change:'Price change',supportReached:'Price reached or fell below your support level.',supportNot:'Price did not reach your support level.',resistanceReached:'Price reached or rose above your resistance level.',resistanceNot:'Price did not reach your resistance level.',original:'Original publication scenario',conclusion:'Practice scenario review',tradingview:'Original TradingView publication',theory:'Review the theory',candles:'Author materials',nextCase:'Next exercise →',nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',dateBefore:'Visible',dateAfter:'Steps revealed',invalidCondition:'Enter a condition for revising your scenario.'}
 } as const;
 
 type Scenario = ''|'up'|'down'|'range'|'wait';
@@ -33,6 +33,28 @@ export function replayPrice(text:string):number|null {
 export function replaySlice(c:ReplayCase,index:number, recent:boolean):readonly ReplayCandle[] {
  const rows=c.candles.slice(0,Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1);return recent?rows.slice(-30):rows;
 }
+export type ReplayControlGroup = {kind:ReplayControl['kind'],values:readonly (readonly number[])[]};
+export function groupReplayControls(anchors:readonly ReplayControl[]):ReplayControlGroup[] {
+ const groups=new Map<ReplayControl['kind'],ReplayControl[]>();
+ for(const anchor of anchors){
+  if(!groups.has(anchor.kind))groups.set(anchor.kind,[]);
+  groups.get(anchor.kind)!.push(anchor);
+ }
+ return Array.from(groups,([kind,entries])=>{
+  const evidence=entries.map(a=>a.evidence.replace(/(?<=\d)[\s\u00a0\u202f]+(?=\d)/g,''));
+  const ranges=evidence.flatMap(source=>Array.from(source.matchAll(/(?:^|[^\d.,])(\d+(?:[.,]\d+)?)\s*(?:[–—-]|до|to)\s*(\d+(?:[.,]\d+)?)(?![\d.,])/gi),match=>[Number(match[1].replace(',','.')),Number(match[2].replace(',','.'))].sort((a,b)=>a-b)));
+  const prices=[...new Set(entries.map(a=>a.price))];
+  const used=new Set<number>();
+  const values:number[][]=[];
+  for(const price of prices){
+   if(used.has(price))continue;
+   const range=ranges.find(pair=>pair[0]!==pair[1]&&pair.includes(price)&&pair.every(n=>prices.includes(n)&&!used.has(n)));
+   const item=range??[price];
+   values.push(item);item.forEach(n=>used.add(n));
+  }
+  return {kind,values};
+ });
+}
 @Component({selector:'app-historical-replay',standalone:true,imports:[CommonModule,RouterLink],templateUrl:'./historical-replay.component.html',styleUrl:'./historical-replay.component.scss'})
 export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  @Input({required:true}) lang:ReplayLanguage='ru';
@@ -43,6 +65,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly selectedMeta=computed(()=>cases.find(c=>c.id===this.selectedId())??cases[0]);
  readonly dataset=signal<readonly ReplayCase[]|null>(null);readonly loadFailed=signal(false);readonly loading=signal(false);
  readonly selected=computed(()=>{const c=this.dataset()?.find(c=>c.id===this.selectedId());if(!c)throw new Error('Historical case data not loaded');return c;});
+ readonly controlGroups=computed(()=>groupReplayControls(this.selected().anchors));
+ readonly mobileFiltersExpanded=signal(false);
  readonly category=signal<CategoryFilter>('all');readonly onlyIncomplete=signal(false);readonly categoryIds=categoryIds;
  readonly filtered=computed(()=>cases.filter(c=>(this.category()==='all'||c.primaryCategory===this.category())&&(!this.onlyIncomplete()||!this.done(c.id)||c.id===this.selectedId())));
  readonly candidates=computed(()=>cases.filter(c=>(this.category()==='all'||c.primaryCategory===this.category())&&!this.done(c.id)&&c.id!==this.selectedId()));
@@ -96,13 +120,15 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   if(levels.length===2&&levels[1].y-levels[0].y<20){const center=Math.max(top+20,Math.min(top+plotH-20,(levels[0].y+levels[1].y)/2));levels[0].labelY=center-10;levels[1].labelY=center+10;}
   return {w,h,left,right,top,bottom,plotW,plotH,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks,dates,levels};
  });
- private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;
+ private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private revealScrollFrame=0;private anchorAlignment?:AbortController;
+ @ViewChild('chartBlock') private chartBlock?:ElementRef<HTMLElement>;
+ @ViewChild('revealControls') private revealControls?:ElementRef<HTMLElement>;
  @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){
   this.observer?.disconnect();if(!ref||typeof ResizeObserver==='undefined')return;
   this.observer=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r&&r.width>0&&r.height>0){this.width.set(Math.max(240,Math.round(r.width)));this.height.set(Math.max(200,Math.round(r.height)));}});this.observer.observe(ref.nativeElement);
  }
  constructor(){afterNextRender(()=>{const view=this.document.defaultView;if(!view)return;this.loadProgress();this.ready.set(true);this.hashListener=()=>this.handleHash();this.storageListener=e=>{if(e.key===REPLAY_KEY||e.key===null)this.loadProgress();};view.addEventListener('hashchange',this.hashListener);view.addEventListener('storage',this.storageListener);this.handleHash();});}
- ngOnChanges(changes:SimpleChanges){if(changes['routeId']){this.category.set('all');this.chooseCase(this.firstForRoute());}}
+ ngOnChanges(changes:SimpleChanges){if(changes['routeId']){this.mobileFiltersExpanded.set(false);this.category.set('all');this.chooseCase(this.firstForRoute());}}
  get t(){return labels[this.lang];}
  get tr(){return tradeLabels[this.lang];}
  get cat(){return categoryLabels[this.lang];}
@@ -115,6 +141,10 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  setIncomplete(value:boolean){this.onlyIncomplete.set(value);if(value&&this.done(this.selectedId())){const c=this.candidates()[0];if(c)this.chooseCase(c.id);}}
  newCase(){const pool=this.candidates();if(!pool.length)return;const c=pool[Math.floor(Math.random()*pool.length)];this.chooseCase(c.id);}
  price(n:number){return this.number(n,this.pricePrecision());}
+ controlPrices(values:readonly (readonly number[])[]){
+  const formatter=new Intl.NumberFormat(this.locale,{maximumFractionDigits:12});
+  return values.map(value=>value.map(n=>formatter.format(n)).join('–')).join(', ');
+ }
  quantity(n:number){return this.number(n,n>=1000?0:n>=1?3:6);}
  axisPrice(n:number){return this.number(n,this.axisPrecision());}
  async loadReplay(align=false){
@@ -126,7 +156,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   try{const {historicalReplay}=await import('./historical-replay.data');this.dataset.set(historicalReplay.cases);
    // A cold lazy load changes document height. Re-measure once after Angular paints it,
    // without overriding a reader who has already scrolled or switched fragments.
-   if(align&&!interrupted&&view?.location.hash===hash&&this.expanded())this.scrollToTrainer();
+   if(align&&!interrupted&&view?.location.hash===hash&&this.expanded())this.alignTrainerFragment();
   }catch{this.loadFailed.set(true);}finally{this.loading.set(false);cancel.abort();}
  }
 
@@ -141,7 +171,29 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.scenario.set('');this.support.set('');this.resistance.set('');this.condition.set('');this.armed.set(null);this.confirmed.set(false);this.recent.set(false);this.hovered.set(null);this.tradeEnabled.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');}
  nextCase(){const pool=this.candidates();if(pool.length){this.newCase();this.scrollToTrainer();}}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();}
- private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.category.set('all');this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.scrollToTrainer();}}
+ private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.category.set('all');this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();}}
+ /** The trainer is below server-rendered exercises whose height changes on
+  * hydration. Only this component owns its anchors. Re-align while layout
+  * settles, including Safari's late native hash positioning, and immediately
+  * relinquish control on any deliberate reader interaction. */
+ private alignTrainerFragment(){
+  const view=this.document.defaultView;if(!view)return;
+  this.anchorAlignment?.abort();
+  const abort=this.anchorAlignment=new AbortController(),hash=view.location.hash;
+  const stop=()=>abort.abort();
+  for(const type of ['wheel','touchstart','pointerdown','keydown'])view.addEventListener(type,stop,{passive:true,signal:abort.signal});
+  const align=()=>{
+   if(abort.signal.aborted||view.location.hash!==hash||!this.expanded())return;
+   const el=this.document.getElementById('historical-replay');if(!el)return;
+   const delta=el.getBoundingClientRect().top-80;
+   if(Math.abs(delta)>2)view.scrollTo({top:Math.max(0,view.scrollY+delta),behavior:'instant'});
+  };
+  for(const delay of [0,80,220,500,1100,2200,3500]){
+   const timer=view.setTimeout(()=>{align();if(delay===3500)abort.abort();},delay);
+   abort.signal.addEventListener('abort',()=>view.clearTimeout(timer),{once:true});
+  }
+  void this.document.fonts?.ready.then(align);
+ }
  private scrollToTrainer(){const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
  private loadProgress(){try{this.completed.set(parseReplayCompleted(this.document.defaultView?.localStorage.getItem(REPLAY_KEY)??null));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
@@ -157,9 +209,31 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  arm(type:Level){if(!this.confirmed())this.armed.update(v=>v===type?null:type);}
  chartPointer(event:PointerEvent){const el=event.currentTarget as SVGSVGElement,rect=el.getBoundingClientRect(),g=this.graph();if(!rect.width)return;const x=(event.clientX-rect.left)*g.w/rect.width;this.hovered.set(Math.max(0,Math.min(g.candles.length-1,Math.floor((x-g.left)/g.spacing))));}
  chartClick(event:MouseEvent){const level=this.armed();if(!level||this.confirmed())return;const rect=(event.currentTarget as SVGSVGElement).getBoundingClientRect(),g=this.graph();if(!rect.width||!rect.height)return;const y=(event.clientY-rect.top)*g.h/rect.height,x=(event.clientX-rect.left)*g.w/rect.width;if(y<g.top||y>g.top+g.plotH||x<g.left||x>g.left+g.plotW)return;const price=g.hi-(y-g.top)*g.span/g.plotH;this.setLevel(level,price.toFixed(this.pricePrecision()));this.armed.set(null);}
- confirm(){if(this.canConfirm()){this.confirmed.set(true);this.armed.set(null);}}
+ confirm(){if(this.canConfirm()){this.confirmed.set(true);this.armed.set(null);this.scrollToReveal();}}
+ private scrollToReveal(){
+  const view=this.document.defaultView;if(!view)return;
+  if(this.revealScrollFrame)view.cancelAnimationFrame(this.revealScrollFrame);
+  const id=this.selectedId();
+  this.revealScrollFrame=view.requestAnimationFrame(()=>{
+   this.revealScrollFrame=view.requestAnimationFrame(()=>{
+    this.revealScrollFrame=0;
+    if(!this.confirmed()||!this.expanded()||id!==this.selectedId())return;
+    const controls=this.revealControls?.nativeElement,chart=this.chartBlock?.nativeElement;
+    if(!controls||!chart)return;
+    const rect=controls.getBoundingClientRect(),chartRect=chart.getBoundingClientRect();
+    const top=80,bottom=view.innerHeight-16;
+    // Keep the entire chart visible with the buttons whenever the viewport allows it.
+    if(rect.top<top||rect.bottom>bottom||chartRect.top<top&&rect.bottom-chartRect.top<=bottom-top){
+     const available=bottom-top;
+     const target=rect.bottom-chartRect.top<=available?chartRect.top-top:rect.bottom-bottom;
+     view.scrollTo({top:Math.max(0,view.scrollY+target),behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    controls.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({preventScroll:true});
+   });
+  });
+ }
  reveal(step:number){if(!this.confirmed()||this.finished())return;const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);this.visibleIndex.set(to);this.hovered.set(null);if(to===this.selected().revealIndex)this.storeCompletion();}
  get supportReached(){const n=this.supportPrice();return n!==null&&this.selected().stats.windowLow<=n;}
  get resistanceReached(){const n=this.resistancePrice();return n!==null&&this.selected().stats.windowHigh>=n;}
- ngOnDestroy(){const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();}
+ ngOnDestroy(){this.anchorAlignment?.abort();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);if(this.revealScrollFrame)view?.cancelAnimationFrame(this.revealScrollFrame);this.observer?.disconnect();}
 }

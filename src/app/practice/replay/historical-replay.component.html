@@ -1,7 +1,7 @@
 <section id="historical-replay" class="replay-section" [attr.aria-label]="t.title">
   @for(route of routes;track route.id){<span class="replay-entry-anchor" [id]="'replay-route-'+route.id" aria-hidden="true"></span>}
   <div class="replay-head">
-    <div><h2>{{t.title}}</h2><p>{{t.intro}}</p></div>
+    <div><h2>{{t.title}}</h2><p class="replay-intro-desktop">{{t.intro}}</p><details class="replay-intro-mobile"><summary>{{t.aboutTrainer}}</summary><p>{{t.intro}}</p></details></div>
     <div class="replay-total" [attr.aria-label]="t.completed"><strong>{{completed().length}} / {{cases.length}}</strong><small>{{t.completed}}</small></div>
   </div>
   <div class="replay-progress" role="progressbar" [attr.aria-label]="t.completed" aria-valuemin="0" [attr.aria-valuemax]="cases.length" [attr.aria-valuenow]="completed().length"><span [style.width.%]="progress()"></span></div>
@@ -15,8 +15,12 @@
 }
 @if(expanded()&&dataset()){
   <div id="historical-replay-panel" class="replay-card">
-    <div class="replay-selector">
-      <div class="replay-categories">
+    <div class="replay-selector" [class.replay-filters-expanded]="mobileFiltersExpanded()">
+      <button type="button" class="replay-filter-toggle" [attr.aria-expanded]="mobileFiltersExpanded()" aria-controls="replay-filter-panel replay-recommended-panel" (click)="mobileFiltersExpanded.update(v=>!v)">
+        <span><small>{{cat.category}}</small><strong>{{cat[category()]}}</strong></span>
+        <span class="replay-filter-status">{{countCategory(category())}} / {{totalCategory(category())}}<span class="replay-filter-chevron" aria-hidden="true"></span></span>
+      </button>
+      <div class="replay-categories" id="replay-filter-panel">
         <strong>{{cat.category}}</strong><small class="replay-category-caption">{{cat.progressLabel}}</small>
         <div class="replay-category-grid">
           <button type="button" class="replay-category" [attr.aria-pressed]="category()==='all'" (click)="setCategory('all')">{{cat.all}} <small>{{countCategory('all')}} / {{totalCategory('all')}}</small></button>
@@ -29,12 +33,14 @@
       <select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
         @for(c of filtered();track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{date(c.publishedAt)}} · {{c.symbol.split(':').at(-1)}} · {{c.title[lang]}}</option>}
       </select>
-      @if(recommended.length){<small class="replay-muted">{{t.recommended}}: {{selectedRouteTitle}}</small><div class="replay-recommended">
-        @for(c of recommended;track c.id){<button type="button" class="replay-chip" [attr.aria-pressed]="selectedId()===c.id" (click)="chooseCase(c.id)">{{c.title[lang]}}</button>}
-      </div>}
+      <div class="replay-recommended-panel" id="replay-recommended-panel">
+        @if(recommended.length){<small class="replay-muted">{{t.recommended}}: {{selectedRouteTitle}}</small><div class="replay-recommended">
+          @for(c of recommended;track c.id){<button type="button" class="replay-chip" [attr.aria-pressed]="selectedId()===c.id" (click)="chooseCase(c.id)">{{c.title[lang]}}</button>}
+        </div>}
+      </div>
     </div>
     <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{selected().prompt[lang]}}</p></div></div>
-    <div class="replay-chart-block">
+    <div class="replay-chart-block" #chartBlock>
       <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
       <div class="replay-chart-tools">
         <span>{{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}}</span>
@@ -58,11 +64,20 @@
       </div>
       <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
     </div>
+    <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">
+      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(1)">{{t.revealDay}}</button>
+      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(7)">{{t.revealWeek}}</button>
+      <button type="button" class="replay-primary" [disabled]="!confirmed()||finished()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
+    </div>
+    <details class="replay-reference-chart"><summary>{{t.sourceChart}} · {{date(selected().publishedAt)}}</summary>
+      <figure><a [href]="'/assets/tv/images/'+selected().id+'.webp'"><img [src]="'/assets/tv/images/'+selected().id+'.webp'" [attr.width]="selected().sourceImageSize[0]" [attr.height]="selected().sourceImageSize[1]" [alt]="t.sourceChart" loading="lazy" decoding="async"></a>
+      <figcaption><a [href]="selected().sourceUrl">{{t.tradingview}} ↗</a></figcaption></figure>
+    </details>
     <aside class="replay-original-context" [attr.aria-label]="t.original">
       <h4>{{t.original}} · {{date(selected().publishedAt)}}</h4>
       <p>{{selected().thesis[lang]}}</p>
       <h5>{{cat.controls}}</h5>
-      <ul>@for(a of selected().anchors;track $index){<li>{{cat[a.kind]}}: {{price(a.price)}} {{quoteDisplay}}</li>}</ul>
+      <ul>@for(group of controlGroups();track group.kind){<li>{{cat[group.kind]}}: {{controlPrices(group.values)}} {{quoteDisplay}}</li>}</ul>
     </aside>
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <div class="replay-steps"><b>{{cat.stepTitle}}</b><ol><li>{{cat.chooseScenario}}</li><li>{{cat.chooseLevels}}</li><li>{{cat.chooseCondition}}</li><li>{{cat.stepTrade}}</li></ol></div>
@@ -107,11 +122,6 @@
       </section>
       <div class="replay-action-row">@if(!confirmed()){<button type="button" class="replay-primary" [disabled]="!canConfirm()" (click)="confirm()">{{t.confirm}}</button>@if(missingRequirement()){<small class="replay-requirement" role="status">{{missingRequirement()}}</small>}}@else{<span class="replay-confirmed" role="status"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{t.confirmed}}</span><button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}</div>
     </div>
-    <div class="replay-reveal" [attr.aria-label]="t.dateAfter">
-      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(1)">{{t.revealDay}}</button>
-      <button type="button" class="replay-secondary" [disabled]="!confirmed()||finished()" (click)="reveal(7)">{{t.revealWeek}}</button>
-      <button type="button" class="replay-primary" [disabled]="!confirmed()||finished()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
-    </div>
     @if(tradeResult();as result){
       <section class="replay-result replay-trade-result" aria-live="polite">
         <h3>{{tr.result}}</h3>
@@ -131,6 +141,11 @@
         <dl class="replay-metrics"><div><dt>{{t.startClose}}</dt><dd>{{price(selected().stats.initialClose)}}</dd></div><div><dt>{{t.endClose}}</dt><dd>{{price(selected().stats.endClose)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{price(selected().stats.windowLow)}}<small>{{date(selected().stats.lowDate)}}</small></dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{price(selected().stats.windowHigh)}}<small>{{date(selected().stats.highDate)}}</small></dd></div></dl>
         @if(scenario();as choice){<p><strong>{{t.your}}:</strong> {{t[choice]}}. {{condition()}}</p>}
         <ul><li>{{supportReached?t.supportReached:t.supportNot}}</li><li>{{resistanceReached?t.resistanceReached:t.resistanceNot}}</li></ul>
+        <figure class="replay-outcome-chart">
+          <h4>{{t.outcomeChart}} · {{date(selected().outcome.publishedAt)}}</h4>
+          <a [href]="'/assets/tv/images/'+selected().outcome.id+'.webp'"><img [src]="'/assets/tv/images/'+selected().outcome.id+'.webp'" [attr.width]="selected().outcome.imageSize[0]" [attr.height]="selected().outcome.imageSize[1]" [alt]="t.outcomeChart" loading="lazy" decoding="async"></a>
+          <figcaption><a [href]="selected().outcome.sourceUrl">{{t.outcomeSource}} ↗</a></figcaption>
+        </figure>
         <p class="replay-original-reference"><strong>{{selected().originalTitle[lang]}}</strong></p>
         <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
         <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
