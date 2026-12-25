@@ -51,17 +51,18 @@ export class LibraryArticleComponent implements OnInit {
   private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
   readonly article = this.articles.getArticleByLink(this.slug)!;
   readonly workshop = this.slug === 'trading-practice';
-  readonly mobileCover = this.workshop ? '/assets/tv/t/images/qqV32C32.webp' : this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
+  readonly cover = this.workshop ? '/assets/img/content/trading-practice.svg' : this.article.imgUkr;
+  readonly mobileCover = this.workshop ? this.cover : this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
   // Reuse the card sizes on narrow screens. Above the mobile breakpoint
   // the full-size image remains available to high-density screens.
   readonly compactCover = this.article.imgUkr.endsWith('/crypto-pair-guide.webp');
   readonly mobileSrcset = this.workshop
-    ? '/assets/tv/s/images/qqV32C32.webp 520w, /assets/tv/t/images/qqV32C32.webp 896w'
+    ? this.cover
     : this.compactCover
     ? `${this.mobileCover.replace('/896/', '/544/')} 544w, ${this.mobileCover} 896w`
     : this.mobileCover;
   readonly desktopSrcset = this.workshop
-    ? '/assets/tv/t/images/qqV32C32.webp 896w, /assets/tv/images/qqV32C32.webp 1260w'
+    ? null
     : this.compactCover
     ? `${this.mobileCover} 896w, ${this.article.imgUkr} 1672w`
     : null;

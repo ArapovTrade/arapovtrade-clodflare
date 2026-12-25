@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="Trading practice: candlestick analysis and study notebook">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4fbfd"/><stop offset="1" stop-color="#c6e5ef"/></linearGradient>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#dcecf0"/><stop offset="1" stop-color="#b2d3df"/></linearGradient>
+ <linearGradient id="case" x2="1" y2="1"><stop stop-color="#385f78"/><stop offset=".45" stop-color="#102e44"/><stop offset="1" stop-color="#18394e"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#17394f"/><stop offset="1" stop-color="#092236"/></linearGradient>
+ <linearGradient id="base" x2="0" y2="1"><stop stop-color="#a2b9c4"/><stop offset=".4" stop-color="#d3e0e5"/><stop offset="1" stop-color="#8ba8b9"/></linearGradient>
+ <linearGradient id="paper" x2="1" y2=".25"><stop stop-color="#fffdfa"/><stop offset=".85" stop-color="#f3f5ef"/><stop offset="1" stop-color="#dae4e2"/></linearGradient>
+ <linearGradient id="paper2" x2="1" y2=".25"><stop stop-color="#e1e8e6"/><stop offset=".15" stop-color="#f8faf5"/><stop offset="1" stop-color="#fffdfa"/></linearGradient>
+ <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#0d6b99"/><stop offset="1" stop-color="#113147"/></linearGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#98c6d7" stroke-opacity=".20"/></pattern>
+ <pattern id="screenGrid" width="65" height="47" patternUnits="userSpaceOnUse"><path d="M65 0H0V47" stroke="#5d859a" stroke-opacity=".28" fill="none"/></pattern>
+ <filter id="shadow" x="-35%" y="-60%" width="180%" height="230%"><feDropShadow dx="0" dy="19" stdDeviation="20" flood-color="#103b54" flood-opacity=".23"/></filter>
+ <filter id="smallShadow" x="-35%" y="-60%" width="180%" height="230%"><feDropShadow dx="1" dy="6" stdDeviation="6" flood-color="#183d54" flood-opacity=".20"/></filter>
+</defs>
+<rect width="1600" height="600" fill="url(#bg)"/>
+<rect width="1600" height="600" fill="url(#grid)"/>
+<circle cx="1460" cy="120" r="245" fill="#b9dce7" opacity=".3"/>
+<circle cx="123" cy="459" r="220" fill="#d2e9ed" opacity=".6"/>
+<path d="M0 394 Q500 371 800 391T1600 400V600H0Z" fill="url(#desk)"/>
+<path d="M0 394Q500 371 800 391T1600 400" stroke="#acced9" stroke-width="3" fill="none"/>
+<!-- Laptop: screen and chart -->
+<g transform="translate(155 80)" filter="url(#shadow)">
+ <rect x="32" y="0" width="746" height="405" rx="24" fill="url(#case)" stroke="#58798c" stroke-width="3"/>
+ <rect x="52" y="20" width="706" height="365" rx="11" fill="url(#screen)"/>
+ <circle cx="405" cy="10" r="3.5" fill="#8ea7b3"/>
+ <rect x="77" y="43" width="655" height="312" rx="7" fill="url(#screenGrid)"/>
+ <path d="M90 126H718M90 258H718" fill="none" stroke="#6ed0ec" stroke-width="2.5" stroke-dasharray="9 7" opacity=".85"/>
+ <rect x="92" y="119" width="625" height="14" rx="3" fill="#5eb7d0" opacity=".10"/>
+ <rect x="92" y="251" width="625" height="14" rx="3" fill="#5eb7d0" opacity=".10"/>
+ <g fill="#8ed7ca" stroke="#8ed7ca" stroke-width="3">
+  <path d="M116 246v44 M146 226v45 M176 218v48 M236 192v56 M266 165v53 M326 142v57 M386 167v50 M416 127v60 M446 102v56 M506 86v58 M566 117v61 M596 100v59 M656 126v49 M686 92v56"/>
+  <rect x="109" y="257" width="14" height="20" rx="1"/><rect x="139" y="238" width="14" height="22" rx="1"/><rect x="169" y="232" width="14" height="21" rx="1"/><rect x="229" y="204" width="14" height="29" rx="1"/><rect x="259" y="177" width="14" height="30" rx="1"/><rect x="319" y="156" width="14" height="30" rx="1"/><rect x="379" y="178" width="14" height="23" rx="1"/><rect x="409" y="141" width="14" height="29" rx="1"/><rect x="439" y="114" width="14" height="30" rx="1"/><rect x="499" y="99" width="14" height="30" rx="1"/><rect x="559" y="132" width="14" height="30" rx="1"/><rect x="589" y="112" width="14" height="32" rx="1"/><rect x="649" y="139" width="14" height="23" rx="1"/><rect x="679" y="104" width="14" height="28" rx="1"/>
+ </g>
+ <g fill="#e7a481" stroke="#e7a481" stroke-width="3">
+  <path d="M206 205v66 M296 170v55 M356 147v66 M476 103v64 M536 92v77 M626 105v69"/>
+  <rect x="199" y="223" width="14" height="34" rx="1"/><rect x="289" y="184" width="14" height="27" rx="1"/><rect x="349" y="164" width="14" height="34" rx="1"/><rect x="469" y="117" width="14" height="35" rx="1"/><rect x="529" y="110" width="14" height="43" rx="1"/><rect x="619" y="121" width="14" height="37" rx="1"/>
+ </g>
+ <g fill="#467e9a" opacity=".88"><rect x="109" y="320" width="14" height="34"/><rect x="139" y="332" width="14" height="22"/><rect x="169" y="321" width="14" height="33"/><rect x="199" y="301" width="14" height="53"/><rect x="229" y="315" width="14" height="39"/><rect x="259" y="308" width="14" height="46"/><rect x="289" y="316" width="14" height="38"/><rect x="319" y="326" width="14" height="28"/><rect x="349" y="297" width="14" height="57"/><rect x="379" y="328" width="14" height="26"/><rect x="409" y="310" width="14" height="44"/><rect x="439" y="316" width="14" height="38"/><rect x="469" y="324" width="14" height="30"/><rect x="499" y="305" width="14" height="49"/><rect x="529" y="292" width="14" height="62"/><rect x="559" y="330" width="14" height="24"/><rect x="589" y="318" width="14" height="36"/><rect x="619" y="305" width="14" height="49"/><rect x="649" y="320" width="14" height="34"/><rect x="679" y="309" width="14" height="45"/></g>
+ <circle cx="566" cy="155" r="31" fill="none" stroke="#8ce4f5" stroke-width="2.5" opacity=".9"/>
+ <path d="M0 407H810L793 432Q786 440 765 440H45Q23 440 14 430Z" fill="url(#base)" stroke="#91aeba" stroke-width="1.5"/>
+ <path d="M352 407H454L445 419H361Z" fill="#819cab"/>
+</g>
+<!-- Open exercise notebook, prominently showing a chart and a checklist -->
+<g transform="translate(895 159) rotate(8 267 200)" filter="url(#shadow)">
+ <rect x="0" y="0" width="545" height="366" rx="22" fill="#1d4b63"/>
+ <rect x="11" y="10" width="524" height="347" rx="15" fill="#a4b8bd"/>
+ <path d="M17 20Q140 1 270 21V347Q145 329 17 347Z" fill="url(#paper)"/>
+ <path d="M270 21Q400 1 527 20V347Q400 329 270 347Z" fill="url(#paper2)"/>
+ <path d="M270 21V347" stroke="#c5d5d8" stroke-width="3"/>
+ <g stroke="#d3dfe0" stroke-width="1.6" opacity=".8"><path d="M40 75H249M40 104H249M40 133H249M40 162H249M40 191H249M40 220H249M40 249H249M40 278H249M40 307H249"/><path d="M296 75H505M296 104H505M296 133H505M296 162H505M296 191H505M296 220H505M296 249H505M296 278H505M296 307H505"/></g>
+ <path d="M44 245L67 223L84 233L106 197L125 210L143 167L159 183L179 124L194 139L213 108L239 132" fill="none" stroke="#216b90" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M43 121H241M44 239H242" fill="none" stroke="#66a7b7" stroke-width="2.5" stroke-dasharray="7 5"/>
+ <circle cx="179" cy="124" r="12" stroke="#1487b5" stroke-width="2.3" fill="#eef9fa" fill-opacity=".35"/>
+ <g fill="none" stroke="#648c9e" stroke-width="2.7"><rect x="301" y="81" width="21" height="21" rx="4"/><rect x="301" y="133" width="21" height="21" rx="4"/><rect x="301" y="185" width="21" height="21" rx="4"/><rect x="301" y="237" width="21" height="21" rx="4"/></g>
+ <g fill="none" stroke="#1683aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m304 89 8 9 15-19"/><path d="m304 141 8 9 15-19"/><path d="m304 193 8 9 15-19"/></g>
+ <g stroke="#648c9e" stroke-width="4.5" stroke-linecap="round" opacity=".65"><path d="M342 91H469M342 143H485M342 195H456M342 247H481"/></g>
+ <g transform="translate(328 294) rotate(-17)"><path d="M0 0L14-6V6Z" fill="#b7c8d0" stroke="#567587" stroke-width="1"/><rect x="13" y="-6" width="152" height="12" rx="6" fill="url(#ink)"/><rect x="141" y="-7" width="19" height="14" rx="5" fill="#a6c2d3"/><path d="M160-1h21" stroke="#193a51" stroke-width="4" stroke-linecap="round"/><path d="M26-3H133" stroke="#77b8d1" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></g>
+</g>
+</svg>
