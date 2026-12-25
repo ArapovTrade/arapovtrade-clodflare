@@ -7,7 +7,7 @@
   </div>
   <div class="replay-progress" role="progressbar" [attr.aria-label]="t.completed" aria-valuemin="0" [attr.aria-valuemax]="cases.length" [attr.aria-valuenow]="completed().length"><span [style.width.%]="progress()"></span></div>
   <div class="replay-start" [hidden]="!ready()">
-    <button type="button" class="replay-primary" [attr.aria-expanded]="expanded()" aria-controls="historical-replay-panel" (click)="toggle()">{{expanded()?t.collapse:t.start}} {{expanded()?'↑':'↓'}}</button>
+    <button type="button" [class.replay-primary]="!expanded()" [class.replay-secondary]="expanded()" [attr.aria-expanded]="expanded()" aria-controls="historical-replay-panel" (click)="toggle()">{{expanded()?t.collapse:t.start}} {{expanded()?'↑':'↓'}}</button>
     <small>{{persistent()?t.save:t.unavailable}}</small>
   </div>
   </div>
@@ -19,9 +19,9 @@
   <div id="historical-replay-panel" class="replay-card">
     <div class="replay-selector">
       <label for="replay-case">{{t.all}}</label>
-      <select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
+      <div class="replay-select-wrap"><select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
         @for(c of cases;track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{c.title[lang]}} · {{c.symbol.split(':').at(-1)}}</option>}
-      </select>
+      </select></div>
     </div>
     <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{tr.decisionPrompt}}</p></div></div>
     <div class="replay-chart-block" #chartBlock>

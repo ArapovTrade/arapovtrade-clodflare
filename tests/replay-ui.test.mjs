@@ -256,3 +256,7 @@ test('terminal panel sits below playback controls and original screenshot is rep
  assert.match(source,/forecast\?this.tr.keyLevel:this.cat\[a.kind\]/);
  assert.match(html,/displayedPosition\(\);as position/);
 });
+
+test('trainer open button is primary and expanded collapse button is transparent secondary',()=>{
+ assert.match(html,/\[class\.replay-primary\]="!expanded\(\)" \[class\.replay-secondary\]="expanded\(\)"/);
+});
