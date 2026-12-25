@@ -120,3 +120,35 @@ test('malformed llms.txt links redirect only their exact punctuation to existing
   }
   assert.equal((await visit('/en/freestudying/telegram-trading-signals):', 'POST')).status, 404);
 });
+
+
+test('only the two revoked dataset bundles are gone before any asset lookup', async () => {
+  const revoked = ['/chunk-SJ4HYAET.js', '/chunk-KAJCIF54.js'];
+  const requests = [];
+  const mockEnv = { ASSETS: { async fetch(input) {
+    requests.push(new URL(new Request(input).url).pathname);
+    return new Response('ordinary asset', { headers: { 'Content-Type': 'application/javascript' } });
+  } } };
+  for (const path of revoked) {
+    for (const query of ['', '?v=prior']) {
+      for (const method of ['GET', 'HEAD', 'POST']) {
+        const result = await worker.fetch(new Request(site + path + query, { method }), mockEnv);
+        assert.equal(result.status, 410);
+        assert.equal(result.headers.get('cache-control'), 'no-store');
+        assert.equal(await result.text(), method === 'HEAD' ? '' : 'Gone');
+      }
+    }
+  }
+  assert.deepEqual(requests, [], 'revoked bundles must never reach ASSETS');
+  const unaffected = ['/chunk-SJ4HYAEX.js', '/assets/chunk-SJ4HYAET.js', '/chunk-KAJCIF54.js/'];
+  for (const path of unaffected) {
+    const result = await worker.fetch(new Request(site + path), mockEnv);
+    assert.equal(result.status, 200);
+    assert.equal(await result.text(), 'ordinary asset');
+  }
+  assert.deepEqual(requests, unaffected);
+  const config = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
+  const workerFirst = config.match(/^run_worker_first\s*=\s*(\[.*\])$/m);
+  assert(workerFirst, 'exact asset paths must be routed to the Worker first');
+  assert.deepEqual(JSON.parse(workerFirst[1]), revoked);
+});

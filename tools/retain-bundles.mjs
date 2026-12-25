@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 export const BUNDLE = /^(?:chunk|main|polyfills|styles)-[A-Z0-9]{8}\.(?:js|css)$/;
 export const MANIFEST = '/assets/build-retention.json';
+// These two historic bundles must not be publicly reintroduced by retention.
+const REVOKED_BUNDLES = new Set(['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js']);
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_FILES = 8000; // bounded retention budget for a burst of releases
 const MAX_STATIC_FILES = 19000; // leave 1,000 files below the Workers Free limit
@@ -78,6 +80,7 @@ export async function retainBundles({
   requireValid(activeNames.length > 0 && activeNames.length <= MAX_FILES, 'No hashed build assets found');
   const current = new Map();
   for (const name of activeNames) {
+    requireValid(!REVOKED_BUNDLES.has(name), 'New build generated revoked bundle path: ' + name);
     const bytes = await readFile(join(dir, name));
     requireValid(bytes.length > 0 && bytes.length <= MAX_FILE_BYTES, 'Unexpected current asset size: ' + name);
     current.set(name, metadata(name, bytes));
@@ -101,6 +104,7 @@ export async function retainBundles({
   const pending = new Map();
   async function getBundle(name) {
     requireValid(BUNDLE.test(name), 'Invalid bundle name');
+    requireValid(!REVOKED_BUNDLES.has(name), 'Refusing to collect revoked bundle: ' + name);
     if (pending.has(name)) return pending.get(name);
     const response = await request('/' + name, name.endsWith('.css') ? 'text/css' : 'application/javascript, text/javascript');
     requireValid(response.status === 200, 'Live bundle not available: ' + name + ' (' + response.status + ')');
@@ -125,7 +129,7 @@ export async function retainBundles({
     const queue = [...seed], visited = new Set(), active = [];
     while (queue.length) {
       const name = queue.pop();
-      if (visited.has(name)) continue;
+      if (visited.has(name) || REVOKED_BUNDLES.has(name)) continue;
       visited.add(name);
       requireValid(visited.size <= MAX_FILES, 'Previous import graph too large');
       // Same content-hashed filename is reusable; only request files absent
@@ -147,6 +151,7 @@ export async function retainBundles({
   const retired = [];
   const expires = new Date(now.getTime() + RETENTION_MS).toISOString();
   for (const old of [...previous.active.map(e => ({ ...e, expiresAt: expires })), ...previous.retained]) {
+    if (REVOKED_BUNDLES.has(old.name)) continue;
     if (current.has(old.name)) {
       // A content-hashed path must never be reused with different bytes.
       requireValid(current.get(old.name).sha256 === old.sha256, 'Content-hash collision or different asset bytes: ' + old.name);

@@ -145,3 +145,56 @@ test('large release bursts fit a bounded budget without approaching the free sta
   assert.throws(() => validateRetentionCapacity(374, 2904, 513 * 1024 * 1024, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 17000), /safe Cloudflare limit/);
 });
+
+
+const revokedBundles = ['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js'];
+
+test('revoked datasets are excluded from previous active and retained manifests', async t => {
+  const dir = await fixture(t);
+  const previous = makeManifest();
+  previous.active.push(meta(revokedBundles[0], 'revoked-data-1'));
+  previous.retained.push({ ...meta(revokedBundles[1], 'revoked-data-2'), expiresAt: '2027-01-09T06:00:00Z' });
+  const { fetcher, calls } = mock({
+    [MANIFEST]: () => response(JSON.stringify(previous), 'application/json'),
+    ['/' + oldMain]: () => response(oldBytes),
+    ['/' + oldChunk]: () => response(olderBytes),
+    ['/' + retainedChunk]: () => response('older-but-valid'),
+  });
+  const m = await retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} });
+  assert.deepEqual(m.retained.map(e => e.name).sort(), [oldMain, oldChunk, retainedChunk].sort());
+  const files = await readdir(dir);
+  for (const name of revokedBundles) {
+    assert(!calls.includes('/' + name));
+    assert(!files.includes(name));
+    assert(![...m.active, ...m.retained].some(e => e.name === name));
+  }
+});
+
+test('bootstrap also skips revoked bundles in the previous import graph', async t => {
+  const dir = await fixture(t);
+  const revokedImports = revokedBundles.map(name => `import("./${name}");`).join(' ');
+  const { fetcher, calls } = mock({
+    [MANIFEST]: () => response('missing', 'text/plain', 404),
+    '/': () => response(definePage(oldMain), 'text/html'),
+    ['/' + oldMain]: () => response(oldBytes + revokedImports),
+    ['/' + oldChunk]: () => response(olderBytes),
+  });
+  const m = await retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} });
+  assert.deepEqual(m.retained.map(e => e.name).sort(), [oldMain, oldChunk].sort());
+  const files = await readdir(dir);
+  for (const name of revokedBundles) {
+    assert(!calls.includes('/' + name));
+    assert(!files.includes(name));
+    assert(![...m.active, ...m.retained].some(e => e.name === name));
+  }
+});
+
+test('new builds cannot emit either revoked content-hashed path', async t => {
+  for (const name of revokedBundles) {
+    const dir = await fixture(t);
+    await writeFile(join(dir, name), 'new bytes at prohibited path');
+    const { fetcher, calls } = mock({});
+    await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} }), /New build generated revoked bundle path/);
+    assert.deepEqual(calls, [], 'collision should fail before fetching live assets');
+  }
+});

@@ -27,7 +27,7 @@
       </div>
       <label for="replay-case">{{t.all}}</label>
       <select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
-        @for(c of filtered();track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{date(c.publishedAt)}} · {{c.symbol.replace("BINANCE:","")}} · {{c.title[lang]}}</option>}
+        @for(c of filtered();track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{date(c.publishedAt)}} · {{c.symbol.split(':').at(-1)}} · {{c.title[lang]}}</option>}
       </select>
       @if(recommended.length){<small class="replay-muted">{{t.recommended}}: {{selectedRouteTitle}}</small><div class="replay-recommended">
         @for(c of recommended;track c.id){<button type="button" class="replay-chip" [attr.aria-pressed]="selectedId()===c.id" (click)="chooseCase(c.id)">{{c.title[lang]}}</button>}
@@ -56,18 +56,21 @@
           @if(hovered()!==null){<line [attr.x1]="graph().candles[hovered()!]?.x" [attr.x2]="graph().candles[hovered()!]?.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-axis)" stroke-width="1" stroke-dasharray="3 3"/>}
         </svg>
       </div>
-      <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}} {{baseAsset()}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
+      <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
+      <p class="replay-muted replay-model-note">{{cat.modelNote}}</p>
     </div>
     <aside class="replay-original-context" [attr.aria-label]="t.original">
       <h4>{{t.original}} · {{date(selected().publishedAt)}}</h4>
       <p>{{selected().thesis[lang]}}</p>
+      <h5>{{cat.controls}}</h5>
+      <ul>@for(a of selected().anchors;track $index){<li>{{cat[a.kind]}}: {{price(a.price)}} {{quoteDisplay}}</li>}</ul>
     </aside>
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <div class="replay-steps"><b>{{cat.stepTitle}}</b><ol><li>{{cat.chooseScenario}}</li><li>{{cat.chooseLevels}}</li><li>{{cat.chooseCondition}}</li><li>{{cat.stepTrade}}</li></ol></div>
       <fieldset class="replay-scenario"><legend>{{t.selectDirection}}</legend><div class="replay-options">@for(option of scenarios;track option){<button type="button" class="replay-option" [attr.aria-pressed]="scenario()===option" [disabled]="confirmed()" (click)="chooseScenario(option)">{{t[option]}}</button>}</div></fieldset>
       <div class="replay-levels">
-        <div><label for="replay-support">{{t.support}}</label><input id="replay-support" inputmode="decimal" type="text" maxlength="18" [value]="support()" [readonly]="confirmed()" (input)="setLevel('support',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='support'" [disabled]="confirmed()" (click)="arm('support')">{{t.markSupport}}</button></div>
-        <div><label for="replay-resistance">{{t.resistance}}</label><input id="replay-resistance" inputmode="decimal" type="text" maxlength="18" [value]="resistance()" [readonly]="confirmed()" (input)="setLevel('resistance',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='resistance'" [disabled]="confirmed()" (click)="arm('resistance')">{{t.markResistance}}</button></div>
+        <div><label for="replay-support">{{quoteLabel(t.support)}}</label><input id="replay-support" inputmode="decimal" type="text" maxlength="18" [value]="support()" [readonly]="confirmed()" (input)="setLevel('support',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='support'" [disabled]="confirmed()" (click)="arm('support')">{{t.markSupport}}</button></div>
+        <div><label for="replay-resistance">{{quoteLabel(t.resistance)}}</label><input id="replay-resistance" inputmode="decimal" type="text" maxlength="18" [value]="resistance()" [readonly]="confirmed()" (input)="setLevel('resistance',$any($event.target).value)"/><button type="button" class="replay-quiet" [attr.aria-pressed]="armed()==='resistance'" [disabled]="confirmed()" (click)="arm('resistance')">{{t.markResistance}}</button></div>
       </div>
       @if(!confirmed()){<small class="replay-muted">{{t.levelHint}}</small>@if(armed()){<button type="button" class="replay-quiet" (click)="armed.set(null)">{{t.cancelLevel}}</button>}@if(support()&&resistance()&&!levelsValid()){<p class="replay-error" role="status">{{t.levelError}}</p>}}
       <label for="replay-condition">{{t.condition}}</label><textarea id="replay-condition" rows="2" maxlength="220" [placeholder]="t.conditionPlaceholder" [value]="condition()" [readonly]="confirmed()" (input)="setCondition($any($event.target).value)"></textarea>
@@ -81,22 +84,22 @@
               <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()" (click)="setTradeSide('long')">{{tr.long}}</button>
               <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()" (click)="setTradeSide('short')">{{tr.short}}</button>
             </div></fieldset>
-            <div class="replay-trade-entry"><span>{{tr.entry}}: <strong>{{price(tradeEntry())}} USDT</strong></span><small>{{tr.entryNote}}</small></div>
+            <div class="replay-trade-entry"><span>{{quoteLabel(tr.entry)}}: <strong>{{price(tradeEntry())}} {{quoteDisplay}}</strong></span><small>{{tr.entryNote}}</small></div>
             <div class="replay-trade-fields">
-              <div><label for="replay-equity">{{tr.equity}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
+              <div><label for="replay-equity">{{moneyLabel(tr.equity)}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
               <div><label for="replay-risk">{{tr.risk}}</label><input id="replay-risk" inputmode="decimal" type="text" [value]="tradeRisk()" [readonly]="confirmed()" (input)="setTradeValue('risk',$any($event.target).value)"/></div>
               <div><label for="replay-fee">{{tr.fee}}</label><input id="replay-fee" inputmode="decimal" type="text" [value]="tradeFee()" [readonly]="confirmed()" (input)="setTradeValue('fee',$any($event.target).value)"/></div>
-              <div><label for="replay-stop">{{tr.stop}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
-              <div><label for="replay-target">{{tr.target}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
+              <div><label for="replay-stop">{{quoteLabel(tr.stop)}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
+              <div><label for="replay-target">{{quoteLabel(tr.target)}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
               <button type="button" class="replay-secondary" [disabled]="confirmed()" (click)="useTradeLevels()">{{tr.levels}}</button>
             </div>
             @if(tradePlan();as plan){
               <dl class="replay-metrics replay-trade-metrics">
                 <div><dt>{{tr.quantity}}, {{baseAsset()}}</dt><dd>{{quantity(plan.quantity)}}</dd></div>
-                <div><dt>{{tr.notional}}</dt><dd>{{number(plan.notional,2)}} USDT</dd></div>
-                <div><dt>{{tr.budget}}</dt><dd>{{number(plan.riskBudget,2)}} USDT</dd></div>
-                <div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} USDT</dd></div>
-                <div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} USDT</dd></div>
+                <div><dt>{{moneyLabel(tr.notional)}}</dt><dd>{{number(plan.notional,2)}} {{moneyUnit}}</dd></div>
+                <div><dt>{{tr.budget}}</dt><dd>{{number(plan.riskBudget,2)}} {{moneyUnit}}</dd></div>
+                <div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</dd></div>
+                <div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>
               </dl>
             }@else{<p class="replay-error" role="status">{{tradeError()}}</p>}
             @if(confirmed()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
@@ -115,10 +118,10 @@
         <h3>{{tr.result}}</h3>
         <p><strong>{{tradeReason(result.reason)}}</strong> · {{date(result.date)}}</p>
         <dl class="replay-metrics replay-trade-metrics">
-          <div><dt>{{tr.exit}}</dt><dd>{{price(result.exit)}} USDT</dd></div>
-          <div><dt>{{tr.gross}}</dt><dd>{{number(result.gross,2)}} USDT</dd></div>
-          <div><dt>{{tr.fees}}</dt><dd>{{number(result.fees,2)}} USDT</dd></div>
-          <div><dt>{{tr.net}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{number(result.net,2)}} USDT</dd></div>
+          <div><dt>{{tr.exit}}</dt><dd>{{price(result.exit)}} {{quoteDisplay}}</dd></div>
+          <div><dt>{{tr.gross}}</dt><dd>{{number(result.gross,2)}} {{moneyUnit}}</dd></div>
+          <div><dt>{{tr.fees}}</dt><dd>{{number(result.fees,2)}} {{moneyUnit}}</dd></div>
+          <div><dt>{{tr.net}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{number(result.net,2)}} {{moneyUnit}}</dd></div>
           <div><dt>{{tr.percent}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{signed(result.equityPercent)}}</dd></div>
         </dl>
         <small class="replay-muted">{{tr.note}}</small>
@@ -131,7 +134,7 @@
         <ul><li>{{supportReached?t.supportReached:t.supportNot}}</li><li>{{resistanceReached?t.resistanceReached:t.resistanceNot}}</li></ul>
         <p class="replay-original-reference"><strong>{{selected().originalTitle[lang]}}</strong></p>
         <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
-        <nav class="replay-sources" [attr.aria-label]="t.candles"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a><a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a>@for(url of selected().candleSourceUrls;track url;let i=$index){<a [href]="url">{{t.candles}} · {{i+1}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a>}</nav>
+        <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
         <button type="button" class="replay-primary" [disabled]="!candidates().length" (click)="nextCase()">{{t.nextCase}}</button>
       </section>
     }

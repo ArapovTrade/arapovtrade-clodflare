@@ -9,16 +9,26 @@ for (const locale of ['ru', 'en', 'uk', '']) {
     (prefix || '/uk') + '/freestudying/arapov-tradingview-ideas-6-years');
 }
 
+// Retired bundles contained replaced historical datasets. Do not serve them,
+// even if an older static asset version remains reachable.
+const retiredDatasetPaths = new Set(['/chunk-SJ4HYAET.js', '/chunk-KAJCIF54.js']);
+
 const legacyPath = /^\/(?:freestudying(?:\/[a-z0-9-]+)?|books(?:\/[a-z0-9-]+)?|studying|disclaimer|privacy-policy)\/?$/;
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (retiredDatasetPaths.has(url.pathname)) {
+      return new Response(request.method === 'HEAD' ? null : 'Gone', {
+        status: 410,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+      });
+    }
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404 || !['GET', 'HEAD'].includes(request.method)) {
       return asset;
     }
 
-    const url = new URL(request.url);
     // The old prerender also emitted Ukrainian routes without their /uk prefix.
     // Redirect only when the localized page exists, keeping the query string.
     const path = url.pathname.replace(/\/$/, '');
