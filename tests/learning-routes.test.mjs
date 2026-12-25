@@ -60,3 +60,15 @@ test('route selection suppresses browser scroll anchoring only on the interactiv
   const styles = readFileSync(root+'src/app/learning/learning.scss','utf8');
   assert.match(styles, /@media\(scripting:enabled\)\{html:has\(\.learning-panel\)\{overflow-anchor:none\}\}/);
 });
+
+
+test('all 87 library and course pages per language use the compact author label', () => {
+  const build = root+'dist/project-arapov/browser/';
+  if (!existsSync(build+'ru/freestudying/library-knowledge-map/index.html')) return;
+  for (const lang of languages) for (const slug of [...slugs, 'freeeducation']) {
+    const html = readFileSync(build+lang+'/freestudying/'+slug+'/index.html','utf8');
+    const label = lang === 'en' ? 'Author:' : 'Автор:';
+    assert.match(html, new RegExp('class="article-author-compact"[^>]*><em[^>]*>'+label+'</em>'), lang+'/'+slug);
+    assert.doesNotMatch(html, /class="article-author-compact"[^>]*><em[^>]*>(Об авторе:|Про автора:|About the author:)/);
+  }
+});
