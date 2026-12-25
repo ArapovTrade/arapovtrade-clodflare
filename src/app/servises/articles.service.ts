@@ -95,7 +95,7 @@ export class ArticlesService {
   getRandomUkArticles() {
     const thumbnails: Record<string, string> = {
       'trading-faq': 'trading-faq.webp',
-      'library-knowledge-map': 'library-knowledge-map-v2.webp',
+      'library-knowledge-map': 'library-learning-routes-v1.webp',
       'volume-analysis': 'volmarketanalisys.webp',
       'market-microstructure': 'stockorderbook.webp',
     };
@@ -2197,13 +2197,13 @@ export class ArticlesService {
   descrRus:
     'Карта знаний ArapovTrade: рыночная механика, технический и объёмный анализ, Вайкофф, Smart Money, риск и криптовалюты. Понятия, связи и источники.',
   realTitleRus:
-    'Карта знаний по трейдингу — библиотека ArapovTrade',
+    'Карта знаний и маршруты обучения трейдингу — ArapovTrade',
   realTitleUkr:
-    'Карта знань із трейдингу — бібліотека ArapovTrade',
+    'Карта знань і маршрути навчання трейдингу — ArapovTrade',
   realTitleEn:
-    'Trading Knowledge Map — ArapovTrade Library',
+    'Trading Knowledge Map and Learning Routes — ArapovTrade',
   imgUkr:
-    '/assets/img/content/library-knowledge-map-v2.jpg',
+    '/assets/img/content/library-learning-routes-v1.jpg',
   groupsRus: ['Трейдинг для начинающих'],
   groupsUkr: ['Трейдинг для початківців'],
   groupsEng: ['Trading for Beginners'],

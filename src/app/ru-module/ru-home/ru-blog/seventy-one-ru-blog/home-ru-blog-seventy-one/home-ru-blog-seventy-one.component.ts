@@ -55,7 +55,7 @@ export class HomeRuBlogSeventyOneComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Карта знаний по трейдингу — библиотека ArapovTrade',
+      'Карта знаний и маршруты обучения трейдингу — ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
@@ -67,7 +67,7 @@ export class HomeRuBlogSeventyOneComponent {
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });
     this.meta.updateTag({
       property: 'og:image',
-      content: 'https://arapovtrade.com/assets/img/content/library-knowledge-map-v2.jpg',
+      content: 'https://arapovtrade.com/assets/img/content/library-learning-routes-v1.jpg',
     });
 
     this.gerRandom();

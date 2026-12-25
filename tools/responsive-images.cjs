@@ -39,7 +39,7 @@ for (const file of covers) {
 }
 
 // Match the centered object-fit: cover crop. The original is still served at 3x.
-for (const file of ['stockorderbook.webp', 'volmarketanalisys.webp', 'trading-faq.webp', 'library-knowledge-map-v2.webp']) {
+for (const file of ['stockorderbook.webp', 'volmarketanalisys.webp', 'trading-faq.webp', 'library-knowledge-map-v2.webp', 'library-learning-routes-v1.webp']) {
   for (const width of file === 'stockorderbook.webp' ? [70] : [70, 140]) {
     add('img/sidebar/' + file, 'img/sidebar/' + width + '/' + file, width, null, null, true);
   }

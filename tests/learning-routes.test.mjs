@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const data = readFileSync(root+'src/app/learning/learning-routes.data.ts','utf8');
+const routes = JSON.parse(data.match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
+const titles = JSON.parse(data.match(/export const courseChapterTitles: Readonly<Record<string, LocalizedText>> = ([\s\S]*?);\nexport function unitKey/)[1]);
+const key = token => token.startsWith('#') ? 'course:'+token.slice(1) : 'article:'+token.split('@')[0];
+const tokens = routes.flatMap(r => r.modules.flatMap(m => m.tokens));
+const slugs = new Set(tokens.filter(t=>!t.startsWith('#')).map(t=>t.split('@')[0]));
+const chapterIds = new Set(tokens.filter(t=>t.startsWith('#')).map(t=>t.slice(1)));
+const languages = ['ru','uk','en'];
+const sitemap = readFileSync(root+'public/sitemap.xml','utf8');
+const pages = [...sitemap.matchAll(/<loc>https:\/\/arapovtrade\.com\/(ru|uk|en)\/freestudying\/([^<]+)<\/loc>/g)];
+test('all ten guides cover every existing learning article and all 32 chapters', () => {
+  assert.equal(routes.length,10);
+  const excluded = new Set(['about','arapov-tradingview-ideas-6-years','freeeducation','library-knowledge-map']);
+  const unique = new Set(tokens.map(key));
+  assert.equal(unique.size,118);
+  assert.equal(slugs.size,86);
+  assert.equal(chapterIds.size,32);
+  assert.equal(new Set(routes.map(r=>r.id)).size,10);
+  assert.deepEqual([...chapterIds].sort(),Object.keys(titles).sort());
+  for(const lang of languages){
+    const theory = pages.filter(p=>p[1]===lang).map(p=>p[2]).filter(x=>!excluded.has(x)&&!x.startsWith('trading-faq'));
+    assert.deepEqual([...slugs].sort(),theory.sort(),lang);
+    const source = root+'src/app/'+(lang==='ru'?'ru-module/ru-home/ru-trading':lang==='uk'?'uk-module/uk-home/uk-trading':'en-module/en-home/en-trading')+'/fourty-five-'+lang+'-artickle/home-'+lang+'-fourty-five/home-'+lang+'-fourty-five.component.html';
+    const course = readFileSync(source,'utf8');
+    const ids = [...course.matchAll(/<h2[^>]*id="([^"]+)"/g)].map(x=>x[1]).filter(x=>x!=='roadmap');
+    assert.deepEqual([...chapterIds].sort(),ids.sort(),lang);
+    for(const id of chapterIds) assert.ok(titles[id][lang],id);
+  }
+  for(const route of routes){
+    const units=route.modules.flatMap(m=>m.tokens.map(key));
+    assert.equal(new Set(units).size,units.length,route.id);
+    for(const lang of languages){
+      assert.ok(route.title[lang] && route.summary[lang]);
+      for(const module of route.modules) assert.ok(module.title[lang]);
+    }
+  }
+});
+test('all existing route targets and anchors are present in prerendered HTML when a build exists', () => {
+  const build = root+'dist/project-arapov/browser/';
+  if (!existsSync(build+'ru/freestudying/library-knowledge-map/index.html')) return;
+  for(const lang of languages){
+    const prefix=build+lang+'/freestudying/';
+    for(const token of tokens){
+      const [slug,fragment] = token.startsWith('#')?['freeeducation',token.slice(1)]:token.split('@');
+      const file=prefix+slug+'/index.html';
+      assert.ok(existsSync(file),file);
+      if(fragment)assert.ok(readFileSync(file,'utf8').includes('id="'+fragment+'"'),file+'#'+fragment);
+    }
+  }
+});

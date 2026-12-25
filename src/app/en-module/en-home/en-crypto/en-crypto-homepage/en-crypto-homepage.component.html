@@ -318,7 +318,6 @@
 
       <div class="open-ecosystem_btn">
         <div
-          (click)="scrollToFragment('what-is-arapov-trade')"
           [ngClass]="{
             'btn-section-one': true,
             'gradient-block-orange': isDark,
@@ -327,7 +326,7 @@
         >
           <a
             [ngStyle]="{ cursor: 'pointer' }"
-            href="/en/main#what-is-arapov-trade" (click)="$event.preventDefault()"
+            routerLink="/en/freestudying/library-knowledge-map" fragment="learning-routes"
             ><span
               class="pochaty-navchannya"
               [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"

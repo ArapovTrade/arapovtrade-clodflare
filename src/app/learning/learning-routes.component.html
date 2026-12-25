@@ -1,0 +1,85 @@
+<section id="learning-routes" class="learning-panel" [class.learning-dark]="dark" [attr.aria-label]="labels.heading">
+  <div class="learning-panel-head">
+    <div>
+      <div class="learning-kicker" [hidden]="!progress.ready()">{{ labels.progress }}</div>
+      <h2 class="learning-title">{{ labels.heading }}</h2>
+      <p class="learning-muted">{{ labels.subtitle }}</p>
+    </div>
+    <div class="learning-total" [hidden]="!progress.ready()" aria-live="polite">
+      <strong>{{ progress.totalDone() }} {{ labels.of }} {{ total }}</strong>
+      <span>{{ labels.total }}</span>
+    </div>
+  </div>
+  @if (progress.ready() && progress.totalDone() > 0) {
+    <div class="learning-resume">
+      <span><small>{{ labels.current }}</small><strong>{{ activeRoute.title[lang] }}</strong></span>
+      <a class="learning-button"
+         [routerLink]="['/',lang,'freestudying',target(firstIncomplete(activeRoute)).slug]"
+         [fragment]="target(firstIncomplete(activeRoute)).fragment">{{ done(activeRoute) === count(activeRoute) ? labels.review : labels.continue }} →</a>
+    </div>
+  }
+  <p class="learning-save-note" [hidden]="!progress.ready()" [attr.title]="labels.browserNote">{{ progress.persistent() ? labels.save : labels.unavailable }}</p>
+  <nav class="learning-route-grid" [attr.aria-label]="labels.heading">
+    @for (route of routes; track route.id) {
+      <a class="learning-route-card" [class.learning-active]="progress.ready() && progress.active() === route.id"
+         [attr.aria-current]="progress.ready() && progress.active() === route.id ? 'true' : null"
+         [attr.href]="routeHref(route.id)" (click)="choose(route, $event)">
+        @for (alias of legacyAliases(route.id); track alias) { <span class="learning-fragment-alias" [attr.id]="alias" aria-hidden="true"></span> }
+        <div class="learning-card-heading">
+          <span class="learning-select-symbol" aria-hidden="true">{{ progress.ready() && progress.active() === route.id ? '●' : '○' }}</span>
+          <strong>{{ route.title[lang] }}</strong>
+          <span class="learning-card-count">{{ progress.ready() ? done(route) + ' / ' + count(route) : count(route) }}</span>
+        </div>
+        <span class="learning-card-desc">{{ route.summary[lang] }}</span>
+        <span class="learning-mini-progress" [hidden]="!progress.ready()" aria-hidden="true"><span [style.width.%]="percent(route)"></span></span>
+      </a>
+    }
+  </nav>
+  @for (route of routes; track route.id) {
+    <details class="learning-detail" [attr.id]="'learning-route-' + route.id"
+       [open]="progress.active() === route.id" [hidden]="progress.ready() && progress.active() !== route.id">
+      <summary class="learning-detail-summary">
+        <span>
+          <span class="learning-kicker" [hidden]="!progress.ready()">{{ labels.selected }}</span>
+          <strong class="learning-detail-title">{{ route.title[lang] }}</strong>
+          <span class="learning-muted">{{ progress.ready() ? labels.done + ' ' + done(route) + ' ' + labels.of + ' ' + count(route) : count(route) + ' ' + labels.materials }}</span>
+        </span>
+        <span class="learning-percent" [hidden]="!progress.ready()">{{ percent(route) }}%</span>
+      </summary>
+      <div class="learning-detail-content">
+        <div class="learning-progress-track" role="progressbar" [hidden]="!progress.ready()" [attr.aria-label]="route.title[lang]" aria-valuemin="0" [attr.aria-valuemax]="count(route)" [attr.aria-valuenow]="done(route)"><span [style.width.%]="percent(route)"></span></div>
+        <div class="learning-actions" [hidden]="!progress.ready()">
+          <a class="learning-button"
+            [routerLink]="['/',lang,'freestudying',target(firstIncomplete(route)).slug]"
+            [fragment]="target(firstIncomplete(route)).fragment">{{ done(route) === count(route) ? labels.review : done(route) ? labels.continue : labels.start }} →</a>
+          <a class="learning-back-to-routes" [attr.href]="'/'+lang+'/freestudying/library-knowledge-map#learning-routes'">{{ labels.chooseOther }} ↑</a>
+          <span class="learning-completed" [hidden]="done(route) !== count(route)">{{ labels.completed }}</span>
+        </div>
+        <ol class="learning-module-list">
+          @for (module of route.modules; track $index) {
+            <li class="learning-module">
+              <details [open]="progress.ready() ? module.tokens.includes(firstIncomplete(route)) : $first">
+                <summary class="learning-module-heading"><span class="learning-module-index">{{ $index + 1 }}</span><strong>{{ module.title[lang] }}</strong><span class="learning-module-count">{{ module.tokens.length }}</span></summary>
+                <ul class="learning-units">
+                  @for (token of module.tokens; track token) {
+                    <li>
+                      <a class="learning-unit" [class.learning-unit-done]="progress.completed().has(key(token))"
+                         [routerLink]="['/',lang,'freestudying',target(token).slug]" [fragment]="target(token).fragment">
+                        <span class="learning-unit-symbol" aria-hidden="true" [hidden]="!progress.ready()">{{ progress.completed().has(key(token)) ? '✓' : '○' }}</span>
+                        <span><span class="learning-unit-title">{{ title(token) }}</span><small>{{ token.startsWith('#') ? labels.course : labels.article }}</small></span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </details>
+            </li>
+          }
+        </ol>
+        <div class="learning-support"><a [routerLink]="['/',lang,'freestudying',route.faq]">{{ labels.faq }}</a>
+          @if (route.id === 'crypto') { <a [routerLink]="['/',lang,'freestudying','trading-faq-bitcoin-altcoins']">Bitcoin &amp; altcoins · FAQ</a> }
+          @if (route.id === 'volume' || route.id === 'system' || route.id === 'price') { <a [routerLink]="['/',lang,'freestudying','arapov-tradingview-ideas-6-years']">{{ labels.practice }}</a> }
+        </div>
+      </div>
+    </details>
+  }
+</section>

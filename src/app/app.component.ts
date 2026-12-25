@@ -1,3 +1,5 @@
+import { LearningProgressService } from './learning/learning-progress.service';
+import { installLearningControls } from './learning/learning-controls';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
@@ -75,9 +77,16 @@ export class AppComponent implements OnInit, OnDestroy {
     private readonly contactDialog: ContactDialogService,
     private readonly injector: Injector,
     private readonly zone: NgZone,
+    private readonly learningProgress: LearningProgressService,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
     afterNextRender(() => this.zone.runOutsideAngular(() => this.trackReadingProgress()));
+    afterNextRender(() => {
+      this.learningProgress.init();
+      this.zone.runOutsideAngular(() => {
+        this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
+      });
+    });
   }
   langFAQ = '';
   changeLanguage(lang: string) {
@@ -574,6 +583,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
   ngOnDestroy() {
     this.stopTracking?.();
+    this.stopLearning?.();
+    this.learningProgress.destroy();
     clearTimeout(this.sendingTimeout);
     this.requestId++;
     this.destroy$.next();
@@ -781,6 +792,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
   @ViewChild('backToTop', { static: true }) private backToTop!: ElementRef<HTMLElement>;
   @ViewChild('progressPath', { static: true }) private progressPath!: ElementRef<SVGCircleElement>;
   private stopTracking?: () => void;
+  private stopLearning?: () => void;
 
   private trackReadingProgress() {
     const view = this.document.defaultView;

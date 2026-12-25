@@ -52,7 +52,7 @@ export class HomeEnBlogSeventyOneComponent {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Trading Knowledge Map — ArapovTrade Library');
+    this.titleService.setTitle('Trading Knowledge Map and Learning Routes — ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
@@ -63,7 +63,7 @@ export class HomeEnBlogSeventyOneComponent {
    this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });
     this.meta.updateTag({
       property: 'og:image',
-      content: 'https://arapovtrade.com/assets/img/content/library-knowledge-map-v2.jpg',
+      content: 'https://arapovtrade.com/assets/img/content/library-learning-routes-v1.jpg',
     });
 
     this.gerRandom();

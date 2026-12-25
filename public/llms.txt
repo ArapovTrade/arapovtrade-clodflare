@@ -80,7 +80,7 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 
 - [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with live chart examples.
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
-- [Trading Knowledge Map](https://arapovtrade.com/en/freestudying/library-knowledge-map): Four study routes connecting the library topics.
+- [Trading Knowledge Map](https://arapovtrade.com/en/freestudying/library-knowledge-map): Ten guided learning routes connect all 86 thematic articles with the 32 chapters of the main course.
 - [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): Books, course materials and publication records.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
 - [How Long Does It Take to Learn to Trade from Scratch?](https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading): Estimate how long 100 demo trades will take and use a trading journal to check your progress.

@@ -1,0 +1,36 @@
+import { LearningLanguage } from './learning-routes.data';
+export const learningLabels = {
+ ru: {
+  chooseOther:'Выбрать другой маршрут', current:'Текущий маршрут', progress:'Мой прогресс', heading:'Выберите учебный маршрут', subtitle:'10 маршрутов: от основ до практического анализа',
+  total:'Материалов изучено', materials:'материалов', selected:'Активный маршрут', done:'Изучено', continue:'Продолжить обучение', start:'Начать маршрут',
+  completed:'Маршрут изучен', review:'Повторить маршрут', save:'Прогресс сохраняется автоматически. Без регистрации.',
+  unavailable:'Сохранение недоступно в этом браузере. Прогресс действует до закрытия страницы.',
+  browserNote:'Прогресс хранится локально в этом браузере. На другом устройстве он не переносится.',
+  course:'Глава курса', article:'Статья', faq:'Вопросы и ответы по теме', practice:'Архив практических разборов', map:'Мои маршруты',
+  markArticle:'Отметить как изученную', markedArticle:'Статья изучена', markChapter:'Отметить главу как изученную', markedChapter:'Глава изучена',
+  undo:'Отменить отметку', articleTitle:'Закончили изучение статьи?', articleSub:'Отметьте её, чтобы сохранить свой прогресс.',
+  of:'из', available:'Учебные материалы'
+ },
+ uk: {
+  chooseOther:'Вибрати інший маршрут', current:'Поточний маршрут', progress:'Мій прогрес', heading:'Виберіть навчальний маршрут', subtitle:'10 маршрутів: від основ до практичного аналізу',
+  total:'Матеріалів вивчено', materials:'матеріалів', selected:'Активний маршрут', done:'Вивчено', continue:'Продовжити навчання', start:'Почати маршрут',
+  completed:'Маршрут вивчено', review:'Повторити маршрут', save:'Прогрес зберігається автоматично. Без реєстрації.',
+  unavailable:'Збереження недоступне в цьому браузері. Прогрес діє до закриття сторінки.',
+  browserNote:'Прогрес зберігається локально в цьому браузері. На інший пристрій він не переноситься.',
+  course:'Розділ курсу', article:'Стаття', faq:'Запитання та відповіді за темою', practice:'Архів практичних розборів', map:'Мої маршрути',
+  markArticle:'Позначити як вивчену', markedArticle:'Статтю вивчено', markChapter:'Позначити розділ як вивчений', markedChapter:'Розділ вивчено',
+  undo:'Скасувати позначку', articleTitle:'Закінчили вивчення статті?', articleSub:'Позначте її, щоб зберегти свій прогрес.',
+  of:'з', available:'Навчальні матеріали'
+ },
+ en: {
+  chooseOther:'Choose another route', current:'Current route', progress:'My progress', heading:'Choose a learning route', subtitle:'10 routes: from foundations to practical analysis',
+  total:'Materials completed', materials:'materials', selected:'Active route', done:'Completed', continue:'Continue learning', start:'Start route',
+  completed:'Route completed', review:'Review route', save:'Progress is saved automatically. No registration.',
+  unavailable:'Saving is unavailable in this browser. Progress lasts until you close the page.',
+  browserNote:'Progress is stored locally in this browser and does not transfer to another device.',
+  course:'Course chapter', article:'Article', faq:'Questions and answers on this topic', practice:'Practical analysis archive', map:'My routes',
+  markArticle:'Mark as studied', markedArticle:'Article studied', markChapter:'Mark chapter as studied', markedChapter:'Chapter studied',
+  undo:'Undo completion', articleTitle:'Finished studying this article?', articleSub:'Mark it to save your progress.',
+  of:'of', available:'Learning materials'
+ }
+} satisfies Record<LearningLanguage, Record<string, string>>;
