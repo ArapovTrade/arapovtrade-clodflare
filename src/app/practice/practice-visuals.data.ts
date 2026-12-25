@@ -453,17 +453,6 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
       "url": "https://ru.tradingview.com/chart/BRNH2022/ZwXBarTg-obzor-rynka-nefti/"
     }
   },
-  "sys-expectancy": {
-    "historical": {
-      "src": "/assets/tv/images/1HPOWLTE.webp",
-      "width": 1788,
-      "height": 828,
-      "id": "1HPOWLTE",
-      "day": "2023-06-13",
-      "ticker": "ETHUSDT",
-      "url": "https://ru.tradingview.com/chart/ETHUSDT/1HPOWLTE-osnovy-pribylbnogo-trejdinga-i-tebya-zhdet-uspeh/"
-    }
-  },
   "sys-exit": {
     "illustration": {
       "ru": {

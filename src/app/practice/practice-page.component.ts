@@ -39,6 +39,7 @@ export class PracticePageComponent implements OnDestroy {
  readonly draft = signal<Record<string,number>>({});
  readonly totalPractice = practiceTasks.length;
  readonly totalSelf = selfChecks.length;
+ readonly contextQuestions = new Set(['self-working-with-levels-2','self-system-2','self-howToLeave-1']);
  readonly solved = computed(()=>practiceTasks.filter(t=>this.state().choices[t.id]===t.correct).length);
  readonly known = computed(()=>this.state().known.length);
  readonly tasks = Object.fromEntries(learningRoutes.map(r=>[r.id,practiceTasks.filter(t=>t.route===r.id)]));

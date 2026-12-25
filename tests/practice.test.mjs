@@ -18,6 +18,15 @@ test('50 distinct localized practice tasks, five per learning route, and 64 self
  for(const route of routes)assert.equal(practiceTasks.filter(t=>t.route===route.id).length,5,route.id);
  for(const t of practiceTasks){assert.equal(t.options.length,3);assert.ok(Number.isInteger(t.correct)&&t.correct>=0&&t.correct<3);for(const l of langs){assert.ok(t.title[l]&&t.prompt[l]&&t.explanation[l]);assert.equal(new Set(t.options.map(o=>o[l])).size,3);}}
  for(const l of langs){assert.equal(new Set(practiceTasks.map(t=>t.prompt[l])).size,50);for(const t of selfChecks)assert.ok(t.question[l]&&t.answer[l]);}
+ for(const t of [...practiceTasks,...selfChecks]){
+   const wording=[t.prompt,t.explanation,t.question,t.answer].filter(Boolean).flatMap(x=>Object.values(x)).join(' ');
+   assert.doesNotMatch(wording,/(?:^|\s)(?:я|моїй|моей|my|I)(?:\s|[?,.!]|$)/iu,t.id);
+   assert.doesNotMatch(wording,/не гарантирует результат|not proof of profitability|не доказательство доходности/iu,t.id);
+ }
+ assert.match(practiceTasks.find(t=>t.id==='risk-leverage').prompt.ru,/длинной позиции/);
+ assert.match(practiceTasks.find(t=>t.id==='market-gap').prompt.ru,/стоп-маркет/);
+ assert.ok(!practiceTasks.find(t=>t.id==='sys-expectancy').historical);
+
  for(const v of Object.values(practiceVisuals)){if(v.historical)assert.ok(existsSync(new URL('public'+v.historical.src,root)));for(const img of Object.values(v.illustration??{}))assert.ok(existsSync(new URL('public'+img.src,root)));}
 });
 test('static practice pages expose every route, exercise, source and return link in three languages',()=>{

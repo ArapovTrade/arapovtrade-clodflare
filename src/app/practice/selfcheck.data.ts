@@ -1,6 +1,6 @@
 import { LocalizedText } from '../learning/learning-routes.data';
 export interface SelfCheck { id: string; chapter: string; question: LocalizedText; answer: LocalizedText; }
-// Generated from the existing course chapters and roadmap. Regenerate with tools/build-practice-selfcheck.mjs.
+// Derived from the existing course chapters and roadmap; neutral workshop wording. Regenerate with tools/build-practice-selfcheck.mjs.
 export const selfChecks: readonly SelfCheck[] = [
   {
     "id": "self-roadmap-1",
@@ -305,9 +305,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "Which sequence is checked for a new bullish structure?"
     },
     "answer": {
-      "ru": "Цена пробивает УСП вверх. На откате уровень удерживается как поддержка, и формируется более высокий минимум. Затем проверяем, обновила ли цена предыдущий максимум.",
-      "uk": "Проходження позначеного РЗП, його утримання та підвищення мінімумів. Потім перевіряємо, чи оновила ціна попередній максимум.",
-      "en": "Price breaks above the marked PCL, the level holds on a retest, and a higher low forms. We then check whether price rises above the previous high."
+      "ru": "Цена пробивает УСП вверх. На откате уровень удерживается как поддержка, и формируется более высокий минимум. Затем проверяют, обновила ли цена предыдущий максимум.",
+      "uk": "Проходження позначеного РЗП, його утримання та підвищення мінімумів. Потім перевіряють, чи оновила ціна попередній максимум.",
+      "en": "Price breaks above the marked PCL, the level holds on a retest, and a higher low forms. Then check whether price rises above the previous high."
     }
   },
   {
@@ -445,7 +445,7 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "How do you assess price movement alongside high volume?"
     },
     "answer": {
-      "ru": "Смотрят, как далеко продвинулась цена, где закрылся бар и продолжилось ли движение. На схеме слева при высоком объёме цена осталась в диапазоне, справа - росла вместе с объёмом.",
+      "ru": "Сравните размах бара, цену закрытия и последующее движение. При высоком объёме и слабом продвижении цены проверьте, сдерживают ли движение встречные заявки.",
       "uk": "Якщо за великого обсягу ціна майже не просувається, припускають, що рух стримують зустрічні заявки. Коли діапазони барів розширюються, перевіряють, куди зміщуються ціни закриття й чи триває рух у цьому напрямку.",
       "en": "High volume with little price movement may indicate that opposing orders are absorbing the activity. If the range expands as volume rises, check where the bar closes and whether the next bars extend the move."
     }
@@ -524,9 +524,9 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-size-2",
     "chapter": "size",
     "question": {
-      "ru": "Какой размер допустим в примере, если можно торговать только целыми контрактами?",
-      "uk": "Який розмір допустимий у прикладі, якщо можна торгувати лише цілими контрактами?",
-      "en": "What size is permitted in this example if only whole contracts can be traded?"
+      "ru": "Лимит риска 350 долларов, риск одного контракта 1 500 долларов. Сколько целых контрактов допустимо открыть?",
+      "uk": "Ліміт ризику 350 доларів, ризик одного контракту 1 500 доларів. Скільки цілих контрактів допустимо відкрити?",
+      "en": "Risk limit $350, risk per contract $1,500. How many whole contracts can be opened?"
     },
     "answer": {
       "ru": "Округление вниз даёт 0 контрактов, поэтому сделку не открывают. Риск одного контракта составляет 1 500 долларов и превышает лимит 350 долларов.",
@@ -636,14 +636,14 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-indicatorsInTrading-2",
     "chapter": "indicatorsInTrading",
     "question": {
-      "ru": "Какую роль я отвожу индикаторам в своей системе?",
-      "uk": "Яку роль я відводжу індикаторам у своїй системі?",
-      "en": "What role do I give indicators in my system?"
+      "ru": "Какую роль играют индикаторы в системе курса?",
+      "uk": "Яку роль відіграють індикатори в системі курсу?",
+      "en": "What role do indicators play in the course system?"
     },
     "answer": {
-      "ru": "Вспомогательную. Сначала я проверяю структуру, объём и реакцию цены. Индикатор оставляю, если понимаю, какое наблюдение он добавляет.",
-      "uk": "Допоміжну: передусім перевіряю структуру, обсяг і реакцію ціни. Індикатор залишаю, якщо зрозуміло, яке спостереження він додає.",
-      "en": "Indicators play a supporting role in my system. I check structure, volume and the price reaction first, then keep an indicator when I can say what it adds to the analysis."
+      "ru": "Вспомогательную. Сначала проверяют структуру, объём и реакцию цены. Индикатор используют, если понятно, какое наблюдение он добавляет.",
+      "uk": "Допоміжну. Спочатку перевіряють структуру, обсяг і реакцію ціни. Індикатор використовують, якщо зрозуміло, яке спостереження він додає.",
+      "en": "Indicators play a supporting role. Check structure, volume and the price reaction first. Use an indicator when it adds a clear observation."
     }
   },
   {
@@ -678,9 +678,9 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-system-1",
     "chapter": "system",
     "question": {
-      "ru": "В каком порядке я проверяю модели покупки и продажи?",
-      "uk": "У якому порядку я перевіряю моделі купівлі та продажу?",
-      "en": "In what order do I check long and short setups?"
+      "ru": "В каком порядке проверяют модели покупки и продажи в системе курса?",
+      "uk": "У якому порядку перевіряють моделі купівлі та продажу в системі курсу?",
+      "en": "In what order are long and short setups checked in the course system?"
     },
     "answer": {
       "ru": "Высокая активность и остановка движения, диапазон, пробой, тест и продолжение.",
@@ -699,35 +699,35 @@ export const selfChecks: readonly SelfCheck[] = [
     "answer": {
       "ru": "Минимум отката в точке 4 должен остаться выше минимума диапазона 2. Затем проверяют, вернулась ли цена выше УСП и возобновился ли рост в точке 5.",
       "uk": "Перевіряють, чи мінімум відкату в точці 4 вищий за мінімум діапазону 2. Потім дивляться, чи повернулася ціна вище РЗП і чи відновилося зростання в точці 5.",
-      "en": "The low at point 4 must stay above the low of range 2 in this setup. Then I check that price moves back above the PCL and rallies again at point 5."
+      "en": "The low at point 4 must stay above the low of range 2 in this setup. Then check that price moves back above the PCL and rallies again at point 5."
     }
   },
   {
     "id": "self-howToLeave-1",
     "chapter": "howToLeave",
     "question": {
-      "ru": "Где я планирую стоп для покупки и для продажи?",
-      "uk": "Де я планую стоп для купівлі й продажу?",
-      "en": "Where do I place the stop for a long and a short position?"
+      "ru": "Где в системе курса планируют стоп для покупки и продажи?",
+      "uk": "Де в системі курсу планують стоп для купівлі й продажу?",
+      "en": "Where is the stop placed for a long and a short position in the course system?"
     },
     "answer": {
-      "ru": "При покупке я ставлю стоп под минимумом точки 4, если он выше нижней границы диапазона 2. При продаже ставлю стоп над максимумом точки 4, если он ниже верхней границы диапазона 2.",
-      "uk": "Для купівлі мінімум відкату в точці 4 має бути вищим за мінімум діапазону 2. Стоп планую нижче мінімуму в точці 4. Для продажу максимум у точці 4 має бути нижчим за вершини діапазону 2. Стоп планую вище максимуму в точці 4. Вихід ціни за відповідний екстремум скасовує сценарій.",
-      "en": "For a long position, I place the stop below the higher low at point 4. For a short position, I place it above the lower high. A fall below that low or a rise above that high invalidates the respective setup."
+      "ru": "При покупке стоп планируют под минимумом точки 4, если он выше нижней границы диапазона 2. При продаже стоп планируют над максимумом точки 4, если он ниже верхней границы диапазона 2.",
+      "uk": "Для купівлі мінімум відкату в точці 4 має бути вищим за мінімум діапазону 2. Стоп планують нижче мінімуму в точці 4. Для продажу максимум у точці 4 має бути нижчим за вершини діапазону 2. Стоп планують вище максимуму в точці 4. Вихід ціни за відповідний екстремум скасовує сценарій.",
+      "en": "For a long position, the stop is placed below the higher low at point 4. For a short position, it is placed above the lower high. A fall below that low or a rise above that high invalidates the respective setup."
     }
   },
   {
     "id": "self-howToLeave-2",
     "chapter": "howToLeave",
     "question": {
-      "ru": "Как я выбираю цель сделки?",
-      "uk": "Як я вибираю ціль угоди?",
-      "en": "How do I choose the target?"
+      "ru": "Как в системе курса выбирают цель сделки?",
+      "uk": "Як у системі курсу вибирають ціль угоди?",
+      "en": "How is the trade target chosen in the course system?"
     },
     "answer": {
-      "ru": "До входа я отмечаю ближайшую значимую противоположную зону. Если ближайшее препятствие не оставляет места для выбранного соотношения риска и прибыли, я пропускаю сделку.",
-      "uk": "До входу позначаю найближчу значущу протилежну зону. Якщо найближча перешкода не залишає місця для вибраного співвідношення ризик/прибуток, угоду пропускаю.",
-      "en": "Before entering, I mark the nearest significant opposing zone. If the nearest obstacle leaves too little room for my chosen risk/reward ratio, I skip the trade."
+      "ru": "До входа отмечают ближайшую значимую противоположную зону. Если ближайшее препятствие не оставляет места для выбранного соотношения риска и прибыли, сделку пропускают.",
+      "uk": "До входу позначають найближчу значущу протилежну зону. Якщо найближча перешкода не залишає місця для вибраного співвідношення ризик/прибуток, угоду пропускають.",
+      "en": "Before entering, mark the nearest significant opposing zone. If the nearest obstacle leaves too little room for the chosen risk/reward ratio, skip the trade."
     }
   },
   {
@@ -832,12 +832,12 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-exchange-trade-2",
     "chapter": "exchange-trade",
     "question": {
-      "ru": "С чего я предлагаю новичку начать выбор инструмента?",
-      "uk": "З чого я пропоную почати новачку, який вибирає інструмент?",
-      "en": "How do I suggest beginners choose an instrument?"
+      "ru": "С чего новичку начать выбор инструмента?",
+      "uk": "З чого новачку почати вибір інструмента?",
+      "en": "How should a beginner choose an instrument?"
     },
     "answer": {
-      "ru": "Я предлагаю начать с одного доступного инструмента. Разберитесь в его котировке, размере позиции и расходах, проверьте спецификацию, условия демо и ликвидность.",
+      "ru": "Начните с одного доступного инструмента. Разберитесь в его котировке, размере позиции и расходах, проверьте спецификацию, условия демо и ликвидность.",
       "uk": "Зосередитися на одному доступному інструменті. Розібратися в його котируванні, розмірі позиції й витратах, перевірити специфікацію, умови демо та ліквідність.",
       "en": "Focus on one available instrument. Learn how it is quoted, how position size is measured and what the costs are. Check the contract specifications, demo conditions and liquidity."
     }
@@ -860,12 +860,12 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-demo-2",
     "chapter": "demo",
     "question": {
-      "ru": "Какое задание я даю для начала практики на демосчёте?",
-      "uk": "Яке початкове завдання я даю для демопрактики?",
-      "en": "What demo-trading assignment do I set at the start?"
+      "ru": "Какое начальное задание предусмотрено для практики на демосчёте?",
+      "uk": "Яке початкове завдання передбачено для демопрактики?",
+      "en": "What assignment is set at the start of demo trading?"
     },
     "answer": {
-      "ru": "Я даю задание выполнить не менее 100 демо-сделок по одинаковым правилам. После этого разберите результат и нарушения, даже если серия закончилась в плюс.",
+      "ru": "Выполните не менее 100 демо-сделок по одинаковым правилам. После этого разберите результат и нарушения, даже если серия закончилась в плюс.",
       "uk": "Провести щонайменше 100 угод на деморахунку за однаковими правилами. Після цього розібрати результат і всі порушення, навіть якщо серія завершилася з прибутком.",
       "en": "Complete at least 100 demo trades under consistent rules. Then review the results and violations, not just the overall gain."
     }
