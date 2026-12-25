@@ -90,7 +90,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly finished=computed(()=>this.confirmed()&&this.visibleIndex()>=this.selectedMeta().revealIndex);
  readonly daysRevealed=computed(()=>this.visibleIndex()-this.selectedMeta().cutoffIndex);
  readonly maxDays=computed(()=>this.selectedMeta().revealIndex-this.selectedMeta().cutoffIndex);
- readonly canReveal=computed(()=>this.ready()&&!this.finished()&&(this.confirmed()||!this.tradeEnabled()||this.tradePlan()!==null));
+ readonly canReveal=computed(()=>this.ready()&&!this.finished());
  readonly focus=computed(()=>replayFocus[this.selectedId()]);
  readonly rows=computed(()=>{
   const all=replaySlice(this.selected(),this.visibleIndex(),false);
@@ -242,8 +242,12 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
 
  chartPointer(event:PointerEvent){const el=event.currentTarget as SVGSVGElement,rect=el.getBoundingClientRect(),g=this.graph();if(!rect.width)return;const x=(event.clientX-rect.left)*g.w/rect.width;this.hovered.set(Math.max(0,Math.min(g.candles.length-1,Math.floor((x-g.left)/g.spacing))));}
  reveal(step:number){
-  if(!this.canReveal())return;
-  this.confirmed.set(true);
+  if(!this.canReveal()||!Number.isFinite(step)||step<=0)return;
+  if(!this.confirmed()){
+   // Observation is available immediately; only a complete, valid plan can become a trade.
+   if(!this.tradePlan())this.tradeEnabled.set(false);
+   this.confirmed.set(true);
+  }
   const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);
   this.visibleIndex.set(to);this.hovered.set(null);
   if(to===this.selected().revealIndex)this.storeCompletion();

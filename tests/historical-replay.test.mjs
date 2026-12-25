@@ -135,3 +135,14 @@ test('all scenarios contain individually matched source focus and the original a
  const higher=historicalReplay.cases.find(c=>c.id==='dI0hzk2D').candles;
  assert.ok(higher[46][3]>higher[38][3]);
 });
+
+test('all localized source descriptions use neutral editorial voice',()=>{
+ for(const c of historicalReplay.cases){
+  for(const l of langs){
+   const text=c.thesis[l];
+   assert.equal(text.split('\n\n').length,2,c.id+' '+l);
+   const firstPerson=l==='en'?/\b(?:I|me|my|mine|we|our|us)\b/ : /(?:^|[^\p{L}])(?:я|меня|мне|мой|моя|моё|мою|мои|мы|наш|мій|моє|мені|мене|ми)(?=$|[^\p{L}])/iu;
+   assert.doesNotMatch(text,firstPerson,c.id+' '+l);
+  }
+ }
+});

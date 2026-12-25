@@ -28,7 +28,7 @@ test('reveal controls follow chart and precede context and decisions',()=>{
  assert.ok(chart<ohlc&&ohlc<controls&&controls<context&&context<decision);
  for (const action of ['reveal(1)','reveal(7)','reveal(maxDays())'])assert.ok(html.slice(controls,context).includes(action));
  assert.ok(html.includes('group of controlGroups()'));
- assert.match(source,/reveal\(step:number\)\{[\s\S]*?if\(!this\.canReveal\(\)\)return;[\s\S]*?this\.confirmed\.set\(true\)/);
+ assert.match(source,/reveal\(step:number\)\{[\s\S]*?if\(!this\.canReveal\(\)[^\n]*\)return;[\s\S]*?this\.confirmed\.set\(true\)/);
 });
 
 test('one compact, accessible situation selector contains every assignment on desktop and mobile',()=>{
@@ -49,10 +49,12 @@ test('one compact, accessible situation selector contains every assignment on de
 test('the calculator opens immediately and the first replay step locks the trade, with observation still available',()=>{
  assert.match(source,/tradeEnabled=signal\(true\)/);
  assert.match(source,/this\.tradeEnabled\.set\(true\)/);
- assert.match(source,/canReveal=computed\(\(\)=>[\s\S]*?this\.tradePlan\(\)!==null/);
+ assert.match(source,/canReveal=computed\(\(\)=>this\.ready\(\)&&!this\.finished\(\)\)/);
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
+ assert.match(html,/@if\(confirmed\(\)&&!tradeEnabled\(\)\)\{<small[^>]*role="status"[^>]*>\{\{tr.disable\}\}/);
+ assert.match(html,/@if\(!confirmed\(\)\|\|tradeEnabled\(\)\)\{<div class="replay-decision"/);
  assert.ok(html.includes('id="replay-size"'));
  assert.match(source,/planFixedPosition\(/);
  assert.match(html,/plan.riskPercent/);
@@ -67,4 +69,49 @@ test('interactive chart renders author levels and selected source observations b
  assert.doesNotMatch(html,/class="replay-outcome-chart"/);
  assert.match(html,/selected\(\).outcome.sourceUrl/);
  assert.match(source,/this.controlGroups\(\).flatMap/);
+});
+
+// Exercise the actual component methods and computed fields with tiny synchronous signals.
+// This isolates replay state transitions without spinning up Angular or generating a build.
+const component=ast.statements.find(s=>ts.isClassDeclaration(s)&&s.name?.text==='HistoricalReplayComponent');
+const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getText(ast);
+const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
+const positionExports={};
+new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
+const harnessCode='class ReplayHarness { '+['tradePlan','tradeResult','finished','canReveal','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const computed=fn=>fn;
+const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
+const Harness=new Function('computed','planFixedPosition','evaluateTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.evaluateTrade);
+function makeHarness(overrides={}){
+ const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
+ const h=new Harness();
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),hovered:sig(null),recent:sig(false),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
+ return h;
+}
+test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
+ for(const fields of [{},{tradeStop:sig('95')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')},{tradeEnabled:sig(false)}]){
+  const h=makeHarness(fields);assert.equal(h.canReveal(),true);assert.equal(h.tradePlan(),null);
+  h.reveal(1);
+  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeEnabled(),false);assert.equal(h.tradeResult(),null);
+  h.toggleTrade();h.setTradeValue('stop','95');assert.equal(h.tradeEnabled(),false);
+  h.reveal(7);assert.equal(h.finished(),true);assert.equal(h.canReveal(),false);assert.equal(h.completionCount,1);assert.equal(h.tradeResult(),null);
+  h.reveal(1);assert.equal(h.completionCount,1);
+ }
+});
+test('valid plan is locked on first reveal, and reset allows a new valid trade',()=>{
+ const h=makeHarness({tradeStop:sig('95'),tradeTarget:sig('110')});
+ assert.equal(h.canReveal(),true);const original=h.tradePlan();assert.ok(original);
+ h.reveal(1);assert.equal(h.confirmed(),true);assert.equal(h.tradeEnabled(),true);
+ assert.ok(h.tradeResult());assert.equal(h.tradeResult().reason,'marked');
+ h.setTradeValue('stop','90');h.setTradeValue('size','5000');h.setTradeSide('short');h.toggleTrade();
+ assert.deepEqual(h.tradePlan(),original);
+ h.reveal(7);assert.equal(h.tradeResult().reason,'target');assert.equal(h.completionCount,1);
+ h.reset();assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);assert.equal(h.tradeEnabled(),true);assert.equal(h.tradePlan(),null);assert.equal(h.canReveal(),true);
+ h.setTradeValue('stop','90');h.setTradeValue('target','110');assert.ok(h.tradePlan());
+ h.reveal(1);assert.ok(h.tradeResult());assert.equal(h.tradeEnabled(),true);
+});
+test('replay waits for readiness and ignores nonpositive steps',()=>{
+ const h=makeHarness({ready:sig(false)});
+ assert.equal(h.canReveal(),false);h.reveal(1);assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);
+ h.ready.set(true);h.reveal(0);h.reveal(-1);h.reveal(NaN);assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);
 });

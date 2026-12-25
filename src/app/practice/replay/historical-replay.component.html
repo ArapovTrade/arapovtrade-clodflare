@@ -66,6 +66,7 @@
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
       <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
       @if(confirmed()){<button type="button" class="replay-quiet" (click)="reset()">{{t.again}}</button>}
+      @if(confirmed()&&!tradeEnabled()){<small class="replay-muted" role="status">{{tr.disable}}</small>}
     </div>
     <details class="replay-reference-chart"><summary>{{t.sourceChart}} · {{date(selected().publishedAt)}}</summary>
       <figure><a [href]="'/assets/tv/images/'+selected().id+'.webp'"><img [src]="'/assets/tv/images/'+selected().id+'.webp'" [attr.width]="selected().sourceImageSize[0]" [attr.height]="selected().sourceImageSize[1]" [alt]="t.sourceChart" loading="lazy" decoding="async"></a>
@@ -77,10 +78,10 @@
       <h5>{{cat.controls}}</h5>
       <ul>@for(group of controlGroups();track group.kind){<li>{{cat[group.kind]}}: {{controlPrices(group.values)}} {{quoteDisplay}}</li>}</ul>
     </aside>
-    <div class="replay-decision" [class.replay-locked]="confirmed()">
+    @if(!confirmed()||tradeEnabled()){<div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
         <div class="replay-trade-head"><div><h4>{{tr.title}}</h4><p>{{tr.intro}}</p></div>
-          <button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" [disabled]="confirmed()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>
+          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}
         </div>
         @if(tradeEnabled()){
           <div id="replay-trade-fields">
@@ -111,7 +112,7 @@
           </div>
         }
       </section>
-    </div>
+    </div>}
     @if(tradeResult();as result){
       <section class="replay-result replay-trade-result" aria-live="polite">
         <h3>{{tr.result}}</h3>
