@@ -9,7 +9,7 @@ export type ReplayText = Readonly<Record<ReplayLanguage, string>>;
 export type ReplayCandle = readonly [date:string, open:number, high:number, low:number, close:number, volumeUsd:number];
 export type ReplayCategory = 'trend'|'levels'|'volume'|'scenarios'|'risk'|'psychology';
 export interface ReplayControl {
-  readonly price:number; readonly kind:'reference'|'support'|'resistance'|'target'|'invalidation';
+  readonly price:number; readonly kind:'reference'|'support'|'resistance'|'brokenSupport'|'brokenResistance'|'target'|'invalidation';
   readonly evidence:string; readonly sourceField:string; readonly range?:readonly [number,number];
 }
 export interface ReplaySourceCase {

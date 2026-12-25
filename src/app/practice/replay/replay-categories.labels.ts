@@ -1,5 +1,53 @@
 export const categoryLabels = {
- ru:{step:'Шаг',points:'п.',modelMoney:'у. е.',modelUnits:'условные единицы',controls:'Контрольные уровни из разбора',reference:'Ориентир',support:'Поддержка',resistance:'Сопротивление',target:'Цель сценария',invalidation:'Условие отмены',archive:'Авторский разбор',progressLabel:'Разобрано / всего',stepTitle:'Как пройти задание',stepTrade:'При желании рассчитайте учебную сделку и зафиксируйте результат.',category:'Категории ситуаций',all:'Все ситуации',trend:'Тренд и структура',levels:'Уровни и пробои',volume:'Объём и Вайкофф',scenarios:'Торговые сценарии',risk:'Управление риском',psychology:'Психология решений',incomplete:'Только непройденные',newCase:'Новая ситуация →',allReviewed:'Все ситуации в этой категории разобраны. Выберите другую категорию или повторите задание.',loading:'Загрузка тренажёра…',loadError:'Не удалось загрузить свечи. Попробуйте ещё раз.',retry:'Повторить загрузку',chooseScenario:'Выберите направление сценария.',chooseLevels:'Укажите поддержку и сопротивление, причём поддержка должна быть ниже сопротивления.',chooseCondition:'Укажите условие пересмотра сценария.',checkTrade:'Исправьте условия учебной сделки.',asset:'Актив',recommended:'Рекомендуемые для маршрута'},
- uk:{step:'Крок',points:'п.',modelMoney:'у. о.',modelUnits:'умовні одиниці',controls:'Контрольні рівні з розбору',reference:'Орієнтир',support:'Підтримка',resistance:'Опір',target:'Ціль сценарію',invalidation:'Умова скасування',archive:'Авторський розбір',progressLabel:'Розібрано / всього',stepTitle:'Як пройти завдання',stepTrade:'За бажанням розрахуйте навчальну угоду й зафіксуйте результат.',category:'Категорії ситуацій',all:'Усі ситуації',trend:'Тренд і структура',levels:'Рівні та пробої',volume:'Обсяг і Вайкофф',scenarios:'Торгові сценарії',risk:'Управління ризиком',psychology:'Психологія рішень',incomplete:'Лише непройдені',newCase:'Нова ситуація →',allReviewed:'Усі ситуації в цій категорії розібрано. Оберіть іншу категорію або повторіть завдання.',loading:'Завантаження тренажера…',loadError:'Не вдалося завантажити свічки. Спробуйте ще раз.',retry:'Повторити завантаження',chooseScenario:'Оберіть напрямок сценарію.',chooseLevels:'Вкажіть підтримку й опір, причому підтримка має бути нижчою за опір.',chooseCondition:'Вкажіть умову перегляду сценарію.',checkTrade:'Виправте умови навчальної угоди.',asset:'Актив',recommended:'Рекомендовані для маршруту'},
- en:{step:'Step',points:'pts',modelMoney:'units',modelUnits:'simulated units',controls:'Control levels from the analysis',reference:'Reference',support:'Support',resistance:'Resistance',target:'Scenario target',invalidation:'Invalidation condition',archive:'Author analysis',progressLabel:'Reviewed / total',stepTitle:'How to complete the exercise',stepTrade:'If you wish, calculate a practice trade and record the result.',category:'Scenario categories',all:'All scenarios',trend:'Trend and structure',levels:'Levels and breakouts',volume:'Volume and Wyckoff',scenarios:'Trading scenarios',risk:'Risk management',psychology:'Decision psychology',incomplete:'Unreviewed only',newCase:'New scenario →',allReviewed:'All scenarios in this category have been reviewed. Choose a different category or repeat an exercise.',loading:'Loading the trainer…',loadError:'Could not load candles. Please try again.',retry:'Retry loading',chooseScenario:'Choose a scenario direction.',chooseLevels:'Enter support and resistance; support must be below resistance.',chooseCondition:'Enter a condition for revising the scenario.',checkTrade:'Correct the practice trade conditions.',asset:'Asset',recommended:'Recommended for the route'}
+ ru: {
+  step:'Шаг',
+  points:'п.',
+  modelMoney:'у. е.',
+  modelUnits:'условные единицы',
+  reference:'Ориентир',
+  support:'Поддержка',
+  resistance:'Сопротивление',
+  brokenSupport:'Пробитая поддержка',
+  brokenResistance:'Пробитое сопротивление',
+  target:'Цель сценария',
+  invalidation:'Условие отмены',
+  archive:'Авторский разбор',
+  loading:'Загрузка тренажёра…',
+  loadError:'Не удалось загрузить свечи. Попробуйте ещё раз.',
+  retry:'Повторить загрузку'
+ },
+ uk: {
+  step:'Крок',
+  points:'п.',
+  modelMoney:'у. о.',
+  modelUnits:'умовні одиниці',
+  reference:'Орієнтир',
+  support:'Підтримка',
+  resistance:'Опір',
+  brokenSupport:'Пробита підтримка',
+  brokenResistance:'Пробитий опір',
+  target:'Ціль сценарію',
+  invalidation:'Умова скасування',
+  archive:'Авторський розбір',
+  loading:'Завантаження тренажера…',
+  loadError:'Не вдалося завантажити свічки. Спробуйте ще раз.',
+  retry:'Повторити завантаження'
+ },
+ en: {
+  step:'Step',
+  points:'pts',
+  modelMoney:'units',
+  modelUnits:'simulated units',
+  reference:'Reference',
+  support:'Support',
+  resistance:'Resistance',
+  brokenSupport:'Broken support',
+  brokenResistance:'Broken resistance',
+  target:'Scenario target',
+  invalidation:'Invalidation condition',
+  archive:'Author analysis',
+  loading:'Loading the trainer…',
+  loadError:'Could not load candles. Please try again.',
+  retry:'Retry loading'
+ }
 } as const;

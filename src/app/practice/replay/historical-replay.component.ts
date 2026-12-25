@@ -12,10 +12,130 @@ import { learningRoutes } from '../../learning/learning-routes.data';
 export const REPLAY_KEY = 'arapov-replay-coinlore-v3';
 const cases = replayMetadata;
 const CASE_IDS = new Set(cases.map(c => c.id));
+
+const replayNumberFormats = new Map<string, Intl.NumberFormat>();
+const replayDateFormats = new Map<string, Intl.DateTimeFormat>();
+function replayNumberFormat(locale:string, min:number, max:number):Intl.NumberFormat {
+ const key=locale+':'+min+':'+max;
+ let formatter=replayNumberFormats.get(key);
+ if(!formatter){formatter=new Intl.NumberFormat(locale,{minimumFractionDigits:min,maximumFractionDigits:max});replayNumberFormats.set(key,formatter);}
+ return formatter;
+}
+function replayDateFormat(locale:string):Intl.DateTimeFormat {
+ let formatter=replayDateFormats.get(locale);
+ if(!formatter){formatter=new Intl.DateTimeFormat(locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});replayDateFormats.set(locale,formatter);}
+ return formatter;
+}
+
 const labels = {
- ru: {dataSource:'Данные предоставлены CoinLore',interim:'Промежуточный итог',days:'дней',rangeLevels:'Авторские уровни в диапазоне движения',aboutTrainer:'Как работает тренажёр',title:'Тренажёр торговых сценариев',sourceChart:'График из исходного обзора',outcomeChart:'График из последующего обзора',outcomeSource:'Последующий обзор на TradingView',intro:'Разбирайте 30 последовательных ситуаций по биткоину за 2026 год. Самостоятельно принимайте торговые решения и проверяйте результат, открывая до 21 дневной свечи.',start:'Начать тренажёр',collapse:'Свернуть тренажёр',all:'Выберите учебную ситуацию',recommended:'Для этого учебного маршрута',completed:'Разобрано',of:'из',save:'Прогресс сохраняется в браузере.',unavailable:'Сохранение в браузере недоступно.',case:'Учебная ситуация',publication:'Дата публикации',visible:'Последняя открытая свеча',timeframe:'Дневные свечи BTC/USD (UTC)',instruction:'Следующие свечи скрыты.',graph:'Дневной свечной график',selectDirection:'Какой сценарий вы рассматриваете?',up:'Рост',down:'Снижение',range:'Диапазон',wait:'Ожидание',support:'Поддержка, USDT',resistance:'Сопротивление, USDT',markSupport:'Поставить поддержку на графике',markResistance:'Поставить сопротивление на графике',cancelLevel:'Отменить выбор уровня',levelHint:'Выберите уровень и нажмите на график или введите цену вручную.',levelError:'Поддержка должна быть ниже сопротивления. Укажите две положительные цены.',condition:'При каком условии вы пересмотрите сценарий?',conditionPlaceholder:'Например, закрепление цены за уровнем…',confirm:'Зафиксировать сценарий',confirmed:'Сценарий зафиксирован',revealDay:'+1 день',revealWeek:'+7 дней',revealAll:'До конца периода',again:'Начать заново',allCandles:'Весь период',recent:'Последние 30 свечей',recentShort:'30 свечей',open:'Открытие',high:'Максимум',low:'Минимум',close:'Закрытие',volume:'Объём, USD',result:'Разбор ситуации',your:'Ваш сценарий',observed:'Движение модели',startClose:'Начальная цена',endClose:'Итоговая цена',periodLow:'Минимум периода',periodHigh:'Максимум периода',change:'Изменение цены',supportReached:'Цена достигла поддержки или опустилась ниже.',supportNot:'Цена не достигла указанной поддержки.',resistanceReached:'Цена достигла сопротивления или поднялась выше.',resistanceNot:'Цена не достигла указанного сопротивления.',original:'Исходный сценарий публикации',outlook:'Ожидания из обзора',conclusion:'Разбор учебной ситуации',tradingview:'Оригинальная публикация на TradingView',theory:'Повторить теорию',candles:'Материалы автора',nextCase:'Следующее задание →',firstCase:'К первому заданию →',nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',dateBefore:'Показано',dateAfter:'Дней открыто',invalidCondition:'Укажите условие пересмотра сценария.'},
- uk: {dataSource:'Дані надано CoinLore',interim:'Проміжний підсумок',days:'днів',rangeLevels:'Авторські рівні в діапазоні руху',aboutTrainer:'Як працює тренажер',title:'Тренажер торгових сценаріїв',sourceChart:'Графік із початкового огляду',outcomeChart:'Графік із наступного огляду',outcomeSource:'Наступний огляд на TradingView',intro:'Розбирайте 30 послідовних ситуацій щодо біткоїна за 2026 рік. Самостійно приймайте торгові рішення та перевіряйте результат, відкриваючи до 21 денної свічки.',start:'Почати тренажер',collapse:'Згорнути тренажер',all:'Оберіть навчальну ситуацію',recommended:'Для цього навчального маршруту',completed:'Розібрано',of:'з',save:'Прогрес зберігається в браузері.',unavailable:'Збереження в браузері недоступне.',case:'Навчальна ситуація',publication:'Дата публікації',visible:'Остання відкрита свічка',timeframe:'Денні свічки BTC/USD (UTC)',instruction:'Наступні свічки приховані.',graph:'Денний свічковий графік',selectDirection:'Який сценарій ви розглядаєте?',up:'Зростання',down:'Зниження',range:'Діапазон',wait:'Очікування',support:'Підтримка, USDT',resistance:'Опір, USDT',markSupport:'Позначити підтримку на графіку',markResistance:'Позначити опір на графіку',cancelLevel:'Скасувати вибір рівня',levelHint:'Оберіть рівень і натисніть на графік або введіть ціну вручну.',levelError:'Підтримка має бути нижчою за опір. Вкажіть дві додатні ціни.',condition:'За якої умови ви переглянете сценарій?',conditionPlaceholder:'Наприклад, закріплення ціни за рівнем…',confirm:'Зафіксувати сценарій',confirmed:'Сценарій зафіксовано',revealDay:'+1 день',revealWeek:'+7 днів',revealAll:'До кінця періоду',again:'Почати заново',allCandles:'Увесь період',recent:'Останні 30 свічок',recentShort:'30 свічок',open:'Відкриття',high:'Максимум',low:'Мінімум',close:'Закриття',volume:'Обсяг, USD',result:'Розбір ситуації',your:'Ваш сценарій',observed:'Рух моделі',startClose:'Початкова ціна',endClose:'Підсумкова ціна',periodLow:'Мінімум періоду',periodHigh:'Максимум періоду',change:'Зміна ціни',supportReached:'Ціна досягла підтримки або опустилася нижче.',supportNot:'Ціна не досягла зазначеної підтримки.',resistanceReached:'Ціна досягла опору або піднялася вище.',resistanceNot:'Ціна не досягла зазначеного опору.',original:'Початковий сценарій публікації',outlook:'Очікування з огляду',conclusion:'Розбір навчальної ситуації',tradingview:'Оригінальна публікація на TradingView',theory:'Повторити теорію',candles:'Матеріали автора',nextCase:'Наступне завдання →',firstCase:'До першого завдання →',nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',dateBefore:'Показано',dateAfter:'Днів відкрито',invalidCondition:'Вкажіть умову перегляду сценарію.'},
- en: {dataSource:'Data provided by CoinLore',interim:'Interim result',days:'days',rangeLevels:'Author levels within the price range',aboutTrainer:'How the trainer works',title:'Trading Scenario Trainer',sourceChart:'Chart from the original review',outcomeChart:'Chart from the subsequent review',outcomeSource:'Subsequent review on TradingView',intro:'Explore 30 chronological Bitcoin scenarios from 2026. Make your own trading decisions and check the result by revealing up to 21 daily candles.',start:'Start chart trainer',collapse:'Collapse trainer',all:'Choose a practice scenario',recommended:'For this learning route',completed:'Reviewed',of:'of',save:'Progress is saved in your browser.',unavailable:'Browser storage is unavailable.',case:'Practice scenario',publication:'Publication date',visible:'Last revealed candle',timeframe:'Daily BTC/USD candles (UTC)',instruction:'Future candles are hidden.',graph:'Educational candlestick chart',selectDirection:'Which scenario do you consider?',up:'Rise',down:'Decline',range:'Range',wait:'Wait',support:'Support, USDT',resistance:'Resistance, USDT',markSupport:'Mark support on the chart',markResistance:'Mark resistance on the chart',cancelLevel:'Cancel level selection',levelHint:'Select a level and tap the chart, or enter a price manually.',levelError:'Support must be below resistance. Enter two positive prices.',condition:'What would make you revise your scenario?',conditionPlaceholder:'For example, a close beyond the level…',confirm:'Lock in scenario',confirmed:'Scenario locked',revealDay:'+1 day',revealWeek:'+7 days',revealAll:'Reveal full period',again:'Start again',allCandles:'Full period',recent:'Latest 30 candles',recentShort:'30 candles',open:'Open',high:'High',low:'Low',close:'Close',volume:'Volume, USD',result:'Scenario review',your:'Your scenario',observed:'Modeled price movement',startClose:'Starting price',endClose:'Ending price',periodLow:'Period low',periodHigh:'Period high',change:'Price change',supportReached:'Price reached or fell below your support level.',supportNot:'Price did not reach your support level.',resistanceReached:'Price reached or rose above your resistance level.',resistanceNot:'Price did not reach your resistance level.',original:'Original publication scenario',outlook:'Market outlook',conclusion:'Practice scenario review',tradingview:'Original TradingView publication',theory:'Review the theory',candles:'Author materials',nextCase:'Next exercise →',firstCase:'Back to the first exercise →',nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',dateBefore:'Visible',dateAfter:'Days revealed',invalidCondition:'Enter a condition for revising your scenario.'}
+ ru: {
+  dataSource:'Данные предоставлены CoinLore',
+  interim:'Промежуточный итог',
+  days:'дней',
+  aboutTrainer:'Как работает тренажёр',
+  title:'Тренажёр торговых сценариев',
+  intro:'Разбирайте 30 последовательных ситуаций по биткоину за 2026 год. Самостоятельно принимайте торговые решения и проверяйте результат, открывая до 21 дневной свечи.',
+  start:'Начать тренажёр',
+  collapse:'Свернуть тренажёр',
+  all:'Выберите учебную ситуацию',
+  completed:'Разобрано',
+  of:'из',
+  save:'Прогресс сохраняется в браузере.',
+  unavailable:'Сохранение в браузере недоступно.',
+  case:'Учебная ситуация',
+  publication:'Дата публикации',
+  visible:'Последняя открытая свеча',
+  timeframe:'Дневные свечи BTC/USD (UTC)',
+  instruction:'Следующие свечи скрыты.',
+  graph:'Дневной свечной график',
+  revealDay:'+1 день',
+  revealWeek:'+7 дней',
+  revealAll:'До конца периода',
+  again:'Начать заново',
+  allCandles:'Весь период',
+  recent:'Последние 30 свечей',
+  recentShort:'30 свечей',
+  result:'Разбор ситуации',
+  change:'Изменение цены',
+  original:'Исходный сценарий публикации',
+  theory:'Повторить теорию',
+  nextCase:'Следующее задание →',
+  firstCase:'К первому заданию →',
+  nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',
+  dateAfter:'Дней открыто'
+ },
+ uk: {
+  dataSource:'Дані надано CoinLore',
+  interim:'Проміжний підсумок',
+  days:'днів',
+  aboutTrainer:'Як працює тренажер',
+  title:'Тренажер торгових сценаріїв',
+  intro:'Розбирайте 30 послідовних ситуацій щодо біткоїна за 2026 рік. Самостійно приймайте торгові рішення та перевіряйте результат, відкриваючи до 21 денної свічки.',
+  start:'Почати тренажер',
+  collapse:'Згорнути тренажер',
+  all:'Оберіть навчальну ситуацію',
+  completed:'Розібрано',
+  of:'з',
+  save:'Прогрес зберігається в браузері.',
+  unavailable:'Збереження в браузері недоступне.',
+  case:'Навчальна ситуація',
+  publication:'Дата публікації',
+  visible:'Остання відкрита свічка',
+  timeframe:'Денні свічки BTC/USD (UTC)',
+  instruction:'Наступні свічки приховані.',
+  graph:'Денний свічковий графік',
+  revealDay:'+1 день',
+  revealWeek:'+7 днів',
+  revealAll:'До кінця періоду',
+  again:'Почати заново',
+  allCandles:'Увесь період',
+  recent:'Останні 30 свічок',
+  recentShort:'30 свічок',
+  result:'Розбір ситуації',
+  change:'Зміна ціни',
+  original:'Початковий сценарій публікації',
+  theory:'Повторити теорію',
+  nextCase:'Наступне завдання →',
+  firstCase:'До першого завдання →',
+  nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',
+  dateAfter:'Днів відкрито'
+ },
+ en: {
+  dataSource:'Data provided by CoinLore',
+  interim:'Interim result',
+  days:'days',
+  aboutTrainer:'How the trainer works',
+  title:'Trading Scenario Trainer',
+  intro:'Explore 30 chronological Bitcoin scenarios from 2026. Make your own trading decisions and check the result by revealing up to 21 daily candles.',
+  start:'Start chart trainer',
+  collapse:'Collapse trainer',
+  all:'Choose a practice scenario',
+  completed:'Reviewed',
+  of:'of',
+  save:'Progress is saved in your browser.',
+  unavailable:'Browser storage is unavailable.',
+  case:'Practice scenario',
+  publication:'Publication date',
+  visible:'Last revealed candle',
+  timeframe:'Daily BTC/USD candles (UTC)',
+  instruction:'Future candles are hidden.',
+  graph:'Educational candlestick chart',
+  revealDay:'+1 day',
+  revealWeek:'+7 days',
+  revealAll:'Reveal full period',
+  again:'Start again',
+  allCandles:'Full period',
+  recent:'Latest 30 candles',
+  recentShort:'30 candles',
+  result:'Scenario review',
+  change:'Price change',
+  original:'Original publication scenario',
+  theory:'Review the theory',
+  nextCase:'Next exercise →',
+  firstCase:'Back to the first exercise →',
+  nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',
+  dateAfter:'Days revealed'
+ }
 } as const;
 
 export function parseReplayCompleted(raw:string|null):string[] {
@@ -84,7 +204,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly visibleIndex=signal(cases[0].cutoffIndex);
  readonly confirmed=signal(false);readonly recent=signal(false);
  readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
- readonly tradeExpanded=signal(false);readonly manualLevelsExpanded=signal(false);readonly tradeEnabled=signal(true);readonly tradeSide=signal<TradeSide>('long');
+ readonly tradeExpanded=signal(false);readonly manualLevelsExpanded=signal(false);readonly tradeSide=signal<TradeSide>('long');
  readonly tradeEquity=signal('10000');readonly tradeSize=signal('1000');readonly tradeFee=signal('0.1');
  readonly tradeStop=signal('');readonly tradeTarget=signal('');
  readonly quickTrade=signal(false);readonly quickStage=signal<'stop'|'target'|null>(null);
@@ -92,11 +212,11 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
 
  readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
  readonly calculatorPlan=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planMarketPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:null,target:null});});
- readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
+ readonly tradePlan=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
  readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),size=n(this.tradeSize()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(size>0))return this.tr.badPosition;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(size*(1+fee/100)>eq+4*Number.EPSILON*eq)return this.tr.positionTooLarge;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
  readonly activeTradePlan=computed(()=>{
   const fixed=this.tradePlan();if(fixed)return fixed;
-  if(!this.tradeEnabled()||!this.quickTrade())return null;
+  if(!this.quickTrade())return null;
   const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));
   const optional=(s:string)=>s.trim()===''?null:n(s);
   return planMarketPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:optional(this.tradeStop()),target:optional(this.tradeTarget())});
@@ -121,7 +241,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const source=this.focus()?.sourceLevels??[];
   const main=this.controlGroups().flatMap(group=>group.values.map(values=>({kind:group.kind,prices:values})))
    .filter(a=>!source.some(s=>s.kind===a.kind&&a.prices.every(p=>s.prices.includes(p))));
-  const priorities={support:0,resistance:0,invalidation:1,reference:2,target:3};
+  const priorities={support:0,resistance:0,brokenSupport:0,brokenResistance:0,invalidation:1,reference:2,target:3};
   const seen=new Set<string>();
   return [...source,...main.sort((a,b)=>priorities[a.kind]-priorities[b.kind])].filter(a=>{
    const key=a.prices.join(':');if(seen.has(key))return false;seen.add(key);return true;
@@ -152,7 +272,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const candles=rows.map((r,i)=>({r,x:left+(i+.5)*spacing,wickTop:y(r[2]),wickBottom:y(r[3]),bodyTop:y(Math.max(r[1],r[4])),bodyHeight:Math.max(1.2,Math.abs(y(r[1])-y(r[4]))),volumeHeight:Math.max(1,volumeH*r[5]/maxVolume),color:r[4]>=r[1]?'var(--replay-up)':'var(--replay-down)'}));
   const ticks=Array.from({length:5},(_,i)=>({price:hi-span*i/4,y:top+plotH*i/4}));
   const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
-  const levels=[...(this.tradeEnabled()&&(!this.confirmed()||this.activeTradePlan())?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]),...(this.showTradeEntry()?[{type:'entry' as const,price:this.tradeEntry()}]:[])]
+  const levels=[...((!this.confirmed()||this.activeTradePlan())?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]),...(this.showTradeEntry()?[{type:'entry' as const,price:this.tradeEntry()}]:[])]
    .filter((x):x is {type:'stop'|'target'|'entry',price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi)
    .map(x=>({...x,y:y(x.price),labelY:y(x.price),color:x.type==='entry'?(this.tradeSide()==='long'?'#18775e':'#b64b3c'):x.type==='target'?'var(--replay-support)':'var(--replay-resistance)'})).sort((a,b)=>a.y-b.y);
   for(let i=0;i<levels.length;i++)levels[i].labelY=Math.max(top+9,i?levels[i-1].labelY+19:top+9,levels[i].y);
@@ -165,6 +285,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const marker=String(i+1),displayLabel=compact?marker:label,labelWidth=compact?20:Math.min(plotW-8,Math.max(36,label.length*6.4+12));
    return {...a,kind:forecast?'reference' as const:a.kind,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth};
   }).sort((a,b)=>a.center-b.center);
+  // Mobile legend follows the vertical price order, not the order of the source data.
+  authorLevels.forEach((a,index)=>{a.marker=String(index+1);if(compact)a.displayLabel=a.marker;});
   for(let i=0;i<authorLevels.length;i++)authorLevels[i].labelY=Math.max(top+9,i?authorLevels[i-1].labelY+19:top+9,authorLevels[i].center);
   if(authorLevels.length&&authorLevels.at(-1)!.labelY>top+plotH-7){
    authorLevels.at(-1)!.labelY=top+plotH-7;
@@ -204,7 +326,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
  });
  readonly quickEntryY=computed(()=>{const g=this.graph();return g.top+(g.hi-this.tradeEntry())*g.plotH/g.span;});
- readonly showTradeEntry=computed(()=>this.tradeEnabled()&&(this.quickTrade()||!!this.tradePlan()));
+ readonly showTradeEntry=computed(()=>this.quickTrade()||!!this.tradePlan());
  readonly tradeEntryPoint=computed(()=>{
   if(!this.showTradeEntry())return null;
   const c=this.selected(),date=c.candles[c.cutoffIndex][0],candle=this.graph().candles.find(item=>item.r[0]===date);
@@ -212,7 +334,16 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  });
 
 
- private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private anchorAlignment?:AbortController;
+ private observer?:ResizeObserver;private dockObserver?:IntersectionObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private anchorAlignment?:AbortController;
+ @ViewChild('chartBlock') set chartBlock(ref:ElementRef<HTMLElement>|undefined){
+  this.dockObserver?.disconnect();
+  const root=this.document.documentElement;
+  root.classList.remove('replay-exercise-visible');
+  const panel=ref?.nativeElement.closest('.replay-card');
+  if(!panel||typeof IntersectionObserver==='undefined')return;
+  this.dockObserver=new IntersectionObserver(([entry])=>root.classList.toggle('replay-exercise-visible',!!entry?.isIntersecting));
+  this.dockObserver.observe(panel);
+ }
  @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){
   this.observer?.disconnect();if(!ref||typeof ResizeObserver==='undefined')return;
   this.observer=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r&&r.width>0&&r.height>0){this.width.set(Math.max(240,Math.round(r.width)));this.height.set(Math.max(200,Math.round(r.height)));}});this.observer.observe(ref.nativeElement);
@@ -226,10 +357,9 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  newCase(){const next=this.candidates()[0]??cases[0];this.chooseCase(next.id);}
  price(n:number){return this.number(n,this.pricePrecision());}
  controlPrices(values:readonly (readonly number[])[]){
-  const formatter=new Intl.NumberFormat(this.locale,{maximumFractionDigits:12});
+  const formatter=replayNumberFormat(this.locale,0,12);
   return values.map(value=>value.map(n=>formatter.format(n)).join('–')).join(', ');
  }
- volume(n:number){return new Intl.NumberFormat(this.locale,{notation:'compact',maximumFractionDigits:2}).format(n);}
  quantity(n:number){return this.number(n,n>=1000?0:n>=1?3:6);}
  axisPrice(n:number){return this.number(n,this.axisPrecision());}
  async loadReplay(align=false){
@@ -246,16 +376,16 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  }
 
  get locale(){return this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US';}
- number(n:number, digits=0){return new Intl.NumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(n);}
- date(s:string){if(s.startsWith('S'))return this.step(s);return new Intl.DateTimeFormat(this.locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(new Date(s.slice(0,10)+'T00:00:00Z'));}
+ number(n:number, digits=0){return replayNumberFormat(this.locale,digits,digits).format(n);}
+ date(s:string){if(s.startsWith('S'))return this.step(s);return replayDateFormat(this.locale).format(new Date(s.slice(0,10)+'T00:00:00Z'));}
  shortDate(s:string){if(s.startsWith('S')){const n=Number(s.slice(1));return n>0?'+'+n:String(n);}return this.lang==='en'?s.slice(5):s.slice(8,10)+'.'+s.slice(5,7);}
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
  nextCase(){this.newCase();this.scrollToTrainer();}
- toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();}
- private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();}}
+ toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else this.document.documentElement.classList.remove('replay-direct-load');}
+ private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
  /** The trainer is below server-rendered exercises whose height changes on
   * hydration. Only this component owns its anchors. Re-align while layout
   * settles, including Safari's late native hash positioning, and immediately
@@ -284,7 +414,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  leaveQuickMode(){this.quickTrade.set(false);this.quickStage.set(null);this.quickError.set(null);}
  startQuickTrade(side:TradeSide){
   if(this.confirmed())return;
-  this.tradeEnabled.set(true);this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');
+  this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');
   this.quickTrade.set(true);this.quickStage.set('stop');this.quickError.set(null);
  }
  cancelQuickTrade(){
@@ -315,7 +445,6 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const local=point.matrixTransform(matrix.inverse());
   this.acceptQuickPrice(quickChartPrice(local.x,local.y,this.graph(),this.pricePrecision()));
  }
- toggleTrade(){if(!this.confirmed()){this.tradeEnabled.update(v=>!v);this.leaveQuickMode();}}
  setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.leaveQuickMode();this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
  setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target'){this.quickStage.set(null);this.quickError.set(null);}({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
  tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
@@ -330,5 +459,5 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   this.visibleIndex.set(to);
   if(to===this.selected().revealIndex)this.storeCompletion();
  }
- ngOnDestroy(){this.anchorAlignment?.abort();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();}
+ ngOnDestroy(){this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();this.dockObserver?.disconnect();this.document.documentElement.classList.remove('replay-exercise-visible');}
 }

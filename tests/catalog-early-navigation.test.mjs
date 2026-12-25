@@ -31,3 +31,10 @@ test('the catalogue queues early pagination and releases it once on startup', ()
   assert.equal(clicks, 1);
   assert.equal(press(true), false);
 });
+
+test('only cold trainer fragments reserve a viewport before Angular starts',()=>{
+ const html=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
+ const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([,source])=>source.includes("classList.add('replay-direct-load')"))[1];
+ const check=(pathname,hash)=>{const classes=new Set();runInNewContext(script,{location:{pathname,hash},document:{documentElement:{classList:{add:x=>classes.add(x)}}}});return classes.has('replay-direct-load');};
+ for(const l of ['ru','uk','en']){assert.equal(check('/'+l+'/freestudying/trading-practice','#historical-replay'),true);assert.equal(check('/'+l+'/freestudying/trading-practice','#replay-route-risk'),true);assert.equal(check('/'+l+'/freestudying/trading-practice',''),false);assert.equal(check('/'+l+'/freestudying/risk-management','#historical-replay'),false);}
+});

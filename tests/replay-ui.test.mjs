@@ -48,11 +48,10 @@ test('one compact, accessible situation selector contains every assignment on de
 });
 
 test('the calculator starts collapsed and the first replay step locks the trade, with observation still available',()=>{
- assert.match(source,/tradeEnabled=signal\(true\)/);
+ assert.doesNotMatch(source,/tradeEnabled|toggleTrade/);
  assert.match(source,/tradeExpanded=signal\(false\)/);
  assert.match(source,/this\.tradeExpanded\.set\(false\)/);
  assert.match(html,/id="replay-trade-content" \[hidden\]="!tradeExpanded\(\)"/);
- assert.match(source,/this\.tradeEnabled\.set\(true\)/);
  assert.match(source,/canReveal=computed\(\(\)=>this\.ready\(\)&&!this\.finished\(\)\)/);
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
@@ -83,23 +82,22 @@ const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getTex
 const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
 const positionExports={};
 new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
-const harnessCode='class ReplayHarness { '+['calculatorPlan','tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const harnessCode='class ReplayHarness { '+['calculatorPlan','tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
 const computed=fn=>fn;
 const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
 const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade','valueTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade,positionExports.valueTrade);
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
- Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
 test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
- for(const fields of [{},{tradeStop:sig('95')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')},{tradeEnabled:sig(false)}]){
+ for(const fields of [{},{tradeStop:sig('95')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')}]){
   const h=makeHarness(fields);assert.equal(h.canReveal(),true);assert.equal(h.tradePlan(),null);
-  const choice=h.tradeEnabled();
   h.reveal(1);
-  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeEnabled(),choice);assert.equal(h.tradeResult(),null);
-  h.toggleTrade();h.setTradeValue('stop','95');assert.equal(h.tradeEnabled(),choice);
+  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeResult(),null);
+  h.setTradeValue('stop','95');
   h.reveal(7);assert.equal(h.finished(),true);assert.equal(h.canReveal(),false);assert.equal(h.completionCount,1);assert.equal(h.tradeResult(),null);
   h.reveal(1);assert.equal(h.completionCount,1);
  }
@@ -107,14 +105,14 @@ test('blank or incomplete calculator does not block replay and is never counted 
 test('valid plan is locked on first reveal, and reset allows a new valid trade',()=>{
  const h=makeHarness({tradeStop:sig('95'),tradeTarget:sig('110')});
  assert.equal(h.canReveal(),true);const original=h.tradePlan();assert.ok(original);
- h.reveal(1);assert.equal(h.confirmed(),true);assert.equal(h.tradeEnabled(),true);
+ h.reveal(1);assert.equal(h.confirmed(),true);
  assert.ok(h.tradeResult());assert.equal(h.tradeResult().reason,'marked');
- h.setTradeValue('stop','90');h.setTradeValue('size','5000');h.setTradeSide('short');h.toggleTrade();
+ h.setTradeValue('stop','90');h.setTradeValue('size','5000');h.setTradeSide('short');
  assert.deepEqual(h.tradePlan(),original);
  h.reveal(7);assert.equal(h.tradeResult().reason,'target');assert.equal(h.completionCount,1);
- h.reset();assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);assert.equal(h.tradeEnabled(),true);assert.equal(h.tradePlan(),null);assert.equal(h.canReveal(),true);
+ h.reset();assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);assert.equal(h.tradePlan(),null);assert.equal(h.canReveal(),true);
  h.setTradeValue('stop','90');h.setTradeValue('target','110');assert.ok(h.tradePlan());
- h.reveal(1);assert.ok(h.tradeResult());assert.equal(h.tradeEnabled(),true);
+ h.reveal(1);assert.ok(h.tradeResult());
 });
 test('replay waits for readiness and ignores nonpositive steps',()=>{
  const h=makeHarness({ready:sig(false)});
@@ -185,8 +183,8 @@ test('chart domain includes every documented price and draws forecast levels wit
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level'},controlPrices:values=>values.flat().join('–')});
-  const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level'},controlPrices:values=>values.flat().join('–')});
+  const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2','3']);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
   const target=a.authorLevels.find(l=>l.kind==='reference');assert.equal(target.label,'Key level: 77000–78000');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
  }
@@ -219,7 +217,7 @@ test('chart input rejects clicks outside the price region and calculates by exac
 });
 
 test('trade entry line and candle marker remain visible after revealing a valid trade',()=>{
- assert.match(source,/showTradeEntry=computed\(\(\)=>this.tradeEnabled\(\)&&\(this.quickTrade\(\)\|\|!!this.tradePlan\(\)\)\)/);
+ assert.match(source,/showTradeEntry=computed\(\(\)=>this.quickTrade\(\)\|\|!!this.tradePlan\(\)\)/);
  assert.match(source,/this.graph\(\).candles.find\(item=>item.r\[0\]===date\)/);
  assert.match(html,/@if\(showTradeEntry\(\)\)\{<line class="replay-quick-entry-line"/);
  assert.match(html,/class="replay-trade-entry-marker"/);

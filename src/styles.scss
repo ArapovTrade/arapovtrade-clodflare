@@ -4863,3 +4863,17 @@ body:has(.popup-mainBlock) {
     }
   }
 }
+
+// Keep the fixed global dock from covering labels and playback controls during mobile practice.
+@media (max-width: 766px) {
+  html.replay-exercise-visible .contact-dock :is(.popup-button, .scroll-to-top) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+// Sidebar artwork is decorative; preserve its intrinsic aspect ratio at every card size.
+.main-container_side-bar_groups .side-bar_groups-wrapper > .banner > img {
+  object-fit: cover !important;
+  object-position: center !important;
+}

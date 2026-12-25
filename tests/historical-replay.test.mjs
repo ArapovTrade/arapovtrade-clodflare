@@ -133,3 +133,44 @@ test('all localized source descriptions use impersonal editorial voice',()=>{
   }
  }
 });
+
+test('breakout annotations describe the observed direction, not possible future level roles',()=>{
+ const byId=id=>historicalReplay.cases.find(c=>c.id===id);
+ const at=(c,price)=>c.anchors.find(a=>a.price===price);
+ const entry=byId('ue3Citqs'),bar=entry.candles[entry.cutoffIndex];
+ assert.ok(bar[1]<67000&&bar[4]>67000,'67,000 was crossed upward by the visible candle');
+ assert.equal(at(entry,67000).kind,'resistance');
+ assert.equal(at(entry,60000).kind,'support');
+ const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
+ assert.equal(replayFocus[entry.id].label.ru,'Пробой сопротивления');
+ const zone=byId('Kzvf337Z');
+ for(const price of [75000,80000]){
+  assert.equal(at(zone,price).kind,'brokenResistance');
+  assert.ok(zone.candles.slice(0,zone.cutoffIndex).some(r=>r[4]<price));
+  assert.ok(zone.stats.initialClose>price);
+ }
+ for(const id of ['qfni5RKN','Qq7KzddM']){
+  const c=byId(id);assert.equal(at(c,75000).kind,'brokenSupport');
+  assert.ok(c.candles.slice(0,c.cutoffIndex).some(r=>r[4]>75000));
+  assert.ok(c.stats.initialClose<75000);
+ }
+ assert.equal(at(byId('bppoFc7a'),75000).kind,'support');
+ assert.equal(at(byId('FnrtGvJT'),62500).kind,'support');
+ assert.equal(at(byId('FnrtGvJT'),64000).kind,'resistance');
+ assert.equal(at(byId('8GeCizhR'),80000).kind,'resistance');
+ assert.deepEqual(at(byId('7jiJyd58'),84000).range,[84000,85000]);
+ for(const id of ['SOGqr3SG','X8C7ZgOL']){
+  const c=byId(id);assert.ok(c.stats.initialClose<60000);assert.equal(at(c,60000).kind,'reference');
+  assert.doesNotMatch(c.feedback.ru,/пробила (?:60 000|поддержку)/);
+ }
+ for(const id of ['E5NO8Hca','WyqbM2gN']){
+  const c=byId(id),f=replayFocus[id],visible=c.candles.slice(f.from,f.to+1);
+  assert.ok(visible.every(r=>r[3]>75000));
+  assert.doesNotMatch(c.title.ru,/ложный пробой|пробой поддержки/i);
+ }
+ assert.ok(byId('E5NO8Hca').stats.windowLow>75000);
+ assert.ok(byId('cVCa9eIL').stats.initialClose>=80000&&byId('cVCa9eIL').stats.initialClose<=90000);
+ assert.doesNotMatch(byId('cVCa9eIL').feedback.ru,/вошла в/);
+ assert.doesNotMatch(byId('oJNmaWHu').title.ru,/накоплен/);
+ assert.equal(replayFocus['aftbwOom'].label.ru,'Объём на падении');
+});

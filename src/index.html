@@ -13,6 +13,11 @@
         src: local('Arial'), local('Liberation Sans');
         size-adjust: 99%;
       }
+      html.replay-direct-load #historical-replay:not(.replay-ready),
+      html.replay-direct-load #historical-replay.replay-loading-panel {
+        min-height: calc(100vh - 70px);
+        min-height: calc(100dvh - 70px);
+      }
     </style>
 
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -32,6 +37,12 @@
     <!-- llms -->
     <link rel="llms" href="https://arapovtrade.com/llms.txt" />
     <meta name="yandex-verification" content="c00029881ac76310" />
+    <script>
+        if (/^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/.test(location.pathname) &&
+            /^#(?:historical-replay|replay-route-[a-z-]+)$/.test(location.hash)) {
+          document.documentElement.classList.add('replay-direct-load');
+        }
+    </script>
   </head>
 
   <body class="mat-typography">
