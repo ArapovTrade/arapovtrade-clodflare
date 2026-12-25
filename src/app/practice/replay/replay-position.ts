@@ -71,7 +71,7 @@ export function planMarketPosition(i:MarketTradeInputs):MarketTradePlan|null {
 }
 export function evaluateTrade(plan:EvaluationPlan, candles:readonly ReplayCandle[]):TradeResult|null {
   if(!candles.length)return null;
-  const long=plan.side==='long', sign=long?1:-1;
+  const long=plan.side==='long';
   let reason:TradeExitReason='marked', date=candles[candles.length-1][0], exit=candles[candles.length-1][4];
   for(const c of candles){
     const [day,open,high,low]=c;
@@ -84,7 +84,12 @@ export function evaluateTrade(plan:EvaluationPlan, candles:readonly ReplayCandle
     if(stopTouched&&targetTouched){reason='ambiguous';exit=plan.stop!;date=day;break;}
     if(stopTouched||targetTouched){reason=stopTouched?'stop':'target';exit=stopTouched?plan.stop!:plan.target!;date=day;break;}
   }
-  const gross=plan.quantity*(exit-plan.entry)*sign, fees=plan.quantity*(plan.entry+exit)*plan.feePercent/100;
+  return valueTrade(plan,date,exit,reason);
+}
+/** Mark a simulated position at a known price, including both transaction fees. */
+export function valueTrade(plan:EvaluationPlan,date:string,exit:number,reason:TradeExitReason='marked'):TradeResult {
+  const sign=plan.side==='long'?1:-1;
+  const gross=plan.quantity*(exit-plan.entry)*sign,fees=plan.quantity*(plan.entry+exit)*plan.feePercent/100;
   const net=gross-fees;
   return {reason,date,exit,gross,fees,net,equityPercent:100*net/plan.equity};
 }

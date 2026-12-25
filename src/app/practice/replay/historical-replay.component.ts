@@ -5,7 +5,7 @@ import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayLanguage, ReplayCo
 import { replayFocus } from './replay-focus.data';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
-import { evaluateTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
+import { evaluateTrade, valueTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
 import { tradeLabels } from './replay-position.labels';
 import { learningRoutes } from '../../learning/learning-routes.data';
 
@@ -101,6 +101,12 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   return planMarketPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:optional(this.tradeStop()),target:optional(this.tradeTarget())});
  });
  readonly tradeResult=computed(()=>{const plan=this.activeTradePlan();return plan&&this.confirmed()?evaluateTrade(plan,this.selected().candles.slice(this.selected().cutoffIndex+1,this.visibleIndex()+1)):null;});
+ readonly displayedPosition=computed(()=>{
+  const plan=this.activeTradePlan();if(!plan)return null;
+  const c=this.selected(),result=this.tradeResult()??valueTrade(plan,c.candles[c.cutoffIndex][0],plan.entry);
+  return {plan,result};
+ });
+
  readonly finished=computed(()=>this.confirmed()&&this.visibleIndex()>=this.selectedMeta().revealIndex);
  readonly daysRevealed=computed(()=>this.visibleIndex()-this.selectedMeta().cutoffIndex);
  readonly maxDays=computed(()=>this.selectedMeta().revealIndex-this.selectedMeta().cutoffIndex);
@@ -124,9 +130,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly checkpoint=computed(()=>{
   if(!this.dataset()||!this.confirmed()||this.finished()||this.daysRevealed()<7)return null;
   const c=this.selected(),future=c.candles.slice(c.cutoffIndex+1,this.visibleIndex()+1);
-  const low=Math.min(...future.map(r=>r[3])),high=Math.max(...future.map(r=>r[2])),end=future.at(-1)![4];
-  return {days:future.length,end,low,high,change:(end/c.stats.initialClose-1)*100,
-   levels:[...new Set(c.anchors.map(a=>a.price))].filter(p=>p>=low&&p<=high).sort((a,b)=>a-b).map(p=>[p])};
+  const end=future.at(-1)![4];
+  return {days:future.length,change:(end/c.stats.initialClose-1)*100};
  });
  readonly progress=computed(()=>100*this.completed().length/cases.length);
  readonly graph=computed(()=>{

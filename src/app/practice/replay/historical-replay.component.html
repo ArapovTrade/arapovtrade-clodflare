@@ -38,10 +38,7 @@
             @if(quickTrade()){<button type="button" class="replay-quiet" (click)="cancelQuickTrade()">{{tr.quickCancel}}</button>}
           </div>
           @if(quickStage()){<p class="replay-quick-hint" [class.replay-error]="quickError()" role="status">{{quickHint}}</p>}
-          @else if(quickTrade()){
-            @if(activeTradePlan();as plan){<p class="replay-quick-hint" role="status">@if(plan.plannedLoss!==null){ {{tr.quickReady}}: <strong class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</strong> }@if(plan.plannedProfit!==null){ @if(plan.plannedLoss!==null){ · }{{tr.quickReward}}: <strong [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</strong> }@if(plan.plannedLoss===null&&plan.plannedProfit===null){ {{tr.quickOpen}} }</p>}
-            @else{<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
-          }
+          @else if(quickTrade()&&!activeTradePlan()){<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
         </div>
       }
       <div class="replay-chart" #chartWrap>
@@ -97,20 +94,32 @@
       <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
       @if(confirmed()){<button type="button" class="replay-quiet" (click)="reset()">{{t.again}}</button>}
     </div>
-    @if(checkpoint();as snapshot){
+    @if(displayedPosition();as position){
+      <section class="replay-result replay-trade-result replay-terminal" aria-live="polite">
+        <div class="replay-position-head">
+          <h4>{{tr.positionTitle}} <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span></h4>
+          <small>{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):tradeReason(position.result.reason)}}</small>
+        </div>
+        <dl class="replay-metrics replay-position-metrics">
+          <div><dt>{{tr.positionEntry}}</dt><dd>{{price(position.plan.entry)}} {{quoteDisplay}}</dd></div>
+          <div><dt>{{position.result.reason==='marked'?(finished()?tr.positionEndPrice:tr.positionPrice):tr.positionExit}}</dt><dd>{{price(position.result.exit)}} {{quoteDisplay}}</dd></div>
+          <div><dt>{{tr.positionSizeShort}}</dt><dd>{{number(position.plan.notional,2)}} {{moneyUnit}}</dd></div>
+          <div class="replay-position-pnl"><dt [attr.title]="tr.note">{{tr.net}}</dt><dd [class.replay-positive]="position.result.net>=0" [class.replay-negative]="position.result.net<0">{{position.result.net>0?'+':''}}{{number(position.result.net,2)}} {{moneyUnit}}</dd></div>
+        </dl>
+        @if(!confirmed()&&(position.plan.plannedLoss!==null||position.plan.plannedProfit!==null)){
+          <p class="replay-position-plan">@if(position.plan.plannedLoss!==null){ {{tr.quickReady}}: <strong class="replay-negative">−{{number(position.plan.plannedLoss,2)}} {{moneyUnit}}</strong> }@if(position.plan.plannedProfit!==null){ @if(position.plan.plannedLoss!==null){ · }{{tr.quickReward}}: <strong [class.replay-positive]="position.plan.plannedProfit>=0" [class.replay-negative]="position.plan.plannedProfit<0">{{number(position.plan.plannedProfit,2)}} {{moneyUnit}}</strong> }</p>
+        }
+      </section>
+    }@else if(checkpoint();as snapshot){
       <section class="replay-result replay-interim" aria-live="polite">
         <h4>{{t.interim}} · {{snapshot.days}} {{t.days}}</h4>
-        <dl class="replay-metrics"><div><dt>{{t.endClose}}</dt><dd>{{price(snapshot.end)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-negative]="snapshot.change<0" [class.replay-positive]="snapshot.change>=0">{{signed(snapshot.change)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{price(snapshot.low)}}</dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{price(snapshot.high)}}</dd></div></dl>
-        @if(snapshot.levels.length){<p>{{t.rangeLevels}}: {{controlPrices(snapshot.levels)}} {{quoteDisplay}}.</p>}
+        <p>{{t.change}}: <strong [class.replay-negative]="snapshot.change<0" [class.replay-positive]="snapshot.change>=0">{{signed(snapshot.change)}}</strong></p>
       </section>
     }
-    <details class="replay-reference-chart"><summary>{{t.sourceChart}} · {{date(selected().publishedAt)}}</summary>
-      <figure><a [href]="'/assets/tv/images/'+selected().id+'.webp'"><img [src]="'/assets/tv/images/'+selected().id+'.webp'" [attr.width]="selected().sourceImageSize[0]" [attr.height]="selected().sourceImageSize[1]" [alt]="t.sourceChart" loading="lazy" decoding="async"></a>
-      <figcaption><a [href]="selected().sourceUrl">{{t.tradingview}} ↗</a></figcaption></figure>
-    </details>
     <aside class="replay-original-context" [attr.aria-label]="t.outlook">
       <h4>{{t.outlook}}</h4>
       <p>{{selected().thesis[lang].split('\n\n').at(-1)}}</p>
+      <a class="replay-archive-link" [routerLink]="['/',lang,'freestudying','arapov-tradingview-ideas-6-years']">{{tr.archiveLink}}</a>
     </aside>
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
@@ -150,20 +159,6 @@
         </div>
       </section>
     </div>
-    @if(tradeResult();as result){
-      <section class="replay-result replay-trade-result" aria-live="polite">
-        <h3>{{tr.result}}</h3>
-        <p><strong>{{tradeReason(result.reason)}}</strong> · {{date(result.date)}}</p>
-        <dl class="replay-metrics replay-trade-metrics">
-          <div><dt>{{tr.exit}}</dt><dd>{{price(result.exit)}} {{quoteDisplay}}</dd></div>
-          <div><dt>{{tr.gross}}</dt><dd>{{number(result.gross,2)}} {{moneyUnit}}</dd></div>
-          <div><dt>{{tr.fees}}</dt><dd>{{number(result.fees,2)}} {{moneyUnit}}</dd></div>
-          <div><dt>{{tr.net}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{number(result.net,2)}} {{moneyUnit}}</dd></div>
-          <div><dt>{{tr.percent}}</dt><dd [class.replay-positive]="result.net>=0" [class.replay-negative]="result.net<0">{{signed(result.equityPercent)}}</dd></div>
-        </dl>
-        <small class="replay-muted">{{tr.note}}</small>
-      </section>
-    }
     @if(finished()){
       <section class="replay-result replay-final-result" aria-live="polite">
         <h3>{{t.result}}</h3>

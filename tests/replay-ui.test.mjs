@@ -83,10 +83,10 @@ const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getTex
 const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
 const positionExports={};
 new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
-const harnessCode='class ReplayHarness { '+['tradePlan','activeTradePlan','tradeResult','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const harnessCode='class ReplayHarness { '+['tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
 const computed=fn=>fn;
 const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
-const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade);
+const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade','valueTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade,positionExports.valueTrade);
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
@@ -237,4 +237,21 @@ test('a one-click buy or sell is a valid practice position on reveal without exi
  }
  const h=makeHarness();h.startQuickTrade('long');h.acceptQuickPrice(99);h.reveal(1);assert.equal(h.tradeResult().reason,'stop');assert.equal(h.tradeResult().exit,99);
  assert.match(html,/class="replay-level-label" \[class.replay-entry-axis\]/);
+});
+
+test('terminal preview updates from entry to each candle and remains fixed after an exit',()=>{
+ const h=makeHarness();assert.equal(h.displayedPosition(),null);h.startQuickTrade('long');
+ const initial=h.displayedPosition();assert.ok(initial);assert.equal(initial.result.exit,100);assert.equal(initial.result.net,-2);assert.equal(h.tradeResult(),null);
+ h.reveal(1);assert.equal(h.displayedPosition().result.exit,103);assert.ok(h.displayedPosition().result.net>0);
+ h.reveal(7);assert.equal(h.displayedPosition().result.exit,110);assert.ok(h.displayedPosition().result.net>initial.result.net);
+ h.reset();h.startQuickTrade('long');h.acceptQuickPrice(99);h.reveal(1);const stop=h.displayedPosition().result;assert.equal(stop.reason,'stop');assert.equal(stop.exit,99);
+ h.reveal(7);assert.deepEqual(h.displayedPosition().result,stop);
+});
+test('terminal panel sits below playback controls and original screenshot is replaced with a site link',()=>{
+ const controls=html.indexOf('class="replay-reveal"'),position=html.indexOf('class="replay-result replay-trade-result replay-terminal"'),outlook=html.indexOf('class="replay-original-context"'),calculator=html.indexOf('class="replay-decision"');
+ assert.ok(controls<position&&position<outlook&&outlook<calculator);
+ assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
+ assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
+ assert.match(html,/class="replay-archive-link".*arapov-tradingview-ideas-6-years/);
+ assert.match(html,/displayedPosition\(\);as position/);
 });
