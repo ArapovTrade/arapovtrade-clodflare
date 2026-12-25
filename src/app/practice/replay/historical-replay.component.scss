@@ -96,3 +96,6 @@
 .replay-data-source { display:flex; justify-content:flex-end; margin:8px 0 4px; font-size:.86rem; }
 .replay-data-source a { color:var(--replay-accent, #0082cc); text-decoration:underline; text-underline-offset:2px; }
 .replay-interim h4 { margin:0 0 12px; }
+
+.replay-case-navigation{display:flex;justify-content:flex-end;margin-top:16px}
+@media(max-width:650px){.replay-case-navigation .replay-primary{width:100%}}

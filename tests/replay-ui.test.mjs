@@ -53,8 +53,9 @@ test('the calculator opens immediately and the first replay step locks the trade
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
- assert.match(html,/@if\(confirmed\(\)&&!tradeEnabled\(\)\)\{<small[^>]*role="status"[^>]*>\{\{tr.disable\}\}/);
- assert.match(html,/@if\(!confirmed\(\)\|\|tradeEnabled\(\)\)\{<div class="replay-decision"/);
+ assert.match(html,/@else if\(!tradePlan\(\)\)\{<p role="status">\{\{tr.noTrade\}\}/);
+ assert.match(html,/<div class="replay-decision"/);
+ assert.doesNotMatch(html,/@if\(!confirmed\(\)\|\|tradeEnabled\(\)\)/);
  assert.ok(html.includes('id="replay-size"'));
  assert.match(source,/planFixedPosition\(/);
  assert.match(html,/plan.riskPercent/);
@@ -91,9 +92,10 @@ function makeHarness(overrides={}){
 test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
  for(const fields of [{},{tradeStop:sig('95')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')},{tradeEnabled:sig(false)}]){
   const h=makeHarness(fields);assert.equal(h.canReveal(),true);assert.equal(h.tradePlan(),null);
+  const choice=h.tradeEnabled();
   h.reveal(1);
-  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeEnabled(),false);assert.equal(h.tradeResult(),null);
-  h.toggleTrade();h.setTradeValue('stop','95');assert.equal(h.tradeEnabled(),false);
+  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeEnabled(),choice);assert.equal(h.tradeResult(),null);
+  h.toggleTrade();h.setTradeValue('stop','95');assert.equal(h.tradeEnabled(),choice);
   h.reveal(7);assert.equal(h.finished(),true);assert.equal(h.canReveal(),false);assert.equal(h.completionCount,1);assert.equal(h.tradeResult(),null);
   h.reveal(1);assert.equal(h.completionCount,1);
  }
@@ -120,7 +122,7 @@ test('actual data source and intermediate outcome are shown, and progression is 
  assert.match(html,/href="https:\/\/www\.coinlore\.com\/"/);
  assert.match(html,/t\.dataSource/);
  for(const label of ['Данные предоставлены CoinLore','Дані надано CoinLore','Data provided by CoinLore']) assert.ok(source.includes(label));
- assert.match(source,/newCase\(\)\{const next=this.candidates\(\)\[0\]/);
+ assert.match(source,/newCase\(\)\{const next=this.candidates\(\)\[0\]\?\?cases\[0\]/);
  assert.match(source,/this.daysRevealed\(\)<7/);
  assert.match(html,/checkpoint\(\);as snapshot/);
  assert.match(html,/selected\(\).feedback\[lang\]/);
@@ -133,4 +135,13 @@ test('author resistance and invalidation levels have contrasting dashed lines an
  assert.match(html,/class="replay-author-label" \[class\.replay-author-bearish\]/);
  assert.match(css,/stroke-width:1\.85;stroke-dasharray:7 4;opacity:1/);
  assert.match(css,/replay-author-level\.replay-author-bearish\{stroke:var\(--replay-author-red\)\}/);
+});
+
+test('next exercise is present at every stage and selecting it wraps to the first without scoring skipped examples',()=>{
+ const nav=html.slice(html.indexOf('class="replay-case-navigation"'));assert.match(nav,/\(click\)="nextCase\(\)"/);assert.doesNotMatch(nav,/disabled/);assert.match(nav,/candidates\(\).length\?t.nextCase:t.firstCase/);
+ const rows=[{id:'one',cutoffIndex:0},{id:'two',cutoffIndex:1},{id:'three',cutoffIndex:2}];
+ const code='class NavHarness { '+['candidates','newCase','nextCase'].map(member).join('\n')+' }';
+ const Nav=new Function('computed','cases',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return NavHarness;')(computed,rows);
+ const n=new Nav();let current=rows[0],scrolls=0;n.selectedMeta=()=>current;n.chooseCase=id=>{current=rows.find(row=>row.id===id)};n.scrollToTrainer=()=>{scrolls++};
+ for(const id of ['two','three','one','two']){n.nextCase();assert.equal(current.id,id)}assert.equal(scrolls,4);
 });

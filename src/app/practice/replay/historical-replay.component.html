@@ -67,7 +67,6 @@
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
       <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
       @if(confirmed()){<button type="button" class="replay-quiet" (click)="reset()">{{t.again}}</button>}
-      @if(confirmed()&&!tradeEnabled()){<small class="replay-muted" role="status">{{tr.disable}}</small>}
     </div>
     @if(checkpoint();as snapshot){
       <section class="replay-result replay-interim" aria-live="polite">
@@ -86,10 +85,10 @@
       @if(controlGroups().length){<h5>{{cat.controls}}</h5>
       <ul>@for(group of controlGroups();track group.kind){<li>{{cat[group.kind]}}: {{controlPrices(group.values)}} {{quoteDisplay}}</li>}</ul>}
     </aside>
-    @if(!confirmed()||tradeEnabled()){<div class="replay-decision" [class.replay-locked]="confirmed()">
+    <div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
-        <div class="replay-trade-head"><div><h4>{{tr.title}}</h4><p>{{tr.intro}}</p></div>
-          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}
+        <div class="replay-trade-head"><div><h4>{{tr.title}}</h4>@if(!confirmed()){<p>{{tr.intro}}</p>}@else if(!tradePlan()){<p role="status">{{tr.noTrade}}</p>}</div>
+          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}@else if(!tradePlan()){<button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}
         </div>
         @if(tradeEnabled()){
           <div id="replay-trade-fields">
@@ -116,11 +115,11 @@
                 <div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>
               </dl>
             }@else if(!confirmed()){@if(tradeStop()||tradeTarget()){<p class="replay-error" role="status">{{tradeError()}}</p>}@else{<small class="replay-muted">{{tr.enterLevels}}</small>}}
-            @if(confirmed()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
+            @if(confirmed()&&tradePlan()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
           </div>
         }
       </section>
-    </div>}
+    </div>
     @if(tradeResult();as result){
       <section class="replay-result replay-trade-result" aria-live="polite">
         <h3>{{tr.result}}</h3>
@@ -141,8 +140,8 @@
 
         <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
         <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a><a [href]="selected().outcome.sourceUrl">{{t.outcomeSource}} ↗</a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
-        <button type="button" class="replay-primary" [disabled]="!candidates().length" (click)="nextCase()">{{t.nextCase}}</button>
       </section>
     }
+    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
   </div>}
 </section>

@@ -11,7 +11,7 @@ export const tradeLabels = {
   marked:'Позиция открыта · оценка по последней свече',stopHit:'Стоп сработал',targetHit:'Цель достигнута',
   ambiguous:'Стоп и цель внутри одной свечи. Порядок неизвестен; в расчёте выбран стоп.',
   note:'При гэпе выход по цене открытия свечи. На открытой позиции результат рассчитан с условной комиссией за закрытие.',
-  frozen:'Условия сделки зафиксированы.'
+  frozen:'Условия сделки зафиксированы.',noTrade:'Учебная сделка не открыта.'
  },
  uk: {
   badEquity:'Введіть додатний депозит.',badPosition:'Введіть додатний розмір позиції.',positionTooLarge:'Розмір позиції разом із комісією за вхід перевищує депозит.',badRisk:'Ризик має бути більшим за 0% і не вищим за 100%.',badFee:'Комісія має бути від 0 до 5%.',badStopLong:'Для лонгу стоп має бути нижчим за ціну входу.',badTargetLong:'Для лонгу ціль має бути вищою за ціну входу.',badStopShort:'Для шорту стоп має бути вищим за ціну входу.',badTargetShort:'Для шорту ціль має бути нижчою за ціну входу.',
@@ -25,7 +25,7 @@ export const tradeLabels = {
   marked:'Позиція відкрита · оцінка за останньою свічкою',stopHit:'Стоп спрацював',targetHit:'Цілі досягнуто',
   ambiguous:'Стоп і ціль усередині однієї свічки. Порядок невідомий; у розрахунку обрано стоп.',
   note:'За гепу вихід за ціною відкриття свічки. Для відкритої позиції результат враховує умовну комісію за закриття.',
-  frozen:'Умови угоди зафіксовано.'
+  frozen:'Умови угоди зафіксовано.',noTrade:'Навчальну угоду не відкрито.'
  },
  en: {
   badEquity:'Enter a positive account balance.',badPosition:'Enter a positive position size.',positionTooLarge:'The position and entry fee exceed the account balance.',badRisk:'Risk must be above 0% and at most 100%.',badFee:'The fee must be from 0% to 5%.',badStopLong:'For a long, the stop must be below the entry.',badTargetLong:'For a long, the target must be above the entry.',badStopShort:'For a short, the stop must be above the entry.',badTargetShort:'For a short, the target must be below the entry.',
@@ -39,6 +39,6 @@ export const tradeLabels = {
   marked:'Open position · valued at the latest candle',stopHit:'Stop triggered',targetHit:'Target reached',
   ambiguous:'Stop and target within the same candle. The sequence is unknown; the calculation assumes the stop.',
   note:'On a gap, exit uses the opening price. An open position includes an assumed closing fee.',
-  frozen:'Trade conditions locked.'
+  frozen:'Trade conditions locked.',noTrade:'No practice trade was opened.'
  }
 } as const;
