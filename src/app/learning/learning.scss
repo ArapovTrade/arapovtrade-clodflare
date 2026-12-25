@@ -38,8 +38,9 @@
 .learning-progress-track{height:7px;margin:13px 0}
 .learning-actions,.learning-mark-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
 .learning-panel .learning-button,.learning-mark .learning-button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;border:1px solid var(--lp-link);border-radius:8px;background:var(--lp-link);color:var(--lp-button-text)!important;text-decoration:none!important;font:700 15px/1.35 Lato,Arial,sans-serif;padding:9px 18px;cursor:pointer}
-.learning-panel .learning-practice-button{background:transparent;color:var(--lp-link)!important}
-.learning-panel .learning-practice-button:hover{background:var(--lp-select)}
+.learning-practice-actions{margin:18px 0 12px}
+.learning-panel .learning-practice-button,.learning-panel .learning-outline-button{background:transparent;color:var(--lp-link)!important}
+.learning-panel .learning-practice-button:hover,.learning-panel .learning-outline-button:hover{background:var(--lp-select)}
 .learning-completed{font-size:14px;color:var(--lp-link)}
 .learning-panel .learning-module-list,.learning-panel .learning-units{list-style:none;margin:12px 0;padding:0}
 .learning-panel .learning-module{background:var(--lp-card);border:1px solid var(--lp-line);border-radius:8px;margin:8px 0;padding:11px 12px}
@@ -88,7 +89,6 @@
 .learning-panel .learning-resume strong,.learning-panel .learning-card-heading strong,.learning-panel .learning-detail-title,.learning-panel .learning-module-heading strong,.learning-panel .learning-total strong{font-style:normal!important}
 .learning-panel .learning-resume strong{font-size:15px;color:var(--lp-text)!important}
 .learning-panel .learning-save-note{font:400 12px/1.4 Lato,Arial,sans-serif;color:var(--lp-muted)!important;margin:10px 0 0}
-.learning-panel .learning-back-to-routes{font:400 14px/1.4 Lato,Arial,sans-serif;color:var(--lp-link)!important}
 .learning-detail{scroll-margin-top:24px}
 @media(max-width:650px){.learning-panel .learning-resume .learning-button{width:100%}}
 

@@ -52,8 +52,7 @@
           <a class="learning-button"
             [routerLink]="['/',lang,'freestudying',target(firstIncomplete(route)).slug]"
             [fragment]="target(firstIncomplete(route)).fragment">{{ done(route) === count(route) ? labels.review : done(route) ? labels.continue : labels.start }} →</a>
-          <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
-          <a class="learning-back-to-routes" [attr.href]="'/'+lang+'/freestudying/library-knowledge-map#learning-routes'">{{ labels.chooseOther }} ↑</a>
+          <a class="learning-button learning-outline-button learning-back-to-routes" [attr.href]="'/'+lang+'/freestudying/library-knowledge-map#learning-routes'">{{ labels.chooseOther }} ↑</a>
           <span class="learning-completed" [hidden]="done(route) !== count(route)">{{ labels.completed }}</span>
         </div>
         <ol class="learning-module-list">
@@ -76,6 +75,9 @@
             </li>
           }
         </ol>
+        <div class="learning-actions learning-practice-actions">
+          <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
+        </div>
         <div class="learning-support"><a [routerLink]="['/',lang,'freestudying',route.faq]">{{ labels.faq }}</a>
           @if (route.id === 'crypto') { <a [routerLink]="['/',lang,'freestudying','trading-faq-bitcoin-altcoins']">Bitcoin &amp; altcoins · FAQ</a> }
           @if (route.id === 'volume' || route.id === 'system' || route.id === 'price') { <a [routerLink]="['/',lang,'freestudying','arapov-tradingview-ideas-6-years']">{{ labels.practice }}</a> }
