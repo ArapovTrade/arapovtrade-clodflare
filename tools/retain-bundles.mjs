@@ -14,7 +14,11 @@ const REVOKED_BUNDLES = new Set(['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js']);
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_FILES = 8000; // bounded retention budget for a burst of releases
 const MAX_STATIC_FILES = 19000; // leave 1,000 files below the Workers Free limit
-const FETCH_CONCURRENCY = 4;
+const FETCH_CONCURRENCY = 8;
+const FETCH_ATTEMPTS = 3;
+const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
+const retryableNetworkError = error => error?.name === 'TimeoutError' || error?.name === 'AbortError' || (error instanceof TypeError && error.message === 'fetch failed');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
 const MAX_RETAINED_BYTES = 512 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
@@ -94,11 +98,33 @@ export async function retainBundles({
     requireValid(path === MANIFEST || path === '/' || (path.startsWith('/') && BUNDLE.test(path.slice(1))), 'Unsafe live asset path');
     const url = new URL(path, originUrl);
     requireValid(url.origin === originUrl.origin, 'Refusing cross-origin request');
-    return fetcher(url, {
-      redirect: 'error',
-      signal: AbortSignal.timeout(20000),
-      headers: { Accept: accept, 'Cache-Control': 'no-cache' },
-    });
+    for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt++) {
+      try {
+        const response = await fetcher(url, {
+          redirect: 'error',
+          signal: AbortSignal.timeout(30000),
+          headers: { Accept: accept, 'Cache-Control': 'no-cache' },
+        });
+        if (TRANSIENT_HTTP.has(response.status) && attempt < FETCH_ATTEMPTS) {
+          const retryAfter = Number(response.headers.get('retry-after'));
+          await response.body?.cancel().catch(() => {});
+          log('Retrying live asset ' + path + ' (HTTP ' + response.status + ', attempt ' + attempt + ')');
+          await pause(Math.max(attempt * 250, Math.min(5000, Number.isFinite(retryAfter) ? retryAfter * 1000 : 0)));
+          continue;
+        }
+        // Consume successful bodies inside the retry loop: a stalled stream
+        // can time out after the headers have already arrived.
+        if (response.status !== 200) return response;
+        const body = await response.arrayBuffer();
+        return { status: response.status, headers: response.headers, arrayBuffer: async () => body };
+      } catch (error) {
+        if (!retryableNetworkError(error) || attempt === FETCH_ATTEMPTS) {
+          throw new Error('Live request failed: ' + path + ' (' + error.message + ')', { cause: error });
+        }
+        log('Retrying live asset ' + path + ' (' + error.name + ', attempt ' + attempt + ')');
+        await pause(attempt * 250);
+      }
+    }
   }
   let fetched = 0;
   const pending = new Map();
@@ -164,13 +190,19 @@ export async function retainBundles({
   const retainedBytes = retired.reduce((sum, e) => sum + e.size, 0);
   validateRetentionCapacity(activeNames.length, retired.length, retainedBytes, currentFiles);
   log('Bundle retention capacity: ' + (currentFiles + retired.length + 1) + '/' + MAX_STATIC_FILES + ' static files, ' + Math.ceil(retainedBytes / 1024 / 1024) + ' MiB retained.');
-  // Bounded parallel requests reduce build time without changing any file or expiry.
-  for (let i = 0; i < retired.length; i += FETCH_CONCURRENCY) {
-    await Promise.all(retired.slice(i, i + FETCH_CONCURRENCY).map(async old => {
+  // Keep the bounded worker pool busy instead of waiting for the slowest
+  // request in each batch. A failed verification still prevents deployment.
+  let next = 0, checked = 0;
+  const workers = Array.from({ length: Math.min(FETCH_CONCURRENCY, retired.length) }, async () => {
+    while (next < retired.length) {
+      const old = retired[next++];
       const bytes = await getBundle(old.name);
       requireValid(bytes.length === old.size && hash(bytes) === old.sha256, 'Live bundle checksum mismatch: ' + old.name);
-    }));
-  }
+      checked++;
+      if (checked % 250 === 0 || checked === retired.length) log('Bundle retention progress: ' + checked + '/' + retired.length);
+    }
+  });
+  await Promise.all(workers);
   // Avoid building a mixed release if another deployment changes the live
   // manifest while we are collecting its files.
   if (originalManifestHash) {

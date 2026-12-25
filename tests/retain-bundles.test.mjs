@@ -198,3 +198,41 @@ test('new builds cannot emit either revoked content-hashed path', async t => {
     assert.deepEqual(calls, [], 'collision should fail before fetching live assets');
   }
 });
+
+test('transient HTTP and streamed network failures are retried without changing asset bytes', async t => {
+  const dir = await fixture(t);
+  const manifest = JSON.stringify(makeManifest());
+  let manifestAttempts = 0, mainAttempts = 0, chunkAttempts = 0;
+  const { fetcher } = mock({
+    [MANIFEST]: () => (++manifestAttempts === 1 ? response('temporary', 'text/plain', 503) : response(manifest, 'application/json')),
+    ['/' + oldMain]: () => {
+      if (++mainAttempts === 1) throw new DOMException('timed out', 'TimeoutError');
+      return response(oldBytes);
+    },
+    ['/' + oldChunk]: () => {
+      if (++chunkAttempts === 1) return {
+        status: 200, headers: new Headers({ 'Content-Type': 'application/javascript' }),
+        arrayBuffer: async () => { throw new DOMException('body timed out', 'TimeoutError'); },
+      };
+      return response(olderBytes);
+    },
+    ['/' + retainedChunk]: () => response('older-but-valid'),
+  });
+  const result = await retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} });
+  assert.equal(manifestAttempts, 3);
+  assert.equal(mainAttempts, 2);
+  assert.equal(chunkAttempts, 2);
+  assert.equal(result.retained.length, 3);
+  assert.equal(await readFile(join(dir, oldMain), 'utf8'), oldBytes);
+  assert.equal(await readFile(join(dir, oldChunk), 'utf8'), olderBytes);
+});
+
+test('persistent timeout fails with the exact path and bounded attempts', async t => {
+  const dir = await fixture(t);
+  let attempts = 0;
+  const { fetcher } = mock({
+    [MANIFEST]: () => { attempts++; throw new DOMException('timed out', 'TimeoutError'); },
+  });
+  await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} }), /Live request failed: \/assets\/build-retention.json/);
+  assert.equal(attempts, 3);
+});
