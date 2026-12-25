@@ -1030,6 +1030,11 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'trading-practice',
+        data: { practiceLang: 'en' },
+        loadComponent: () => import('../../../practice/practice-page.component').then(m => m.PracticePageComponent),
+      },
+      {
         path: 'library-knowledge-map', //71
         loadChildren: () =>
           import('../eu-blog/seventy-one-en-blog/seventy-one-en-blog.module').then(

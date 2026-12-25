@@ -1,0 +1,93 @@
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { Component, Inject, NgZone, OnDestroy, afterNextRender, computed, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, courseChapterTitles } from '../learning/learning-routes.data';
+import { LearningProgressService } from '../learning/learning-progress.service';
+import { PracticeTask, practiceTasks } from './practice.data';
+import { selfChecks, SelfCheck } from './selfcheck.data';
+import { practiceVisuals } from './practice-visuals.data';
+
+export const PRACTICE_SLUG = 'trading-practice';
+export const PRACTICE_KEY = 'arapov-practice-v1';
+const labels = {
+ ru:{title:'Практикум по трейдингу',intro:'Проверяйте знания и применяйте теорию на исторических графиках, иллюстрациях и учебных ситуациях.',library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор автора',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Иллюстрация из материала библиотеки',zoom:'Увеличить',video:'Видео автора (русский язык)',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация, не торговая рекомендация.',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
+ uk:{title:'Практикум з трейдингу',intro:'Перевіряйте знання й застосовуйте теорію на історичних графіках, ілюстраціях та навчальних ситуаціях.',library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір автора',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Ілюстрація з матеріалу бібліотеки',zoom:'Збільшити',video:'Відео автора (російською)',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація, не торгова рекомендація.',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
+ en:{title:'Trading Practice Workshop',intro:'Test your understanding and apply theory to historical charts, illustrations and learning scenarios.',library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Author’s historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Illustration from the library',zoom:'Enlarge',video:'Author’s video (Russian)',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Educational scenario, not a trading recommendation.',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
+} as const;
+export interface PracticeState { choices: Record<string, number>; known: string[]; }
+const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
+const validSelf = new Set(selfChecks.map(t=>t.id));
+export function parsePracticeState(raw: string|null): PracticeState {
+ try {const o=raw?JSON.parse(raw):{}; const choices:Record<string,number>={};
+  for (const [id,value] of Object.entries(o?.choices??{})) if (validPractice.has(id)&&Number.isInteger(value)&&typeof value==='number'&&value>=0&&value<validPractice.get(id)!.options.length) choices[id]=value;
+  return {choices,known:Array.isArray(o?.known)?[...new Set<string>(o.known.filter((x:unknown):x is string=>typeof x==='string'&&validSelf.has(x)))]:[]};
+ } catch{return {choices:{},known:[]};}
+}
+@Component({selector:'app-practice-page',standalone:true,imports:[CommonModule, RouterLink],templateUrl:'./practice-page.component.html',styleUrl:'./practice-page.component.scss'})
+export class PracticePageComponent implements OnDestroy {
+ readonly lang: LearningLanguage;
+ readonly routes = learningRoutes;
+ readonly chapterTitles = courseChapterTitles;
+ readonly visual = practiceVisuals;
+ readonly selectedRoute = signal('beginner');
+ readonly mode = signal<'practice'|'self'>('practice');
+ readonly currentIndex = signal(0);
+ readonly ready = signal(false);
+ readonly persistent = signal(true);
+ readonly state = signal<PracticeState>(parsePracticeState(null));
+ readonly draft = signal<Record<string,number>>({});
+ readonly totalPractice = practiceTasks.length;
+ readonly totalSelf = selfChecks.length;
+ readonly solved = computed(()=>practiceTasks.filter(t=>this.state().choices[t.id]===t.correct).length);
+ readonly known = computed(()=>this.state().known.length);
+ readonly tasks = Object.fromEntries(learningRoutes.map(r=>[r.id,practiceTasks.filter(t=>t.route===r.id)]));
+ readonly questions = Object.fromEntries(learningRoutes.map(r=>{
+   const chapters = new Set(routeTokens(r).filter(x=>x.startsWith('#')).map(x=>x.slice(1)));
+   if(r.id==='beginner') chapters.add('roadmap');
+   return [r.id,selfChecks.filter(t=>chapters.has(t.chapter))];
+ }));
+ private hashListener?:()=>void;
+ private storageListener?:(event:StorageEvent)=>void;
+ constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
+   this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
+   afterNextRender(()=>{
+     const view=this.document.defaultView;if(!view)return;
+     this.learning.init();
+     this.load();
+     this.hashListener=()=>this.zone.run(()=>this.syncHash());
+     this.storageListener=event=>{if(event.key===PRACTICE_KEY||event.key===null)this.zone.run(()=>this.load());};
+     view.addEventListener('hashchange',this.hashListener);
+     view.addEventListener('storage',this.storageListener);
+     this.syncHash();
+     this.ready.set(true);
+   });
+ }
+ get t(){return labels[this.lang];}
+ get active(){return this.routes.find(r=>r.id===this.selectedRoute())??this.routes[0];}
+ practiceDone(id:string){return this.tasks[id].filter(t=>this.state().choices[t.id]===t.correct).length;}
+ selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
+ private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
+ private save(choices:Record<string,number>,known:string[]){this.state.set({choices,known});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify(this.state()));this.persistent.set(true);}catch{this.persistent.set(false);}}
+ private syncHash(){const id=this.document.defaultView?.location.hash.replace(/^#practice-route-/,'');const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];this.select(route.id,false);}
+ select(id:string,changeHash=true){if(!this.routes.some(r=>r.id===id))return;this.selectedRoute.set(id);this.mode.set('practice');this.currentIndex.set(this.firstIncomplete(id,'practice'));const view=this.document.defaultView;if(changeHash&&view)view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-route-'+id);}
+ chooseRoute(route:LearningRoute,event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;event.preventDefault();this.select(route.id);const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.getElementById('practice-route-'+route.id);if(el&&el.getBoundingClientRect().top>view.innerHeight*.8)el.scrollIntoView({behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});});}
+ firstIncomplete(id:string,kind:'practice'|'self'){const list=kind==='practice'?this.tasks[id]:this.questions[id];const index=list.findIndex(t=>kind==='practice'?this.state().choices[t.id]!==validPractice.get(t.id)?.correct:!this.state().known.includes(t.id));return Math.max(0,index);}
+ switchMode(kind:'practice'|'self'){this.mode.set(kind);this.currentIndex.set(this.firstIncomplete(this.selectedRoute(),kind));}
+ isVisible(id:string,kind:'practice'|'self',index:number){return !this.ready()||(this.selectedRoute()===id&&this.mode()===kind&&this.currentIndex()===index);}
+ listLength(id:string,kind:'practice'|'self'){return kind==='practice'?this.tasks[id].length:this.questions[id].length;}
+ step(change:number){this.currentIndex.update(i=>Math.max(0,Math.min(this.listLength(this.selectedRoute(),this.mode())-1,i+change)));const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.querySelector<HTMLElement>('.practice-exercise:not([hidden])');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
+ answer(task:PracticeTask){return this.state().choices[task.id];}
+ selected(task:PracticeTask){return this.answer(task)??this.draft()[task.id];}
+ chooseOption(task:PracticeTask,i:number){if(this.answer(task)===undefined)this.draft.update(d=>({...d,[task.id]:i}));}
+ check(task:PracticeTask){const i=this.draft()[task.id];if(i===undefined||this.answer(task)!==undefined)return;this.save({...this.state().choices,[task.id]:i},this.state().known);}
+ retry(task:PracticeTask){const choices={...this.state().choices};delete choices[task.id];this.draft.update(d=>{const next={...d};delete next[task.id];return next});this.save(choices,this.state().known);}
+ markSelf(task:SelfCheck,known:boolean){const next=new Set(this.state().known);if(known)next.add(task.id);else next.delete(task.id);this.save(this.state().choices,[...next]);}
+ theoryHref(task:PracticeTask){return '/'+this.lang+'/freestudying/'+task.source;}
+ returnHref(id:string){return '/'+this.lang+'/freestudying/library-knowledge-map#learning-route-'+id;}
+ routeHref(id:string){return '/'+this.lang+'/freestudying/'+PRACTICE_SLUG+'#practice-route-'+id;}
+ archiveHref(id:string){return '/'+this.lang+'/freestudying/arapov-tradingview-ideas-6-years#idea-'+id;}
+ chapterTitle(id:string){return id==='roadmap'?({ru:'Дорожная карта курса',uk:'Дорожня карта курсу',en:'Course roadmap'}[this.lang]):this.chapterTitles[id][this.lang];}
+ timestamp(sec:number){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+ videoTimestamp(url:string){const seconds=Number(new URL(url).searchParams.get('t')?.replace(/s$/,''));return this.timestamp(seconds);}
+ ngOnDestroy(){const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}
+}

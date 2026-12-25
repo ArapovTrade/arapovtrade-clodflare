@@ -81,6 +81,8 @@ export class ArticlesService {
         src = '/assets/img/content/imbalanceandfvg-ru.png';
       }
 
+      // Reuse the existing optimised historic BTC chart for the workshop card.
+      if (article.linkUkr === 'trading-practice') return [article.linkUkr, { src: '/assets/tv/t/images/qqV32C32.webp', thumbnail: '/assets/tv/s/images/qqV32C32.webp 520w', srcset: '/assets/tv/s/images/qqV32C32.webp 520w, /assets/tv/t/images/qqV32C32.webp 896w' }];
       const filename = src.slice('/assets/img/content/'.length);
       const thumbnail = `/assets/img/covers/544/${filename}.webp 544w`;
       // A card may have its own photo while search and the article keep the original.
@@ -1955,6 +1957,17 @@ export class ArticlesService {
       groupsUkr: ['Приклади угод'],
       groupsEng: ['Trade Examples'],
       id: 103,
+    },
+    {
+      linkUkr: 'trading-practice',
+      titleRus: 'Практикум по трейдингу', titleUkr: 'Практикум з трейдингу', titleEn: 'Trading Practice Workshop',
+      descrRus: 'Практические задания по десяти учебным маршрутам: исторические графики Игоря Арапова, учебные ситуации, самопроверка и пояснения к ответам.',
+      descrUkr: 'Практичні завдання за десятьма навчальними маршрутами: історичні графіки Ігоря Арапова, навчальні ситуації, самоперевірка й пояснення до відповідей.',
+      descrEn: 'Practical exercises across ten learning routes: Igor Arapov’s historical charts, learning scenarios, self-check questions and explanations.',
+      realTitleRus: 'Практикум по трейдингу — ArapovTrade', realTitleUkr: 'Практикум з трейдингу — ArapovTrade', realTitleEn: 'Trading Practice Workshop — ArapovTrade',
+      imgUkr: '/assets/tv/images/qqV32C32.webp',
+      groupsRus: ['Примеры сделок'], groupsUkr: ['Приклади угод'], groupsEng: ['Trade Examples'],
+      id: 104,
     },
 
  

@@ -1052,6 +1052,11 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'trading-practice',
+        data: { practiceLang: 'ru' },
+        loadComponent: () => import('../../../practice/practice-page.component').then(m => m.PracticePageComponent),
+      },
+      {
         path: 'library-knowledge-map', //71
         loadChildren: () =>
           import('../ru-blog/seventy-one-ru-blog/seventy-one-ru-blog.module').then(

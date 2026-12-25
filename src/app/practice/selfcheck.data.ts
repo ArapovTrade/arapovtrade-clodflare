@@ -1,0 +1,901 @@
+import { LocalizedText } from '../learning/learning-routes.data';
+export interface SelfCheck { id: string; chapter: string; question: LocalizedText; answer: LocalizedText; }
+// Generated from the existing course chapters and roadmap. Regenerate with tools/build-practice-selfcheck.mjs.
+export const selfChecks: readonly SelfCheck[] = [
+  {
+    "id": "self-roadmap-1",
+    "chapter": "roadmap",
+    "question": {
+      "ru": "Какие основные этапы проходит ученик от знакомства с рынком до демо-практики?",
+      "uk": "Які основні етапи проходить учень від знайомства з ринком до демо-практики?",
+      "en": "Which stages take you from the market basics to demo practice?"
+    },
+    "answer": {
+      "ru": "Знакомство с рынком, технический анализ, объёмный анализ и метод Вайкоффа, психология и риск, торговая система, подготовка к практике и практика на демосчёте.",
+      "uk": "Знайомство з ринком, технічний аналіз, об’ємний аналіз і метод Вайкоффа, психологія та ризик, торгова система, підготовка до практики й практика на деморахунку.",
+      "en": "Understanding the market, technical analysis, volume analysis and the Wyckoff method, psychology and risk, the trading system, preparation for practice and demo practice."
+    }
+  },
+  {
+    "id": "self-roadmap-2",
+    "chapter": "roadmap",
+    "question": {
+      "ru": "Что нужно сделать на этапе демо-практики?",
+      "uk": "Що потрібно зробити на етапі демо-практики?",
+      "en": "What should you do during demo practice?"
+    },
+    "answer": {
+      "ru": "Применять одинаковые правила, записать 100 сделок и разобрать результат. Решение о реальном счёте принимают отдельно.",
+      "uk": "Застосовувати однакові правила, записати 100 угод і розібрати результат. Рішення про реальний рахунок приймають окремо.",
+      "en": "Use consistent rules, record 100 trades and review the results. Decide separately whether to trade live."
+    }
+  },
+  {
+    "id": "self-start-1",
+    "chapter": "start",
+    "question": {
+      "ru": "В каком порядке начинать изучение курса?",
+      "uk": "У якому порядку починати вивчення курсу?",
+      "en": "In what order should you begin studying the course?"
+    },
+    "answer": {
+      "ru": "Читать главы по порядку, подключить виртуальный счёт и после каждой главы проверять изученное понятие на графике.",
+      "uk": "Читати розділи послідовно, підключити віртуальний рахунок і після кожного розділу перевіряти вивчене поняття на графіку.",
+      "en": "Read the chapters in order, set up a virtual account and look for each concept on a chart."
+    }
+  },
+  {
+    "id": "self-start-2",
+    "chapter": "start",
+    "question": {
+      "ru": "Зачем сделать 100 сделок на демосчёте и записать их в журнал?",
+      "uk": "Навіщо зробити 100 угод на деморахунку й записати їх у журнал?",
+      "en": "Why make 100 demo trades and record them in a journal?"
+    },
+    "answer": {
+      "ru": "Чтобы получить начальную учебную выборку для оценки результата, расходов и соблюдения одинаковых правил.",
+      "uk": "Щоб отримати початкову навчальну вибірку для оцінки результату, витрат і дотримання однакових правил.",
+      "en": "To build an initial sample for reviewing results, costs and how consistently you followed the rules."
+    }
+  },
+  {
+    "id": "self-terminal-1",
+    "chapter": "terminal",
+    "question": {
+      "ru": "Какие четыре цены показывает обычный бар или японская свеча?",
+      "uk": "Які чотири ціни показує звичайний бар або японська свічка?",
+      "en": "Which four prices does a standard bar or Japanese candlestick show?"
+    },
+    "answer": {
+      "ru": "Открытие, максимум, минимум и закрытие одного периода.",
+      "uk": "Відкриття, максимум, мінімум і закриття одного періоду.",
+      "en": "The open, high, low and close of one period."
+    }
+  },
+  {
+    "id": "self-terminal-2",
+    "chapter": "terminal",
+    "question": {
+      "ru": "Как по открытию и закрытию отличить бар роста от бара снижения?",
+      "uk": "Як за відкриттям і закриттям відрізнити бар зростання від бара зниження?",
+      "en": "How do the open and close distinguish an up bar from a down bar?"
+    },
+    "answer": {
+      "ru": "У бара роста закрытие выше открытия. У бара снижения закрытие ниже открытия.",
+      "uk": "У бара зростання закриття вище за відкриття. У бара зниження закриття нижче за відкриття.",
+      "en": "An up bar closes above its open. A down bar closes below its open."
+    }
+  },
+  {
+    "id": "self-demoschet-1",
+    "chapter": "demoschet",
+    "question": {
+      "ru": "Какие средства используют на демосчёте и для чего он нужен?",
+      "uk": "Які кошти використовують на деморахунку й для чого він потрібен?",
+      "en": "What money does a demo account use, and what can you practice with it?"
+    },
+    "answer": {
+      "ru": "На демосчёте используют виртуальные средства. Он нужен для тренировки заявок и правил на доступных котировках без финансовой потери.",
+      "uk": "На деморахунку використовують віртуальні кошти. Він потрібен для відпрацювання подання заявок і застосування правил на доступних котируваннях без ризику втратити реальні кошти.",
+      "en": "Virtual funds. You can practice placing orders and following your rules using the available price feed without risking real money."
+    }
+  },
+  {
+    "id": "self-demoschet-2",
+    "chapter": "demoschet",
+    "question": {
+      "ru": "Как подключить виртуальную торговлю в TradingView?",
+      "uk": "Як підключити віртуальну торгівлю у TradingView?",
+      "en": "How do you connect virtual trading in TradingView?"
+    },
+    "answer": {
+      "ru": "Зарегистрировать бесплатный аккаунт, открыть график, затем открыть панель торговли и подключить Paper Trading.",
+      "uk": "Зареєструвати безкоштовний акаунт, відкрити графік, потім відкрити панель торгівлі й підключити Paper Trading.",
+      "en": "Register a free account, open a chart, then open the trading panel and connect Paper Trading."
+    }
+  },
+  {
+    "id": "self-spredLotLongShort-1",
+    "chapter": "spredLotLongShort",
+    "question": {
+      "ru": "Какой спред между ценами покупки 1,0850 и продажи 1,0848 в примере?",
+      "uk": "Який спред між цінами купівлі 1,0850 і продажу 1,0848 у прикладі?",
+      "en": "What is the spread if you can buy at 1.0850 and sell at 1.0848?"
+    },
+    "answer": {
+      "ru": "Разница составляет 0,0002, или 2 пипса при стандартном для этой пары пипсе 0,0001.",
+      "uk": "Різниця становить 0,0002, або 2 піпси, якщо стандартний піпс для цієї пари дорівнює 0,0001.",
+      "en": "The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair."
+    }
+  },
+  {
+    "id": "self-spredLotLongShort-2",
+    "chapter": "spredLotLongShort",
+    "question": {
+      "ru": "На какое направление движения цены рассчитаны лонг и шорт?",
+      "uk": "На який напрямок руху ціни розраховані лонг і шорт?",
+      "en": "Which price direction do long and short positions aim to benefit from?"
+    },
+    "answer": {
+      "ru": "Лонг рассчитан на рост цены, шорт - на снижение.",
+      "uk": "Лонг розрахований на зростання ціни, шорт - на зниження.",
+      "en": "A long position aims to benefit from a rise; a short position from a decline."
+    }
+  },
+  {
+    "id": "self-ordertypes-1",
+    "chapter": "ordertypes",
+    "question": {
+      "ru": "Чем рыночный ордер отличается от лимитного?",
+      "uk": "Чим ринковий ордер відрізняється від лімітного?",
+      "en": "How does a market order differ from a limit order?"
+    },
+    "answer": {
+      "ru": "Рыночный ордер предназначен для исполнения по доступным встречным ценам. Лимитный задаёт максимальную цену покупки или минимальную цену продажи.",
+      "uk": "Ринковий ордер призначений для виконання за доступними зустрічними цінами. Лімітний задає максимальну ціну купівлі або мінімальну ціну продажу.",
+      "en": "A market order is intended to execute against available orders on the other side of the market. A limit order sets a maximum purchase price or minimum selling price."
+    }
+  },
+  {
+    "id": "self-ordertypes-2",
+    "chapter": "ordertypes",
+    "question": {
+      "ru": "Что происходит со стоп-лимитным ордером после достижения условия активации?",
+      "uk": "Що відбувається зі стоп-лімітним ордером після досягнення умови активації?",
+      "en": "What happens to a stop-limit order once its activation condition is met?"
+    },
+    "answer": {
+      "ru": "После активации создаётся лимитная заявка на покупку или продажу.",
+      "uk": "Після активації створюється лімітна заявка на купівлю або продаж.",
+      "en": "It creates a limit order to buy or sell."
+    }
+  },
+  {
+    "id": "self-levarage-1",
+    "chapter": "levarage",
+    "question": {
+      "ru": "Что позволяет сделать кредитное плечо?",
+      "uk": "Що дозволяє зробити кредитне плече?",
+      "en": "What does leverage allow you to do?"
+    },
+    "answer": {
+      "ru": "Открыть позицию с номинальной стоимостью больше внесённого залога.",
+      "uk": "Відкрити позицію з номінальною вартістю, більшою за внесену заставу.",
+      "en": "Open a position whose total value exceeds the collateral deposited."
+    }
+  },
+  {
+    "id": "self-levarage-2",
+    "chapter": "levarage",
+    "question": {
+      "ru": "Какой результат до расходов соответствует движению цены на 1% у позиции на 10 000 долларов?",
+      "uk": "Який результат до витрат відповідає руху ціни на 1% у позиції на 10 000 доларів?",
+      "en": "What profit or loss before costs corresponds to a 1% price movement on a $10,000 position?"
+    },
+    "answer": {
+      "ru": "Примерно 100 долларов результата: положительного при движении в пользу позиции или отрицательного при движении против неё.",
+      "uk": "Приблизно 100 доларів результату: додатного за руху на користь позиції або від’ємного за руху проти неї.",
+      "en": "About $100: a profit if price moves in your favor, or a loss if it moves against you."
+    }
+  },
+  {
+    "id": "self-ta-1",
+    "chapter": "ta",
+    "question": {
+      "ru": "Что изучает технический анализ?",
+      "uk": "Що вивчає технічний аналіз?",
+      "en": "What does technical analysis study?"
+    },
+    "answer": {
+      "ru": "Движение цены и повторяющиеся структуры графика.",
+      "uk": "Рух ціни та повторювані структури графіка.",
+      "en": "Price movement and recurring chart structures."
+    }
+  },
+  {
+    "id": "self-ta-2",
+    "chapter": "ta",
+    "question": {
+      "ru": "Что задаёт таймфрейм?",
+      "uk": "Що задає таймфрейм?",
+      "en": "What does a timeframe specify?"
+    },
+    "answer": {
+      "ru": "Таймфрейм задаёт период одного бара.",
+      "uk": "Таймфрейм задає період одного бара.",
+      "en": "The period of one bar."
+    }
+  },
+  {
+    "id": "self-phases-1",
+    "chapter": "phases",
+    "question": {
+      "ru": "Чем тренд отличается от флета?",
+      "uk": "Чим тренд відрізняється від флета?",
+      "en": "How does a trend differ from a trading range?"
+    },
+    "answer": {
+      "ru": "В тренде на выбранном таймфрейме максимумы и минимумы последовательно повышаются или понижаются. Во флете цена движется между поддержкой и сопротивлением без такого смещения.",
+      "uk": "Тренд - спрямований рух із послідовністю максимумів і мінімумів. Під час флету ціна рухається вбік усередині вибраного діапазону.",
+      "en": "A trend is directional movement with a sequence of highs and lows. A trading range is sideways movement within selected boundaries."
+    }
+  },
+  {
+    "id": "self-phases-2",
+    "chapter": "phases",
+    "question": {
+      "ru": "Как по максимумам и минимумам различить бычий и медвежий тренд?",
+      "uk": "Як за максимумами та мінімумами розрізнити бичачий і ведмежий тренд?",
+      "en": "How do highs and lows distinguish bullish and bearish trends?"
+    },
+    "answer": {
+      "ru": "В бычьем тренде максимумы и минимумы повышаются. В медвежьем они понижаются.",
+      "uk": "У бичачому тренді максимуми та мінімуми підвищуються. У ведмежому вони знижуються.",
+      "en": "In a bullish trend, highs and lows rise. In a bearish trend, they fall."
+    }
+  },
+  {
+    "id": "self-pcl-1",
+    "chapter": "pcl",
+    "question": {
+      "ru": "Что в этом подходе называют уровнем смены приоритета, или УСП?",
+      "uk": "Що в цьому підході називають рівнем зміни пріоритету, або РЗП?",
+      "en": "What is a priority change level, or PCL, in this approach?"
+    },
+    "answer": {
+      "ru": "Динамическую зону, откуда начинается импульсное движение, приводящее к обновлению ценовых экстремумов.",
+      "uk": "Динамічну зону, звідки починається імпульсний рух, що призводить до оновлення цінових екстремумів.",
+      "en": "A dynamic zone from which an impulse begins and goes on to make new price extremes."
+    }
+  },
+  {
+    "id": "self-pcl-2",
+    "chapter": "pcl",
+    "question": {
+      "ru": "По каким признакам после пробоя УСП проверяют новый восходящий тренд?",
+      "uk": "За якими ознаками після пробою РЗП перевіряють новий висхідний тренд?",
+      "en": "After a PCL breakout, what signs are used to check a new uptrend?"
+    },
+    "answer": {
+      "ru": "По удержанию области и повышению максимумов и минимумов.",
+      "uk": "За утриманням ціни вище пробитої області та підвищенням максимумів і мінімумів.",
+      "en": "Whether the area holds and highs and lows rise."
+    }
+  },
+  {
+    "id": "self-reversals-1",
+    "chapter": "reversals",
+    "question": {
+      "ru": "Как после пробоя может измениться роль прежнего сопротивления?",
+      "uk": "Як після пробою може змінитися роль попереднього опору?",
+      "en": "How can former resistance change its role after a breakout?"
+    },
+    "answer": {
+      "ru": "Прежнее сопротивление может стать областью поддержки. Проверяют удержание этой области и продолжение движения.",
+      "uk": "Попередній опір може стати областю підтримки. Перевіряють утримання цієї області та продовження руху.",
+      "en": "It can become support. Check whether the area holds and movement continues."
+    }
+  },
+  {
+    "id": "self-reversals-2",
+    "chapter": "reversals",
+    "question": {
+      "ru": "Какую последовательность проверяют для появления новой бычьей структуры?",
+      "uk": "Яку послідовність перевіряють для появи нової бичачої структури?",
+      "en": "Which sequence is checked for a new bullish structure?"
+    },
+    "answer": {
+      "ru": "Цена пробивает УСП вверх. На откате уровень удерживается как поддержка, и формируется более высокий минимум. Затем проверяем, обновила ли цена предыдущий максимум.",
+      "uk": "Проходження позначеного РЗП, його утримання та підвищення мінімумів. Потім перевіряємо, чи оновила ціна попередній максимум.",
+      "en": "Price breaks above the marked PCL, the level holds on a retest, and a higher low forms. We then check whether price rises above the previous high."
+    }
+  },
+  {
+    "id": "self-strength-1",
+    "chapter": "strength",
+    "question": {
+      "ru": "Что сравнивают, чтобы оценить силу тренда?",
+      "uk": "Що порівнюють, щоб оцінити силу тренду?",
+      "en": "What do you compare to assess trend strength?"
+    },
+    "answer": {
+      "ru": "Размах и скорость импульса сравнивают с откатом на том же масштабе.",
+      "uk": "Розмах і швидкість імпульсу порівнюють із відкатом на тому самому масштабі.",
+      "en": "The distance and speed of the impulse compared with those of its pullback on the same timeframe."
+    }
+  },
+  {
+    "id": "self-strength-2",
+    "chapter": "strength",
+    "question": {
+      "ru": "Какое соотношение импульсов и откатов указывает на возможное ослабление тренда?",
+      "uk": "Яке співвідношення імпульсів і відкатів указує на можливе ослаблення тренду?",
+      "en": "What relationship between impulses and pullbacks suggests a weakening trend?"
+    },
+    "answer": {
+      "ru": "Импульсы в сторону тренда становятся короче, а откаты - глубже.",
+      "uk": "Імпульси зменшуються, а відкати розширюються. Це привід перевірити ослаблення структури, а не самостійна підстава для ордера.",
+      "en": "Impulses shrink while pullbacks expand. This is a reason to check for weakening structure, not a standalone entry signal."
+    }
+  },
+  {
+    "id": "self-volume-1",
+    "chapter": "volume",
+    "question": {
+      "ru": "Что сопоставляет объёмный анализ?",
+      "uk": "Що зіставляє об’ємний аналіз?",
+      "en": "What does volume analysis compare?"
+    },
+    "answer": {
+      "ru": "Количество проторгованных единиц инструмента и движение цены. Для биржевого фьючерса объём показывает число контрактов в исполненных сделках.",
+      "uk": "Кількість проторгованих одиниць інструмента та рух ціни. Для біржового ф’ючерсу обсяг показує число контрактів у виконаних угодах.",
+      "en": "The number of units traded and the movement in price. For an exchange-traded future, volume shows the number of contracts in executed trades."
+    }
+  },
+  {
+    "id": "self-volume-2",
+    "chapter": "volume",
+    "question": {
+      "ru": "Чем повышенный объём отличается от пониженного?",
+      "uk": "Чим підвищений обсяг відрізняється від зниженого?",
+      "en": "How does higher volume differ from lower volume?"
+    },
+    "answer": {
+      "ru": "На биржевом графике фьючерса сравнивают число проторгованных контрактов, на графике тикового объёма - число обновлений котировки. При повышенном объёме за тот же промежуток времени их больше, при пониженном - меньше.",
+      "uk": "Порівнюють дані за зіставні періоди в однакових одиницях. Для біржового ф’ючерсу рахують контракти у виконаних угодах, для тикового обсягу - оновлення котирування. Більше значення означає підвищений обсяг, менше - знижений.",
+      "en": "Compare the same measure over similar periods. On a futures chart, higher or lower trade volume means more or fewer contracts traded. For tick volume, the difference is in the number of quote updates."
+    }
+  },
+  {
+    "id": "self-working-with-levels-1",
+    "chapter": "working-with-levels",
+    "question": {
+      "ru": "Что называют ложным пробоем уровня?",
+      "uk": "Що називають хибним пробоєм рівня?",
+      "en": "What is a false breakout of a level?"
+    },
+    "answer": {
+      "ru": "Выход цены за отмеченный уровень с возвращением обратно.",
+      "uk": "Вихід ціни за позначений рівень із поверненням назад.",
+      "en": "Price moves beyond a marked level and then returns."
+    }
+  },
+  {
+    "id": "self-working-with-levels-2",
+    "chapter": "working-with-levels",
+    "question": {
+      "ru": "Как менялось движение возле уровня в разобранном примере?",
+      "uk": "Як змінювався рух біля рівня в розібраному прикладі?",
+      "en": "How did movement near the level change in the example?"
+    },
+    "answer": {
+      "ru": "Цена вышла выше сопротивления и вернулась под него. Диапазон следующих баров роста сократился. Затем широкий бар снижения на высоком объёме прошёл ниже ближайших уровней поддержки.",
+      "uk": "Спочатку з’явився широкий висхідний бар, потім висхідні бари з меншим діапазоном. Після цього широкий бар зниження пройшов нижче локальних підтримок.",
+      "en": "A wide up bar broke above the blue zone. Price fell back below it, and the narrower up bars that followed failed to hold above the zone. A wide down bar then broke below nearby support."
+    }
+  },
+  {
+    "id": "self-wyckoff-1",
+    "chapter": "wyckoff",
+    "question": {
+      "ru": "Что анализируют методом Вайкоффа?",
+      "uk": "Що аналізують методом Вайкоффа?",
+      "en": "What does the Wyckoff method analyze?"
+    },
+    "answer": {
+      "ru": "Сопоставляют цену и объём для анализа накопления, распределения и направленного движения.",
+      "uk": "Зіставляють ціну та обсяг для аналізу накопичення, розподілу й спрямованого руху.",
+      "en": "It compares price and volume to analyze accumulation, distribution and directional movement."
+    }
+  },
+  {
+    "id": "self-wyckoff-2",
+    "chapter": "wyckoff",
+    "question": {
+      "ru": "Что означает композитный оператор в методе Вайкоффа?",
+      "uk": "Що означає композитний оператор у методі Вайкоффа?",
+      "en": "What does the Composite Operator mean in the Wyckoff method?"
+    },
+    "answer": {
+      "ru": "Это модель действий крупного капитала, а не доказательство управления всем рынком одной стороной.",
+      "uk": "Це модель дій великого капіталу, а не доказ керування всім ринком однією стороною.",
+      "en": "It is a model of the activity of large market participants, not proof that one side controls the entire market."
+    }
+  },
+  {
+    "id": "self-effort-1",
+    "chapter": "effort",
+    "question": {
+      "ru": "Что означает усилие и по чему оценивают результат движения?",
+      "uk": "Що називають зусиллям і як оцінюють результат руху?",
+      "en": "What does “effort” mean, and how do you assess the result?"
+    },
+    "answer": {
+      "ru": "Усилие описывает торговую активность через объём. Результат проверяют по размаху, закрытию и последующему движению цены.",
+      "uk": "Зусилля описує торговельну активність через обсяг. Результат перевіряють за розмахом, закриттям і подальшим рухом ціни.",
+      "en": "Volume represents the trading activity, or effort. Assess the result using the price range, close and the movement that follows."
+    }
+  },
+  {
+    "id": "self-effort-2",
+    "chapter": "effort",
+    "question": {
+      "ru": "Как сопоставляют большой объём с продвижением цены?",
+      "uk": "Як зіставляють великий обсяг із просуванням ціни?",
+      "en": "How do you assess price movement alongside high volume?"
+    },
+    "answer": {
+      "ru": "Смотрят, как далеко продвинулась цена, где закрылся бар и продолжилось ли движение. На схеме слева при высоком объёме цена осталась в диапазоне, справа - росла вместе с объёмом.",
+      "uk": "Якщо за великого обсягу ціна майже не просувається, припускають, що рух стримують зустрічні заявки. Коли діапазони барів розширюються, перевіряють, куди зміщуються ціни закриття й чи триває рух у цьому напрямку.",
+      "en": "High volume with little price movement may indicate that opposing orders are absorbing the activity. If the range expands as volume rises, check where the bar closes and whether the next bars extend the move."
+    }
+  },
+  {
+    "id": "self-entry-1",
+    "chapter": "entry",
+    "question": {
+      "ru": "Какую последовательность проверяют перед входом в системе курса?",
+      "uk": "Яку послідовність перевіряють перед входом у системі курсу?",
+      "en": "What sequence is checked before entry in the course’s system?"
+    },
+    "answer": {
+      "ru": "После импульса ждут откат и проверяют продолжение в направлении новой структуры.",
+      "uk": "Після імпульсу чекають на відкат і перевіряють продовження в напрямку нової структури.",
+      "en": "After an impulse, wait for a pullback and check for continuation in the direction of the new structure."
+    }
+  },
+  {
+    "id": "self-entry-2",
+    "chapter": "entry",
+    "question": {
+      "ru": "Что поддерживает сценарий продажи после отката к пробитой области?",
+      "uk": "Що підтримує сценарій продажу після відкату до пробитої області?",
+      "en": "What supports a short setup after a pullback to a broken level?"
+    },
+    "answer": {
+      "ru": "Удержание цены ниже пробитой области и новый импульс вниз. Возврат выше области заставляет пересмотреть сценарий.",
+      "uk": "Утримання ціни нижче пробитої області та новий імпульс униз. Повернення вище області змушує переглянути сценарій.",
+      "en": "Price stays below the level and begins a new downward impulse. A return above the level calls for reassessment."
+    }
+  },
+  {
+    "id": "self-psychology-1",
+    "chapter": "psychology",
+    "question": {
+      "ru": "Какие эмоциональные действия могут увеличить потерю против плана?",
+      "uk": "Які емоційні дії можуть збільшити втрати порівняно з планом?",
+      "en": "Which emotional actions can increase a loss beyond the plan?"
+    },
+    "answer": {
+      "ru": "Увеличение объёма позиции или отмена защиты.",
+      "uk": "Збільшення обсягу позиції або скасування захисту.",
+      "en": "Increasing position size or canceling a protective stop."
+    }
+  },
+  {
+    "id": "self-psychology-2",
+    "chapter": "psychology",
+    "question": {
+      "ru": "Каким двум критериям должны соответствовать депозит и риск на сделку?",
+      "uk": "Яким двом критеріям мають відповідати депозит і ризик на угоду?",
+      "en": "Which two criteria should account funding and risk per trade meet?"
+    },
+    "answer": {
+      "ru": "Быть комфортными на текущем этапе развития и не угрожать финансовой безопасности.",
+      "uk": "Бути комфортними на поточному етапі розвитку й не загрожувати фінансовій безпеці.",
+      "en": "They should feel comfortable at your current stage and not threaten your financial security."
+    }
+  },
+  {
+    "id": "self-size-1",
+    "chapter": "size",
+    "question": {
+      "ru": "Как рассчитывают объём позиции с учётом риска?",
+      "uk": "Як розраховують обсяг позиції з урахуванням ризику?",
+      "en": "How do you calculate position size for a chosen risk?"
+    },
+    "answer": {
+      "ru": "Объём позиции = допустимая денежная потеря / (расстояние до стопа × стоимость пункта для одного контракта). В примере 350 / 1 500 ≈ 0,233 контракта.",
+      "uk": "Обсяг позиції = допустима грошова втрата / (відстань до стопа × вартість пункту для одного контракту). У прикладі 350 / 1 500 ≈ 0,233 контракту.",
+      "en": "Position size = acceptable monetary loss / (stop distance × point value for one contract). In the example, 350 / 1,500 ≈ 0.233 contracts."
+    }
+  },
+  {
+    "id": "self-size-2",
+    "chapter": "size",
+    "question": {
+      "ru": "Какой размер допустим в примере, если можно торговать только целыми контрактами?",
+      "uk": "Який розмір допустимий у прикладі, якщо можна торгувати лише цілими контрактами?",
+      "en": "What size is permitted in this example if only whole contracts can be traded?"
+    },
+    "answer": {
+      "ru": "Округление вниз даёт 0 контрактов, поэтому сделку не открывают. Риск одного контракта составляет 1 500 долларов и превышает лимит 350 долларов.",
+      "uk": "Округлення вниз дає 0 контрактів, тому угоду не відкривають. Ризик одного контракту становить 1 500 доларів і перевищує ліміт 350 доларів.",
+      "en": "Rounding down gives 0 contracts, so the trade is not opened. One contract risks $1,500, exceeding the $350 limit."
+    }
+  },
+  {
+    "id": "self-fear-1",
+    "chapter": "fear",
+    "question": {
+      "ru": "Какие действия в разделе связывают со страхом и жадностью?",
+      "uk": "Які дії в розділі пов’язують зі страхом і жадібністю?",
+      "en": "Which actions does this chapter associate with fear and greed?"
+    },
+    "answer": {
+      "ru": "Страх упустить движение может привести к входу без запланированного отката, страх признать убыток - к отмене стопа. Из жадности трейдер может увеличить объём сверх плана.",
+      "uk": "Вхід слідом за швидким рухом і небажання закрити збиткову позицію.",
+      "en": "Chasing a fast move and refusing to close a losing trade."
+    }
+  },
+  {
+    "id": "self-fear-2",
+    "chapter": "fear",
+    "question": {
+      "ru": "Какую практическую задачу ставит раздел о страхе и жадности?",
+      "uk": "Яке практичне завдання ставить розділ про страх і жадібність?",
+      "en": "What practical task does the chapter on fear and greed set?"
+    },
+    "answer": {
+      "ru": "Соблюдать заранее рассчитанный риск и после сделки сравнить фактический вход, объём и стоп с планом.",
+      "uk": "Дотримуватися заздалегідь розрахованого ризику й перевіряти за журналом, чи відповідали вхід і вихід правилам.",
+      "en": "Stick to the risk limit you set before entry. Use each practice trade to test a specific rule."
+    }
+  },
+  {
+    "id": "self-cognitivebiases-1",
+    "chapter": "cognitivebiases",
+    "question": {
+      "ru": "Как проявляется эффект диспозиции?",
+      "uk": "Як виявляється ефект диспозиції?",
+      "en": "How does the disposition effect appear?"
+    },
+    "answer": {
+      "ru": "Трейдер быстро закрывает прибыль ради ощущения победы, но удерживает убыток, чтобы не признавать ошибку.",
+      "uk": "Трейдер швидко закриває прибуток заради відчуття перемоги, але утримує збиток, щоб не визнавати помилку.",
+      "en": "A trader quickly closes a winner to lock in the feeling of success but holds a loser to avoid admitting a mistake."
+    }
+  },
+  {
+    "id": "self-cognitivebiases-2",
+    "chapter": "cognitivebiases",
+    "question": {
+      "ru": "Чем предвзятость подтверждения отличается от эффекта якоря?",
+      "uk": "Чим упередження підтвердження відрізняється від ефекту якоря?",
+      "en": "How does confirmation bias differ from anchoring?"
+    },
+    "answer": {
+      "ru": "При предвзятости подтверждения ищут только аргументы за свою позицию. При эффекте якоря решение привязывают к цене входа вместо новых данных.",
+      "uk": "За упередження підтвердження шукають лише аргументи на користь своєї позиції. За ефекту якоря рішення прив’язують до ціни входу замість нових даних.",
+      "en": "With confirmation bias, you seek only evidence supporting your position. With anchoring, you tie the decision to the entry price instead of new information."
+    }
+  },
+  {
+    "id": "self-reducingbias-1",
+    "chapter": "reducingbias",
+    "question": {
+      "ru": "Как записанные правила помогают снижать влияние эмоций на решения?",
+      "uk": "Як записані правила допомагають знижувати вплив емоцій на рішення?",
+      "en": "How do written rules help reduce emotional influence on decisions?"
+    },
+    "answer": {
+      "ru": "Они уменьшают пространство для решений по настроению. Выставленный до сделки стоп помогает исполнить план.",
+      "uk": "Вони зменшують простір для рішень за настроєм. Стоп, визначений до входу й виставлений для позиції, допомагає виконати план.",
+      "en": "They leave less room for decisions driven by mood. A stop set before entry helps you follow the plan."
+    }
+  },
+  {
+    "id": "self-reducingbias-2",
+    "chapter": "reducingbias",
+    "question": {
+      "ru": "Что записывать в журнал для разбора повторяющихся нарушений?",
+      "uk": "Що записувати в журнал для розбору повторюваних порушень?",
+      "en": "What should you record in the journal to review recurring violations?"
+    },
+    "answer": {
+      "ru": "Запишите финансовый результат, основание входа и своё состояние в момент решения. Укажите плановый уровень стопа и все его изменения. Отдельно отметьте, отменяли ли вы стоп или отодвигали его дальше от входа, увеличивая риск.",
+      "uk": "Фінансовий результат, підставу входу та свій стан під час рішення. Окремо перевіряють, чи не відсували стоп у бік більшого збитку.",
+      "en": "The profit or loss, your entry rationale and your state of mind at the time. Also check for stops moved farther from entry in a way that increases the planned loss."
+    }
+  },
+  {
+    "id": "self-indicatorsInTrading-1",
+    "chapter": "indicatorsInTrading",
+    "question": {
+      "ru": "Что отображает торговый индикатор?",
+      "uk": "Що відображає торговий індикатор?",
+      "en": "What does a trading indicator display?"
+    },
+    "answer": {
+      "ru": "Расчёт по выбранным данным. Для его использования нужно понимать формулу, период и условия сигнала.",
+      "uk": "Розрахунок за вибраними даними. Для його використання потрібно розуміти формулу, період і умови сигналу.",
+      "en": "A calculation based on selected data. To use it, understand the formula, period and signal conditions."
+    }
+  },
+  {
+    "id": "self-indicatorsInTrading-2",
+    "chapter": "indicatorsInTrading",
+    "question": {
+      "ru": "Какую роль я отвожу индикаторам в своей системе?",
+      "uk": "Яку роль я відводжу індикаторам у своїй системі?",
+      "en": "What role do I give indicators in my system?"
+    },
+    "answer": {
+      "ru": "Вспомогательную. Сначала я проверяю структуру, объём и реакцию цены. Индикатор оставляю, если понимаю, какое наблюдение он добавляет.",
+      "uk": "Допоміжну: передусім перевіряю структуру, обсяг і реакцію ціни. Індикатор залишаю, якщо зрозуміло, яке спостереження він додає.",
+      "en": "Indicators play a supporting role in my system. I check structure, volume and the price reaction first, then keep an indicator when I can say what it adds to the analysis."
+    }
+  },
+  {
+    "id": "self-fundamentalAnalysis-1",
+    "chapter": "fundamentalAnalysis",
+    "question": {
+      "ru": "Что изучает фундаментальный анализ?",
+      "uk": "Що вивчає фундаментальний аналіз?",
+      "en": "What does fundamental analysis study?"
+    },
+    "answer": {
+      "ru": "Условия, которые влияют на стоимость актива. Для валют это могут быть ставки и инфляция, для компании - доходы и обязательства.",
+      "uk": "Економічні чинники та умови, від яких залежить вартість активу. Для валют це можуть бути ставки та інфляція, для компанії - доходи й зобов’язання.",
+      "en": "The economic and business factors that affect an asset’s value. These may include interest rates and inflation for currencies, and income and liabilities for a company."
+    }
+  },
+  {
+    "id": "self-fundamentalAnalysis-2",
+    "chapter": "fundamentalAnalysis",
+    "question": {
+      "ru": "Почему одинаковая новость может сопровождаться разной реакцией цены?",
+      "uk": "Чому однакова новина може супроводжуватися різною реакцією ціни?",
+      "en": "Why can the same news produce different market reactions?"
+    },
+    "answer": {
+      "ru": "Рынок реагирует не только на значение показателя, но и на его отличие от ожиданий.",
+      "uk": "Ринок реагує не лише на значення показника, а й на його відмінність від очікувань.",
+      "en": "The market reacts to both the reported figure and how it compares with expectations."
+    }
+  },
+  {
+    "id": "self-system-1",
+    "chapter": "system",
+    "question": {
+      "ru": "В каком порядке я проверяю модели покупки и продажи?",
+      "uk": "У якому порядку я перевіряю моделі купівлі та продажу?",
+      "en": "In what order do I check long and short setups?"
+    },
+    "answer": {
+      "ru": "Высокая активность и остановка движения, диапазон, пробой, тест и продолжение.",
+      "uk": "Висока активність і зупинка руху, діапазон, пробій, тест і продовження.",
+      "en": "High activity and a stall, a range, a breakout, a test and continuation."
+    }
+  },
+  {
+    "id": "self-system-2",
+    "chapter": "system",
+    "question": {
+      "ru": "Что проверяют на откате после пробоя сопротивления в примере покупки?",
+      "uk": "Що перевіряють на відкаті після пробою опору в прикладі купівлі?",
+      "en": "What do you check during the pullback after resistance breaks in the long example?"
+    },
+    "answer": {
+      "ru": "Минимум отката в точке 4 должен остаться выше минимума диапазона 2. Затем проверяют, вернулась ли цена выше УСП и возобновился ли рост в точке 5.",
+      "uk": "Перевіряють, чи мінімум відкату в точці 4 вищий за мінімум діапазону 2. Потім дивляться, чи повернулася ціна вище РЗП і чи відновилося зростання в точці 5.",
+      "en": "The low at point 4 must stay above the low of range 2 in this setup. Then I check that price moves back above the PCL and rallies again at point 5."
+    }
+  },
+  {
+    "id": "self-howToLeave-1",
+    "chapter": "howToLeave",
+    "question": {
+      "ru": "Где я планирую стоп для покупки и для продажи?",
+      "uk": "Де я планую стоп для купівлі й продажу?",
+      "en": "Where do I place the stop for a long and a short position?"
+    },
+    "answer": {
+      "ru": "При покупке я ставлю стоп под минимумом точки 4, если он выше нижней границы диапазона 2. При продаже ставлю стоп над максимумом точки 4, если он ниже верхней границы диапазона 2.",
+      "uk": "Для купівлі мінімум відкату в точці 4 має бути вищим за мінімум діапазону 2. Стоп планую нижче мінімуму в точці 4. Для продажу максимум у точці 4 має бути нижчим за вершини діапазону 2. Стоп планую вище максимуму в точці 4. Вихід ціни за відповідний екстремум скасовує сценарій.",
+      "en": "For a long position, I place the stop below the higher low at point 4. For a short position, I place it above the lower high. A fall below that low or a rise above that high invalidates the respective setup."
+    }
+  },
+  {
+    "id": "self-howToLeave-2",
+    "chapter": "howToLeave",
+    "question": {
+      "ru": "Как я выбираю цель сделки?",
+      "uk": "Як я вибираю ціль угоди?",
+      "en": "How do I choose the target?"
+    },
+    "answer": {
+      "ru": "До входа я отмечаю ближайшую значимую противоположную зону. Если ближайшее препятствие не оставляет места для выбранного соотношения риска и прибыли, я пропускаю сделку.",
+      "uk": "До входу позначаю найближчу значущу протилежну зону. Якщо найближча перешкода не залишає місця для вибраного співвідношення ризик/прибуток, угоду пропускаю.",
+      "en": "Before entering, I mark the nearest significant opposing zone. If the nearest obstacle leaves too little room for my chosen risk/reward ratio, I skip the trade."
+    }
+  },
+  {
+    "id": "self-math-1",
+    "chapter": "math",
+    "question": {
+      "ru": "От чего зависит средний результат торговой системы?",
+      "uk": "Від чого залежить середній результат торгової системи?",
+      "en": "What determines a trading system’s average result?"
+    },
+    "answer": {
+      "ru": "От доли прибыльных сделок, размера выигрыша, размера убытка и расходов.",
+      "uk": "Від частки прибуткових угод, розміру виграшу, розміру збитку та витрат.",
+      "en": "Win rate, win size, loss size and costs."
+    }
+  },
+  {
+    "id": "self-math-2",
+    "chapter": "math",
+    "question": {
+      "ru": "Каков результат примера с четырьмя выигрышами по 15 пунктов и шестью убытками по 5 пунктов?",
+      "uk": "Який результат прикладу з чотирма виграшами по 15 пунктів і шістьма збитками по 5 пунктів?",
+      "en": "What is the result of four 15-point wins and six 5-point losses?"
+    },
+    "answer": {
+      "ru": "4 × 15 − 6 × 5 = +30 пунктов до расходов. В модели размер всех сделок одинаков, а исполнение происходит по заданным ценам.",
+      "uk": "4 × 15 − 6 × 5 = +30 пунктів до витрат. У моделі розмір усіх угод однаковий, а виконання відбувається за заданими цінами.",
+      "en": "4 × 15 − 6 × 5 = +30 points before costs. All trades use the same position size and fill at the specified prices in this example."
+    }
+  },
+  {
+    "id": "self-mistakes-1",
+    "chapter": "mistakes",
+    "question": {
+      "ru": "Какие ошибки меняют запланированный риск сделки?",
+      "uk": "Які помилки змінюють запланований ризик угоди?",
+      "en": "Which mistakes alter a trade’s planned risk?"
+    },
+    "answer": {
+      "ru": "Торговля без стопа, незапланированное увеличение убыточной позиции и увеличение объёма ради попытки отыграться.",
+      "uk": "Торгівля без стопа, незаплановане збільшення збиткової позиції та збільшення обсягу заради спроби відігратися.",
+      "en": "Trading without a stop, unplanned increases to a losing position, and increasing position size to try to win back losses."
+    }
+  },
+  {
+    "id": "self-mistakes-2",
+    "chapter": "mistakes",
+    "question": {
+      "ru": "Что в разделе называется овертрейдингом?",
+      "uk": "Що в розділі називається овертрейдингом?",
+      "en": "What does this chapter call overtrading?"
+    },
+    "answer": {
+      "ru": "Открытие лишних сделок без предусмотренных условий. Если система не даёт основания, новую позицию не открывают.",
+      "uk": "Відкриття зайвих угод без передбачених умов. Якщо система не дає підстави, нову позицію не відкривають.",
+      "en": "Opening unnecessary trades without the required conditions. If the system gives no reason, do not open another position."
+    }
+  },
+  {
+    "id": "self-chooseTheBroker-1",
+    "chapter": "chooseTheBroker",
+    "question": {
+      "ru": "Что нужно проверить при выборе брокера?",
+      "uk": "Що потрібно перевірити під час вибору брокера?",
+      "en": "What should you check when choosing a broker?"
+    },
+    "answer": {
+      "ru": "Регуляцию и лицензию, доступные инструменты, исполнение ордеров, комиссии и спреды, платформу и работу поддержки.",
+      "uk": "Регулювання та ліцензію, доступні інструменти, виконання ордерів, комісії та спреди, платформу й роботу підтримки.",
+      "en": "Regulation and licensing, available instruments, order execution, commissions and spreads, the platform and support."
+    }
+  },
+  {
+    "id": "self-chooseTheBroker-2",
+    "chapter": "chooseTheBroker",
+    "question": {
+      "ru": "Как проверить лицензию торговой компании?",
+      "uk": "Як перевірити ліцензію торгової компанії?",
+      "en": "How do you check a trading company’s license?"
+    },
+    "answer": {
+      "ru": "Найти точное юридическое лицо в реестре регулятора и проверить разрешённые услуги, юрисдикцию договора и контакты.",
+      "uk": "Знайти точну юридичну особу в реєстрі регулятора та перевірити дозволені послуги, юрисдикцію договору й контакти.",
+      "en": "Find the exact legal entity in the regulator’s register and check permitted services, the agreement’s jurisdiction and contact details."
+    }
+  },
+  {
+    "id": "self-exchange-trade-1",
+    "chapter": "exchange-trade",
+    "question": {
+      "ru": "Какие основные категории инструментов рассматриваются в разделе?",
+      "uk": "Які основні категорії інструментів розглядаються в розділі?",
+      "en": "Which main instrument categories are discussed here?"
+    },
+    "answer": {
+      "ru": "Фьючерсы, Форекс, акции и криптовалюта.",
+      "uk": "Ф’ючерси, Форекс, акції та криптовалюта.",
+      "en": "Futures, Forex, stocks and cryptocurrency."
+    }
+  },
+  {
+    "id": "self-exchange-trade-2",
+    "chapter": "exchange-trade",
+    "question": {
+      "ru": "С чего я предлагаю новичку начать выбор инструмента?",
+      "uk": "З чого я пропоную почати новачку, який вибирає інструмент?",
+      "en": "How do I suggest beginners choose an instrument?"
+    },
+    "answer": {
+      "ru": "Я предлагаю начать с одного доступного инструмента. Разберитесь в его котировке, размере позиции и расходах, проверьте спецификацию, условия демо и ликвидность.",
+      "uk": "Зосередитися на одному доступному інструменті. Розібратися в його котируванні, розмірі позиції й витратах, перевірити специфікацію, умови демо та ліквідність.",
+      "en": "Focus on one available instrument. Learn how it is quoted, how position size is measured and what the costs are. Check the contract specifications, demo conditions and liquidity."
+    }
+  },
+  {
+    "id": "self-demo-1",
+    "chapter": "demo",
+    "question": {
+      "ru": "Что нужно отметить перед каждой сделкой на демосчёте?",
+      "uk": "Що потрібно позначити перед кожною угодою на деморахунку?",
+      "en": "What should you mark before each demo trade?"
+    },
+    "answer": {
+      "ru": "Структуру, условие входа, стоп, цель и допустимый размер позиции.",
+      "uk": "Структуру, умову входу, стоп, ціль і допустимий розмір позиції.",
+      "en": "The structure, entry condition, stop, target and permitted position size."
+    }
+  },
+  {
+    "id": "self-demo-2",
+    "chapter": "demo",
+    "question": {
+      "ru": "Какое задание я даю для начала практики на демосчёте?",
+      "uk": "Яке початкове завдання я даю для демопрактики?",
+      "en": "What demo-trading assignment do I set at the start?"
+    },
+    "answer": {
+      "ru": "Я даю задание выполнить не менее 100 демо-сделок по одинаковым правилам. После этого разберите результат и нарушения, даже если серия закончилась в плюс.",
+      "uk": "Провести щонайменше 100 угод на деморахунку за однаковими правилами. Після цього розібрати результат і всі порушення, навіть якщо серія завершилася з прибутком.",
+      "en": "Complete at least 100 demo trades under consistent rules. Then review the results and violations, not just the overall gain."
+    }
+  },
+  {
+    "id": "self-tradingJournal-1",
+    "chapter": "tradingJournal",
+    "question": {
+      "ru": "Что нужно записывать о каждой сделке в журнал?",
+      "uk": "Що потрібно записувати про кожну угоду в журнал?",
+      "en": "What should you record about every trade?"
+    },
+    "answer": {
+      "ru": "Дату и время, инструмент, направление, цену входа, стоп, цель, результат и причину входа. В результате учитывают фактические цены, объём и расходы.",
+      "uk": "Дату й час, інструмент, напрямок, ціну входу, стоп, ціль, результат і причину входу. У результаті враховують фактичні ціни, обсяг і витрати.",
+      "en": "Record the date and time, instrument, direction, entry price, stop and target. Include actual fill prices, position size, trading costs and both gross and net profit or loss. Explain why you entered and how you felt at the time."
+    }
+  },
+  {
+    "id": "self-tradingJournal-2",
+    "chapter": "tradingJournal",
+    "question": {
+      "ru": "Как в журнале отделять оценку системы от общего результата счёта?",
+      "uk": "Як у журналі відокремлювати оцінку системи від загального результату рахунку?",
+      "en": "How do you separate system assessment from the overall account result?"
+    },
+    "answer": {
+      "ru": "Для анализа системы выделять сделки по её правилам отдельно от нарушений. Общий результат счёта считать по всем сделкам, включая случайные входы.",
+      "uk": "Для аналізу системи виділяти угоди за її правилами окремо від порушень. Загальний результат рахунку розраховувати за всіма угодами, включно з випадковими входами.",
+      "en": "Analyze trades under the system’s rules separately from violations. Calculate the overall account result using every trade, including accidental entries."
+    }
+  }
+];

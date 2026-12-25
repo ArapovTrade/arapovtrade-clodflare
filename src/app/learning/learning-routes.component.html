@@ -48,10 +48,11 @@
       </summary>
       <div class="learning-detail-content">
         <div class="learning-progress-track" role="progressbar" [hidden]="!progress.ready()" [attr.aria-label]="route.title[lang]" aria-valuemin="0" [attr.aria-valuemax]="count(route)" [attr.aria-valuenow]="done(route)"><span [style.width.%]="percent(route)"></span></div>
-        <div class="learning-actions" [hidden]="!progress.ready()">
+        <div class="learning-actions">
           <a class="learning-button"
             [routerLink]="['/',lang,'freestudying',target(firstIncomplete(route)).slug]"
             [fragment]="target(firstIncomplete(route)).fragment">{{ done(route) === count(route) ? labels.review : done(route) ? labels.continue : labels.start }} →</a>
+          <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
           <a class="learning-back-to-routes" [attr.href]="'/'+lang+'/freestudying/library-knowledge-map#learning-routes'">{{ labels.chooseOther }} ↑</a>
           <span class="learning-completed" [hidden]="done(route) !== count(route)">{{ labels.completed }}</span>
         </div>

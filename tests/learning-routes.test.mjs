@@ -16,7 +16,7 @@ const sitemap = readFileSync(root+'public/sitemap.xml','utf8');
 const pages = [...sitemap.matchAll(/<loc>https:\/\/arapovtrade\.com\/(ru|uk|en)\/freestudying\/([^<]+)<\/loc>/g)];
 test('all ten guides cover every existing learning article and all 32 chapters', () => {
   assert.equal(routes.length,10);
-  const excluded = new Set(['about','arapov-tradingview-ideas-6-years','freeeducation','library-knowledge-map']);
+  const excluded = new Set(['about','arapov-tradingview-ideas-6-years','freeeducation','library-knowledge-map','trading-practice']);
   const unique = new Set(tokens.map(key));
   assert.equal(unique.size,118);
   assert.equal(slugs.size,86);

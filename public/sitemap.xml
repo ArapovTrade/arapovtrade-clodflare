@@ -3319,6 +3319,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arapovtrade.com/uk/freestudying/library-knowledge-map"/>
   </url>
 
+  <!-- Trading practice / UK, RU, EN -->
+  <url>
+    <loc>https://arapovtrade.com/uk/freestudying/trading-practice</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arapovtrade.com/ru/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arapovtrade.com/en/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+  </url>
+  <url>
+    <loc>https://arapovtrade.com/ru/freestudying/trading-practice</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arapovtrade.com/ru/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arapovtrade.com/en/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+  </url>
+  <url>
+    <loc>https://arapovtrade.com/en/freestudying/trading-practice</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arapovtrade.com/ru/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arapovtrade.com/en/freestudying/trading-practice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arapovtrade.com/uk/freestudying/trading-practice"/>
+  </url>
+
   <!-- Price Action / RU, UK, EN -->
   <url>
     <loc>https://arapovtrade.com/uk/freestudying/price-action</loc>

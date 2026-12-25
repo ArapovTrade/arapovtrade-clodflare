@@ -440,7 +440,7 @@ export class AppComponent implements OnInit, OnDestroy {
           || title.split(' | ')[0];
         this.generateBreadcrumbs(langCode, urlPath, pageName);
         if (segments[1] === 'freestudying' &&
-            (link.startsWith('trading-faq') || link === 'library-knowledge-map')) {
+            (link.startsWith('trading-faq') || link === 'library-knowledge-map' || link === 'trading-practice')) {
           const dateModified = libraryPageModified[link]?.[langCode];
           if (dateModified) this.meta.updateTag({ name: 'dateModified', content: dateModified });
           this.document.getElementById('library-page')?.remove();
