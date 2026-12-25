@@ -26,7 +26,7 @@
       <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
       <div class="replay-chart-tools">
         <span>{{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}}</span>
-        @if(daysRevealed()>0||focus()?.window){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="recent.set(!recent());hovered.set(null)">{{recent()?t.allCandles:t.recent}}</button>}
+        @if(selected().cutoffIndex+1>30||daysRevealed()>0){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="recent.set(!recent());hovered.set(null)">{{recent()?t.allCandles:t.recent}}</button>}
       </div>
       <div class="replay-chart" #chartWrap>
         <svg [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+symbol()+' · '+date(latest()[0])" (pointermove)="chartPointer($event)" (pointerleave)="hovered.set(null)">
@@ -59,8 +59,9 @@
           @if(hovered()!==null){<line [attr.x1]="graph().candles[hovered()!]?.x" [attr.x2]="graph().candles[hovered()!]?.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-axis)" stroke-width="1" stroke-dasharray="3 3"/>}
         </svg>
       </div>
-      <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{number(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
+      <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{volume(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
     </div>
+    <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource+': CoinLore'">{{t.dataSource}} ↗</a></div>
     <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(1)">{{t.revealDay}}</button>
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
@@ -68,6 +69,13 @@
       @if(confirmed()){<button type="button" class="replay-quiet" (click)="reset()">{{t.again}}</button>}
       @if(confirmed()&&!tradeEnabled()){<small class="replay-muted" role="status">{{tr.disable}}</small>}
     </div>
+    @if(checkpoint();as snapshot){
+      <section class="replay-result replay-interim" aria-live="polite">
+        <h4>{{t.interim}} · {{snapshot.days}} {{t.days}}</h4>
+        <dl class="replay-metrics"><div><dt>{{t.endClose}}</dt><dd>{{price(snapshot.end)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-negative]="snapshot.change<0" [class.replay-positive]="snapshot.change>=0">{{signed(snapshot.change)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{price(snapshot.low)}}</dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{price(snapshot.high)}}</dd></div></dl>
+        @if(snapshot.levels.length){<p>{{t.rangeLevels}}: {{controlPrices(snapshot.levels)}} {{quoteDisplay}}.</p>}
+      </section>
+    }
     <details class="replay-reference-chart"><summary>{{t.sourceChart}} · {{date(selected().publishedAt)}}</summary>
       <figure><a [href]="'/assets/tv/images/'+selected().id+'.webp'"><img [src]="'/assets/tv/images/'+selected().id+'.webp'" [attr.width]="selected().sourceImageSize[0]" [attr.height]="selected().sourceImageSize[1]" [alt]="t.sourceChart" loading="lazy" decoding="async"></a>
       <figcaption><a [href]="selected().sourceUrl">{{t.tradingview}} ↗</a></figcaption></figure>
@@ -75,8 +83,8 @@
     <aside class="replay-original-context" [attr.aria-label]="t.original">
       <h4>{{t.original}} · {{date(selected().publishedAt)}}</h4>
       @for(paragraph of selected().thesis[lang].split('\n\n');track $index){<p>{{paragraph}}</p>}
-      <h5>{{cat.controls}}</h5>
-      <ul>@for(group of controlGroups();track group.kind){<li>{{cat[group.kind]}}: {{controlPrices(group.values)}} {{quoteDisplay}}</li>}</ul>
+      @if(controlGroups().length){<h5>{{cat.controls}}</h5>
+      <ul>@for(group of controlGroups();track group.kind){<li>{{cat[group.kind]}}: {{controlPrices(group.values)}} {{quoteDisplay}}</li>}</ul>}
     </aside>
     @if(!confirmed()||tradeEnabled()){<div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
@@ -130,7 +138,7 @@
     @if(finished()){
       <section class="replay-result" aria-live="polite"><h3>{{t.result}}</h3>
         <dl class="replay-metrics"><div><dt>{{t.startClose}}</dt><dd>{{price(selected().stats.initialClose)}}</dd></div><div><dt>{{t.endClose}}</dt><dd>{{price(selected().stats.endClose)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{price(selected().stats.windowLow)}}<small>{{date(selected().stats.lowDate)}}</small></dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{price(selected().stats.windowHigh)}}<small>{{date(selected().stats.highDate)}}</small></dd></div></dl>
-        <p class="replay-original-reference"><strong>{{selected().originalTitle[lang]}}</strong></p>
+
         <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
         <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a><a [href]="selected().outcome.sourceUrl">{{t.outcomeSource}} ↗</a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
         <button type="button" class="replay-primary" [disabled]="!candidates().length" (click)="nextCase()">{{t.nextCase}}</button>

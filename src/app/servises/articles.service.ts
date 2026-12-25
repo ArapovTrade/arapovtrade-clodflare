@@ -1959,9 +1959,9 @@ export class ArticlesService {
     {
       linkUkr: 'trading-practice',
       titleRus: 'Практикум по трейдингу', titleUkr: 'Практикум з трейдингу', titleEn: 'Trading Practice Workshop',
-      descrRus: '50 практических заданий, 64 вопроса самопроверки, 30 учебных графиков по историческим разборам Игоря Арапова и калькулятор позиции.',
-      descrUkr: '50 практичних завдань, 64 запитання для самоперевірки, 30 навчальних графіків за історичними розборами Ігоря Арапова й калькулятор позиції.',
-      descrEn: '50 practical exercises, 64 self-check questions, 30 educational charts based on Igor Arapov’s historical analyses and a position calculator.',
+      descrRus: '50 практических заданий, 64 вопроса самопроверки, 30 учебных графиков биткоина по историческим разборам Игоря Арапова и калькулятор позиции.',
+      descrUkr: '50 практичних завдань, 64 запитання для самоперевірки, 30 навчальних графіків біткоїна за історичними розборами Ігоря Арапова й калькулятор позиції.',
+      descrEn: '50 practical exercises, 64 self-check questions, 30 educational charts of Bitcoin based on Igor Arapov’s historical analyses and a position calculator.',
       realTitleRus: 'Практикум по трейдингу — ArapovTrade', realTitleUkr: 'Практикум з трейдингу — ArapovTrade', realTitleEn: 'Trading Practice Workshop — ArapovTrade',
       imgUkr: '/assets/img/content/trading-practice.webp',
       groupsRus: ['Примеры сделок'], groupsUkr: ['Приклади угод'], groupsEng: ['Trade Examples'],

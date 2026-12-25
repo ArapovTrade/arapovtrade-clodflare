@@ -9,64 +9,55 @@ function values(p){const code=ts.transpileModule(read(p),{compilerOptions:{modul
 const {publications}=values('src/app/tradingview/publications.ts');
 const {replaySources}=values('src/app/practice/replay/historical-replay-source.data.ts');
 const {createReplayModel}=values('src/app/practice/replay/replay-model.ts');
-const historicalReplay={kind:'educational-model',cases:replaySources.map(createReplayModel)};
+const {coinloreCandles}=values('src/app/practice/replay/coinlore-candles.data.ts');
+const historicalReplay={kind:'historical-ohlcv',cases:replaySources.map(s=>createReplayModel(s,coinloreCandles))};
 const {replayMetadata}=values('src/app/practice/replay/historical-replay.metadata.ts');
 const {planTrade,evaluateTrade}=values('src/app/practice/replay/replay-position.ts');
 const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
 const langs=['ru','uk','en'];
 const approximate=(a,b)=>assert.ok(Math.abs(a-b)<0.01,a+' != '+b);
-test('30 individually reviewed video-based models with control prices, independent candles and no market dataset',()=>{
+test('30 chronological 2026 BTC/USD reviews; exact CoinLore candles and 21 UTC days, no interpolation',()=>{
  const cases=historicalReplay.cases;
- assert.equal(cases.length,30);assert.equal(new Set(cases.map(c=>c.id)).size,30);
- assert.equal(new Set(cases.map(c=>c.symbol)).size,6);assert.equal(new Set(cases.map(c=>c.primaryCategory)).size,6);
- assert.equal(cases.reduce((n,c)=>n+c.candles.length,0),2100);
- assert.equal(replaySources.reduce((n,c)=>n+c.anchors.length,0),78);
- for(let j=0;j<cases.length;j++){const c=cases[j],source=replaySources[j];
- assert.equal(c.cutoffIndex,49);assert.equal(c.revealIndex,69);assert.ok(c.routeIds.length);
- assert.ok(!('candles' in source)&&!('stats' in source)&&!('candleSourceUrls' in source));
- assert.ok(source.anchors.every(a=>a.price>0&&a.evidence.length>0&&a.sourceField.length>0));
- assert.ok(source.visual.sourceSecond>=0);
- assert.match(publications[source.id].media,/^video/);
- assert.equal(publications[source.id].symbol,source.symbol);
- assert.match(publications[source.outcome.id].media,/^video/);
- assert.equal(publications[source.outcome.id].symbol,source.symbol);
- assert.ok(source.outcome.publishedAt>source.publishedAt);
- assert.equal(source.outcome.sourceUrl,publications[source.outcome.id].url);
- assert.ok(existsSync(new URL('public/assets/tv/images/'+source.id+'.webp',root)));
- assert.ok(existsSync(new URL('public/assets/tv/images/'+source.outcome.id+'.webp',root)));
- assert.ok(source.visual.activity.length>=4&&source.visual.activity.every(a=>a>0&&a<=100));
- assert.equal(source.visual.observed.at(-1),c.stats.initialClose);
- assert.equal(source.visual.continuation.at(-1),c.stats.endClose);
- const pre=source.visual.observed,post=[c.stats.initialClose,...source.visual.continuation];
- for(let k=0;k<pre.length;k++)assert.equal(c.candles[Math.round(k*49/(pre.length-1))][4],pre[k],c.id+' observed point '+k);
- for(let k=1;k<post.length;k++)assert.equal(c.candles[49+Math.round(k*20/(post.length-1))][4],post[k],c.id+' exercise point '+k);
- assert.match(c.sourceUrl,/^https:\/\/(?:ru|www)\.tradingview\.com\/chart\//);
- for(const l of langs)for(const k of ['title','originalTitle','prompt','thesis','feedback'])assert.ok(c[k][l].length>5,c.id+' '+k+' '+l);
- for(let i=0;i<c.candles.length;i++){const [step,o,h,lo,cl,v]=c.candles[i];assert.equal(step,'S'+(i-49));assert.ok([o,h,lo,cl,v].every(Number.isFinite));assert.ok(lo>0&&lo<=Math.min(o,cl)&&h>=Math.max(o,cl)&&v>=0);}
- const future=c.candles.slice(50);assert.equal(c.stats.windowLow,Math.min(...future.map(r=>r[3])));assert.equal(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
- assert.equal(c.stats.initialClose,c.candles[49][4]);assert.equal(c.stats.endClose,future.at(-1)[4]);approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));
- assert.deepEqual(createReplayModel(source),c);}
+ assert.equal(cases.length,30); assert.equal(new Set(cases.map(c=>c.id)).size,30);
+ assert.deepEqual(cases.map(c=>c.publishedAt),cases.map(c=>c.publishedAt).sort());
+ assert.deepEqual([...new Set(cases.map(c=>c.symbol))],['COINLORE:BTCUSD']);
+ for(const c of cases){
+  assert.ok(c.publishedAt.startsWith('2026')); assert.equal(c.quoteAsset,'USD');
+  assert.equal(c.revealIndex-c.cutoffIndex,21);assert.ok(c.cutoffIndex>=23&&c.cutoffIndex<=49);
+  assert.equal(c.candles[c.cutoffIndex+1][0],c.publishedAt.slice(0,10));
+  assert.deepEqual(c.candles,coinloreCandles.slice(c.marketStartIndex,c.marketStartIndex+c.revealIndex+1));
+  assert.equal(c.candles.at(-1)[0],new Date(Date.parse(c.publishedAt.slice(0,10))+20*86400000).toISOString().slice(0,10));
+  assert.match(publications[c.id].media,/^video/); assert.equal(publications[c.id].symbol,c.sourceSymbol);
+  assert.match(publications[c.outcome.id].media,/^video/);assert.ok(c.outcome.publishedAt.slice(0,10)>=c.candles.at(-1)[0]);
+  assert.equal(c.outcome.sourceUrl,publications[c.outcome.id].url);
+  assert.ok(existsSync(new URL('public/assets/tv/images/'+c.id+'.webp',root)));
+  assert.ok(existsSync(new URL('public/assets/tv/images/'+c.outcome.id+'.webp',root)));
+  assert.ok(c.anchors.every(a=>a.price>0&&a.evidence.length>0&&a.sourceField.length>0));
+  for(const l of langs)for(const k of ['title','originalTitle','prompt','thesis','feedback'])assert.ok(c[k][l].length>5,c.id+' '+k+' '+l);
+  const future=c.candles.slice(c.cutoffIndex+1);
+  assert.equal(c.stats.windowLow,Math.min(...future.map(r=>r[3])));assert.equal(c.stats.windowHigh,Math.max(...future.map(r=>r[2])));
+  assert.equal(c.stats.initialClose,c.candles[c.cutoffIndex][4]);assert.equal(c.stats.endClose,future.at(-1)[4]);
+  approximate(c.stats.changePct,100*(c.stats.endClose/c.stats.initialClose-1));
+  assert.deepEqual(createReplayModel(replaySources.find(s=>s.id===c.id),coinloreCandles),c);
+ }
  assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
 });
-test('publication boundary is not replaced by a forecast level',()=>{
- const c=historicalReplay.cases.find(c=>c.id==='bpgbM2VX');
- assert.equal(c.stats.initialClose,48490.03);
- assert.equal(c.stats.endClose,48677.99);
- assert.ok(c.anchors.some(a=>a.kind==='support'&&a.price===45000));
- assert.ok(c.candles.slice(0,50).some((r,i)=>i>0&&r[4]<c.candles[i-1][4]));
- assert.ok(c.candles.slice(0,50).some((r,i)=>i>0&&r[4]>c.candles[i-1][4]));
-});
-test('all 2100 illustrative candles have proportionate upper and lower wicks',()=>{
- for(const c of historicalReplay.cases)for(const [step,o,h,lo,cl] of c.candles){
-  const body=Math.abs(cl-o),mid=(o+cl)/2;
-  const source=c.visual.verifiedBars?.find(b=>b.index===Number(step.slice(1))+49);
-  if(source){assert.deepEqual([o,h,lo,cl],source.ohlc);assert.ok(source.reference);continue;}
-  const limit=.63*Math.max(body,mid*.00005)+mid*1e-12;
-  assert.ok(h-Math.max(o,cl)<=limit,c.id+' '+step+' upper wick');
-  assert.ok(Math.min(o,cl)-lo<=limit,c.id+' '+step+' lower wick');
+test('provider OHLCV is complete, real dated contiguous rows and valid candle bounds',()=>{
+ assert.equal(coinloreCandles.length,359);
+ for(const [i,[date,o,h,l,c,v]] of coinloreCandles.entries()){
+  assert.match(date,/^202[56]-\d{2}-\d{2}$/);assert.ok([o,h,l,c,v].every(Number.isFinite));
+  assert.ok(l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&v>0);
+  if(i)assert.equal(Date.parse(date)-Date.parse(coinloreCandles[i-1][0]),86400000);
  }
+ const example=historicalReplay.cases.find(c=>c.id==='WyqbM2gN');
+ assert.equal(example.candles[example.cutoffIndex][0],'2026-11-07');
+ assert.equal(example.candles[example.cutoffIndex+7][0],'2026-11-14');
+ assert.equal(Math.round(example.candles[example.cutoffIndex+7][4]),64173);
+ assert.ok(example.anchors.some(a=>a.price===75000));assert.ok(example.stats.windowLow<60000);
+ const broken=coinloreCandles.filter(r=>r[0]!=='2026-11-09');
+ assert.throws(()=>createReplayModel(replaySources.find(s=>s.id==='WyqbM2gN'),broken));
 });
-test('lightweight metadata is exact and contains no future candles or answers',()=>{
+test('lightweight metadata is exact and contains no future candles or feedback',()=>{
  assert.equal(replayMetadata.length,30);
  for(const m of replayMetadata){const c=historicalReplay.cases.find(c=>c.id===m.id);assert.ok(c);for(const [k,v] of Object.entries(m))assert.deepEqual(v,c[k]);assert.ok(!('candles' in m)&&!('stats' in m)&&!('feedback' in m));}
  for(const route of routes)assert.ok(replayMetadata.some(c=>c.routeIds.includes(route.id)),route.id);
@@ -115,34 +106,30 @@ test('all locales expose ordinary practice and trainer links, unique entry ancho
  }
 });
 
-test('all scenarios contain individually matched source focus and the original author prices',()=>{
+test('all annotations refer to visible actual candle dates, and main patterns are confirmed on the daily series',()=>{
  const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
  assert.equal(Object.keys(replayFocus).length,30);
  for(const c of historicalReplay.cases){
   const f=replayFocus[c.id];assert.ok(f);
-  for(const a of [f,...(f.extra??[])]){assert.ok(a.from>=0&&a.to<=49&&a.from<=a.to);for(const l of langs)assert.ok(a.label[l]);}
+  for(const a of [f,...(f.extra??[])]){assert.ok(a.from>=0&&a.to<=c.cutoffIndex&&a.from<=a.to);for(const l of langs)assert.ok(a.label[l]);}
   assert.ok(c.anchors.every(a=>a.price>0));
  }
- const btc=historicalReplay.cases.find(c=>c.id==='gT5r62Pj');
- assert.deepEqual(btc.candles[45].slice(1,5),[94628,95369,94041.60,94156.21]);
- assert.equal(replayFocus[btc.id].from,45);
- const gold=historicalReplay.cases.find(c=>c.id==='igRjj6Z1');
- assert.deepEqual(gold.candles[47].slice(1,5),[3260.9,3270.4,3251.8,3257.8]);
- const bottoms=historicalReplay.cases.find(c=>c.id==='NmUjTewM').candles;
- assert.ok(bottoms[40][3]<bottoms[41][3]&&bottoms[43][3]<bottoms[42][3]&&bottoms[47][3]>bottoms[43][3]);
- const tops=historicalReplay.cases.find(c=>c.id==='xHOC4JNX').candles;
- assert.ok(tops[44][2]>tops[45][2]&&tops[47][2]>tops[46][2]&&tops[47][2]>tops[48][2]);
- const higher=historicalReplay.cases.find(c=>c.id==='dI0hzk2D').candles;
- assert.ok(higher[46][3]>higher[38][3]);
+ const get=(c,date)=>c.candles.find(r=>r[0]===date);
+ const higher=historicalReplay.cases.find(c=>c.id==='dI0hzk2D');
+ assert.ok(get(higher,'2026-02-12')[3]>get(higher,'2026-02-06')[3]);
+ const top=historicalReplay.cases.find(c=>c.id==='xHOC4JNX');
+ assert.ok(Math.abs(get(top,'2026-05-06')[2]-get(top,'2026-05-10')[2])<1000);
+ const low=historicalReplay.cases.find(c=>c.id==='7jiJyd58');
+ assert.ok(get(low,'2026-10-12')[2]<get(low,'2026-10-05')[2]);
 });
-
-test('all localized source descriptions use neutral editorial voice',()=>{
+test('all localized source descriptions use impersonal editorial voice',()=>{
  for(const c of historicalReplay.cases){
   for(const l of langs){
    const text=c.thesis[l];
    assert.equal(text.split('\n\n').length,2,c.id+' '+l);
    const firstPerson=l==='en'?/\b(?:I|me|my|mine|we|our|us)\b/ : /(?:^|[^\p{L}])(?:я|меня|мне|мой|моя|моё|мою|мои|мы|наш|мій|моє|мені|мене|ми)(?=$|[^\p{L}])/iu;
    assert.doesNotMatch(text,firstPerson,c.id+' '+l);
+   assert.doesNotMatch(text,l==='en'?/\bthe author\b/i:/(?:^|[^\p{L}])автор(?:а|ом|у|ові)?(?=$|[^\p{L}])/iu,c.id+' '+l);
   }
  }
 });

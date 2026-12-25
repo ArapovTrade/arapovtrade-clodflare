@@ -43,7 +43,7 @@ test('one compact, accessible situation selector contains every assignment on de
  assert.match(html,/<details class="replay-intro-mobile"><summary>/);
  assert.match(css,/\.replay-intro-mobile\{display:none\}/);
  assert.ok(html.includes('selected().sourceUrl'));
- assert.match(source,/cases.filter\(c=>!this.done\(c.id\)&&c.id!==this.selectedId\(\)\)/);
+ assert.match(source,/cases.slice\(cases.indexOf\(this.selectedMeta\(\)\)\+1\)/);
 });
 
 test('the calculator opens immediately and the first replay step locks the trade, with observation still available',()=>{
@@ -114,4 +114,14 @@ test('replay waits for readiness and ignores nonpositive steps',()=>{
  const h=makeHarness({ready:sig(false)});
  assert.equal(h.canReveal(),false);h.reveal(1);assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);
  h.ready.set(true);h.reveal(0);h.reveal(-1);h.reveal(NaN);assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);
+});
+
+test('actual data source and intermediate outcome are shown, and progression is chronological',()=>{
+ assert.match(html,/href="https:\/\/www\.coinlore\.com\/"/);
+ assert.match(html,/t\.dataSource/);
+ assert.match(source,/newCase\(\)\{const next=this.candidates\(\)\[0\]/);
+ assert.match(source,/this.daysRevealed\(\)<7/);
+ assert.match(html,/checkpoint\(\);as snapshot/);
+ assert.match(html,/selected\(\).feedback\[lang\]/);
+ assert.doesNotMatch(source,/Math.random/);
 });

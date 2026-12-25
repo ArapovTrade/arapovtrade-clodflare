@@ -89,3 +89,7 @@
 .replay-focus-outline.replay-focus-primary{stroke-width:2;stroke-dasharray:none}
 .replay-focus-tag{fill:var(--replay-chart-bg);stroke:var(--replay-focus);stroke-width:.7;pointer-events:none}
 .replay-focus-text{fill:var(--replay-focus);font:700 10px Lato,Arial,sans-serif;pointer-events:none}
+
+.replay-data-source { display:flex; justify-content:flex-end; margin:8px 0 4px; font-size:.86rem; }
+.replay-data-source a { color:var(--replay-accent, #0082cc); text-decoration:underline; text-underline-offset:2px; }
+.replay-interim h4 { margin:0 0 12px; }
