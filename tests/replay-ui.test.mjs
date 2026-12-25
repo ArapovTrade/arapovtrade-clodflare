@@ -163,3 +163,15 @@ test('chart has a real right-hand candle margin, compact legend and no permanent
  assert.doesNotMatch(html,/class="replay-ohlc"/);
  assert.doesNotMatch(html,/chartPointer|hovered\(\)/);
 });
+
+test('final review contains only the conclusion, signed price change and source links',()=>{
+ const finished=html.slice(html.indexOf('@if(finished()){'),html.indexOf('<nav class="replay-case-navigation"'));
+ assert.match(finished,/class="replay-result replay-final-result"/);
+ assert.match(finished,/<h3>{{t.result}}<\/h3>/);
+ assert.match(finished,/<p>{{selected\(\).feedback\[lang\]}}<\/p>/);
+ assert.match(finished,/class="replay-period-change"/);
+ assert.match(finished,/signed\(selected\(\).stats.changePct\)/);
+ assert.match(finished,/class="replay-sources"/);
+ assert.doesNotMatch(finished,/replay-metrics|t.conclusion|stats.(initialClose|endClose|windowLow|windowHigh)/);
+ assert.ok(finished.indexOf('feedback')<finished.indexOf('replay-period-change'));
+});

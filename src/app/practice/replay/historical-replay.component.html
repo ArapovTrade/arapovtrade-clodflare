@@ -142,10 +142,10 @@
       </section>
     }
     @if(finished()){
-      <section class="replay-result" aria-live="polite"><h3>{{t.result}}</h3>
-        <dl class="replay-metrics"><div><dt>{{t.startClose}}</dt><dd>{{price(selected().stats.initialClose)}}</dd></div><div><dt>{{t.endClose}}</dt><dd>{{price(selected().stats.endClose)}}</dd></div><div><dt>{{t.change}}</dt><dd [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</dd></div><div><dt>{{t.periodLow}}</dt><dd>{{price(selected().stats.windowLow)}}<small>{{date(selected().stats.lowDate)}}</small></dd></div><div><dt>{{t.periodHigh}}</dt><dd>{{price(selected().stats.windowHigh)}}<small>{{date(selected().stats.highDate)}}</small></dd></div></dl>
-
-        <h4>{{t.conclusion}}</h4><p>{{selected().feedback[lang]}}</p>
+      <section class="replay-result replay-final-result" aria-live="polite">
+        <h3>{{t.result}}</h3>
+        <p>{{selected().feedback[lang]}}</p>
+        <p class="replay-period-change">{{t.change}}: <strong [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</strong></p>
         <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a><a [href]="selected().outcome.sourceUrl">{{t.outcomeSource}} ↗</a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
       </section>
     }
