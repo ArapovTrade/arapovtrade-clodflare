@@ -56,3 +56,18 @@ test('static practice pages expose every route, exercise, source and return link
  for(const n of p.filter(n=>n.tagName==='a'&&n.attrs.href?.startsWith('https://')&&!n.attrs.href.startsWith('https://arapovtrade.com/'))){assert.equal(n.attrs.target,'_blank',n.attrs.href);assert.match(n.attrs.rel??'',/noopener/);}
  }
 });
+
+
+test('the first visible exercise is a compact self-check and each route has self-check questions', () => {
+  if(!existsSync(new URL(dist,root)))return;
+  for (const lang of langs) {
+    const p=nodes(read(dist+lang+'/freestudying/trading-practice/index.html'));
+    const active=p.filter(n=>n.attrs.class?.split(' ').includes('practice-current-exercise'));
+    assert.equal(active.length,1);
+    assert.match(active[0].attrs.id,/^question-beginner-/);
+    assert.equal(active[0].attrs.open,'');
+    assert.equal(p.filter(n=>n.attrs.class?.split(' ').includes('practice-selector-panel')).length,1);
+    assert.equal(p.filter(n=>n.attrs.class?.split(' ').includes('practice-card-mini')).length,10);
+    for (const route of routes) assert.ok(p.some(n=>n.attrs.id?.startsWith('question-'+route.id+'-')),route.id);
+  }
+});
