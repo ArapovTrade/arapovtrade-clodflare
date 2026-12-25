@@ -10,6 +10,7 @@ import { tradeLabels } from './replay-position.labels';
 import { learningRoutes } from '../../learning/learning-routes.data';
 
 export const REPLAY_KEY = 'arapov-replay-coinlore-v3';
+const ATTEMPT_KEY = 'arapov-replay-attempt-v1';
 const cases = replayMetadata;
 const CASE_IDS = new Set(cases.map(c => c.id));
 
@@ -203,6 +204,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
 
  readonly visibleIndex=signal(cases[0].cutoffIndex);
  readonly confirmed=signal(false);readonly recent=signal(false);
+ // Once a replay starts, the attempt is independent of incidental route/hash changes.
+ private attemptInProgress(){return this.confirmed()||this.quickTrade()||!!this.tradeStop()||!!this.tradeTarget();}
  readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
  readonly tradeExpanded=signal(false);readonly manualLevelsExpanded=signal(false);readonly tradeSide=signal<TradeSide>('long');
  readonly tradeEquity=signal('10000');readonly tradeSize=signal('1000');readonly tradeFee=signal('0.1');
@@ -348,8 +351,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   this.observer?.disconnect();if(!ref||typeof ResizeObserver==='undefined')return;
   this.observer=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r&&r.width>0&&r.height>0){this.width.set(Math.max(240,Math.round(r.width)));this.height.set(Math.max(200,Math.round(r.height)));}});this.observer.observe(ref.nativeElement);
  }
- constructor(){afterNextRender(()=>{const view=this.document.defaultView;if(!view)return;this.loadProgress();this.ready.set(true);this.hashListener=()=>this.handleHash();this.storageListener=e=>{if(e.key===REPLAY_KEY||e.key===null)this.loadProgress();};view.addEventListener('hashchange',this.hashListener);view.addEventListener('storage',this.storageListener);this.handleHash();});}
- ngOnChanges(changes:SimpleChanges){if(changes['routeId']){this.chooseCase(this.firstForRoute());}}
+ constructor(){afterNextRender(()=>{const view=this.document.defaultView;if(!view)return;this.loadProgress();this.restoreAttempt();this.ready.set(true);this.hashListener=()=>this.handleHash();this.storageListener=e=>{if(e.key===REPLAY_KEY||e.key===null)this.loadProgress();};view.addEventListener('hashchange',this.hashListener);view.addEventListener('storage',this.storageListener);this.handleHash();if(this.expanded())void this.loadReplay();});}
+ ngOnChanges(changes:SimpleChanges){if(changes['routeId']&&!this.attemptInProgress()){this.chooseCase(this.firstForRoute());}}
  get t(){return labels[this.lang];}
  get tr(){return tradeLabels[this.lang];}
  get cat(){return categoryLabels[this.lang];}
@@ -381,11 +384,11 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  shortDate(s:string){if(s.startsWith('S')){const n=Number(s.slice(1));return n>0?'+'+n:String(n);}return this.lang==='en'?s.slice(5):s.slice(8,10)+'.'+s.slice(5,7);}
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
- chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
+ chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c||c.id===this.selectedId())return;this.selectedId.set(c.id);this.reset();}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();}
  nextCase(){this.newCase();this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else this.document.documentElement.classList.remove('replay-direct-load');}
- private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
+ private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
  /** The trainer is below server-rendered exercises whose height changes on
   * hydration. Only this component owns its anchors. Re-align while layout
   * settles, including Safari's late native hash positioning, and immediately
@@ -409,17 +412,35 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   void this.document.fonts?.ready.then(align);
  }
  private scrollToTrainer(){const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
+ // sessionStorage belongs to the current browser tab. Safari may discard/reload
+ // the document while switching apps; losing a trade on that reload is avoidable.
+ private persistAttempt(){
+  if(!this.ready())return;
+  try{const storage=this.document.defaultView?.sessionStorage;if(!storage)return;
+   if(!this.attemptInProgress()){storage.removeItem(ATTEMPT_KEY);return;}
+   storage.setItem(ATTEMPT_KEY,JSON.stringify({id:this.selectedId(),index:this.visibleIndex(),confirmed:this.confirmed(),recent:this.recent(),side:this.tradeSide(),quick:this.quickTrade(),stage:this.quickStage(),equity:this.tradeEquity(),size:this.tradeSize(),fee:this.tradeFee(),stop:this.tradeStop(),target:this.tradeTarget()}));
+  }catch{/* Storage can be denied; in-memory replay still works. */}
+ }
+ private restoreAttempt(){
+  try{const raw=this.document.defaultView?.sessionStorage.getItem(ATTEMPT_KEY);if(!raw)return;
+   const a=JSON.parse(raw),c=cases.find(x=>x.id===a?.id);
+   if(!c||!Number.isInteger(a.index)||a.index<c.cutoffIndex||a.index>c.revealIndex||typeof a.confirmed!=='boolean'||a.confirmed!==(a.index>c.cutoffIndex)||typeof a.recent!=='boolean'||typeof a.quick!=='boolean'||!['long','short'].includes(a.side)||![null,'stop','target'].includes(a.stage)||![a.equity,a.size,a.fee,a.stop,a.target].every(x=>typeof x==='string'&&x.length<=18))return;
+   if(!a.confirmed&&!a.quick&&!a.stop&&!a.target)return;
+   this.selectedId.set(c.id);this.visibleIndex.set(a.index);this.confirmed.set(a.confirmed);this.recent.set(a.recent);this.tradeSide.set(a.side);this.tradeEquity.set(a.equity);this.tradeSize.set(a.size);this.tradeFee.set(a.fee);this.tradeStop.set(a.stop);this.tradeTarget.set(a.target);this.quickTrade.set(a.quick);this.quickStage.set(a.confirmed?null:a.stage);this.expanded.set(true);
+  }catch{/* Ignore malformed or unavailable storage. */}
+ }
+ toggleRecent(){this.recent.update(v=>!v);this.persistAttempt();}
  private loadProgress(){try{this.completed.set(parseReplayCompleted(this.document.defaultView?.localStorage.getItem(REPLAY_KEY)??null));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
  leaveQuickMode(){this.quickTrade.set(false);this.quickStage.set(null);this.quickError.set(null);}
  startQuickTrade(side:TradeSide){
   if(this.confirmed())return;
   this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');
-  this.quickTrade.set(true);this.quickStage.set('stop');this.quickError.set(null);
+  this.quickTrade.set(true);this.quickStage.set('stop');this.quickError.set(null);this.persistAttempt();
  }
  cancelQuickTrade(){
   if(this.confirmed())return;
-  this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();
+  this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();
  }
  get quickHint(){
   const stage=this.quickStage(),long=this.tradeSide()==='long';
@@ -436,6 +457,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   this.quickError.set(null);
   if(stage==='stop'){this.tradeStop.set(String(price));this.quickStage.set('target');}
   else{this.tradeTarget.set(String(price));this.quickStage.set(null);}
+  this.persistAttempt();
  }
  placeQuickLevel(event:MouseEvent){
   if(!this.quickStage()||this.confirmed())return;
@@ -445,18 +467,20 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const local=point.matrixTransform(matrix.inverse());
   this.acceptQuickPrice(quickChartPrice(local.x,local.y,this.graph(),this.pricePrecision()));
  }
- setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.leaveQuickMode();this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
- setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target'){this.quickStage.set(null);this.quickError.set(null);}({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
+ setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.leaveQuickMode();this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');this.persistAttempt();}}
+ setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target'){this.quickStage.set(null);this.quickError.set(null);}({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));this.persistAttempt();}
  tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
 
  reveal(step:number){
   if(!this.canReveal()||!Number.isFinite(step)||step<=0)return;
   if(!this.confirmed()){
+   // Never silently turn an invalid but explicitly requested position into observation.
+   if(this.quickTrade()&&!this.activeTradePlan()){this.tradeExpanded.set(true);this.quickStage.set(null);return;}
    // A Buy/Sell click fixes the direction even if no exit levels were supplied.
    this.quickStage.set(null);this.quickError.set(null);this.confirmed.set(true);
   }
   const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);
-  this.visibleIndex.set(to);
+  this.visibleIndex.set(to);this.persistAttempt();
   if(to===this.selected().revealIndex)this.storeCompletion();
  }
  ngOnDestroy(){this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();this.dockObserver?.disconnect();this.document.documentElement.classList.remove('replay-exercise-visible');}

@@ -28,7 +28,7 @@
       <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
       <div class="replay-chart-tools">
         <span>{{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}}</span>
-        @if(selected().cutoffIndex+1>30||daysRevealed()>0){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="recent.set(!recent())">{{recent()?t.allCandles:graph().compact?t.recentShort:t.recent}}</button>}
+        @if(selected().cutoffIndex+1>30||daysRevealed()>0){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="toggleRecent()">{{recent()?t.allCandles:graph().compact?t.recentShort:t.recent}}</button>}
       </div>
       @if(!confirmed()){
         <div class="replay-quick-trade">
@@ -39,6 +39,11 @@
           </div>
           @if(quickStage()){<p class="replay-quick-hint" [class.replay-error]="quickError()" role="status">{{quickHint}}</p>}
           @else if(quickTrade()&&!activeTradePlan()){<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
+        </div>
+      }@else if(displayedPosition();as position){
+        <div class="replay-quick-trade replay-locked-entry" aria-live="polite">
+          <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span>
+          <span>{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):tradeReason(position.result.reason)}}</span>
         </div>
       }
       <div class="replay-chart" #chartWrap>

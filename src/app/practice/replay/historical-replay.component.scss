@@ -147,3 +147,8 @@
 
 /* A cold direct fragment must not expose the footer/sidebar before the lazy chart fills the panel. The reserve disappears when the chart renders or the learner collapses it. */
 @media(scripting:enabled){.replay-section:not(.replay-ready):is(:target,:has(.replay-entry-anchor:target)),.replay-section.replay-loading-panel:is(:target,:has(.replay-entry-anchor:target)){min-height:calc(100vh - 70px);min-height:calc(100dvh - 70px)}}
+
+/* Keep the chart toolbar in place when a touch starts playback. The selected
+   position becomes a read-only status, rather than disappearing above the chart. */
+.replay-locked-entry{display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:content-box;font-size:13px;color:var(--replay-muted)}
+@media(max-width:650px){.replay-locked-entry{min-height:40px;font-size:12px}}

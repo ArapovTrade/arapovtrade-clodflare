@@ -89,7 +89,7 @@ const Harness=new Function('computed','planFixedPosition','planMarketPosition','
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
- Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,persistAttempt(){},storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
 test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
@@ -266,4 +266,23 @@ test('calculator preview computes position volume without opening a trade and ex
 
 test('final link names a specific author analysis, using the established translated label',()=>{
  assert.match(html,/class="replay-archive-link" \[href\]="archive">\{\{cat.archive\}\}/);
+});
+
+
+test('active mobile attempt survives a new document, duplicate case selection and explicit reset',()=>{
+ const rows=[{id:'one',cutoffIndex:49,revealIndex:70},{id:'two',cutoffIndex:49,revealIndex:70}];
+ const code='class AttemptHarness { '+['attemptInProgress','persistAttempt','restoreAttempt','chooseCase','reset','leaveQuickMode','toggleRecent'].map(member).join('\n')+' }';
+ const Attempt=new Function('cases','ATTEMPT_KEY',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return AttemptHarness;')(rows,'attempt');
+ const stored=new Map(),storage={getItem:key=>stored.get(key)??null,setItem:(key,val)=>stored.set(key,val),removeItem:key=>stored.delete(key)};
+ const make=()=>Object.assign(new Attempt(),{document:{defaultView:{sessionStorage:storage}},selectedId:sig('one'),selectedMeta(){return rows.find(row=>row.id===this.selectedId())},ready:sig(true),expanded:sig(false),confirmed:sig(false),visibleIndex:sig(49),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig('')});
+ const a=make();a.selectedId.set('two');a.quickTrade.set(true);a.tradeSide.set('short');a.tradeStop.set('85000');a.quickStage.set('target');a.persistAttempt();
+ const b=make();b.restoreAttempt();assert.equal(b.selectedId(),'two');assert.equal(b.quickStage(),'target');assert.equal(b.tradeSide(),'short');assert.equal(b.tradeStop(),'85000');assert.equal(b.expanded(),true);
+ b.chooseCase('two');assert.equal(b.quickTrade(),true);b.confirmed.set(true);b.visibleIndex.set(57);b.toggleRecent();
+ const c=make();c.restoreAttempt();assert.equal(c.visibleIndex(),57);assert.equal(c.confirmed(),true);assert.equal(c.quickTrade(),true);assert.equal(c.quickStage(),null);assert.equal(c.recent(),true);
+ c.reset();assert.equal(c.quickTrade(),false);assert.equal(c.visibleIndex(),49);assert.equal(stored.size,0);const d=make();d.restoreAttempt();assert.equal(d.expanded(),false);
+ stored.set('attempt',JSON.stringify({id:'two',index:99}));d.restoreAttempt();assert.equal(d.expanded(),false);
+});
+
+test('invalid quick position is never silently discarded when revealing days',()=>{
+ const h=makeHarness({tradeSize:sig('20000')});h.startQuickTrade('long');h.reveal(1);assert.equal(h.visibleIndex(),0);assert.equal(h.confirmed(),false);assert.equal(h.quickTrade(),true);assert.equal(h.tradeExpanded(),true);h.setTradeValue('size','1000');h.reveal(1);assert.ok(h.tradeResult());
 });
