@@ -26,6 +26,10 @@ test('static practice pages expose every route, exercise, source and return link
  const workshop=l+'/freestudying/trading-practice';const map=l+'/freestudying/library-knowledge-map';
  const html=read(dist+workshop+'/index.html'),p=nodes(html),m=nodes(read(dist+map+'/index.html'));
  assert.equal(p.filter(n=>n.tagName==='h1').length,1);
+ assert.equal(p.filter(n=>n.tagName==='main').length,1);
+ assert.ok(p.some(n=>n.tagName==='aside'&&n.attrs.class?.includes('free-courses_main-container_side-bar')));
+ assert.ok(p.some(n=>n.tagName==='picture'&&n.attrs.class?.includes('workshop-cover')));
+ assert.equal(p.filter(n=>n.attrs.id==='library-guide-article').length,0);
  assert.equal(p.filter(n=>n.attrs.id?.startsWith('exercise-')).length,50);
  assert.equal(p.filter(n=>n.attrs.rel==='canonical')[0].attrs.href,'https://arapovtrade.com/'+workshop);
  for(const r of routes){assert.ok(m.some(n=>n.tagName==='a'&&n.attrs.href==='/'+workshop+'#practice-route-'+r.id&&!n.attrs.target),l+r.id);assert.ok(p.some(n=>n.attrs.id==='practice-route-'+r.id));assert.ok(p.some(n=>n.tagName==='a'&&n.attrs.href==='/'+map+'#learning-route-'+r.id&&!n.attrs.target));}

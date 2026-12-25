@@ -3,10 +3,10 @@
     <div class="section-i">
       <div class="section-content">
         <div class="hero-content">
-          <picture class="m-right hero-section">
-            <source media="(max-width: 766px)" [srcset]="mobileSrcset" [attr.sizes]="compactCover ? '100vw' : null">
-            <img [attr.srcset]="desktopSrcset" [attr.sizes]="compactCover ? '100vw' : null"
-                 [src]="article.imgUkr" alt="" width="1672" height="941" fetchpriority="high">
+          <picture class="m-right hero-section" [class.workshop-cover]="workshop">
+            <source media="(max-width: 766px)" [srcset]="mobileSrcset" [attr.sizes]="(compactCover || workshop) ? '100vw' : null">
+            <img [attr.srcset]="desktopSrcset" [attr.sizes]="(compactCover || workshop) ? '100vw' : null"
+                 [src]="article.imgUkr" alt="" [attr.width]="workshop ? 1260 : 1672" [attr.height]="workshop ? 565 : 941" fetchpriority="high">
           </picture>
           <div class="free-courses_main-container">
             <main [attr.lang]="lang">
