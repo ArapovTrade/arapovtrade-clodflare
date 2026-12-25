@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { parse } from 'parse5';
 import { join } from 'node:path';
 
 const base = 'public/assets/fonts/google-webfonts';
@@ -31,5 +32,24 @@ test('vendored font files match the exact recorded WOFF2 bytes and retain SIL OF
     assert.equal(font.length, entry.bytes);
     assert.equal(hash(font), entry.sha256);
     assert.match(readFileSync(join(base, entry.path.split('/')[0], 'OFL.txt'), 'utf8'), /SIL OPEN FONT LICENSE/);
+  }
+});
+
+
+test('prerendered TradingView archives preload each font exactly once', () => {
+  const output = 'dist/project-arapov/browser';
+  if (!existsSync(output)) return;
+  for (const lang of ['ru', 'uk', 'en']) {
+    const doc = parse(readFileSync(join(output, lang, 'freestudying/arapov-tradingview-ideas-6-years/index.html'), 'utf8'));
+    const fonts = [];
+    function walk(node) {
+      const a = Object.fromEntries((node.attrs || []).map(x => [x.name, x.value]));
+      if (node.tagName === 'link' && a.rel === 'preload' && a.as === 'font') fonts.push(a.href);
+      for (const child of node.childNodes || []) walk(child);
+    }
+    walk(doc);
+    assert.equal(fonts.length, lang === 'en' ? 3 : 4);
+    assert.equal(new Set(fonts).size, fonts.length);
+    for (const weight of ['Regular', 'SemiBold']) assert.ok(fonts.includes('/assets/fonts/Lato/ArapovUI-' + weight + '.woff2'));
   }
 });

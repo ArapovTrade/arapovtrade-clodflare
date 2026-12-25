@@ -52,6 +52,8 @@ function prerenderArchive(doc: Document) {
         ['font', '/assets/fonts/Lato/ArapovUI-SemiBold.woff2'],
         ['image', '/assets/img/content/tradingview-record.webp'],
       ]) {
+        // Shared critical fonts are already present on every prerendered page.
+        if (doc.head.querySelector('link[rel="preload"][as="' + as + '"][href="' + href + '"]')) continue;
         const link = doc.createElement('link');
         link.setAttribute('rel', 'preload');
         link.setAttribute('as', as);
