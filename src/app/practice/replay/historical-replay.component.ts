@@ -187,6 +187,13 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
  });
  readonly quickEntryY=computed(()=>{const g=this.graph();return g.top+(g.hi-this.tradeEntry())*g.plotH/g.span;});
+ readonly showTradeEntry=computed(()=>this.tradeEnabled()&&(this.quickTrade()||!!this.tradePlan()));
+ readonly tradeEntryPoint=computed(()=>{
+  if(!this.showTradeEntry())return null;
+  const c=this.selected(),date=c.candles[c.cutoffIndex][0],candle=this.graph().candles.find(item=>item.r[0]===date);
+  return candle?{x:candle.x,y:this.quickEntryY(),date}:null;
+ });
+
 
  private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private anchorAlignment?:AbortController;
  @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){

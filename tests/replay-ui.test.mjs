@@ -217,3 +217,11 @@ test('chart input rejects clicks outside the price region and calculates by exac
  for(const [a,b] of [[2,125],[259,125],[150,24],[150,226],[NaN,125]])assert.equal(x.quickChartPrice(a,b,g,2),null);
  assert.match(html,/\(click\)="placeQuickLevel\(\$event\)"/);assert.match(html,/quickStage\(\)/);assert.match(html,/replay-quick-trade/);
 });
+
+test('trade entry line and candle marker remain visible after revealing a valid trade',()=>{
+ assert.match(source,/showTradeEntry=computed\(\(\)=>this.tradeEnabled\(\)&&\(this.quickTrade\(\)\|\|!!this.tradePlan\(\)\)\)/);
+ assert.match(source,/this.graph\(\).candles.find\(item=>item.r\[0\]===date\)/);
+ assert.match(html,/@if\(showTradeEntry\(\)\)\{<line class="replay-quick-entry-line"/);
+ assert.match(html,/class="replay-trade-entry-marker"/);
+ assert.match(html,/\[attr.data-entry-date\]="point.date"/);
+});
