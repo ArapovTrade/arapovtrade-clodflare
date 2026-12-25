@@ -122,3 +122,14 @@
 @media(max-width:650px){.replay-trade{padding:10px;margin:12px 0}.replay-trade .replay-trade-title{font-size:19px}}
 
 .replay-final-result .replay-period-change{margin:8px 0 0}.replay-final-result .replay-sources{margin-bottom:0}
+
+.replay-quick-trade{padding:0 12px 6px}
+.replay-quick-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--replay-muted);font-size:13px}
+.replay-quick-controls .replay-option{min-height:34px;min-width:78px;padding:6px 14px;font-size:13px;border-radius:6px;color:#fff}
+.replay-quick-controls .replay-quick-buy,.replay-quick-controls .replay-quick-buy[aria-pressed=true]{background:#18775e;border-color:#18775e;color:#fff}
+.replay-quick-controls .replay-quick-sell,.replay-quick-controls .replay-quick-sell[aria-pressed=true]{background:#b64b3c;border-color:#b64b3c;color:#fff}
+.replay-quick-controls .replay-option[aria-pressed=true]{box-shadow:0 0 0 2px var(--replay-chart-bg),0 0 0 4px var(--replay-link)}
+.replay-quick-controls .replay-quiet{margin-left:auto}
+.replay-quick-trade .replay-quick-hint{font:400 13px/1.4 Lato,Arial,sans-serif;margin:6px 0 0;color:var(--replay-text)}
+.replay-quick-entry-line{stroke:var(--replay-axis);stroke-width:1;stroke-dasharray:3 3;pointer-events:none;opacity:.75}
+@media(max-width:650px){.replay-quick-trade{padding:0 8px 6px}.replay-quick-controls{gap:5px;font-size:12px}.replay-quick-controls .replay-option{min-width:68px;min-height:40px;padding:5px 10px}.replay-quick-controls .replay-quiet{margin-left:0}.replay-quick-trade .replay-quick-hint{font-size:12px}}

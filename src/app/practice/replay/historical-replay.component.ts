@@ -27,6 +27,11 @@ export function replayPrice(text:string):number|null {
  if(!/^\d+(?:\.\d{1,8})?$/.test(normalized))return null;
  const n=Number(normalized);return Number.isFinite(n)&&n>0&&n<1e9?n:null;
 }
+export function quickChartPrice(x:number,y:number,g:{left:number;top:number;plotW:number;plotH:number;hi:number;span:number},precision:number):number|null {
+ if(![x,y].every(Number.isFinite)||x<g.left||x>g.left+g.plotW||y<g.top||y>g.top+g.plotH)return null;
+ const price=Number((g.hi-(y-g.top)*g.span/g.plotH).toFixed(precision));
+ return Number.isFinite(price)&&price>0?price:null;
+}
 export function replaySlice(c:ReplayCase,index:number, recent:boolean):readonly ReplayCandle[] {
  const rows=c.candles.slice(0,Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1);return recent?rows.slice(-30):rows;
 }
@@ -82,6 +87,9 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly tradeExpanded=signal(false);readonly tradeEnabled=signal(true);readonly tradeSide=signal<TradeSide>('long');
  readonly tradeEquity=signal('10000');readonly tradeSize=signal('1000');readonly tradeFee=signal('0.1');
  readonly tradeStop=signal('');readonly tradeTarget=signal('');
+ readonly quickTrade=signal(false);readonly quickStage=signal<'stop'|'target'|null>(null);
+ readonly quickError=signal<'area'|'side'|null>(null);
+
  readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
  readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
  readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),size=n(this.tradeSize()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(size>0))return this.tr.badPosition;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(size*(1+fee/100)>eq+4*Number.EPSILON*eq)return this.tr.positionTooLarge;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
@@ -176,8 +184,10 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const winner=positions.sort((a,b)=>score(a)-score(b))[0];
    if(winner){f.lx=winner.x;f.ly=winner.y;}
   }
-  return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks,dates,levels,authorLevels,highlights};
+  return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
  });
+ readonly quickEntryY=computed(()=>{const g=this.graph();return g.top+(g.hi-this.tradeEntry())*g.plotH/g.span;});
+
  private observer?:ResizeObserver;private hashListener?:()=>void;private storageListener?:(event:StorageEvent)=>void;private scrollFrame=0;private anchorAlignment?:AbortController;
  @ViewChild('chartWrap') set chartWrap(ref:ElementRef<HTMLElement>|undefined){
   this.observer?.disconnect();if(!ref||typeof ResizeObserver==='undefined')return;
@@ -218,7 +228,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c)return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.tradeEnabled.set(true);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();}
  nextCase(){this.newCase();this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();}}
@@ -247,16 +257,50 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  private scrollToTrainer(){const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
  private loadProgress(){try{this.completed.set(parseReplayCompleted(this.document.defaultView?.localStorage.getItem(REPLAY_KEY)??null));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
- toggleTrade(){if(!this.confirmed())this.tradeEnabled.update(v=>!v);}
- setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
- setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
+ leaveQuickMode(){this.quickTrade.set(false);this.quickStage.set(null);this.quickError.set(null);}
+ startQuickTrade(side:TradeSide){
+  if(this.confirmed())return;
+  this.tradeEnabled.set(true);this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');
+  this.quickTrade.set(true);this.quickStage.set('stop');this.quickError.set(null);
+ }
+ cancelQuickTrade(){
+  if(this.confirmed())return;
+  this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();
+ }
+ get quickHint(){
+  const stage=this.quickStage(),long=this.tradeSide()==='long';
+  if(this.quickError()==='area')return this.tr.quickArea;
+  if(this.quickError()==='side')return stage==='stop'?(long?this.tr.badStopLong:this.tr.badStopShort):(long?this.tr.badTargetLong:this.tr.badTargetShort);
+  return stage==='stop'?this.tr.quickStop:this.tr.quickTarget;
+ }
+ acceptQuickPrice(price:number|null){
+  const stage=this.quickStage();
+  if(!stage||this.confirmed())return;
+  if(price===null||!Number.isFinite(price)||price<=0){this.quickError.set('area');return;}
+  const entry=this.tradeEntry(),long=this.tradeSide()==='long';
+  if((stage==='stop'?(long?price>=entry:price<=entry):(long?price<=entry:price>=entry))){this.quickError.set('side');return;}
+  this.quickError.set(null);
+  if(stage==='stop'){this.tradeStop.set(String(price));this.quickStage.set('target');}
+  else{this.tradeTarget.set(String(price));this.quickStage.set(null);}
+ }
+ placeQuickLevel(event:MouseEvent){
+  if(!this.quickStage()||this.confirmed())return;
+  const svg=event.currentTarget as SVGSVGElement, matrix=svg.getScreenCTM();
+  if(!matrix)return;
+  const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+  const local=point.matrixTransform(matrix.inverse());
+  this.acceptQuickPrice(quickChartPrice(local.x,local.y,this.graph(),this.pricePrecision()));
+ }
+ toggleTrade(){if(!this.confirmed()){this.tradeEnabled.update(v=>!v);this.leaveQuickMode();}}
+ setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.leaveQuickMode();this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
+ setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target')this.leaveQuickMode();({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
  tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
 
  reveal(step:number){
   if(!this.canReveal()||!Number.isFinite(step)||step<=0)return;
   if(!this.confirmed()){
    // Observation is available immediately; only a complete, valid plan can become a trade.
-   this.confirmed.set(true);
+   this.leaveQuickMode();this.confirmed.set(true);
   }
   const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);
   this.visibleIndex.set(to);

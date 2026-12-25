@@ -28,13 +28,27 @@
         <span>{{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}}</span>
         @if(selected().cutoffIndex+1>30||daysRevealed()>0){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="recent.set(!recent())">{{recent()?t.allCandles:graph().compact?t.recentShort:t.recent}}</button>}
       </div>
+      @if(!confirmed()){
+        <div class="replay-quick-trade">
+          <div class="replay-quick-controls" role="group" [attr.aria-label]="tr.quickTitle">
+            <button type="button" class="replay-option replay-quick-buy" [attr.aria-pressed]="quickTrade()&&tradeSide()==='long'" (click)="startQuickTrade('long')">{{tr.quickBuy}}</button>
+            <button type="button" class="replay-option replay-quick-sell" [attr.aria-pressed]="quickTrade()&&tradeSide()==='short'" (click)="startQuickTrade('short')">{{tr.quickSell}}</button>
+            @if(quickTrade()){<button type="button" class="replay-quiet" (click)="cancelQuickTrade()">{{tr.quickCancel}}</button>}
+          </div>
+          @if(quickStage()){<p class="replay-quick-hint" [class.replay-error]="quickError()" role="status">{{quickHint}}</p>}
+          @else if(quickTrade()){
+            @if(tradePlan();as plan){<p class="replay-quick-hint" role="status">{{tr.quickReady}}: <strong class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</strong> · {{tr.quickReward}}: <strong [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</strong></p>}
+            @else{<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
+          }
+        </div>
+      }
       <div class="replay-chart" #chartWrap>
-        <svg [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+symbol()+' · '+date(latest()[0])">
+        <svg [class.replay-armed]="quickStage()" (click)="placeQuickLevel($event)" [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+symbol()+' · '+date(latest()[0])">
           <title>{{t.graph}} · {{date(latest()[0])}}</title>
           <rect x="0" y="0" [attr.width]="graph().w" [attr.height]="graph().h" fill="var(--replay-chart-bg)"/>
           @for(tick of graph().ticks;track $index){
             <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right+3" [attr.y1]="tick.y" [attr.y2]="tick.y" stroke="var(--replay-grid)" stroke-width="1"/>
-            <text [attr.x]="graph().w-graph().right+7" [attr.y]="tick.y+4" class="replay-axis">{{axisPrice(tick.price)}}</text>
+            <text [attr.x]="graph().w-graph().right+7" [attr.y]="tick.y+4" [attr.visibility]="tick.showLabel?'visible':'hidden'" class="replay-axis">{{axisPrice(tick.price)}}</text>
           }
           @for(tick of graph().dates;track $index){<line [attr.x1]="tick.x" [attr.x2]="tick.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-grid)" stroke-width="1"/><text [attr.x]="tick.x" [attr.y]="graph().h-7" [attr.text-anchor]="$first?'start':$last?'end':'middle'" class="replay-axis">{{shortDate(tick.date)}}</text>}
           @for(a of graph().authorLevels;track a.i){
@@ -43,6 +57,7 @@
             @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
           @for(f of graph().highlights;track f.i){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
+          @if(quickTrade()&&!confirmed()){<line class="replay-quick-entry-line" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="quickEntryY()" [attr.y2]="quickEntryY()"/>}
           @for(c of graph().candles;track c.r[0]){<line [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
           <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
