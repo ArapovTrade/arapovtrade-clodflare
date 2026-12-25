@@ -61,7 +61,7 @@ export class HomeRuBlogSeventyOneComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Карта знаний ArapovTrade: рыночная механика, технический и объёмный анализ, Вайкофф, Smart Money, риск и криптовалюты. Понятия, связи и источники.',
+        'Десять маршрутов обучения трейдингу объединяют 32 раздела бесплатного курса и 86 тематических статей. Выберите цель, изучайте теорию и переходите к практике.',
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });

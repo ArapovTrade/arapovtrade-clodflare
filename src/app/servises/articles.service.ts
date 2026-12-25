@@ -2197,16 +2197,16 @@ export class ArticlesService {
 
 
   {
-  titleUkr: 'Карта знань із трейдингу',
+  titleUkr: 'Маршрути навчання трейдингу',
   linkUkr: 'library-knowledge-map',
   descrEn:
-    'Use the ArapovTrade knowledge map to find related articles on market mechanics, technical and volume analysis, risk management and cryptocurrency.',
-  titleRus: 'Карта знаний по трейдингу',
-  titleEn: 'Trading Knowledge Map',
+    'Ten trading learning routes connect the 32 chapters of the free course with 86 thematic articles. Choose a goal, study the theory and move on to practice.',
+  titleRus: 'Маршруты обучения трейдингу',
+  titleEn: 'Trading Learning Routes',
   descrUkr:
-    'Карта знань ArapovTrade: ринкова механіка, технічний та об’ємний аналіз, Вайкофф, Smart Money, ризик і криптовалюти. Поняття, зв’язки та джерела.',
+    'Десять маршрутів навчання трейдингу поєднують 32 розділи безкоштовного курсу та 86 тематичних статей. Оберіть мету, вивчайте теорію та переходьте до практики.',
   descrRus:
-    'Карта знаний ArapovTrade: рыночная механика, технический и объёмный анализ, Вайкофф, Smart Money, риск и криптовалюты. Понятия, связи и источники.',
+    'Десять маршрутов обучения трейдингу объединяют 32 раздела бесплатного курса и 86 тематических статей. Выберите цель, изучайте теорию и переходите к практике.',
   realTitleRus:
     'Маршруты обучения трейдингу на ArapovTrade',
   realTitleUkr:
