@@ -8,7 +8,7 @@
   --lp-text:#eef5fa;--lp-muted:#b7c9d7;--lp-link:#ffcd29;--lp-line:#345164;--lp-border:#3e637a;
   --lp-panel:#122c40;--lp-card:#19384d;--lp-select:#244658;--lp-button-text:#0c263a;
 }
-.learning-panel {background:var(--lp-panel);border:1px solid var(--lp-border);border-radius:15px;padding:22px 24px;margin:24px 0 30px;box-shadow:0 4px 15px rgba(0,61,100,.045);}
+.learning-panel {overflow-anchor:none;background:var(--lp-panel);border:1px solid var(--lp-border);border-radius:15px;padding:22px 24px;margin:24px 0 30px;box-shadow:0 4px 15px rgba(0,61,100,.045);}
 .learning-panel *, .learning-mark *{box-sizing:border-box}
 .learning-panel [hidden],.learning-mark [hidden]{display:none!important}
 .learning-panel-head,.learning-detail-summary,.learning-mark-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
@@ -59,9 +59,10 @@
 .learning-mark-heading{align-items:center}
 .learning-mark-label{font-size:22px}
 .learning-mark-total{font-size:18px;font-weight:700;color:var(--lp-link);white-space:nowrap}
-.learning-mark-actions{justify-content:space-between;margin-bottom:0}
+.learning-mark-actions{justify-content:flex-start;margin-bottom:0}
 .learning-mark .learning-button-done{background:var(--lp-select);color:var(--lp-link)!important}
-.learning-mark .learning-map-link{font-size:14px;color:var(--lp-link)!important}
+.learning-mark .learning-button-secondary{background:transparent;color:var(--lp-link)!important}
+.learning-mark .learning-button-secondary:hover{background:var(--lp-select)}
 .learning-mark-chapter{padding:11px 14px;margin:15px 0}
 .learning-mark-chapter .learning-mark-label{font:700 15px/1.4 Lato,Arial,sans-serif}
 .learning-mark-chapter .learning-mark-total{font-size:14px}

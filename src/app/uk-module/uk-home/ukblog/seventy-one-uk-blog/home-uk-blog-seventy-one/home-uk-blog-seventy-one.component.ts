@@ -54,7 +54,7 @@ export class HomeUkBlogSeventyOneComponent {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Карта знань і маршрути навчання трейдингу — ArapovTrade');
+    this.titleService.setTitle('Маршрути навчання трейдингу на ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',

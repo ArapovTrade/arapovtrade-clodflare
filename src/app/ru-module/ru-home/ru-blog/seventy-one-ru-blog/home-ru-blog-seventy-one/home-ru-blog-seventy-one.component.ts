@@ -55,7 +55,7 @@ export class HomeRuBlogSeventyOneComponent {
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
     this.titleService.setTitle(
-      'Карта знаний и маршруты обучения трейдингу — ArapovTrade',
+      'Маршруты обучения трейдингу на ArapovTrade',
     );
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({

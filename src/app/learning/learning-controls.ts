@@ -1,7 +1,14 @@
 import { Router, NavigationEnd } from '@angular/router';
 import { LearningProgressService } from './learning-progress.service';
-import { articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage } from './learning-routes.data';
+import { articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, routeTokens, unitKey } from './learning-routes.data';
 import { learningLabels } from './learning-labels';
+
+export function learningReturnHref(lang: LearningLanguage, key: string, active: string): string {
+  const route = learningRoutes.find(item => item.id === active);
+  const fragment = route && routeTokens(route).some(token => unitKey(token) === key)
+    ? 'learning-route-' + route.id : 'learning-routes';
+  return '/' + lang + '/freestudying/library-knowledge-map#' + fragment;
+}
 
 /** Browser-only progressive enhancement. The original articles and course HTML remain unchanged. */
 export function installLearningControls(document: Document, router: Router, progress: LearningProgressService): () => void {
@@ -9,9 +16,9 @@ export function installLearningControls(document: Document, router: Router, prog
   if (!view) return () => {};
   let frame = 0;
   let current = '';
-  const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; total: HTMLElement}> = [];
+  const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; total: HTMLElement; map: HTMLAnchorElement}> = [];
   const refresh = () => {
-    for (const {button,key,lang,chapter,total} of controls) {
+    for (const {button,key,lang,chapter,total,map} of controls) {
       const done = progress.completed().has(key);
       const labels = learningLabels[lang];
       button.textContent = done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : labels.markArticle;
@@ -19,6 +26,9 @@ export function installLearningControls(document: Document, router: Router, prog
       button.title = done ? labels.undo : '';
       button.classList.toggle('learning-button-done', done);
       total.textContent = progress.totalDone() + ' / ' + learningUnitIds.size;
+      const href = learningReturnHref(lang, key, progress.active());
+      map.href = href;
+      map.textContent = '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute);
     }
   };
   function makeControl(lang: LearningLanguage, key: string, chapter: boolean) {
@@ -49,15 +59,16 @@ export function installLearningControls(document: Document, router: Router, prog
     button.className = 'learning-button';
     button.addEventListener('click', () => progress.toggle(key));
     actions.append(button);
-    if (!chapter) {
-      const map = document.createElement('a');
-      map.href = '/' + lang + '/freestudying/library-knowledge-map#learning-routes';
-      map.className = 'learning-map-link';
-      map.textContent = l.map + ' →';
-      actions.append(map);
-    }
+    const map = document.createElement('a');
+    map.className = 'learning-button learning-map-link learning-button-secondary';
+    map.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      void router.navigateByUrl(learningReturnHref(lang, key, progress.active()));
+    });
+    actions.append(map);
     block.append(actions);
-    controls.push({button,key,lang,chapter,total});
+    controls.push({button,key,lang,chapter,total,map});
     return block;
   }
   function render() {

@@ -2197,11 +2197,11 @@ export class ArticlesService {
   descrRus:
     'Карта знаний ArapovTrade: рыночная механика, технический и объёмный анализ, Вайкофф, Smart Money, риск и криптовалюты. Понятия, связи и источники.',
   realTitleRus:
-    'Карта знаний и маршруты обучения трейдингу — ArapovTrade',
+    'Маршруты обучения трейдингу на ArapovTrade',
   realTitleUkr:
-    'Карта знань і маршрути навчання трейдингу — ArapovTrade',
+    'Маршрути навчання трейдингу на ArapovTrade',
   realTitleEn:
-    'Trading Knowledge Map and Learning Routes — ArapovTrade',
+    'Trading Learning Routes on ArapovTrade',
   imgUkr:
     '/assets/img/content/library-learning-routes-v1.jpg',
   groupsRus: ['Трейдинг для начинающих'],

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, afterNextRender } from '@angular/core';
+import { Component, Input, Injector, OnDestroy, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ArticlesService } from '../servises/articles.service';
 import { LearningProgressService } from './learning-progress.service';
@@ -12,14 +12,16 @@ import { courseChapterTitles, learningRoutes, learningUnitIds, legacyLearningDom
   imports: [CommonModule, RouterLink],
   templateUrl: './learning-routes.component.html',
 })
-export class LearningRoutesComponent {
+export class LearningRoutesComponent implements OnDestroy {
+  private scrollFrame = 0;
+  private scrollCancel?: AbortController;
   @Input({required: true}) lang!: LearningLanguage;
   @Input() dark = false;
   readonly routes = learningRoutes;
   readonly total = learningUnitIds.size;
   readonly key = unitKey;
   readonly target = unitTarget;
-  constructor(readonly progress: LearningProgressService, private readonly articles: ArticlesService) {
+  constructor(readonly progress: LearningProgressService, private readonly articles: ArticlesService, private readonly injector: Injector) {
     afterNextRender(() => {
       this.progress.init();
       const hash = location.hash;
@@ -45,17 +47,49 @@ export class LearningRoutesComponent {
   choose(route: LearningRoute, event: MouseEvent) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
+    this.cancelRouteScroll();
     this.progress.choose(route.id);
-    // A separately opened native fragment must remain accessible without scripts.
-    const section = document.getElementById('learning-route-' + route.id);
-    if (section instanceof HTMLDetailsElement) section.open = true;
-    document.defaultView?.requestAnimationFrame(() => {
+    // Wait for Angular to reveal the chosen route before measuring its position.
+    // Scroll the window only; scrollIntoView can jump nested containers in Safari.
+    afterNextRender(() => {
+      if (this.progress.active() !== route.id) return;
+      const section = document.getElementById('learning-route-' + route.id);
       const view = document.defaultView;
-      if (!view || !section) return;
+      if (!view || !(section instanceof HTMLDetailsElement)) return;
+      section.open = true;
       const top = section.getBoundingClientRect().top;
-      if (top > view.innerHeight * .65 || top < 0) section.scrollIntoView({block:'start',behavior: view.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-    });
+      if (top >= 0 && top <= view.innerHeight * .65) return;
+      const start = view.scrollY;
+      const end = Math.max(0, start + top - 70);
+      if (view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Respect reduced-motion preferences without moving the reader unexpectedly.
+        return;
+      }
+      const controller = this.scrollCancel = new AbortController();
+      const cancel = () => this.cancelRouteScroll();
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        view.addEventListener(type, cancel, {passive: true, signal: controller.signal});
+      }
+      const duration = Math.min(800, Math.max(380, Math.abs(end - start) * .45));
+      const began = view.performance.now();
+      const step = (now: number) => {
+        if (controller.signal.aborted) return;
+        const elapsed = Math.min(1, (now - began) / duration);
+        const ease = elapsed < .5 ? 4 * elapsed ** 3 : 1 - (-2 * elapsed + 2) ** 3 / 2;
+        view.scrollTo({top: start + (end - start) * ease, behavior: 'instant'});
+        if (elapsed < 1) this.scrollFrame = view.requestAnimationFrame(step);
+        else this.cancelRouteScroll();
+      };
+      this.scrollFrame = view.requestAnimationFrame(step);
+    }, {injector: this.injector});
   }
+  private cancelRouteScroll() {
+    this.scrollCancel?.abort();
+    this.scrollCancel = undefined;
+    if (this.scrollFrame) document.defaultView?.cancelAnimationFrame(this.scrollFrame);
+    this.scrollFrame = 0;
+  }
+  ngOnDestroy() { this.cancelRouteScroll(); }
   legacyAliases(id: string): string[] { return Object.keys(legacyLearningDomains).filter(alias => legacyLearningDomains[alias] === id); }
   routeHref(id: string) { return '/' + this.lang + '/freestudying/library-knowledge-map#learning-route-' + id; }
 }

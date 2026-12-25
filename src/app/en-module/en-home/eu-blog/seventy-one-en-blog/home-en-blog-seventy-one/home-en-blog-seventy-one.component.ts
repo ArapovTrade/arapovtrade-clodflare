@@ -52,7 +52,7 @@ export class HomeEnBlogSeventyOneComponent {
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
     this.checkedGroup = this.artickleServ.selectedGroups;
-    this.titleService.setTitle('Trading Knowledge Map and Learning Routes — ArapovTrade');
+    this.titleService.setTitle('Trading Learning Routes on ArapovTrade');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
       name: 'description',
