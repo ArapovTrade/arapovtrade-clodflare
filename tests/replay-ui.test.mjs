@@ -119,9 +119,18 @@ test('replay waits for readiness and ignores nonpositive steps',()=>{
 test('actual data source and intermediate outcome are shown, and progression is chronological',()=>{
  assert.match(html,/href="https:\/\/www\.coinlore\.com\/"/);
  assert.match(html,/t\.dataSource/);
+ for(const label of ['Данные предоставлены CoinLore','Дані надано CoinLore','Data provided by CoinLore']) assert.ok(source.includes(label));
  assert.match(source,/newCase\(\)\{const next=this.candidates\(\)\[0\]/);
  assert.match(source,/this.daysRevealed\(\)<7/);
  assert.match(html,/checkpoint\(\);as snapshot/);
  assert.match(html,/selected\(\).feedback\[lang\]/);
  assert.doesNotMatch(source,/Math.random/);
+});
+
+test('author resistance and invalidation levels have contrasting dashed lines and labels',()=>{
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
+ assert.match(html,/class="replay-author-level" \[class\.replay-author-bearish\]="a.kind==='resistance'\|\|a.kind==='invalidation'"/);
+ assert.match(html,/class="replay-author-label" \[class\.replay-author-bearish\]/);
+ assert.match(css,/stroke-width:1\.85;stroke-dasharray:7 4;opacity:1/);
+ assert.match(css,/replay-author-level\.replay-author-bearish\{stroke:var\(--replay-author-red\)\}/);
 });

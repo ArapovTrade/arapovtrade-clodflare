@@ -38,9 +38,9 @@
           }
           @for(tick of graph().dates;track $index){<line [attr.x1]="tick.x" [attr.x2]="tick.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-grid)" stroke-width="1"/><text [attr.x]="tick.x" [attr.y]="graph().h-7" [attr.text-anchor]="$first?'start':$last?'end':'middle'" class="replay-axis">{{shortDate(tick.date)}}</text>}
           @for(a of graph().authorLevels;track a.i){
-            @if(!a.clipped&&a.y2-a.y1>1){<rect class="replay-author-zone" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
-            @if(!a.clipped){<line class="replay-author-level" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>}
-            @if(!a.clipped&&a.y2-a.y1>1){<line class="replay-author-level" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
+            @if(!a.clipped&&a.y2-a.y1>1){<rect class="replay-author-zone" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
+            @if(!a.clipped){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>}
+            @if(!a.clipped&&a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
           @for(f of graph().highlights;track f.i){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
           @for(c of graph().candles;track c.r[0]){<line [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
@@ -48,8 +48,8 @@
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
           @for(level of graph().levels;track level.type){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'" stroke-width="1.6" stroke-dasharray="6 4"/><line [attr.x1]="graph().w-graph().right" [attr.x2]="graph().w-graph().right+3" [attr.y1]="level.y" [attr.y2]="level.labelY" [attr.stroke]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'" stroke-width="1.3"/><rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.labelY-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'"/><text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label">{{axisPrice(level.price)}}</text>}
           @for(a of graph().authorLevels;track a.i){
-            <line class="replay-author-level" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
-            <text class="replay-author-label" [attr.x]="graph().left+5" [attr.y]="a.labelY+3">{{a.label}}</text>
+            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
+            <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left+5" [attr.y]="a.labelY+3">{{a.label}}</text>
           }
           @for(f of graph().highlights;track f.i){
             <rect class="replay-focus-outline" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>
@@ -61,7 +61,7 @@
       </div>
       <dl class="replay-ohlc"><div><dt>{{date(activeCandle()[0])}}</dt><dd>{{t.volume}} {{volume(activeCandle()[5])}}</dd></div><div><dt>{{t.open}}</dt><dd>{{price(activeCandle()[1])}}</dd></div><div><dt>{{t.high}}</dt><dd>{{price(activeCandle()[2])}}</dd></div><div><dt>{{t.low}}</dt><dd>{{price(activeCandle()[3])}}</dd></div><div><dt>{{t.close}}</dt><dd>{{price(activeCandle()[4])}}</dd></div></dl>
     </div>
-    <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource+': CoinLore'">{{t.dataSource}} ↗</a></div>
+    <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(1)">{{t.revealDay}}</button>
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
