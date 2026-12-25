@@ -23,7 +23,7 @@
         @for(c of cases;track c.id){<option [value]="c.id" [selected]="selectedId()===c.id">{{done(c.id)?'✓ ':''}}{{c.title[lang]}} · {{c.symbol.split(':').at(-1)}}</option>}
       </select>
     </div>
-    <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{selected().prompt[lang]}}</p></div></div>
+    <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{tr.decisionPrompt}}</p></div></div>
     <div class="replay-chart-block" #chartBlock>
       <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
       <div class="replay-chart-tools">
@@ -51,9 +51,9 @@
           }
           @for(tick of graph().dates;track $index){<line [attr.x1]="tick.x" [attr.x2]="tick.x" [attr.y1]="graph().top" [attr.y2]="graph().top+graph().plotH" stroke="var(--replay-grid)" stroke-width="1"/><text [attr.x]="tick.x" [attr.y]="graph().h-7" [attr.text-anchor]="$first?'start':$last?'end':'middle'" class="replay-axis">{{shortDate(tick.date)}}</text>}
           @for(a of graph().authorLevels;track a.i){
-            @if(a.y2-a.y1>1){<rect class="replay-author-zone" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
-            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>
-            @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
+            @if(a.y2-a.y1>1){<rect class="replay-author-zone" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left" [attr.y]="a.y1" [attr.width]="graph().plotW" [attr.height]="a.y2-a.y1"/>}
+            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>
+            @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
           @for(f of graph().highlights;track f.i){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
           @if(showTradeEntry()){<line class="replay-quick-entry-line" [class.replay-sell-entry]="tradeSide()==='short'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="quickEntryY()" [attr.y2]="quickEntryY()"/>}
@@ -68,9 +68,9 @@
             <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'">{{level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}</text>
           }
           @for(a of graph().authorLevels;track a.i){
-            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
-            <rect class="replay-author-tag" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left+4" [attr.y]="a.labelY-9" [attr.width]="a.labelWidth" height="18" rx="4"/>
-            <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left+4+a.labelWidth/2" [attr.y]="a.labelY+3.5" text-anchor="middle">{{a.displayLabel}}<title>{{a.label}}</title></text>
+            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
+            <rect class="replay-author-tag" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left+4" [attr.y]="a.labelY-9" [attr.width]="a.labelWidth" height="18" rx="4"/>
+            <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left+4+a.labelWidth/2" [attr.y]="a.labelY+3.5" text-anchor="middle">{{a.displayLabel}}<title>{{a.label}}</title></text>
           }
           @for(f of graph().highlights;track f.i){
             <rect class="replay-focus-outline" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>
@@ -82,7 +82,7 @@
       </div>
       @if(graph().compact){
         <ul class="replay-chart-key">
-          @for(a of graph().authorLevels;track a.i){<li><span class="replay-key-badge" [class.replay-key-bearish]="a.kind==='resistance'||a.kind==='invalidation'">{{a.marker}}</span><span>{{a.label}}</span></li>}
+          @for(a of graph().authorLevels;track a.i){<li><span class="replay-key-badge" [class.replay-key-bearish]="a.kind==='resistance'">{{a.marker}}</span><span>{{a.label}}</span></li>}
           @for(f of graph().highlights;track f.i){<li><span class="replay-key-badge replay-key-focus">{{f.marker}}</span><span>{{f.label}}</span></li>}
         </ul>
       }
@@ -116,11 +116,6 @@
         <p>{{t.change}}: <strong [class.replay-negative]="snapshot.change<0" [class.replay-positive]="snapshot.change>=0">{{signed(snapshot.change)}}</strong></p>
       </section>
     }
-    <aside class="replay-original-context" [attr.aria-label]="t.outlook">
-      <h4>{{t.outlook}}</h4>
-      <p>{{selected().thesis[lang].split('\n\n').at(-1)}}</p>
-      <a class="replay-archive-link" [routerLink]="['/',lang,'freestudying','arapov-tradingview-ideas-6-years']">{{tr.archiveLink}}</a>
-    </aside>
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
         <h4 class="replay-trade-title"><button type="button" class="replay-trade-toggle" [attr.aria-expanded]="tradeExpanded()" aria-controls="replay-trade-content" (click)="tradeExpanded.set(!tradeExpanded())"><span>{{tr.title}}</span><span aria-hidden="true">{{tradeExpanded()?'⌄':'›'}}</span></button></h4>
@@ -164,7 +159,7 @@
         <h3>{{t.result}}</h3>
         <p>{{selected().feedback[lang]}}</p>
         <p class="replay-period-change">{{t.change}}: <strong [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</strong></p>
-        <nav class="replay-sources" [attr.aria-label]="t.original"><a [href]="selected().sourceUrl">{{t.tradingview}} <span class="replay-ui-icon" aria-hidden="true">↗</span></a><a [href]="selected().outcome.sourceUrl">{{t.outcomeSource}} ↗</a>@if(archiveHref();as archive){<a [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
+        <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{tr.archiveLink}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
       </section>
     }
     <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>

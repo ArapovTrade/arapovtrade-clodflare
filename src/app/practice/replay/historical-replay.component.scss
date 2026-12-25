@@ -44,7 +44,6 @@
 
 .replay-ui-icon{font-family:Arial,sans-serif!important}
 
-.replay-original-context{margin:10px 0;padding:12px;border:1px solid var(--replay-border);border-radius:10px;background:var(--replay-panel)}.replay-original-context h4{font-size:19px;margin:0 0 5px}.replay-original-context p{margin:0;font-size:15px;line-height:1.4}.replay-original-context p:last-of-type{margin-bottom:0}.replay-original-reference{margin-top:16px!important}
 
 /* On phones, keep the active scenario close to the graph. */
 .replay-intro-mobile{display:none}
@@ -110,7 +109,6 @@
 .replay-key-badge.replay-key-focus{border-color:var(--replay-focus);color:var(--replay-focus)}
 @media(max-width:650px){.replay-chart-tools>span{font-size:12px}.replay-chart-tools .replay-quiet{font-size:12px;flex:0 0 auto;max-width:110px}}
 
-@media(max-width:650px){.replay-original-context{padding:10px}.replay-original-context h4{font-size:18px}.replay-original-context p{font-size:14px}}
 
 .replay-trade .replay-trade-title{margin:0;font-size:21px}
 .replay-trade-toggle{border:0;background:transparent;width:100%;min-height:44px;color:var(--replay-text);font:inherit;font-weight:700;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;cursor:pointer;padding:0}
@@ -148,7 +146,6 @@
 .replay-position-metrics dd{font-size:15px}
 .replay-position-pnl dd{font-size:18px}
 .replay-interim p{margin:0;font-size:15px}
-.replay-original-context .replay-archive-link{display:inline-block;margin-top:9px;font-size:14px;color:var(--replay-link);text-underline-offset:3px}
-@media(max-width:650px){.replay-terminal{padding:12px;margin:12px 0 14px}.replay-position-head h4{font-size:19px}.replay-position-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}.replay-position-metrics>div{padding:8px}.replay-position-metrics dd{font-size:14px}.replay-position-pnl dd{font-size:16px}.replay-original-context .replay-archive-link{font-size:13px}}
+@media(max-width:650px){.replay-terminal{padding:12px;margin:12px 0 14px}.replay-position-head h4{font-size:19px}.replay-position-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}.replay-position-metrics>div{padding:8px}.replay-position-metrics dd{font-size:14px}.replay-position-pnl dd{font-size:16px}}
 
 .replay-terminal .replay-position-plan{font:400 13px/1.4 Lato,Arial,sans-serif;color:var(--replay-muted);margin:8px 0 0}

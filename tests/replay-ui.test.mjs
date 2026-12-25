@@ -22,12 +22,12 @@ test('control rows group labels, deduplicate and preserve only documented ranges
  assert.deepEqual(groupReplayControls([anchor(1.37,'invalidation','1,371–1,38'),anchor(1.38,'invalidation')]),[{kind:'invalidation',values:[[1.37],[1.38]]}]);
 });
 
-test('reveal controls follow chart and precede context and decisions',()=>{
+test('reveal controls follow chart and precede decisions without author forecast',()=>{
  assert.equal((html.match(/class="replay-reveal"/g)||[]).length,1);
- const chart=html.indexOf('class="replay-chart-block"'),controls=html.indexOf('class="replay-reveal"'),context=html.indexOf('class="replay-original-context"'),decision=html.indexOf('class="replay-decision"');
- assert.ok(chart<controls&&controls<context&&context<decision);
- for (const action of ['reveal(1)','reveal(7)','reveal(maxDays())'])assert.ok(html.slice(controls,context).includes(action));
- assert.ok(html.includes('t.outlook'));
+ const chart=html.indexOf('class="replay-chart-block"'),controls=html.indexOf('class="replay-reveal"'),decision=html.indexOf('class="replay-decision"');
+ assert.ok(chart<controls&&controls<decision);
+ for (const action of ['reveal(1)','reveal(7)','reveal(maxDays())'])assert.ok(html.slice(controls,decision).includes(action));
+ assert.doesNotMatch(html,/replay-original-context|t.outlook|selected\(\).thesis/);
  assert.doesNotMatch(html,/group of controlGroups\(\)/);
  assert.match(source,/reveal\(step:number\)\{[\s\S]*?if\(!this\.canReveal\(\)[^\n]*\)return;[\s\S]*?this\.confirmed\.set\(true\)/);
 });
@@ -43,7 +43,7 @@ test('one compact, accessible situation selector contains every assignment on de
  assert.doesNotMatch(source,/mobileFiltersExpanded|onlyIncomplete|setCategory\(/);
  assert.match(html,/<details class="replay-intro-mobile"><summary>/);
  assert.match(css,/\.replay-intro-mobile\{display:none\}/);
- assert.ok(html.includes('selected().sourceUrl'));
+ assert.match(html,/archiveHref\(\)/);
  assert.match(source,/cases.slice\(cases.indexOf\(this.selectedMeta\(\)\)\+1\)/);
 });
 
@@ -63,7 +63,7 @@ test('the calculator starts collapsed and the first replay step locks the trade,
  assert.ok(html.includes('id="replay-size"'));
  assert.match(source,/planFixedPosition\(/);
  assert.match(html,/plan.riskPercent/);
- assert.ok(html.includes("selected().thesis[lang].split('\\n\\n').at(-1)"));
+ assert.match(html,/tr.decisionPrompt/);
 });
 
 test('interactive chart renders author levels and selected source observations before replay',()=>{
@@ -72,7 +72,7 @@ test('interactive chart renders author levels and selected source observations b
  assert.match(html,/class="replay-author-label"/);
  assert.match(html,/class="replay-focus-outline"/);
  assert.doesNotMatch(html,/class="replay-outcome-chart"/);
- assert.match(html,/selected\(\).outcome.sourceUrl/);
+ assert.match(html,/archiveHref\(\)/);
  assert.match(source,/this.controlGroups\(\).flatMap/);
 });
 
@@ -135,7 +135,7 @@ test('actual data source and intermediate outcome are shown, and progression is 
 
 test('author resistance and invalidation levels have contrasting dashed lines and labels',()=>{
  const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
- assert.match(html,/class="replay-author-level" \[class\.replay-author-bearish\]="a.kind==='resistance'\|\|a.kind==='invalidation'"/);
+ assert.match(html,/class="replay-author-level" \[class\.replay-author-bearish\]="a.kind==='resistance'"/);
  assert.match(html,/class="replay-author-label" \[class\.replay-author-bearish\]/);
  assert.match(css,/stroke-width:1\.85;stroke-dasharray:7 4;opacity:1/);
  assert.match(css,/replay-author-level\.replay-author-bearish\{stroke:var\(--replay-author-red\)\}/);
@@ -176,7 +176,7 @@ test('final review contains only the conclusion, signed price change and source 
  assert.ok(finished.indexOf('feedback')<finished.indexOf('replay-period-change'));
 });
 
-test('chart domain includes every documented price and draws a dashed target even far outside current candles',()=>{
+test('chart domain includes every documented price and draws forecast levels without suggesting direction',()=>{
  assert.match(source,/const controlPrices=author.flatMap\(a=>a.prices\)/);
  assert.match(source,/Math.min\(rowLow,\.\.\.controlPrices\),upper=Math.max\(rowHigh,\.\.\.controlPrices\)/);
  assert.doesNotMatch(source,/localSpan|clipped/);
@@ -185,10 +185,10 @@ test('chart domain includes every documented price and draws a dashed target eve
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},controlPrices:values=>values.flat().join('–')});
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level'},controlPrices:values=>values.flat().join('–')});
   const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
-  const target=a.authorLevels.find(l=>l.kind==='target');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
+  const target=a.authorLevels.find(l=>l.kind==='reference');assert.equal(target.label,'Key level: 77000–78000');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
  }
 });
 
@@ -248,10 +248,11 @@ test('terminal preview updates from entry to each candle and remains fixed after
  h.reveal(7);assert.deepEqual(h.displayedPosition().result,stop);
 });
 test('terminal panel sits below playback controls and original screenshot is replaced with a site link',()=>{
- const controls=html.indexOf('class="replay-reveal"'),position=html.indexOf('class="replay-result replay-trade-result replay-terminal"'),outlook=html.indexOf('class="replay-original-context"'),calculator=html.indexOf('class="replay-decision"');
- assert.ok(controls<position&&position<outlook&&outlook<calculator);
+ const controls=html.indexOf('class="replay-reveal"'),position=html.indexOf('class="replay-result replay-trade-result replay-terminal"'),calculator=html.indexOf('class="replay-decision"');
+ assert.ok(controls<position&&position<calculator);
  assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
  assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
- assert.match(html,/class="replay-archive-link".*arapov-tradingview-ideas-6-years/);
+ assert.match(html,/@if\(finished\(\)\)\{[\s\S]*class="replay-archive-link" \[href\]="archive"/);
+ assert.match(source,/forecast\?this.tr.keyLevel:this.cat\[a.kind\]/);
  assert.match(html,/displayedPosition\(\);as position/);
 });
