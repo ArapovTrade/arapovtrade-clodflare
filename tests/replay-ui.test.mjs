@@ -57,7 +57,7 @@ test('the calculator starts collapsed and the first replay step locks the trade,
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
- assert.match(html,/@else if\(!tradePlan\(\)\)\{<p role="status">\{\{tr.noTrade\}\}/);
+ assert.match(html,/@else if\(!activeTradePlan\(\)\)\{<p role="status">\{\{tr.noTrade\}\}/);
  assert.match(html,/<div class="replay-decision"/);
  assert.doesNotMatch(html,/@if\(!confirmed\(\)\|\|tradeEnabled\(\)\)/);
  assert.ok(html.includes('id="replay-size"'));
@@ -83,10 +83,10 @@ const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getTex
 const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
 const positionExports={};
 new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
-const harnessCode='class ReplayHarness { '+['tradePlan','tradeResult','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const harnessCode='class ReplayHarness { '+['tradePlan','activeTradePlan','tradeResult','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','toggleTrade','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
 const computed=fn=>fn;
 const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
-const Harness=new Function('computed','planFixedPosition','evaluateTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.evaluateTrade);
+const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade);
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
@@ -185,7 +185,7 @@ test('chart domain includes every documented price and draws a dashed target eve
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},controlPrices:values=>values.flat().join('–')});
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],tradeEnabled:()=>false,showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},controlPrices:values=>values.flat().join('–')});
   const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
   const target=a.authorLevels.find(l=>l.kind==='target');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
@@ -206,8 +206,8 @@ test('quick trade chooses stop and target on the correct side and preserves the 
   h.reset();assert.equal(h.quickTrade(),false);assert.equal(h.quickStage(),null);assert.equal(h.tradeStop(),'');assert.equal(h.tradeTarget(),'');
  }
  const h=makeHarness();h.startQuickTrade('long');h.acceptQuickPrice(95);h.cancelQuickTrade();assert.equal(h.tradeStop(),'');assert.equal(h.quickTrade(),false);assert.equal(h.tradePlan(),null);
- h.startQuickTrade('short');h.setTradeValue('stop','105');assert.equal(h.quickTrade(),false);assert.equal(h.quickStage(),null);assert.equal(h.tradeStop(),'105');
- h.startQuickTrade('long');h.acceptQuickPrice(95);h.reveal(1);assert.equal(h.tradeResult(),null);assert.equal(h.quickStage(),null);
+ h.startQuickTrade('short');h.setTradeValue('stop','105');assert.equal(h.quickTrade(),true);assert.equal(h.quickStage(),null);assert.equal(h.tradeStop(),'105');
+ h.startQuickTrade('long');h.acceptQuickPrice(95);h.reveal(1);assert.ok(h.tradeResult());assert.equal(h.quickStage(),null);assert.equal(h.quickTrade(),true);
 });
 test('chart input rejects clicks outside the price region and calculates by exact visible scale',()=>{
  const fn=ast.statements.find(s=>ts.isFunctionDeclaration(s)&&s.name?.text==='quickChartPrice'),x={};
@@ -224,4 +224,17 @@ test('trade entry line and candle marker remain visible after revealing a valid 
  assert.match(html,/@if\(showTradeEntry\(\)\)\{<line class="replay-quick-entry-line"/);
  assert.match(html,/class="replay-trade-entry-marker"/);
  assert.match(html,/\[attr.data-entry-date\]="point.date"/);
+});
+
+test('a one-click buy or sell is a valid practice position on reveal without exit levels',()=>{
+ for(const side of ['long','short']){
+  const h=makeHarness();h.startQuickTrade(side);assert.equal(h.tradePlan(),null);assert.ok(h.activeTradePlan());
+  assert.equal(h.activeTradePlan().stop,null);assert.equal(h.activeTradePlan().target,null);assert.equal(h.activeTradePlan().riskPercent,null);
+  h.reveal(1);assert.equal(h.quickTrade(),true);assert.equal(h.quickStage(),null);assert.equal(h.tradeResult().reason,'marked');
+  const result=h.tradeResult();assert.equal(result.exit,103);assert.ok(side==='long'?result.net>0:result.net<0);
+  h.reveal(7);assert.equal(h.finished(),true);assert.equal(h.tradeResult().exit,110);assert.equal(h.quickTrade(),true);
+  h.reset();assert.equal(h.activeTradePlan(),null);assert.equal(h.quickTrade(),false);
+ }
+ const h=makeHarness();h.startQuickTrade('long');h.acceptQuickPrice(99);h.reveal(1);assert.equal(h.tradeResult().reason,'stop');assert.equal(h.tradeResult().exit,99);
+ assert.match(html,/class="replay-level-label" \[class.replay-entry-axis\]/);
 });

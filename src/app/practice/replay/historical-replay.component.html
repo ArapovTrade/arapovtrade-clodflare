@@ -39,7 +39,7 @@
           </div>
           @if(quickStage()){<p class="replay-quick-hint" [class.replay-error]="quickError()" role="status">{{quickHint}}</p>}
           @else if(quickTrade()){
-            @if(tradePlan();as plan){<p class="replay-quick-hint" role="status">{{tr.quickReady}}: <strong class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</strong> · {{tr.quickReward}}: <strong [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</strong></p>}
+            @if(activeTradePlan();as plan){<p class="replay-quick-hint" role="status">@if(plan.plannedLoss!==null){ {{tr.quickReady}}: <strong class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</strong> }@if(plan.plannedProfit!==null){ @if(plan.plannedLoss!==null){ · }{{tr.quickReward}}: <strong [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</strong> }@if(plan.plannedLoss===null&&plan.plannedProfit===null){ {{tr.quickOpen}} }</p>}
             @else{<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
           }
         </div>
@@ -64,7 +64,12 @@
           @if(tradeEntryPoint();as point){<circle class="replay-trade-entry-marker" [class.replay-sell-entry]="tradeSide()==='short'" [attr.cx]="point.x" [attr.cy]="point.y" r="5" [attr.data-entry-date]="point.date"><title>{{tradeSide()==='long'?tr.quickBuy:tr.quickSell}} · {{price(tradeEntry())}} {{quoteDisplay}}</title></circle>}
           <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
-          @for(level of graph().levels;track level.type){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'" stroke-width="1.6" stroke-dasharray="6 4"/><line [attr.x1]="graph().w-graph().right" [attr.x2]="graph().w-graph().right+3" [attr.y1]="level.y" [attr.y2]="level.labelY" [attr.stroke]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'" stroke-width="1.3"/><rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.labelY-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.type==='target'?'var(--replay-support)':'var(--replay-resistance)'"/><text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label">{{axisPrice(level.price)}}</text>}
+          @for(level of graph().levels;track level.type){
+            @if(level.type!=='entry'){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.color" stroke-width="1.6" stroke-dasharray="6 4"/>}
+            <line [attr.x1]="graph().w-graph().right" [attr.x2]="graph().w-graph().right+3" [attr.y1]="level.y" [attr.y2]="level.labelY" [attr.stroke]="level.color" stroke-width="1.3"/>
+            <rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.labelY-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.color"/>
+            <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'">{{level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}</text>
+          }
           @for(a of graph().authorLevels;track a.i){
             <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
             <rect class="replay-author-tag" [class.replay-author-bearish]="a.kind==='resistance'||a.kind==='invalidation'" [attr.x]="graph().left+4" [attr.y]="a.labelY-9" [attr.width]="a.labelWidth" height="18" rx="4"/>
@@ -111,8 +116,8 @@
       <section class="replay-trade">
         <h4 class="replay-trade-title"><button type="button" class="replay-trade-toggle" [attr.aria-expanded]="tradeExpanded()" aria-controls="replay-trade-content" (click)="tradeExpanded.set(!tradeExpanded())"><span>{{tr.title}}</span><span aria-hidden="true">{{tradeExpanded()?'⌄':'›'}}</span></button></h4>
         <div id="replay-trade-content" [hidden]="!tradeExpanded()">
-        <div class="replay-trade-head"><div>@if(!confirmed()){<p>{{tr.intro}}</p>}@else if(!tradePlan()){<p role="status">{{tr.noTrade}}</p>}</div>
-          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}@else if(!tradePlan()){<button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}
+        <div class="replay-trade-head"><div>@if(!confirmed()){<p>{{tr.intro}}</p>}@else if(!activeTradePlan()){<p role="status">{{tr.noTrade}}</p>}</div>
+          @if(!confirmed()){<button type="button" class="replay-secondary" [attr.aria-expanded]="tradeEnabled()" aria-controls="replay-trade-fields" (click)="toggleTrade()">{{tradeEnabled()?tr.disable:tr.enable}}</button>}@else if(!activeTradePlan()){<button type="button" class="replay-secondary" (click)="reset()">{{t.again}}</button>}
         </div>
         @if(tradeEnabled()){
           <div id="replay-trade-fields">
@@ -130,16 +135,16 @@
               <div><label for="replay-stop">{{quoteLabel(tr.stop)}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
               <div><label for="replay-target">{{quoteLabel(tr.target)}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
             </div>
-            @if(tradePlan();as plan){
+            @if(activeTradePlan();as plan){
               <dl class="replay-metrics replay-trade-metrics">
                 <div><dt>{{tr.quantity}}, {{baseAsset()}}</dt><dd>{{quantity(plan.quantity)}}</dd></div>
                 <div><dt>{{moneyLabel(tr.notional)}}</dt><dd>{{number(plan.notional,2)}} {{moneyUnit}}</dd></div>
-                <div><dt>{{tr.risk}}</dt><dd>{{number(plan.riskPercent,2)}} %</dd></div>
-                <div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</dd></div>
-                <div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>
+                @if(plan.riskPercent!==null){<div><dt>{{tr.risk}}</dt><dd>{{number(plan.riskPercent,2)}} %</dd></div>}
+                @if(plan.plannedLoss!==null){<div><dt>{{tr.loss}}</dt><dd class="replay-negative">−{{number(plan.plannedLoss,2)}} {{moneyUnit}}</dd></div>}
+                @if(plan.plannedProfit!==null){<div><dt>{{tr.profit}}</dt><dd [class.replay-positive]="plan.plannedProfit>=0" [class.replay-negative]="plan.plannedProfit<0">{{number(plan.plannedProfit,2)}} {{moneyUnit}}</dd></div>}
               </dl>
             }@else if(!confirmed()){@if(tradeStop()||tradeTarget()){<p class="replay-error" role="status">{{tradeError()}}</p>}@else{<small class="replay-muted">{{tr.enterLevels}}</small>}}
-            @if(confirmed()&&tradePlan()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
+            @if(confirmed()&&activeTradePlan()){<small class="replay-muted"><span class="replay-ui-icon" aria-hidden="true">✓</span> {{tr.frozen}}</small>}
           </div>
         }
         </div>

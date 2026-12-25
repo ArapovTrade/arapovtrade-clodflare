@@ -5,7 +5,7 @@ import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayLanguage, ReplayCo
 import { replayFocus } from './replay-focus.data';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
-import { evaluateTrade, planFixedPosition, TradeSide } from './replay-position';
+import { evaluateTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
 import { tradeLabels } from './replay-position.labels';
 import { learningRoutes } from '../../learning/learning-routes.data';
 
@@ -93,7 +93,14 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly tradeEntry=computed(()=>this.selected().candles[this.selected().cutoffIndex][4]);
  readonly tradePlan=computed(()=>{if(!this.tradeEnabled())return null;const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));return planFixedPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:n(this.tradeStop()),target:n(this.tradeTarget())});});
  readonly tradeError=computed(()=>{const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));const eq=n(this.tradeEquity()),size=n(this.tradeSize()),fee=n(this.tradeFee()),stop=n(this.tradeStop()),target=n(this.tradeTarget()),entry=this.tradeEntry(),long=this.tradeSide()==='long';if(!(eq>0&&eq<=1e9))return this.tr.badEquity;if(!(size>0))return this.tr.badPosition;if(!(fee>=0&&fee<=5))return this.tr.badFee;if(size*(1+fee/100)>eq+4*Number.EPSILON*eq)return this.tr.positionTooLarge;if(!(stop>0)||!(long?stop<entry:stop>entry))return long?this.tr.badStopLong:this.tr.badStopShort;if(!(target>0)||!(long?target>entry:target<entry))return long?this.tr.badTargetLong:this.tr.badTargetShort;return this.tr.invalid;});
- readonly tradeResult=computed(()=>{const plan=this.tradePlan();return plan&&this.confirmed()?evaluateTrade(plan,this.selected().candles.slice(this.selected().cutoffIndex+1,this.visibleIndex()+1)):null;});
+ readonly activeTradePlan=computed(()=>{
+  const fixed=this.tradePlan();if(fixed)return fixed;
+  if(!this.tradeEnabled()||!this.quickTrade())return null;
+  const n=(s:string)=>s.trim()===''?NaN:Number(s.trim().replace(/\s/g,'').replace(',','.'));
+  const optional=(s:string)=>s.trim()===''?null:n(s);
+  return planMarketPosition({side:this.tradeSide(),equity:n(this.tradeEquity()),positionSize:n(this.tradeSize()),feePercent:n(this.tradeFee()),entry:this.tradeEntry(),stop:optional(this.tradeStop()),target:optional(this.tradeTarget())});
+ });
+ readonly tradeResult=computed(()=>{const plan=this.activeTradePlan();return plan&&this.confirmed()?evaluateTrade(plan,this.selected().candles.slice(this.selected().cutoffIndex+1,this.visibleIndex()+1)):null;});
  readonly finished=computed(()=>this.confirmed()&&this.visibleIndex()>=this.selectedMeta().revealIndex);
  readonly daysRevealed=computed(()=>this.visibleIndex()-this.selectedMeta().cutoffIndex);
  readonly maxDays=computed(()=>this.selectedMeta().revealIndex-this.selectedMeta().cutoffIndex);
@@ -139,8 +146,11 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const candles=rows.map((r,i)=>({r,x:left+(i+.5)*spacing,wickTop:y(r[2]),wickBottom:y(r[3]),bodyTop:y(Math.max(r[1],r[4])),bodyHeight:Math.max(1.2,Math.abs(y(r[1])-y(r[4]))),volumeHeight:Math.max(1,volumeH*r[5]/maxVolume),color:r[4]>=r[1]?'var(--replay-up)':'var(--replay-down)'}));
   const ticks=Array.from({length:5},(_,i)=>({price:hi-span*i/4,y:top+plotH*i/4}));
   const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
-  const levels=(this.tradeEnabled()&&(!this.confirmed()||this.tradePlan())?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]).filter((x):x is {type:'stop'|'target',price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi).map(x=>({...x,y:y(x.price),labelY:y(x.price)})).sort((a,b)=>a.y-b.y);
-  if(levels.length===2&&levels[1].y-levels[0].y<20){const center=Math.max(top+20,Math.min(top+plotH-20,(levels[0].y+levels[1].y)/2));levels[0].labelY=center-10;levels[1].labelY=center+10;}
+  const levels=[...(this.tradeEnabled()&&(!this.confirmed()||this.activeTradePlan())?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]),...(this.showTradeEntry()?[{type:'entry' as const,price:this.tradeEntry()}]:[])]
+   .filter((x):x is {type:'stop'|'target'|'entry',price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi)
+   .map(x=>({...x,y:y(x.price),labelY:y(x.price),color:x.type==='entry'?(this.tradeSide()==='long'?'#18775e':'#b64b3c'):x.type==='target'?'var(--replay-support)':'var(--replay-resistance)'})).sort((a,b)=>a.y-b.y);
+  for(let i=0;i<levels.length;i++)levels[i].labelY=Math.max(top+9,i?levels[i-1].labelY+19:top+9,levels[i].y);
+  if(levels.length&&levels.at(-1)!.labelY>top+plotH-9){levels.at(-1)!.labelY=top+plotH-9;for(let i=levels.length-2;i>=0;i--)levels[i].labelY=Math.min(levels[i].labelY,levels[i+1].labelY-19);}
   // Draw documented support, resistance and forecast levels with prices, keeping labels separated.
   const authorLevels=author.map((a,i)=>{
    const ys=a.prices.map(y),y1=Math.min(...ys),y2=Math.max(...ys);
@@ -300,14 +310,14 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  }
  toggleTrade(){if(!this.confirmed()){this.tradeEnabled.update(v=>!v);this.leaveQuickMode();}}
  setTradeSide(side:TradeSide){if(!this.confirmed()&&side!==this.tradeSide()){this.leaveQuickMode();this.tradeSide.set(side);this.tradeStop.set('');this.tradeTarget.set('');}}
- setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target')this.leaveQuickMode();({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
+ setTradeValue(field:'equity'|'size'|'fee'|'stop'|'target',value:string){if(this.confirmed())return;if(field==='stop'||field==='target'){this.quickStage.set(null);this.quickError.set(null);}({equity:this.tradeEquity,size:this.tradeSize,fee:this.tradeFee,stop:this.tradeStop,target:this.tradeTarget})[field].set(value.slice(0,18));}
  tradeReason(reason:'stop'|'target'|'ambiguous'|'marked'){return reason==='stop'?this.tr.stopHit:reason==='target'?this.tr.targetHit:reason==='ambiguous'?this.tr.ambiguous:this.tr.marked;}
 
  reveal(step:number){
   if(!this.canReveal()||!Number.isFinite(step)||step<=0)return;
   if(!this.confirmed()){
-   // Observation is available immediately; only a complete, valid plan can become a trade.
-   this.leaveQuickMode();this.confirmed.set(true);
+   // A Buy/Sell click fixes the direction even if no exit levels were supplied.
+   this.quickStage.set(null);this.quickError.set(null);this.confirmed.set(true);
   }
   const to=Math.min(this.selected().revealIndex,this.visibleIndex()+step);
   this.visibleIndex.set(to);
