@@ -837,6 +837,17 @@ $intro-line-height: null !default;
   flex-direction: column;
 }
 
+// Inline text links must share the paragraph's line boxes, not become flex items.
+.tekst-opisanye.home-platform-description {
+  display: block;
+
+  a {
+    display: inline;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
 .pochaty-navchannya {
   padding: 15px 45px;
   color: #03314b;

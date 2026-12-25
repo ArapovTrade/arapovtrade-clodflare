@@ -74,3 +74,17 @@ test('the first visible exercise is practical and each route retains self-check 
     for (const route of routes) assert.ok(p.some(n=>n.attrs.id?.startsWith('question-'+route.id+'-')),route.id);
   }
 });
+
+test('homepage trainer link sits in one normal text paragraph, with no redundant workshop link',()=>{
+ const style=read('src/app/homepage/_home.scss');
+ assert.match(style,/\.tekst-opisanye\.home-platform-description\s*\{\s*display:\s*block;\s*a\s*\{\s*display:\s*inline;/);
+ if(!existsSync(new URL(dist,root)))return;
+ for(const l of langs){
+  const home=nodes(read(dist+(l==='uk'?'index.html':l+'/main/index.html')));
+  const paragraph=home.filter(n=>n.tagName==='p'&&n.attrs.class?.split(' ').includes('home-platform-description'));
+  assert.equal(paragraph.length,1,l);
+  const links=paragraph[0].childNodes.filter(n=>n.tagName==='a');
+  assert.equal(links.length,1,l);
+  assert.equal(links[0].attrs.find(a=>a.name==='href').value,'/'+l+'/freestudying/trading-practice#historical-replay');
+ }
+});
