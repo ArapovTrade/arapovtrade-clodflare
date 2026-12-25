@@ -28,17 +28,30 @@ test('reveal controls follow chart and precede context and decisions',()=>{
  assert.ok(chart<ohlc&&ohlc<controls&&controls<context&&context<decision);
  for (const action of ['reveal(1)','reveal(7)','reveal(maxDays())'])assert.ok(html.slice(controls,context).includes(action));
  assert.ok(html.includes('group of controlGroups()'));
- assert.match(source,/this\.scrollToReveal\(\)/);
+ assert.match(source,/reveal\(step:number\)\{[\s\S]*?if\(!this\.canReveal\(\)\)return;[\s\S]*?this\.confirmed\.set\(true\)/);
 });
 
-test('mobile filters and introduction disclose their content without removing desktop controls',()=>{
+test('one compact, accessible situation selector contains every assignment on desktop and mobile',()=>{
  const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
- assert.match(source,/mobileFiltersExpanded=signal\(false\)/);
- assert.match(html,/class="replay-filter-toggle" \[attr\.aria-expanded\]="mobileFiltersExpanded\(\)" aria-controls="replay-filter-panel replay-recommended-panel"/);
+ const selector=html.slice(html.indexOf('class="replay-selector"'),html.indexOf('class="replay-case-header"'));
+ assert.match(selector,/<label for="replay-case">/);
+ assert.match(selector,/<select id="replay-case"/);
+ assert.match(selector,/@for\(c of cases;track c.id\)/);
+ assert.match(selector,/c.title\[lang\]/);
+ assert.doesNotMatch(selector,/<button|type="checkbox"|replay-category|replay-filter|replay-recommended/);
+ assert.doesNotMatch(source,/mobileFiltersExpanded|onlyIncomplete|setCategory\(/);
  assert.match(html,/<details class="replay-intro-mobile"><summary>/);
- assert.match(css,/\.replay-intro-mobile,\.replay-filter-toggle\{display:none\}/);
- assert.match(css,/@media\(max-width:650px\)\{[\s\S]*?\.replay-selector:not\(\.replay-filters-expanded\) \.replay-categories,\.replay-selector:not\(\.replay-filters-expanded\) \.replay-recommended-panel\{display:none\}/);
- assert.ok(html.indexOf('id="replay-case"')<html.indexOf('id="replay-recommended-panel"'));
+ assert.match(css,/\.replay-intro-mobile\{display:none\}/);
  assert.ok(html.includes('selected().sourceUrl'));
- assert.equal((html.match(/\(click\)="newCase\(\)"/g)||[]).length,1);
+ assert.match(source,/cases.filter\(c=>!this.done\(c.id\)&&c.id!==this.selectedId\(\)\)/);
+});
+
+test('the calculator opens immediately and the first replay step locks the trade, with observation still available',()=>{
+ assert.match(source,/tradeEnabled=signal\(true\)/);
+ assert.match(source,/this\.tradeEnabled\.set\(true\)/);
+ assert.match(source,/canReveal=computed\(\(\)=>[\s\S]*?this\.tradePlan\(\)!==null/);
+ assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
+ assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
+ assert.ok(html.includes('id="replay-trade-fields"'));
+ assert.ok(html.includes('selected().thesis[lang].split'));
 });
