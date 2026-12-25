@@ -70,7 +70,7 @@ export class LearningRoutesComponent implements OnDestroy {
       for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
         view.addEventListener(type, cancel, {passive: true, signal: controller.signal});
       }
-      const duration = Math.min(800, Math.max(380, Math.abs(end - start) * .45));
+      const duration = Math.min(1500, Math.max(700, 300 + Math.abs(end - start) * .9));
       const began = view.performance.now();
       const step = (now: number) => {
         if (controller.signal.aborted) return;

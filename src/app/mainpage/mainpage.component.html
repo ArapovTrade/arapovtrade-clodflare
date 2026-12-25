@@ -1884,31 +1884,24 @@
                   class="tekst-opisanye"
                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
                 >
-                  ArapovTrade — безкоштовна освітня платформа про трейдинг і фінансові
-                  ринки. Тут можна розібратися, як працює біржа, що показує графік
-                  ціни та як спланувати торгову угоду.
+                  ArapovTrade — безкоштовна освітня платформа з трейдингу та фінансових ринків.
                 </p>
                 <p
                   class="tekst-opisanye"
                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
                 >
-                  У безкоштовному курсі 32 розділи, які можна пройти послідовно у
-                  власному темпі. У бібліотеці можна вивчати окремі теми, зокрема
-                  акції й криптовалюти, технічний аналіз та управління ризиком. Також
-                  є відеоуроки й книжки.
+                  Основний курс із 32 розділів дає змогу послідовно вивчити теорію трейдингу з нуля. Десять тематичних маршрутів допомагають обирати матеріали з урахуванням досвіду й мети навчання: від перших кроків на деморахунку до аналізу ринку, управління ризиками та розроблення торгової системи.
                 </p>
                 <p
                   class="tekst-opisanye"
                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
                 >
-                  Визначте свій рівень. Якщо ви новачок, почніть з основ. Якщо вже
-                  торгуєте, почніть зі структури ринку й торгової системи. Якщо вас
-                  цікавить <a href="/uk/freestudying/assets-trading">окремий ринок</a>, одразу відкрийте потрібний розділ.
+                  Теорію доповнюють відеоуроки, книжки та історичні розбори ринку. Оберіть відповідний маршрут і вивчайте матеріали у власному темпі.
                 </p>
 
-                <div class="authot_button_block">
+                <div class="authot_button_block" id="choseTheWay">
                   <div
-                    (click)="scrollToFragment('choseTheWay')"
+
                     [ngClass]="{
                       'btn-section-one': true,
                       'gradient-block-orange': isDark,
@@ -1917,7 +1910,7 @@
                   >
                     <a
                       [ngStyle]="{ cursor: 'pointer' }"
-                      href="/#choseTheWay" (click)="$event.preventDefault()"
+                      routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
                       ><span
                         class="pochaty-navchannya"
                         [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
@@ -2179,116 +2172,7 @@
       </div>
     </div>
 
-    <div class="flex-row-ba" id="choseTheWay">
-      <div class="row">
-        <!-- Левая часть -->
-        <div class="left">
-          <!-- Заглушка картинки -->
-          <div class="image-wrapper">
-            <picture class="author-photo workplace-photo">
-              <source
-                type="image/webp"
-                media="(max-width: 766px)"
-                sizes="calc(100vw - 40px)"
-                srcset="
-                  /assets/redesignArapovTrade/img/six-block-main-img-764.webp 764w,
-                  /assets/redesignArapovTrade/img/six-block-main-img-1146.webp 1146w
-                "
-              />
-              <img
-                src="/assets/redesignArapovTrade/img/six-block-main-img.svg"
-                width="509" height="380"
-                fetchpriority="low"
-                loading="lazy" decoding="async"
-                alt="Робочий стіл із графіками на моніторі й ноутбуці"
-                style="width: 100%; height: 100%; object-fit: cover; object-position: center;"
-              />
-            </picture>
-          </div>
-        </div>
-
-        <!-- Правая часть -->
-        <div class="right">
-          <div class="dorogiy-chitachu">
-            <h2
-              [ngClass]="{
-                dorogiy: true,
-                'gradient-orange': isDark,
-                'gradient-blue': !isDark,
-              }"
-            >
-              Оберіть напрямок <br /><span
-                [ngClass]="{
-                  chitachu: true,
-                  'gradient-orange': isDark,
-                  'gradient-blue': !isDark,
-                }"
-              >
-                навчання під свій рівень
-              </span>
-            </h2>
-          </div>
-
-          <div class="text_second-block lato-regular">
-            <span
-              class="learning-materials lato-regular"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            >
-              У трейдера немає єдиної точки старту. Новачку потрібна база: біржа, заявки, графік,
-стилі торгівлі, ризик. Тому, хто вже торгує, корисніше звіритися зі своєю системою:
-структура, обсяг, вхід і вихід, управління ризиком.
-              <br /><br />
-              Такий маршрут заощаджує час. Замість спроби вивчити все одразу є зрозуміла
-послідовність: основи → аналіз → система → ризик → практика.
-              <br /><br />
-
-              Куди далі: якщо ви новачок, переходьте до базового курсу; якщо вже
-              торгуєте, почніть з аналізу структури та обсягу.
-            </span>
-          </div>
-
-          <!-- Кнопки -->
-          <div
-            class="buttons-row"
-            style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
-          >
-            <a
-              routerLink="/uk/freestudying/freeeducation"
-              [ngClass]="{
-                'youtube-channel': true,
-                'gradient-block-orange': isDark,
-                'gradient-block-blue': !isDark,
-              }"
-            >
-              <span
-                class="primary-button"
-                [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >
-                Я новачок
-              </span>
-            </a>
-
-            <a
-              routerLink="/uk/freestudying/practic"
-              [ngClass]="{
-                'youtube-channel': true,
-                'gradient-block-orange': isDark,
-                'gradient-block-blue': !isDark,
-              }"
-            >
-              <span
-                class="primary-button"
-                [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-              >
-                Я вже торгую
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    </main>
+  </main>
     <footer class="footer">
       <div class="footer-main-block">
         <div class="logo-body">

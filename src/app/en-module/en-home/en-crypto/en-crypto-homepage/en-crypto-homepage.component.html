@@ -1869,31 +1869,23 @@
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                ArapovTrade is a free education platform for trading and financial
-                markets. Here you can learn how exchanges work, what a price chart
-                shows, and how to plan a trade.
+                ArapovTrade is a free educational platform for trading and financial markets.
               </p>
               <p
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                The free course has 32 sections you can work through in order at your
-                own pace. The library lets you study specific topics such as stocks,
-                cryptocurrencies, technical analysis, and risk management. There are
-                also video lessons and books.
+                The main course has 32 chapters that guide you through trading theory from the basics. Ten thematic learning routes help you choose materials that match your experience and learning goals, from your first steps on a demo account to market analysis, risk management and developing a trading system.
               </p>
               <p
                 class="tekst-opisanye"
                 [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
               >
-                Choose a starting point that suits your experience. If you’re new to
-                trading, start with the basics. If you already trade, start with
-                market structure and trading systems. If you’re interested in a
-                <a href="/en/freestudying/assets-trading">particular market</a>, go straight to that section.
+                Video lessons, books and historical market analyses complement the theory. Choose a suitable learning route and study at your own pace.
               </p>
                
-              <div class="authot_button_block">
-                <div   (click)="scrollToFragment('choseTheWay')"
+              <div class="authot_button_block" id="choseTheWay">
+                <div
                   [ngClass]="{
                     'btn-section-one': true,
                     'gradient-block-orange': isDark,
@@ -1902,7 +1894,7 @@
                 >
                   <a
                     [ngStyle]="{ cursor: 'pointer' }"
-                    href="/en/main#choseTheWay" (click)="$event.preventDefault()"
+                    routerLink="/en/freestudying/library-knowledge-map" fragment="learning-routes"
                     ><span
                       class="pochaty-navchannya"
                       [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
@@ -2158,116 +2150,6 @@
       <div *ngIf="isDark" class="mask-gradient"></div>
       <div *ngIf="!isDark" class="bg-shape-1"></div>
     </div></div>
-  </div>
-
-  <div class="flex-row-ba" id="choseTheWay">
-    <div class="row">
-      <!-- Левая часть -->
-      <div class="left">
-        <!-- Заглушка картинки -->
-        <div class="image-wrapper">
-          <picture class="author-photo workplace-photo">
-            <source
-              type="image/webp"
-              media="(max-width: 766px)"
-              sizes="calc(100vw - 40px)"
-              srcset="
-                /assets/redesignArapovTrade/img/six-block-main-img-764.webp 764w,
-                /assets/redesignArapovTrade/img/six-block-main-img-1146.webp 1146w
-              "
-            />
-            <img
-              src="/assets/redesignArapovTrade/img/six-block-main-img.svg"
-              width="509" height="380"
-              fetchpriority="low"
-              loading="lazy" decoding="async"
-              alt="Desk with price charts on a monitor and a laptop"
-              style="width: 100%; height: 100%; object-fit: cover; object-position: center;"
-            />
-          </picture>
-        </div>
-      </div>
-
-      <!-- Правая часть -->
-      <div class="right">
-        <div class="dorogiy-chitachu">
-          <h2
-            [ngClass]="{
-              dorogiy: true,
-              'gradient-orange': isDark,
-              'gradient-blue': !isDark,
-            }"
-          >
-            Choose a learning path<br /><span
-              [ngClass]="{
-                chitachu: true,
-                'gradient-orange': isDark,
-                'gradient-blue': !isDark,
-              }"
-            >
-              for your level
-            </span>
-          </h2>
-        </div>
-
-        <div class="text_second-block lato-regular">
-          <span
-            class="learning-materials lato-regular"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          >
-            There's no single starting point for a trader. Beginners need the basics: exchanges,
-orders, charts, trading styles, risk. If you already trade, it's more useful to check
-your system against the fundamentals: structure, volume, entries and exits, risk
-management.
-            <br /><br />
-            This path saves time. Work through the topics in order: basics → analysis → system →
-risk → practice.
-            <br /><br />
-
-            Where next: if you're a beginner, move on to the basic course; if
-            you're already trading, start with structure and volume analysis.
-          </span>
-        </div>
-
-        <!-- Кнопки -->
-        <div
-          class="buttons-row"
-          style="display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap"
-        >
-          <a
-            routerLink="/en/freestudying/freeeducation"
-            [ngClass]="{
-              'youtube-channel': true,
-              'gradient-block-orange': isDark,
-              'gradient-block-blue': !isDark,
-            }"
-          >
-            <span
-              class="primary-button"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-            >
-              I'm a beginner
-            </span>
-          </a>
-
-          <a
-            routerLink="/en/freestudying/practic"
-            [ngClass]="{
-              'youtube-channel': true,
-              'gradient-block-orange': isDark,
-              'gradient-block-blue': !isDark,
-            }"
-          >
-            <span
-              class="primary-button"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
-            >
-              I already trade
-            </span>
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
 
   </main>
