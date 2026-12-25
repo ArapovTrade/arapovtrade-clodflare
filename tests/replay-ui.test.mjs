@@ -24,10 +24,11 @@ test('control rows group labels, deduplicate and preserve only documented ranges
 
 test('reveal controls follow chart and precede context and decisions',()=>{
  assert.equal((html.match(/class="replay-reveal"/g)||[]).length,1);
- const chart=html.indexOf('class="replay-chart-block"'),ohlc=html.indexOf('class="replay-ohlc"'),controls=html.indexOf('class="replay-reveal"'),context=html.indexOf('class="replay-original-context"'),decision=html.indexOf('class="replay-decision"');
- assert.ok(chart<ohlc&&ohlc<controls&&controls<context&&context<decision);
+ const chart=html.indexOf('class="replay-chart-block"'),controls=html.indexOf('class="replay-reveal"'),context=html.indexOf('class="replay-original-context"'),decision=html.indexOf('class="replay-decision"');
+ assert.ok(chart<controls&&controls<context&&context<decision);
  for (const action of ['reveal(1)','reveal(7)','reveal(maxDays())'])assert.ok(html.slice(controls,context).includes(action));
- assert.ok(html.includes('group of controlGroups()'));
+ assert.ok(html.includes('t.outlook'));
+ assert.doesNotMatch(html,/group of controlGroups\(\)/);
  assert.match(source,/reveal\(step:number\)\{[\s\S]*?if\(!this\.canReveal\(\)[^\n]*\)return;[\s\S]*?this\.confirmed\.set\(true\)/);
 });
 
@@ -46,8 +47,11 @@ test('one compact, accessible situation selector contains every assignment on de
  assert.match(source,/cases.slice\(cases.indexOf\(this.selectedMeta\(\)\)\+1\)/);
 });
 
-test('the calculator opens immediately and the first replay step locks the trade, with observation still available',()=>{
+test('the calculator starts collapsed and the first replay step locks the trade, with observation still available',()=>{
  assert.match(source,/tradeEnabled=signal\(true\)/);
+ assert.match(source,/tradeExpanded=signal\(false\)/);
+ assert.match(source,/this\.tradeExpanded\.set\(false\)/);
+ assert.match(html,/id="replay-trade-content" \[hidden\]="!tradeExpanded\(\)"/);
  assert.match(source,/this\.tradeEnabled\.set\(true\)/);
  assert.match(source,/canReveal=computed\(\(\)=>this\.ready\(\)&&!this\.finished\(\)\)/);
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
@@ -59,7 +63,7 @@ test('the calculator opens immediately and the first replay step locks the trade
  assert.ok(html.includes('id="replay-size"'));
  assert.match(source,/planFixedPosition\(/);
  assert.match(html,/plan.riskPercent/);
- assert.ok(html.includes('selected().thesis[lang].split'));
+ assert.ok(html.includes("selected().thesis[lang].split('\\n\\n').at(-1)"));
 });
 
 test('interactive chart renders author levels and selected source observations before replay',()=>{
@@ -86,7 +90,7 @@ const Harness=new Function('computed','planFixedPosition','evaluateTrade',ts.tra
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
- Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),hovered:sig(null),recent:sig(false),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEnabled:sig(true),tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
 test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
@@ -144,4 +148,18 @@ test('next exercise is present at every stage and selecting it wraps to the firs
  const Nav=new Function('computed','cases',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return NavHarness;')(computed,rows);
  const n=new Nav();let current=rows[0],scrolls=0;n.selectedMeta=()=>current;n.chooseCase=id=>{current=rows.find(row=>row.id===id)};n.scrollToTrainer=()=>{scrolls++};
  for(const id of ['two','three','one','two']){n.nextCase();assert.equal(current.id,id)}assert.equal(scrolls,4);
+});
+
+test('chart has a real right-hand candle margin, compact legend and no permanent candle readout',()=>{
+ assert.match(source,/rightGap=Math\.min/);
+ assert.match(source,/spacing=\(plotW-rightGap\)\/rows\.length/);
+ assert.match(source,/compact=w<520/);
+ assert.match(html,/class="replay-chart-key"/);
+ assert.match(html,/\{\{a\.displayLabel\}\}/);
+ assert.match(html,/\{\{f\.displayLabel\}\}/);
+ assert.match(html,/\{\{a\.label\}\}/);
+ assert.match(html,/\{\{f\.label\}\}/);
+ assert.match(html,/class="replay-author-tag"/);
+ assert.doesNotMatch(html,/class="replay-ohlc"/);
+ assert.doesNotMatch(html,/chartPointer|hovered\(\)/);
 });

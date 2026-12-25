@@ -14,10 +14,10 @@
 .replay-card{border:1px solid var(--replay-border);border-radius:15px;padding:20px;margin:18px 0 0;background:var(--replay-card);box-shadow:0 5px 17px rgba(0,61,100,.07);min-width:0;overflow-wrap:anywhere}
 .replay-selector{background:var(--replay-panel);border:1px solid var(--replay-line);padding:14px;border-radius:10px;margin:0 0 20px}.replay-section label,.replay-scenario legend{display:block;font-weight:700;font-size:15px;margin:0 0 6px;color:var(--replay-text)}
 .replay-section select,.replay-section input,.replay-section textarea{width:100%;min-width:0;border:1px solid var(--replay-border);background:var(--replay-card);color:var(--replay-text);border-radius:8px;padding:10px 12px;font:400 16px/1.4 Lato,Arial,sans-serif;min-height:44px;}.replay-section textarea{resize:vertical}.replay-option{cursor:pointer;min-height:42px;padding:8px 12px;border:1px solid var(--replay-line);background:var(--replay-card);color:var(--replay-text);font:700 14px/1.3 Lato,Arial,sans-serif;border-radius:8px;text-align:center}.replay-option[aria-pressed=true]{background:var(--replay-selected);border-color:var(--replay-link);color:var(--replay-link)}
-.replay-case-header small{display:block;margin-bottom:5px}.replay-chart-block{border:1px solid var(--replay-border);background:var(--replay-chart-bg);border-radius:10px;overflow:hidden;margin:12px 0 12px;min-width:0}.replay-chart-head{padding:12px 13px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--replay-panel);border-bottom:1px solid var(--replay-line)}.replay-chart-head strong{display:block;font-size:19px;color:var(--replay-text)}.replay-chart-head small{display:block;font-size:12px;color:var(--replay-muted)}.replay-chart-date{text-align:right}.replay-chart-date b{color:var(--replay-text);font-size:15px;white-space:nowrap}.replay-chart-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;color:var(--replay-muted);font-size:13px;min-width:0}.replay-chart{height:clamp(295px,38vw,390px);position:relative;width:100%;min-width:0}.replay-chart svg{display:block;width:100%;height:100%;overflow:hidden;touch-action:pan-y;user-select:none}.replay-chart svg.replay-armed{cursor:crosshair}.replay-axis{fill:var(--replay-axis);font:11px Lato,Arial,sans-serif}.replay-level-label{fill:#fff;font:11px Lato,Arial,sans-serif}.replay-ohlc{border-top:1px solid var(--replay-line);display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:6px;margin:0;padding:10px 12px;background:var(--replay-panel)}.replay-ohlc div{min-width:0}.replay-ohlc dt{font-size:12px;color:var(--replay-muted)}.replay-ohlc dd{font-size:13px;color:var(--replay-text);font-weight:700;margin:2px 0 0;white-space:nowrap}.replay-ohlc div:first-child dd{font-weight:400}
+.replay-case-header small{display:block;margin-bottom:5px}.replay-chart-block{border:1px solid var(--replay-border);background:var(--replay-chart-bg);border-radius:10px;overflow:hidden;margin:12px 0 12px;min-width:0}.replay-chart-head{padding:12px 13px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--replay-panel);border-bottom:1px solid var(--replay-line)}.replay-chart-head strong{display:block;font-size:19px;color:var(--replay-text)}.replay-chart-head small{display:block;font-size:12px;color:var(--replay-muted)}.replay-chart-date{text-align:right}.replay-chart-date b{color:var(--replay-text);font-size:15px;white-space:nowrap}.replay-chart-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;color:var(--replay-muted);font-size:13px;min-width:0}.replay-chart{height:clamp(295px,38vw,390px);position:relative;width:100%;min-width:0}.replay-chart svg{display:block;width:100%;height:100%;overflow:hidden;touch-action:pan-y;user-select:none}.replay-chart svg.replay-armed{cursor:crosshair}.replay-axis{fill:var(--replay-axis);font:11px Lato,Arial,sans-serif}.replay-level-label{fill:#fff;font:11px Lato,Arial,sans-serif}
 .replay-scenario{border:0;padding:0;margin:0 0 16px;min-width:0}.replay-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.replay-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 6px}.replay-levels>div{min-width:0}.replay-quiet{display:inline-flex;min-height:30px;align-items:center;text-align:left;border:0;background:transparent;color:var(--replay-link);font:700 13px/1.35 Lato,Arial,sans-serif;padding:5px 0;cursor:pointer}.replay-levels .replay-quiet[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}.replay-decision>label{margin-top:14px}.replay-error{color:var(--replay-down)!important;margin:6px 0!important}.replay-action-row,.replay-reveal{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.replay-action-row{margin-top:14px}.replay-reveal{margin:0 0 18px;scroll-margin-top:80px}.replay-confirmed{font-weight:700;color:var(--replay-link)}
 .replay-result{margin:19px 0 0;padding:18px;background:var(--replay-panel);border-radius:10px;border:1px solid var(--replay-border)}.replay-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 15px}.replay-metrics>div{background:var(--replay-card);border-radius:8px;border:1px solid var(--replay-line);padding:10px;min-width:0}.replay-metrics dt{font-size:12px;color:var(--replay-muted)}.replay-metrics dd{font-weight:700;font-size:16px;margin:3px 0 0;color:var(--replay-text);overflow-wrap:anywhere}.replay-metrics small{display:block;font-size:11px;font-weight:400;color:var(--replay-muted)}.replay-positive{color:var(--replay-up)!important}.replay-negative{color:var(--replay-down)!important}.replay-result ul{padding-left:22px;margin:6px 0 14px}.replay-sources{display:flex;flex-wrap:wrap;gap:9px 18px;margin:16px 0;font-size:14px}.replay-sources a{max-width:100%;}
-@media(max-width:650px){.replay-section{margin-top:30px;padding-top:18px}.replay-card{padding:12px}.replay-selector{padding:11px}.replay-start .replay-primary{width:100%}.replay-chart{height:300px}.replay-chart-head{padding:9px 8px}.replay-chart-date b{font-size:13px}.replay-chart-head small,.replay-chart-date small{font-size:11px}.replay-chart-tools{padding:8px;font-size:12px}.replay-ohlc{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.replay-ohlc>div:first-child{grid-column:span 2}.replay-ohlc dd{font-size:12px}.replay-options{grid-template-columns:repeat(2,minmax(0,1fr))}.replay-levels{gap:7px}.replay-levels label{font-size:13px}.replay-quiet{font-size:12px}.replay-action-row .replay-primary{width:100%}.replay-reveal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.replay-reveal .replay-primary{grid-column:span 2}.replay-result{padding:12px}.replay-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.replay-metrics>div{padding:8px}}
+@media(max-width:650px){.replay-section{margin-top:30px;padding-top:18px}.replay-card{padding:12px}.replay-selector{padding:11px}.replay-start .replay-primary{width:100%}.replay-chart{height:300px}.replay-chart-head{padding:9px 8px}.replay-chart-date b{font-size:13px}.replay-chart-head small,.replay-chart-date small{font-size:11px}.replay-chart-tools{padding:8px;font-size:12px}.replay-options{grid-template-columns:repeat(2,minmax(0,1fr))}.replay-levels{gap:7px}.replay-levels label{font-size:13px}.replay-quiet{font-size:12px}.replay-action-row .replay-primary{width:100%}.replay-reveal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.replay-reveal .replay-primary{grid-column:span 2}.replay-result{padding:12px}.replay-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.replay-metrics>div{padding:8px}}
 @media(max-width:360px){.replay-head{gap:8px}.replay-total strong{font-size:20px}.replay-chart-date b{font-size:12px}.replay-chart-head strong{font-size:16px}.replay-chart-head small{max-width:120px}}
 @media(prefers-reduced-motion:reduce){.replay-progress span{transition:none}}
 .replay-trade{margin:16px 0;padding:15px;border:1px solid var(--replay-border);border-radius:12px;background:var(--replay-panel)}
@@ -35,12 +35,12 @@
 .replay-metrics dd{overflow-wrap:anywhere}
 @media(max-width:650px){.replay-section{margin-top:44px;padding-top:25px}.replay-requirement{flex-basis:100%}}
 
-.replay-ohlc dd{overflow-wrap:anywhere}
+
 
 
 .replay-ui-icon{font-family:Arial,sans-serif!important}
 
-.replay-original-context{margin:18px 0;padding:15px;border:1px solid var(--replay-border);border-radius:10px;background:var(--replay-panel)}.replay-original-context h4{margin:0 0 8px}.replay-original-context p{margin:0 0 10px}.replay-original-context p:last-of-type{margin-bottom:0}.replay-original-reference{margin-top:16px!important}
+.replay-original-context{margin:10px 0;padding:12px;border:1px solid var(--replay-border);border-radius:10px;background:var(--replay-panel)}.replay-original-context h4{font-size:19px;margin:0 0 5px}.replay-original-context p{margin:0;font-size:15px;line-height:1.4}.replay-original-context p:last-of-type{margin-bottom:0}.replay-original-reference{margin-top:16px!important}
 
 /* On phones, keep the active scenario close to the graph. */
 .replay-intro-mobile{display:none}
@@ -86,7 +86,7 @@
 .replay-author-level.replay-author-bearish{stroke:var(--replay-author-red)}
 .replay-author-zone.replay-author-bearish{fill:var(--replay-author-red-bg)}
 .replay-author-label.replay-author-bearish{fill:var(--replay-author-red)}
-.replay-author-label{fill:var(--replay-author);font:700 10px Lato,Arial,sans-serif;paint-order:stroke;stroke:var(--replay-chart-bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.replay-author-label{fill:var(--replay-author);font:700 10px Lato,Arial,sans-serif;pointer-events:none}
 .replay-focus-zone{fill:var(--replay-focus-bg);pointer-events:none}
 .replay-focus-outline{fill:none;stroke:var(--replay-focus);stroke-width:1.25;stroke-dasharray:4 2;pointer-events:none}
 .replay-focus-outline.replay-focus-primary{stroke-width:2;stroke-dasharray:none}
@@ -99,3 +99,24 @@
 
 .replay-case-navigation{display:flex;justify-content:flex-end;margin-top:16px}
 @media(max-width:650px){.replay-case-navigation .replay-primary{width:100%}}
+
+/* Readable chart annotations on narrow screens: compact numbered marks and a
+   separate key keep candles, prices and levels visible at the same time. */
+.replay-author-tag{fill:var(--replay-chart-bg);stroke:var(--replay-author);stroke-width:.7;pointer-events:none}
+.replay-author-tag.replay-author-bearish{stroke:var(--replay-author-red)}
+.replay-focus-leader{stroke:var(--replay-focus);stroke-width:.85;pointer-events:none}
+.replay-chart-key{margin:0;padding:9px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;border-top:1px solid var(--replay-line);font:600 12px/1.3 Lato,Arial,sans-serif;color:var(--replay-text)}
+.replay-chart-key li{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.replay-chart-key li>span:last-child{overflow-wrap:anywhere;min-width:0}
+.replay-key-badge{display:inline-flex;flex:0 0 19px;height:19px;align-items:center;justify-content:center;border:1px solid var(--replay-author);border-radius:4px;color:var(--replay-author);background:var(--replay-chart-bg);font-weight:700}
+.replay-key-badge.replay-key-bearish{border-color:var(--replay-author-red);color:var(--replay-author-red)}
+.replay-key-badge.replay-key-focus{border-color:var(--replay-focus);color:var(--replay-focus)}
+@media(max-width:650px){.replay-chart-tools>span{font-size:12px}.replay-chart-tools .replay-quiet{font-size:12px;flex:0 0 auto;max-width:110px}}
+
+@media(max-width:650px){.replay-original-context{padding:10px}.replay-original-context h4{font-size:18px}.replay-original-context p{font-size:14px}}
+
+.replay-trade .replay-trade-title{margin:0;font-size:21px}
+.replay-trade-toggle{border:0;background:transparent;width:100%;min-height:44px;color:var(--replay-text);font:inherit;font-weight:700;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;cursor:pointer;padding:0}
+.replay-trade-toggle>span:last-child{font:700 22px/1 Lato,Arial,sans-serif;color:var(--replay-link)}
+#replay-trade-content{padding-top:10px}
+@media(max-width:650px){.replay-trade{padding:10px;margin:12px 0}.replay-trade .replay-trade-title{font-size:19px}}
