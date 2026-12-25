@@ -436,6 +436,7 @@ export class AppComponent implements OnInit, OnDestroy {
         });
 
         this.document.documentElement.lang = langCode;
+        this.preloadCriticalFonts(langCode);
         const pageName = article?.[lang === 'Ukr' ? 'titleUkr' : lang === 'En' ? 'titleEn' : 'titleRus']
           || title.split(' | ')[0];
         this.generateBreadcrumbs(langCode, urlPath, pageName);
@@ -463,6 +464,26 @@ export class AppComponent implements OnInit, OnDestroy {
       });
   }
 
+
+
+  private preloadCriticalFonts(lang: 'ru' | 'uk' | 'en'): void {
+    const base = '/assets/fonts/google-webfonts/adventpro/v33/';
+    const latin = base + 'V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4nMm4.woff2';
+    const cyrillic = base + 'V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4jMm4bHQ.woff2';
+    const paths = ['/assets/fonts/Lato/ArapovUI-Regular.woff2', latin, ...(lang === 'en' ? [] : [cyrillic])];
+    const head = this.document.head;
+    for (const path of paths) {
+      if (head.querySelector('link[rel="preload"][as="font"][href="' + path + '"]')) continue;
+      const link = this.document.createElement('link');
+      link.setAttribute('rel', 'preload');
+      link.setAttribute('as', 'font');
+      link.setAttribute('type', 'font/woff2');
+      link.setAttribute('crossorigin', 'anonymous');
+      link.setAttribute('href', path);
+      const fontSheet = head.querySelector('link[href*="google-webfonts/webfonts.css"]');
+      head.insertBefore(link, fontSheet ?? null);
+    }
+  }
 
   //delete description
   private removeMetaDescriptionIfExists() {

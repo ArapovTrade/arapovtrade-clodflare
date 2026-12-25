@@ -20,6 +20,8 @@ test('all original Google font faces are local and the shared stylesheet is vers
   assert.deepEqual(new Set([...css.matchAll(/url\(\/assets\/fonts\/google-webfonts\/([^\)]+)\)/g)].map(m => m[1])), new Set(inventory.files.map(f => f.path)));
 });
 
+test('the primary Advent face blocks substituted heading glyphs during the short font load',()=>{ assert.ok([...css.matchAll(/@font-face\{font-family:'Advent Pro'[^}]*\}/g)].every(x=>x[0].includes('font-display:block'))); });
+
 test('vendored font files match the exact recorded WOFF2 bytes and retain SIL OFL licenses', () => {
   assert.equal(inventory.files.length, 25);
   for (const entry of inventory.files) {

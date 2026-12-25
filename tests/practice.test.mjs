@@ -51,7 +51,7 @@ test('static practice pages expose every route, exercise, source and return link
  assert.equal(m.filter(n=>n.tagName==='a'&&n.attrs.href?.includes('/trading-practice#practice-route-')).length,10);
 
  assert.equal(p.filter(n=>n.attrs.rel==='canonical')[0].attrs.href,'https://arapovtrade.com/'+workshop);
- for(const r of routes){assert.ok(m.some(n=>n.tagName==='a'&&n.attrs.href==='/'+workshop+'#practice-route-'+r.id&&!n.attrs.target),l+r.id);assert.ok(p.some(n=>n.attrs.id==='practice-route-'+r.id));assert.ok(p.some(n=>n.tagName==='a'&&n.attrs.href==='/'+map+'#learning-route-'+r.id&&!n.attrs.target));}
+ for(const r of routes){assert.ok(m.some(n=>n.tagName==='a'&&n.attrs.href==='/'+workshop+'#practice-route-'+r.id&&!n.attrs.target),l+r.id);assert.ok(p.some(n=>n.attrs.id==='practice-route-'+r.id&&n.attrs.class?.includes('practice-entry-anchor')));assert.ok(p.some(n=>n.attrs.id==='practice-topic-'+r.id&&n.tagName==='details'));assert.ok(p.some(n=>n.tagName==='a'&&n.attrs.href==='/'+map+'#learning-route-'+r.id&&!n.attrs.target));}
  for(const t of practiceTasks){const [slug,fragment]=t.source.split('#');const filename=dist+l+'/freestudying/'+slug+'/index.html';assert.ok(existsSync(new URL(filename,root)),l+t.source);if(fragment)assert.ok(read(filename).includes('id="'+fragment+'"'),l+t.source);assert.ok(p.some(n=>n.tagName==='a'&&n.attrs.href==='/'+l+'/freestudying/'+t.source),l+t.source);}
  for(const n of p.filter(n=>n.tagName==='a'&&n.attrs.href?.startsWith('https://')&&!n.attrs.href.startsWith('https://arapovtrade.com/'))){assert.equal(n.attrs.target,'_blank',n.attrs.href);assert.match(n.attrs.rel??'',/noopener/);}
  }

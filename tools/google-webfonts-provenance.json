@@ -1,6 +1,6 @@
 {
   "description": "Exact Google Fonts WOFF2 files referenced by the previous production build. SIL OFL 1.1 licenses in each family directory. No changes to font binaries or unicode-range declarations.",
-  "css_sha256": "3cd579407b402132b3eba1cfba2ce4d136729dd374ca74df0a23475b880215be",
+  "css_sha256": "21633eea50178979074cb1baa2907e235011e00178fd98cdad137f1de3c660f8",
   "files": [
     {
       "source": "https://fonts.gstatic.com/s/adventpro/v33/V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4jMm4bHQ.woff2",

@@ -11,6 +11,8 @@
 .learning-panel {overflow-anchor:none;background:var(--lp-panel);border:1px solid var(--lp-border);border-radius:15px;padding:22px 24px;margin:24px 0 30px;box-shadow:0 4px 15px rgba(0,61,100,.045);}
 .learning-panel *, .learning-mark *{box-sizing:border-box}
 .learning-panel [hidden],.learning-mark [hidden]{display:none!important}
+/* Before hydration, show only the requested or default route in browsers capable of scripting. */
+@media(scripting:enabled){.learning-panel .learning-detail:not(.learning-current-route):not(:target){display:none!important}.learning-panel:not(.learning-ready):has(.learning-detail:target) .learning-detail:not(:target){display:none!important}}
 .learning-panel-head,.learning-detail-summary,.learning-mark-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .learning-kicker{display:block;font:700 12px/1.35 Lato,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--lp-link);margin-bottom:4px}
 .learning-panel .learning-title,.learning-detail-title,.learning-mark-label{display:block;font:700 24px/1.25 'Advent Pro',Lato,sans-serif;color:var(--lp-text)!important;-webkit-text-fill-color:var(--lp-text)!important;margin:0;background:none!important;letter-spacing:0;text-align:left!important}
