@@ -58,13 +58,16 @@ test('static practice pages expose every route, exercise, source and return link
 });
 
 
-test('the first visible exercise is a compact self-check and each route has self-check questions', () => {
+test('the first visible exercise is practical and each route retains self-check questions', () => {
   if(!existsSync(new URL(dist,root)))return;
   for (const lang of langs) {
     const p=nodes(read(dist+lang+'/freestudying/trading-practice/index.html'));
     const active=p.filter(n=>n.attrs.class?.split(' ').includes('practice-current-exercise'));
     assert.equal(active.length,1);
-    assert.match(active[0].attrs.id,/^question-beginner-/);
+    assert.match(active[0].attrs.id,/^exercise-/);
+    const tabs=p.filter(n=>n.tagName==='button'&&n.parentNode?.attrs?.some(a=>a.name==='class'&&a.value==='practice-tabs'));
+    assert.equal(tabs.length,20);
+    for(let i=0;i<tabs.length;i+=2){assert.equal(tabs[i].attrs['aria-pressed'],'false');assert.equal(tabs[i+1].attrs['aria-pressed'],'true');}
     assert.equal(active[0].attrs.open,'');
     assert.equal(p.filter(n=>n.attrs.class?.split(' ').includes('practice-selector-panel')).length,1);
     assert.equal(p.filter(n=>n.attrs.class?.split(' ').includes('practice-card-mini')).length,10);
