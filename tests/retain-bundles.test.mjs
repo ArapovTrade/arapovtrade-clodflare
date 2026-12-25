@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { retainBundles, MANIFEST } from '../tools/retain-bundles.mjs';
+import { retainBundles, validateRetentionCapacity, MANIFEST } from '../tools/retain-bundles.mjs';
 
 const time = new Date('2026-12-24T06:40:00Z');
 const currentMain = 'main-AAAAAAAA.js';
@@ -110,6 +110,8 @@ test('invalid paths or checksums refuse the build and never write a bogus asset'
   const wrong = mock({
     [MANIFEST]: () => response(manifest, 'application/json'),
     ['/' + oldMain]: () => response('wrong bytes'),
+    ['/' + oldChunk]: () => response(olderBytes),
+    ['/' + retainedChunk]: () => response('older-but-valid'),
   });
   await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: wrong.fetcher, now: time }), /checksum mismatch/);
   assert(!(await readdir(dir)).includes(oldMain));
@@ -121,6 +123,8 @@ test('HTML masquerading as a missing bundle and a changing live release are reje
   const htmlInstead = mock({
     [MANIFEST]: () => response(manifest, 'application/json'),
     ['/' + oldMain]: () => response('<html>not found</html>', 'text/html'),
+    ['/' + oldChunk]: () => response(olderBytes),
+    ['/' + retainedChunk]: () => response('older-but-valid'),
   });
   await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: htmlInstead.fetcher, now: time }), /Unexpected content type/);
   let count = 0;
@@ -132,4 +136,12 @@ test('HTML masquerading as a missing bundle and a changing live release are reje
   });
   await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher: changing.fetcher, now: time }), /deployment changed/);
   assert(!(await readdir(dir)).includes(oldMain));
+});
+
+
+test('large release bursts fit a bounded budget without approaching the free static asset limit', () => {
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 196 * 1024 * 1024, 9397));
+  assert.throws(() => validateRetentionCapacity(374, 8000, 100, 9397), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(374, 2904, 513 * 1024 * 1024, 9397), /Retention byte limit/);
+  assert.throws(() => validateRetentionCapacity(374, 2904, 100, 17000), /safe Cloudflare limit/);
 });
