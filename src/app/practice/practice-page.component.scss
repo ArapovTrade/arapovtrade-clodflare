@@ -9,7 +9,7 @@
 @media(max-width:650px){.practice-page{padding:0 0 14px}.practice-grid{grid-template-columns:1fr;gap:6px}.practice-grid .practice-card{padding:9px 12px}.practice-progress,.practice-exercise{padding:14px}.practice-exercise-summary strong{font-size:24px}.practice-actions .practice-primary,.practice-actions .practice-secondary{width:100%}.practice-options{gap:7px}.practice-choice{padding:10px}.practice-tabs button{font-size:13px}.practice-pagination button{font-size:13px;padding:9px 11px}}@media(prefers-reduced-motion:reduce){.practice-bar span{transition:none;}}
 
 // Same framed selector and restrained card depth as the learning map.
-.practice-selector-panel{background:var(--pp-panel);border:1px solid var(--pp-border);border-radius:15px;padding:22px 24px;margin:24px 0 30px;box-shadow:0 5px 17px rgba(0,61,100,.07);overflow-anchor:none}
+.practice-selector-panel{background:var(--pp-panel);border:1px solid var(--pp-border);border-radius:15px;padding:22px 24px;margin:34px 0 30px;box-shadow:0 5px 17px rgba(0,61,100,.07);overflow-anchor:none}
 .practice-selector-panel .practice-progress{border:0;background:transparent;padding:0;margin:0 0 20px}
 .practice-selector-panel .practice-section-title{margin:22px 0 12px!important}
 .practice-selector-panel .practice-grid{gap:9px;margin:0}
@@ -17,7 +17,7 @@
 .practice-selector-panel .practice-card.active{background:var(--pp-selected);border-color:var(--pp-link)}
 .practice-card-mini{height:4px;background:var(--pp-line);border-radius:99px;overflow:hidden;margin-top:3px}
 .practice-card-mini>span{display:block;height:100%;background:var(--pp-link);border-radius:99px}
-@media(max-width:650px){.practice-selector-panel{padding:14px 12px;margin:18px 0 24px}.practice-selector-panel .practice-grid{gap:7px}.practice-selector-panel .practice-grid .practice-card{padding:10px 12px}.practice-selector-panel .practice-section-title{margin:18px 0 10px!important}}
+@media(max-width:650px){.practice-selector-panel{padding:14px 12px;margin:24px 0 24px}.practice-selector-panel .practice-grid{gap:7px}.practice-selector-panel .practice-grid .practice-card{padding:10px 12px}.practice-selector-panel .practice-section-title{margin:18px 0 10px!important}}
 
 /* Decorative symbols use the system glyph rather than fetching the full Lato face. */
 .practice-chevron,.practice-ui-icon{font-family:Arial,sans-serif!important}
