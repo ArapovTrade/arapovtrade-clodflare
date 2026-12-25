@@ -80,7 +80,7 @@ export class PracticePageComponent implements OnDestroy {
  switchMode(kind:'practice'|'self'){this.mode.set(kind);this.currentIndex.set(this.firstIncomplete(this.selectedRoute(),kind));}
  isVisible(id:string,kind:'practice'|'self',index:number){return !this.ready()||(this.selectedRoute()===id&&this.mode()===kind&&this.currentIndex()===index);}
  listLength(id:string,kind:'practice'|'self'){return kind==='practice'?this.tasks[id].length:this.questions[id].length;}
- step(change:number){this.currentIndex.update(i=>Math.max(0,Math.min(this.listLength(this.selectedRoute(),this.mode())-1,i+change)));const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.querySelector<HTMLElement>('.practice-exercise:not([hidden])');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
+ step(change:number){this.currentIndex.update(i=>Math.max(0,Math.min(this.listLength(this.selectedRoute(),this.mode())-1,i+change)));const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.querySelector<HTMLElement>('.practice-current-route .practice-stage');if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
  answer(task:PracticeTask){return this.state().choices[task.id];}
  selected(task:PracticeTask){return this.answer(task)??this.draft()[task.id];}
  chooseOption(task:PracticeTask,i:number){if(this.answer(task)===undefined)this.draft.update(d=>({...d,[task.id]:i}));}

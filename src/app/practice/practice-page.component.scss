@@ -23,3 +23,16 @@
 .practice-chevron,.practice-ui-icon{font-family:Arial,sans-serif!important}
 
 @media(max-width:650px){.practice-route>summary{padding:12px;margin-bottom:10px}}
+
+/* A complete exercise stage includes its navigation; white response cards
+   contrast gently with the colored stage instead of merging into the page. */
+.practice-stage{background:var(--pp-panel);border:1px solid var(--pp-border);border-radius:15px;padding:20px;box-shadow:0 5px 17px rgba(0,61,100,.07);scroll-margin-top:80px;min-width:0}
+.practice-stage .practice-exercise{background:transparent;border:0;padding:0;margin:0 0 16px}
+.practice-stage .practice-choice{background:var(--pp-card);box-shadow:0 2px 6px rgba(13,55,80,.055)}
+.practice-stage .practice-choice:has(input:checked){background:var(--pp-selected)}
+.practice-stage .practice-choice.right{background:color-mix(in srgb,#429b75 12%,var(--pp-card))}
+.practice-stage .practice-choice.wrong{background:color-mix(in srgb,#cc8455 12%,var(--pp-card))}
+.practice-stage .practice-feedback{background:var(--pp-card);box-shadow:0 2px 6px rgba(13,55,80,.045)}
+.practice-stage .practice-pagination{border-top:1px solid var(--pp-border);padding-top:16px;margin-top:18px}
+@media(scripting:none){.practice-stage .practice-exercise{background:var(--pp-card);border:1px solid var(--pp-border);padding:16px;margin:0 0 12px}}
+@media(max-width:650px){.practice-stage{padding:12px}.practice-stage .practice-exercise{margin-bottom:14px}.practice-stage .practice-pagination{padding-top:12px;margin-top:14px;gap:6px}}
