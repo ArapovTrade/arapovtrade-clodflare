@@ -265,3 +265,7 @@ test('calculator preview computes position volume without opening a trade and ex
  const h=makeHarness();assert.equal(h.calculatorPlan().quantity,10);assert.equal(h.activeTradePlan(),null);h.setTradeValue('size','500');assert.equal(h.calculatorPlan().quantity,5);h.reveal(1);assert.equal(h.tradeResult(),null);h.reset();assert.equal(h.manualLevelsExpanded(),false);
  assert.match(html,/id="replay-exact-levels" \[hidden\]="!manualLevelsExpanded\(\)"/);assert.match(html,/calculatorPlan\(\);as preview/);
 });
+
+test('final link names a specific author analysis, using the established translated label',()=>{
+ assert.match(html,/class="replay-archive-link" \[href\]="archive">\{\{cat.archive\}\}/);
+});

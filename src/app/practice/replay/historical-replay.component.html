@@ -161,7 +161,7 @@
         <h3>{{t.result}}</h3>
         <p>{{selected().feedback[lang]}}</p>
         <p class="replay-period-change">{{t.change}}: <strong [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</strong></p>
-        <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{tr.archiveLink}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
+        <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
       </section>
     }
     <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
