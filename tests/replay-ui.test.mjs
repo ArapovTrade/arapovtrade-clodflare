@@ -286,3 +286,12 @@ test('active mobile attempt survives a new document, duplicate case selection an
 test('invalid quick position is never silently discarded when revealing days',()=>{
  const h=makeHarness({tradeSize:sig('20000')});h.startQuickTrade('long');h.reveal(1);assert.equal(h.visibleIndex(),0);assert.equal(h.confirmed(),false);assert.equal(h.quickTrade(),true);assert.equal(h.tradeExpanded(),true);h.setTradeValue('size','1000');h.reveal(1);assert.ok(h.tradeResult());
 });
+
+
+test('mobile terminal compacts controls and position details without reducing the chart',()=>{
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
+ assert.match(css,/\.replay-chart\{height:300px\}/);
+ assert.match(css,/grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\) minmax\(0,1.4fr\)/);
+ assert.match(css,/replay-position-metrics dd\{[^}]*white-space:normal;overflow-wrap:anywhere/);
+ assert.match(html,/replay-reveal-short/);assert.match(html,/replay-terminal-locked/);
+});

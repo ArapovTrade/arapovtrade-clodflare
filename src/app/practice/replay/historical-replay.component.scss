@@ -152,3 +152,43 @@
    position becomes a read-only status, rather than disappearing above the chart. */
 .replay-locked-entry{display:flex;align-items:center;gap:8px;min-height:34px;box-sizing:content-box;font-size:13px;color:var(--replay-muted)}
 @media(max-width:650px){.replay-locked-entry{min-height:40px;font-size:12px}}
+
+/* Compact touch interface. Keep the SVG's width, height, scales and annotations
+   unchanged; reclaim space from the surrounding header, controls and result. */
+.replay-reveal-short{display:none}
+.replay-reveal>.replay-data-source{order:-1;flex:0 0 100%;margin:0 0 -3px}
+@media(max-width:650px){
+ .replay-case-header small{font-size:11px;line-height:1.3;margin-bottom:3px}
+ .replay-case-header h3{margin-bottom:3px;line-height:1.15}
+ .replay-case-header p{margin:0 0 5px;line-height:1.3}
+ .replay-chart-block{margin:6px 0 6px}
+ .replay-chart-head{padding:5px 8px;gap:6px}
+ .replay-chart-head strong,.replay-chart-date b{line-height:1.3}
+ .replay-chart-tools{padding:1px 8px;gap:4px}
+ .replay-chart-tools .replay-quiet{padding:3px 0;min-height:30px}
+ .replay-locked-entry{min-height:27px;padding:0 8px 3px;gap:6px}
+ .replay-chart-key{padding:5px 7px;gap:3px 8px;font-size:11.5px;line-height:1.25}
+ .replay-chart-key li{gap:4px}
+ .replay-key-badge{flex-basis:17px;height:17px}
+ .replay-reveal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:4px 5px;margin:0 0 6px;align-items:center}
+ .replay-reveal>.replay-secondary,.replay-reveal>.replay-primary{min-width:0;min-height:44px;padding:6px 4px;font-size:13px;line-height:1.15;grid-column:auto}
+ .replay-reveal-long{display:none}
+ .replay-reveal-short{display:inline}
+ .replay-reveal>.replay-reset{grid-column:1;grid-row:2;min-height:36px;padding:4px 0;font-size:11.5px;line-height:1.2;justify-self:start}
+ .replay-reveal>.replay-data-source{grid-column:1/-1;grid-row:2;order:0;margin:0;font-size:11px;line-height:1.2;min-width:0;align-self:center}
+ .replay-reveal:has(>.replay-reset)>.replay-data-source{grid-column:2/-1}
+ .replay-terminal{position:relative;margin:6px 0 9px;padding:7px 9px}
+ .replay-terminal .replay-position-head{gap:4px}
+ .replay-terminal .replay-position-head h4{font-size:16px;gap:5px}
+ .replay-terminal .replay-position-head small{font-size:11px}
+ /* The status remains next to the entry on the chart; avoid a second large heading. */
+ .replay-terminal-locked .replay-position-head{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .replay-terminal .replay-position-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:4px 0 0}
+ .replay-terminal-locked .replay-position-metrics{margin:0}
+ .replay-terminal .replay-position-metrics>div{border:0;border-radius:0;background:transparent;padding:0;min-width:0}
+ .replay-terminal .replay-position-metrics dt{font-size:11px;line-height:1.15}
+ .replay-terminal .replay-position-metrics dd{font-size:13.5px;line-height:1.2;margin:2px 0 0;white-space:normal;overflow-wrap:anywhere}
+ .replay-terminal .replay-position-pnl dd{font-size:16px;line-height:1.1}
+ .replay-terminal .replay-position-plan{font-size:11px;margin:5px 0 0}
+}
+@media(max-width:350px){.replay-reveal>.replay-primary,.replay-reveal>.replay-secondary{font-size:12px}.replay-terminal .replay-position-metrics dd{font-size:12px}.replay-terminal .replay-position-pnl dd{font-size:14px}}

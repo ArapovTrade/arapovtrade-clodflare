@@ -92,15 +92,15 @@
         </ul>
       }
     </div>
-    <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(1)">{{t.revealDay}}</button>
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
-      <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())">{{t.revealAll}} →</button>
-      @if(confirmed()){<button type="button" class="replay-quiet" (click)="reset()">{{t.again}}</button>}
+      <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())" [attr.aria-label]="t.revealAll"><span class="replay-reveal-long">{{t.revealAll}} →</span><span class="replay-reveal-short" aria-hidden="true">{{t.revealAllShort}} →</span></button>
+      @if(confirmed()){<button type="button" class="replay-quiet replay-reset" (click)="reset()">{{t.again}}</button>}
+    <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     </div>
     @if(displayedPosition();as position){
-      <section class="replay-result replay-trade-result replay-terminal" aria-live="polite">
+      <section class="replay-result replay-trade-result replay-terminal" [class.replay-terminal-locked]="confirmed()" [attr.aria-label]="tr.positionTitle" aria-live="polite">
         <div class="replay-position-head">
           <h4>{{tr.positionTitle}} <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span></h4>
           <small>{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):tradeReason(position.result.reason)}}</small>
