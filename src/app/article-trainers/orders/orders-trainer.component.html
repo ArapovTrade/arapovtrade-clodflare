@@ -4,7 +4,7 @@
    <span class="orders-label">{{ t.type }}</span>
    <div class="orders-type"><button type="button" [class.selected]="type==='market'" [attr.aria-pressed]="type==='market'" (click)="setType('market')">{{t.market}}</button><button type="button" [class.selected]="type==='limit'" [attr.aria-pressed]="type==='limit'" (click)="setType('limit')">{{t.limit}}</button></div>
   </div>
-  @if(type==='limit'){<div class="orders-limit"><strong>{{t.limitPrice}}: {{price(limitPrice)}}</strong><small>{{t.choosePrice}}</small></div>}
+  @if(type==='limit'){<div class="orders-limit"><strong>{{t.limitPrice}}: {{price(limitPrice)}}</strong><small>{{t.choosePrice}}</small><small>{{t.limitRule}}</small></div>}
   <div class="orders-field" role="group" [attr.aria-label]="t.quantity">
    <span class="orders-label">{{ t.quantity }}</span>
    <div class="orders-quantities">
@@ -15,27 +15,28 @@
   <button type="button" class="orders-reset" (click)="reset()">{{t.reset}}</button>
  </section>
  <section class="orders-book" [attr.aria-label]="t.book">
-  <h4>{{ t.book }}</h4>
+  <div class="orders-book-head"><h4>{{ t.book }}</h4><div class="orders-snapshot" role="group" [attr.aria-label]="t.book"><button type="button" [class.selected]="snapshot==='before'" [attr.aria-pressed]="snapshot==='before'" (click)="snapshot='before'">{{t.before}}</button><button type="button" [class.selected]="snapshot==='after'" [attr.aria-pressed]="snapshot==='after'" [disabled]="!result" (click)="snapshot='after'">{{t.after}}</button></div></div>
   <div class="orders-column-head"><span>{{ t.price }}</span><span>{{ t.volume }}</span></div>
   <div class="orders-group-title">{{ t.ask }}</div>
   @for(level of asks;track level.price){
-   <button type="button" class="orders-level ask" [class.selected]="type==='limit'&&limitPrice===level.price" [class.executed]="fillAt('buy',level.price)>0" [attr.aria-pressed]="type==='limit'&&limitPrice===level.price" (click)="selectPrice(level.price)">
-    <span>{{price(level.price)}}</span><span>{{level.quantity}} @if(fillAt('buy',level.price)>0){<small class="fill-count">{{t.filledAt}} {{fillAt('buy',level.price)}}</small>}</span>
+   <button type="button" class="orders-level ask" [class.selected]="type==='limit'&&limitPrice===level.price" [class.executed]="fillAt('buy',level.price)>0" [class.resting]="restingAt('sell',level.price)>0" [attr.aria-pressed]="type==='limit'&&limitPrice===level.price" (click)="selectPrice(level.price)">
+    <span>{{price(level.price)}}</span><span>{{level.quantity}} @if(fillAt('buy',level.price)>0){<small class="fill-count">{{t.filledAt}} {{fillAt('buy',level.price)}}</small>} @if(restingAt('sell',level.price)>0){<small class="fill-count">{{t.own}}: {{restingAt('sell',level.price)}}</small>}</span>
    </button>
-  }
-  <div class="orders-spread">{{t.spread}} {{price(spread)}} USD</div>
+  } @empty {<p class="orders-empty">{{t.empty}}</p>}
+  <div class="orders-spread">{{t.spread}} {{price(spread)}} @if(spread!==null){USD}</div>
   <div class="orders-group-title">{{ t.bid }}</div>
   @for(level of bids;track level.price){
-   <button type="button" class="orders-level bid" [class.selected]="type==='limit'&&limitPrice===level.price" [class.executed]="fillAt('sell',level.price)>0" [attr.aria-pressed]="type==='limit'&&limitPrice===level.price" (click)="selectPrice(level.price)">
-    <span>{{price(level.price)}}</span><span>{{level.quantity}} @if(fillAt('sell',level.price)>0){<small class="fill-count">{{t.filledAt}} {{fillAt('sell',level.price)}}</small>}</span>
+   <button type="button" class="orders-level bid" [class.selected]="type==='limit'&&limitPrice===level.price" [class.executed]="fillAt('sell',level.price)>0" [class.resting]="restingAt('buy',level.price)>0" [attr.aria-pressed]="type==='limit'&&limitPrice===level.price" (click)="selectPrice(level.price)">
+    <span>{{price(level.price)}}</span><span>{{level.quantity}} @if(fillAt('sell',level.price)>0){<small class="fill-count">{{t.filledAt}} {{fillAt('sell',level.price)}}</small>} @if(restingAt('buy',level.price)>0){<small class="fill-count">{{t.own}}: {{restingAt('buy',level.price)}}</small>}</span>
    </button>
-  }
+  } @empty {<p class="orders-empty">{{t.empty}}</p>}
  </section>
 </div>
   @if(result;as r){
    <div class="orders-result" role="status" aria-live="polite" aria-atomic="true">
-    <strong>{{status}}</strong>
-    <dl><div><dt>{{t.filled}}</dt><dd>{{r.filled}} / {{r.requested}}</dd></div><div><dt>{{r.type==='limit'?t.resting:t.cancelled}}</dt><dd>{{r.remaining}}</dd></div><div><dt>{{t.average}}</dt><dd>{{price(r.averagePrice)}} @if(r.averagePrice!==null){USD}</dd></div><div><dt>{{t.slippage}}</dt><dd>{{price(r.slippage)}} @if(r.slippage!==null){USD}</dd></div></dl>
+    <div class="orders-result-head"><strong>{{status}}</strong><span [class.buy-result]="r.side==='buy'" [class.sell-result]="r.side==='sell'">{{r.side==='buy'?t.buy:t.sell}} · {{r.type==='market'?t.market:t.limit}} @if(r.limitPrice!==null){· {{price(r.limitPrice)}} USD}</span></div>
+    <dl><div><dt>{{t.filled}}</dt><dd>{{r.filled}} / {{r.requested}}</dd></div><div><dt>{{r.type==='limit'?t.resting:t.cancelled}}</dt><dd>{{r.remaining}}</dd></div><div><dt>{{t.average}}</dt><dd>{{price(r.averagePrice)}} @if(r.averagePrice!==null){USD}</dd></div><div><dt>{{t.slippage}} <small>{{t.slippageHint}}</small></dt><dd>{{price(r.slippage)}} @if(r.slippage!==null){USD}</dd></div></dl>
+    @if(r.fills.length){<div class="orders-fills"><strong>{{t.fills}}:</strong> @for(fill of r.fills;track fill.price){<span>{{fill.quantity}} × {{price(fill.price)}} USD</span>}</div>}
     @if(r.remaining>0){<p>{{r.type==='limit'?t.restingNote:t.marketNote}}</p>}
    </div>
   }
