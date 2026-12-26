@@ -96,7 +96,7 @@
 .replay-focus-leader{stroke:var(--replay-focus);stroke-width:.85;pointer-events:none}
 .replay-chart-key{margin:0;padding:9px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;border-top:1px solid var(--replay-line);font:600 12px/1.3 Lato,Arial,sans-serif;color:var(--replay-text)}
 .replay-chart-key li{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
-.replay-chart-key li>span:last-child{overflow-wrap:anywhere;min-width:0}
+.replay-chart-key li>span:last-child{overflow-wrap:normal;word-break:normal;min-width:0}
 .replay-key-badge{display:inline-flex;flex:0 0 19px;height:19px;align-items:center;justify-content:center;border:1px solid var(--replay-author);border-radius:4px;color:var(--replay-author);background:var(--replay-chart-bg);font-weight:700}
 .replay-key-badge.replay-key-bearish{border-color:var(--replay-author-red);color:var(--replay-author-red)}
 .replay-key-badge.replay-key-focus{border-color:var(--replay-focus);color:var(--replay-focus)}

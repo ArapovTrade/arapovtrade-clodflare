@@ -1,11 +1,11 @@
 // Actual complete daily BTC/USD candles. No interpolation or synthetic wicks.
 import type { ReplayCase, ReplayCandle, ReplaySourceCase } from './historical-replay.data';
-export const REVEAL_DAYS = 21;
+export const REVEAL_DAYS = 28;
 const dayMs=86400000;
 export function createReplayModel(source:ReplaySourceCase, market:readonly ReplayCandle[]):ReplayCase {
  const {marketStartIndex:offset,cutoffIndex,revealIndex}=source;
  if(!Number.isInteger(offset)||offset<0||!Number.isInteger(cutoffIndex)||cutoffIndex<0||
-    revealIndex-cutoffIndex!==REVEAL_DAYS||offset+revealIndex>=market.length)
+    revealIndex-cutoffIndex!==Math.min(REVEAL_DAYS,market.length-offset-cutoffIndex-1)||revealIndex<=cutoffIndex||offset+revealIndex>=market.length)
    throw new Error('Invalid historical window: '+source.id);
  const rows=market.slice(offset,offset+revealIndex+1);
  for(let i=0;i<rows.length;i++){

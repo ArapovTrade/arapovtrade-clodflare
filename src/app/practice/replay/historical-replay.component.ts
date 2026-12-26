@@ -13,6 +13,8 @@ export const REPLAY_KEY = 'arapov-replay-coinlore-v3';
 const ATTEMPT_KEY = 'arapov-replay-attempt-v1';
 const cases = replayMetadata;
 const CASE_IDS = new Set(cases.map(c => c.id));
+/** Keep digit groups together even in the narrow numbered mobile key. */
+export function keepPriceGroups(text:string):string{return text.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'\u00a0');}
 
 const replayNumberFormats = new Map<string, Intl.NumberFormat>();
 const replayDateFormats = new Map<string, Intl.DateTimeFormat>();
@@ -35,7 +37,7 @@ const labels = {
   days:'дней',
   aboutTrainer:'Как работает тренажёр',
   title:'Тренажёр торговых сценариев',
-  intro:'Разбирайте 30 последовательных ситуаций по биткоину за 2026 год. Самостоятельно принимайте торговые решения и проверяйте результат, открывая до 21 дневной свечи.',
+  intro:'Разбирайте 30 последовательных ситуаций по биткоину за 2026 год. Самостоятельно принимайте торговые решения и проверяйте результат, открывая до 28 дневных свечей.',
   start:'Начать тренажёр',
   collapse:'Свернуть тренажёр',
   all:'Выберите учебную ситуацию',
@@ -73,7 +75,7 @@ const labels = {
   days:'днів',
   aboutTrainer:'Як працює тренажер',
   title:'Тренажер торгових сценаріїв',
-  intro:'Розбирайте 30 послідовних ситуацій щодо біткоїна за 2026 рік. Самостійно приймайте торгові рішення та перевіряйте результат, відкриваючи до 21 денної свічки.',
+  intro:'Розбирайте 30 послідовних ситуацій щодо біткоїна за 2026 рік. Самостійно приймайте торгові рішення та перевіряйте результат, відкриваючи до 28 денних свічок.',
   start:'Почати тренажер',
   collapse:'Згорнути тренажер',
   all:'Оберіть навчальну ситуацію',
@@ -111,7 +113,7 @@ const labels = {
   days:'days',
   aboutTrainer:'How the trainer works',
   title:'Trading Scenario Trainer',
-  intro:'Explore 30 chronological Bitcoin scenarios from 2026. Make your own trading decisions and check the result by revealing up to 21 daily candles.',
+  intro:'Explore 30 chronological Bitcoin scenarios from 2026. Make your own trading decisions and check the result by revealing up to 28 daily candles.',
   start:'Start chart trainer',
   collapse:'Collapse trainer',
   all:'Choose a practice scenario',
@@ -342,7 +344,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  // Keep every source annotation's legend slot stable as the 30-candle window
  // advances. Hide the unavailable label without removing its reserved layout slot.
  readonly chartFocusKey=computed(()=>{
-  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:r.point===undefined?r.label[this.lang]:this.focusLabel(r),visible:g.highlights.some(h=>h.i===i)})):[];
+  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:this.focusLabel(r),visible:g.highlights.some(h=>h.i===i)})):[];
  });
 
  /** Explicit point semantics: the annotated candle's own low/high or a real
@@ -354,7 +356,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   return f.point==='low'?row[3]:f.point==='high'?row[2]:f.point;
  }
  focusLabel(f:ReplayFocus):string{
-  const label=f.label[this.lang],value=this.focusPointValue(f);
+  const label=keepPriceGroups(f.label[this.lang]),value=this.focusPointValue(f);
   if(value===null)return label;
   const rounded=this.axisPrice(value);
   return typeof f.point==='number'&&label.replace(/[\s,]/g,'').includes(String(value))?label:label+': '+rounded;
@@ -392,7 +394,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  price(n:number){return this.number(n,this.pricePrecision());}
  controlPrices(values:readonly (readonly number[])[]){
   const formatter=replayNumberFormat(this.locale,0,12);
-  return values.map(value=>value.map(n=>formatter.format(n)).join('–')).join(', ');
+  return keepPriceGroups(values.map(value=>value.map(n=>formatter.format(n)).join('–')).join(', '));
  }
  quantity(n:number){return this.number(n,n>=1000?0:n>=1?3:6);}
  axisPrice(n:number){return this.number(n,this.axisPrecision());}
@@ -410,7 +412,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  }
 
  get locale(){return this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US';}
- number(n:number, digits=0){return replayNumberFormat(this.locale,digits,digits).format(n);}
+ number(n:number, digits=0){return keepPriceGroups(replayNumberFormat(this.locale,digits,digits).format(n));}
  date(s:string){if(s.startsWith('S'))return this.step(s);return replayDateFormat(this.locale).format(new Date(s.slice(0,10)+'T00:00:00Z'));}
  shortDate(s:string){if(s.startsWith('S')){const n=Number(s.slice(1));return n>0?'+'+n:String(n);}return this.lang==='en'?s.slice(5):s.slice(8,10)+'.'+s.slice(5,7);}
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}

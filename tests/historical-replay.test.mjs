@@ -16,19 +16,19 @@ const {planTrade,evaluateTrade}=values('src/app/practice/replay/replay-position.
 const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
 const langs=['ru','uk','en'];
 const approximate=(a,b)=>assert.ok(Math.abs(a-b)<0.01,a+' != '+b);
-test('30 chronological 2026 BTC/USD reviews; exact CoinLore candles and 21 UTC days, no interpolation',()=>{
+test('30 chronological 2026 BTC/USD reviews; exact CoinLore candles and up to 28 UTC days, no interpolation',()=>{
  const cases=historicalReplay.cases;
- assert.equal(cases.length,30); assert.equal(new Set(cases.map(c=>c.id)).size,30);
+ assert.equal(cases.length,30);assert.equal(cases.filter(c=>c.revealIndex-c.cutoffIndex===28).length,coinloreCandles.length===366?30:29); assert.equal(new Set(cases.map(c=>c.id)).size,30);
  assert.deepEqual(cases.map(c=>c.publishedAt),cases.map(c=>c.publishedAt).sort());
  assert.deepEqual([...new Set(cases.map(c=>c.symbol))],['COINLORE:BTCUSD']);
  for(const c of cases){
   assert.ok(c.publishedAt.startsWith('2026')); assert.equal(c.quoteAsset,'USD');
-  assert.equal(c.revealIndex-c.cutoffIndex,21);assert.ok(c.cutoffIndex>=23&&c.cutoffIndex<=49);
+  assert.equal(c.revealIndex-c.cutoffIndex,Math.min(28,coinloreCandles.length-1-c.marketStartIndex-c.cutoffIndex));assert.ok(c.cutoffIndex>=23&&c.cutoffIndex<=49);
   assert.equal(c.candles[c.cutoffIndex+1][0],c.publishedAt.slice(0,10));
   assert.deepEqual(c.candles,coinloreCandles.slice(c.marketStartIndex,c.marketStartIndex+c.revealIndex+1));
-  assert.equal(c.candles.at(-1)[0],new Date(Date.parse(c.publishedAt.slice(0,10))+20*86400000).toISOString().slice(0,10));
+  assert.equal(c.candles.at(-1)[0],new Date(Date.parse(c.publishedAt.slice(0,10))+(c.revealIndex-c.cutoffIndex-1)*86400000).toISOString().slice(0,10));
   assert.match(publications[c.id].media,/^video/); assert.equal(publications[c.id].symbol,c.sourceSymbol);
-  assert.match(publications[c.outcome.id].media,/^video/);assert.ok(c.outcome.publishedAt.slice(0,10)>=c.candles.at(-1)[0]);
+  assert.match(publications[c.outcome.id].media,/^video/);assert.ok(c.outcome.publishedAt.slice(0,10)>=c.candles[c.cutoffIndex+21][0]); // Original companion review is retained; the market window can extend beyond it.
   assert.equal(c.outcome.sourceUrl,publications[c.outcome.id].url);
   assert.ok(existsSync(new URL('public/assets/tv/images/'+c.id+'.webp',root)));
   assert.ok(existsSync(new URL('public/assets/tv/images/'+c.outcome.id+'.webp',root)));
@@ -43,7 +43,7 @@ test('30 chronological 2026 BTC/USD reviews; exact CoinLore candles and 21 UTC d
  assert.ok(cases.some(c=>c.stats.changePct>0)&&cases.some(c=>c.stats.changePct<0));
 });
 test('provider OHLCV is complete, real dated contiguous rows and valid candle bounds',()=>{
- assert.equal(coinloreCandles.length,359);
+ assert.ok([365,366].includes(coinloreCandles.length));
  for(const [i,[date,o,h,l,c,v]] of coinloreCandles.entries()){
   assert.match(date,/^202[56]-\d{2}-\d{2}$/);assert.ok([o,h,l,c,v].every(Number.isFinite));
   assert.ok(l>0&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&v>0);
@@ -185,5 +185,5 @@ test('point annotations identify the exact visible wick or crossed level',()=>{
   const c=byId(id),f=replayFocus[id];assert.deepEqual([f,...(f.extra??[])].map(a=>[c.candles[a.from][0],a.point]),points);
   for(const a of [f,...(f.extra??[])]){const ix=a.from,k=a.point==='low'?3:2,r=c.candles[ix];if(a.point==='low')assert.ok(r[k]<=c.candles[ix-1][k]&&r[k]<=c.candles[ix+1][k],id);else assert.ok(r[k]>=c.candles[ix-1][k]&&r[k]>=c.candles[ix+1][k],id);}
  }
- const higher=byId('dI0hzk2D');assert.ok(higher.candles.slice(higher.cutoffIndex+1).some(r=>r[4]<65301.468461538));assert.match(higher.feedback.ru,/65 300/);
+ const higher=byId('dI0hzk2D');assert.ok(higher.candles.slice(higher.cutoffIndex+1).some(r=>r[4]<65301.468461538));assert.match(higher.feedback.ru,/65[\s\u00a0]300/);
 });

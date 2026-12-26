@@ -304,7 +304,7 @@ test('replay controls reserve the same toolbar height and legend slots throughou
  assert.match(html,/replay-step-hint-short/);
  const code='class LegendHarness { '+member('chartFocusKey')+' }';
  const Legend=new Function('computed',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return LegendHarness;')(computed);
- const h=new Legend();h.lang='ru';h.focus=()=>({label:{ru:'Первый'},extra:[{label:{ru:'Второй'}}]});
+ const h=new Legend();h.lang='ru';h.focusLabel=f=>f.label[h.lang];h.focus=()=>({label:{ru:'Первый'},extra:[{label:{ru:'Второй'}}]});
  let visible=[{i:0},{i:1}];h.graph=()=>({authorLevels:[{},{}],highlights:visible});
  assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:true},{marker:'4',label:'Второй',visible:true}]);
  visible=[{i:1}];assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:false},{marker:'4',label:'Второй',visible:true}]);
@@ -316,4 +316,16 @@ test('rapid taps on replay controls do not request double-tap magnification',()=
  assert.match(css,/\.replay-section button,\.replay-section select,\.replay-data-source a\{touch-action:manipulation\}/);
  const index=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
  assert.doesNotMatch(index,/user-scalable\s*=\s*no|maximum-scale\s*=\s*1/);
+});
+
+test('grouped prices cannot break inside mobile legend numbers',()=>{
+ const fn=ast.statements.find(s=>ts.isFunctionDeclaration(s)&&s.name?.text==='keepPriceGroups');
+ const out={};new Function('exports',ts.transpileModule(fn.getText(ast),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(out);
+ const group=out.keepPriceGroups;
+ assert.equal(group('Підхід до 80 000'),'Підхід до 80\u00a0000');
+ assert.equal(group('79 000–80 000'),'79\u00a0000–80\u00a0000');
+ assert.equal(group('1 000 000'),'1\u00a0000\u00a0000');
+ assert.equal(group('Approach to 80,000'),'Approach to 80,000');
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
+ assert.match(css,/replay-chart-key li>span:last-child\{overflow-wrap:normal;word-break:normal/);
 });
