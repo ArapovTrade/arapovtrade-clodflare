@@ -85,6 +85,8 @@
 <!-- Added English explanatory diagram: vwap-test-record-en.webp -->
 
 
+
+<app-article-visual-practice id="article-topic-practice" lang="en" kind="vwap-indicator" [dark]="isDark"></app-article-visual-practice>
 <h2 id="topic-10" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>How does VWAP work?</span></summary><div class="library-faq-answer"><p>VWAP is the average price over a defined period, weighted by trading volume. Multiply each trade’s price by its quantity, add the results and divide by the total quantity. A session VWAP resets when the trading session starts, and a bar-based VWAP approximates the trade-by-trade calculation.</p></div></details>
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Which markets and timeframes is VWAP useful for?</span></summary><div class="library-faq-answer"><p>Use it where suitable volume data are available, and identify their source. A session VWAP used to study movement within the day needs an intraday chart. An anchored calculation can cover a longer period. Neither is a market-wide average unless the underlying data actually cover that market.</p></div></details>

@@ -57,7 +57,9 @@
 <p>Зафиксируйте инструмент, таймфрейм, параметры и одно проверяемое условие, например пересечение после закрытия свечи. Поэтапно открывайте следующие бары без просмотра будущего и записывайте как подходящие, так и неудачные случаи. Менять настройки после каждого неудобного примера означает подгонять историю, а не проверять правило.</p>
 <p>Сигнал стохастика сам по себе не задаёт объём сделки или допустимый убыток. Эти условия определяются отдельно; их объясняет <a href="https://arapovtrade.com/ru/freestudying/risk-management#topic-02" target="_blank" rel="noopener">риск-менеджмент</a>.</p>
 </section>
-<section><h2 id="topic-06" style="margin:36px 0 16px;">Часто задаваемые вопросы</h2><div class="library-faq">
+<section>
+<app-article-visual-practice id="article-topic-practice" lang="ru" kind="stochastic-oscillator" [dark]="isDark"></app-article-visual-practice>
+<h2 id="topic-06" style="margin:36px 0 16px;">Часто задаваемые вопросы</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Что показывает стохастик?</span></summary><div class="library-faq-answer"><p>Сырая %K показывает, где закрылась свеча относительно максимума и минимума выбранного диапазона. Сглаженная линия учитывает и предыдущие значения %K.</p></div></details>
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Как настроить стохастик?</span></summary><div class="library-faq-answer"><p>Для распространённой настройки медленного стохастика начните с окна в 14 баров, сглаживания %K на 3 бара и периода %D в 3 бара. Названия полей и способ сглаживания проверьте в своей платформе.</p></div></details>
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Как читать сигналы стохастика?</span></summary><div class="library-faq-answer"><p>Смотрите на зоны и пересечения линий стохастика. Значения выше 80 относят к зоне перекупленности, ниже 20 — к зоне перепроданности. Пересечение основной линии с сигнальной снизу вверх считают бычьим сигналом. Пересечение сверху вниз считают медвежьим.</p></div></details>

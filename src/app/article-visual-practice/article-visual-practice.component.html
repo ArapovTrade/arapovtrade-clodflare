@@ -1,0 +1,38 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>{{t.practice}}: {{exercise.title[lang]}}</span><i aria-hidden="true"></i></summary>
+  <div class="micro-body">
+   <p>{{t.intro}}</p>
+   <div class="micro-tabs micro-two" role="group" [attr.aria-label]="t.case">
+    @for(c of exercise.cases;track $index){<button type="button" [attr.aria-pressed]="index()===$index" (click)="choose($index)">{{t.case}} {{$index+1}}</button>}
+   </div>
+   <p>{{scenario.description[lang]}}</p>
+   <figure class="micro-figure">
+    <figcaption><b>{{scenario.chartTitle[lang]}}</b><span>{{t.illustrative}}</span></figcaption>
+    <svg class="visual-plot" viewBox="0 0 360 174" role="img" [attr.aria-label]="scenario.chartTitle[lang]">
+     <title>{{scenario.chartTitle[lang]}}</title>
+     @for(tick of ticks;track $index){<line class="micro-grid" x1="36" x2="330" [attr.y1]="Y(tick)" [attr.y2]="Y(tick)"/><text class="micro-axis" x="32" [attr.y]="Y(tick)+3" text-anchor="end">{{format(tick)}}</text>}
+     @if(scenario.candles){
+      @for(v of scenario.series[0].values;track $index){<line [attr.stroke]="candleColor($index)" stroke-width="2" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(scenario.series[1].values[$index])" [attr.y2]="Y(scenario.series[2].values[$index])"/><rect [attr.fill]="candleColor($index)" [attr.x]="X($index)-candleWidth/2" [attr.y]="candleTop($index)" [attr.width]="candleWidth" [attr.height]="candleHeight($index)"/>}
+     }@else if(scenario.bar){
+      @for(v of scenario.series[0].values;track $index){<rect fill="#087fba" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="Y(v)" [attr.height]="Y(0)-Y(v)"/>}
+     }@else{
+      @for(s of scenario.series;track $index){<polyline class="series-line" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.dashed?'5 4':null" [attr.points]="points(s)"/>@if(!s.dashed){@for(v of s.values;track $index){<circle [attr.fill]="s.color" [attr.cx]="X($index)" [attr.cy]="Y(v)" r="2.7"/>}}}
+     }
+     @for(label of scenario.labels;track $index){<text class="micro-axis" [attr.x]="X($index)" y="164" text-anchor="middle">{{label}}</text>}
+    </svg>
+    @if(scenario.volume){<svg class="visual-plot" viewBox="0 0 360 82" role="img" [attr.aria-label]="lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'"><text class="micro-axis" x="34" y="12">{{lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'}}</text>@for(v of scenario.volume;track $index){<rect fill="#087fba" opacity=".65" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="76-volumeHeight(v)" [attr.height]="volumeHeight(v)"/>}</svg>}@if(!scenario.candles){<div class="visual-legend">@for(s of scenario.series;track $index){<span><i [style.background]="s.color"></i>{{s.label[lang]}}</span>}</div>}
+   </figure>
+   <div class="visual-values" [attr.aria-label]="t.values">
+    @for(s of scenario.series;track $index){<div><b>{{s.label[lang]}}</b><span>{{formatted(s)}}</span></div>}
+   </div>
+   <p class="visual-question"><strong>{{scenario.question[lang]}}</strong></p>
+   <div class="visual-choices" role="group" [attr.aria-label]="scenario.question[lang]">
+    @for(option of scenario.options;track $index){<button type="button" [attr.aria-pressed]="answer===$index" [class.correct]="answer!==null&&$index===scenario.correct" [class.incorrect]="answer===$index&&answer!==scenario.correct" [disabled]="answer!==null" (click)="select($index)">{{option[lang]}}</button>}
+   </div>
+   @if(answer!==null){<div class="micro-feedback" aria-live="polite"><b>{{answer===scenario.correct?t.correct:t.explain}}</b><p>{{scenario.explanation[lang]}}</p></div>}
+   <div class="micro-actions"><button class="micro-reset" type="button" (click)="reset()">{{t.reset}}</button>@if(index()+1<exercise.cases.length&&answer!==null){<button class="micro-primary" type="button" (click)="choose(index()+1)">{{t.next}}</button>}</div>
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>
