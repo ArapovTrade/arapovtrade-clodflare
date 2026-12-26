@@ -1,3 +1,4 @@
+import { openCourseFragment, toggleCourseChapter, toggleCourseModule } from '../../../../../course/course-chapters';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import { courseMetadata } from '../../../../../servises/course-metadata';
@@ -98,12 +99,13 @@ export class HomeUkFourtyFiveComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
   scrollToFragment(fragment: string) {
-    this.document.defaultView?.requestAnimationFrame(() => {
-      this.document.getElementById(fragment)?.scrollIntoView({
-        behavior: 'instant',
-        block: 'start',
-      });
-    });
+    openCourseFragment(this.document, fragment);
+  }
+  toggleChapter(fragment: string, event: MouseEvent) {
+    toggleCourseChapter(this.document, fragment, event);
+  }
+  toggleModule(id:string,event:MouseEvent) {
+    toggleCourseModule(this.document,id,event);
   }
 
   // Вызывай этот метод при клике на ссылку

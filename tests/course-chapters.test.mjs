@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { HtmlParser } from '@angular/compiler';
+
+const paths = {
+ ru:'src/app/ru-module/ru-home/ru-trading/fourty-five-ru-artickle/home-ru-fourty-five/home-ru-fourty-five.component.html',
+ uk:'src/app/uk-module/uk-home/uk-trading/fourty-five-uk-artickle/home-uk-fourty-five/home-uk-fourty-five.component.html',
+ en:'src/app/en-module/en-home/en-trading/fourty-five-en-artickle/home-en-fourty-five/home-en-fourty-five.component.html',
+};
+const ids = 'roadmap start terminal demoschet spredLotLongShort ordertypes levarage ta phases pcl reversals strength volume working-with-levels wyckoff effort wyckoff-large-capital entry psychology size fear cognitivebiases reducingbias indicatorsInTrading fundamentalAnalysis system howToLeave math mistakes chooseTheBroker exchange-trade demo tradingJournal'.split(' ');
+const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
+const cls=(n,c)=>(attr(n,'class')||'').split(/\s+/).includes(c);
+function* all(nodes){for(const n of nodes){yield n;if(n.children)yield* all(n.children)}}
+
+test('course keeps 32 lessons plus the roadmap in native disclosure sections with unchanged direct anchors',()=>{
+ for (const [lang,file] of Object.entries(paths)){
+  const src=fs.readFileSync(file,'utf8'),parsed=new HtmlParser().parse(src,file);assert.equal(parsed.errors.length,0);
+  const nodes=[...all(parsed.rootNodes)],parts=nodes.filter(n=>n.name==='details'&&cls(n,'course-chapter')&&attr(n,'data-course-part'));
+  assert.equal(parts.length,33);assert.deepEqual(parts.map(n=>attr(n,'data-course-part')),ids);
+  for (const [index,part] of parts.entries()){
+   assert.equal(attr(part,'name'),'course-chapters');assert.equal(attr(part,'open'),undefined);
+   const summary=part.children.find(n=>n.name==='summary'),body=part.children.find(n=>n.name==='div'&&cls(n,'course-chapter-body'));
+   assert.ok(summary&&body);assert.equal(attr(summary.children.find(n=>n.name==='h2'),'id'),ids[index]);
+   assert.equal(nodes.filter(n=>attr(n,'id')===ids[index]).length,1);
+   assert.equal([...all(body.children)].filter(n=>n.name==='details'&&cls(n,'course-selfcheck')).length,ids[index]==='wyckoff-large-capital'?0:1);
+   const nav=body.children.find(n=>n.name==='nav'&&cls(n,'course-chapter-nav'));assert.ok(nav);
+   const links=[...all(nav.children)].filter(n=>n.name==='a').map(n=>attr(n,'href'));
+   assert.deepEqual(links,[index>0?`/${lang}/freestudying/freeeducation#${ids[index-1]}`:null,index<32?`/${lang}/freestudying/freeeducation#${ids[index+1]}`:null].filter(Boolean));
+   assert.ok(body.children.length>3,'article text is rendered in HTML, not deferred');
+  }
+ }
+});
+test('course progress controls stay in chapter content rather than inside clickable headings',()=>{
+ const s=fs.readFileSync('src/app/learning/learning-controls.ts','utf8');assert.match(s,/heading\.closest\('details\.course-chapter'\)\?\.querySelector\('\.course-chapter-body'\)/);assert.match(s,/chapterNav\.before\(marker\)/);
+});
+
+test('eight visually independent modules contain every lesson once, in configurable methodology order',()=>{
+ const modules=JSON.parse(fs.readFileSync('src/app/course/course-modules.json','utf8'));assert.equal(modules.length,8);assert.equal(new Set(modules.flatMap(m=>m.chapters)).size,32);
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file),nodes=[...all(parsed.rootNodes)],cards=nodes.filter(n=>n.name==='details'&&cls(n,'course-module'));assert.equal(cards.length,8);
+  for(const [i,card] of cards.entries()){
+   const m=modules[i];assert.equal(attr(card,'data-course-module'),m.id);assert.equal(attr(card,'id'),'course-module-'+m.id);assert.equal(attr(card,'open'),undefined);
+   assert.deepEqual([...all(card.children)].filter(n=>n.name==='details'&&cls(n,'course-chapter')&&attr(n,'data-course-part')).map(n=>attr(n,'data-course-part')),m.chapters);
+  }
+  assert.equal(nodes.filter(n=>n.name==='details'&&cls(n,'course-toc')).length,0);
+ }
+});
+
+test('un-numbered simulator disclosure is in the practical module and separate from course progress',()=>{
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file),nodes=[...all(parsed.rootNodes)];
+  const practice=nodes.find(n=>attr(n,'data-course-module')==='practice');
+  const cards=[...all(practice.children)].filter(n=>cls(n,'course-trainer'));
+  assert.equal(cards.length,1);
+  assert.equal(attr(cards[0],'data-course-part'),undefined);
+  assert.equal([...all(cards[0].children)].filter(n=>cls(n,'course-chapter-number')).length,0);
+  const link=[...all(cards[0].children)].find(n=>cls(n,'course-trainer-link'));
+  assert.equal(attr(link,'href'),`/${lang}/freestudying/trading-practice#historical-replay`);
+ }
+});

@@ -35,10 +35,33 @@ export function installLearningControls(document: Document, router: Router, prog
       button.setAttribute('aria-pressed', String(done));
       button.title = done ? labels.undo : '';
       button.classList.toggle('learning-button-done', done);
-      total.textContent = progress.totalDone() + ' / ' + learningUnitIds.size;
+      total.textContent = chapter ? [...courseChapterIds].filter(id => progress.completed().has('course:' + id)).length + ' / ' + courseChapterIds.size : progress.totalDone() + ' / ' + learningUnitIds.size;
+      if (chapter) {
+        button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
+      }
       const href = learningReturnHref(lang, key, progress.active());
       map.href = href;
       map.textContent = '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute);
+    }
+    // Module summaries and overall course progress are read-only views of the same saved lesson IDs.
+    document.querySelectorAll<HTMLElement>('[data-course-module]').forEach(module => {
+      const lessons = [...module.querySelectorAll<HTMLElement>('[data-course-part]')].map(part=>part.dataset["coursePart"]!).filter(id=>courseChapterIds.has(id));
+      const done = lessons.filter(id=>progress.completed().has('course:'+id)).length;
+      const count = module.querySelector<HTMLElement>('[data-module-progress]');
+      const track = module.querySelector<HTMLElement>('[data-module-track]');
+      const bar = module.querySelector<HTMLElement>('[data-module-bar]');
+      if (count) { count.textContent=done+' / '+lessons.length; count.hidden=false; }
+      if (track) track.hidden=false;
+      if (bar) bar.style.width=(lessons.length ? done/lessons.length*100 : 0)+'%';
+    });
+    const whole = document.querySelector<HTMLElement>('[data-course-progress]');
+    if (whole) {
+      const done = [...courseChapterIds].filter(id=>progress.completed().has('course:'+id)).length;
+      const count = whole.querySelector<HTMLElement>('[data-course-overall]');
+      const bar = whole.querySelector<HTMLElement>('[data-course-overall-bar]');
+      if (count) count.textContent=done+' / '+courseChapterIds.size;
+      if (bar) bar.style.width=done/courseChapterIds.size*100+'%';
+      whole.hidden=false;
     }
   };
   function makeControl(lang: LearningLanguage, key: string, chapter: boolean) {
@@ -103,6 +126,13 @@ export function installLearningControls(document: Document, router: Router, prog
         if (!courseChapterIds.has(heading.id)) return;
         const next = headings[index+1];
         const marker = makeControl(lang, 'course:' + heading.id, true);
+        // The portioned course keeps the original heading inside a summary.
+        const chapterBody = heading.closest('details.course-chapter')?.querySelector('.course-chapter-body');
+        if (chapterBody) {
+          const chapterNav = chapterBody.querySelector('.course-chapter-nav');
+          if (chapterNav) chapterNav.before(marker); else chapterBody.append(marker);
+          return;
+        }
         // The course chapters are sequential headings; the marker goes after the
         // existing explanation and self-check, before the next chapter.
         if (next && heading.parentElement === next.parentElement) next.before(marker);

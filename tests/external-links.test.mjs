@@ -41,7 +41,9 @@ test('only library and external links in article text open a new tab', () => {
       const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
       const location = file + ':' + (node.sourceSpan.start.line + 1);
       if ('[target]' in attrs || '[attr.target]' in attrs) issues.push(location);
-      if (!inText || !isReadingLink(attrs.href)) {
+      // The practice simulator is a course action rather than a reading link.
+      const coursePractice = /home-(ru|uk|en)-fourty-five\.component\.html$/.test(file) && /^\/(ru|uk|en)\/freestudying\/trading-practice#historical-replay$/.test(attrs.href ?? '');
+      if (!inText || coursePractice || !isReadingLink(attrs.href)) {
         if (attrs.target && attrs.target !== '_self') issues.push(location);
         continue;
       }
