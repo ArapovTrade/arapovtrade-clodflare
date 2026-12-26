@@ -24,7 +24,7 @@ function scrollVisible(view:Window,details:HTMLDetailsElement):void {
 }
 export function openCourseFragment(document:Document,fragment:string):void {
  const view=document.defaultView;if(!view)return;
- view.requestAnimationFrame(()=>{const target=document.getElementById(fragment);if(!target)return;const chapter=target.closest<HTMLDetailsElement>(CHAPTER_SELECTOR);const module=target.closest<HTMLDetailsElement>(MODULE_SELECTOR);if(chapter)selectChapter(chapter);else if(module)selectModule(module);view.requestAnimationFrame(()=>{if(target.isConnected)target.scrollIntoView({behavior:'instant',block:'start'});});});
+ view.requestAnimationFrame(()=>{const target=document.getElementById(fragment);if(!target)return;const chapter=target.closest<HTMLDetailsElement>(CHAPTER_SELECTOR);const module=target.closest<HTMLDetailsElement>(MODULE_SELECTOR);if(chapter)selectChapter(chapter);else if(module)selectModule(module);if(target.hasAttribute('data-course-practice-target')){const exercise=target.querySelector<HTMLDetailsElement>('details');if(exercise)exercise.open=true;}view.requestAnimationFrame(()=>{if(target.isConnected)target.scrollIntoView({behavior:'instant',block:'start'});});});
 }
 function directClick(event:MouseEvent):boolean{return event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey;}
 function remember(view:Window,fragment:string){view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#'+fragment);}

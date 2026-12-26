@@ -166,8 +166,8 @@
                 <p class="course-en-style-003">The lower panel shows <dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">volume</span></dfn> for each bar. Here, “Volume · BTC” and “12,77 K” mean that about 12,770 BTC had changed hands on Binance so far that day. The number of trades is a separate measure. Check the <a href="https://arapovtrade.com/en/freestudying/crypto-basics#topic-05" target="_blank" rel="noopener">units for the cryptocurrency pair</a> you select, as some charts show turnover in the quote currency. Later, we’ll compare volume with price movement.</p>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0" [dark]="isDark"></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en" [dark]="isDark"></app-course-micro-practice>
+                <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which four prices does a standard bar or Japanese candlestick show?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The open, high, low and close of one period.</p></details></div>
@@ -206,14 +206,16 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="en" [dark]="isDark"></app-course-demo-practice>
+<app-course-demo-practice id="demo-practice-account" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-demo-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What money does a demo account use, and what can you practice with it?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Virtual funds. You can practice placing orders and following your rules using the available price feed without risking real money.</p></details></div>
 <div class="course-selfcheck-question"><p>How do you connect virtual trading in TradingView?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Register a free account, open a chart, then open the trading panel and connect Paper Trading.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">3</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#reading-practice-candles" (click)="navigateTo('reading-practice-candles', $event)"><span>Candles</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#micro-practice-timeframes" (click)="navigateTo('micro-practice-timeframes', $event)"><span>Timeframes: how candles combine</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#demo-practice-account" (click)="navigateTo('demo-practice-account', $event)"><span>Demo account</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-operations" data-course-module="operations"><summary class="course-module-summary" (click)="toggleModule('operations', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-arrows.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">02</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Trade execution</h3><p class="course-module-description">Spread, orders and leverage</p><div class="course-module-footer"><span>Lessons 04–06</span><span class="course-module-progress" data-module-progress hidden>0 / 3</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="spredLotLongShort"><summary class="course-chapter-summary" (click)="toggleChapter('spredLotLongShort', $event)"><span class="course-chapter-number" aria-hidden="true">04</span><h2 id="spredLotLongShort" class="course-en-style-006">Trading basics: spread, lot, long and short</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
 
 
@@ -252,8 +254,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en" [dark]="isDark"></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="en" [dark]="isDark"></app-course-market-practice>
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+<app-course-market-practice id="market-practice-spread" mode="spread" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What is the spread if you can buy at 1.0850 and sell at 1.0848?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair.</p></details></div>
@@ -335,7 +337,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="en" [dark]="isDark"></app-course-pending-practice>
+<app-course-pending-practice id="pending-practice-orders" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-pending-practice>
 <nav class="course-practice-cta" aria-label="Practice for this topic"><a class="course-practice-cta-link" href="/en/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice: order execution simulator</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
@@ -370,7 +372,9 @@
 </div></details>
 <!-- course-selfcheck:end -->
 
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">5</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#micro-practice-direction" (click)="navigateTo('micro-practice-direction', $event)"><span>Long and short: trade result</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-spread" (click)="navigateTo('market-practice-spread', $event)"><span>Spread: entry and exit</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#pending-practice-orders" (click)="navigateTo('pending-practice-orders', $event)"><span>Pending orders: activation and execution</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/en/freestudying/order-types#order-execution-trainer"><span>Order execution simulator</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/en/freestudying/crypto-perpetuals-margin#leverage-trainer"><span>Leverage and margin simulator</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-technical" data-course-module="technical"><summary class="course-module-summary" (click)="toggleModule('technical', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-chart.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Technical analysis</h3><p class="course-module-description">Price, market structure and levels</p><div class="course-module-footer"><span>Lessons 07–11</span><span class="course-module-progress" data-module-progress hidden>0 / 5</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="ta"><summary class="course-chapter-summary" (click)="toggleChapter('ta', $event)"><span class="course-chapter-number" aria-hidden="true">07</span><h2 id="ta" class="course-en-style-006">Technical analysis of the market</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-en-style-003"><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Technical analysis</span></dfn> studies price movement and recurring chart structures. In this course, it gives us a consistent way to describe trends, levels and trade-invalidation conditions. A familiar chart pattern does not make the next move predictable.</p>
 
@@ -397,7 +401,7 @@
                 <p class="course-en-style-003">I use the structure I’ve marked to decide whether to look for a long or a short trade.</p>
 
 
-<app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2" [dark]="isDark"></app-chart-reading-trainer>
+<app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 October 2026</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Bitcoin fell short of 90,000. Where did the lower high form?</a>
@@ -449,8 +453,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="range" lang="en" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="range" lang="en" [dark]="isDark" id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 September 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">How the Nasdaq broke down out of its range and formed a lower high</a>
@@ -506,8 +510,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="priority" lang="en" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="priority" lang="en" [dark]="isDark" id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Where did Bitcoin’s previous rally begin, and under what condition would the author reconsider the bearish scenario?</a>
@@ -563,7 +567,7 @@
 
                 
 
-<app-course-chart-exercise exerciseId="reversal" lang="en" [dark]="isDark"></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="reversal" lang="en" [dark]="isDark" id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">How EUR/USD formed a higher low on a retest of support</a>
@@ -596,7 +600,7 @@
 
 
                 
-                <app-course-trend-practice id="trend-practice-strength" lang="en" [dark]="isDark"></app-course-trend-practice>
+                <app-course-trend-practice id="trend-practice-strength" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-trend-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">How Bitcoin’s rebounds from 80,000 lost strength</a>
@@ -607,7 +611,9 @@
 <div class="course-selfcheck-question"><p>What relationship between impulses and pullbacks suggests a weakening trend?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Impulses shrink while pullbacks expand. This is a reason to check for weakening structure, not a standalone entry signal.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">7</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#reading-practice-extrema" (click)="navigateTo('reading-practice-extrema', $event)"><span>Highs and lows</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-range" (click)="navigateTo('course-practice-range', $event)"><span>Mark the range boundaries</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-trend" (click)="navigateTo('reading-practice-trend', $event)"><span>Trends and ranges</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-priority" (click)="navigateTo('course-practice-priority', $event)"><span>Find the origin of the impulse</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-levels" (click)="navigateTo('reading-practice-levels', $event)"><span>Support and resistance</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-reversal" (click)="navigateTo('course-practice-reversal', $event)"><span>Find the higher low</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#trend-practice-strength" (click)="navigateTo('trend-practice-strength', $event)"><span>Trend strength</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-volume" data-course-module="volume"><summary class="course-module-summary" (click)="toggleModule('volume', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-volume.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Volume analysis and Wyckoff</h3><p class="course-module-description">Volume, supply, demand, effort and result</p><div class="course-module-footer"><span>Lessons 12–16</span><span class="course-module-progress" data-module-progress hidden>0 / 5</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="volume"><summary class="course-chapter-summary" (click)="toggleChapter('volume', $event)"><span class="course-chapter-number" aria-hidden="true">12</span><h2 id="volume" class="course-en-style-006">Market volume analysis</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-en-style-003"><a href="https://arapovtrade.com/en/freestudying/volume-analysis#topic-01" target="_blank" rel="noopener"><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Volume analysis</span></dfn></a> compares the number of units traded with price movement. Futures volume counts the contracts traded on the exchange. For other data sources, check the units: <a href="https://arapovtrade.com/en/freestudying/volume-analysis#topic-02" target="_blank" rel="noopener">tick volume</a> counts quote updates.</p>
                 <p class="course-en-style-003">I use volume alongside levels and price reactions to assess possible activity by large participants. Volume alone cannot identify them, reveal their intentions or predict their next move.</p>
@@ -636,7 +642,7 @@
 
 
                 
-<app-course-volume-practice id="volume-practice-reading" lang="en" [dark]="isDark"></app-course-volume-practice>
+<app-course-volume-practice id="volume-practice-reading" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-volume-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 April 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">What volume at support revealed on the monthly Canadian dollar chart</a>
@@ -680,8 +686,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="level-return" lang="en" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="level-return" lang="en" [dark]="isDark" id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 December 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">What happened to volume when Bitcoin returned to the selling zone?</a>
@@ -714,7 +720,7 @@
 
                 
 
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en" [dark]="isDark"></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en" [dark]="isDark" id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 November 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Signs of possible distribution on the Ether chart</a>
@@ -765,8 +771,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="effort-result" lang="en" [dark]="isDark"></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="en" [dark]="isDark"></app-course-market-practice>
+<app-course-chart-exercise exerciseId="effort-result" lang="en" [dark]="isDark" id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-market-practice id="market-practice-effort" mode="effort" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 May 2022</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Why heavy buying failed to push Bitcoin above 30,000</a>
@@ -802,7 +808,9 @@
                   <span>TradingView · <time datetime="2021-11-05">5 November 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-ngis2BKO" target="_blank" rel="noopener">How demand from large buyers changed with each leg of Bitcoin’s rally</a>
                 </p>
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">6</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#volume-practice-reading" (click)="navigateTo('volume-practice-reading', $event)"><span>Reading volume on a chart</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-level-return" (click)="navigateTo('course-practice-level-return', $event)"><span>Check the return above a level</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-breakout" (click)="navigateTo('reading-practice-breakout', $event)"><span>Breakouts and returns</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-wyckoff-evidence" (click)="navigateTo('course-practice-wyckoff-evidence', $event)"><span>Separate fact from the Wyckoff hypothesis</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-effort-result" (click)="navigateTo('course-practice-effort-result', $event)"><span>Compare volume and result</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-effort" (click)="navigateTo('market-practice-effort', $event)"><span>Effort and result</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-risk" data-course-module="risk"><summary class="course-module-summary" (click)="toggleModule('risk', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-shield.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">05</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Entries, risk and psychology</h3><p class="course-module-description">Position sizing and disciplined decisions</p><div class="course-module-footer"><span>Lessons 17–22</span><span class="course-module-progress" data-module-progress hidden>0 / 6</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="entry"><summary class="course-chapter-summary" (click)="toggleChapter('entry', $event)"><span class="course-chapter-number" aria-hidden="true">17</span><h2 id="entry" class="course-en-style-006">How to identify a trade entry</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 
                 <p class="course-en-style-003">In the course’s system, I wait for a pullback after an impulse and check for continuation in the direction of the new structure.</p>
@@ -837,7 +845,7 @@
 
 
                 
-                <app-course-entry-practice id="entry-practice-setup" lang="en" [dark]="isDark"></app-course-entry-practice>
+                <app-course-entry-practice id="entry-practice-setup" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-entry-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 October 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Why wait to see how the US Dollar Index reacts at a level during a pullback?</a>
@@ -913,7 +921,7 @@
 
 
                 
-                <app-course-market-practice id="market-practice-size" mode="size" lang="en" [dark]="isDark"></app-course-market-practice>
+                <app-course-market-practice id="market-practice-size" mode="size" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 May 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Where was the planned stop relative to Bitcoin’s 28,200 zone?</a>
@@ -934,7 +942,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="en" [dark]="isDark"></app-course-discipline-practice>
+<app-course-discipline-practice id="discipline-practice-stop" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-discipline-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which actions does this chapter associate with fear and greed?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Chasing a fast move and refusing to close a losing trade.</p></details></div>
@@ -996,7 +1004,9 @@
 <div class="course-selfcheck-question"><p>What should you record in the journal to review recurring violations?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The profit or loss, your entry rationale and your state of mind at the time. Also check for stops moved farther from entry in a way that increases the planned loss.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">3</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#entry-practice-setup" (click)="navigateTo('entry-practice-setup', $event)"><span>Choosing an entry point</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-size" (click)="navigateTo('market-practice-size', $event)"><span>Position size calculation</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#discipline-practice-stop" (click)="navigateTo('discipline-practice-stop', $event)"><span>Fear of loss: follow the plan?</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-analysis-tools" data-course-module="analysis-tools"><summary class="course-module-summary" (click)="toggleModule('analysis-tools', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-sliders.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">06</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Indicators and fundamental analysis</h3><p class="course-module-description">Additional tools for market analysis</p><div class="course-module-footer"><span>Lessons 23–24</span><span class="course-module-progress" data-module-progress hidden>0 / 2</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="indicatorsInTrading"><summary class="course-chapter-summary" (click)="toggleChapter('indicatorsInTrading', $event)"><span class="course-chapter-number" aria-hidden="true">23</span><h2 id="indicatorsInTrading" class="course-en-style-006">Indicators in trading</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-en-style-003">An <a href="https://arapovtrade.com/en/freestudying/trading-indicators#topic-01" target="_blank" rel="noopener"><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">indicator</span></dfn></a> calculates and displays information from selected data. Understand its formula, period and signal criteria, rather than judge it by the color of a line or arrow.</p>
                 <div class="flex">
@@ -1021,7 +1031,7 @@
 
 
                 
-<app-course-sma-practice id="sma-practice-average" lang="en" [dark]="isDark"></app-course-sma-practice>
+<app-course-sma-practice id="sma-practice-average" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-sma-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What does a trading indicator display?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>A calculation based on selected data. To use it, understand the formula, period and signal conditions.</p></details></div>
@@ -1054,7 +1064,9 @@
 <div class="course-selfcheck-question"><p>Why can the same news produce different market reactions?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The market reacts to both the reported figure and how it compares with expectations.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">1</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#sma-practice-average" (click)="navigateTo('sma-practice-average', $event)"><span>Moving average: period and lag</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-system" data-course-module="system"><summary class="course-module-summary" (click)="toggleModule('system', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-list.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">07</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Trading system</h3><p class="course-module-description">Trading rules, exit and expectancy</p><div class="course-module-footer"><span>Lessons 25–28</span><span class="course-module-progress" data-module-progress hidden>0 / 4</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="system"><summary class="course-chapter-summary" (click)="toggleChapter('system', $event)"><span class="course-chapter-number" aria-hidden="true">25</span><h2 id="system" class="course-en-style-006">Building a trading system</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
 
 
@@ -1161,7 +1173,7 @@
 
 
                 
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en" [dark]="isDark"></app-course-micro-practice>
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">What closing price would invalidate the bullish case for gold?</a>
@@ -1250,7 +1262,9 @@
 <div class="course-selfcheck-question"><p>What does this chapter call overtrading?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Opening unnecessary trades without the required conditions. If the system gives no reason, do not open another position.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">2</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#micro-practice-exit" (click)="navigateTo('micro-practice-exit', $event)"><span>Stop-loss and take-profit</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/en/freestudying/risk-management#deposit-trainer"><span>Account balance simulator</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-practice" data-course-module="practice"><summary class="course-module-summary" (click)="toggleModule('practice', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">08</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Trading practice</h3><p class="course-module-description">Broker, instruments, demo account and journal</p><div class="course-module-footer"><span>Lessons 29–32 + simulator</span><span class="course-module-progress" data-module-progress hidden>0 / 4</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="chooseTheBroker"><summary class="course-chapter-summary" (click)="toggleChapter('chooseTheBroker', $event)"><span class="course-chapter-number" aria-hidden="true">29</span><h2 id="chooseTheBroker" class="course-en-style-006">How to choose a broker</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-en-style-003">A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">broker</span></dfn> or other trading provider gives you access to specific markets and products under an agreement. Order execution can differ between exchange-traded and over-the-counter (OTC) products. <a href="https://arapovtrade.com/en/freestudying/platforms-broker#topic-04" target="_blank" rel="noopener">Check the legal entity</a>, the product and the agreement first.</p>
                 <ul class="course-en-style-007">
@@ -1355,7 +1369,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="en" [dark]="isDark"></app-course-journal-practice>
+<app-course-journal-practice id="journal-practice-review" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-journal-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What should you record about every trade?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Record the date and time, instrument, direction, entry price, stop and target. Include actual fill prices, position size, trading costs and both gross and net profit or loss. Explain why you entered and how you felt at the time.</p></details></div>
@@ -1369,7 +1383,9 @@
   <p><strong>What I decided.</strong> I skipped the trade because the target was too close to meet my rule. Price later moved down. I keep that decision in my journal and count only executed trades in the practice sample.</p>
   <p><a href="https://arapovtrade.com/en/freestudying/practic#topic-02" target="_blank" rel="noopener">See the Nasdaq chart example</a></p>
 </section>
-<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details><details class="course-chapter course-trainer" name="course-chapters" data-course-extra="trainer"><summary class="course-chapter-summary" (click)="toggleChapter('course-trading-trainer', $event)"><img class="course-trainer-icon" src="/assets/img/content/course-module-chart.svg" width="54" height="44" alt="" loading="lazy" decoding="async"><h3 id="course-trading-trainer">Trading simulator</h3><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body"><p>Explore historical Bitcoin trading scenarios: choose the direction of a practice trade, reveal the next candles, and check the outcome of your decision. Compare your analysis with the author’s review.</p><a class="course-trainer-link" href="/en/freestudying/trading-practice#historical-replay">Open the simulator →</a></div></details></div></details></div></section>
+<nav class="course-return-nav" aria-label="Course navigation"><a class="course-return-link" data-course-program-return href="/en/freestudying/freeeducation#course-contents">← Course syllabus</a><a class="course-return-link learning-map-link" data-course-route-return href="/en/freestudying/library-knowledge-map#learning-routes">← Learning routes</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice</span><span class="course-practice-index-count">1</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Practice"><ul class="course-practice-index-links"><li><a href="#journal-practice-review" (click)="navigateTo('journal-practice-review', $event)"><span>Reviewing a trading journal</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+<details class="course-chapter course-trainer" name="course-chapters" data-course-extra="trainer"><summary class="course-chapter-summary" (click)="toggleChapter('course-trading-trainer', $event)"><img class="course-trainer-icon" src="/assets/img/content/course-module-chart.svg" width="54" height="44" alt="" loading="lazy" decoding="async"><h3 id="course-trading-trainer">Trading simulator</h3><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body"><p>Explore historical Bitcoin trading scenarios: choose the direction of a practice trade, reveal the next candles, and check the outcome of your decision. Compare your analysis with the author’s review.</p><a class="course-trainer-link" href="/en/freestudying/trading-practice#historical-replay">Open the simulator →</a></div></details></div></details></div></section>
 <!-- course-modules:end -->
 <details class="course-final-task course-final-disclosure" aria-labelledby="course-final-task-title">
 <summary class="course-final-summary"><h3 id="course-final-task-title">Final assignment: analyze a new chart</h3></summary>

@@ -204,8 +204,8 @@
                   > за період бара. Перевірте <a href="https://arapovtrade.com/uk/freestudying/crypto-basics#topic-05" target="_blank" rel="noopener">одиниці індикатора</a>. Біля напису «Обсяг» зазначено BTC. Отже, від початку дня до моменту знімка на Binance за цією парою проторгували приблизно 12 770 біткоїнів (12,77 K). На інших графіках обсяг можуть показувати у валюті котирування. Кількість окремих угод за цим показником визначити не можна. Далі порівняємо обсяг із рухом ціни.</p>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="uk" [topic]="0" [dark]="isDark"></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="uk" [dark]="isDark"></app-course-micro-practice>
+                <app-chart-reading-trainer id="reading-practice-candles" lang="uk" [topic]="0" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які чотири ціни показує звичайний бар або японська свічка?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Відкриття, максимум, мінімум і закриття одного періоду.</p></details></div>
@@ -255,14 +255,16 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="uk" [dark]="isDark"></app-course-demo-practice>
+<app-course-demo-practice id="demo-practice-account" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-demo-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які кошти використовують на деморахунку й для чого він потрібен?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>На деморахунку використовують віртуальні кошти. Він потрібен для відпрацювання подання заявок і застосування правил на доступних котируваннях без ризику втратити реальні кошти.</p></details></div>
 <div class="course-selfcheck-question"><p>Як підключити віртуальну торгівлю у TradingView?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Зареєструвати безкоштовний акаунт, відкрити графік, потім відкрити панель торгівлі й підключити Paper Trading.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">3</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#reading-practice-candles" (click)="navigateTo('reading-practice-candles', $event)"><span>Свічки</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#micro-practice-timeframes" (click)="navigateTo('micro-practice-timeframes', $event)"><span>Таймфрейми: як об’єднуються свічки</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#demo-practice-account" (click)="navigateTo('demo-practice-account', $event)"><span>Деморахунок</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-operations" data-course-module="operations"><summary class="course-module-summary" (click)="toggleModule('operations', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-arrows.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">02</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Торгові операції</h3><p class="course-module-description">Спред, ордери, кредитне плече</p><div class="course-module-footer"><span>Розділи 04–06</span><span class="course-module-progress" data-module-progress hidden>0 / 3</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="spredLotLongShort"><summary class="course-chapter-summary" (click)="toggleChapter('spredLotLongShort', $event)"><span class="course-chapter-number" aria-hidden="true">04</span><h2 id="spredLotLongShort" class="course-uk-style-006">Базові поняття трейдингу: спред, лот, лонг і шорт</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
 
 
@@ -316,8 +318,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="uk" [dark]="isDark"></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="uk" [dark]="isDark"></app-course-market-practice>
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+<app-course-market-practice id="market-practice-spread" mode="spread" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Який спред між цінами купівлі 1,0850 і продажу 1,0848 у прикладі?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Різниця становить 0,0002, або 2 піпси, якщо стандартний піпс для цієї пари дорівнює 0,0001.</p></details></div>
@@ -423,7 +425,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="uk" [dark]="isDark"></app-course-pending-practice>
+<app-course-pending-practice id="pending-practice-orders" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-pending-practice>
 <nav class="course-practice-cta" aria-label="Практика за темою"><a class="course-practice-cta-link" href="/uk/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика: тренажер виконання ордерів</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
@@ -463,7 +465,9 @@
 </div></details>
 <!-- course-selfcheck:end -->
 
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">5</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#micro-practice-direction" (click)="navigateTo('micro-practice-direction', $event)"><span>Лонг і шорт: результат угоди</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-spread" (click)="navigateTo('market-practice-spread', $event)"><span>Спред: вхід і вихід</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#pending-practice-orders" (click)="navigateTo('pending-practice-orders', $event)"><span>Відкладені ордери: активація та виконання</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/uk/freestudying/order-types#order-execution-trainer"><span>Тренажер виконання ордерів</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/uk/freestudying/crypto-perpetuals-margin#leverage-trainer"><span>Тренажер кредитного плеча та маржі</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-technical" data-course-module="technical"><summary class="course-module-summary" (click)="toggleModule('technical', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-chart.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Технічний аналіз</h3><p class="course-module-description">Ціна, структура ринку та рівні</p><div class="course-module-footer"><span>Розділи 07–11</span><span class="course-module-progress" data-module-progress hidden>0 / 5</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="ta"><summary class="course-chapter-summary" (click)="toggleChapter('ta', $event)"><span class="course-chapter-number" aria-hidden="true">07</span><h2 id="ta" class="course-uk-style-006">Технічний аналіз ринку</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-uk-style-003">
                   <dfn itemscope itemtype="https://schema.org/DefinedTerm"
@@ -502,7 +506,7 @@
                 <p class="course-uk-style-003">За структурою я визначаю, у якому напрямку шукатиму угоду.</p>
 
 
-<app-chart-reading-trainer id="reading-practice-extrema" lang="uk" [topic]="2" [dark]="isDark"></app-chart-reading-trainer>
+<app-chart-reading-trainer id="reading-practice-extrema" lang="uk" [topic]="2" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 жовтня 2026</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Біткоїн не досяг 90 000. Де сформувався нижчий максимум?</a>
@@ -566,8 +570,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="range" lang="uk" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="uk" [topic]="1" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="range" lang="uk" [dark]="isDark" id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-trend" lang="uk" [topic]="1" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 вересня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">Як Nasdaq вийшов із боковика вниз і сформував нижчий максимум</a>
@@ -628,8 +632,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="priority" lang="uk" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="uk" [topic]="3" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="priority" lang="uk" [dark]="isDark" id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-levels" lang="uk" [topic]="3" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 березня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Звідки почалося попереднє зростання біткоїна і за якої умови автор переглянув би сценарій зниження?</a>
@@ -686,7 +690,7 @@
 
                 
 
-<app-course-chart-exercise exerciseId="reversal" lang="uk" [dark]="isDark"></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="reversal" lang="uk" [dark]="isDark" id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 лютого 2024</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">Як на EUR/USD сформувався вищий мінімум біля підтримки</a>
@@ -720,7 +724,7 @@
 
 
                 
-                <app-course-trend-practice id="trend-practice-strength" lang="uk" [dark]="isDark"></app-course-trend-practice>
+                <app-course-trend-practice id="trend-practice-strength" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-trend-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 березня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">Як слабшали відскоки біткоїна від 80 000</a>
@@ -731,7 +735,9 @@
 <div class="course-selfcheck-question"><p>Яке співвідношення імпульсів і відкатів указує на можливе ослаблення тренду?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Імпульси зменшуються, а відкати розширюються. Це привід перевірити ослаблення структури, а не самостійна підстава для ордера.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">7</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#reading-practice-extrema" (click)="navigateTo('reading-practice-extrema', $event)"><span>Максимуми й мінімуми</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-range" (click)="navigateTo('course-practice-range', $event)"><span>Поставте рівні діапазону</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-trend" (click)="navigateTo('reading-practice-trend', $event)"><span>Тренд і флет</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-priority" (click)="navigateTo('course-practice-priority', $event)"><span>Знайдіть основу імпульсу</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-levels" (click)="navigateTo('reading-practice-levels', $event)"><span>Підтримка й опір</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-reversal" (click)="navigateTo('course-practice-reversal', $event)"><span>Знайдіть вищий мінімум</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#trend-practice-strength" (click)="navigateTo('trend-practice-strength', $event)"><span>Сила тренду</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-volume" data-course-module="volume"><summary class="course-module-summary" (click)="toggleModule('volume', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-volume.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Об’ємний аналіз і Вайкофф</h3><p class="course-module-description">Обсяг, попит, пропозиція, зусилля й результат</p><div class="course-module-footer"><span>Розділи 12–16</span><span class="course-module-progress" data-module-progress hidden>0 / 5</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="volume"><summary class="course-chapter-summary" (click)="toggleChapter('volume', $event)"><span class="course-chapter-number" aria-hidden="true">12</span><h2 id="volume" class="course-uk-style-006">Об’ємний аналіз ринку</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-uk-style-003">
                   <dfn itemscope itemtype="https://schema.org/DefinedTerm"
@@ -767,7 +773,7 @@
 
 
                 
-<app-course-volume-practice id="volume-practice-reading" lang="uk" [dark]="isDark"></app-course-volume-practice>
+<app-course-volume-practice id="volume-practice-reading" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-volume-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 квітня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">Канадський долар на місячному графіку. Що показав обсяг біля підтримки?</a>
@@ -819,8 +825,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="level-return" lang="uk" [dark]="isDark"></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="uk" [topic]="4" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="level-return" lang="uk" [dark]="isDark" id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-breakout" lang="uk" [topic]="4" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 грудня 2021</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">Біткоїн повернувся в зону продажів. Що сталося з обсягом?</a>
@@ -860,7 +866,7 @@
 
                 
 
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="uk" [dark]="isDark"></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="uk" [dark]="isDark" id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 листопада 2021</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Чому на графіку ефіру можна було припустити розподіл</a>
@@ -914,8 +920,8 @@
 
                 
 
-<app-course-chart-exercise exerciseId="effort-result" lang="uk" [dark]="isDark"></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="uk" [dark]="isDark"></app-course-market-practice>
+<app-course-chart-exercise exerciseId="effort-result" lang="uk" [dark]="isDark" id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-market-practice id="market-practice-effort" mode="effort" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 травня 2022</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Чому великі покупки не підняли ціну біткоїна вище 30 000</a>
@@ -951,7 +957,9 @@
                   <span>TradingView · <time datetime="2021-11-05">5 листопада 2021</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-ngis2BKO" target="_blank" rel="noopener">Як змінювався попит великих покупців із кожною хвилею зростання біткоїна</a>
                 </p>
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">6</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#volume-practice-reading" (click)="navigateTo('volume-practice-reading', $event)"><span>Читаємо обсяг на графіку</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-level-return" (click)="navigateTo('course-practice-level-return', $event)"><span>Перевірте повернення вище рівня</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#reading-practice-breakout" (click)="navigateTo('reading-practice-breakout', $event)"><span>Пробій і повернення до рівня</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-wyckoff-evidence" (click)="navigateTo('course-practice-wyckoff-evidence', $event)"><span>Відокремте факт від гіпотези Вайкоффа</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#course-practice-effort-result" (click)="navigateTo('course-practice-effort-result', $event)"><span>Зіставте обсяг і результат</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-effort" (click)="navigateTo('market-practice-effort', $event)"><span>Зусилля й результат</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-risk" data-course-module="risk"><summary class="course-module-summary" (click)="toggleModule('risk', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-shield.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">05</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Вхід, ризик і психологія</h3><p class="course-module-description">Розмір позиції та дисципліна рішень</p><div class="course-module-footer"><span>Розділи 17–22</span><span class="course-module-progress" data-module-progress hidden>0 / 6</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="entry"><summary class="course-chapter-summary" (click)="toggleChapter('entry', $event)"><span class="course-chapter-number" aria-hidden="true">17</span><h2 id="entry" class="course-uk-style-006">Як визначити точку входу в угоду</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 
                 <p class="course-uk-style-003">У системі курсу після імпульсу чекаю на <a href="https://arapovtrade.com/uk/freestudying/breakout-strategy#topic-04" target="_blank" rel="noopener">відкат</a> і перевіряю продовження в напрямку нової структури.</p>
@@ -987,7 +995,7 @@
 
 
                 
-                <app-course-entry-practice id="entry-practice-setup" lang="uk" [dark]="isDark"></app-course-entry-practice>
+                <app-course-entry-practice id="entry-practice-setup" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-entry-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 жовтня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Корекція індексу долара. Навіщо чекати на реакцію ціни біля рівня?</a>
@@ -1065,7 +1073,7 @@
 
 
                 
-                <app-course-market-practice id="market-practice-size" mode="size" lang="uk" [dark]="isDark"></app-course-market-practice>
+                <app-course-market-practice id="market-practice-size" mode="size" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 травня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Де планувався стоп відносно зони 28 200 на графіку біткоїна?</a>
@@ -1086,7 +1094,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="uk" [dark]="isDark"></app-course-discipline-practice>
+<app-course-discipline-practice id="discipline-practice-stop" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-discipline-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які дії в розділі пов’язують зі страхом і жадібністю?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Вхід слідом за швидким рухом і небажання закрити збиткову позицію.</p></details></div>
@@ -1163,7 +1171,9 @@
 <div class="course-selfcheck-question"><p>Що записувати в журнал для розбору повторюваних порушень?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Фінансовий результат, підставу входу та свій стан під час рішення. Окремо перевіряють, чи не відсували стоп у бік більшого збитку.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">3</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#entry-practice-setup" (click)="navigateTo('entry-practice-setup', $event)"><span>Як обрати момент входу</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#market-practice-size" (click)="navigateTo('market-practice-size', $event)"><span>Розрахунок розміру позиції</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="#discipline-practice-stop" (click)="navigateTo('discipline-practice-stop', $event)"><span>Страх збитку: дотриматися плану?</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-analysis-tools" data-course-module="analysis-tools"><summary class="course-module-summary" (click)="toggleModule('analysis-tools', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-sliders.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">06</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Індикатори та фундаментальний аналіз</h3><p class="course-module-description">Додаткові інструменти оцінки ринку</p><div class="course-module-footer"><span>Розділи 23–24</span><span class="course-module-progress" data-module-progress hidden>0 / 2</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="indicatorsInTrading"><summary class="course-chapter-summary" (click)="toggleChapter('indicatorsInTrading', $event)"><span class="course-chapter-number" aria-hidden="true">23</span><h2 id="indicatorsInTrading" class="course-uk-style-006">Про індикатори в трейдингу</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-uk-style-003">
                   <dfn itemscope itemtype="https://schema.org/DefinedTerm"
@@ -1193,7 +1203,7 @@
 
 
                 
-<app-course-sma-practice id="sma-practice-average" lang="uk" [dark]="isDark"></app-course-sma-practice>
+<app-course-sma-practice id="sma-practice-average" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-sma-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Що відображає торговий індикатор?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Розрахунок за вибраними даними. Для його використання потрібно розуміти формулу, період і умови сигналу.</p></details></div>
@@ -1231,7 +1241,9 @@
 <div class="course-selfcheck-question"><p>Чому однакова новина може супроводжуватися різною реакцією ціни?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Ринок реагує не лише на значення показника, а й на його відмінність від очікувань.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">1</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#sma-practice-average" (click)="navigateTo('sma-practice-average', $event)"><span>Ковзна середня: період і затримка</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-system" data-course-module="system"><summary class="course-module-summary" (click)="toggleModule('system', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-list.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">07</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Торгова система</h3><p class="course-module-description">Правила угод, вихід і сподівання</p><div class="course-module-footer"><span>Розділи 25–28</span><span class="course-module-progress" data-module-progress hidden>0 / 4</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="system"><summary class="course-chapter-summary" (click)="toggleChapter('system', $event)"><span class="course-chapter-number" aria-hidden="true">25</span><h2 id="system" class="course-uk-style-006">Торгова система трейдера</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
 
 
@@ -1371,7 +1383,7 @@
 
 
                 
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="uk" [dark]="isDark"></app-course-micro-practice>
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 лютого 2024</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">За якої ціни закриття довелося б переглянути сценарій зростання золота?</a>
@@ -1477,7 +1489,9 @@
 <div class="course-selfcheck-question"><p>Що в розділі називається овертрейдингом?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Відкриття зайвих угод без передбачених умов. Якщо система не дає підстави, нову позицію не відкривають.</p></details></div>
 </div></details>
 <!-- course-selfcheck:end -->
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details></div></details>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">2</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#micro-practice-exit" (click)="navigateTo('micro-practice-exit', $event)"><span>Стоп і тейк-профіт</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li><li><a href="/uk/freestudying/risk-management#deposit-trainer"><span>Тренажер управління депозитом</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+</div></details>
 <details class="course-module" name="course-modules" id="course-module-practice" data-course-module="practice"><summary class="course-module-summary" (click)="toggleModule('practice', $event)"><div class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="82" alt="" decoding="async" loading="lazy"></span><span class="course-module-index">08</span><span class="course-module-chevron" aria-hidden="true"></span></div><h3 class="course-module-title">Практична торгівля</h3><p class="course-module-description">Брокер, інструменти, деморахунок, журнал</p><div class="course-module-footer"><span>Розділи 29–32 + тренажер</span><span class="course-module-progress" data-module-progress hidden>0 / 4</span></div><div class="course-module-progress-track" data-module-track hidden><span data-module-bar></span></div></summary><div class="course-module-body"><details class="course-chapter" name="course-chapters" data-course-part="chooseTheBroker"><summary class="course-chapter-summary" (click)="toggleChapter('chooseTheBroker', $event)"><span class="course-chapter-number" aria-hidden="true">29</span><h2 id="chooseTheBroker" class="course-uk-style-006">Як вибрати брокера для трейдингу</h2><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body">
                 <p class="course-uk-style-003">
                   <dfn itemscope itemtype="https://schema.org/DefinedTerm"
@@ -1626,7 +1640,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="uk" [dark]="isDark"></app-course-journal-practice>
+<app-course-journal-practice id="journal-practice-review" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-journal-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Що потрібно записувати про кожну угоду в журнал?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Дату й час, інструмент, напрямок, ціну входу, стоп, ціль, результат і причину входу. У результаті враховують фактичні ціни, обсяг і витрати.</p></details></div>
@@ -1640,7 +1654,9 @@
   <p><strong>Що вирішив.</strong> Пропустив угоду. Згодом ціна пішла вниз. Перевірте мій розрахунок на двогодинному графіку E-mini Nasdaq-100 у п’ятому прикладі за посиланням нижче. Порівняйте відстань від входу (4) до цілі (6) з потроєною відстанню від входу до стопа (5). Такі пропуски записую в журнал окремо й до серії зі 100 угод не зараховую.</p>
   <p><a href="https://arapovtrade.com/uk/freestudying/practic#topic-02" target="_blank" rel="noopener">Переглянути розбір Nasdaq</a></p>
 </section>
-<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details><details class="course-chapter course-trainer" name="course-chapters" data-course-extra="trainer"><summary class="course-chapter-summary" (click)="toggleChapter('course-trading-trainer', $event)"><img class="course-trainer-icon" src="/assets/img/content/course-module-chart.svg" width="54" height="44" alt="" loading="lazy" decoding="async"><h3 id="course-trading-trainer">Навчальний тренажер</h3><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body"><p>Розберіть історичні торгові ситуації з біткоїном: оберіть напрям навчальної угоди, відкривайте наступні свічки та перевірте результат свого рішення. Порівняйте аналіз з авторським розбором.</p><a class="course-trainer-link" href="/uk/freestudying/trading-practice#historical-replay">Перейти до тренажера →</a></div></details></div></details></div></section>
+<nav class="course-return-nav" aria-label="Навігація курсом"><a class="course-return-link" data-course-program-return href="/uk/freestudying/freeeducation#course-contents">← До програми курсу</a><a class="course-return-link learning-map-link" data-course-route-return href="/uk/freestudying/library-knowledge-map#learning-routes">← До навчальних маршрутів</a></nav></div></details>
+<details class="course-practice-index"><summary class="course-practice-index-summary"><img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика</span><span class="course-practice-index-count">1</span><span class="course-practice-index-chevron" aria-hidden="true"></span></summary><nav class="course-practice-index-nav" aria-label="Практика"><ul class="course-practice-index-links"><li><a href="#journal-practice-review" (click)="navigateTo('journal-practice-review', $event)"><span>Аналіз торгового журналу</span><span class="course-practice-index-arrow" aria-hidden="true">→</span></a></li></ul></nav></details>
+<details class="course-chapter course-trainer" name="course-chapters" data-course-extra="trainer"><summary class="course-chapter-summary" (click)="toggleChapter('course-trading-trainer', $event)"><img class="course-trainer-icon" src="/assets/img/content/course-module-chart.svg" width="54" height="44" alt="" loading="lazy" decoding="async"><h3 id="course-trading-trainer">Навчальний тренажер</h3><span class="course-chapter-chevron" aria-hidden="true"></span></summary><div class="course-chapter-body"><p>Розберіть історичні торгові ситуації з біткоїном: оберіть напрям навчальної угоди, відкривайте наступні свічки та перевірте результат свого рішення. Порівняйте аналіз з авторським розбором.</p><a class="course-trainer-link" href="/uk/freestudying/trading-practice#historical-replay">Перейти до тренажера →</a></div></details></div></details></div></section>
 <!-- course-modules:end -->
 <details class="course-final-task course-final-disclosure" aria-labelledby="course-final-task-title">
 <summary class="course-final-summary"><h3 id="course-final-task-title">Підсумкове завдання: розберіть новий графік</h3></summary>

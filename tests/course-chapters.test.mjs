@@ -100,3 +100,28 @@ test('course practice precedes all related archive links within the chapter',()=
   assert.equal(checked,9,lang);
  }
 });
+
+test('every module has a separate practice index with exact direct exercise links and no added progress unit',()=>{
+ const counts=[3,5,7,6,3,1,2,1];
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file);assert.equal(parsed.errors.length,0);
+  const nodes=[...all(parsed.rootNodes)],modules=nodes.filter(n=>n.name==='details'&&cls(n,'course-module'));
+  const targets=nodes.filter(n=>attr(n,'data-course-practice-target')!==undefined);assert.equal(targets.length,25);
+  const visited=new Set();
+  for(const [i,module] of modules.entries()){
+   const members=[...all(module.children)],index=members.filter(n=>n.name==='details'&&cls(n,'course-practice-index'));
+   assert.equal(index.length,1);assert.equal(attr(index[0],'open'),undefined);assert.equal(attr(index[0],'data-course-part'),undefined);
+   assert.ok([...all(index[0].children)].some(n=>n.name==='img'&&attr(n,'src')==='/assets/img/content/course-module-chart.svg'));
+   const links=[...all(index[0].children)].filter(n=>n.name==='a');
+   assert.equal(links.length,counts[i]);
+   for(const link of links){
+    const href=attr(link,'href');assert.ok(!visited.has(href));visited.add(href);
+    if(href.startsWith('#')){
+     const id=href.slice(1),t=members.filter(n=>attr(n,'id')===id);
+     assert.equal(t.length,1);assert.equal(attr(t[0],'data-course-practice-target'),'');
+    }else assert.ok([ `/${lang}/freestudying/order-types#order-execution-trainer`, `/${lang}/freestudying/crypto-perpetuals-margin#leverage-trainer`, `/${lang}/freestudying/risk-management#deposit-trainer`].includes(href));
+   }
+  }
+  assert.equal(visited.size,28);
+ }
+});
