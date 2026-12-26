@@ -27,13 +27,14 @@ export class ChartReadingTrainerComponent implements OnDestroy {
  readonly finished=signal(false);
  readonly chartWidth=signal(620);
  private doc=inject(DOCUMENT);
+ private host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;
  private resizeObserver?:ResizeObserver;
  constructor(){
   afterNextRender(()=>{
    const view=this.doc.defaultView;
    if(!view)return;
-   this.hashListener=()=>{if(this.topic===null&&view.location.hash==='#chart-reading-trainer')this.opened.set(true);};
+   this.hashListener=()=>{if(this.host.nativeElement.id&&view.location.hash==='#'+this.host.nativeElement.id)this.opened.set(true);};
    view.addEventListener('hashchange',this.hashListener);
    this.hashListener();
    const node=this.plot?.nativeElement;

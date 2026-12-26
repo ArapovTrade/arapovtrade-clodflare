@@ -59,7 +59,7 @@ test('one shared trainer per relevant course chapter before self-check, all thir
   for(const [chapter,topic] of Object.entries(mapping)){
    const part=ns.find(n=>attrs(n,'data-course-part')===chapter);const inside=[...nodes(part.children)];
    const trainer=inside.find(n=>n.name==='app-chart-reading-trainer');
-   assert.ok(trainer);assert.equal(attrs(trainer,'[topic]'),topic);assert.equal(attrs(trainer,'lang'),lang);
+   assert.ok(trainer);assert.equal(attrs(trainer,'[topic]'),topic);assert.equal(attrs(trainer,'lang'),lang);assert.equal(attrs(trainer,'id'),'reading-practice-'+['candles','trend','extrema','levels','breakout'][Number(topic)]);
    const self=inside.find(n=>attrs(n,'class')==='course-selfcheck');assert.ok(inside.indexOf(trainer)<inside.indexOf(self));
   }
   const a=base+blog+'/fifty-three-'+short+'-blog/home-'+short+'-blog-fifty-three/home-'+short+'-blog-fifty-three.component.html';
