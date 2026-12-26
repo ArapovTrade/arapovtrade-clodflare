@@ -146,3 +146,19 @@
   .course-dashboard .learning-mark-chapter button.learning-button{width:auto;min-height:44px}
   .course-dashboard .learning-mark-chapter a.learning-map-link.learning-button{width:auto;min-height:44px}
 }
+
+/* Two equal back destinations, separate from the 32-chapter completion card.
+   The selected thematic route is preserved when that route contains the chapter. */
+.course-dashboard .course-return-nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:10px 0 13px!important}
+.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link{
+  display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;box-sizing:border-box;
+  border:1px solid #afd9f4;border-radius:9px;background:#fff!important;box-shadow:none;
+  padding:8px 12px;font:400 14px/1.35 Lato,Arial,sans-serif!important;
+  color:#006ca5!important;-webkit-text-fill-color:#006ca5!important;text-decoration:none!important;text-align:center;touch-action:manipulation
+}
+.free-courses_main-container main article.course-theme-dark .course-dashboard .course-return-nav a.course-return-link{
+  background:#19384d!important;border-color:#537991;color:#b5def6!important;-webkit-text-fill-color:#b5def6!important
+}
+.course-return-nav a.course-return-link:focus-visible{outline:2px solid #007db5;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link:hover{border-color:#007db5;background:#f0f8fd!important}.free-courses_main-container main article.course-theme-dark .course-dashboard .course-return-nav a.course-return-link:hover{background:#244658!important}}
+@media(max-width:600px){.course-dashboard .course-return-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 13px!important}.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link{font-size:13px!important;padding:8px 7px;min-height:44px;width:100%;white-space:normal}}

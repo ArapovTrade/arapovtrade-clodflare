@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { LearningProgressService, LEARNING_STORAGE_KEY, parseLearningState } from './learning-progress.service';
 import { learningRoutes } from './learning-routes.data';
-import { articleCompletionAnchor, learningReturnHref } from './learning-controls';
+import { articleCompletionAnchor, courseProgramHref, learningReturnHref } from './learning-controls';
 
 describe('Learning progress', () => {
   beforeEach(() => localStorage.removeItem(LEARNING_STORAGE_KEY));
@@ -23,11 +23,15 @@ describe('Learning progress', () => {
     }
   });
 
-  it('returns to the selected route for its chapters and shared articles, otherwise to the route list', () => {
+  it('provides a separate course syllabus destination and selected route destination', () => {
     expect(learningReturnHref('ru','course:start','beginner')).toBe('/ru/freestudying/library-knowledge-map#learning-route-beginner');
+    expect(courseProgramHref('ru')).toBe('/ru/freestudying/freeeducation#course-contents');
+    expect(courseProgramHref('en')).toBe('/en/freestudying/freeeducation#course-contents');
+    expect(courseProgramHref('uk')).toBe('/uk/freestudying/freeeducation#course-contents');
     expect(learningReturnHref('en','article:chart-reading','price')).toBe('/en/freestudying/library-knowledge-map#learning-route-price');
     expect(learningReturnHref('uk','article:chart-reading','beginner')).toBe('/uk/freestudying/library-knowledge-map#learning-route-beginner');
     expect(learningReturnHref('ru','course:start','crypto')).toBe('/ru/freestudying/library-knowledge-map#learning-routes');
+    expect(learningReturnHref('ru','article:chart-reading','crypto')).toBe('/ru/freestudying/library-knowledge-map#learning-routes');
   });
 
   it('keeps optional articles in the library without requiring them to finish a route', () => {

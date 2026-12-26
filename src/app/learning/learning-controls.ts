@@ -3,6 +3,10 @@ import { LearningProgressService } from './learning-progress.service';
 import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, unitKey } from './learning-routes.data';
 import { learningLabels } from './learning-labels';
 
+export function courseProgramHref(lang: LearningLanguage): string {
+  return '/' + lang + '/freestudying/freeeducation#course-contents';
+}
+
 export function learningReturnHref(lang: LearningLanguage, key: string, active: string): string {
   const route = learningRoutes.find(item => item.id === active);
   const fragment = route && allRouteTokens(route).some(token => unitKey(token) === key)
@@ -64,7 +68,7 @@ export function installLearningControls(document: Document, router: Router, prog
       whole.hidden=false;
     }
   };
-  function makeControl(lang: LearningLanguage, key: string, chapter: boolean) {
+  function makeControl(lang: LearningLanguage, key: string, chapter: boolean, courseRouteLink?: HTMLAnchorElement) {
     const l = learningLabels[lang];
     const block = document.createElement('div');
     block.className = chapter ? 'learning-mark learning-mark-chapter' : 'learning-mark';
@@ -73,7 +77,7 @@ export function installLearningControls(document: Document, router: Router, prog
     header.className = 'learning-mark-heading';
     const text = document.createElement('span');
     text.className = 'learning-mark-label';
-    text.textContent = chapter ? l.progress : l.articleTitle;
+    text.textContent = chapter ? l.courseProgress : l.articleTitle;
     const total = document.createElement('span');
     total.className = 'learning-mark-total';
     total.setAttribute('aria-live','polite');
@@ -92,16 +96,16 @@ export function installLearningControls(document: Document, router: Router, prog
     button.className = 'learning-button';
     button.addEventListener('click', () => progress.toggle(key));
     actions.append(button);
-    const map = document.createElement('a');
-    map.className = 'learning-button learning-map-link learning-button-secondary';
+    const map = courseRouteLink ?? document.createElement('a');
+    if (!courseRouteLink) map.className = 'learning-button learning-map-link learning-button-secondary';
     // This control is inserted outside Angular's template lifecycle. Let the
     // ordinary same-tab href load a fresh document instead of navigating the
     // router outside Angular's zone, which could leave the old article visible.
     // The selected route and progress are already saved locally.
     map.href = learningReturnHref(lang, key, progress.active());
-    actions.append(map);
     block.append(actions);
     controls.push({button,key,lang,chapter,total,map});
+    if (!chapter || !courseRouteLink) actions.append(map);
     return block;
   }
   function render() {
@@ -125,11 +129,16 @@ export function installLearningControls(document: Document, router: Router, prog
       headings.forEach((heading,index) => {
         if (!courseChapterIds.has(heading.id)) return;
         const next = headings[index+1];
-        const marker = makeControl(lang, 'course:' + heading.id, true);
-        // The portioned course keeps the original heading inside a summary.
+        // The course has a distinct 32-chapter progress card and two native
+        // return links underneath it. The route destination follows the
+        // selected route when that chapter belongs to it.
         const chapterBody = heading.closest('details.course-chapter')?.querySelector('.course-chapter-body');
+        const chapterNav = chapterBody?.querySelector('.course-return-nav');
+        const routeLink = chapterNav?.querySelector<HTMLAnchorElement>('[data-course-route-return]');
+        const programLink = chapterNav?.querySelector<HTMLAnchorElement>('[data-course-program-return]');
+        if (programLink) programLink.href = courseProgramHref(lang);
+        const marker = makeControl(lang, 'course:' + heading.id, true, routeLink ?? undefined);
         if (chapterBody) {
-          const chapterNav = chapterBody.querySelector('.course-chapter-nav');
           if (chapterNav) chapterNav.before(marker); else chapterBody.append(marker);
           return;
         }

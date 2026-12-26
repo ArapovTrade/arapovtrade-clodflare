@@ -24,9 +24,9 @@ test('course keeps 32 lessons plus the roadmap in native disclosure sections wit
    assert.ok(summary&&body);assert.equal(attr(summary.children.find(n=>n.name==='h2'),'id'),ids[index]);
    assert.equal(nodes.filter(n=>attr(n,'id')===ids[index]).length,1);
    assert.equal([...all(body.children)].filter(n=>n.name==='details'&&cls(n,'course-selfcheck')).length,ids[index]==='wyckoff-large-capital'?0:1);
-   const nav=body.children.find(n=>n.name==='nav'&&cls(n,'course-chapter-nav'));assert.ok(nav);
+   const nav=body.children.find(n=>n.name==='nav'&&cls(n,'course-return-nav'));assert.ok(nav);
    const links=[...all(nav.children)].filter(n=>n.name==='a').map(n=>attr(n,'href'));
-   assert.deepEqual(links,[index>0?`/${lang}/freestudying/freeeducation#${ids[index-1]}`:null,index<32?`/${lang}/freestudying/freeeducation#${ids[index+1]}`:null].filter(Boolean));
+   assert.deepEqual(links,[`/${lang}/freestudying/freeeducation#course-contents`,`/${lang}/freestudying/library-knowledge-map#learning-routes`]);
    assert.ok(body.children.length>3,'article text is rendered in HTML, not deferred');
   }
  }
