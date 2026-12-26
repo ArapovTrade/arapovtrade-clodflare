@@ -1,7 +1,7 @@
 // Stable language-independent keys keep one progress record across languages.
 export type LearningLanguage = 'ru' | 'uk' | 'en';
 export type LocalizedText = Record<LearningLanguage, string>;
-export interface LearningModule { title: LocalizedText; tokens: readonly string[]; }
+export interface LearningModule { title: LocalizedText; tokens: readonly string[]; optional?: boolean; }
 export interface LearningRoute { id: string; title: LocalizedText; summary: LocalizedText; faq: string; modules: readonly LearningModule[]; }
 export const learningRoutes: readonly LearningRoute[] = [
   {
@@ -27,8 +27,7 @@ export const learningRoutes: readonly LearningRoute[] = [
         "tokens": [
           "#start",
           "trading-for-beginners",
-          "trading-vs-investing",
-          "how-long-does-it-take-to-learn-trading"
+          "trading-vs-investing"
         ]
       },
       {
@@ -46,14 +45,27 @@ export const learningRoutes: readonly LearningRoute[] = [
       },
       {
         "title": {
-          "ru": "Торговый терминал",
-          "uk": "Торговий термінал",
-          "en": "Trading platform"
+          "ru": "Терминал и демосчёт",
+          "uk": "Термінал і деморахунок",
+          "en": "Trading platform and demo account"
         },
         "tokens": [
           "#terminal",
           "chart-reading",
-          "can-you-make-money-trading-on-your-phone"
+          "#demoschet"
+        ]
+      },
+      {
+        "title": {
+          "ru": "Подача и исполнение заявок",
+          "uk": "Подання та виконання заявок",
+          "en": "Placing orders and checking fills"
+        },
+        "tokens": [
+          "#spredLotLongShort",
+          "#ordertypes",
+          "order-types",
+          "can-you-make-money-trading-on-your-phone@topic-03"
         ]
       },
       {
@@ -63,12 +75,10 @@ export const learningRoutes: readonly LearningRoute[] = [
           "en": "First practice trade"
         },
         "tokens": [
-          "#spredLotLongShort",
-          "#ordertypes",
-          "order-types",
-          "#demoschet",
-          "#demo",
-          "trading-styles"
+          "trading-styles",
+          "#size",
+          "how-long-does-it-take-to-learn-trading@topic-03",
+          "#demo"
         ]
       }
     ]
@@ -95,8 +105,7 @@ export const learningRoutes: readonly LearningRoute[] = [
         },
         "tokens": [
           "how-exchange-works",
-          "where-does-trading-profit-come-from",
-          "market-microstructure"
+          "where-does-trading-profit-come-from"
         ]
       },
       {
@@ -109,6 +118,7 @@ export const learningRoutes: readonly LearningRoute[] = [
           "#spredLotLongShort",
           "#ordertypes",
           "order-types",
+          "market-microstructure",
           "stop-loss-bid-ask"
         ]
       },
@@ -175,8 +185,8 @@ export const learningRoutes: readonly LearningRoute[] = [
           "en": "Levels and candles"
         },
         "tokens": [
-          "#pcl",
           "support-and-resistance-levels@topic-01",
+          "#pcl",
           "candlestick-patterns"
         ]
       },
@@ -305,8 +315,8 @@ export const learningRoutes: readonly LearningRoute[] = [
         "tokens": [
           "#wyckoff",
           "#effort",
-          "wyckoff-method",
-          "#wyckoff-large-capital"
+          "#wyckoff-large-capital",
+          "wyckoff-method"
         ]
       },
       {
@@ -395,7 +405,7 @@ export const learningRoutes: readonly LearningRoute[] = [
         },
         "tokens": [
           "#tradingJournal",
-          "how-long-does-it-take-to-learn-trading"
+          "#demo"
         ]
       }
     ]
@@ -500,7 +510,6 @@ export const learningRoutes: readonly LearningRoute[] = [
         },
         "tokens": [
           "#mistakes",
-          "why-beginner-traders-lose-money",
           "why-traders-buy-high-and-sell-low",
           "how-to-stop-overtrading",
           "re-entering-a-trade-after-a-stop-loss"
@@ -517,6 +526,17 @@ export const learningRoutes: readonly LearningRoute[] = [
           "#tradingJournal",
           "what-to-do-if-you-blow-your-trading-account",
           "should-i-keep-trading-after-six-months-of-losses"
+        ]
+      },
+      {
+        "optional": true,
+        "title": {
+          "ru": "Дополнительно об ошибках новичков",
+          "uk": "Додатково про помилки початківців",
+          "en": "Further reading on beginner mistakes"
+        },
+        "tokens": [
+          "why-beginner-traders-lose-money"
         ]
       }
     ]
@@ -558,10 +578,7 @@ export const learningRoutes: readonly LearningRoute[] = [
           "tokenomics",
           "how-to-choose-a-cryptocurrency-for-trading",
           "bitcoin-guide",
-          "ethereum-guide",
-          "solana-guide",
-          "xrp-ripple",
-          "memecoins"
+          "ethereum-guide"
         ]
       },
       {
@@ -601,6 +618,19 @@ export const learningRoutes: readonly LearningRoute[] = [
           "crypto-arbitrage",
           "how-to-make-money-with-crypto"
         ]
+      },
+      {
+        "optional": true,
+        "title": {
+          "ru": "Дополнительно о Solana, XRP и мемкоинах",
+          "uk": "Додатково про Solana, XRP і мемкоїни",
+          "en": "Further reading on Solana, XRP and memecoins"
+        },
+        "tokens": [
+          "solana-guide",
+          "xrp-ripple",
+          "memecoins"
+        ]
       }
     ]
   },
@@ -638,6 +668,8 @@ export const learningRoutes: readonly LearningRoute[] = [
           "en": "Evaluating external offers"
         },
         "tokens": [
+          "#math",
+          "is-there-a-trading-strategy-that-never-loses",
           "prop-trading",
           "copy-trading",
           "telegram-trading-signals"
@@ -652,9 +684,6 @@ export const learningRoutes: readonly LearningRoute[] = [
         "tokens": [
           "can-you-make-money-with-a-trading-bot",
           "ai-in-trading",
-          "#math",
-          "is-there-a-trading-strategy-that-never-loses",
-          "#mistakes",
           "#tradingJournal"
         ]
       }
@@ -832,9 +861,13 @@ export function unitTarget(token: string): { slug: string; fragment?: string } {
   return {slug, fragment};
 }
 export function routeTokens(route: LearningRoute): string[] {
-  return route.modules.flatMap(module => [...module.tokens]);
+  return route.modules.flatMap(module => module.optional ? [] : module.tokens);
 }
-export const learningUnitIds = new Set(learningRoutes.flatMap(route => routeTokens(route).map(unitKey)));
+// Optional reading still belongs to the route and counts towards the library total.
+export function allRouteTokens(route: LearningRoute): string[] {
+  return route.modules.flatMap(module => module.tokens);
+}
+export const learningUnitIds = new Set(learningRoutes.flatMap(allRouteTokens).map(unitKey));
 export const articleUnitSlugs = new Set([...learningUnitIds].filter(x => x.startsWith('article:')).map(x => x.slice(8)));
 export const courseChapterIds = new Set(Object.keys(courseChapterTitles));
 

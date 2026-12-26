@@ -60,6 +60,7 @@
             <li class="learning-module">
               <details>
                 <summary class="learning-module-heading"><span class="learning-module-index">{{ $index + 1 }}</span><strong>{{ module.title[lang] }}</strong><span class="learning-module-count">{{ module.tokens.length }}</span></summary>
+                @if (module.optional) { <p class="learning-muted">{{ labels.optionalNote }}</p> }
                 <ul class="learning-units">
                   @for (token of module.tokens; track token) {
                     <li>

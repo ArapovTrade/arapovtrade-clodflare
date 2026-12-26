@@ -2,7 +2,7 @@ import { LibraryArticleComponent } from '../library-article/library-article.comp
 import { CommonModule } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, courseChapterTitles } from '../learning/learning-routes.data';
+import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, unitKey, courseChapterTitles } from '../learning/learning-routes.data';
 import { LearningProgressService } from '../learning/learning-progress.service';
 import { PracticeTask, practiceTasks } from './practice.data';
 import { selfChecks, SelfCheck } from './selfcheck.data';
@@ -12,26 +12,61 @@ import { practiceVisuals } from './practice-visuals.data';
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
 const labels = {
- ru:{title:'Практикум по трейдингу',intro:'Закрепляйте теорию в 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам. В тренажёре торговых сценариев разбирайте 30 учебных графиков биткоина по историческим публикациям 2026 года, принимайте решения и используйте калькулятор позиции для оценки риска и результата учебных сделок.',library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Иллюстрация из материала библиотеки',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
- uk:{title:'Практикум з трейдингу',intro:'Закріплюйте теорію в 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами. У тренажері торгових сценаріїв розбирайте 30 навчальних графіків біткоїна за історичними публікаціями 2026 року, ухвалюйте рішення й використовуйте калькулятор позиції для оцінки ризику та результату навчальних угод.',library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Ілюстрація з матеріалу бібліотеки',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
- en:{title:'Trading Practice Workshop',intro:'Reinforce the theory with 50 practical exercises and 64 self-check questions across ten learning routes. In the trading scenario trainer, explore 30 educational charts of Bitcoin based on 2026 historical publications, make decisions and use the position calculator to assess risk and the outcomes of practice trades.',library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Illustration from the library',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
+ ru:{title:'Практикум по трейдингу',intro:'Закрепляйте теорию в 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам. В тренажёре торговых сценариев разбирайте 30 учебных графиков биткоина по историческим публикациям 2026 года, принимайте решения и используйте калькулятор позиции для оценки риска и результата учебных сделок.',library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
+ uk:{title:'Практикум з трейдингу',intro:'Закріплюйте теорію в 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами. У тренажері торгових сценаріїв розбирайте 30 навчальних графіків біткоїна за історичними публікаціями 2026 року, ухвалюйте рішення й використовуйте калькулятор позиції для оцінки ризику та результату навчальних угод.',library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
+ en:{title:'Trading Practice Workshop',intro:'Reinforce the theory with 50 practical exercises and 64 self-check questions across ten learning routes. In the trading scenario trainer, explore 30 educational charts of Bitcoin based on 2026 historical publications, make decisions and use the position calculator to assess risk and the outcomes of practice trades.',library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
 } as const;
 export interface PracticeState { choices: Record<string, number>; known: string[]; }
 const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
 const validSelf = new Set(selfChecks.map(t=>t.id));
+// Correct indices for retained tasks are stable. A previous wrong answer must
+// not appear as a newly written alternative that the learner never selected.
+const optionsVersion = 2;
+const unchangedOptions = new Set([
+  'begin-fill','begin-candle','market-spread','ind-sma','ind-atr','ind-vwap','sys-expectancy',
+  'risk-size','risk-leverage','risk-averaging','crypto-dominance','crypto-funding','crypto-arb',
+  'expect-copy','expect-withdrawal'
+]);
 export function parsePracticeState(raw: string|null): PracticeState {
- try {const o=raw?JSON.parse(raw):{}; const choices:Record<string,number>={};
-  for (const [id,value] of Object.entries(o?.choices??{})) if (validPractice.has(id)&&Number.isInteger(value)&&typeof value==='number'&&value>=0&&value<validPractice.get(id)!.options.length) choices[id]=value;
-  return {choices,known:Array.isArray(o?.known)?[...new Set<string>(o.known.filter((x:unknown):x is string=>typeof x==='string'&&validSelf.has(x)))]:[]};
- } catch{return {choices:{},known:[]};}
+  try {
+    const saved = raw ? JSON.parse(raw) : {};
+    const choices: Record<string, number> = {};
+    for (const [id,value] of Object.entries(saved?.choices ?? {})) {
+      const task = validPractice.get(id);
+      if (!task || typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value >= task.options.length) continue;
+      if (saved.optionsVersion === optionsVersion || value === task.correct || unchangedOptions.has(id)) choices[id] = value;
+    }
+    const known = Array.isArray(saved?.known)
+      ? [...new Set<string>(saved.known.filter((id:unknown): id is string => typeof id === 'string' && validSelf.has(id)))]
+      : [];
+    return {choices,known};
+  } catch { return {choices:{},known:[]}; }
 }
+
+// Order both tabs by the required lessons. A fragment locates the example
+// within an article, while each course chapter is a separate learning unit.
+function inRouteOrder<T>(route: LearningRoute, items: readonly T[], source: (item:T) => string): T[] {
+  const lessons = new Map<string, T[]>();
+  for (const item of items) {
+    const [slug, anchor] = source(item).split('#');
+    const key = unitKey(slug === 'freeeducation' ? '#' + anchor : slug);
+    const list = lessons.get(key) ?? [];
+    list.push(item);
+    lessons.set(key, list);
+  }
+  return routeTokens(route).flatMap(token => lessons.get(unitKey(token)) ?? []);
+}
+
+function selfCheckSource(task: SelfCheck): string {
+  return task.article ?? 'freeeducation#' + task.chapter;
+}
+
 @Component({
     selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, HistoricalReplayComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;
- readonly chapterTitles = courseChapterTitles;
  readonly visual = practiceVisuals;
  readonly selectedRoute = signal('beginner');
  readonly mode = signal<'practice'|'self'>('practice');
@@ -45,12 +80,12 @@ export class PracticePageComponent implements OnDestroy {
  readonly contextQuestions = new Set(['self-working-with-levels-2','self-system-2','self-howToLeave-1']);
  readonly solved = computed(()=>practiceTasks.filter(t=>this.state().choices[t.id]===t.correct).length);
  readonly known = computed(()=>this.state().known.length);
- readonly tasks = Object.fromEntries(learningRoutes.map(r=>[r.id,practiceTasks.filter(t=>t.route===r.id)]));
- readonly questions = Object.fromEntries(learningRoutes.map(r=>{
-   const chapters = new Set(routeTokens(r).filter(x=>x.startsWith('#')).map(x=>x.slice(1)));
-   if(r.id==='beginner') chapters.add('roadmap');
-   return [r.id,selfChecks.filter(t=>chapters.has(t.chapter))];
- }));
+ readonly tasks = Object.fromEntries(learningRoutes.map(route => [
+   route.id, inRouteOrder(route, practiceTasks.filter(task => task.route === route.id), task => task.source)
+ ]));
+ readonly questions = Object.fromEntries(learningRoutes.map(route => [
+   route.id, inRouteOrder(route, selfChecks, selfCheckSource)
+ ]));
  private hashListener?:()=>void;
  private storageListener?:(event:StorageEvent)=>void;
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
@@ -72,9 +107,17 @@ export class PracticePageComponent implements OnDestroy {
  practiceDone(id:string){return this.tasks[id].filter(t=>this.state().choices[t.id]===t.correct).length;}
  selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
  private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
- private save(choices:Record<string,number>,known:string[]){this.state.set({choices,known});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify(this.state()));this.persistent.set(true);}catch{this.persistent.set(false);}}
+ private save(choices:Record<string,number>,known:string[]){this.state.set({choices,known});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify({...this.state(),optionsVersion}));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private syncHash(){const id=this.document.defaultView?.location.hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];this.select(route.id,false);}
- select(id:string,changeHash=true){if(!this.routes.some(r=>r.id===id))return;this.selectedRoute.set(id);this.mode.set('practice');this.currentIndex.set(this.firstIncomplete(id,'practice'));const view=this.document.defaultView;if(changeHash&&view)view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-topic-'+id);}
+ select(id: string, changeHash = true) {
+   if (!this.routes.some(r => r.id === id)) return;
+   this.learning.choose(id);
+   this.selectedRoute.set(id);
+   this.mode.set('practice');
+   this.currentIndex.set(this.firstIncomplete(id,'practice'));
+   const view = this.document.defaultView;
+   if (changeHash && view) view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-topic-'+id);
+ }
  chooseRoute(route:LearningRoute,event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;event.preventDefault();this.select(route.id);const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.getElementById('practice-topic-'+route.id);if(el&&el.getBoundingClientRect().top>view.innerHeight*.8)view.scrollTo({top:Math.max(0,view.scrollY+el.getBoundingClientRect().top-70),behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
  firstIncomplete(id:string,kind:'practice'|'self'){const list=kind==='practice'?this.tasks[id]:this.questions[id];const index=list.findIndex(t=>kind==='practice'?this.state().choices[t.id]!==validPractice.get(t.id)?.correct:!this.state().known.includes(t.id));return Math.max(0,index);}
  switchMode(kind:'practice'|'self'){this.mode.set(kind);this.currentIndex.set(this.firstIncomplete(this.selectedRoute(),kind));}
@@ -87,11 +130,15 @@ export class PracticePageComponent implements OnDestroy {
  check(task:PracticeTask){const i=this.draft()[task.id];if(i===undefined||this.answer(task)!==undefined)return;this.save({...this.state().choices,[task.id]:i},this.state().known);}
  retry(task:PracticeTask){const choices={...this.state().choices};delete choices[task.id];this.draft.update(d=>{const next={...d};delete next[task.id];return next});this.save(choices,this.state().known);}
  markSelf(task:SelfCheck,known:boolean){const next=new Set(this.state().known);if(known)next.add(task.id);else next.delete(task.id);this.save(this.state().choices,[...next]);}
- theoryHref(task:PracticeTask){return '/'+this.lang+'/freestudying/'+task.source;}
+ theoryHref(task: PracticeTask | SelfCheck) {
+   return '/' + this.lang + '/freestudying/' + ('source' in task ? task.source : selfCheckSource(task));
+ }
  returnHref(id:string){return '/'+this.lang+'/freestudying/library-knowledge-map#learning-route-'+id;}
  routeHref(id:string){return '/'+this.lang+'/freestudying/'+PRACTICE_SLUG+'#practice-topic-'+id;}
  archiveHref(id:string){return '/'+this.lang+'/freestudying/arapov-tradingview-ideas-6-years#idea-'+id;}
- chapterTitle(id:string){return id==='roadmap'?({ru:'Дорожная карта курса',uk:'Дорожня карта курсу',en:'Course roadmap'}[this.lang]):this.chapterTitles[id][this.lang];}
+ chapterTitle(task: SelfCheck) {
+   return (task.title ?? courseChapterTitles[task.chapter])[this.lang];
+ }
  timestamp(sec:number){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
  videoTimestamp(url:string){const seconds=Number(new URL(url).searchParams.get('t')?.replace(/s$/,''));return this.timestamp(seconds);}
  ngOnDestroy(){const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}

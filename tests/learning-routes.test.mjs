@@ -85,3 +85,20 @@ test('browser DOM enhancements wait for initial application stability and a rend
   assert.ok(0 <= init && init < stable && stable < frame && frame < learning && learning < links);
   assert.match(component, /if \(this\.learningFrame !== undefined\) this\.document\.defaultView\?\.cancelAnimationFrame\(this\.learningFrame\)/);
 });
+
+test('core prerequisites precede practice and optional units keep their library keys',()=>{
+  const prerequisites={
+    beginner:['#demoschet','#ordertypes','can-you-make-money-trading-on-your-phone@topic-03','#size','#demo'],
+    markets:['#spredLotLongShort','#ordertypes','market-microstructure'],
+    price:['support-and-resistance-levels@topic-01','#pcl','#reversals'],
+    volume:['#effort','#wyckoff-large-capital','wyckoff-method'],
+    system:['#system','#entry','#math','#tradingJournal','#demo'],
+    expectations:['#math','prop-trading','copy-trading','telegram-trading-signals','ai-in-trading']
+  };
+  for(const [id,order] of Object.entries(prerequisites)){
+    const lessons=routes.find(r=>r.id===id).modules.filter(m=>!m.optional).flatMap(m=>m.tokens);
+    assert.deepEqual(lessons.filter(t=>order.includes(t)),order,id);
+  }
+  const optional=routes.flatMap(r=>r.modules.filter(m=>m.optional).flatMap(m=>m.tokens.map(key)));
+  assert.deepEqual(optional.sort(),['memecoins','solana-guide','why-beginner-traders-lose-money','xrp-ripple'].map(key));
+});

@@ -1,11 +1,11 @@
 import { Router, NavigationEnd } from '@angular/router';
 import { LearningProgressService } from './learning-progress.service';
-import { articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, routeTokens, unitKey } from './learning-routes.data';
+import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, unitKey } from './learning-routes.data';
 import { learningLabels } from './learning-labels';
 
 export function learningReturnHref(lang: LearningLanguage, key: string, active: string): string {
   const route = learningRoutes.find(item => item.id === active);
-  const fragment = route && routeTokens(route).some(token => unitKey(token) === key)
+  const fragment = route && allRouteTokens(route).some(token => unitKey(token) === key)
     ? 'learning-route-' + route.id : 'learning-routes';
   return '/' + lang + '/freestudying/library-knowledge-map#' + fragment;
 }

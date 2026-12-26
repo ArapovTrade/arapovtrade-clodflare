@@ -88,3 +88,113 @@ test('homepage trainer link sits in one normal text paragraph, with no redundant
   assert.equal(links[0].attrs.find(a=>a.name==='href').value,'/'+l+'/freestudying/trading-practice#historical-replay');
  }
 });
+
+const requiredTokens = route => route.modules.filter(m=>!m.optional).flatMap(m=>m.tokens);
+const matchesLesson = (token, source) => token.startsWith('#')
+  ? source==='freeeducation'+token
+  : source.split('#')[0]===token.split('@')[0];
+const checkSource = q => q.article ?? 'freeeducation#'+q.chapter;
+const checksFor = route => requiredTokens(route).flatMap(token=>selfChecks.filter(q=>matchesLesson(token,checkSource(q))));
+
+test('thematic questions belong to their lesson and every check is reachable',()=>{
+  const topics={
+    indicators:['self-adx-direction','self-atr-gap'],
+    crypto:['self-token-unlock','self-btc-dominance','self-funding-base'],
+    expectations:['self-copy-fill','self-signals-history','self-ai-test'],
+    risk:['self-stop-gap'], markets:['self-stop-gap']
+  };
+  const reached=new Set();
+  for(const route of routes){
+    const ids=checksFor(route).map(q=>q.id);
+    assert.equal(new Set(ids).size,ids.length,route.id);
+    for(const id of topics[route.id]??[])assert.ok(ids.includes(id),route.id+' '+id);
+    for(const id of ids)reached.add(id);
+    for(const t of practiceTasks.filter(t=>t.route===route.id)){
+      assert.ok(requiredTokens(route).some(token=>matchesLesson(token,t.source)),t.id+' '+t.source);
+    }
+  }
+  assert.equal(reached.size,selfChecks.length);
+  assert.ok(!reached.has('self-roadmap-2'));
+  for(const q of selfChecks){
+    assert.ok(Boolean(q.article)!==Boolean(q.chapter),q.id);
+    if(q.article) for(const l of langs)assert.ok(q.title[l]?.trim(),q.id+l);
+  }
+});
+
+test('translations preserve examples, unit labels and the logic of the answers',()=>{
+  function numbers(text, lang) {
+    const normalized=lang==='en' ? text.replaceAll(',','') : text.replace(/(?<=\d)\s(?=\d{3}(?!\d))/g,'').replaceAll(',','.');
+    return (normalized.match(/\d+(?:\.\d+)?/g)??[]).map(Number).sort();
+  }
+  for(const x of [...practiceTasks,...selfChecks]){
+    for(const field of [x.prompt,x.explanation,x.question,x.answer,...(x.options??[])].filter(Boolean)){
+      for(const lang of langs){
+        assert.ok(field[lang]?.trim(),x.id+lang);
+        assert.deepEqual(numbers(field[lang],lang),numbers(field.ru,'ru'),x.id+lang);
+      }
+    }
+  }
+  const byId=Object.fromEntries(selfChecks.map(q=>[q.id,q]));
+  for(const [l,back,stop,volume] of [
+    ['ru',/вернулась под/i,/стоп/i,/объём/i],
+    ['uk',/повернулася під/i,/стоп/i,/обся[гз]/i],
+    ['en',/back below/i,/stop/i,/volume/i]
+  ]){
+    const answer=id=>byId['self-'+id].answer[l];
+    assert.match(answer('working-with-levels-2'),back);
+    assert.match(answer('working-with-levels-2'),volume);
+    assert.match(answer('fear-1'),stop);
+    assert.match(answer('howToLeave-1'),/\b2\b/);
+    assert.match(answer('howToLeave-1'),/\b4\b/);
+    assert.match(answer('adx-direction'),/−DI/);
+    assert.match(answer('adx-direction'),/\+DI/);
+  }
+  for(const lang of langs){
+    const longest=t=>t.options.every((v,i)=>i===t.correct||v[lang].length<t.options[t.correct][lang].length);
+    for(const id of ['price','volume']){
+      const items=practiceTasks.filter(t=>t.route===id);
+      assert.ok(items.filter(longest).length<=3,lang+' '+id+' gives away the answers by length');
+    }
+  }
+});
+
+test('each prerendered question and exercise follows route order and links to its own theory',t=>{
+  if(!existsSync(new URL(dist,root)))return t.skip('prerender first');
+  for(const l of langs){
+    const prefix=l+'/freestudying/';
+    const elements=nodes(read(dist+prefix+'trading-practice/index.html'));
+    const attribute=(n,key)=>n.attrs?.find?.(a=>a.name===key)?.value;
+    function links(n){
+      if(n.tagName==='a')return [attribute(n,'href')];
+      return (n.childNodes??[]).flatMap(links);
+    }
+    for(const route of routes){
+      const qs=checksFor(route),tasks=requiredTokens(route).flatMap(token=>
+        practiceTasks.filter(x=>x.route===route.id&&matchesLesson(token,x.source)));
+      const parent=elements.find(n=>n.attrs.id==='practice-topic-'+route.id);
+      const stage=parent.childNodes.find(n=>attribute(n,'class')==='practice-stage');
+      const cards=stage.childNodes.filter(n=>n.tagName==='details');
+      assert.deepEqual(cards.map(n=>attribute(n,'id')),[
+        ...tasks.map(x=>'exercise-'+x.id),...qs.map(x=>'question-'+route.id+'-'+x.id)
+      ],l+route.id);
+      const sources=[...tasks.map(x=>x.source),...qs.map(checkSource)];
+      for(const [i,source] of sources.entries()){
+        assert.ok(links(cards[i]).includes('/'+prefix+source),l+route.id+source);
+        const [slug,anchor]=source.split('#');
+        if(anchor)assert.ok(read(dist+prefix+slug+'/index.html').includes('id="'+anchor+'"'),l+source);
+      }
+    }
+  }
+});
+
+test('retained answer indices still credit the same 47 exercises from 46c680b0',()=>{
+  // Local storage stores indices. An incompatible change needs a migration or a new task ID.
+  const previous=[
+    'begin-broker begin-candle market-depth market-bond price-GqHEu841 ind-adx ind-vwap vol-dow-absorb vol-btc-test-supply sys-revise sys-journal risk-bidask psy-disposition psy-revenge crypto-seed crypto-funding expect-copy expect-signals',
+    'begin-demo begin-limit market-contract price-qqV32C32 price-retake ind-sma ind-rsi vol-btc-weak vol-liquidity sys-oil-retest sys-exit risk-size psy-fomo psy-trend-hold crypto-unlock crypto-arb expect-prop expect-withdrawal',
+    'begin-fill market-spread market-gap price-7UeEITQ4 ind-atr sys-expectancy risk-leverage risk-averaging psy-confirm crypto-dominance expect-ai-test'
+  ];
+  previous.forEach((ids,index)=>{
+    for(const id of ids.split(' '))assert.equal(practiceTasks.find(t=>t.id===id)?.correct,index,id);
+  });
+});

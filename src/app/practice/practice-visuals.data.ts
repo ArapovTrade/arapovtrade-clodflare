@@ -237,7 +237,7 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
       "url": "https://ru.tradingview.com/chart/GC1!/7UeEITQ4-obzor-rynka-zolota-i-perspektivy-dollara/"
     }
   },
-  "price-channel": {
+  "price-channel-reaction": {
     "historical": {
       "src": "/assets/tv/moments/rgJCLrVU-95.webp",
       "width": 1536,
@@ -313,16 +313,16 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
         "height": 1200
       },
       "uk": {
-        "src": "/assets/img/content/atr-gap-uk.webp",
-        "alt": "Ліворуч попереднє закриття всередині діапазону: TR = H − L. Праворуч попереднє закриття нижче мінімуму: TR = H − Cprev. TR враховує ціновий розрив між інтервалами.",
-        "width": 1600,
-        "height": 900
-      },
-      "en": {
-        "src": "/assets/img/content/atrindicator333-en.png",
-        "alt": "Two ATR examples: rising and falling prices both produce a $5 true range, increasing ATR(14) from $3 to about $3.14.",
+        "src": "/assets/img/content/atr-example-tr-uk.webp",
+        "alt": "Навчальні ціни: USD; Cprev 100; H 105; L 102; закриття 104; 105 − 102 = 3; |105 − 100| = 5; |102 − 100| = 2; TR = max(3, 5, 2) = 5 USD",
         "width": 1600,
         "height": 684
+      },
+      "en": {
+        "src": "/assets/img/content/atr-wilder-example-en.webp",
+        "alt": "The daily example gives a true range of $5 and updates Wilder’s 14-bar ATR from $3 to approximately $3.14.",
+        "width": 1240,
+        "height": 698
       }
     }
   },
@@ -394,7 +394,7 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
       "url": "https://ru.tradingview.com/chart/US30/oLVcYKK5-kogda-bitkoin-spit-perehodim-na-dou/"
     }
   },
-  "vol-gold-initiative": {
+  "vol-gold-response": {
     "historical": {
       "src": "/assets/tv/moments/X4wdiThI-172.webp",
       "width": 1366,
@@ -497,8 +497,14 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
       }
     }
   },
-  "risk-correlated": {
+  "risk-remaining": {
     "illustration": {
+      "ru": {
+        "src": "/assets/img/content/profitandlossratio1-ru.webp",
+        "alt": "Три открытые сделки с оставшимся риском по 100 дают 300 долларов от текущих цен до стопов без дополнительных расходов; открытый убыток в капитале не учитывают повторно, обеспечение не равно потере",
+        "width": 1585,
+        "height": 992
+      },
       "uk": {
         "src": "/assets/img/content/risk-open-positions-uk.webp",
         "alt": "Сумують додаткову втрату від поточних цін, витрати та ризик нової позиції; уже врахований збиток не додають вдруге",
@@ -550,20 +556,20 @@ export const practiceVisuals: Readonly<Partial<Record<string, PracticeVisual>>> 
   "crypto-seed": {
     "illustration": {
       "ru": {
-        "src": "/assets/img/content/cryptoscam2-ru.webp",
-        "alt": "Поддельная площадка требует новый платёж ради вывода, пирамида платит из денег новых участников, фишинг крадёт seed-фразу или подпись, опасный контракт допускает изъятие ликвидности или запрет продажи",
+        "src": "/assets/img/content/crypto-risks-response-ru.webp",
+        "alt": "При подозрении на обман прекращают новые переводы, сохраняют доказательства и обращаются официально; раскрытая seed-фраза не защищается сменой пароля, отзыв разрешения и смена кошелька различаются",
         "width": 1254,
         "height": 1254
       },
       "uk": {
-        "src": "/assets/img/content/cryptoscam2-uk.webp",
-        "alt": "Шахрай може вимагати новий платіж, отримувати секретні дані або обмежувати продаж через правила контракту",
+        "src": "/assets/img/content/crypto-risks-response-uk.webp",
+        "alt": "При підозрі припиняють платежі, зберігають докази й звертаються офіційними каналами; викрадена фраза та дозвіл списання потребують різних заходів",
         "width": 1300,
         "height": 650
       },
       "en": {
-        "src": "/assets/img/content/cryptoscam2-en.webp",
-        "alt": "Check payment sources, recovery-phrase or signature requests, and powers to remove liquidity or restrict ordinary sales.",
+        "src": "/assets/img/content/crypto-scam-response-en.webp",
+        "alt": "Stop further transfers and preserve records; disclosed wallet recovery access differs from an unwanted spending permission and is not fixed by an app password change.",
         "width": 1774,
         "height": 1331
       }

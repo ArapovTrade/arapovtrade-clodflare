@@ -1,6 +1,7 @@
 import { LearningLanguage } from './learning-routes.data';
 export const learningLabels = {
  ru: {
+  optionalNote:'Этот раздел можно пропустить. Прочитанные статьи учитываются только в общем прогрессе.',
   chooseOther:'Выбрать другой маршрут', current:'Текущий маршрут', progress:'Мой прогресс', heading:'Выберите учебный маршрут', subtitle:'10 маршрутов: от основ до практического анализа',
   total:'Материалов изучено', materials:'материалов', selected:'Активный маршрут', done:'Изучено', continue:'Продолжить обучение', start:'Начать маршрут',
   completed:'Маршрут изучен', review:'Повторить маршрут', save:'Прогресс сохраняется автоматически. Без регистрации.',
@@ -12,6 +13,7 @@ export const learningLabels = {
   of:'из', available:'Учебные материалы'
  },
  uk: {
+  optionalNote:'Цей розділ можна пропустити. Прочитані статті враховуються лише в загальному прогресі.',
   chooseOther:'Вибрати інший маршрут', current:'Поточний маршрут', progress:'Мій прогрес', heading:'Виберіть навчальний маршрут', subtitle:'10 маршрутів: від основ до практичного аналізу',
   total:'Матеріалів вивчено', materials:'матеріалів', selected:'Активний маршрут', done:'Вивчено', continue:'Продовжити навчання', start:'Почати маршрут',
   completed:'Маршрут вивчено', review:'Повторити маршрут', save:'Прогрес зберігається автоматично. Без реєстрації.',
@@ -23,6 +25,7 @@ export const learningLabels = {
   of:'з', available:'Навчальні матеріали'
  },
  en: {
+  optionalNote:'You can skip this section. These articles count only towards your overall progress.',
   chooseOther:'Choose another route', current:'Current route', progress:'My progress', heading:'Choose a learning route', subtitle:'10 routes: from foundations to practical analysis',
   total:'Materials completed', materials:'materials', selected:'Active route', done:'Completed', continue:'Continue learning', start:'Start route',
   completed:'Route completed', review:'Review route', save:'Progress is saved automatically. No registration.',

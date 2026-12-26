@@ -30,6 +30,28 @@ describe('Learning progress', () => {
     expect(learningReturnHref('ru','course:start','crypto')).toBe('/ru/freestudying/library-knowledge-map#learning-routes');
   });
 
+  it('keeps optional articles in the library without requiring them to finish a route', () => {
+    const service=TestBed.inject(LearningProgressService);
+    const crypto=learningRoutes.find(route=>route.id==='crypto')!;
+    service.init();
+    service.toggle('article:solana-guide');
+    expect(service.totalDone()).toBe(1);
+    expect(service.routeDone(crypto)).toBe(0);
+    expect(learningReturnHref('uk','article:solana-guide','crypto')).toContain('#learning-route-crypto');
+    service.destroy();
+  });
+
+  it('recognises both risk-management anchors as the same article', () => {
+    const service=TestBed.inject(LearningProgressService);
+    service.init();
+    service.toggle('article:risk-management');
+    expect(service.totalDone()).toBe(1);
+    for (const id of ['system','risk']) {
+      expect(service.routeDone(learningRoutes.find(route=>route.id===id)!)).toBe(1);
+    }
+    service.destroy();
+  });
+
   it('counts shared articles once overall and in each applicable route', () => {
     const service=TestBed.inject(LearningProgressService);
     service.init();
