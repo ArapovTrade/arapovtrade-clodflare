@@ -1,3 +1,4 @@
+import { ArticleTrainerComponent } from '../../../../../article-trainers/article-trainer.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeRuBlogThirteenComponent } from './home-ru-blog-thirteen.component';
@@ -8,7 +9,8 @@ describe('HomeRuBlogThirteenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeRuBlogThirteenComponent]
+      declarations: [HomeRuBlogThirteenComponent],
+      imports: [ArticleTrainerComponent]
     })
     .compileComponents();
 
@@ -19,5 +21,8 @@ describe('HomeRuBlogThirteenComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    const trainer = fixture.nativeElement.querySelector('app-article-trainer#leverage-trainer');
+    expect(trainer).toBeTruthy();
+    expect(trainer.querySelector('.at-toggle').getAttribute('aria-expanded')).toBe('false');
   });
 });

@@ -1,3 +1,4 @@
+import { ArticleTrainerComponent } from '../../../../../article-trainers/article-trainer.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeUkBlogThirtyNineComponent } from './home-uk-blog-thirty-nine.component';
@@ -8,7 +9,8 @@ describe('HomeUkBlogThirtyNineComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeUkBlogThirtyNineComponent]
+      declarations: [HomeUkBlogThirtyNineComponent],
+      imports: [ArticleTrainerComponent]
     })
     .compileComponents();
 
@@ -19,5 +21,8 @@ describe('HomeUkBlogThirtyNineComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    const trainer = fixture.nativeElement.querySelector('app-article-trainer#deposit-trainer');
+    expect(trainer).toBeTruthy();
+    expect(trainer.querySelector('.at-toggle').getAttribute('aria-expanded')).toBe('false');
   });
 });
