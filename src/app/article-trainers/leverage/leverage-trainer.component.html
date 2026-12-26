@@ -1,0 +1,51 @@
+<div class="leverage-trainer">
+  <div class="leverage-capital">
+    <div><span>{{t.capital}}</span><strong>{{money(capital)}}</strong></div>
+    <span class="leverage-direction">{{t.direction}}</span>
+  </div>
+  <div class="leverage-controls">
+    <fieldset>
+      <legend>{{t.leverage}}</legend>
+      <div class="leverage-buttons">
+        @for(value of choices;track value){
+          <button type="button" [attr.aria-pressed]="leverage()===value" (click)="leverage.set(value)">{{value}}×</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>{{t.movement}}</legend>
+      <div class="leverage-buttons">
+        @for(value of movements;track value){
+          <button type="button" [attr.aria-pressed]="movement()===value" (click)="movement.set(value)">{{percent(value)}}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="leverage-result" aria-live="polite" aria-atomic="true">
+    <dl class="leverage-metrics">
+      <div><dt>{{t.notional}}</dt><dd>{{money(result().notional)}}</dd></div>
+      <div><dt>{{t.pnl}}</dt><dd [class.leverage-positive]="result().pnl>0" [class.leverage-negative]="result().pnl<0">{{money(result().pnl,true)}}</dd></div>
+      <div><dt>{{t.equity}}</dt><dd [class.leverage-negative]="result().capitalExhausted">{{money(result().equity)}}</dd><small [class.leverage-positive]="result().accountChangePercent>0" [class.leverage-negative]="result().accountChangePercent<0">{{percent(result().accountChangePercent)}}</small></div>
+    </dl>
+    @if(result().capitalExhausted){
+      <p class="leverage-warning">{{t.warning}}</p>
+    }
+  </div>
+
+  <div class="leverage-comparison">
+    <h4>{{t.comparison}}</h4>
+    <div class="leverage-comparison-label"><span>{{t.leverage}}</span><span>{{t.change}}</span></div>
+    <ul>
+      @for(row of comparison();track row.leverage){
+        <li [class.leverage-selected]="row.leverage===leverage()">
+          <span class="leverage-row-label">{{row.leverage}}× @if(row.leverage===leverage()){<span class="leverage-sr-only">({{t.selected}})</span>}</span>
+          <span class="leverage-bar" aria-hidden="true"><i class="leverage-bar-fill" [class.leverage-bar-loss]="row.accountChangePercent<0" [style.width.%]="barWidth(row.accountChangePercent)" [style.left.%]="barLeft(row.accountChangePercent)"></i></span>
+          <strong [class.leverage-positive]="row.accountChangePercent>0" [class.leverage-negative]="row.accountChangePercent<0">{{percent(row.accountChangePercent)}}</strong>
+          <span class="leverage-row-pnl">{{money(row.pnl,true)}}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  <p class="leverage-note">{{t.note}}</p>
+</div>

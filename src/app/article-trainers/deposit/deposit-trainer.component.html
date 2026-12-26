@@ -1,0 +1,57 @@
+<div class="controls">
+  <fieldset>
+    <legend>{{copy.risk}}</legend>
+    <div class="presets four">
+      @for (value of riskPresets; track value) {
+        <button type="button" [class.selected]="risk === value" [attr.aria-pressed]="risk === value" (click)="chooseRisk(value)">{{format(value, value === 0.5 ? 1 : 0)}}%</button>
+      }
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{{copy.win}}</legend>
+    <div class="presets four">
+      @for (value of winPresets; track value) {
+        <button type="button" [class.selected]="winRate === value" [attr.aria-pressed]="winRate === value" (click)="chooseWin(value)">{{value}}%</button>
+      }
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{{copy.reward}}</legend>
+    <div class="presets three">
+      @for (value of rewardPresets; track value) {
+        <button type="button" [class.selected]="reward === value" [attr.aria-pressed]="reward === value" (click)="chooseReward(value)">{{value}}:1</button>
+      }
+    </div>
+  </fieldset>
+  <button class="rerun" type="button" (click)="rerun()">{{copy.run}} ↻</button>
+</div>
+
+<div class="results" aria-live="polite" aria-atomic="true">
+  <div class="result"><span>{{copy.initial}}</span><strong>{{format(initial)}} <small>{{copy.usd}}</small></strong></div>
+  <div class="result"><span>{{copy.final}}</span><strong [class.gain]="result.returnPercent > 0" [class.loss]="result.returnPercent < 0">{{format(result.final)}} <small>{{copy.usd}}</small></strong></div>
+  <div class="result"><span>{{copy.change}}</span><strong [class.gain]="result.returnPercent > 0" [class.loss]="result.returnPercent < 0">{{formatChange(result.returnPercent)}}</strong></div>
+  <div class="result"><span>{{copy.drawdown}}</span><strong class="loss">{{format(result.maxDrawdownPercent)}}%</strong></div>
+</div>
+
+<div class="chart">
+  <h3>{{copy.chart}}</h3>
+  <div class="plot">
+    <div class="y-axis" aria-hidden="true">
+      @for (level of chartLevels; track $index) {
+        <span>{{format(level,0)}}</span>
+      }
+    </div>
+    <div class="svg-container">
+      <svg viewBox="-2 0 404 170" preserveAspectRatio="none" role="img" [attr.aria-label]="copy.chartDescription">
+        <line class="grid" x1="0" y1="10" x2="400" y2="10"/>
+        <line class="grid" x1="0" y1="85" x2="400" y2="85"/>
+        <line class="grid" x1="0" y1="160" x2="400" y2="160"/>
+        <line class="baseline" x1="0" [attr.y1]="chartY(initial)" x2="400" [attr.y2]="chartY(initial)"/>
+        <polyline class="equity" fill="none" [attr.points]="chartPoints"/>
+      </svg>
+      <div class="x-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </div>
+  </div>
+  <div class="chart-labels"><span>{{copy.equity}}</span><span>{{copy.trades}}</span></div>
+</div>
+<p class="education-note">{{copy.note}}</p>
