@@ -1,3 +1,4 @@
+import { ChartReadingTrainerComponent } from '../../../../chart-reading-trainer/chart-reading-trainer.component';
 import { NgModule } from '@angular/core';
 import { ChartExerciseComponent } from '../../../../course/chart-exercise.component';
 import { CommonModule } from '@angular/common';
@@ -9,6 +10,6 @@ const routes: Routes = [{ path: '', component: HomeEnFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeEnFourtyFiveComponent],
-  imports: [ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveEnArtickleModule {}

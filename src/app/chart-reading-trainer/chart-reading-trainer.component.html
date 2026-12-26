@@ -1,0 +1,66 @@
+<div class="reading-wrapper" [class.reading-dark]="dark">
+ @if (topic===null) {<p class="reading-context">{{t.intro}}</p>}
+ <details class="reading-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="reading-header">
+   <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="reading-body">
+   @if(topic===null){
+    <label class="reading-topic"><span>{{t.topic}}</span><select [value]="topicIndex" (change)="jump($event)">
+     @for (name of t.topics;track $index){<option [value]="$index">{{name}}</option>}
+    </select></label>
+   }
+   <div class="reading-progress"><span>{{t.task}} {{finished()?total:index()+1}} {{t.of}} {{total}}</span><div class="reading-track" role="progressbar" [attr.aria-valuenow]="answered" [attr.aria-valuemax]="total" aria-valuemin="0"><span [style.width.%]="progress"></span></div><strong [attr.aria-label]="t.score">{{score}} / {{total}}</strong></div>
+   <div [hidden]="finished()">
+    <h3 class="reading-question">{{current.question}}</h3>
+    <p class="reading-instruction">{{t.instruction}}</p>
+    <figure class="reading-figure">
+     <figcaption><b>{{t.chart}}</b><span>{{t.units}}</span></figcaption>
+     <svg #plot class="reading-chart" [attr.viewBox]="'0 0 '+W+' '+H" role="img" [attr.aria-label]="t.chart+': '+current.question" xmlns="http://www.w3.org/2000/svg">
+      @for (v of q.ticks;track v){
+       <line [attr.x1]="left" [attr.y1]="Y(v)" [attr.x2]="W-right" [attr.y2]="Y(v)" class="chart-grid"/>
+       <text [attr.x]="W-right+6" [attr.y]="Y(v)+4" class="chart-tick">{{v}}</text>
+      }
+      @for (c of q.candles;track $index){@if(q.candles.length>1&&$index%4===0){<line [attr.x1]="X($index)" [attr.y1]="top" [attr.x2]="X($index)" [attr.y2]="H-bottom" class="chart-grid chart-grid-v"/>}}
+      @for (mark of segments;track $index){
+       <rect [attr.x]="segmentX(mark.a)" [attr.y]="top" [attr.width]="segmentW(mark.a)" [attr.height]="plotH" rx="4" class="chart-zone" [class.mark-good]="mark.correct"/>
+      }
+      @for (c of q.candles;track $index){
+       <g [class]="candleClass(c)"><line class="chart-wick" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(c[1])" [attr.y2]="Y(c[2])"/><rect class="chart-body" [attr.x]="X($index)-candleW/2" [attr.y]="bodyY(c)" [attr.width]="candleW" [attr.height]="bodyH(c)" rx="1"/></g>
+      }
+      @for (mark of segments;track $index){@if(mark.a.kind==='segment'&&mark.a.label){<g class="chart-marker" [class.mark-good]="mark.correct"><rect [attr.x]="segmentX(mark.a)+segmentW(mark.a)/2-11" y="7" width="22" height="18" rx="4"/><text [attr.x]="segmentX(mark.a)+segmentW(mark.a)/2" y="20">{{mark.a.label}}</text></g>}}
+      @for (mark of foreground;track $index){@let a=mark.a;
+       @switch(a.kind){
+        @case('level'){
+         <line [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="lineY(a)" [attr.y2]="lineY(a)" class="chart-level" [class.mark-good]="mark.correct"/>
+         @if(a.label){<g class="chart-marker" [class.mark-good]="mark.correct"><rect [attr.x]="left+4" [attr.y]="lineY(a)-19" width="24" height="18" rx="4"/><text [attr.x]="left+16" [attr.y]="lineY(a)-6">{{a.label}}</text></g>}
+        }
+        @case('point'){<g class="chart-marker" [class.mark-good]="mark.correct"><circle [attr.cx]="pointX(a)" [attr.cy]="pointY(a)" r="3.5"/><rect [attr.x]="pointX(a)-11" [attr.y]="pointLabelY(a)" width="22" height="18" rx="4"/><text [attr.x]="pointX(a)" [attr.y]="pointLabelY(a)+13">{{a.label}}</text></g>}
+        @case('candle'){<rect [attr.x]="candleBoxX(a)" [attr.y]="candleBoxY(a)" [attr.width]="candleW+10" [attr.height]="candleBoxH(a)" rx="4" class="chart-outline" [class.mark-good]="mark.correct"/>}
+        @case('body'){<rect [attr.x]="candleBoxX(a)" [attr.y]="candleBoxY(a)" [attr.width]="candleW+10" [attr.height]="candleBoxH(a)" rx="4" class="chart-outline" [class.mark-good]="mark.correct"/>}
+        @case('trend'){<path [attr.d]="path(a)" class="chart-level" [class.mark-good]="mark.correct"/>}
+       }
+      }
+     </svg>
+    </figure>
+    <div class="reading-choices" [class.reading-two]="current.options.length===2">
+     @for (option of current.options;track $index){
+      <button class="reading-choice" type="button" [disabled]="answer!==null" [class.reading-good]="answer!==null&&$index===q.correct" [class.reading-wrong]="answer===$index&&$index!==q.correct" (click)="choose($index)">{{option}}</button>
+     }
+    </div>
+    @if(answer!==null){
+     <div class="reading-feedback" [class.reading-correct]="isCorrect" aria-live="polite">
+      <strong>{{isCorrect?t.correct:t.wrong+': '+current.options[q.correct]}}</strong><p>{{current.explanation}}</p>
+     </div>
+    }
+    <div class="reading-actions"><button class="reading-reset" type="button" (click)="reset()">{{t.reset}}</button><button class="reading-next" type="button" [disabled]="answer===null" (click)="next()">{{last?t.finish:t.next}}</button></div>
+   </div>
+   @if(finished()){
+    <div class="reading-complete" aria-live="polite"><strong>{{score}} {{t.of}} {{total}}</strong><h3>{{t.complete}}</h3><p>{{score===total?t.success:t.partial}}</p><button type="button" class="reading-next" (click)="reset()">{{t.again}}</button></div>
+   }
+   <p class="reading-note">{{t.note}}</p>
+   <noscript>{{t.none}}</noscript>
+  </div>
+ </details>
+</div>
