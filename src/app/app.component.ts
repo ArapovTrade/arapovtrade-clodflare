@@ -1,5 +1,6 @@
 import { LearningProgressService } from './learning/learning-progress.service';
 import { installLearningControls } from './learning/learning-controls';
+import { installReadingResume } from './learning/reading-resume';
 import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
@@ -99,6 +100,7 @@ export class AppComponent implements OnInit, OnDestroy {
           this.learningFrame = view.requestAnimationFrame(() => {
             this.learningFrame = undefined;
             this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
+            this.stopReadingResume = installReadingResume(this.document, this.router);
             this.stopLinkTargets = installLinkTargets(this.document);
           });
         });
@@ -623,6 +625,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.stopTracking?.();
     if (this.learningFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.learningFrame);
     this.stopLearning?.();
+    this.stopReadingResume?.();
     this.stopLinkTargets?.();
     this.learningProgress.destroy();
     clearTimeout(this.sendingTimeout);
@@ -835,6 +838,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
   private stopTracking?: () => void;
   private learningFrame?: number;
   private stopLearning?: () => void;
+  private stopReadingResume?: () => void;
   private stopLinkTargets?: () => void;
 
   private trackReadingProgress() {
