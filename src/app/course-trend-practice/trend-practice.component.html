@@ -1,0 +1,60 @@
+<div class="trend-wrap" [class.trend-dark]="dark">
+ <details class="trend-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="trend-heading">
+   <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="trend-body">
+   <p>{{t.intro}}</p>
+   <div class="trend-examples">
+    @for(example of examples;track example.id){
+     <figure>
+      <figcaption>{{t[example.id]}}</figcaption>
+      <svg viewBox="0 0 310 185" role="img" [attr.aria-label]="t[example.id]+'. '+description(example.points)">
+       @for(price of priceTicks;track price){
+        <line x1="38" x2="296" [attr.y1]="Y(price)" [attr.y2]="Y(price)" class="trend-grid"/>
+        <text x="32" [attr.y]="Y(price)+4" class="trend-axis trend-price">{{price}}</text>
+       }
+       @for(time of timeTicks;track time){
+        <line [attr.x1]="X(time)" [attr.x2]="X(time)" y1="12" y2="154" class="trend-grid"/>
+        <text [attr.x]="X(time)" y="174" class="trend-axis trend-time">{{time}}</text>
+       }
+       <polyline [attr.points]="poly(example.points)" class="trend-line" fill="none"/>
+       @for(p of example.points;track p.time){
+        <circle [attr.cx]="X(p.time)" [attr.cy]="Y(p.price)" r="3" class="trend-point"/>
+       }
+      </svg>
+      <div class="trend-axis-labels"><span>{{t.price}}</span><span>{{t.time}}</span></div>
+     </figure>
+    }
+   </div>
+   <div class="trend-choices" role="group" [attr.aria-label]="t.choose">
+    @for(example of examples;track example.id){
+     <button type="button" [attr.aria-pressed]="choice()===example.id" (click)="select(example.id)">{{t[example.id]}}</button>
+    }
+   </div>
+   @if(choice()!==null){
+    <div class="trend-feedback" aria-live="polite">
+     <p><strong>{{choice()===stronger?t.correct:t.incorrect}}</strong></p>
+     <p>{{t.explain}}</p>
+     <h4>{{t.measure}}</h4>
+     <div class="trend-measurements">
+      @for(example of examples;track example.id){
+       <div class="trend-measure">
+        <strong>{{t[example.id]}}</strong>
+        <div><b>{{t.impulse}}</b>
+         @for(wave of example.impulses;track $index){<span>+{{wave.size}} {{t.unit}} / {{wave.duration}} {{t.periods}} · {{speed(wave.speed)}} {{t.speed}}</span>}
+        </div>
+        <div><b>{{t.pullback}}</b>
+         @for(wave of example.pullbacks;track $index){<span>−{{wave.size}} {{t.unit}} / {{wave.duration}} {{t.periods}} · {{speed(wave.speed)}} {{t.speed}}</span>}
+        </div>
+       </div>
+      }
+     </div>
+     <button type="button" class="trend-reset" (click)="reset()">{{t.reset}}</button>
+    </div>
+   }
+   <p class="trend-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

@@ -1,0 +1,44 @@
+<div class="entry-wrap" [class.entry-dark]="dark">
+ <details class="entry-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="entry-heading">
+   <img src="/assets/img/content/course-module-target.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.practice}}: {{t.title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="entry-body">
+   <p>{{t.intro}}</p>
+   <p class="entry-plan">{{t.plan}}</p>
+   <div class="entry-tabs" role="group" [attr.aria-label]="t.situation">
+    @for(s of situations;track s.id){<button type="button" [attr.aria-pressed]="scenarioIndex()===$index" (click)="selectScenario($index)">{{t.situation}} {{s.id}}</button>}
+   </div>
+   <figure class="entry-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{t.units}} · {{t.level}} {{level}}</span></figcaption>
+    <svg #plot class="entry-chart" [attr.viewBox]="'0 0 '+W+' '+H" role="img" [attr.aria-label]="chartDescription" xmlns="http://www.w3.org/2000/svg">
+     @for(v of ticks;track v){<line class="entry-grid" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(v)" [attr.y2]="Y(v)"/><text class="entry-axis" [attr.x]="W-right+5" [attr.y]="Y(v)+4">{{v}}</text>}
+     @if(candles().length<slots){<rect class="entry-future" [attr.x]="left+plotW*candles().length/slots" [attr.y]="top" [attr.width]="plotW*(slots-candles().length)/slots" [attr.height]="plotH"/>}
+     <line class="entry-level" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(level)" [attr.y2]="Y(level)"/>
+     @for(c of candles();track $index){
+      <g [class.entry-up]="c[3]>=c[0]" [class.entry-down]="c[3]<c[0]">
+       <line class="entry-wick" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(c[1])" [attr.y2]="Y(c[2])"/>
+       <rect class="entry-candle" [attr.x]="X($index)-candleW/2" [attr.y]="bodyY(c)" [attr.width]="candleW" [attr.height]="bodyH(c)" rx=".4"/>
+      </g>
+     }
+    </svg>
+   </figure>
+   <div class="entry-strip"><b>{{t.step}}: {{revealed()}} / {{selected().after.length}}</b><span>{{t.close}}: {{number(last[3])}}</span></div>
+   <div class="entry-last"><span>{{t.high}}: <b>{{number(last[1])}}</b></span><span>{{t.low}}: <b>{{number(last[2])}}</b></span></div>
+   <p class="entry-question">{{t.question}}</p>
+   <div class="entry-tabs entry-decisions" role="group" [attr.aria-label]="t.question">
+    @for(choice of choices;track choice){<button type="button" [disabled]="done()" (click)="choose(choice)">{{t[choice]}}</button>}
+   </div>
+   @if(feedback();as f){
+    <div class="entry-feedback" [class.entry-retry]="!f.correct" role="status" aria-live="polite">
+     <b>{{f.correct?t.correct:t.retry}}</b>
+     <p>{{t.reasons[f.decision.reason]}}</p>
+     @if(f.correct){<small>{{done()?t.done:t.next}}</small>}
+    </div>
+   }
+   <div class="entry-actions"><button class="entry-reset" type="button" (click)="reset()">{{t.reset}}</button></div>
+   <p class="entry-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

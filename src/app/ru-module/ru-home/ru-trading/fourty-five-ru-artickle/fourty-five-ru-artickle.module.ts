@@ -1,3 +1,6 @@
+import { TrendPracticeComponent } from '../../../../course-trend-practice/trend-practice.component';
+import { EntryPracticeComponent } from '../../../../course-entry-practice/entry-practice.component';
+import { SmaPracticeComponent } from '../../../../course-sma-practice/sma-practice.component';
 import { MarketPracticeComponent } from '../../../../course-market-practice/market-practice.component';
 import { MicroPracticeComponent } from '../../../../course-micro-practice/micro-practice.component';
 import { ChartReadingTrainerComponent } from '../../../../chart-reading-trainer/chart-reading-trainer.component';
@@ -13,6 +16,6 @@ const routes: Routes = [{ path: '', component: HomeRuFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeRuFourtyFiveComponent],
-  imports: [MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveRuArtickleModule {}

@@ -1,0 +1,35 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading"><img src="/assets/img/content/course-module-sliders.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>{{t.practice}}: {{t.title}}</span><i aria-hidden="true"></i></summary>
+  <div class="micro-body">
+   <p>{{t.intro}}</p>
+   <div class="micro-tabs" role="group" [attr.aria-label]="t.period">
+    @for(p of periods;track p){<button type="button" [attr.aria-pressed]="period()===p" (click)="setPeriod(p)">SMA {{p}}</button>}
+   </div>
+   <figure class="micro-figure sma-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{t.units}}</span></figcaption>
+    <svg class="sma-chart" viewBox="0 0 360 185" role="img" [attr.aria-label]="t.chart+' · '+t.selected+' '+(selected()+1)+' · '+t.price+' '+number(current().close)+' · SMA '+period()+': '+number(current().mean)">
+     <title>{{t.chart}}</title>
+     @for(tick of ticks;track tick){<line class="micro-grid" [attr.x1]="graph.left" [attr.x2]="graph.right" [attr.y1]="y(tick)" [attr.y2]="y(tick)"/><text class="micro-axis" x="322" [attr.y]="y(tick)+4">{{tick}}</text>}
+     <rect class="sma-window" [attr.x]="x(current().firstIndex)" [attr.y]="graph.top" [attr.width]="x(selected())-x(current().firstIndex)" [attr.height]="graph.bottom-graph.top"/>
+     <polyline class="sma-price" [attr.points]="priceLine()"/>
+     <polyline class="sma-mean" [attr.points]="meanLine()"/>
+     <line class="sma-selected" [attr.x1]="x(selected())" [attr.x2]="x(selected())" [attr.y1]="graph.top" [attr.y2]="graph.bottom"/>
+     <circle class="sma-price-dot" [attr.cx]="x(selected())" [attr.cy]="y(current().close)" r="3.5"/>
+     <circle class="sma-mean-dot" [attr.cx]="x(selected())" [attr.cy]="y(current().mean)" r="4"/>
+     @for(i of [0,9,19,31];track i){<text class="micro-axis" [attr.x]="x(i)" y="172" text-anchor="middle">{{i+1}}</text>}
+    </svg>
+    <div class="sma-legend"><span><i class="sma-price-key"></i>{{t.price}}</span><span><i class="sma-mean-key"></i>SMA {{period()}}</span><span><i class="sma-window-key"></i>{{t.window}}</span></div>
+   </figure>
+   <div class="sma-navigation" role="group" [attr.aria-label]="t.selected">
+    <button type="button" [attr.aria-label]="t.prev" [disabled]="selected()===firstBar" (click)="step(-1)">←</button><b>{{t.selected}} {{selected()+1}} / {{prices.length}}</b><button type="button" [attr.aria-label]="t.next" [disabled]="selected()===prices.length-1" (click)="step(1)">→</button>
+   </div>
+   <div class="micro-stats micro-two" aria-live="polite">
+    <div><span>{{t.price}}</span><b>{{number(current().close)}}</b></div>
+    <div><span>SMA {{period()}}</span><b>{{number(current().mean)}}</b></div>
+   </div>
+   <div class="sma-formula" aria-live="polite"><span>{{t.formula}}</span><strong>{{number(current().sum)}} ÷ {{period()}} = {{number(current().mean)}}</strong></div>
+   <p class="micro-explain">{{t.rule}}</p><p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>
