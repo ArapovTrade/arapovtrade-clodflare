@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { ChartExerciseComponent } from '../../../../course/chart-exercise.component';
 import { CommonModule } from '@angular/common';
 import { HomeUkFourtyFiveComponent } from './home-uk-fourty-five/home-uk-fourty-five.component';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -8,6 +9,6 @@ const routes: Routes = [{ path: '', component: HomeUkFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeUkFourtyFiveComponent],
-  imports: [CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveUkArtickleModule {}

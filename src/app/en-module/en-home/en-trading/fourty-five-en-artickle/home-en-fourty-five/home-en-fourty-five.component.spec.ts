@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ChartExerciseComponent } from '../../../../../course/chart-exercise.component';
 
 import { HomeEnFourtyFiveComponent } from './home-en-fourty-five.component';
 
@@ -8,7 +9,8 @@ describe('HomeEnFourtyFiveComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeEnFourtyFiveComponent]
+      declarations: [HomeEnFourtyFiveComponent],
+      imports: [ChartExerciseComponent]
     })
     .compileComponents();
 
@@ -19,5 +21,6 @@ describe('HomeEnFourtyFiveComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('app-course-chart-exercise').length).toBe(6);
   });
 });

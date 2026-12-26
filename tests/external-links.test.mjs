@@ -41,6 +41,12 @@ test('only library and external links in article text open a new tab', () => {
       const attrs = Object.fromEntries(node.attrs.map(a => [a.name, a.value]));
       const location = file + ':' + (node.sourceSpan.start.line + 1);
       if ('[target]' in attrs || '[attr.target]' in attrs) issues.push(location);
+      // The chart exercise is embedded in article text; its bound source is
+      // validated against the TradingView source data in course-chart-exercises.test.mjs.
+      if (file === 'course/chart-exercise.component.html' && attrs['[href]'] === 'exercise.url') {
+        if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);
+        continue;
+      }
       // The practice simulator is a course action rather than a reading link.
       const coursePractice = /home-(ru|uk|en)-fourty-five\.component\.html$/.test(file) && /^\/(ru|uk|en)\/freestudying\/trading-practice#historical-replay$/.test(attrs.href ?? '');
       if (!inText || coursePractice || !isReadingLink(attrs.href)) {

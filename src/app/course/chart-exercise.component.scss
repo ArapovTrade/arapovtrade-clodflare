@@ -1,0 +1,59 @@
+:host{display:block;min-width:0;margin:20px 0}
+.chart-exercise{--bg:#f0f8fd;--card:#fff;--ink:#0c263a;--muted:#466677;--line:#c0ddec;--accent:#0079b8;--on:#fff;--good:#187760;--bad:#b04435;--edge:#b9dcf0;display:block;box-sizing:border-box;min-width:0;border:1px solid #8fcaf2;border-radius:13px;background:var(--card);box-shadow:0 3px 0 var(--edge),0 6px 16px rgba(16,83,133,.08);overflow:hidden;}
+.chart-exercise-dark{--bg:#19384d;--card:#122c40;--ink:#eef5fa;--muted:#b7c9d7;--line:#426278;--accent:#ffcd29;--on:#0c263a;--good:#85d9bb;--bad:#ffad9a;--edge:#0d2639;border-color:#5983a1}
+.chart-exercise-header{display:grid;grid-template-columns:46px minmax(0,1fr) 16px;gap:11px;align-items:center;padding:11px 15px;list-style:none;cursor:pointer;min-height:56px;box-sizing:border-box;background:linear-gradient(155deg,#fff,#d8effc);color:var(--ink);font:700 17px/1.3 Lato,Arial,sans-serif;touch-action:manipulation}
+.chart-exercise-dark .chart-exercise-header{background:linear-gradient(145deg,#2b526d,#1d384e)}
+.chart-exercise-header::-webkit-details-marker{display:none}.chart-exercise-header::marker{content:''}
+.chart-exercise-header img{display:block;width:46px;height:38px;object-fit:contain;margin:0}
+.chart-exercise-header i{display:block;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 2px 5px auto;box-sizing:border-box}
+.chart-exercise[open] .chart-exercise-header i{transform:rotate(225deg);margin:5px 2px 0 auto}
+.chart-exercise-header:focus-visible,.chart-exercise-image:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.chart-exercise-body{padding:16px;min-width:0;font:400 15px/1.5 Lato,Arial,sans-serif;color:var(--ink);border-top:1px solid var(--line)}
+.chart-exercise-body p{margin:0 0 12px;color:var(--ink);font:400 15px/1.5 Lato,Arial,sans-serif}
+.chart-exercise-prompt{font-size:16px!important}
+.chart-exercise-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:9px 9px 0 0;background:var(--bg);color:var(--muted);font-size:13px}
+.chart-exercise-meta strong{color:var(--ink);font:700 15px/1.4 Lato,Arial,sans-serif}
+.chart-exercise-step{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 12px;background:var(--bg);border:1px solid var(--line);border-top:0;font-weight:700;color:var(--accent);line-height:1.3}
+.chart-exercise-figure{margin:0!important;border:1px solid var(--line);border-top:none;border-radius:0 0 9px 9px;overflow:hidden;background:#fff;min-width:0}
+.chart-exercise-image{display:block;width:100%;height:auto;max-height:630px;background:#fff;touch-action:manipulation;margin:0!important}
+.chart-exercise-image image{pointer-events:none}
+.chart-interactive{cursor:crosshair}
+.chart-exercise-mark{stroke:#097ec2;stroke-width:2.8;stroke-dasharray:8 4;vector-effect:non-scaling-stroke;pointer-events:none}
+.chart-exercise-point{fill:#087fcb33;stroke:#087fcb;stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.chart-mark-good{stroke:#169366;fill:#16936633}
+.chart-mark-bad{stroke:#cb5147;fill:#cb514733}
+.chart-exercise-number{fill:#087fcb;stroke:#fff;stroke-width:1.4;pointer-events:none}
+.chart-exercise-number-text{text-anchor:middle;dominant-baseline:central;font:700 12px Lato,Arial,sans-serif;fill:#fff;pointer-events:none}
+.chart-exercise-reference{fill:#1b9a6740;stroke:#1b9a67;stroke-width:2;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.chart-exercise-crosshair{stroke:#087fcb;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.chart-exercise-figure figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;background:var(--bg);color:var(--muted);font:400 12px/1.4 Lato,Arial,sans-serif}
+.chart-exercise-hint{color:var(--muted)!important;font-size:13px!important;margin:9px 0!important}
+.chart-exercise-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chart-exercise-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.chart-exercise-actions button,.chart-exercise-choices button{box-sizing:border-box;min-height:44px;border:1px solid var(--accent);border-radius:9px;padding:9px 15px;cursor:pointer;font:700 14px/1.35 Lato,Arial,sans-serif;color:var(--accent);background:var(--card);touch-action:manipulation;white-space:normal}
+.chart-exercise-actions .chart-exercise-primary{background:var(--accent);color:var(--on)}
+.chart-exercise-actions button:disabled{opacity:.4;cursor:default}
+.chart-exercise-actions .chart-exercise-secondary{border-color:transparent;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.chart-exercise-choices{display:grid;gap:8px;margin:14px 0}
+.chart-exercise-choices button{text-align:left;background:var(--card);border-color:var(--line);color:var(--ink);font-weight:400}
+.chart-exercise-choices button.chart-option-picked{background:var(--bg);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.chart-exercise-result{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin:14px 0}
+.chart-exercise-result strong{font:700 15px/1.3 Lato,Arial,sans-serif;color:var(--ink);display:block}
+.chart-exercise-correct strong{color:var(--good)}
+.chart-exercise-score{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.chart-exercise-result p{margin:8px 0 0!important}
+.chart-exercise-source{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-top:10px;font-size:13px}
+.chart-exercise-source small{color:var(--muted);font-size:12px}
+.chart-exercise-source a{color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(max-width:600px){:host{margin:16px 0}.chart-exercise-header{grid-template-columns:37px minmax(0,1fr) 13px;padding:9px 10px;font-size:15px;gap:8px}.chart-exercise-header img{width:37px;height:31px}.chart-exercise-body{padding:10px}.chart-exercise-body p{font-size:14px}.chart-exercise-prompt{font-size:15px!important}.chart-exercise-meta,.chart-exercise-step{padding:8px;gap:5px;font-size:12px}.chart-exercise-figure figcaption{font-size:11px}.chart-exercise-actions{gap:7px}.chart-exercise-actions button,.chart-exercise-choices button{font-size:14px;padding:9px 11px}}
+
+/* The static fallback is SSR-visible and remains usable with scripts disabled.
+   Normal interactive sessions replace it only when the learner expands the card. */
+.chart-exercise-fallback img,.chart-fallback-answer img{display:block;width:100%;height:auto;max-width:100%;margin:0!important}
+.chart-fallback-answer{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:10px}
+.chart-fallback-answer summary{cursor:pointer;color:var(--accent);font-weight:700;touch-action:manipulation}
+.chart-fallback-answer p{margin:10px 0!important}
+
+.chart-exercise-figure{scroll-margin-top:80px}
+.chart-frame-link{color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;text-decoration:underline!important;text-underline-offset:3px;cursor:pointer;font-weight:700}
+.chart-exercise-figure figcaption .chart-frame-link{font-size:12px;min-height:32px;display:inline-flex;align-items:center}

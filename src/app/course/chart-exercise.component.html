@@ -1,0 +1,83 @@
+<details class="chart-exercise" [class.chart-exercise-dark]="dark" (toggle)="toggle($event)">
+ <summary class="chart-exercise-header">
+  <img src="/assets/img/content/course-module-chart.svg" width="46" height="38" alt="" loading="lazy" decoding="async">
+  <span>{{labels.practice}}: {{text.title}}</span>
+  <i aria-hidden="true"></i>
+ </summary>
+ <div class="chart-exercise-body">
+  <p class="chart-exercise-prompt">{{text.prompt}}</p>
+  <div class="chart-exercise-meta"><strong>{{exercise.instrument}}</strong><span>{{exercise.venue}} · {{exercise.timeframe}} · {{exercise.date}}</span></div>
+  @if (opened()) {
+   @if (areas.length && !checked()) {
+    <div class="chart-exercise-step" aria-live="polite">
+     <span>{{text.steps?.[step]}}</span><span>{{selected().length}} / {{areas.length}}</span>
+    </div>
+   }
+   <figure #chartFigure [id]="chartId" class="chart-exercise-figure">
+    <svg class="chart-exercise-image" [class.chart-interactive]="areas.length && !checked()" [attr.viewBox]="viewBox" [attr.tabindex]="areas.length && !checked()?0:null" [attr.role]="areas.length && !checked()?'application':'img'" [attr.aria-label]="showAuthor()?labels.author:text.title" (click)="tap($event)" (keydown)="keyboard($event)" xmlns="http://www.w3.org/2000/svg">
+     <image [attr.href]="imageHref" x="0" y="0" [attr.width]="frame.width" [attr.height]="frame.height" preserveAspectRatio="none"/>
+     @if (!showAuthor() && areas.length) {
+      @for (p of selected(); track $index) {
+       @if (areas[$index].kind==='level') {
+        <line [attr.x1]="areas[$index].x" [attr.x2]="areas[$index].x+areas[$index].w" [attr.y1]="p.y" [attr.y2]="p.y" class="chart-exercise-mark" [class.chart-mark-bad]="checked()&&!isCorrect($index,p)" [class.chart-mark-good]="checked()&&isCorrect($index,p)"/>
+       } @else {
+        <circle [attr.cx]="p.x" [attr.cy]="p.y" r="13" class="chart-exercise-point" [class.chart-mark-bad]="checked()&&!isCorrect($index,p)" [class.chart-mark-good]="checked()&&isCorrect($index,p)"/>
+       }
+       <circle [attr.cx]="areas[$index].kind==='level'?areas[$index].x+18:p.x" [attr.cy]="areas[$index].kind==='level'?p.y:p.y-25" r="11" class="chart-exercise-number"/>
+       <text [attr.x]="areas[$index].kind==='level'?areas[$index].x+18:p.x" [attr.y]="areas[$index].kind==='level'?p.y:p.y-25" class="chart-exercise-number-text">{{ $index+1 }}</text>
+      }
+      @if (checked()) {
+       @for (area of areas; track $index) {
+        <rect [attr.x]="area.x" [attr.y]="area.y" [attr.width]="area.w" [attr.height]="area.h" rx="4" class="chart-exercise-reference"/>
+       }
+      }
+      @if (cursor(); as c) {
+        <path class="chart-exercise-crosshair" [attr.d]="'M '+(c.x-11)+' '+c.y+' h 22 M '+c.x+' '+(c.y-11)+' v 22'"/>
+      }
+     }
+    </svg>
+    <figcaption><span>{{showAuthor()?labels.author:labels.initial}} · {{frame.time}}</span><span>TradingView</span>@if (showAuthor()) {<a class="chart-frame-link" [href]="chartHref" (click)="openFrame($event,chartFigure,false)">{{labels.my}}</a>}</figcaption>
+   </figure>
+   @if (areas.length && !checked()) {
+    <p class="chart-exercise-hint">{{labels.approx}}</p>
+    <span class="chart-exercise-sr">{{labels.keys}}</span>
+   }
+   @if (!areas.length && !checked()) {
+    <div class="chart-exercise-choices" role="group" [attr.aria-label]="labels.select">
+      @for (choice of text.options; track $index) {
+       <button type="button" [class.chart-option-picked]="option()===$index" [attr.aria-pressed]="option()===$index" (click)="choose($index)">{{choice}}</button>
+      }
+    </div>
+   }
+   @if (!checked()) {
+    <div class="chart-exercise-actions">
+      <button type="button" class="chart-exercise-primary" [disabled]="!ready" (click)="check()">{{labels.check}}</button>
+      @if (selected().length || option()!==null) {<button class="chart-exercise-secondary" type="button" (click)="reset()">{{labels.reset}}</button>}
+    </div>
+   } @else {
+    <div class="chart-exercise-result" [class.chart-exercise-correct]="correct" aria-live="polite">
+      <strong>{{correct?labels.correct:labels.review}}</strong>
+      @if (areas.length){<span class="chart-exercise-score">{{labels.points}}: {{score}} / {{areas.length}}</span>}
+      <p>{{explanationLink.before}}<a class="chart-frame-link" [href]="chartHref" (click)="openFrame($event,chartFigure,true)">{{explanationLink.link}}</a>{{explanationLink.after}}</p>
+      @if (areas.length){<p class="chart-exercise-hint">{{labels.correctArea}}: {{areas[0].label[lang]}}; {{areas[1].label[lang]}}.</p>}
+    </div>
+    <div class="chart-exercise-actions">
+     <button class="chart-exercise-secondary" type="button" (click)="reset()">{{labels.reset}}</button>
+    </div>
+   }
+  } @else {
+   <!-- Native disclosures retain the real illustrations and the explanation
+        in prerendered HTML, even without browser-side JavaScript. -->
+   <figure class="chart-exercise-figure chart-exercise-fallback">
+    <img [src]="'/assets/tv/moments/'+exercise.initial.file" [attr.width]="exercise.initial.width" [attr.height]="exercise.initial.height" [alt]="text.title" loading="lazy" decoding="async">
+    <figcaption><span>{{labels.initial}} · {{exercise.initial.time}}</span><span>TradingView</span></figcaption>
+   </figure>
+   <details class="chart-fallback-answer">
+    <summary>{{labels.author}}</summary>
+    <p>{{text.explanation}}</p>
+    <img [src]="'/assets/tv/moments/'+exercise.author.file" [attr.width]="exercise.author.width" [attr.height]="exercise.author.height" [alt]="labels.author" loading="lazy" decoding="async">
+   </details>
+  }
+  <div class="chart-exercise-source"><small>{{labels.sourceNote}}</small><a [href]="exercise.url" target="_blank" rel="noopener">{{labels.source}} ↗</a></div>
+ </div>
+</details>
