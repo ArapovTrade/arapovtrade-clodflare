@@ -18,9 +18,9 @@
      }@else if(scenario.bar){
       @for(v of scenario.series[0].values;track $index){<rect fill="#087fba" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="Y(v)" [attr.height]="Y(0)-Y(v)"/>}
      }@else{
-      @for(s of scenario.series;track $index){<polyline class="series-line" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.dashed?'5 4':null" [attr.points]="points(s)"/>@if(!s.dashed){@for(v of s.values;track $index){<circle [attr.fill]="s.color" [attr.cx]="X($index)" [attr.cy]="Y(v)" r="2.7"/>}}}
+      @for(s of scenario.series;track $index){@if(!s.pointsOnly){<polyline class="series-line" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.dashed?'5 4':null" [attr.points]="points(s)"/>}@if(!s.dashed){@for(v of s.values;track $index){<circle [attr.fill]="s.color" [attr.cx]="X($index)" [attr.cy]="Y(v)" r="2.7"/>}}}
      }
-     @for(label of scenario.labels;track $index){<text class="micro-axis" [attr.x]="X($index)" y="164" text-anchor="middle">{{label}}</text>}
+     @for(label of (scenario.localizedLabels?.[lang]??scenario.labels);track $index){<text class="micro-axis" [attr.x]="X($index)" y="164" text-anchor="middle">{{label}}</text>}
     </svg>
     @if(scenario.volume){<svg class="visual-plot" viewBox="0 0 360 82" role="img" [attr.aria-label]="lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'"><text class="micro-axis" x="34" y="12">{{lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'}}</text>@for(v of scenario.volume;track $index){<rect fill="#087fba" opacity=".65" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="76-volumeHeight(v)" [attr.height]="volumeHeight(v)"/>}</svg>}@if(!scenario.candles){<div class="visual-legend">@for(s of scenario.series;track $index){<span><i [style.background]="s.color"></i>{{s.label[lang]}}</span>}</div>}
    </figure>

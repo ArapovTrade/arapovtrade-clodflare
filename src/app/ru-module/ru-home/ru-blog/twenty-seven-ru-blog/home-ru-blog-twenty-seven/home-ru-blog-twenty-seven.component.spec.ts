@@ -1,3 +1,4 @@
+import { MarketPracticeComponent } from '../../../../../course-market-practice/market-practice.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeRuBlogTwentySevenComponent } from './home-ru-blog-twenty-seven.component';
@@ -8,7 +9,8 @@ describe('HomeRuBlogTwentySevenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeRuBlogTwentySevenComponent]
+      declarations: [HomeRuBlogTwentySevenComponent],
+      imports: [MarketPracticeComponent]
     })
     .compileComponents();
 
