@@ -1,3 +1,4 @@
+<p class="at-context">{{ text.context[kind] }}</p>
 <section class="at-panel" [attr.aria-labelledby]="titleId" [attr.data-trainer]="kind">
   <h2 class="at-heading" [id]="titleId">
     <button class="at-toggle" type="button" [attr.aria-expanded]="expanded()" [attr.aria-controls]="detailsId" (click)="toggle()">

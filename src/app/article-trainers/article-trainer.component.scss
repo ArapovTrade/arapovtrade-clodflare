@@ -9,3 +9,5 @@
 .at-content{margin-top:18px;padding-top:16px;border-top:1px solid var(--at-line);min-width:0}.at-content[hidden]{display:none!important}
 @media(max-width:600px){:host{margin:22px 0}.at-panel{padding:13px 14px}.at-content{margin-top:12px;padding-top:12px}.at-toggle{gap:10px}}
 @media(prefers-reduced-motion:reduce){.at-chevron{transition:none}}
+
+.at-context{color:var(--at-ink)!important;font:400 clamp(16px,1.4vw,19px)/1.5 Lato,Arial,sans-serif!important;margin:0 0 16px!important;text-align:left!important}
