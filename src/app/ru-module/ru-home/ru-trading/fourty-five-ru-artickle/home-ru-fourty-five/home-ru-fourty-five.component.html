@@ -205,6 +205,7 @@
 
 
                 <app-chart-reading-trainer id="reading-practice-candles" lang="ru" [topic]="0" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="ru" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какие четыре цены показывает обычный бар или японская свеча?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Открытие, максимум, минимум и закрытие одного периода.</p></details></div>
@@ -314,6 +315,7 @@
 
 
                 
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="ru" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какой спред между ценами покупки 1,0850 и продажи 1,0848 в примере?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Разница составляет 0,0002, или 2 пипса при стандартном для этой пары пипсе 0,0001.</p></details></div>
@@ -1359,7 +1361,8 @@
 
 
                 
-                <p class="course-practice">
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="ru" [dark]="isDark"></app-course-micro-practice>
+<p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 февраля 2024</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">При каком закрытии свечи пришлось бы пересмотреть сценарий роста золота?</a>
                 </p>

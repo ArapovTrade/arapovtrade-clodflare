@@ -1,3 +1,4 @@
+import { MicroPracticeComponent } from '../../../../../course-micro-practice/micro-practice.component';
 import { ChartReadingTrainerComponent } from '../../../../../chart-reading-trainer/chart-reading-trainer.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ChartExerciseComponent } from '../../../../../course/chart-exercise.component';
@@ -11,7 +12,7 @@ describe('HomeRuFourtyFiveComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeRuFourtyFiveComponent],
-      imports: [ChartReadingTrainerComponent, ChartExerciseComponent]
+      imports: [MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
     })
     .compileComponents();
 
@@ -24,5 +25,6 @@ describe('HomeRuFourtyFiveComponent', () => {
     expect(component).toBeTruthy();
     expect(fixture.nativeElement.querySelectorAll('app-course-chart-exercise').length).toBe(6);
     expect(fixture.nativeElement.querySelectorAll('app-chart-reading-trainer').length).toBe(5);
+    expect(fixture.nativeElement.querySelectorAll('app-course-micro-practice').length).toBe(3);
   });
 });

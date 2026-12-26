@@ -167,6 +167,7 @@
 
 
                 <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which four prices does a standard bar or Japanese candlestick show?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The open, high, low and close of one period.</p></details></div>
@@ -250,6 +251,7 @@
 
 
                 
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What is the spread if you can buy at 1.0850 and sell at 1.0848?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair.</p></details></div>
@@ -1149,7 +1151,8 @@
 
 
                 
-                <p class="course-practice">
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en" [dark]="isDark"></app-course-micro-practice>
+<p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">What closing price would invalidate the bullish case for gold?</a>
                 </p>

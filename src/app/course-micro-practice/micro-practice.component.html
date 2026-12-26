@@ -1,0 +1,108 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading">
+   <img [src]="mode==='direction'?'/assets/img/content/course-module-arrows.svg':mode==='exit'?'/assets/img/content/course-module-target.svg':'/assets/img/content/course-module-chart.svg'" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.practice}}: {{t.titles[mode]}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="micro-body">
+   @if(mode==='timeframes'){
+    <p>{{t.timeIntro}}</p>
+    <div class="micro-tabs" role="group" [attr.aria-label]="t.titles.timeframes">
+     @for(v of intervals;track v){<button type="button" [attr.aria-pressed]="interval()===v" (click)="pickInterval(v)">{{v}} {{t.minute}}</button>}
+    </div>
+    <div class="micro-strip"><b>{{t.candles}}: {{timeCandles().length}}</b><span>09:00–10:00</span></div>
+   } @else if(mode==='direction'){
+    <p>{{t.directionIntro}}</p>
+    <div class="micro-tabs micro-two" role="group" [attr.aria-label]="t.titles.direction">
+     @for(s of sides;track s){<button type="button" [attr.aria-pressed]="side()===s" (click)="side.set(s)">{{t[s]}}</button>}
+    </div>
+    <div class="micro-strip"><b>{{t.entry}}: 100</b><span>{{t.qty}}</span></div>
+   } @else {
+    <p>{{t.exitIntro}}</p>
+    <div class="micro-tabs micro-situations" role="group" [attr.aria-label]="t.situation">
+     @for(s of situations;track $index){<button type="button" [attr.aria-pressed]="scenarioIndex()===$index" (click)="selectScenario($index)">{{t.situation}} {{$index+1}} · {{t[s.side]}}</button>}
+    </div>
+    <div class="micro-strip"><b>{{t.entry}}: 100</b><span>{{t[scenario().side]}}</span></div>
+    <div class="micro-reference"><span>{{t.reference}}: <b>{{scenario().extreme}}</b></span><span>{{t.opposite}}: <b>{{scenario().opposite}}</b></span></div>
+    <div class="micro-tabs micro-two" role="group" [attr.aria-label]="t.choose">
+     @for(v of levels;track v){<button type="button" [disabled]="started()" [attr.aria-pressed]="active()===v" (click)="active.set(v)">{{t[v]}}</button>}
+    </div>
+    <p class="micro-sub">{{started()?t.locked:t.placement}}</p>
+   }
+   <figure class="micro-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{t.units}}</span></figcaption>
+    <svg #plot class="micro-chart" [class.micro-locked]="mode==='exit'&&started()" [attr.viewBox]="'0 0 '+W+' '+H" role="img" [attr.aria-label]="t.chart+': '+t.titles[mode]" (click)="chartClick($event)" xmlns="http://www.w3.org/2000/svg">
+     @for(v of ticks;track v){<line class="micro-grid" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(v)" [attr.y2]="Y(v)"/><text class="micro-axis" [attr.x]="W-right+5" [attr.y]="Y(v)+4">{{v}}</text>}
+     @if(mode==='direction'){
+      <line class="micro-entry" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(entry)" [attr.y2]="Y(entry)"/>
+      <line class="micro-guide micro-up" [attr.x1]="left+plotW*.16" [attr.x2]="left+plotW*.78" [attr.y1]="Y(entry)" [attr.y2]="Y(105)"/>
+      <line class="micro-guide micro-down" [attr.x1]="left+plotW*.16" [attr.x2]="left+plotW*.78" [attr.y1]="Y(entry)" [attr.y2]="Y(95)"/>
+      <line [class.micro-up]="price()>entry" [class.micro-down]="price()<entry" [class.micro-neutral]="price()===entry" class="micro-price-line" [attr.x1]="left+plotW*.16" [attr.x2]="left+plotW*.78" [attr.y1]="Y(entry)" [attr.y2]="Y(price())"/>
+      <circle class="micro-area" [attr.cx]="left+plotW*.16" [attr.cy]="Y(entry)" r="5"/>
+      <circle class="micro-point" [class.micro-up]="price()>entry" [class.micro-down]="price()<entry" [class.micro-neutral]="price()===entry" [attr.cx]="left+plotW*.78" [attr.cy]="Y(price())" r="6"/>
+      <text class="micro-axis micro-start" [attr.x]="left+plotW*.16" [attr.y]="H-7">{{t.entry}}</text><text class="micro-axis micro-start" [attr.x]="left+plotW*.78" [attr.y]="H-7">{{t.exit}}</text>
+     } @else {
+      @if(mode==='timeframes'){
+       <rect class="micro-selected" [attr.x]="X(candleIndex())-plotW/slots/2" [attr.y]="top" [attr.width]="plotW/slots" [attr.height]="plotH"/>
+       @for(m of [0,15,30,45,60];track m){<line class="micro-grid" [attr.x1]="left+plotW*m/60" [attr.x2]="left+plotW*m/60" [attr.y1]="top" [attr.y2]="H-bottom"/><text class="micro-axis" [attr.text-anchor]="m===0?'start':m===60?'end':'middle'" [attr.x]="left+plotW*m/60" [attr.y]="H-7">{{timeLabel(m)}}</text>}
+      } @else {
+       @if(revealed()<scenario().after.length){<rect class="micro-future" [attr.x]="left+plotW*(scenario().before.length+revealed())/slots" [attr.y]="top" [attr.width]="plotW*(slots-scenario().before.length-revealed())/slots" [attr.height]="plotH"/>}
+       <line class="micro-reference-line" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(scenario().opposite)" [attr.y2]="Y(scenario().opposite)"/>
+       <line class="micro-reference-line" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(scenario().extreme)" [attr.y2]="Y(scenario().extreme)"/>
+       <line class="micro-entry" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(entry)" [attr.y2]="Y(entry)"/>
+       <text class="micro-axis" [attr.x]="left" [attr.y]="H-7">{{t.entry}} 100</text>
+      }
+      @for(c of candles;track $index){
+       <g [class.micro-up]="c[3]>=c[0]" [class.micro-down]="c[3]<c[0]">
+        <line class="micro-wick" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(c[1])" [attr.y2]="Y(c[2])"/>
+        <rect class="micro-candle" [attr.x]="X($index)-candleW/2" [attr.y]="bodyY(c)" [attr.width]="candleW" [attr.height]="bodyH(c)" rx="1"/>
+       </g>
+      }
+      @if(mode==='exit'){
+       @if(stop()!==null){<line class="micro-stop" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(stop()!)" [attr.y2]="Y(stop()!)"/><circle class="micro-stop-point" [attr.cx]="W-right-4" [attr.cy]="Y(stop()!)" r="4"/>}
+       @if(target()!==null){<line class="micro-target" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(target()!)" [attr.y2]="Y(target()!)"/><circle class="micro-target-point" [attr.cx]="W-right-4" [attr.cy]="Y(target()!)" r="4"/>}
+      }
+     }
+    </svg>
+   </figure>
+   @if(mode==='timeframes'){
+    <div class="micro-picker">
+     <button type="button" [disabled]="candleIndex()===0" [attr.aria-label]="t.prev" (click)="moveCandle(-1)">←</button>
+     <span><b>{{t.selected}} {{candleIndex()+1}} / {{timeCandles().length}}</b><small>{{selectedTime}}</small></span>
+     <button type="button" [disabled]="candleIndex()===timeCandles().length-1" [attr.aria-label]="t.nextCandle" (click)="moveCandle(1)">→</button>
+    </div>
+    <div class="micro-stats micro-four" aria-live="polite">
+     @for(label of [t.open,t.high,t.low,t.close];track $index){<div><span>{{label}}</span><b>{{selected[$index]}}</b></div>}
+    </div>
+    <p class="micro-explain">{{t.timeRule}}</p>
+   } @else if(mode==='direction'){
+    <label class="micro-slider"><b>{{t.price}}: {{price()}}</b><input type="range" min="95" max="105" step="1" [value]="price()" (input)="priceInput($event)"><span><small>95</small><small>100</small><small>105</small></span></label>
+    <div class="micro-stats micro-two" aria-live="polite"><div><span>{{t.priceChange}}</span><b>{{signed(price()-entry)}}</b></div><div><span>{{t.pnl}}</span><b [class.profit]="pnl>0" [class.loss]="pnl<0">{{signed(pnl)}}</b></div></div>
+    <p class="micro-explain">{{t.directionRule}}</p><p class="micro-sub">{{t.costs}}</p>
+   } @else {
+    <div class="micro-levels">
+     @for(kind of levels;track kind){
+      <label [class.stop-label]="kind==='stop'" [class.target-label]="kind==='target'">{{t[kind]}}
+       <select [disabled]="started()" [value]="(kind==='stop'?stop():target())??''" (change)="selectLevel(kind,$event)"><option value="">{{t.choose}}</option>@for(v of levelOptions(kind);track v){<option [value]="v">{{v}}</option>}</select>
+      </label>
+     }
+    </div>
+    @if(invalid()){<p class="micro-error" role="status">{{t.invalid}}</p>}
+    <div class="micro-stats micro-three" aria-live="polite"><div><span>{{t.risk}}</span><b>{{risk??'—'}}</b></div><div><span>{{t.reward}}</span><b>{{reward??'—'}}</b></div><div><span>{{t.ratio}}</span><b> {{ready?'1 : '+ratio:'—'}}</b></div></div>
+    <div class="micro-actions">
+     @if(!started()){<button class="micro-primary" type="button" [disabled]="!ready" (click)="start()">{{t.start}}</button>}
+     @else if(!outcome()){<button class="micro-primary" type="button" (click)="reveal()">{{t.reveal}} →</button>}
+     <button class="micro-reset" type="button" (click)="resetExit()">{{t.reset}}</button>
+    </div>
+    @if(started()){
+     <div class="micro-feedback" aria-live="polite"><b>{{t.revealed}}: {{revealed()}}</b>
+      @if(outcome()){<h4>{{outcomeLabel}}</h4>@if(exitResult!==null){<div>{{t.completed}}: <strong [class.profit]="exitResult>0" [class.loss]="exitResult<0">{{signed(exitResult)}}</strong> · {{t.exit}}: {{exitPrice}}</div>}}
+      <p>{{planGood?t.planGood:t.planReview}}</p><p>{{t.planSeparate}}</p>
+     </div>
+    }
+    <p class="micro-sub">{{t.execution}}</p>
+   }
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

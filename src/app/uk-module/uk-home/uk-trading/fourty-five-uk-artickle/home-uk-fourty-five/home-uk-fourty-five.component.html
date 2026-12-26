@@ -205,6 +205,7 @@
 
 
                 <app-chart-reading-trainer id="reading-practice-candles" lang="uk" [topic]="0" [dark]="isDark"></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="uk" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які чотири ціни показує звичайний бар або японська свічка?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Відкриття, максимум, мінімум і закриття одного періоду.</p></details></div>
@@ -314,6 +315,7 @@
 
 
                 
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="uk" [dark]="isDark"></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Який спред між цінами купівлі 1,0850 і продажу 1,0848 у прикладі?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Різниця становить 0,0002, або 2 піпси, якщо стандартний піпс для цієї пари дорівнює 0,0001.</p></details></div>
@@ -1359,7 +1361,8 @@
 
 
                 
-                <p class="course-practice">
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="uk" [dark]="isDark"></app-course-micro-practice>
+<p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 лютого 2024</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">За якої ціни закриття довелося б переглянути сценарій зростання золота?</a>
                 </p>
