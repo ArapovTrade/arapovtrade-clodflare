@@ -485,7 +485,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const base = '/assets/fonts/google-webfonts/adventpro/v33/';
     const latin = base + 'V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4nMm4.woff2';
     const cyrillic = base + 'V8mVoQfxVT4Dvddr_yOwrzaFxV7JtdQgFqXdUC4jMm4bHQ.woff2';
-    const paths = ['/assets/fonts/Lato/ArapovUI-Regular.woff2', latin, ...(lang === 'en' ? [] : [cyrillic])];
+    const paths = ['/assets/fonts/Lato/ArapovUI-v2-Regular.woff2', latin, ...(lang === 'en' ? [] : [cyrillic])];
     const head = this.document.head;
     for (const path of paths) {
       if (head.querySelector('link[rel="preload"][as="font"][href="' + path + '"]')) continue;

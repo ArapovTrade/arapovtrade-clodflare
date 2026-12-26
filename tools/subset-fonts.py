@@ -29,7 +29,7 @@ def make_subset(style):
         if record.nameID in (1, 3, 4, 6, 16, 18, 21, 25):
             family = "ArapovUI" if record.nameID in (3, 6, 25) else "Arapov UI"
             record.string = record.toUnicode().replace("Lato", family).encode(record.getEncoding())
-    target = ROOT / f"ArapovUI-{style}.woff2"
+    target = ROOT / f"ArapovUI-v2-{style}.woff2"
     font.save(target)
     result = TTFont(target)
     assert {c: result["hmtx"][name] for c, name in result.getBestCmap().items()} == original

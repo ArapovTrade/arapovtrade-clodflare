@@ -144,8 +144,11 @@ test('breakout annotations describe the observed direction, not possible future 
  const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
  assert.equal(replayFocus[entry.id].label.ru,'Пробой сопротивления');
  const zone=byId('Kzvf337Z');
+ assert.equal(at(zone,75000).kind,'support');assert.equal(at(zone,80000).kind,'brokenResistance');
+ assert.ok(zone.anchors.every(a=>!a.range));
+ const breakout=replayFocus[zone.id];assert.equal(zone.candles[breakout.from][0],'2026-05-05');assert.equal(breakout.point,80000);assert.ok(zone.candles[breakout.from][4]>80000);const retest=breakout.extra[0];assert.deepEqual(zone.candles.slice(retest.from,retest.to+1).map(r=>r[0]),['2026-05-07','2026-05-08']);
+ assert.ok(zone.candles.slice(retest.from,retest.to+1).every(r=>r[3]<80000&&r[4]>80000));
  for(const price of [75000,80000]){
-  assert.equal(at(zone,price).kind,'brokenResistance');
   assert.ok(zone.candles.slice(0,zone.cutoffIndex).some(r=>r[4]<price));
   assert.ok(zone.stats.initialClose>price);
  }
@@ -158,7 +161,15 @@ test('breakout annotations describe the observed direction, not possible future 
  assert.equal(at(byId('FnrtGvJT'),62500).kind,'support');
  assert.equal(at(byId('FnrtGvJT'),64000).kind,'resistance');
  assert.equal(at(byId('8GeCizhR'),80000).kind,'resistance');
- assert.deepEqual(at(byId('7jiJyd58'),84000).range,[84000,85000]);
+ for(const id of ['7jiJyd58','VpwOWyXA']){
+  const c=byId(id);assert.equal(at(c,84000).kind,'reference');assert.equal(at(c,85000).kind,'resistance');
+  assert.ok(!at(c,84000).range&&!at(c,85000).range,'do not invent a filled range from two distinct author references');
+ }
+ const secondBreak=byId('Qq7KzddM'),f=replayFocus[secondBreak.id];
+ assert.equal(secondBreak.candles[f.from][0],'2026-11-09');assert.equal(f.point,secondBreak.candles[f.from][4]);assert.ok(f.point>75000);
+ assert.equal(secondBreak.candles[f.extra[0].from][0],'2026-11-10');assert.equal(f.extra[0].point,75000);assert.ok(secondBreak.candles[f.extra[0].from][4]<75000);
+ assert.equal(secondBreak.candles[f.extra[1].from][0],'2026-11-11');
+ assert.ok(secondBreak.candles.slice(f.extra[1].from,f.extra[1].to+1).every(r=>r[4]<75000));
  for(const id of ['SOGqr3SG','X8C7ZgOL']){
   const c=byId(id);assert.ok(c.stats.initialClose<60000);assert.equal(at(c,60000).kind,'reference');
   assert.doesNotMatch(c.feedback.ru,/пробила (?:60 000|поддержку)/);
@@ -170,9 +181,11 @@ test('breakout annotations describe the observed direction, not possible future 
  }
  assert.ok(byId('E5NO8Hca').stats.windowLow>75000);
  assert.ok(byId('cVCa9eIL').stats.initialClose>=80000&&byId('cVCa9eIL').stats.initialClose<=90000);
+ assert.deepEqual(byId('cVCa9eIL').anchors.map(a=>[a.price,a.kind]),[[75000,'support'],[90000,'target']]);
+ assert.ok(byId('cVCa9eIL').stats.windowHigh<90000);
  assert.doesNotMatch(byId('cVCa9eIL').feedback.ru,/вошла в/);
  assert.doesNotMatch(byId('oJNmaWHu').title.ru,/накоплен/);
- assert.equal(replayFocus['aftbwOom'].label.ru,'Объём на падении');
+ assert.equal(replayFocus['aftbwOom'].label.ru,'Объём на падении и отскоке');
 });
 
 
@@ -181,9 +194,29 @@ test('point annotations identify the exact visible wick or crossed level',()=>{
  for(const c of historicalReplay.cases){const root=replayFocus[c.id];for(const f of [root,...(root.extra??[])]){if(f.point===undefined)continue;count++;assert.equal(f.from,f.to,c.id);const r=c.candles[f.from];assert.ok(r&&f.from<=c.cutoffIndex);if(typeof f.point==='number')assert.ok(r[3]<=f.point&&f.point<=r[2],c.id+' '+f.point);else assert.ok(['low','high'].includes(f.point));}}
  assert.ok(count>=20,count);
  const byId=id=>historicalReplay.cases.find(c=>c.id===id);
- for(const [id,points] of [['dI0hzk2D',[['2026-02-06','low'],['2026-02-12','low']]],['xHOC4JNX',[['2026-05-06','high'],['2026-05-10','high'],['2026-05-08','low']]],['QlcuM4CB',[['2026-07-01','low'],['2026-08-03','low']]],['7jiJyd58',[['2026-10-05','high'],['2026-10-12','high']]],['VpwOWyXA',[['2026-10-05','high'],['2026-10-21','high']]]]){
-  const c=byId(id),f=replayFocus[id];assert.deepEqual([f,...(f.extra??[])].map(a=>[c.candles[a.from][0],a.point]),points);
-  for(const a of [f,...(f.extra??[])]){const ix=a.from,k=a.point==='low'?3:2,r=c.candles[ix];if(a.point==='low')assert.ok(r[k]<=c.candles[ix-1][k]&&r[k]<=c.candles[ix+1][k],id);else assert.ok(r[k]>=c.candles[ix-1][k]&&r[k]>=c.candles[ix+1][k],id);}
+ for(const [id,points] of [['dI0hzk2D',[['2026-02-06','low'],['2026-02-12','low']]],['xHOC4JNX',[['2026-05-06','high'],['2026-05-08','low'],['2026-05-10','high']]],['QlcuM4CB',[['2026-07-01','low'],['2026-08-03','low']]],['7jiJyd58',[['2026-10-05','high'],['2026-10-12','high']]],['VpwOWyXA',[['2026-10-05','high'],['2026-10-21','high']]]]){
+  const c=byId(id),f=replayFocus[id];assert.deepEqual([f,...(f.extra??[])].filter(a=>a.point==='low'||a.point==='high').map(a=>[c.candles[a.from][0],a.point]),points);
+  for(const a of [f,...(f.extra??[])].filter(a=>a.point==='low'||a.point==='high')){const ix=a.from,k=a.point==='low'?3:2,r=c.candles[ix];if(a.point==='low')assert.ok(r[k]<=c.candles[ix-1][k]&&r[k]<=c.candles[ix+1][k],id);else assert.ok(r[k]>=c.candles[ix-1][k]&&r[k]>=c.candles[ix+1][k],id);}
  }
  const higher=byId('dI0hzk2D');assert.ok(higher.candles.slice(higher.cutoffIndex+1).some(r=>r[4]<65301.468461538));assert.match(higher.feedback.ru,/65[\s\u00a0]300/);
+});
+
+test('teaching marks distinguish breakout, retest, neckline, return and observed volume',()=>{
+ const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
+ const byId=id=>historicalReplay.cases.find(c=>c.id===id);
+ const parts=id=>[replayFocus[id],...(replayFocus[id].extra??[])];
+ const at=(id,r)=>byId(id).candles[r.from];
+ const [break95,test95]=parts('dr8Q1fRA');
+ assert.equal(at('dr8Q1fRA',break95)[0],'2026-01-13');assert.ok(at('dr8Q1fRA',break95)[4]>95000);
+ assert.equal(at('dr8Q1fRA',test95)[0],'2026-01-16');assert.ok(at('dr8Q1fRA',test95)[3]<95000&&at('dr8Q1fRA',test95)[4]>95000);
+ const [first,neck,second,breakneck]=parts('xHOC4JNX');
+ assert.equal(at('xHOC4JNX',neck)[0],'2026-05-08');assert.equal(breakneck.point,at('xHOC4JNX',neck)[3]);
+ assert.equal(at('xHOC4JNX',breakneck)[0],'2026-05-15');assert.ok(at('xHOC4JNX',breakneck)[4]<breakneck.point);
+ assert.ok(first.point==='high'&&second.point==='high');
+ const v=parts('oJNmaWHu')[0],volumeRows=byId('oJNmaWHu').candles.slice(v.from,v.to+1);
+ assert.deepEqual(volumeRows.map(r=>r[0]),['2026-06-02','2026-06-03','2026-06-04','2026-06-05']);
+ assert.ok(volumeRows.every(r=>r[4]<r[1]));
+ const [returnAfter,approach]=parts('WyqbM2gN');
+ assert.equal(at('WyqbM2gN',returnAfter)[0],'2026-11-05');assert.ok(at('WyqbM2gN',returnAfter)[4]<at('WyqbM2gN',returnAfter)[1]);
+ assert.equal(at('WyqbM2gN',approach)[0],'2026-11-06');assert.ok(at('WyqbM2gN',approach)[3]>75000);
 });

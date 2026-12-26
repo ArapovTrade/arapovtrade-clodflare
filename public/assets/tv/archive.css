@@ -2,13 +2,13 @@
    font instead of triggering another pair of full font downloads. */
 @font-face {
   font-family: ArchiveUI;
-  src: url('/assets/fonts/Lato/ArapovUI-Regular.woff2') format('woff2');
+  src: url('/assets/fonts/Lato/ArapovUI-v2-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: ArchiveUI;
-  src: url('/assets/fonts/Lato/ArapovUI-SemiBold.woff2') format('woff2');
+  src: url('/assets/fonts/Lato/ArapovUI-v2-SemiBold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }

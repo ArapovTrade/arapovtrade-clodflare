@@ -56,8 +56,8 @@ function prerenderArchive(doc: Document) {
       // Discover above-the-fold assets before parsing the archive's body.
       const afterViewport = doc.head.querySelector('meta[name="viewport"]')?.nextSibling ?? null;
       for (const [as, href] of [
-        ['font', '/assets/fonts/Lato/ArapovUI-Regular.woff2'],
-        ['font', '/assets/fonts/Lato/ArapovUI-SemiBold.woff2'],
+        ['font', '/assets/fonts/Lato/ArapovUI-v2-Regular.woff2'],
+        ['font', '/assets/fonts/Lato/ArapovUI-v2-SemiBold.woff2'],
         ['image', '/assets/img/content/tradingview-record.webp'],
       ]) {
         // Shared critical fonts are already present on every prerendered page.

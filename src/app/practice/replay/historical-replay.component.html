@@ -77,9 +77,9 @@
             <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'">{{level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}</text>
           }
           @for(a of graph().authorLevels;track a.i){
-            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+4" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
-            <rect class="replay-author-tag" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left+4" [attr.y]="a.labelY-9" [attr.width]="a.labelWidth" height="18" rx="4"/>
-            <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left+4+a.labelWidth/2" [attr.y]="a.labelY+3.5" text-anchor="middle">{{a.displayLabel}}<title>{{a.label}}</title></text>
+            <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="a.labelX-4" [attr.x2]="a.labelX" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
+            <rect class="replay-author-tag" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="a.labelX" [attr.y]="a.labelY-9" [attr.width]="a.labelWidth" height="18" rx="4"/>
+            <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="a.labelX+a.labelWidth/2" [attr.y]="a.labelY+3.5" text-anchor="middle">{{a.displayLabel}}<title>{{a.label}}</title></text>
           }
           @for(f of graph().highlights;track f.i){
             @if(!f.point){<rect class="replay-focus-outline" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}

@@ -183,10 +183,10 @@ test('chart domain includes every documented price and draws forecast levels wit
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level'},controlPrices:values=>values.flat().join('–')});
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
   const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2','3']);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
-  const target=a.authorLevels.find(l=>l.kind==='reference');assert.equal(target.label,'Key level: 77000–78000');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
+  const target=a.authorLevels.find(l=>l.kind==='reference');assert.equal(target.label,'Key zone: 77000–78000');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
  }
 });
 
@@ -251,7 +251,7 @@ test('terminal panel sits below playback controls and original screenshot is rep
  assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
  assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
  assert.match(html,/@if\(finished\(\)\)\{[\s\S]*class="replay-archive-link" \[href\]="archive"/);
- assert.match(source,/forecast\?this.tr.keyLevel:this.cat\[a.kind\]/);
+ assert.match(source,/forecast\?\(a.prices.length>1\?this.tr.keyZone:this.tr.keyLevel\):this.cat\[a.kind\]/);
  assert.match(html,/displayedPosition\(\);as position/);
 });
 

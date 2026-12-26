@@ -292,9 +292,9 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const authorLevels=author.map((a,i)=>{
    const ys=a.prices.map(y),y1=Math.min(...ys),y2=Math.max(...ys);
    const forecast=a.kind==='target'||a.kind==='invalidation';
-   const label=(forecast?this.tr.keyLevel:this.cat[a.kind])+': '+this.controlPrices([a.prices]);
+   const label=(forecast?(a.prices.length>1?this.tr.keyZone:this.tr.keyLevel):this.cat[a.kind])+': '+this.controlPrices([a.prices]);
    const marker=String(i+1),displayLabel=compact?marker:label,labelWidth=compact?20:Math.min(plotW-8,Math.max(36,label.length*6.4+12));
-   return {...a,kind:forecast?'reference' as const:a.kind,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth};
+   return {...a,kind:forecast?'reference' as const:a.kind,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth,labelX:left+4};
   }).sort((a,b)=>a.center-b.center);
   // Mobile legend follows the vertical price order, not the order of the source data.
   authorLevels.forEach((a,index)=>{a.marker=String(index+1);if(compact)a.displayLabel=a.marker;});
@@ -321,23 +321,87 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const preferredY=point?f.point==='low'?Math.min(top+plotH-20,point.y+7):Math.max(2,point.y-26):Math.max(top-19,y1-20);
    return {i,kind:f.kind,x:x1,y:y1,width:Math.max(4,x2-x1),height:Math.max(7,y2-y1),label,marker,displayLabel,labelW,lx,ly:preferredY,primary:i===0,volume,point};
   }).filter(x=>x!==null);
-  // Keep annotation tags off the highlighted candles and away from adjacent tags.
+  // Position labels near their actual point/region. Avoid other labels, including
+  // the leaders themselves, not just the label rectangles.
+  type Box={x:number;y:number;w:number;h:number};
+  type Segment={x1:number;y1:number;x2:number;y2:number};
+  const intersects=(line:Segment,box:Box)=>{
+   // Slab clipping, including a small clearance: a leader must not cross text.
+   let a=0,b=1;
+   for(const [origin,delta,min,max] of [[line.x1,line.x2-line.x1,box.x-1,box.x+box.w+1],[line.y1,line.y2-line.y1,box.y-1,box.y+box.h+1]]){
+    if(Math.abs(delta)<1e-9){if(origin<min||origin>max)return false;continue;}
+    const t1=(min-origin)/delta,t2=(max-origin)/delta;
+    a=Math.max(a,Math.min(t1,t2));b=Math.min(b,Math.max(t1,t2));if(a>b)return false;
+   }
+   return true;
+  };
+  // A rolling 30-candle window can put an exact historical mark at its
+  // very first candle. Keep the author price tag off that mark.
+  for(const a of authorLevels){
+   const hitsFocus=(x:number)=>highlights.some(f=>x<f.x+f.width+3&&x+a.labelWidth+3>f.x&&a.labelY-9<f.y+f.height+3&&a.labelY+9>f.y-3);
+   if(hitsFocus(a.labelX)){
+    const maxX=left+plotW-a.labelWidth-4;
+    const choices=[...highlights.flatMap(f=>[f.x+f.width+7,f.x-a.labelWidth-7]),maxX]
+      .map(x=>Math.max(left+4,Math.min(x,maxX))).filter(x=>!hitsFocus(x)).sort((x,y)=>x-y);
+    if(choices.length)a.labelX=choices[0];
+   }
+  }
+  const authorBoxes=authorLevels.map(a=>({x:a.labelX,y:a.labelY-9,w:a.labelWidth,h:18}));
+  const crosses=(a:Segment,b:Segment)=>{
+   const orient=(x1:number,y1:number,x2:number,y2:number,x3:number,y3:number)=>(x2-x1)*(y3-y1)-(y2-y1)*(x3-x1);
+   return orient(a.x1,a.y1,a.x2,a.y2,b.x1,b.y1)*orient(a.x1,a.y1,a.x2,a.y2,b.x2,b.y2)<0
+     &&orient(b.x1,b.y1,b.x2,b.y2,a.x1,a.y1)*orient(b.x1,b.y1,b.x2,b.y2,a.x2,a.y2)<0;
+  };
+  const leader=(f:typeof highlights[number],x=f.lx,y=f.ly):Segment=>({
+   x1:x+f.labelW/2,y1:y+9,x2:f.point?f.point.x:f.x+f.width/2,y2:f.point?f.point.y:y>f.y?f.y+f.height:f.y
+  });
   for(let i=0;i<highlights.length;i++){
    const f=highlights[i],prior=highlights.slice(0,i),tagH=18;
-   const maxLabelY=f.point?top+plotH:volumeBase;
-   const inside=(x:number,y:number)=>x>=left&&x+f.labelW<=left+plotW&&y>=2&&y+tagH<=maxLabelY;
-   const hits=(x:number,y:number)=>prior.some(a=>x<a.lx+a.labelW+3&&x+f.labelW+3>a.lx&&y<a.ly+21&&y+21>a.ly)
-    ||authorLevels.some(a=>x<left+5+a.labelWidth+3&&x+f.labelW>left+2&&y<a.labelY+11&&y+tagH>a.labelY-11);
+   const maxLabelY=f.volume?volumeBase:top+plotH;
+   const priorBoxes=prior.map(a=>({x:a.lx,y:a.ly,w:a.labelW,h:tagH}));
+   const priorLines=prior.map(a=>leader(a));
+   const boxes=[...authorBoxes,...priorBoxes];
+   const hits=(x:number,y:number)=>boxes.some(a=>x<a.x+a.w+3&&x+f.labelW+3>a.x&&y<a.y+a.h+3&&y+tagH+3>a.y);
    const overlapsFocus=(x:number,y:number)=>highlights.some(a=>x<a.x+a.width&&x+f.labelW>a.x&&y<a.y+a.height&&y+tagH>a.y);
-   const overlapsBar=(x:number,y:number)=>candles.some(c=>c.x+bodyW/2>=x&&c.x-bodyW/2<=x+f.labelW&&y<c.bodyTop+c.bodyHeight&&y+tagH>c.bodyTop);
+   const overlapsBar=(x:number,y:number)=>!f.volume&&candles.some(c=>c.x+bodyW/2>=x&&c.x-bodyW/2<=x+f.labelW&&y<c.bodyTop+c.bodyHeight&&y+tagH>c.bodyTop);
    const xs=[f.lx,f.x-f.labelW-5,f.x+f.width+5,left+plotW-f.labelW,left];
-   const ys=f.point?[f.ly,f.point.y-9,f.point.y+7,f.point.y-26,...Array.from({length:12},(_,j)=>[f.ly-(j+1)*8,f.ly+(j+1)*8]).flat(),top-19,top+3]:[f.ly,f.y+f.height+3,f.ly-20,f.ly+20,f.ly-40,f.ly+40,top-19,top+3];
-   const positions=xs.flatMap(x=>ys.map(y=>({x:Math.max(left,Math.min(x,left+plotW-f.labelW)),y:Math.max(2,Math.min(y,maxLabelY-tagH))})))
-    .filter(p=>inside(p.x,p.y)&&!hits(p.x,p.y));
-   const score=(p:{x:number;y:number})=>
-    (overlapsFocus(p.x,p.y)?1000:0)+(overlapsBar(p.x,p.y)?350:0)+Math.abs(p.x-f.lx)+Math.abs(p.y-f.ly)*1.7;
-   const winner=positions.sort((a,b)=>score(a)-score(b))[0];
+   if(!compact)for(const k of [.25,.5,.75,1])xs.push(f.lx-f.labelW*k,f.lx+f.labelW*k);
+   const ys=[f.ly,f.y+f.height+3,f.y-tagH-5,top-19,top+3,top+plotH-tagH];
+   // Search nearby in both directions, including sufficient room to place a
+   // precise low below a crowded cluster and a high above its own candle.
+   for(let d=8;d<=(compact?64:maxLabelY);d+=8)ys.push(f.ly-d,f.ly+d);
+   const seen=new Set<string>();let winner:{x:number;y:number}|undefined,best=Infinity;
+   const candidate=(xx:number,yy:number)=>{
+    const x=Math.max(left,Math.min(xx,left+plotW-f.labelW)),y=Math.max(2,Math.min(yy,maxLabelY-tagH));
+    const key=x+':'+y;if(seen.has(key))return;seen.add(key);
+    if(hits(x,y))return;
+    const box={x,y,w:f.labelW,h:tagH},line=leader(f,x,y);
+    const crossing=boxes.some(b=>intersects(line,b))||priorLines.some(v=>intersects(v,box)||crosses(v,line));
+    const score=(crossing?10000:0)+(overlapsFocus(x,y)?1500:0)+(overlapsBar(x,y)?350:0)
+      +Math.hypot(line.x1-line.x2,line.y1-line.y2)*1.7+Math.abs(x-f.lx)*.15+Math.abs(y-f.ly)*.2;
+    if(score<best){best=score;winner={x,y};}
+   };
+   for(const x of xs)for(const y of ys)candidate(x,y);
+   // Only for a genuinely congested chart, broaden the search across the plot.
+   if(best>=10000&&!compact)for(let x=left;x<=left+plotW-f.labelW;x+=12)for(const y of ys)candidate(x,y);
    if(winner){f.lx=winner.x;f.ly=winner.y;}
+  }
+  // Rare congested desktop views: relocate a level badge if a precise
+  // annotation's leader still crosses it. The horizontal price level stays fixed.
+  if(!compact)for(const a of authorLevels){
+   const lines=highlights.map(f=>leader(f)),tags=highlights.map(f=>({x:f.lx,y:f.ly,w:f.labelW,h:18}));
+   const boxAt=(x:number)=>({x,y:a.labelY-9,w:a.labelWidth,h:18});
+   if(!lines.some(l=>intersects(l,boxAt(a.labelX))))continue;
+   const maxX=left+plotW-a.labelWidth-4;
+   const valid=(x:number)=>{
+    const b=boxAt(x);
+    return !lines.some(l=>intersects(l,b))&&!tags.some(t=>b.x<t.x+t.w+3&&b.x+b.w+3>t.x&&b.y<t.y+t.h+3&&b.y+b.h+3>t.y)
+     &&!highlights.some(f=>b.x<f.x+f.width+3&&b.x+b.w+3>f.x&&b.y<f.y+f.height+3&&b.y+b.h+3>f.y);
+   };
+   let best=Infinity,xBest=a.labelX;
+   for(let x=left+4;x<=maxX;x+=8)if(valid(x)&&Math.abs(x-a.labelX)<best){best=Math.abs(x-a.labelX);xBest=x;}
+   if(valid(maxX)&&Math.abs(maxX-a.labelX)<best)xBest=maxX;
+   a.labelX=xBest;
   }
   return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
  });

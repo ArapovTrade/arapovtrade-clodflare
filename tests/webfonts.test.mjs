@@ -50,6 +50,6 @@ test('prerendered TradingView archives preload each font exactly once', () => {
     walk(doc);
     assert.equal(fonts.length, lang === 'en' ? 3 : 4);
     assert.equal(new Set(fonts).size, fonts.length);
-    for (const weight of ['Regular', 'SemiBold']) assert.ok(fonts.includes('/assets/fonts/Lato/ArapovUI-' + weight + '.woff2'));
+    for (const weight of ['Regular', 'SemiBold']) assert.ok(fonts.includes('/assets/fonts/Lato/ArapovUI-v2-' + weight + '.woff2'));
   }
 });
