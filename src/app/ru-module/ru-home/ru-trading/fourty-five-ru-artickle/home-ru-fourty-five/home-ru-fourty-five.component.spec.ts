@@ -1,3 +1,6 @@
+import { DemoPracticeComponent } from '../../../../../course-demo-practice/demo-practice.component';
+import { VolumePracticeComponent } from '../../../../../course-volume-practice/volume-practice.component';
+import { DisciplinePracticeComponent } from '../../../../../course-discipline-practice/discipline-practice.component';
 import { TrendPracticeComponent } from '../../../../../course-trend-practice/trend-practice.component';
 import { EntryPracticeComponent } from '../../../../../course-entry-practice/entry-practice.component';
 import { SmaPracticeComponent } from '../../../../../course-sma-practice/sma-practice.component';
@@ -16,7 +19,7 @@ describe('HomeRuFourtyFiveComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeRuFourtyFiveComponent],
-      imports: [TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
+      imports: [DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
     })
     .compileComponents();
 
@@ -34,5 +37,8 @@ describe('HomeRuFourtyFiveComponent', () => {
     expect(fixture.nativeElement.querySelectorAll('app-course-trend-practice').length).toBe(1);
     expect(fixture.nativeElement.querySelectorAll('app-course-entry-practice').length).toBe(1);
     expect(fixture.nativeElement.querySelectorAll('app-course-sma-practice').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('app-course-demo-practice').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('app-course-volume-practice').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('app-course-discipline-practice').length).toBe(1);
   });
 });

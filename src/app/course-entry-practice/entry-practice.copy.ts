@@ -3,7 +3,7 @@ export const entryCopy={
  ru:{
   title:'Как выбрать момент входа',practice:'Практика',intro:'Уровень поддержки 100 пробит. Оценивайте только показанные закрытые свечи.',
   plan:'Правило упражнения: для продажи дождитесь касания уровня 100 снизу, затем закрытия нисходящей свечи ниже минимума свечи теста. Если цена закрылась на уровне или выше либо за три следующие свечи условия не выполнены, пропустите сделку.',
-  situation:'Ситуация',chart:'Учебный график',units:'Условные цены',level:'Уровень',step:'Показано свечей после пробоя',high:'Максимум',low:'Минимум',close:'Закрытие',open:'Открытие',
+  scenarioHint:'Начало одинаковое во всех трёх ситуациях. Нажмите «Подождать», чтобы увидеть дальнейшее движение цены.',situation:'Ситуация',chart:'Учебный график',units:'Условные цены',level:'Уровень',step:'Показано свечей после пробоя',high:'Максимум',low:'Минимум',close:'Закрытие',open:'Открытие',
   question:'Как поступить по этому плану?',enter:'Войти в шорт',wait:'Подождать',skip:'Пропустить',correct:'По плану',retry:'Пересмотрите решение',next:'Следующая свеча показана.',done:'Задание завершено.',reset:'Начать заново',
   reasons:{
    awaitRetest:'Касания пробитого уровня ещё не было. По этому плану рано входить; дождитесь следующей свечи.',
@@ -17,7 +17,7 @@ export const entryCopy={
  uk:{
   title:'Як обрати момент входу',practice:'Практика',intro:'Рівень підтримки 100 пробито. Оцінюйте лише показані закриті свічки.',
   plan:'Правило вправи: для продажу дочекайтеся дотику до рівня 100 знизу, потім закриття низхідної свічки нижче мінімуму свічки тесту. Якщо ціна закрилася на рівні чи вище або за три наступні свічки умови не виконано, пропустіть угоду.',
-  situation:'Ситуація',chart:'Навчальний графік',units:'Умовні ціни',level:'Рівень',step:'Показано свічок після пробою',high:'Максимум',low:'Мінімум',close:'Закриття',open:'Відкриття',
+  scenarioHint:'Початок однаковий у всіх трьох ситуаціях. Натисніть «Зачекати», щоб побачити подальший рух ціни.',situation:'Ситуація',chart:'Навчальний графік',units:'Умовні ціни',level:'Рівень',step:'Показано свічок після пробою',high:'Максимум',low:'Мінімум',close:'Закриття',open:'Відкриття',
   question:'Як діяти за цим планом?',enter:'Увійти в шорт',wait:'Зачекати',skip:'Пропустити',correct:'За планом',retry:'Перегляньте рішення',next:'Наступну свічку показано.',done:'Завдання завершено.',reset:'Почати заново',
   reasons:{
    awaitRetest:'Дотику до пробитого рівня ще не було. За цим планом рано входити; дочекайтеся наступної свічки.',
@@ -31,7 +31,7 @@ export const entryCopy={
  en:{
   title:'Choosing an entry point',practice:'Practice',intro:'Support at 100 has been broken. Assess only the displayed closed candles.',
   plan:'Rule for this exercise: to enter short, wait for a retest of 100 from below, then a bearish candle closing below the retest candle’s low. Skip if a candle closes at or above the level, or the conditions are not met within the next three candles.',
-  situation:'Situation',chart:'Practice chart',units:'Illustrative prices',level:'Level',step:'Candles revealed after breakout',high:'High',low:'Low',close:'Close',open:'Open',
+  scenarioHint:'All three situations start the same way. Select “Wait” to reveal the next price movement.',situation:'Situation',chart:'Practice chart',units:'Illustrative prices',level:'Level',step:'Candles revealed after breakout',high:'High',low:'Low',close:'Close',open:'Open',
   question:'What does this plan call for?',enter:'Enter short',wait:'Wait',skip:'Skip',correct:'Follows the plan',retry:'Review your choice',next:'The next candle is revealed.',done:'Exercise complete.',reset:'Start again',
   reasons:{
    awaitRetest:'The broken level has not been touched yet. It is too early to enter under this plan; wait for the next candle.',

@@ -7,6 +7,7 @@
   <div class="entry-body">
    <p>{{t.intro}}</p>
    <p class="entry-plan">{{t.plan}}</p>
+   <p class="entry-scenario-hint">{{t.scenarioHint}}</p>
    <div class="entry-tabs" role="group" [attr.aria-label]="t.situation">
     @for(s of situations;track s.id){<button type="button" [attr.aria-pressed]="scenarioIndex()===$index" (click)="selectScenario($index)">{{t.situation}} {{s.id}}</button>}
    </div>

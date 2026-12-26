@@ -1,0 +1,55 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading">
+   <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.practice}}: {{t.title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="micro-body">
+   <p>{{t.intro}}</p>
+   <figure class="micro-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{t.units}}</span></figcaption>
+    <svg #plot class="micro-chart volume-chart" [attr.viewBox]="'0 0 '+W+' '+H" role="group" [attr.aria-label]="t.chart" xmlns="http://www.w3.org/2000/svg">
+     @for(v of priceTicks;track v){<line class="micro-grid" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="Y(v)" [attr.y2]="Y(v)"/><text class="micro-axis" [attr.x]="W-right+5" [attr.y]="Y(v)+4">{{v}}</text>}
+     <text class="micro-axis" [attr.x]="left+3" [attr.y]="top+10">{{t.price}}</text>
+     <line class="volume-divider" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="priceBottom+8" [attr.y2]="priceBottom+8"/>
+     @for(v of volumeTicks;track v){<line class="micro-grid" [attr.x1]="left" [attr.x2]="W-right" [attr.y1]="V(v)" [attr.y2]="V(v)"/><text class="micro-axis" [attr.x]="W-right+5" [attr.y]="V(v)+4">{{v}}</text>}
+     <text class="micro-axis" [attr.x]="left+3" [attr.y]="volumeTop-4">{{t.volume}}</text>
+     @for(c of candles;track $index){
+      <g role="button" tabindex="0" class="volume-hit" [class.volume-selected]="selectedIndex()===$index" [attr.aria-pressed]="selectedIndex()===$index" [attr.aria-label]="label($index)" (click)="choose($index)" (keydown)="onKey($event,$index)">
+       <rect class="volume-column-highlight" [attr.x]="X($index)-slotW/2" [attr.y]="top" [attr.width]="slotW" [attr.height]="volumeBottom-top"/>
+       <g [class.micro-up]="c[3]>=c[0]" [class.micro-down]="c[3]<c[0]">
+        <line class="micro-wick" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(c[1])" [attr.y2]="Y(c[2])"/>
+        <rect class="micro-candle volume-price-body" [attr.x]="X($index)-candleW/2" [attr.y]="bodyY(c)" [attr.width]="candleW" [attr.height]="bodyH(c)" rx=".4"/>
+        <rect class="volume-bar" [attr.x]="X($index)-candleW/2" [attr.y]="V(c[4])" [attr.width]="candleW" [attr.height]="volumeBottom-V(c[4])" rx=".4"/>
+       </g>
+       <text class="micro-axis volume-index" text-anchor="middle" [attr.x]="X($index)" [attr.y]="H-9">{{$index+1}}</text>
+       <rect class="volume-hitbox" [attr.x]="X($index)-slotW/2" y="0" [attr.width]="slotW" [attr.height]="H"/>
+      </g>
+     }
+    </svg>
+   </figure>
+   <div class="volume-action">
+    <label>{{t.choose}}<select class="volume-select" [value]="selectedIndex()??''" (change)="chooseBySelect($event)">
+      <option value="">—</option>
+      @for(c of candles;track $index){<option [value]="$index">{{t.candle}} {{$index+1}}</option>}
+     </select></label>
+    <button class="micro-reset volume-reset" type="button" (click)="reset()">{{t.reset}}</button>
+   </div>
+   @if(selected();as s){
+    <div class="volume-selected-info" aria-live="polite">
+     <div class="micro-stats micro-four">
+      <div><span>{{t.candle}} {{s.index+1}} · {{t.open}}</span><b>{{format(s.open)}}</b></div>
+      <div><span>{{t.close}}</span><b>{{format(s.close)}}</b></div>
+      <div><span>{{t.move}}</span><b [class.profit]="s.priceMove>0" [class.loss]="s.priceMove<0">{{signed(s.priceMove)}}</b></div>
+      <div><span>{{t.volume}}</span><b>{{format(s.volume)}} {{t.unit}}</b></div>
+     </div>
+     @if(s.previousMean!==null){
+      <div class="micro-reference volume-comparison"><span>{{t.average}} ({{s.previousCount}}): <b>{{format(s.previousMean)}} {{t.unit}}</b></span><span>{{t.ratio}}: <b>{{format(s.ratio!)}}×</b></span></div>
+     }
+     <div class="micro-feedback volume-feedback" [class.volume-incorrect]="!s.max" role="status"><b>{{s.max?t.correct:t.retry}}</b>@if(s.max){<p>{{t.context}}</p>}</div>
+    </div>
+   }
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

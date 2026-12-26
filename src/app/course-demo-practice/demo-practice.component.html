@@ -1,0 +1,50 @@
+<div class="demo-wrap" [class.demo-dark]="dark">
+ <details class="demo-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="demo-heading">
+   <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="demo-body">
+   <p>{{t.intro}}</p>
+   <div class="demo-ledger" aria-live="polite" aria-atomic="true">
+    <div><span>{{t.balance}}</span><strong class="demo-balance">{{format(account().balance)}}</strong></div>
+    <div><span>{{t.equity}}</span><strong class="demo-equity">{{format(equity())}}</strong></div>
+    <div><span>{{t.floating}}</span><strong class="demo-floating" [class.gain]="floating()>0" [class.loss]="floating()<0">{{signed(floating())}}</strong></div>
+   </div>
+   <figure class="demo-chart">
+    <figcaption><b>{{t.chart}}</b><span>{{t.entry}}: {{format(entry)}}</span></figcaption>
+    <svg viewBox="0 0 310 75" role="img" [attr.aria-label]="t.chartDescription+' '+format(account().price)">
+     <line x1="22" y1="32" x2="288" y2="32" class="demo-track"/>
+     @for(price of prices;track price){
+      <line [attr.x1]="X(price)" [attr.x2]="X(price)" y1="26" y2="38" class="demo-tick"/>
+      <text [attr.x]="X(price)" y="60" class="demo-axis">{{price}}</text>
+     }
+     <line [attr.x1]="X(entry)" [attr.x2]="X(entry)" y1="10" y2="42" class="demo-entry"/>
+     <line [attr.x1]="X(entry)" [attr.x2]="X(account().price)" y1="32" y2="32" class="demo-segment" [class.gain]="account().price>entry" [class.loss]="account().price<entry"/>
+     <circle [attr.cx]="X(account().price)" cy="32" r="6" class="demo-current"/>
+    </svg>
+    <div class="demo-current-label">{{t.price}}: <b>{{format(account().price)}}</b></div>
+   </figure>
+   <div class="demo-prices" role="group" [attr.aria-label]="t.choosePrice">
+    @for(price of prices;track price){
+     <button type="button" [disabled]="account().stage!=='open'" [attr.aria-pressed]="account().price===price" (click)="setPrice(price)">{{format(price)}}</button>
+    }
+   </div>
+   <div class="demo-actions">
+    @if(account().stage==='ready'){
+     <button type="button" class="demo-primary demo-open" (click)="open()">{{t.open}}</button>
+    }@else if(account().stage==='open'){
+     <button type="button" class="demo-primary demo-close" (click)="close()">{{t.close}}</button>
+    }
+    @if(account().stage!=='ready'){<button type="button" class="demo-reset" (click)="reset()">{{t.reset}}</button>}
+   </div>
+   <div class="demo-status" aria-live="polite">
+    <p>{{account().stage==='ready'?t.ready:account().stage==='open'?t.active:t.closed}}</p>
+    @if(account().stage==='closed'){
+     <p><strong>{{t.realized}}: <span class="demo-realized" [class.gain]="account().realized>0" [class.loss]="account().realized<0">{{signed(account().realized)}}</span></strong></p>
+    }
+   </div>
+   <p class="demo-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

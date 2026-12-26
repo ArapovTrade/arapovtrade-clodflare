@@ -1,0 +1,39 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading"><img src="/assets/img/content/course-module-shield.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>{{t.practice}}: {{t.title}}</span><i aria-hidden="true"></i></summary>
+  <div class="micro-body">
+   <p>{{t.intro}}</p>
+   <div class="micro-tabs micro-two" role="group" [attr.aria-label]="t.case">@for(s of scenarios;track s.id;let i=$index){<button type="button" [attr.aria-pressed]="scenarioIndex()===i" (click)="select(i)">{{t.case}} {{label(i)}}</button>}</div>
+   <div class="micro-stats micro-two discipline-plan"><div><span>{{t.planRisk}}</span><b>{{risk('keep')}}</b></div><div><span>{{t.changedRisk}}</span><b>{{risk('widen')}}</b></div></div>
+   <figure class="micro-figure discipline-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{choice()===null?t.unseen:t.revealed}}</span></figcaption>
+    <svg class="discipline-chart" viewBox="0 0 340 177" role="img" [attr.aria-label]="t.chart+' · '+t.entry+' '+entry+' · '+t.stop+' '+originalStop+' · '+t.alternative+' '+widenedStop+' · '+t.target+' '+target">
+     @if(choice()===null){<rect class="micro-future" [attr.x]="currentX" [attr.y]="chart.top" [attr.width]="chart.right-currentX" [attr.height]="chart.bottom-chart.top"/>}
+     @for(level of [target,entry,originalStop,widenedStop];track level){
+      <line class="discipline-level" [class.discipline-target]="level===target" [class.discipline-stop]="level===originalStop" [class.discipline-alternative]="level===widenedStop" [attr.x1]="chart.left" [attr.x2]="chart.right" [attr.y1]="y(level)" [attr.y2]="y(level)"/>
+      <text class="discipline-axis" x="286" [attr.y]="y(level)+4">{{level}}</text>
+     }
+     <line class="discipline-decision" [attr.x1]="currentX" [attr.x2]="currentX" [attr.y1]="chart.top" [attr.y2]="chart.bottom"/>
+     <polyline class="discipline-path" [attr.points]="path()"/><circle class="discipline-dot" [attr.cx]="currentX" [attr.cy]="y(price)" r="4"/>
+     @if(choice()!==null){@for(r of results();track r.choice){<circle class="discipline-exit-dot" [class.discipline-exit-keep]="r.choice==='keep'" [attr.cx]="exitX(scenario(),r)" [attr.cy]="y(r.exit)" r="4.5"/>}}
+    </svg>
+    <div class="discipline-legend"><span><i class="legend-entry"></i>{{t.entry}} 100</span><span><i class="legend-stop"></i>{{t.stop}} 97</span><span><i class="legend-wide"></i>{{t.alternative}} 94</span><span><i class="legend-target"></i>{{t.target}} 109</span></div>
+   </figure>
+   <div class="micro-strip"><b>{{t.price}}: {{price}}</b></div>
+   <div class="micro-tabs micro-two discipline-options" role="group" [attr.aria-label]="t.choice">
+    <button type="button" [attr.aria-pressed]="choice()==='keep'" [disabled]="choice()!==null" (click)="choose('keep')">{{t.keep}}</button><button type="button" [attr.aria-pressed]="choice()==='widen'" [disabled]="choice()!==null" (click)="choose('widen')">{{t.widen}}</button>
+   </div>
+   @if(choice()!==null){
+    <div class="micro-feedback discipline-compare" aria-live="polite">
+     <b>{{t.compare}}</b>
+     <div class="discipline-results">
+      @for(r of results();track r.choice){<div class="discipline-result" [class.discipline-chosen]="r.choice===choice()"><strong>{{r.choice==='keep'?t.keep:t.widen}}</strong>@if(r.choice===choice()){<small>{{t.own}}</small>}<span>{{t.risk}}: {{r.risk}}</span><span>{{t.exit}}: {{r.exit}} ({{r.event==='stop'?t.stopHit:t.targetHit}})</span><span>{{t.result}}: <b [class.profit]="r.result>0" [class.loss]="r.result<0">{{signed(r.result)}}</b></span></div>}
+     </div>
+     <p>{{t.discipline}}</p><p>{{scenarioIndex()===0?t.decline:t.recover}}</p><p>{{t.series}}</p>
+    </div>
+    <div class="micro-actions"><button type="button" class="micro-reset" (click)="reset()">{{t.reset}}</button></div>
+   }
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>
