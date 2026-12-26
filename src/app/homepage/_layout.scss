@@ -260,62 +260,34 @@
 
     .open-ecosystem_card {
       width: auto;
-      height: auto;
       min-width: 0;
-      padding: 14px 10px 6px;
-    }
+      min-height: 185px;
+      padding: 13px;
 
-    .open-ecosystem_card_frame {
-      width: 100%;
-      height: auto;
-      flex: 1;
-      gap: 6px;
-      overflow-wrap: anywhere;
-    }
-
-    .frame_block {
-      display: grid;
-      place-items: center;
-      padding: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-
-      svg {
-        width: 18px;
-        height: 18px;
-      }
-    }
-
-    .frame_block-title {
-      font-size: 1rem;
-      letter-spacing: normal;
-    }
-
-    .frame_block-text,
-    .frame_block-link {
-      font-size: .9375rem;
-      line-height: 1.4;
-      hyphens: auto;
-
-      @media (min-width: 23.5rem) and (max-width: 26rem) {
-        font-size: .875rem;
-      }
-    }
-
-    .frame_block-link {
-      margin-top: auto;
-      min-height: 44px;
-      gap: 6px;
-      padding: 4px 0;
-
-      &:hover {
-        padding-left: 0;
+      .open-ecosystem_card_frame {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
 
-      svg {
-        flex: none;
-        margin-left: 0 !important;
+      .frame_block {
+        width: 44px;
+        height: 38px;
+        svg { width: 44px; height: 38px; }
+      }
+
+      .frame_block-title { font-size: 17px; align-self: flex-start; }
+      .frame_block-text { hyphens: none; overflow-wrap: anywhere; }
+      .frame_block-link {
+        width: 100%;
+        margin-top: auto;
+        min-height: 44px;
+        font-size: 13px;
+        line-height: 1.25;
+        hyphens: none;
+        overflow-wrap: normal;
       }
     }
 
