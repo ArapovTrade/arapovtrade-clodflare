@@ -141,8 +141,10 @@ test('HTML masquerading as a missing bundle and a changing live release are reje
 
 test('large release bursts fit a bounded budget without approaching the free static asset limit', () => {
   assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 196 * 1024 * 1024, 9397));
-  assert.throws(() => validateRetentionCapacity(374, 8000, 100, 9397), /Retention file limit/);
-  assert.throws(() => validateRetentionCapacity(374, 2904, 513 * 1024 * 1024, 9397), /Retention byte limit/);
+  // The observed production release burst: 7,119 retired bundles and 513 MiB.
+  assert.doesNotThrow(() => validateRetentionCapacity(389, 7119, 513 * 1024 * 1024, 9425));
+  assert.throws(() => validateRetentionCapacity(374, 9500, 100, 9397), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(374, 2904, 769 * 1024 * 1024, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 17000), /safe Cloudflare limit/);
 });
 

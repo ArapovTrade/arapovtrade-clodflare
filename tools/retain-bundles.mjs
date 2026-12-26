@@ -12,7 +12,7 @@ export const MANIFEST = '/assets/build-retention.json';
 // These two historic bundles must not be publicly reintroduced by retention.
 const REVOKED_BUNDLES = new Set(['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js']);
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const MAX_FILES = 8000; // bounded retention budget for a burst of releases
+const MAX_FILES = 9500; // still independently bounded by MAX_STATIC_FILES and manifest size
 const MAX_STATIC_FILES = 19000; // leave 1,000 files below the Workers Free limit
 const FETCH_CONCURRENCY = 8;
 const FETCH_ATTEMPTS = 3;
@@ -20,7 +20,9 @@ const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
 const retryableNetworkError = error => error?.name === 'TimeoutError' || error?.name === 'AbortError' || (error instanceof TypeError && error.message === 'fetch failed');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
-const MAX_RETAINED_BYTES = 512 * 1024 * 1024;
+// A burst of closely spaced content releases exceeded the old 512 MiB
+// budget while remaining below the static file cap. Keep all 30-day assets.
+const MAX_RETAINED_BYTES = 768 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
 const LIVE = 'https://arapovtrade.com';
 
