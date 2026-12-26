@@ -40,9 +40,9 @@
 
 // The material catalogue is a navigation index, not another progress system.
 // Keep the existing workshop and its route controls below it unchanged.
-.practice-catalog-intro{margin:0 0 20px;color:var(--pp-text);font:400 clamp(17px,1.25vw,20px)/1.5 Lato,Arial,sans-serif}
+.practice-catalog-intro{margin:32px 0 30px;color:var(--pp-text);font:400 clamp(17px,1.25vw,20px)/1.5 Lato,Arial,sans-serif}
 .practice-material-catalog,.practice-material-group{min-width:0;border:1px solid var(--pp-border);border-radius:13px;background:var(--pp-card);padding:0;box-shadow:0 3px 0 color-mix(in srgb,var(--pp-border) 48%,transparent)}
-.practice-material-catalog{margin:20px 0 30px;scroll-margin-top:84px}
+.practice-material-catalog{margin:34px 0 46px;scroll-margin-top:84px}
 .practice-material-group{margin:0;border-radius:12px;scroll-margin-top:84px}
 .practice-catalog-heading,.practice-catalog-group-heading{list-style:none;display:flex;align-items:center;gap:12px;padding:15px;min-height:72px;border-radius:12px;background:linear-gradient(130deg,var(--pp-card),var(--pp-selected));cursor:pointer;margin:0;min-width:0}
 .practice-catalog-heading::-webkit-details-marker,.practice-catalog-group-heading::-webkit-details-marker{display:none}
@@ -65,4 +65,4 @@
 .practice-catalog-links a small{display:block;font:400 12px/1.35 Lato,Arial,sans-serif;color:var(--pp-muted);margin-top:3px}
 @media(min-width:1000px){.practice-material-group[open]{grid-column:1/-1}.practice-material-group[open]>.practice-catalog-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
 @media(max-width:999px){.practice-catalog-grid{grid-template-columns:1fr;gap:10px;padding:12px}.practice-catalog-group-heading{padding:10px 13px;min-height:65px}}
-@media(max-width:650px){.practice-catalog-heading{padding:12px;gap:10px}.practice-catalog-label strong{font-size:18px}.practice-catalog-grid{padding:9px}.practice-catalog-group-heading img{width:42px;flex-basis:42px}.practice-catalog-group-heading .practice-catalog-label strong{font-size:16px}}
+@media(max-width:650px){.practice-catalog-intro{margin:24px 0 26px}.practice-material-catalog{margin:26px 0 34px}.practice-catalog-heading{padding:12px;gap:10px}.practice-catalog-label strong{font-size:18px}.practice-catalog-grid{padding:9px}.practice-catalog-group-heading img{width:42px;flex-basis:42px}.practice-catalog-group-heading .practice-catalog-label strong{font-size:16px}}
