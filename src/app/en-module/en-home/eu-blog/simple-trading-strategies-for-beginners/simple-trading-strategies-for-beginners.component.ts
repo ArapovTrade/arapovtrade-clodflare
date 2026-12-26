@@ -1,10 +1,11 @@
+import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { Component } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
 
 @Component({
     selector: 'app-en-simple-trading-strategies-for-beginners',
-    imports: [LibraryArticleComponent, MatExpansionModule],
+    imports: [ArticleVisualPracticeComponent, LibraryArticleComponent, MatExpansionModule],
     templateUrl: './simple-trading-strategies-for-beginners.component.html',
     styleUrl: '../../../../library-article/beginner-guides.scss'
 })

@@ -1,3 +1,4 @@
+import { MicroPracticeComponent } from '../../../../course-micro-practice/micro-practice.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeUkBlogFourtyComponent } from './home-uk-blog-fourty/home-uk-blog-fourty.component';
@@ -7,6 +8,6 @@ const routes: Routes = [{ path: '', component: HomeUkBlogFourtyComponent }];
 
 @NgModule({
   declarations: [HomeUkBlogFourtyComponent],
-  imports: [CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [MicroPracticeComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyUkBlogModule {}

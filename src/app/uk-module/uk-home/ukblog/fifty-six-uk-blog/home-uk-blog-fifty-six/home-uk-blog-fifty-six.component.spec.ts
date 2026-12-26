@@ -1,3 +1,4 @@
+import { ChartReadingTrainerComponent } from '../../../../../chart-reading-trainer/chart-reading-trainer.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeUkBlogFiftySixComponent } from './home-uk-blog-fifty-six.component';
@@ -8,7 +9,8 @@ describe('HomeUkBlogFiftySixComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeUkBlogFiftySixComponent]
+      declarations: [HomeUkBlogFiftySixComponent],
+      imports: [ChartReadingTrainerComponent]
     })
     .compileComponents();
 

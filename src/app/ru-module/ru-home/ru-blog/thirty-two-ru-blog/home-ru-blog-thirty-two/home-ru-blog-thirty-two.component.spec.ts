@@ -1,3 +1,4 @@
+import { PendingPracticeComponent } from '../../../../../course-pending-practice/pending-practice.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HomeRuBlogThirtyTwoComponent } from './home-ru-blog-thirty-two.component';
@@ -8,7 +9,8 @@ describe('HomeRuBlogThirtyTwoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeRuBlogThirtyTwoComponent]
+      declarations: [HomeRuBlogThirtyTwoComponent],
+      imports: [PendingPracticeComponent]
     })
     .compileComponents();
 

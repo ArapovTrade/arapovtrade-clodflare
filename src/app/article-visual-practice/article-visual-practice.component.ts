@@ -28,10 +28,11 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  get exercise(){return articlePractices[this.kind];}
  get scenario(){return this.exercise.cases[this.index()];}
  get answer(){return this.answers()[this.index()]??null;}
+ get visibleZones(){return [...(this.scenario.zones??[]),...(this.answer===null?[]:this.scenario.revealZones??[])];}
  get n(){return Math.max(...this.scenario.series.map(s=>s.values.length));}
  get bounds(){
   if(this.kind==='rsi-indicator'||(this.kind==='stochastic-oscillator'&&this.index()===1))return {lo:0,hi:100,step:20};
-  const values=this.scenario.series.flatMap(s=>s.values);
+  const values=[...this.scenario.series.flatMap(s=>s.values),...(this.scenario.zones??[]).flatMap(z=>[z.lo,z.hi])];
   const lo=this.scenario.bar?0:Math.min(...values),hi=Math.max(...values);
   const span=Math.max(hi-lo,.1);const raw=span/4;
   const pow=10**Math.floor(Math.log10(raw));const unit=raw/pow;

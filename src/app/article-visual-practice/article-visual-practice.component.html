@@ -12,6 +12,7 @@
     <svg class="visual-plot" viewBox="0 0 360 174" role="img" [attr.aria-label]="scenario.chartTitle[lang]">
      <title>{{scenario.chartTitle[lang]}}</title>
      @for(tick of ticks;track $index){<line class="micro-grid" x1="36" x2="330" [attr.y1]="Y(tick)" [attr.y2]="Y(tick)"/><text class="micro-axis" x="32" [attr.y]="Y(tick)+3" text-anchor="end">{{format(tick)}}</text>}
+     @for(zone of visibleZones;track $index){<rect class="visual-zone" [attr.fill]="zone.color" opacity=".12" x="36" [attr.y]="Y(zone.hi)" width="294" [attr.height]="Y(zone.lo)-Y(zone.hi)"/><line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" x1="36" x2="330" [attr.y1]="Y(zone.hi)" [attr.y2]="Y(zone.hi)"/>@if(zone.lo!==zone.hi){<line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" x1="36" x2="330" [attr.y1]="Y(zone.lo)" [attr.y2]="Y(zone.lo)"/>}}
      @if(scenario.candles){
       @for(v of scenario.series[0].values;track $index){<line [attr.stroke]="candleColor($index)" stroke-width="2" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(scenario.series[1].values[$index])" [attr.y2]="Y(scenario.series[2].values[$index])"/><rect [attr.fill]="candleColor($index)" [attr.x]="X($index)-candleWidth/2" [attr.y]="candleTop($index)" [attr.width]="candleWidth" [attr.height]="candleHeight($index)"/>}
      }@else if(scenario.bar){

@@ -1,8 +1,9 @@
+import { secondPractices } from './article-visual-practice-second.data';
 export type PracticeLang='ru'|'uk'|'en';
 type Localized=Record<PracticeLang,string>;
 export interface PracticeSeries {label:Localized;values:number[];color:string;dashed:boolean;}
-interface Scenario {chartTitle:Localized;labels:string[];series:PracticeSeries[];description:Localized;question:Localized;options:Localized[];correct:number;explanation:Localized;candles?:boolean;bar?:boolean;volume?:number[];}
-interface ArticlePractice {title:Localized;cases:Scenario[];}
+interface Scenario {chartTitle:Localized;labels:string[];series:PracticeSeries[];description:Localized;question:Localized;options:Localized[];correct:number;explanation:Localized;candles?:boolean;bar?:boolean;volume?:number[];zones?:{lo:number;hi:number;color:string}[];revealZones?:{lo:number;hi:number;color:string}[];}
+export interface ArticlePractice {title:Localized;cases:Scenario[];}
 export const practiceLabels={
   "ru": {
     "practice": "Практика",
@@ -2672,5 +2673,6 @@ const practiceData={
     ]
   }
 } satisfies Record<string,ArticlePractice>;
-export type ArticlePracticeKey=keyof typeof practiceData;
-export const articlePractices:Record<ArticlePracticeKey,ArticlePractice>=practiceData;
+const allPractices={...practiceData,...secondPractices};
+export type ArticlePracticeKey=keyof typeof allPractices;
+export const articlePractices:Record<ArticlePracticeKey,ArticlePractice>=allPractices;

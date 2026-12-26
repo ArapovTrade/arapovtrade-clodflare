@@ -24,6 +24,17 @@ export function articleCompletionAnchor(article: HTMLElement): HTMLElement | nul
   return parent && parent !== article && parent.tagName === 'SECTION' ? parent : faq;
 }
 
+/** Explicit article-end practices take precedence over the legacy pre-FAQ marker. */
+export function placeArticleCompletion(article: HTMLElement, marker: HTMLElement): void {
+  const practice = article.querySelector<HTMLElement>(':scope > [data-article-completion-practice]');
+  if (practice) {
+    practice.after(marker);
+    return;
+  }
+  const faq = articleCompletionAnchor(article);
+  if (faq) faq.before(marker); else article.after(marker);
+}
+
 /** Browser-only progressive enhancement. The original articles and course HTML remain unchanged. */
 export function installLearningControls(document: Document, router: Router, progress: LearningProgressService): () => void {
   const view = document.defaultView;
@@ -122,8 +133,7 @@ export function installLearningControls(document: Document, router: Router, prog
     if (!article) return;
     if (articleUnitSlugs.has(slug)) {
       const marker = makeControl(lang, 'article:' + slug, false);
-      const faq = articleCompletionAnchor(article);
-      if (faq) faq.before(marker); else article.after(marker);
+      placeArticleCompletion(article, marker);
     } else if (slug === 'freeeducation') {
       const headings = Array.from(article.querySelectorAll<HTMLElement>('h2'));
       headings.forEach((heading,index) => {
