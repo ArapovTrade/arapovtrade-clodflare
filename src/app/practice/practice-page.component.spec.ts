@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { learningReturnHref } from '../learning/learning-controls';
 import { LearningProgressService, LEARNING_STORAGE_KEY } from '../learning/learning-progress.service';
+import { materialPracticeGroups } from './material-practice-catalog.data';
 import { PRACTICE_KEY, PracticePageComponent, parsePracticeState } from './practice-page.component';
 
 describe('Workshop progress and navigation', () => {
@@ -33,6 +34,50 @@ describe('Workshop progress and navigation', () => {
     const reopened = TestBed.createComponent(PracticePageComponent);
     reopened.detectChanges();
     expect(reopened.componentInstance.selectedRoute()).toBe('price');
+  });
+
+  it('indexes existing materials once without counting them as completed exercises', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    const links = materialPracticeGroups.flatMap(group => group.links);
+    expect(materialPracticeGroups.length).toBe(12);
+    expect(links.length).toBe(100);
+    expect(new Set(links.map(link => link.slug+'#'+link.fragment)).size).toBe(100);
+    expect(links.filter(link => link.slug==='freeeducation').length).toBe(25);
+    expect(materialPracticeGroups[0].links.length).toBe(5);
+    expect(page.materialCount(materialPracticeGroups[0])).toBe('5 тренажёров');
+    expect(page.materialHref(links[0])).toBe('/ru/freestudying/chart-reading#chart-reading-trainer');
+    for (const link of links) {
+      expect(link.title.ru.length).toBeGreaterThan(0);
+      expect(link.title.uk.length).toBeGreaterThan(0);
+      expect(link.title.en.length).toBeGreaterThan(0);
+      expect(link.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(link.fragment).toMatch(/^[a-zA-Z0-9-]+$/);
+    }
+    expect(page.totalPractice).toBe(50);
+    expect(page.totalSelf).toBe(64);
+    expect(page.solved()).toBe(0);
+  });
+
+  it('keeps the chosen route, tab and current question when jumping to catalog or replay', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    const before = location.href;
+    try {
+      page.select('markets', false);
+      page.switchMode('self');
+      page.step(1);
+      const index = page.currentIndex();
+      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay']) {
+        history.replaceState(history.state, '', location.pathname+location.search+fragment);
+        page['syncHash']();
+        expect(page.selectedRoute()).toBe('markets');
+        expect(page.mode()).toBe('self');
+        expect(page.currentIndex()).toBe(index);
+      }
+    } finally { history.replaceState(history.state, '', before); }
   });
 
   it('keeps old achievements by ID but gives no credit for replacements', () => {

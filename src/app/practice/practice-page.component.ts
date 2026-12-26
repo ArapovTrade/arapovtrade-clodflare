@@ -8,6 +8,7 @@ import { PracticeTask, practiceTasks } from './practice.data';
 import { selfChecks, SelfCheck } from './selfcheck.data';
 import { HistoricalReplayComponent } from './replay/historical-replay.component';
 import { practiceVisuals } from './practice-visuals.data';
+import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracticeLink } from './material-practice-catalog.data';
 
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
@@ -16,6 +17,12 @@ const labels = {
  uk:{title:'Практикум з трейдингу',intro:'Закріплюйте теорію в 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами. У тренажері торгових сценаріїв розбирайте 30 навчальних графіків біткоїна за історичними публікаціями 2026 року, ухвалюйте рішення й використовуйте калькулятор позиції для оцінки ризику та результату навчальних угод.',library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
  en:{title:'Trading Practice Workshop',intro:'Reinforce the theory with 50 practical exercises and 64 self-check questions across ten learning routes. In the trading scenario trainer, explore 30 educational charts of Bitcoin based on 2026 historical publications, make decisions and use the position calculator to assess risk and the outcomes of practice trades.',library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
 } as const;
+const catalogLabels = {
+ ru:{title:'Практика из курса и статей',subtitle:'Задания и тренажёры по темам',intro:'В разделе «Практика из курса и статей» собраны интерактивные задания и тренажёры по темам. Выберите интересующую тему и переходите непосредственно к практике.'},
+ uk:{title:'Практика з курсу та статей',subtitle:'Завдання і тренажери за темами',intro:'У розділі «Практика з курсу та статей» зібрані інтерактивні завдання і тренажери за темами. Оберіть цікаву для вас тему й переходьте безпосередньо до практики.'},
+ en:{title:'Practice from the course and articles',subtitle:'Exercises and trainers by topic',intro:'The “Practice from the course and articles” section brings together interactive exercises and trainers by topic. Choose a topic that interests you and go directly to the practice.'}
+} as const;
+
 export interface PracticeState { choices: Record<string, number>; known: string[]; }
 const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
 const validSelf = new Set(selfChecks.map(t=>t.id));
@@ -67,6 +74,7 @@ function selfCheckSource(task: SelfCheck): string {
 export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;
+ readonly materialGroups = materialPracticeGroups;
  readonly visual = practiceVisuals;
  readonly selectedRoute = signal('beginner');
  readonly mode = signal<'practice'|'self'>('practice');
@@ -98,17 +106,50 @@ export class PracticePageComponent implements OnDestroy {
      this.storageListener=event=>{if(event.key===PRACTICE_KEY||event.key===null)this.zone.run(()=>this.load());};
      view.addEventListener('hashchange',this.hashListener);
      view.addEventListener('storage',this.storageListener);
-     this.syncHash();
+     this.syncHash(true);
      this.ready.set(true);
    });
  }
  get t(){return labels[this.lang];}
+ get catalog(){return catalogLabels[this.lang];}
+ materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
+ materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
+ rememberMaterialGroup(group:MaterialPracticeGroup,event:MouseEvent){
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+   const view=this.document.defaultView;
+   if(view)view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#'+this.materialGroupFragment(group.id));
+ }
+ materialCount(group: MaterialPracticeGroup){
+   const n=group.links.length, trainer=group.id==='trainers';
+   if(this.lang==='en')return n+' '+(trainer?(n===1?'trainer':'trainers'):(n===1?'exercise':'exercises'));
+   const last=n%10, teen=n%100>=11&&n%100<=14, index=teen?2:last===1?0:last>=2&&last<=4?1:2;
+   const words=this.lang==='ru'?(trainer?['тренажёр','тренажёра','тренажёров']:['задание','задания','заданий']):(trainer?['тренажер','тренажери','тренажерів']:['завдання','завдання','завдань']);
+   return n+' '+words[index];
+ }
  get active(){return this.routes.find(r=>r.id===this.selectedRoute())??this.routes[0];}
  practiceDone(id:string){return this.tasks[id].filter(t=>this.state().choices[t.id]===t.correct).length;}
  selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
  private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
  private save(choices:Record<string,number>,known:string[]){this.state.set({choices,known});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify({...this.state(),optionsVersion}));this.persistent.set(true);}catch{this.persistent.set(false);}}
- private syncHash(){const id=this.document.defaultView?.location.hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];this.select(route.id,false);}
+ private syncHash(initial=false){
+   const hash=this.document.defaultView?.location.hash??'';
+   // These anchors reveal a catalogue or the simulator rather than choosing
+   // another route. A same-page visit must keep the current exercise and mode.
+   const group=this.materialGroups.find(item=>hash==='#'+this.materialGroupFragment(item.id));
+   if(hash==='#practice-material-catalog'||group){
+     const catalogue=this.document.getElementById('practice-material-catalog') as HTMLDetailsElement|null;
+     if(catalogue)catalogue.open=true;
+     if(group){
+       const detail=this.document.getElementById(this.materialGroupFragment(group.id)) as HTMLDetailsElement|null;
+       if(detail)detail.open=true;
+     }
+     if(!initial)return;
+   }
+   if(hash==='#historical-replay'&&!initial)return;
+   const id=hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');
+   const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
+   this.select(route.id,false);
+ }
  select(id: string, changeHash = true) {
    if (!this.routes.some(r => r.id === id)) return;
    this.learning.choose(id);

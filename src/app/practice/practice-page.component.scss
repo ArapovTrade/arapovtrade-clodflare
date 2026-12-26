@@ -36,3 +36,33 @@
 .practice-stage .practice-pagination{border-top:1px solid var(--pp-border);padding-top:16px;margin-top:18px}
 @media(scripting:none){.practice-stage .practice-exercise{background:var(--pp-card);border:1px solid var(--pp-border);padding:16px;margin:0 0 12px}}
 @media(max-width:650px){.practice-stage{padding:12px}.practice-stage .practice-exercise{margin-bottom:14px}.practice-stage .practice-pagination{padding-top:12px;margin-top:14px;gap:6px}}
+
+
+// The material catalogue is a navigation index, not another progress system.
+// Keep the existing workshop and its route controls below it unchanged.
+.practice-catalog-intro{margin:0 0 20px;color:var(--pp-text);font:400 clamp(17px,1.25vw,20px)/1.5 Lato,Arial,sans-serif}
+.practice-material-catalog,.practice-material-group{min-width:0;border:1px solid var(--pp-border);border-radius:13px;background:var(--pp-card);padding:0;box-shadow:0 3px 0 color-mix(in srgb,var(--pp-border) 48%,transparent)}
+.practice-material-catalog{margin:20px 0 30px;scroll-margin-top:84px}
+.practice-material-group{margin:0;border-radius:12px;scroll-margin-top:84px}
+.practice-catalog-heading,.practice-catalog-group-heading{list-style:none;display:flex;align-items:center;gap:12px;padding:15px;min-height:72px;border-radius:12px;background:linear-gradient(130deg,var(--pp-card),var(--pp-selected));cursor:pointer;margin:0;min-width:0}
+.practice-catalog-heading::-webkit-details-marker,.practice-catalog-group-heading::-webkit-details-marker{display:none}
+.practice-catalog-heading img,.practice-catalog-group-heading img{flex:0 0 48px;width:48px;height:40px;object-fit:contain;max-width:48px;box-shadow:none;margin:0;padding:0}
+.practice-catalog-label{flex:1;min-width:0;display:block}
+.practice-catalog-label strong{display:block;font:700 20px/1.25 Lato,Arial,sans-serif;color:var(--pp-text);font-style:normal;overflow-wrap:anywhere}
+.practice-catalog-label small{display:block;font:400 13px/1.35 Lato,Arial,sans-serif;color:var(--pp-muted);margin-top:4px}
+.practice-catalog-chevron{flex:0 0 10px;width:10px;height:10px;border-right:2px solid var(--pp-link);border-bottom:2px solid var(--pp-link);transform:rotate(45deg);margin:0 3px 4px 2px}
+.practice-material-catalog[open]>.practice-catalog-heading,.practice-material-group[open]>.practice-catalog-group-heading{border-bottom:1px solid var(--pp-border);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.practice-material-catalog[open]>.practice-catalog-heading>.practice-catalog-chevron,.practice-material-group[open]>.practice-catalog-group-heading>.practice-catalog-chevron{transform:rotate(225deg);margin:5px 3px 0 2px}
+.practice-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:16px}
+.practice-catalog-group-heading{padding:12px 14px;min-height:74px;gap:11px}
+.practice-catalog-group-heading .practice-catalog-label strong{font-size:17px}
+.practice-catalog-links{list-style:none;margin:0;padding:0 14px 5px}
+.practice-catalog-links li{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--pp-line)}
+.practice-catalog-links li:last-child{border:0}
+.practice-catalog-links a{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:44px;padding:12px 1px;text-decoration:none;font:600 15px/1.35 Lato,Arial,sans-serif;overflow-wrap:anywhere}
+.practice-catalog-links a:hover{text-decoration:underline}
+.practice-catalog-links a svg{flex:0 0 18px}
+.practice-catalog-links a small{display:block;font:400 12px/1.35 Lato,Arial,sans-serif;color:var(--pp-muted);margin-top:3px}
+@media(min-width:1000px){.practice-material-group[open]{grid-column:1/-1}.practice-material-group[open]>.practice-catalog-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
+@media(max-width:999px){.practice-catalog-grid{grid-template-columns:1fr;gap:10px;padding:12px}.practice-catalog-group-heading{padding:10px 13px;min-height:65px}}
+@media(max-width:650px){.practice-catalog-heading{padding:12px;gap:10px}.practice-catalog-label strong{font-size:18px}.practice-catalog-grid{padding:9px}.practice-catalog-group-heading img{width:42px;flex-basis:42px}.practice-catalog-group-heading .practice-catalog-label strong{font-size:16px}}

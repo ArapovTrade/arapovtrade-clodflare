@@ -3,6 +3,30 @@
 <article class="practice-page" [attr.lang]="lang" [class.practice-ready]="ready()">
   <nav class="practice-crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a><span aria-hidden="true"> / </span><a [href]="returnHref(selectedRoute())">{{t.routes}}</a><span aria-hidden="true"> / </span><span>{{t.title}}</span></nav>
   <p class="practice-intro">{{t.intro}}</p>
+  <p class="practice-catalog-intro">{{catalog.intro}}</p>
+  <details class="practice-material-catalog" id="practice-material-catalog">
+    <summary class="practice-catalog-heading">
+      <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+      <span class="practice-catalog-label"><strong>{{catalog.title}}</strong><small>{{catalog.subtitle}}</small></span>
+      <span class="practice-catalog-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="practice-catalog-grid">
+      @for(group of materialGroups; track group.id){
+        <details class="practice-material-group" name="practice-material-group" [id]="materialGroupFragment(group.id)" [attr.data-catalog-group]="group.id">
+          <summary class="practice-catalog-group-heading">
+            <img [src]="'/assets/img/content/course-module-'+group.icon+'.svg'" width="48" height="40" alt="" loading="lazy" decoding="async">
+            <span class="practice-catalog-label"><strong>{{group.title[lang]}}</strong><small>{{materialCount(group)}}</small></span>
+            <span class="practice-catalog-chevron" aria-hidden="true"></span>
+          </summary>
+          <ul class="practice-catalog-links">
+            @for(link of group.links; track link.slug+'#'+link.fragment){
+              <li><a [href]="materialHref(link)" (click)="rememberMaterialGroup(group,$event)"><span>{{link.title[lang]}}@if(link.context){<small>{{link.context[lang]}}</small>}</span><svg viewBox="0 0 18 18" width="18" height="18" fill="none" aria-hidden="true"><path d="M3 9h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            }
+          </ul>
+        </details>
+      }
+    </div>
+  </details>
   <section class="practice-selector-panel" [attr.aria-label]="t.route">
   <section class="practice-progress" [class.practice-pending]="!ready()" [attr.aria-hidden]="!ready()?'true':null" [attr.aria-label]="t.progress"><strong>{{t.progress}}</strong><div class="practice-progress-row"><span>{{t.solved}}</span><b>{{solved()}} / {{totalPractice}}</b></div><div class="practice-bar" role="progressbar" [attr.aria-label]="t.solved" aria-valuemin="0" [attr.aria-valuemax]="totalPractice" [attr.aria-valuenow]="solved()"><span [style.width.%]="solved()*100/totalPractice"></span></div><div class="practice-progress-row"><span>{{t.self}}</span><b>{{known()}} / {{totalSelf}}</b></div><div class="practice-bar" role="progressbar" [attr.aria-label]="t.self" aria-valuemin="0" [attr.aria-valuemax]="totalSelf" [attr.aria-valuenow]="known()"><span [style.width.%]="known()*100/totalSelf"></span></div><small>{{persistent()?t.save:t.unavailable}}</small></section>
   <h2 class="practice-section-title">{{t.route}}</h2>
