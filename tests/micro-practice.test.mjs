@@ -52,7 +52,7 @@ test('three new practices occur once, in the approved chapters after theory and 
    const p=nodes.find(n=>n.name==='app-course-micro-practice');assert.equal(attr(p,'mode'),mode);assert.equal(attr(p,'lang'),lang);assert.equal(attr(p,'id'),'micro-practice-'+mode);
    const last=nodes.indexOf(p);
    assert.ok(nodes.filter(n=>classes(n,'course-practice')||classes(n,'course-selfcheck')).every(n=>nodes.indexOf(n)>last));
-   assert.ok(nodes.slice(last+1).every(n=>classes(n,'course-practice')||classes(n,'course-selfcheck')||classes(n,'course-return-nav')));
+   assert.ok(nodes.slice(last+1).every(n=>n.name==='app-course-market-practice'||classes(n,'course-practice')||classes(n,'course-selfcheck')||classes(n,'course-return-nav')));
   }
  }
 });

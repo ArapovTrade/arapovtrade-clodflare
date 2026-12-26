@@ -1,3 +1,4 @@
+import { MarketPracticeComponent } from '../../../../course-market-practice/market-practice.component';
 import { MicroPracticeComponent } from '../../../../course-micro-practice/micro-practice.component';
 import { ChartReadingTrainerComponent } from '../../../../chart-reading-trainer/chart-reading-trainer.component';
 import { NgModule } from '@angular/core';
@@ -12,6 +13,6 @@ const routes: Routes = [{ path: '', component: HomeRuFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeRuFourtyFiveComponent],
-  imports: [MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveRuArtickleModule {}

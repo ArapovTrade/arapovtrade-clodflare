@@ -1,0 +1,43 @@
+.market-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.market-quote{display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:10px;text-align:center;background:var(--panel);border:1px solid var(--border);border-radius:9px;min-width:0;min-height:90px;box-sizing:border-box}
+.market-quote span{font:400 13px/1.3 Lato,Arial,sans-serif;color:var(--muted)}
+.market-quote b{font:700 24px/1.2 Lato,Arial,sans-serif;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background:none!important;font-variant-numeric:tabular-nums}
+.market-quote small{font:700 12px/1.2 Lato,Arial,sans-serif;color:var(--muted);min-height:15px}
+.market-quote.bid{border-left:3px solid #c95c4c}.market-quote.ask{border-left:3px solid #24986f}
+.market-quote.quote-active{background:var(--paper);outline:2px solid var(--accent);outline-offset:-2px}
+.market-quote.quote-active small{color:var(--accent)}
+.market-spread-figure{max-width:none}
+.market-spread-svg,.market-size-chart{display:block;width:100%;height:auto;max-height:158px;background:var(--canvas);margin:0!important}
+.market-spread-svg{max-height:145px}
+.market-ruler{stroke:#a1becd;stroke-width:2.5;stroke-linecap:round}.market-tick{stroke:#93acbd;stroke-width:1}
+.market-distance{stroke:#087cb6;stroke-width:5;stroke-linecap:round;opacity:.7}
+.market-bid-dot{fill:#bd4f44;stroke:white;stroke-width:1}.market-ask-dot{fill:#16865e;stroke:white;stroke-width:1}
+.market-axis{fill:#49677b;font:400 10px Lato,Arial,sans-serif}.market-quote-text{font:700 11px Lato,Arial,sans-serif;text-anchor:middle}
+.market-bid-text{fill:#b7453c}.market-ask-text{fill:#16865e}
+.market-trade-buttons button.market-buy{background:#16936a;color:white;border-color:#16936a}.market-trade-buttons button.market-sell{background:#bc5146;color:white;border-color:#bc5146}
+.market-outcome{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.market-outcome strong{font:700 22px Lato,Arial,sans-serif!important}
+.market-effort-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.market-effort-figure{margin:0!important;min-width:0}
+.market-effort-chart{display:block;width:100%;height:auto;margin:0!important;background:var(--canvas)}
+.market-effort-highlight{fill:#007cb514;stroke:#087cb6;stroke-dasharray:4 3;stroke-width:1}
+.market-volume-bar{fill:#a9c7d7}.market-volume-high{fill:#087cb6}
+.market-effort-result{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 9px;background:var(--panel);border-top:1px solid var(--border);color:var(--muted);font:400 12px/1.3 Lato,Arial,sans-serif}
+.market-effort-result b{font-size:18px;color:var(--ink);white-space:nowrap;flex:none}
+.market-answer button.answer-good{background:#e7f5ed;color:#17684d;border-color:#68ad8d;opacity:1}
+.market-answer button.answer-bad{background:#fceee8;color:#a23d30;border-color:#c57364;opacity:1}
+.market-dark .market-answer button.answer-good,.micro-dark .market-answer button.answer-good{background:#1c4c3a;color:#b4e9c9;border-color:#68ad8d}
+.micro-dark .market-answer button.answer-bad{background:#65382f;color:#ffd1c5;border-color:#bb7160}
+.market-distance-buttons{grid-template-columns:repeat(5,minmax(0,1fr))}
+.market-fixed{grid-template-columns:repeat(3,minmax(0,1fr))!important}.market-fixed b{font-size:17px!important}
+.market-size-results{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.market-size-range{stroke:#b95144;stroke-width:6;stroke-linecap:round;opacity:.83}
+.market-stop-label{fill:#b34b40;font-weight:700}
+.market-skip{border-color:#cb9d89!important}.market-skip b{color:#b84d40!important;-webkit-text-fill-color:#b84d40!important}
+.micro-dark .market-skip b{color:#ffad9c!important;-webkit-text-fill-color:#ffad9c!important}
+@media(max-width:600px){
+ .market-quote{min-height:80px;padding:8px 5px;gap:4px}.market-quote b{font-size:21px!important}.market-quote span{font-size:12px}.market-quote small{font-size:11px}
+ .market-effort-grid{grid-template-columns:minmax(0,1fr);gap:9px}.market-effort-chart{max-height:230px}
+ .market-distance-buttons{gap:5px}.market-fixed,.market-size-results{grid-template-columns:repeat(2,minmax(0,1fr))!important}.market-fixed>div:last-child,.market-size-results>div:last-child{grid-column:1/-1}
+ .market-fixed b{font-size:16px!important}
+ .market-spread-svg,.market-size-chart{max-height:130px}
+}

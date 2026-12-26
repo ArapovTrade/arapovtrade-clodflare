@@ -1,0 +1,96 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading">
+   <img [src]="mode==='spread'?'/assets/img/content/course-module-arrows.svg':mode==='effort'?'/assets/img/content/course-module-volume.svg':'/assets/img/content/course-module-shield.svg'" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.practice}}: {{t.titles[mode]}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="micro-body">
+   @if(mode==='spread'){
+    <p>{{t.spreadIntro}}</p>
+    <div class="micro-tabs" role="group" [attr.aria-label]="t.spread">
+     @for(v of spreadValues;track v){<button type="button" [disabled]="side()!==null" [attr.aria-pressed]="pip()===v" (click)="setPip(v)">{{v}} {{pipLabel(v)}}</button>}
+    </div>
+    <div class="micro-strip"><b>EUR/USD</b><span>{{t.spreadUnits}}</span></div>
+    <div class="market-quotes">
+     <div class="market-quote bid" [class.quote-active]="sellActive"><span>{{t.sellPrice}}</span><b>{{formatQuote(quote().bid)}}</b><small>{{sellActive?(closed()?t.exit:t.entry):' '}}</small></div>
+     <div class="market-quote ask" [class.quote-active]="buyActive"><span>{{t.buyPrice}}</span><b>{{formatQuote(quote().ask)}}</b><small>{{buyActive?(closed()?t.exit:t.entry):' '}}</small></div>
+    </div>
+    <figure class="micro-figure market-spread-figure">
+     <figcaption><b>{{t.spread}}: {{pip()}} {{pipLabel(pip())}}</b><span>EUR/USD</span></figcaption>
+     <svg class="market-spread-svg" viewBox="0 0 320 84" role="img" [attr.aria-label]="t.spread+': '+pip()+' '+pipLabel(pip())">
+      <line class="market-ruler" x1="30" x2="290" y1="43" y2="43"/>
+      @for(n of [10846,10847,10848,10849,10850];track n){<line class="market-tick" [attr.x1]="quoteX(n)" [attr.x2]="quoteX(n)" y1="38" y2="48"/>}
+      <line class="market-distance" [attr.x1]="quoteX(quote().bid)" [attr.x2]="quoteX(quote().ask)" y1="43" y2="43"/>
+      <circle class="market-bid-dot" [attr.cx]="quoteX(quote().bid)" cy="43" r="5"/><circle class="market-ask-dot" [attr.cx]="quoteX(quote().ask)" cy="43" r="5"/>
+      <text class="market-quote-text market-bid-text" [attr.x]="quoteX(quote().bid)" y="27">Bid</text><text class="market-quote-text market-ask-text" [attr.x]="quoteX(quote().ask)" y="27">Ask</text>
+      <text class="market-axis" x="30" y="68" text-anchor="start">{{formatQuote(10846)}}</text><text class="market-axis" x="290" y="68" text-anchor="end">{{formatQuote(10850)}}</text>
+     </svg>
+    </figure>
+    @if(side()===null){
+     <div class="micro-tabs micro-two market-trade-buttons"><button type="button" class="market-buy" (click)="open('long')">{{t.buy}}</button><button type="button" class="market-sell" (click)="open('short')">{{t.sell}}</button></div>
+    } @else {
+     <div class="micro-stats micro-two" aria-live="polite"><div><span>{{t.entry}}</span><b>{{formatQuote(quote().entry)}}</b></div><div><span>{{t.exit}}</span><b>{{closed()?formatQuote(quote().exit):'—'}}</b></div></div>
+     @if(!closed()){<div class="micro-actions"><button type="button" class="micro-primary" (click)="close()">{{t.spreadClose}}</button><button type="button" class="micro-reset" (click)="resetSpread()">{{t.reset}}</button></div>}
+     @else {<div class="micro-feedback market-outcome" aria-live="polite"><b>{{t.closed}}</b><div>{{t.result}}: <strong class="loss">{{money(quote().result)}}</strong></div></div><div class="micro-actions"><button type="button" class="micro-reset" (click)="resetSpread()">{{t.reset}}</button></div>}
+    }
+    @if(closed()){<p class="micro-explain">{{t.spreadRule}}</p>}
+    <p class="micro-sub">{{t.spreadFixed}}</p>
+   } @else if(mode==='effort'){
+    <p>{{t.effortIntro}}</p>
+    <div class="market-effort-grid">
+     @for(s of efforts;track $index;let i=$index){
+      <figure class="micro-figure market-effort-figure">
+       <figcaption><b>{{t.situation}} {{label(i)}}</b><span>{{t.volume}}: 1 000</span></figcaption>
+       <svg class="market-effort-chart" viewBox="0 0 320 244" role="img" [attr.aria-label]="t.situation+' '+label(i)+': '+t.price+' / '+t.volume">
+        <rect class="market-effort-highlight" [attr.x]="effortX(3)-19" y="11" width="38" height="211" rx="3"/>
+        @for(v of [95,100,105,110,115];track v){<line class="micro-grid" x1="12" x2="280" [attr.y1]="effortY(v)" [attr.y2]="effortY(v)"/><text class="market-axis" x="285" [attr.y]="effortY(v)+4">{{v}}</text>}
+        @if(answer()===null){<rect class="micro-future" [attr.x]="effortX(4)-19" y="11" width="115" height="211"/>}
+        @for(bar of bars(i);track $index;let j=$index){
+         <g [class.micro-up]="bar.candle[3]>=bar.candle[0]" [class.micro-down]="bar.candle[3]<bar.candle[0]">
+          <line class="micro-wick" [attr.x1]="effortX(j)" [attr.x2]="effortX(j)" [attr.y1]="effortY(bar.candle[1])" [attr.y2]="effortY(bar.candle[2])"/>
+          <rect class="micro-candle" [attr.x]="effortX(j)-10" [attr.y]="bodyY(bar.candle)" width="20" [attr.height]="bodyH(bar.candle)" rx="1"/>
+         </g>
+         <rect class="market-volume-bar" [class.market-volume-high]="j===3" [attr.x]="effortX(j)-10" [attr.y]="volumeY(bar.volume)" width="20" [attr.height]="220-volumeY(bar.volume)" rx="1"/>
+        }
+        <line class="micro-grid" x1="12" x2="280" y1="149" y2="149"/><line class="micro-grid" x1="12" x2="280" y1="220" y2="220"/>
+        <text class="market-axis" x="12" y="162">{{t.volume}}</text><text class="market-axis" x="285" y="170">1000</text><text class="market-axis" x="285" y="223">0</text>
+       </svg>
+       @if(answer()!==null){<div class="market-effort-result"><span>{{t.move}}</span><b>{{i===0?'+1':'+8'}}</b></div>}
+      </figure>
+     }
+    </div>
+    <div class="micro-tabs micro-two market-answer" role="group" [attr.aria-label]="t.choose">
+     @for(s of efforts;track $index;let i=$index){<button type="button" [disabled]="answer()!==null" [attr.aria-pressed]="answer()===i" [class.answer-good]="answer()!==null&&i===1" [class.answer-bad]="answer()===0&&i===0" (click)="choose(i)">{{t.situation}} {{label(i)}}</button>}
+    </div>
+    @if(answer()!==null){<div class="micro-feedback" aria-live="polite"><b>{{answer()===1?t.correct:t.answer}}</b><p>{{t.effortRule}}</p><p>{{t.effortAfter}}</p></div><div class="micro-actions"><button type="button" class="micro-reset" (click)="resetEffort()">{{t.reset}}</button></div>}
+   } @else {
+    <p>{{t.sizeIntro}}</p>
+    <div class="micro-stats micro-three market-fixed">
+     <div><span>{{t.capital}}</span><b>{{money(capital)}}</b></div><div><span>{{t.riskLimit}}</span><b>{{money(limit)}}</b></div><div><span>{{t.cost}}</span><b>{{money(pointCost)}}</b></div>
+    </div>
+    <div class="micro-strip"><b>{{t.distance}}: {{distance()}} {{t.points}}</b></div>
+    <div class="micro-tabs market-distance-buttons" role="group" [attr.aria-label]="t.distance">
+     @for(d of distanceValues;track d){<button type="button" [attr.aria-pressed]="distance()===d" (click)="setDistance(d)">{{d}}</button>}
+    </div>
+    <figure class="micro-figure">
+     <figcaption><b>{{t.entryLevel}} → {{t.stop}}</b><span>{{distance()}} {{t.points}}</span></figcaption>
+     <svg class="market-size-chart" viewBox="0 0 320 96" role="img" [attr.aria-label]="t.distance+': '+distance()+' '+t.points">
+      <line class="market-ruler" x1="25" x2="295" y1="47" y2="47"/>
+      @for(n of [0,50,100,150];track n){<line class="market-tick" [attr.x1]="sizeX(n)" [attr.x2]="sizeX(n)" y1="41" y2="53"/><text class="market-axis" [attr.x]="sizeX(n)" y="72" text-anchor="middle">{{n}}</text>}
+      <line class="market-size-range" x1="25" [attr.x2]="sizeX(distance())" y1="47" y2="47"/>
+      <circle class="micro-area" cx="25" cy="47" r="5"/><circle class="market-bid-dot" [attr.cx]="sizeX(distance())" cy="47" r="5"/>
+      <text class="market-axis market-stop-label" [attr.x]="sizeX(distance())" y="27" [attr.text-anchor]="distance()<15?'start':distance()>135?'end':'middle'">{{distance()}}</text>
+     </svg>
+    </figure>
+    <div class="micro-stats micro-three market-size-results" aria-live="polite">
+     <div><span>{{t.riskOne}}</span><b>{{money(size().perContract)}}</b></div>
+     <div><span>{{t.contracts}}</span><b>{{size().contracts}}</b></div>
+     <div><span>{{t.plannedRisk}}</span><b>{{money(size().plannedRisk)}}</b></div>
+    </div>
+    @if(size().contracts===0){<div class="micro-feedback market-skip" aria-live="polite"><b>{{t.skip}}</b><p>{{t.skipWhy}}</p></div>}
+    <p class="micro-explain">{{t.sizeRule}}</p><p class="micro-sub">{{t.sizeNote}}</p>
+   }
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>

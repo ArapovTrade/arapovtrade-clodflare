@@ -89,7 +89,7 @@ test('course practice precedes all related archive links within the chapter',()=
    const body=part.children.find(n=>cls(n,'course-chapter-body'));
    if(!body)continue;
    const children=body.children.filter(n=>n.name);
-   const practice=children.filter(n=>['app-course-chart-exercise','app-chart-reading-trainer'].includes(n.name)||cls(n,'course-practice-cta'));
+   const practice=children.filter(n=>['app-course-chart-exercise','app-chart-reading-trainer','app-course-micro-practice','app-course-market-practice'].includes(n.name)||cls(n,'course-practice-cta'));
    const links=children.filter(n=>cls(n,'course-practice'));
    if(practice.length&&links.length){
     checked++;
@@ -97,6 +97,6 @@ test('course practice precedes all related archive links within the chapter',()=
     assert.ok(children.slice(children.indexOf(practice[0]),children.indexOf(links[0])).every(n=>practice.includes(n)));
    }
   }
-  assert.equal(checked,7,lang);
+  assert.equal(checked,9,lang);
  }
 });
