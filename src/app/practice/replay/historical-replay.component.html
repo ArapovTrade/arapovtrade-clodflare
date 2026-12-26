@@ -64,9 +64,9 @@
             <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y1" [attr.y2]="a.y1"/>
             @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
-          @for(f of graph().highlights;track f.i){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
+          @for(f of graph().highlights;track f.i){@if(!f.point){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}}
           @if(showTradeEntry()){<line class="replay-quick-entry-line" [class.replay-sell-entry]="tradeSide()==='short'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="quickEntryY()" [attr.y2]="quickEntryY()"/>}
-          @for(c of graph().candles;track c.r[0]){<line [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
+          @for(c of graph().candles;track c.r[0]){<line class="replay-candle-wick" [attr.data-candle-date]="c.r[0]" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
           @if(tradeEntryPoint();as point){<circle class="replay-trade-entry-marker" [class.replay-sell-entry]="tradeSide()==='short'" [attr.cx]="point.x" [attr.cy]="point.y" r="5" [attr.data-entry-date]="point.date"><title>{{tradeSide()==='long'?tr.quickBuy:tr.quickSell}} · {{price(tradeEntry())}} {{quoteDisplay}}</title></circle>}
           <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
@@ -82,9 +82,10 @@
             <text class="replay-author-label" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x]="graph().left+4+a.labelWidth/2" [attr.y]="a.labelY+3.5" text-anchor="middle">{{a.displayLabel}}<title>{{a.label}}</title></text>
           }
           @for(f of graph().highlights;track f.i){
-            <rect class="replay-focus-outline" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>
+            @if(!f.point){<rect class="replay-focus-outline" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}
             <title>{{f.label}}</title>
-            <line class="replay-focus-leader" [attr.x1]="f.lx+f.labelW/2" [attr.y1]="f.ly+9" [attr.x2]="f.x+f.width/2" [attr.y2]="f.ly>f.y?f.y+f.height:f.y"/>
+            <line class="replay-focus-leader" [attr.data-focus-marker]="f.marker" [class.replay-point-leader]="!!f.point" [attr.x1]="f.lx+f.labelW/2" [attr.y1]="f.ly+9" [attr.x2]="f.point?f.point.x:f.x+f.width/2" [attr.y2]="f.point?f.point.y:f.ly>f.y?f.y+f.height:f.y"/>
+            @if(f.point;as point){<circle class="replay-focus-point" [attr.cx]="point.x" [attr.cy]="point.y" r="3.5" [attr.data-focus-date]="point.date" [attr.data-focus-price]="point.price" [attr.data-focus-anchor]="point.anchor" [attr.data-focus-marker]="f.marker"><title>{{f.label}} · {{date(point.date)}}</title></circle>}
             <rect class="replay-focus-tag" [attr.x]="f.lx" [attr.y]="f.ly" [attr.width]="f.labelW" height="18" rx="4"/><text class="replay-focus-text" [attr.x]="f.lx+f.labelW/2" [attr.y]="f.ly+12.5" text-anchor="middle">{{f.displayLabel}}</text>
           }
         </svg>

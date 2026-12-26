@@ -174,3 +174,16 @@ test('breakout annotations describe the observed direction, not possible future 
  assert.doesNotMatch(byId('oJNmaWHu').title.ru,/накоплен/);
  assert.equal(replayFocus['aftbwOom'].label.ru,'Объём на падении');
 });
+
+
+test('point annotations identify the exact visible wick or crossed level',()=>{
+ const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');let count=0;
+ for(const c of historicalReplay.cases){const root=replayFocus[c.id];for(const f of [root,...(root.extra??[])]){if(f.point===undefined)continue;count++;assert.equal(f.from,f.to,c.id);const r=c.candles[f.from];assert.ok(r&&f.from<=c.cutoffIndex);if(typeof f.point==='number')assert.ok(r[3]<=f.point&&f.point<=r[2],c.id+' '+f.point);else assert.ok(['low','high'].includes(f.point));}}
+ assert.ok(count>=20,count);
+ const byId=id=>historicalReplay.cases.find(c=>c.id===id);
+ for(const [id,points] of [['dI0hzk2D',[['2026-02-06','low'],['2026-02-12','low']]],['xHOC4JNX',[['2026-05-06','high'],['2026-05-10','high'],['2026-05-08','low']]],['QlcuM4CB',[['2026-07-01','low'],['2026-08-03','low']]],['7jiJyd58',[['2026-10-05','high'],['2026-10-12','high']]],['VpwOWyXA',[['2026-10-05','high'],['2026-10-21','high']]]]){
+  const c=byId(id),f=replayFocus[id];assert.deepEqual([f,...(f.extra??[])].map(a=>[c.candles[a.from][0],a.point]),points);
+  for(const a of [f,...(f.extra??[])]){const ix=a.from,k=a.point==='low'?3:2,r=c.candles[ix];if(a.point==='low')assert.ok(r[k]<=c.candles[ix-1][k]&&r[k]<=c.candles[ix+1][k],id);else assert.ok(r[k]>=c.candles[ix-1][k]&&r[k]>=c.candles[ix+1][k],id);}
+ }
+ const higher=byId('dI0hzk2D');assert.ok(higher.candles.slice(higher.cutoffIndex+1).some(r=>r[4]<65301.468461538));assert.match(higher.feedback.ru,/65 300/);
+});

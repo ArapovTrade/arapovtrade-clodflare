@@ -309,3 +309,11 @@ test('replay controls reserve the same toolbar height and legend slots throughou
  assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:true},{marker:'4',label:'Второй',visible:true}]);
  visible=[{i:1}];assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:false},{marker:'4',label:'Второй',visible:true}]);
 });
+
+
+test('rapid taps on replay controls do not request double-tap magnification',()=>{
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
+ assert.match(css,/\.replay-section button,\.replay-section select,\.replay-data-source a\{touch-action:manipulation\}/);
+ const index=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
+ assert.doesNotMatch(index,/user-scalable\s*=\s*no|maximum-scale\s*=\s*1/);
+});

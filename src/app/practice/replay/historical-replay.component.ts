@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, DOCUMENT, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayLanguage, ReplayControl } from './historical-replay.data';
-import { replayFocus } from './replay-focus.data';
+import { replayFocus, type ReplayFocus } from './replay-focus.data';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
 import { evaluateTrade, valueTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
@@ -306,39 +306,59 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const firstIndex=this.selected().candles.findIndex(r=>r[0]===rows[0][0]);
    const items=candles.filter((_,index)=>firstIndex+index>=f.from&&firstIndex+index<=f.to);
    if(!items.length)return null;
-   const x1=Math.max(left,items[0].x-spacing*.52),x2=Math.min(left+plotW,items.at(-1)!.x+spacing*.52);
+   const value=this.focusPointValue(f);
+   const point=value===null?null:{x:items[0].x,y:y(value),price:value,date:items[0].r[0],anchor:f.point};
+   const x1=point?Math.max(left,point.x-4):Math.max(left,items[0].x-spacing*.52),x2=point?Math.min(left+plotW,point.x+4):Math.min(left+plotW,items.at(-1)!.x+spacing*.52);
    const volume=f.kind==='volume';
-   const y1=volume?volumeBase-Math.max(...items.map(c=>c.volumeHeight))-3:Math.max(top,Math.min(...items.map(c=>c.wickTop))-5);
-   const y2=volume?volumeBase:Math.min(top+plotH,Math.max(...items.map(c=>c.wickBottom))+5);
-   const label=f.label[this.lang],marker=String(authorLevels.length+i+1),displayLabel=compact?marker:label;
+   const y1=point?point.y-4:volume?volumeBase-Math.max(...items.map(c=>c.volumeHeight))-3:Math.max(top,Math.min(...items.map(c=>c.wickTop))-5);
+   const y2=point?point.y+4:volume?volumeBase:Math.min(top+plotH,Math.max(...items.map(c=>c.wickBottom))+5);
+   const label=this.focusLabel(f),marker=String(authorLevels.length+i+1),displayLabel=compact?marker:label;
    const labelW=compact?20:Math.min(plotW,Math.max(45,label.length*6.5+16));
    const lx=Math.max(left,Math.min(x1+(x2-x1-labelW)/2,left+plotW-labelW));
-   return {i,kind:f.kind,x:x1,y:y1,width:Math.max(4,x2-x1),height:Math.max(7,y2-y1),label,marker,displayLabel,labelW,lx,ly:Math.max(top-19,y1-20),primary:i===0,volume};
+   // A low is labeled next to/below the actual wick; a high next to/above it.
+   const preferredY=point?f.point==='low'?Math.min(top+plotH-20,point.y+7):Math.max(2,point.y-26):Math.max(top-19,y1-20);
+   return {i,kind:f.kind,x:x1,y:y1,width:Math.max(4,x2-x1),height:Math.max(7,y2-y1),label,marker,displayLabel,labelW,lx,ly:preferredY,primary:i===0,volume,point};
   }).filter(x=>x!==null);
   // Keep annotation tags off the highlighted candles and away from adjacent tags.
   for(let i=0;i<highlights.length;i++){
    const f=highlights[i],prior=highlights.slice(0,i),tagH=18;
-   const inside=(x:number,y:number)=>x>=left&&x+f.labelW<=left+plotW&&y>=2&&y+tagH<=volumeBase;
+   const maxLabelY=f.point?top+plotH:volumeBase;
+   const inside=(x:number,y:number)=>x>=left&&x+f.labelW<=left+plotW&&y>=2&&y+tagH<=maxLabelY;
    const hits=(x:number,y:number)=>prior.some(a=>x<a.lx+a.labelW+3&&x+f.labelW+3>a.lx&&y<a.ly+21&&y+21>a.ly)
     ||authorLevels.some(a=>x<left+5+a.labelWidth+3&&x+f.labelW>left+2&&y<a.labelY+11&&y+tagH>a.labelY-11);
    const overlapsFocus=(x:number,y:number)=>highlights.some(a=>x<a.x+a.width&&x+f.labelW>a.x&&y<a.y+a.height&&y+tagH>a.y);
    const overlapsBar=(x:number,y:number)=>candles.some(c=>c.x+bodyW/2>=x&&c.x-bodyW/2<=x+f.labelW&&y<c.bodyTop+c.bodyHeight&&y+tagH>c.bodyTop);
    const xs=[f.lx,f.x-f.labelW-5,f.x+f.width+5,left+plotW-f.labelW,left];
-   const ys=[f.ly,f.y+f.height+3,f.ly-20,f.ly+20,f.ly-40,f.ly+40,top-19,top+3];
-   const positions=xs.flatMap(x=>ys.map(y=>({x:Math.max(left,Math.min(x,left+plotW-f.labelW)),y:Math.max(2,Math.min(y,volumeBase-tagH))})))
+   const ys=f.point?[f.ly,f.point.y-9,f.point.y+7,f.point.y-26,...Array.from({length:12},(_,j)=>[f.ly-(j+1)*8,f.ly+(j+1)*8]).flat(),top-19,top+3]:[f.ly,f.y+f.height+3,f.ly-20,f.ly+20,f.ly-40,f.ly+40,top-19,top+3];
+   const positions=xs.flatMap(x=>ys.map(y=>({x:Math.max(left,Math.min(x,left+plotW-f.labelW)),y:Math.max(2,Math.min(y,maxLabelY-tagH))})))
     .filter(p=>inside(p.x,p.y)&&!hits(p.x,p.y));
    const score=(p:{x:number;y:number})=>
-    (overlapsFocus(p.x,p.y)?1000:0)+(overlapsBar(p.x,p.y)?350:0)+Math.abs(p.x-f.lx)+Math.abs(p.y-f.ly)*1.3;
+    (overlapsFocus(p.x,p.y)?1000:0)+(overlapsBar(p.x,p.y)?350:0)+Math.abs(p.x-f.lx)+Math.abs(p.y-f.ly)*1.7;
    const winner=positions.sort((a,b)=>score(a)-score(b))[0];
    if(winner){f.lx=winner.x;f.ly=winner.y;}
   }
   return {w,h,compact,left,right,top,bottom,plotW,plotH,rightGap,volumeBase,volumeH,lo,hi,span,spacing,bodyW,candles,ticks:ticks.map(t=>({...t,showLabel:!levels.some(l=>Math.abs(l.labelY-t.y)<15)})),dates,levels,authorLevels,highlights};
  });
  // Keep every source annotation's legend slot stable as the 30-candle window
- // advances. A dimmed label means its marked candles are outside the viewport.
+ // advances. Hide the unavailable label without removing its reserved layout slot.
  readonly chartFocusKey=computed(()=>{
-  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:r.label[this.lang],visible:g.highlights.some(h=>h.i===i)})):[];
+  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:r.point===undefined?r.label[this.lang]:this.focusLabel(r),visible:g.highlights.some(h=>h.i===i)})):[];
  });
+
+ /** Explicit point semantics: the annotated candle's own low/high or a real
+  * crossed price inside its range. Never position a low label at its top. */
+ focusPointValue(f:ReplayFocus):number|null{
+  if(f.point===undefined)return null;
+  const row=this.selected().candles[f.from];
+  if(!row)return null;
+  return f.point==='low'?row[3]:f.point==='high'?row[2]:f.point;
+ }
+ focusLabel(f:ReplayFocus):string{
+  const label=f.label[this.lang],value=this.focusPointValue(f);
+  if(value===null)return label;
+  const rounded=this.axisPrice(value);
+  return typeof f.point==='number'&&label.replace(/[\s,]/g,'').includes(String(value))?label:label+': '+rounded;
+ }
  readonly quickEntryY=computed(()=>{const g=this.graph();return g.top+(g.hi-this.tradeEntry())*g.plotH/g.span;});
  readonly showTradeEntry=computed(()=>this.quickTrade()||!!this.tradePlan());
  readonly tradeEntryPoint=computed(()=>{

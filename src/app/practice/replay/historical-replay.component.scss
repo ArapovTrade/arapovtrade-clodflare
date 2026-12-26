@@ -200,8 +200,7 @@
 .replay-chart-block .replay-chart-tools{min-height:46px}
 .replay-chart-block .replay-quick-trade{box-sizing:border-box;min-height:40px}
 .replay-chart-block .replay-locked-entry{min-height:40px}
-.replay-chart-key .replay-key-outside{color:var(--replay-muted)}
-.replay-key-outside .replay-key-badge{border-style:dashed;color:var(--replay-muted);border-color:var(--replay-muted)}
+.replay-chart-key .replay-key-outside{visibility:hidden}
 @media(max-width:650px){
  .replay-step-hint-long{display:none}
  .replay-step-hint-short{display:inline}
@@ -209,3 +208,11 @@
  .replay-chart-block .replay-quick-trade{padding:0 8px 4px;min-height:44px}
  .replay-chart-block .replay-locked-entry{min-height:44px}
 }
+
+/* Point annotations identify the exact price of the wick or crossed level. */
+.replay-focus-point{fill:var(--replay-focus);stroke:var(--replay-chart-bg);stroke-width:1.4;pointer-events:none}
+.replay-point-leader{stroke-width:1.3}
+
+/* Repeated taps on replay controls are actions, not Safari's double-tap zoom.
+   Keep ordinary scrolling and deliberate pinch-to-zoom available. */
+.replay-section button,.replay-section select,.replay-data-source a{touch-action:manipulation}
