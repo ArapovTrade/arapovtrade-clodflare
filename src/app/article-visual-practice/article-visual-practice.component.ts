@@ -49,7 +49,7 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  X(i:number){return 36+(i+.5)*294/this.n;}
  Y(v:number){const b=this.bounds;return 12+(b.hi-v)/(b.hi-b.lo)*134;}
  points(s:PracticeSeries){return s.values.map((v,i)=>this.X(i)+','+this.Y(v)).join(' ');}
- format(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
+ format(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:this.kind==='bitcoin-halving'?3:2}).format(n);}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);}
  choose(i:number){if(i>=0&&i<this.exercise.cases.length)this.index.set(i);}
  select(i:number){if(this.answer===null)this.answers.update(a=>({...a,[this.index()]:i}));}

@@ -24,9 +24,9 @@ export function articleCompletionAnchor(article: HTMLElement): HTMLElement | nul
   return parent && parent !== article && parent.tagName === 'SECTION' ? parent : faq;
 }
 
-/** Explicit article-end practices take precedence over the legacy pre-FAQ marker. */
+/** A marked practice is followed immediately by completion, before the FAQ. */
 export function placeArticleCompletion(article: HTMLElement, marker: HTMLElement): void {
-  const practice = article.querySelector<HTMLElement>(':scope > [data-article-completion-practice]');
+  const practice = article.querySelector<HTMLElement>('[data-article-completion-practice]');
   if (practice) {
     practice.after(marker);
     return;

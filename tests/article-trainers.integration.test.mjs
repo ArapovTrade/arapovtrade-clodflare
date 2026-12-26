@@ -6,7 +6,7 @@ import path from 'node:path';
 const root = path.resolve('src/app');
 const locations = {ru:'ru-module/ru-home/ru-blog',uk:'uk-module/uk-home/ukblog',en:'en-module/en-home/eu-blog'};
 const families = [['thirteen','leverage','topic-04'],['thirty-four','orders','topic-04'],['thirty-nine','deposit','topic-05']];
-test('three article-local trainers follow the matching theory in all three languages', () => {
+test('three article-local trainers follow all theory and precede FAQ in all three languages', () => {
   for (const [lang, category] of Object.entries(locations)) for (const [part, kind, anchor] of families) {
     const folder = path.join(root, category);
     const directory = path.join(folder, fs.readdirSync(folder).find(name => name.startsWith(part+'-') && name.endsWith('-blog')));
@@ -14,9 +14,11 @@ test('three article-local trainers follow the matching theory in all three langu
     const articlePath = path.join(directory,componentFolder,fs.readdirSync(path.join(directory,componentFolder)).find(name=>name.endsWith('.component.html')));
     const html = fs.readFileSync(articlePath,'utf8');
     const anchorId = kind === "orders" ? "order-execution-trainer" : kind + "-trainer";
-    const markup = `<app-article-trainer id="${anchorId}" kind="${kind}" lang="${lang}" />`;
+    const markup = `<app-article-trainer data-article-completion-practice="" id="${anchorId}" kind="${kind}" lang="${lang}" />`;
     assert.equal(html.split(markup).length,2,articlePath);
-    assert.ok(html.indexOf(markup)<html.indexOf(`id="${anchor}"`),articlePath);
+    assert.ok(html.indexOf(markup)>html.indexOf(`id="${anchor}"`),articlePath);
+    const faq = /(?:Часто задаваемые вопросы|Частые вопросы|Часті запитання|Часті питання|Поширені запитання|Поширені питання|Frequently asked questions)/i.exec(html);
+    assert.ok(faq && html.indexOf(markup)<faq.index,articlePath);
     const module = fs.readFileSync(path.join(directory,fs.readdirSync(directory).find(name=>name.endsWith('.module.ts'))),'utf8');
     assert.match(module,/imports:\s*\[ArticleTrainerComponent,/);
   }

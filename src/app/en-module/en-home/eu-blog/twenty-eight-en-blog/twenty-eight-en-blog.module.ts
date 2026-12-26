@@ -1,3 +1,4 @@
+import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeEnBlogTwentyEightComponent } from './home-en-blog-twenty-eight/home-en-blog-twenty-eight.component';
@@ -9,6 +10,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [HomeEnBlogTwentyEightComponent],
- imports: [CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+ imports: [ArticleVisualPracticeComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class TwentyEightEnBlogModule {}

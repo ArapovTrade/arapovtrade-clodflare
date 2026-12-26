@@ -23,15 +23,18 @@ describe('Learning progress', () => {
     }
   });
 
-  it('places article completion immediately after the explicit last practice, even after FAQ and author', () => {
-    const article=document.createElement('article');
-    article.innerHTML='<p>Theory</p><section><h2>Часто задаваемые вопросы</h2><p>FAQ</p></section><p>Author</p><app-article-visual-practice data-article-completion-practice=""></app-article-visual-practice>';
-    const practice=article.lastElementChild;
-    const marker=document.createElement('div');
-    placeArticleCompletion(article,marker);
-    expect(practice?.nextElementSibling).toBe(marker);
-    expect(article.lastElementChild).toBe(marker);
-    expect(article.querySelector('section')?.nextElementSibling?.textContent).toBe('Author');
+  it('places completion immediately after practice and before FAQ and author', () => {
+    for (const nested of [false,true]) {
+      const article=document.createElement('article');
+      const practice='<app-article-visual-practice data-article-completion-practice=""></app-article-visual-practice>';
+      article.innerHTML=nested?'<section><p>Theory</p>'+practice+'<h2>Часто задаваемые вопросы</h2><p>FAQ</p></section><p>Author</p>':'<p>Theory</p>'+practice+'<section><h2>Часто задаваемые вопросы</h2><p>FAQ</p></section><p>Author</p>';
+      const host=article.querySelector('[data-article-completion-practice]');
+      const marker=document.createElement('div');
+      placeArticleCompletion(article,marker);
+      expect(host?.nextElementSibling).toBe(marker);
+      const faq=article.querySelector('h2')!;
+      expect(marker.compareDocumentPosition(faq)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
   });
 
   it('provides a separate course syllabus destination and selected route destination', () => {

@@ -7,7 +7,7 @@
     @for(c of exercise.cases;track $index){<button type="button" [attr.aria-pressed]="index()===$index" (click)="choose($index)">{{t.case}} {{$index+1}}</button>}
    </div>
    <p>{{scenario.description[lang]}}</p>
-   <figure class="micro-figure">
+   @if(!scenario.hideChart){<figure class="micro-figure">
     <figcaption><b>{{scenario.chartTitle[lang]}}</b><span>{{t.illustrative}}</span></figcaption>
     <svg class="visual-plot" viewBox="0 0 360 174" role="img" [attr.aria-label]="scenario.chartTitle[lang]">
      <title>{{scenario.chartTitle[lang]}}</title>
@@ -27,13 +27,14 @@
    <div class="visual-values" [attr.aria-label]="t.values">
     @for(s of scenario.series;track $index){<div><b>{{s.label[lang]}}</b><span>{{formatted(s)}}</span></div>}
    </div>
+   }
    <p class="visual-question"><strong>{{scenario.question[lang]}}</strong></p>
    <div class="visual-choices" role="group" [attr.aria-label]="scenario.question[lang]">
     @for(option of scenario.options;track $index){<button type="button" [attr.aria-pressed]="answer===$index" [class.correct]="answer!==null&&$index===scenario.correct" [class.incorrect]="answer===$index&&answer!==scenario.correct" [disabled]="answer!==null" (click)="select($index)">{{option[lang]}}</button>}
    </div>
    @if(answer!==null){<div class="micro-feedback" aria-live="polite"><b>{{answer===scenario.correct?t.correct:t.explain}}</b><p>{{scenario.explanation[lang]}}</p></div>}
    <div class="micro-actions"><button class="micro-reset" type="button" (click)="reset()">{{t.reset}}</button>@if(index()+1<exercise.cases.length&&answer!==null){<button class="micro-primary" type="button" (click)="choose(index()+1)">{{t.next}}</button>}</div>
-   <p class="micro-note">{{t.note}}</p>
+   <p class="micro-note">{{scenario.hideChart?(lang==='ru'?'Учебная ситуация, не реальная операция.':lang==='uk'?'Навчальна ситуація, не реальна операція.':'Illustrative scenario, not a real transaction.'):t.note}}</p>
   </div>
  </details>
 </div>

@@ -64,6 +64,8 @@
 <p style="margin: 0 0 24px;">How can we tell whether to move a stop closer to our entry? We start with a series of long trades in our journal that followed the same rules. For each trade, we compare MAE with the distance from the entry price to the proposed stop. If MAE equals or exceeds that distance, we check which came first — the stop level or the high we used to calculate MFE. If both occurred on the same candle, we can check the sequence on the tape.</p>
 <p style="margin: 0 0 24px;">In a copy of the journal, we mark every trade that would have triggered the new stop. For each of those trades, we replace the actual exit price with the estimated fill price and recalculate the result using the position size and trading costs. We leave the other trades unchanged.</p>
 <p style="margin: 0 0 24px;">Now let’s compare the results for the entire series before and after the recalculation. Would a tighter stop have paid off? Yes, if we had saved more on losing trades than we lost by exiting winning trades early.</p>
+
+<app-course-micro-practice data-article-completion-practice="" id="article-topic-practice" lang="en" mode="exit" [dark]="isDark"></app-course-micro-practice>
 <section>
 <h2 id="topic-07">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>What is trade management?</span></summary><div class="library-faq-answer"><p>Trade management is the set of rules for an open trade: when to close it, how much to leave open and when to change its planned protective exit. Write the conditions before entry and check whether they have occurred.</p></div></details>
@@ -73,7 +75,6 @@
 <section><p class="article-author-compact" id="topic-08"><em>Author:</em>&nbsp;<a href="https://arapovtrade.com/en">Igor Arapov</a></p>
 </section>
 
-<app-course-micro-practice data-article-completion-practice="" id="article-topic-practice" lang="en" mode="exit" [dark]="isDark"></app-course-micro-practice>
 </article>
 
 
