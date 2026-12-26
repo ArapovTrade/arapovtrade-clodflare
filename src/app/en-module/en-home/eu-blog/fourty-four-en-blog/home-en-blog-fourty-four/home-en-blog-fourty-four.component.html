@@ -7,7 +7,7 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>Stochastic oscillator: calculation, settings and signals</h1></header>
-<article>
+<article class="article-folded">
 <p>The <strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Stochastic Oscillator">stochastic oscillator</dfn></strong> compares the closing price with the highest and lowest prices in a selected number of bars, or chart periods. A high reading places the close toward the upper end of that range; a low reading places it toward the lower end. This describes received price data, not the probability of the next rise or fall.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/stochastic-three-checks-en.webp.webp 672w, /assets/img/reading/896/stochastic-three-checks-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/stochastic-three-checks-en.webp" alt="Separate raw calculation, smoothing and the condition to be tested." class="pictureImg" loading="eager" fetchpriority="high" width="1672" height="941" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
@@ -15,7 +15,7 @@
 <!-- English educational illustration: stochastic-three-checks-en.webp -->
 
 
-<section><h2 id="topic-01" style="margin:36px 0 16px">How to calculate raw %K and what %D means</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">How to calculate raw %K and what %D means</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>The indicator's development is associated with <a class="linkrefinto" href="https://cmtassociation.org/technically_speaking/technically-speaking-may-2011/" target="_blank" rel="noopener noreferrer">George Lane and his colleagues in the 1950s</a>. It compares a close with a recent price range. The usual display has two lines: %K is the main line, and %D averages its values to provide a smoother signal line.</p>
 <p>For the raw, unsmoothed reading, take the current close, the lowest low and the highest high within the selected window. The highest high minus the lowest low gives the range width. Raw %K = (close − lowest low) / (highest high − lowest low) × 100. Include the current bar in the selected window.</p>
 <!-- English educational illustration: stochastic-raw-formula-en.webp -->
@@ -31,8 +31,9 @@
 
 
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/stochastic3.png.webp 672w, /assets/img/reading/1024/stochastic3.png.webp 1024w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/stochastic3.png.webp" /><img src="/assets/img/content/stochastic3.png" width="3200" height="2400" alt="In this weekly British pound futures example, raw %K uses 14 bars and %D averages three consecutive %K readings." class="pictureImg" loading="lazy" /></picture></div>
-</section>
-<section><h2 id="topic-02" style="margin:36px 0 16px">Fast and slow stochastic: settings 14, 3, 3</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">Fast and slow stochastic: settings 14, 3, 3</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In the common <a class="linkrefinto" href="https://ta-lib.org/functions/stochf.html" target="_blank" rel="noopener noreferrer">Fast Stochastic version</a>, %K uses the raw calculation and %D is its three-period <a href="https://arapovtrade.com/en/freestudying/moving-averages#topic-01" target="_blank" rel="noopener">simple moving average</a>, or SMA: the sum of those values divided by three. Slow Stochastic first smooths %K, then calculates %D from the smoothed main line. <a class="linkrefinto" href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/stochastic-oscillator-fast-slow-and-full" target="_blank" rel="noopener noreferrer">Full Stochastic lets you choose the original window and both smoothing lengths separately</a>.</p>
 <p><a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502332-stochastic-stoch/" target="_blank" rel="noopener noreferrer">TradingView's standard STOCH defaults</a> to a 14-bar range, three-period smoothing of %K and a three-period %D. It averages the raw readings for the displayed main line, then averages that main line for the signal. The value 75 in our example is only the raw reading; those defaults require previous readings before you can calculate the displayed smoothed lines.</p>
 <!-- English educational illustration: stochastic-fast-slow-en.webp -->
@@ -48,8 +49,9 @@
 <!-- English educational illustration: stochastic-bar-context-en.webp -->
 
 
-</section>
-<section><h2 id="topic-03" style="margin:36px 0 16px">Overbought, oversold and line crossings</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">Overbought, oversold and line crossings</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502332-stochastic-stoch/" target="_blank" rel="noopener noreferrer">Readings above 80 are commonly called overbought and readings below 20 oversold</a>. Here those labels refer to high and low calculated positions, not the asset's fair value, the number of buyers or the size of anyone's holdings.</p>
 <p>During sustained growth, closes can repeatedly occur near the tops of successive ranges, keeping stochastic high. The opposite can happen during a decline. Selling solely because the reading exceeds 80, or buying solely below 20, may mean trading against a movement that is still continuing.</p>
 <p>Leaving a zone and crossing the other line are different events. %K falling below 80 changes its relationship with a chosen threshold. %K crossing below %D changes its relationship with a smoothed signal. Either can occur without the other happening on the same bar.</p>
@@ -62,8 +64,9 @@
 <p>With a smoothed main line, a reading above 80 can still include earlier high readings even after the latest close has moved farther from the range's top. Check the current price and the selected smoothing before describing that reading as the exact position of the latest close.</p>
 <!-- English educational illustration: stochastic-high-low-limits-en.webp -->
 
-</section>
-<section><h2 id="topic-04" style="margin:36px 0 16px">What stochastic divergence means</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">What stochastic divergence means</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Stochastic divergence compares corresponding turning points in price and a chosen indicator line. A bearish example has a higher price high and a lower stochastic high. A bullish example has a lower price low and a higher stochastic low. Use comparable points from the same chart interval.</p>
 <p>This disagreement means the new price extreme has not produced the same change in the range-based reading. It does not establish a completed reversal. The window's high and low move as bars enter and leave it, so a reading can decline while price continues to rise.</p>
 <p>Choose %K or %D and the corresponding price points before marking a divergence. Do not switch lines afterward to create a more appealing comparison. Check the subsequent price reaction and when the turning points became identifiable; a finished historical chart can show a turn that was not yet confirmed at the time.</p>
@@ -71,8 +74,9 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/stochastic-divergence-check-en.webp.webp" /><img loading="lazy" src="/assets/img/content/stochastic-divergence-check-en.webp" width="1672" height="941" alt="Stochastic divergence compares corresponding price and preselected indicator turning points without establishing a completed reversal." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/stochastic2.jpg.webp" /><img src="/assets/img/content/stochastic2.jpg" width="1584" height="993" alt="Stochastic divergence on a price chart" class="pictureImg" loading="lazy" /></picture></div>
-</section>
-<section><h2 id="topic-05" style="margin:36px 0 16px">Using stochastic without adding needless signals</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">Using stochastic without adding needless signals</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Stochastic and the Relative Strength Index, RSI, use different calculations. Stochastic places a close within a range; the <a href="https://arapovtrade.com/en/freestudying/rsi-indicator#topic-02" target="_blank" rel="noopener">RSI guide</a> explains its comparison of averaged positive and negative price changes. Both use price data, so their readings can differ, and agreement alone does not give independent confirmation.</p>
 <p>Ordinary stochastic also differs from Stochastic RSI. The latter applies the range comparison to RSI values instead of directly to price. The similar names do not make the formulas or settings interchangeable.</p>
 <p>A moving average describes smoothed price in the instrument's quote units, while stochastic describes a relative position. A low stochastic alongside a falling average is not a calculation error: price can be near the low end of a falling market's range.</p>
@@ -86,8 +90,9 @@
 <!-- English educational illustration: stochastic-fixed-rule-risk-en.webp -->
 
 
-</section>
 
+
+</div></details></section>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="stochastic-oscillator" [dark]="isDark"></app-article-visual-practice>
 <section>
 <h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq">

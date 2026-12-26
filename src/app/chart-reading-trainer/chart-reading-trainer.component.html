@@ -1,11 +1,12 @@
 <div class="reading-wrapper" [class.reading-dark]="dark">
- @if (topic===null) {<p class="reading-context">{{t.intro}}</p>}
  <details class="reading-card" [open]="opened()" (toggle)="toggle($event)">
   <summary class="reading-header">
    <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
    <span>{{title}}</span><i aria-hidden="true"></i>
   </summary>
   <div class="reading-body">
+ @if (topic===null) {<p class="reading-context">{{t.intro}}</p>}
+
    @if(topic===null){
     <label class="reading-topic"><span>{{t.topic}}</span><select [value]="topicIndex" (change)="jump($event)">
      @for (name of t.topics;track $index){<option [value]="$index">{{name}}</option>}

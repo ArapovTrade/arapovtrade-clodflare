@@ -9,7 +9,7 @@
 <header>
 <h1>How to read trading volume on a chart</h1>
 </header>
-<article>
+<article class="article-folded">
 <p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Volume analysis">Volume analysis</dfn></strong> compares how much was traded with what price did during that trading. It can help you assess whether activity accompanied a move, whether progress slowed and where trading was concentrated. A large volume bar does not identify a trader or tell you to buy.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/volume-reading-sequence-en.webp.webp 672w, /assets/img/reading/896/volume-reading-sequence-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/volume-reading-sequence-en.webp" width="1672" height="941" alt="Reading volume through source and units, price progress and next reaction" class="pictureImg" loading="eager" fetchpriority="high" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 
@@ -17,14 +17,15 @@
 <!-- Added English explanatory diagram: volume-reading-sequence-en.webp -->
 
 <section>
-<h2 id="topic-01">What does trading volume measure?</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">What does trading volume measure?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Exchange trading volume is the quantity traded during a chosen period, such as shares or <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-02" target="_blank" rel="noopener">futures contracts</a>. If a transaction exchanges 100 contracts, it contributes 100 contracts to volume. The buyer and seller are the two sides of that transaction, not two separate sets of 100 contracts to add together.</p>
 <p id="open-interest">Quantity is different from the number of transactions or traders. Several small trades and one large trade can produce the same total volume. Open interest counts contracts that remain open, rather than contracts traded during the period. Volume alone does not provide that count: traders may be entering, closing or transferring positions. A rising column is not a count of newly committed investors.</p>
 <p>Orders waiting in the <a href="https://arapovtrade.com/en/freestudying/market-microstructure#topic-02" target="_blank" rel="noopener">order book</a> are offers to trade, not completed volume. A cancelled order can disappear without a trade taking place. The market-microstructure guide explains the distinction between displayed orders and executed transactions.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/volmarketanalisys1.webp.webp" /><img class="pictureImg" src="/assets/img/content/volmarketanalisys1.webp" width="3170" height="1984" alt="Two illustrative hourly candles trade 1,000 and 2,500 contracts. The second has a narrower range. Dotted lines show two possible paths for the price that follows." loading="lazy" /></picture>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-02">How futures trading volume differs from forex tick volume</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">How futures trading volume differs from forex tick volume</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Before reading the indicator, check its data source and units. Identify the instrument, venue, contract month, session hours and any delay. Around a futures contract's expiry, activity can move to the next contract. Falling volume in the old month does not, on its own, mean interest in the underlying market has disappeared.</p>
 <p><a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502040-volume-profile-indicators-basic-concepts/" target="_blank" rel="noopener noreferrer">Tick volume counts incoming quote updates</a> rather than the number of shares or contracts exchanged. On a retail Forex chart, it can describe activity in the available feed. It is not the combined trading volume of the global currency market. Check the platform's definition instead of assuming that every column labelled Volume measures the same quantity.</p>
 <p>Exchange data also has a scope. <a class="linkrefinto" href="https://www.ecfr.gov/current/title-17/chapter-I/part-16/section-16.01#p-16.01(a)(1)" target="_blank" rel="noopener noreferrer">Volume for one CME futures contract</a> concerns that contract and its reported trading venues, not every transaction in the underlying asset. Bitcoin volume on one exchange is not a total for all exchanges. A figure expressed in currency value is also different from one expressed in coins or contracts.</p>
@@ -32,16 +33,18 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/volume-measurement-source-en.webp.webp 672w, /assets/img/reading/896/volume-measurement-source-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/volume-measurement-source-en.webp" width="1254" height="1254" alt="Exchange quantity, tick updates, selected-feed scope and currency units" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <p>I use exchange futures data to compare traded contracts with price movement. Before drawing a conclusion, check what the selected symbol and indicator actually provide.</p>
 <p>My <a class="linkrefinto" href="https://www.youtube.com/watch?v=VHAteBjM4qo&amp;t=145s" target="_blank" rel="noopener noreferrer">video on exchange volume</a> adds a practical explanation of futures contract data.</p>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-03">How to compare volume bars</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">How to compare volume bars</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A column beneath a candle normally represents activity during that candle's period. A five-minute column covers five minutes; a daily column covers the selected trading day. The current period is still accumulating volume. Compare completed periods, or account for the time elapsed, rather than comparing an unfinished candle with a full one as if they had equal observation time. Try <a class="linkrefinto" href="/en/freestudying/best-trading-indicators-for-beginners#volume" target="_blank" rel="noopener">comparing volume on a two-dollar rise and a two-dollar fall in the same stock</a>.</p>
 <p>High volume is relative to the instrument and comparison period. Activity around the market open may regularly exceed activity in a quieter part of the session. Compare neighbouring completed candles and similar times of day. A recurring opening surge is not automatically an exceptional event.</p>
 <p>Look at the <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">gold chart from 9 February 2024</a>. I spotted a narrow bearish candle in an area of previously high volume. Volume fell as the price declined, which suggested to me that few sellers remained.</p>
 <p>Check what the colour means. Some indicators colour volume according to the candle's direction; others compare its quantity with the preceding column. Neither convention means that one colour contains only buyers and the other only sellers. Every completed transaction has both sides.</p>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-04">Wyckoff: effort versus result</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04">Wyckoff: effort versus result</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In Richard Wyckoff's <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Effort versus result">effort-versus-result</dfn> approach, <a class="linkrefinto" href="https://cmtassociation.org/technically_speaking/technically-speaking-september-2015/" target="_blank" rel="noopener noreferrer">volume is the effort and price progress is the result</a>. Compare activity with the distance travelled, the candle's closing position and what happens afterwards. Heavy trading with little progress is a different observation from heavy trading followed by sustained movement.</p>
 <p>Here, a candle's range means its high minus its low. Its body is the distance between the open and close. A narrow body can still sit inside a wide range. Keep those measures distinct when describing whether the move became smaller.</p>
 <p>Consider a separate worked example using the same trade quantities as the earlier sketch. The two candles are consecutive completed hours in the same futures contract. The first trades 1,000 contracts, has a range of 10 price points and closes near its low during a decline. The second trades 2,500 contracts, has a range of 4 points and closes near its high. Volume is 2.5 times greater, while the range is smaller and the closing position has changed. This is a reason to check whether downward progress is weakening, not proof that the next candle will rise.</p>
@@ -51,17 +54,19 @@
 <p>I look for that mismatch near a meaningful price area and then check the reaction. If price keeps making lower lows and stays below them, the idea that the decline is stalling needs reassessment. If it fails to extend the decline and returns above the area, I continue checking that sequence. The first volume surge is not the whole decision.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/Wyckoff.jpg.webp 672w, /assets/img/reading/1024/Wyckoff.jpg.webp 1024w" sizes="90vw" /><img class="pictureImg" src="/assets/img/content/Wyckoff.jpg" width="1586" height="992" alt="Wyckoff market-phase diagram" loading="lazy" /></picture>
 <p>A Wyckoff phase diagram puts observations into a wider sequence. The <a href="https://arapovtrade.com/en/freestudying/wyckoff-method" target="_blank" rel="noopener">Wyckoff-method guide</a> explains accumulation, distribution and the named events within those structures.</p>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-05">Volume in trends and reversals</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05">Volume in trends and reversals</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In a rising move, compare advances with pullbacks; in a falling move, compare declines with rebounds. Ask whether price is still making progress and how activity changes during each part. A surge of volume accompanying a new high does not promise another high.</p>
 <p>A new high on lower volume is a price-volume divergence: price extends while recorded activity is lower than in the chosen comparison. Check whether the move weakens. Price can rise on relatively little volume when there is little selling available at nearby prices.</p>
 <p>An unusually large burst of activity late in a move may be described as climactic volume. Check whether price subsequently stops extending, returns through the area or continues. Calling the burst a climax before that reaction risks treating a warning as a completed reversal.</p>
 <p>In my interpretation, a lack of opposing demand or supply helps explain movement. Sellers may have to accept lower prices when buyers are not available in the required quantity at the old price; buyers may have to pay more when nearby offers are insufficient. Volume records the executed part of that process. It does not measure every remaining order or prove that one cause explains the whole move. The <a href="https://arapovtrade.com/en/freestudying/smart-money-guide" target="_blank" rel="noopener">Smart Money material</a> develops this interpretation of participant activity.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/volmarketanalisys2.webp.webp" /><img src="/assets/img/content/volmarketanalisys2.webp" width="2048" height="1153" alt="Price-volume warnings require the subsequent reaction" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-06">Volume Profile, POC and value area</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06">Volume Profile, POC and value area</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Volume Profile groups traded activity by price over a selected period. The columns beneath candles answer when activity occurred; the horizontal profile answers at which prices it was recorded. Some tools use individual trades, while others distribute data from smaller time intervals. Check the calculation method before treating the profile as a complete record of every transaction at each price.</p>
 <p>The point of control, or POC, is the profile row with the greatest volume. The value area contains a <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502040-volume-profile-indicators-basic-concepts/" target="_blank" rel="noopener noreferrer">selected share of the profile's volume, often about 70%</a>. VAH is its upper boundary and VAL its lower boundary. These describe the selected distribution, not the asset's intrinsic value. Being above VAH does not by itself make an asset overpriced.</p>
 <!-- Added English explanatory diagram: volume-profile-meaning-en.webp -->
@@ -76,9 +81,10 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/volume-tpo-meaning-en.webp.webp" /><img src="/assets/img/content/volume-tpo-meaning-en.webp" width="1672" height="941" alt="Over five time blocks, price reached 103 in four blocks. The largest volume traded at 101, with 100 contracts." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/steidlmayeranalysis2.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/steidlmayeranalysis2.png.webp" /><img class="pictureImg" src="/assets/img/content/steidlmayeranalysis2.png" width="1200" height="751" alt="In this example, the time-based TPO profile has its point of control at 103, visited in three time blocks. The traded-volume profile peaks at 102, with 40 units." loading="lazy" /></picture>
 <p>The illustration shows how time marks are arranged. Do not read those letters as exact contract volume. Choose the volume-based tool when traded quantity is the question, and check its units. The <a href="https://arapovtrade.com/en/freestudying/vwap-indicator#topic-02" target="_blank" rel="noopener">volume-weighted average price (VWAP) guide</a> explains a different way of combining price and traded volume.</p>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-07">Footprint charts and volume delta</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07">Footprint charts and volume delta</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A footprint, also called a cluster chart, distributes activity inside a candle across price rows. It can show concentrations that an ordinary volume column combines into one total. The meaning of its columns depends on the feed and calculation, so the labels Buy and Sell need checking.</p>
 <p>With classification by the side that accepted the available opposing price, volume delta is aggressive buying volume minus aggressive selling volume. Buying at the available seller's price belongs to the first category; selling at the available buyer's price belongs to the second. Positive delta means more volume in the first category. It does not mean there were no sellers: each trade still had both sides.</p>
 <p>Not every platform receives that classification directly. By default, TradingView’s footprint estimates the initiating side from price movements within smaller intervals. Historical detail in this mode depends on the intervals available. Its <a href="https://www.tradingview.com/support/solutions/43000726164-volume-footprint-charts-a-complete-guide/" target="_blank" rel="noopener">optional tick-based mode</a> uses the reported aggressor side when available and otherwise estimates it from quotes or tick prices. Read the methodology before comparing live observations with historical footprints.</p>
@@ -86,9 +92,10 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/volume-delta-method-en.webp.webp" /><img src="/assets/img/content/volume-delta-method-en.webp" width="2560" height="960" alt="Classified buying minus selling volume, with a calculated-estimate qualification" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <p>When positive delta accompanies little upward progress, examine the high and the next reaction. Aggressive buying may have met enough selling to limit the rise, but that observation alone does not confirm a reversal. Delta adds detail without identifying the owner of an order or replacing the price response.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/peakvolumelevels2.webp.webp" /><source type="image/webp" srcset="/assets/img/reading/full/peakvolumelevels2.webp.webp" /><img class="pictureImg" src="/assets/img/content/peakvolumelevels2.webp" width="1254" height="1254" alt="Footprint distribution of volume within a candle" loading="lazy" /></picture>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="cumulative-volume-delta">How to read cumulative volume delta (CVD) from the session open</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">08</span><h2 id="cumulative-volume-delta">How to read cumulative volume delta (CVD) from the session open</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/cumulative-volume-delta-en.webp.webp" width="896" height="504" /><img class="pictureImg" src="/assets/img/content/cumulative-volume-delta-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Candle 4 opens the new session with 20 contracts at the ask and 25 at the bid, a delta of −5. The blue line carries over +45 and reads +40, +60, +45. The green line starts at zero and reads −5, +15, 0. The contract opens at 100 and candles 5 and 6 both close at 102." style="display: block; width: 100%; max-width: 800px; height: auto; max-height: none; object-fit: contain; margin: 24px auto;" /></picture></div>
 <p style="margin: 0 0 24px;">Look at the highlighted column for candle 4. This is the first candle of the new session. Below it, the blue line reads +40 and the green line reads −5. Which side traded more aggressively on that candle?</p>
 <p style="margin: 0 0 24px;">Every trade has a buyer and a seller. To see who took the initiative, check whose price the other side accepted. When a buyer accepts the seller’s asking price, that counts as <a href="https://arapovtrade.com/en/freestudying/market-microstructure#topic-05" target="_blank" rel="noopener">aggressive buying</a>. When a seller accepts the buyer’s bid, that counts as aggressive selling.</p>
@@ -105,15 +112,17 @@
 <p style="margin: 0 0 24px;"><a class="linkrefinto" href="https://bookmap.com/blog/delta-and-cumulative-volume-delta-what-they-show-and-what-they-dont" target="_blank" rel="noopener noreferrer">Compare the change in CVD with the change in price</a> between the closes of candles 5 and 6. Continuous CVD fell from +60 to +45. Aggressive selling exceeded aggressive buying by 15 contracts on candle 6, yet the closing price was unchanged.</p>
 <p style="margin: 0 0 24px;">We have seen how delta works and how to calculate it. By following delta, we can tell whether buyers or sellers are taking the initiative. How do we put that information to use?</p>
 <p style="margin: 0 0 24px;">When we read volume, we always come back to the principle of <a href="/en/freestudying/why-traders-buy-high-and-sell-low#topic-02" target="_blank" rel="noopener">effort versus result</a>. We measure effort by the volume of aggressive buying or selling and judge the result by how far the price moves in that direction. On candle 5, buyers pushed the price up from 99.5 to 102, while on candle 6, sellers could not keep it below 102. Comparing those two results helps us identify the path of least resistance. In this example, the price appears to move more easily to the upside, so we would look for a buying opportunity first.</p>
-</section>
+
+</div></details></section>
 <section>
-<h2 id="topic-08">How I apply volume analysis</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">09</span><h2 id="topic-08">How I apply volume analysis</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In the <a href="https://arapovtrade.com/en/freestudying/freeeducation#effort" target="_blank" rel="noopener">course's effort-versus-result example</a>, I examine gold futures. A rise on high volume stalls, price moves into a range and the next attempt to rise does not continue. Lower levels then form as the structure changes. The decision follows that sequence rather than the first unusually large column.</p>
 <p>I then look for a return towards the area of the earlier effort and check whether the new direction resumes. In the course example, the return towards the breakout area has lower volume; renewed decline follows and establishes another level. Lower pullback volume alone is not an entry signal. Location, reaction and subsequent movement matter. My <a href="https://arapovtrade.com/en/freestudying/support-and-resistance-levels#topic-02" target="_blank" rel="noopener">guide to support and resistance</a> shows how to mark these areas on a chart.</p>
 <p>For practice, choose one instrument and record volume, range, closing position and the next move around one area. Write the observation before the interpretation: for example, activity was greater than in neighbouring candles and the new low did not hold. Then state the idea and what would contradict it.</p>
 <p>Before entering, set a <a href="https://arapovtrade.com/en/freestudying/risk-management#topic-02" target="_blank" rel="noopener">loss budget</a> using the risk-management rules.</p>
-</section>
 
+
+</div></details></section>
 <app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="en" mode="effort" [dark]="isDark"></app-course-market-practice>
 <section class="faq-section">
 <h2 id="topic-09">Frequently asked questions</h2><div class="library-faq">

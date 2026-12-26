@@ -6,7 +6,7 @@
          <div class="m-right hero-section"></div>
          <div class="free-courses_main-container">
            <main lang="uk">
-<header><h1>Безстрокові ф’ючерси: фандинг, маржа та ліквідація</h1></header><article lang="uk">
+<header><h1>Безстрокові ф’ючерси: фандинг, маржа та ліквідація</h1></header><article lang="uk" class="article-folded">
 <p>Безстроковий ф’ючерс є контрактом на ціну активу без наперед визначеної дати завершення. Позиція є відкритою купівлею або продажем контракту до її закриття. Вона не означає володіння монетою. Результат нараховується за правилами контракту, а для його утримання потрібне забезпечення, виділені для цього кошти або активи. Розберемо, як назвати одиниці позиції, врахувати платежі та перевірити умови примусового закриття.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/crypto-perpetuals-margin-opening-uk.webp.webp" /><img src="/assets/img/content/crypto-perpetuals-margin-opening-uk.webp" alt="Позиція на зростання залежить від ціни контракту; збитки та витрати зменшують забезпечення й можуть привести до примусового закриття без володіння монетою" class="pictureImg" loading="eager" fetchpriority="high" width="1774" height="887" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
@@ -14,7 +14,7 @@
 
 
 <p>Мале забезпечення не робить велику позицію малою. Перед заявкою потрібно знати розмір позиції, валюту результату й можливу втрату при виході. Ці величини важливіші за максимальну кількість контрактів, яку дозволяє вибрати інтерфейс.</p>
-<section><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Контракт, напрямок позиції та одиниці</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Контракт, напрямок позиції та одиниці</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Лонг є позицією на підвищення ціни контракту, шорт на її зниження. Ціновий результат лонгу додатний, коли вихід дорожчий за вхід; для шорту навпаки. Шорт за таким контрактом не обов’язково потребує позики самого Bitcoin: це договірна позиція.</p>
 <p>В <a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/arapov-tradingview-ideas-6-years#idea-YY5KbQuq" target="_blank" rel="noopener">уроці від 18 травня 2022 року</a> я показав, як відкрити шорт за ф’ючерсом на біткоїн, не маючи монет на рахунку. На графіку я пояснив, чому для такого шорту залишаю запас між найближчим максимумом і стопом.</p>
 <p>У строкового ф’ючерса є дата виконання, а в безстрокового її наперед не встановлено. Проте позицію можуть закрити через недостатнє забезпечення, зміну правил або припинення торгів інструментом. Різницю між купівлею активу та контрактом пояснює матеріал про <a href="https://arapovtrade.com/uk/freestudying/derivatives-futures-spot#topic-03" target="_blank" rel="noopener">спот і ф’ючерси</a>.</p>
@@ -24,8 +24,9 @@
 <!-- Навчальна ілюстрація: пояснення відповідного блоку -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/perpetuals-units-uk.webp.webp" /><img src="/assets/img/content/perpetuals-units-uk.webp" width="2400" height="1200" alt="Одиниці лінійного BTCUSDT та можливого інверсного контракту відрізняються; множник і валюту розрахунку перевіряють за специфікацією" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture>
 
-</section>
-<section><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Хто сплачує фандинг і як розрахувати платіж</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Хто сплачує фандинг і як розрахувати платіж</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Фандинг</span></dfn> є періодичним платежем між власниками лонгів і шортів. Механізм допомагає зближувати ціну безстрокового контракту з опорною ціною активу. <a href="https://www.bybit.com/en/help-center/article/Funding-fee-calculation" target="_blank" rel="noopener">За додатної ставки зазвичай платять лонги, за від’ємної шорти</a>. Знак ставки визначає напрямок платежу, а не майбутній рух ціни.</p>
 <p>Сума залежить від вартості позиції, ставки й того, як конкретний контракт враховує час утримання. В одних контрактах має значення <a href="https://www.bybit.com/en/help-center/article/Funding-fee-calculation" target="_blank" rel="noopener">позиція в момент нарахування</a>, в інших <a href="https://help.coinbase.com/en/prime/derivatives/global-derivatives-perpetual-funding-payments" target="_blank" rel="noopener">фандинг накопичується за час, поки вона відкрита</a>. Для лінійного контракту вартість зазвичай отримують із кількості базового активу та ціни маркування, розрахункової ціни платформи. Ставка застосовується до цієї вартості, а не лише до внесеного забезпечення.</p>
 <p>Розклад залежить від конкретного контракту й може змінюватися. Вісім годин не є універсальним інтервалом. Перевірте, коли буде наступний платіж і за яких умов вашу позицію врахують у розрахунку. Показана заздалегідь ставка може змінитися, а закриття впритул до часу розрахунку не завжди дозволяє уникнути платежу.</p>
@@ -33,8 +34,9 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/perpetuals-funding-uk.webp.webp" /><img src="/assets/img/content/perpetuals-funding-uk.webp" width="2400" height="1200" alt="За додатної ставки зазвичай лонги платять шортам, за від’ємної навпаки; сума залежить від вартості позиції та ставки" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture>
 
 <p>Отриманий фандинг може бути меншим за ціновий збиток. Ставка також може змінити знак. Списання платежу із забезпечення здатне зменшити запас до ліквідації, примусового закриття позиції за правилами платформи. Ураховуйте його разом з іншими витратами, а не як гарантований дохід.</p>
-</section>
-<section><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Маржа та плече: забезпечення й грошовий ризик</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Маржа та плече: забезпечення й грошовий ризик</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Маржа є забезпеченням позиції. Початкова маржа потрібна для відкриття, підтримувальна визначає мінімальну вимогу для подальшого утримання. Вимоги залежать від контракту, кількості та режиму рахунку; для більшої позиції можуть діяти інші ступені вимог.</p>
 <p>Кредитне плече задає співвідношення вартості позиції та початкового забезпечення. При незмінній кількості той самий рух ціни дає однаковий грошовий результат до витрат. Більше плече зменшує потрібне початкове забезпечення. Якщо залишити лише цю меншу суму, запас до несприятливого руху за інших однакових умов скорочується. Грошовий результат збільшується, коли збільшується сама позиція.</p>
 <p>В уроці я беру рахунок на 100 000 доларів і показую, <a class="linkrefinto" href="https://www.youtube.com/watch?v=tmiHem6NOZs&amp;t=717s" target="_blank" rel="noopener noreferrer">звідки при плечі 10 до 1 береться мільйон (11:57)</a>. На таку суму ми можемо відкрити позицію. Якщо ціна піде проти нас, від якої суми тепер рахуватимемо збиток?</p>
@@ -51,8 +53,9 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/perpetuals-account-mode-uk.webp.webp" /><img src="/assets/img/content/perpetuals-account-mode-uk.webp" width="2400" height="1200" alt="Ізольоване забезпечення окремої позиції та спільне забезпечення крос-маржі потребують перевірки автоматичного поповнення й інших позицій" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture>
 
 <p>Початкова маржа не дорівнює <a href="https://arapovtrade.com/uk/freestudying/risk-management#topic-02" target="_blank" rel="noopener">допустимій втраті</a> за вашим планом. Спершу визначте допустиму грошову втрату й відстань до запланованого виходу, потім розрахуйте кількість. Комісії, фандинг і несприятливе виконання можуть погіршити підсумковий результат. Максимальна кількість, дозволена інтерфейсом, не замінює цього розрахунку.</p>
-</section>
-<section><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Чому ліквідація може відбутися раніше, ніж спрацює стоп</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Чому ліквідація може відбутися раніше, ніж спрацює стоп</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Ліквідація</span></dfn> є примусовим скороченням або закриттям позиції, коли забезпечення не відповідає вимогам платформи. Порядок залежить від сервісу та режиму рахунку. Він може включати скасування заявок або часткове зменшення позиції, а не одну операцію з усім обсягом.</p>
 <p>Ціна останньої угоди показує останнє виконання контракту. Індексна ціна обчислюється з обраних опорних ринкових даних. Ціна маркування є розрахунковою: платформа може використовувати її для оцінки позиції та перевірки забезпечення. Склад індексу й формулу маркування перевіряйте в документації конкретного сервісу.</p>
 <p>Стоп є захисною заявкою, яка після досягнення заданої умови запускає вихід. Якщо <a href="https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process" target="_blank" rel="noopener">ліквідація перевіряється за ціною маркування</a>, а стоп за останньою угодою, ліквідація може настати першою. Перевірте джерело активації стопа. Навіть однакове джерело не гарантує ціни виходу: активація та фактичне виконання є різними подіями.</p>
@@ -61,17 +64,19 @@
 
 <p>За крос-маржі показана ціна ліквідації може бути лише орієнтиром. Спільне забезпечення змінюється разом з іншими позиціями, платежами й оцінкою активів. Поріг запуску ліквідації також не є гарантованою ціною закриття та не обов’язково збігається з розрахунковою ціною повного вичерпання забезпечення.</p>
 <p>Примусові закриття можуть створювати нові заявки. Коли зустрічного обсягу мало, їх виконання здатне зміщувати ціну та погіршувати стан інших позицій. Цю послідовність називають каскадом ліквідацій. Проте не кожен різкий рух спричинений ним. Механіку зіставлення заявок пояснює матеріал про <a href="https://arapovtrade.com/uk/freestudying/market-microstructure#topic-03" target="_blank" rel="noopener">біржову книгу заявок</a>.</p>
-</section>
-<section><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Що перевірити перед навчальною заявкою</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Що перевірити перед навчальною заявкою</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Запишіть одиницю кількості, валюту результату, режим забезпечення й <a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/order-types#topic-04" target="_blank" rel="noopener">джерело активації стопа</a>. Перевірте час фандингу та вимоги утримання позиції. Розрахуйте втрату при обраному виході із запасом на витрати. Якщо одиниці або правила незрозумілі, спершу розберіть навчальну заявку.</p>
 <p>У главі мого курсу про <a href="https://arapovtrade.com/uk/freestudying/freeeducation#size" target="_blank" rel="noopener">розмір позиції</a> я пов’язую допустиму втрату, відстань до стопа та вартість одиниці руху. Якщо втрата за мінімальної доступної кількості перевищує ліміт, я пропускаю угоду. Для криптоконтракту ці величини потрібно заново встановити за його специфікацією.</p>
 <p>На навчальному рахунку звірте прийняту кількість, зміну результату та активацію захисної заявки; потім окремо порівняйте ці налаштування з правилами реального контракту.</p>
 <!-- Навчальна ілюстрація: пояснення відповідного блоку -->
 
 
-</section>
 
 
+
+</div></details></section>
 <app-article-trainer data-article-completion-practice="" id="leverage-trainer" kind="leverage" lang="uk" />
 <section><h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Поширені запитання</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Що таке безстрокові ф’ючерси?</span></summary><div class="library-faq-answer"><p>Безстроковий ф’ючерс — контракт на ціну активу без наперед визначеної дати завершення. Відкрита позиція потребує забезпечення, а результат нараховується за правилами контракту. Позиція не дає права власності на монету.</p></div></details>

@@ -8,12 +8,12 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>Crypto perpetual futures: funding, margin and liquidation</h1></header>
-<article>
+<article class="article-folded">
 <p>A conventional <dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">perpetual futures contract</span></dfn> lets you trade changes in a cryptocurrency’s price without a scheduled expiry date. Buying the contract does not give you ownership of the corresponding Bitcoin or other coin. You hold a position, an open trade whose gains and losses depend on the contract’s price. The exchange requires funds to support that position, and its rules and trading costs affect the result.</p>
 <!-- English educational illustration: perpetual-position-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/perpetual-position-en.webp.webp 672w, /assets/img/reading/896/perpetual-position-en.webp.webp 896w" sizes="90vw" /><img loading="eager" fetchpriority="high" src="/assets/img/content/perpetual-position-en.webp" width="1254" height="1254" alt="Perpetual contract position compared with ownership of the underlying coin." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
-<section><h2 id="topic-01" style="margin:36px 0 16px">How a perpetual contract works</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">How a perpetual contract works</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A long position gains when the contract price rises; a short position gains when it falls, before costs. The account records the changing value of the open trade. Opening a short perpetual does not necessarily mean borrowing Bitcoin and selling it. You are trading a contract, so check the contract’s rules rather than assuming the mechanics of a coin loan.</p>
 <p>In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-YY5KbQuq" target="_blank" rel="noopener">lesson on 18 May 2022</a>, I showed how to short Bitcoin futures without holding any bitcoin. I used the chart to explain why I leave some room above the nearest high when placing my stop.</p>
 <p>Unlike a dated future, a perpetual has no scheduled expiry. That does not mean you can keep the trade open regardless of your account’s condition. Insufficient funds can lead to forced closure. A platform may also change its service terms or stop listing a contract. <a href="https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-03" target="_blank" rel="noopener">Spot and futures</a> explains the difference between buying an asset and holding a contract linked to its price.</p>
@@ -22,8 +22,9 @@
 <!-- English educational illustration: perpetual-contract-units-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/perpetual-contract-units-en.webp.webp 672w, /assets/img/reading/896/perpetual-contract-units-en.webp.webp 896w" sizes="90vw" /><img loading="lazy" src="/assets/img/content/perpetual-contract-units-en.webp" width="1812" height="868" alt="Linear and inverse contract quantity and settlement units must be checked separately." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-02" style="margin:36px 0 16px">Funding: who pays and when</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">Funding: who pays and when</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Funding</span></dfn> is a scheduled payment between holders of long and short perpetual positions. The mechanism helps keep the contract price close to a reference price for the asset. With a positive rate, longs generally pay shorts; with a negative rate, shorts pay longs. Funding is different from the platform’s trading fee, and it does not guarantee that contract and reference prices will always match.</p>
 <p>The payment depends on the position’s value, the funding rate and when the contract accrues funding. For a linear contract, position value is commonly the quantity of the underlying coin multiplied by the mark price, the platform’s reference for valuing that position. The rate applies to the whole position value, not just the funds initially committed to open it.</p>
 <!-- English educational illustration: perpetual-funding-direction-en.webp -->
@@ -34,8 +35,9 @@
 <!-- English educational illustration: perpetual-funding-checks-en.webp -->
 
 
-</section>
-<section><h2 id="topic-03" style="margin:36px 0 16px">Margin and leverage: funds required for the position</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">Margin and leverage: funds required for the position</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Margin is the funds or other eligible assets required to support a position. Initial margin is required when opening it; maintenance margin is the minimum requirement while it remains open. The exact requirements depend on the contract, account mode and <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/risk-management#topic-02" target="_blank" rel="noopener">position size</a>. A larger position may enter a different requirement tier, so there is no single margin percentage for every instrument.</p>
 <p>Leverage relates the position’s value to the initial margin required. With the same contract quantity, changing leverage does not multiply the money gained or lost from the same price move. Higher leverage reduces the initial funds required. If you commit only that smaller amount, there is less room for an adverse move, other things being equal. Monetary gains and losses become larger when you increase the position’s quantity.</p>
 <!-- English educational illustration: perpetual-margin-leverage-en.webp -->
@@ -51,8 +53,9 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/perpetual-margin-modes-en.webp.webp" /><img loading="lazy" src="/assets/img/content/perpetual-margin-modes-en.webp" width="1200" height="675" alt="Isolated margin assigns funds to one position, but an enabled automatic top-up can add more funds. Cross margin shares eligible funds across positions." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
 <p>Initial margin is not the amount you plan to lose. Set a maximum cash loss, choose the planned exit and estimate the loss per contract at that exit. Use that estimate and your cash limit to size the position. A <a href="https://arapovtrade.com/en/freestudying/order-types#topic-05" target="_blank" rel="noopener">stop-loss</a> is an order intended to close a trade when its specified price condition is reached. It helps implement the exit, but it does not guarantee the execution price. Allow for fees, funding and a worse-than-planned fill when choosing the quantity.</p>
-</section>
-<section><h2 id="topic-04" style="margin:36px 0 16px">What causes liquidation</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">What causes liquidation</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Liquidation</span></dfn> is the platform’s forced reduction or closure of a position when the account no longer meets its margin requirements. Depending on the service and account mode, it may first cancel orders or reduce part of a position. Do not assume every liquidation immediately closes the whole trade through one transaction.</p>
 <p>Last price, index price and mark price serve different purposes. Last price records the most recent contract trade. An index combines reference market data using the platform’s chosen sources and method. Mark price is used to value positions and assess margin; its formula may combine an index with an adjustment for the contract price. Check the actual index components, fallback methods and liquidation reference in the service’s documentation.</p>
 <p>If liquidation uses mark price but your stop uses last price, <a class="linkrefinto" href="https://www.bybit.com/en/learn/trading/last-price-vs-mark-price-in-futures" target="_blank" rel="noopener noreferrer">forced closure can occur before the stop’s condition is reached</a>. Check which price triggers the stop. Even using the same reference does not guarantee the fill price: after being triggered, the order still has to execute against available orders in the market.</p>
@@ -64,16 +67,18 @@
 <!-- English educational illustration: perpetual-liquidation-cascade-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/perpetual-liquidation-cascade-en.webp.webp" /><img loading="lazy" src="/assets/img/content/perpetual-liquidation-cascade-en.webp" width="1200" height="600" alt="Conditional liquidation cascade from forced closures, available orders and effects on other positions." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-05" style="margin:36px 0 16px">Checks before trading perpetual futures</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">Checks before trading perpetual futures</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Before entering, record the settlement currency, contract size, quantity, margin mode and stop-trigger reference. Check the next funding calculation and the maintenance requirements. Calculate the planned loss at your chosen exit, allowing for costs and uncertain execution. If the units or account rules remain unclear, test an example order on a demo account before increasing the quantity or leverage.</p>
 <p>In my course, <a href="https://arapovtrade.com/en/freestudying/freeeducation#size" target="_blank" rel="noopener">Position sizing</a> connects the money risk, the distance to the planned stop and the value of an instrument’s price movement. The sequence matters here too: choose the risk first, then calculate the quantity. Check the crypto contract’s specifications and the platform’s rules before applying the calculation.</p>
 <p>My optional <a class="linkrefinto" href="https://www.youtube.com/watch?v=tmiHem6NOZs&amp;t=718s" target="_blank" rel="noopener noreferrer">Leverage</a> lesson explains leverage in general: how it permits trading a larger value and why I discourage beginners from using it before they understand risk. On a demo account, which uses virtual funds, check the order quantity, the changing profit or loss and the exit settings. Then compare those settings with the actual contract’s rules.</p>
 <!-- English educational illustration: perpetual-entry-checks-en.webp -->
 
 
-</section>
 
+
+</div></details></section>
 <app-article-trainer data-article-completion-practice="" id="leverage-trainer" kind="leverage" lang="en" />
 <section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq"><details class="highlight-box owl_link-box" name="article-faq"><summary><span>What are perpetual futures in crypto trading?</span></summary><div class="library-faq-answer"><p>Crypto perpetual futures are contracts linked to a cryptocurrency price with no scheduled expiry. You can take a position for a price rise or fall without owning the coin. Funding and margin rules apply, and insufficient margin can result in liquidation.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Who pays funding?</span></summary><div class="library-faq-answer"><p>With a positive funding rate, traders with long positions generally pay those with short positions. With a negative rate, the payments go the other way. The amount depends on the funding rate, the position’s value and whether <a href="https://help.coinbase.com/en/prime/derivatives/global-derivatives-perpetual-funding-payments" target="_blank" rel="noopener">funding accrues continuously</a> or <a href="https://help.coinbase.com/en/derivatives/perpetual-style-futures/funding-rate" target="_blank" rel="noopener">at set times</a>.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Why might a stop not prevent liquidation?</span></summary><div class="library-faq-answer"><p>Liquidation and a stop can use different trigger prices. A triggered stop also does not guarantee execution at the intended price. Check the reference price, the order’s execution rules and the funds available to meet margin requirements.</p></div></details></div></section>
 <section><p class="article-author-compact" id="topic-07"><em>Author:</em>&nbsp;<a href="https://arapovtrade.com/en">Igor Arapov</a></p></section>

@@ -7,21 +7,22 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>Liquidity pools in trading: levels, sweeps and price reactions</h1></header>
-<article><section>
+<article class="article-folded"><section>
 <p>In Smart Money Concepts (SMC), a <strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Liquidity pool">liquidity pool</dfn></strong> means a suspected cluster of stop and entry orders near a visible price boundary. Traders often look above previous highs and below previous lows. The area tells you where to watch the next reaction; it does not tell you how many orders are waiting or which way price must move.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/liquiditypools1-en.png.webp 672w, /assets/img/reading/1024/liquiditypools1-en.png.webp 1024w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/liquiditypools1-en.png.webp" /><img loading="eager" fetchpriority="high" src="/assets/img/content/liquiditypools1-en.png" width="1024" height="512" alt="Possible liquidity areas around price boundaries" class="pictureImg"></picture></div>
 
 <p>A move through a level is not enough to choose a trade. The useful sequence is to mark the boundary beforehand, understand which orders might be triggered, and check whether price holds beyond it or returns. The same move can be followed by continuation or failure.</p>
 </section>
-<section><h2 id="topic-01">What is a liquidity pool in trading?</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">What is a liquidity pool in trading?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Market liquidity is the ability to trade the required quantity without a large adverse effect on the execution price. A purchase needs offers to sell, and a sale needs bids to buy. When substantial quantity is available near the current price, a large order can be filled with less impact than in a thin market.</p>
 <p>Suppose a large seller is happy with the price of ether. Are there enough buyers to take the entire order at that price? I explored that question <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-pvbBi9WX" target="_blank" rel="noopener">on the ETH chart on 17 June 2023</a>.</p>
 <p>A chart-based liquidity pool is a narrower SMC expression for possible orders around an area. It is different from a <a href="https://arapovtrade.com/en/freestudying/defi#topic-02" target="_blank" rel="noopener">DeFi liquidity pool</a>, a reserve of tokens used by a decentralised protocol.</p>
 <p>A normal price chart records prices but does not list all stops waiting to be triggered. An order book shows available displayed orders at a particular venue, not every future purchase and sale. A marked pool is therefore an estimate. The <a href="https://arapovtrade.com/en/freestudying/market-microstructure#topic-02" target="_blank" rel="noopener">market-microstructure guide</a> explains the difference between displayed orders and completed transactions.</p>
 <p>The estimate provides a testable boundary. Did price pass it, return inside and then move away, or stay beyond it and continue? These observations can change the original scenario.</p>
 
-</section>
-<section><h2 id="topic-02">Buy-side liquidity above highs and sell-side liquidity below lows</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">Buy-side liquidity above highs and sell-side liquidity below lows</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Closing a short position, which was opened to benefit from a fall, requires buying. A protective stop is an instruction intended to close a position when its trigger condition is met. A trader might place a protective buy stop above a previous high. Another participant might place a buy order there to enter an upward breakout. The orders have different purposes but can act in the same direction when triggered.</p>
 <p>SMC calls this suspected area buy-side liquidity. It describes possible buying above the high, not a recommendation to buy and not a measured total. Some participants place stops farther away, use another condition or close before the level is reached.</p>
 <p>Below a previous low, a buyer may have a protective sell stop. A trader expecting a downward breakout may also plan to open a short position there. This suspected area is called sell-side liquidity. Again, the name concerns the possible direction of activated orders, not the forecast direction after activation.</p>
@@ -29,8 +30,9 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/liquidity-possible-orders-en.webp.webp 672w, /assets/img/reading/896/liquidity-possible-orders-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/liquidity-possible-orders-en.webp" width="1254" height="1254" alt="Possible buy stops and upward-breakout entries above highs versus sell stops and downward-breakout entries below lows; not a price forecast" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <p>A conventional stop-market order becomes a market order after its trigger. It then takes available opposite orders, and the fill price can differ from the stop price. A stop-limit has a price restriction and may remain unfilled. Check the product and broker's rules; suspected stops do not guarantee a particular traded quantity at one exact price. The <a href="https://arapovtrade.com/en/freestudying/order-types#topic-05" target="_blank" rel="noopener">order-types guide</a> explains these execution differences.</p>
 <p>If incoming purchases take the available offers and keep arriving, execution may move to higher prices. Persistent sales can similarly take bids farther down. Triggered stops can reinforce a breakout rather than reverse it. <a class="linkrefinto" href="https://www.newyorkfed.org/research/staff_reports/sr150.html" target="_blank" rel="noopener noreferrer">Carol Osler's currency-market research</a> found evidence of clustered stop orders contributing to rapid price cascades; that result does not make every level crossing deliberate or predictive.</p>
-</section>
-<section><h2 id="topic-03">Where to look for liquidity areas</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">Where to look for liquidity areas</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Start with visible turning points: highs and lows after which price previously changed direction. Two nearby tops or bottoms give traders a recognisable boundary. Their presence does not let you count stops, and another touch does not prove that the suspected pool has become larger.</p>
 <p>You can also mark the previous day's or week's high and low, the boundary of a clear sideways range, and round prices that coincide with actual reactions. <a class="linkrefinto" href="https://www.newyorkfed.org/research/staff_reports/sr125" target="_blank" rel="noopener noreferrer">Osler's research at one foreign-exchange dealing bank</a> found clustering around round numbers. That is a reason to investigate them, not evidence that every round price in every market holds a large pool.</p>
 <p>Mark a small area around the boundary rather than one imagined line containing everybody's orders. Keep the criterion clear enough to tell whether price has passed it. Widening the area to fit every later move makes the idea impossible to test.</p>
@@ -42,23 +44,26 @@
 <!-- Added English explanatory diagram: liquidity-selected-range-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/liquidity-selected-range-en.webp.webp" /><img src="/assets/img/content/liquidity-selected-range-en.webp" width="1400" height="672" alt="Possible order clusters outside and inside the selected range; this spatial description is not a complete definition of ICT’s IRL" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <p>A rapidly crossed or blank-looking chart area is not automatically a pool of stops. Explain why orders might be placed beyond the particular high or low. Without that reasoning, a pool label merely renames an area after price has already moved through it.</p>
-</section>
-<section><h2 id="topic-04">What is a liquidity sweep?</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04">What is a liquidity sweep?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A liquidity sweep describes price passing a visible high or low where orders might be triggered. Traders also use liquidity grab or stop run for related observations, though their terminology varies. Stop hunting adds an interpretation about deliberate targeting. The chart alone does not establish the number of triggered stops or the intention behind the move.</p>
 <p>Watch what follows. Price may return inside the old boundary and fail to make further progress in the breakout direction. Alternatively, it may hold beyond the area and resume the same direction after a pullback, a temporary move against the latest advance or decline. Calling the initial move a sweep does not decide between these outcomes.</p>
 <!-- Added English explanatory diagram: liquidity-crossing-outcomes-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/liquidity-crossing-outcomes-en.webp.webp" /><img src="/assets/img/content/liquidity-crossing-outcomes-en.webp" width="1448" height="1086" alt="After crossing a high, returning inside and holding beyond are different possible subsequent outcomes" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain"></picture>
 <p>A return inside can itself be temporary. Check the subsequent movement and define what would contradict the failed-break idea. The <a href="https://arapovtrade.com/en/freestudying/breakout-strategy#topic-02" target="_blank" rel="noopener">false-breakout guide</a> explains how to test that return. A boundary touch alone does not mean that a valid breakout has failed.</p>
 <p>In my interpretation, large positions need counterparties, meaning participants willing to take the other side of a transaction. That is why I watch visible boundaries for changes in trading activity.</p>
-</section>
-<section><h2 id="topic-05">Reading price and volume after a liquidity sweep</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05">Reading price and volume after a liquidity sweep</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Compare progress before and after the boundary. An upward breakout followed by smaller upward moves, a return below the area and a further decline supports investigation of a failed upward breakout. Holding above the area and resuming its advance instead contradicts that particular short-trade scenario.</p>
 <p>Trading volume records the quantity exchanged during a period, such as shares or futures contracts. An increase near a level shows activity. It does not tell you who opened or closed a position or which participant will determine the next movement.</p>
 <p>Compare that activity with price progress and the next reaction. Heavy trading with little progress differs from heavy trading during a sustained breakout. An absent spike does not prove that no stops were triggered: the instrument, venue and data source matter. The <a href="https://arapovtrade.com/en/freestudying/volume-analysis#topic-04" target="_blank" rel="noopener">volume-analysis guide</a> explains those comparisons and limitations.</p>
 <p>In the <a href="https://arapovtrade.com/en/freestudying/freeeducation#working-with-levels" target="_blank" rel="noopener">course's working-with-levels example</a>, I examine a Euro futures chart. An active rising bar, which records one period of trading, is followed by narrower rising bars and then a strong decline through local support areas. The decision depends on the sequence. The initial upward move is a place to watch, not a sufficient reason to sell.</p>
 <p>My <a class="linkrefinto" href="https://www.youtube.com/watch?v=VHAteBjM4qo&amp;t=808s" target="_blank" rel="noopener noreferrer">video on price areas and counterparties</a> explains one way to interpret position-building. Test that interpretation on the chart: watch the trading activity near the suspected stop area and check whether price keeps moving beyond the chosen boundary.</p>
-</section>
-<section><h2 id="topic-06">Example: a move below a low and return</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06">Example: a move below a low and return</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Consider a hypothetical stock priced in US dollars. It has repeatedly stopped near 100 and advanced towards 110. Below 100, we suspect buyers' protective sell stops and downward-breakout entries. The boundary is observable; the quantity and owners of those orders are unknown.</p>
 <p>Price reaches 98 and then returns above 100. That return alone is not the complete buying condition. On the next pullback, price stops at 100.50, stays above 98 and begins rising again. This adds evidence that the old area is holding, compared with buying immediately from the first return.</p>
 <!-- Added English explanatory diagram: liquidity-stock-return-example-en.webp -->
@@ -67,14 +72,16 @@
 <p>The area near 110 is the next visible upper boundary, not a destination the market must reach. Compare the remaining room towards it with the distance to the planned exit if the idea fails. If entry is already close to 110, the potential reward may be too small relative to the planned risk. Skip the trade rather than assume the boundary will be reached or raise the loss budget.</p>
 <p>The alternative belongs to the same example. Price reaches 98 but stays below 100; an attempted return ends in another decline. That does not confirm buying after a presumed triggering of stops. Abandon the holding scenario instead of describing every further fall as one more sweep before the promised rise.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/liquiditypools2.webp.webp" /><img loading="lazy" src="/assets/img/content/liquiditypools2.webp" width="1808" height="870" alt="Price passing a boundary and possible stop activation" class="pictureImg"></picture></div>
-</section>
-<section><h2 id="topic-07">How to avoid liquidity-analysis mistakes</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07">How to avoid liquidity-analysis mistakes</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Before a trade, name the boundary, the possible order direction and the reaction you actually observed. “Price passed the low, returned and then held the area” is a chart observation. “A large fund bought and now must lift the market” adds information you do not have. Before <a href="/en/freestudying/re-entering-a-trade-after-a-stop-loss#topic-02" target="_blank" rel="noopener">buying again after a stop-loss</a>, check whether the level held on the next pullback.</p>
 <p>Do not keep moving the stop farther away after new excursions. A breach of the preselected condition changes the reason for the trade. Removing the order keeps the position open but does not restore that reason. If the required exit distance is too large before entry, reduce the quantity or skip the trade.</p>
 <p>For practice, save the chart before price passes the level and write the possible outcomes. Then record whether price held outside, returned inside or resumed movement after a pullback. Include failed ideas. This makes it harder to call every finished chart a successful liquidity sweep after seeing the result.</p>
-</section>
 
 
+
+</div></details></section>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="liquidity-pools" [dark]="isDark"></app-article-visual-practice>
 <section>
 

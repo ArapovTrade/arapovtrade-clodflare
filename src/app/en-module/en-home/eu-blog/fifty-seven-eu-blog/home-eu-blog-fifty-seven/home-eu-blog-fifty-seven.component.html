@@ -7,19 +7,20 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>VWAP indicator: calculation, settings and interpretation</h1></header>
-<article>
+<article class="article-folded">
 <p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Volume-weighted average price (VWAP)">VWAP</dfn></strong>, the volume-weighted average price, describes the average recorded price from a specified starting point, giving more weight to prices associated with more trading. It helps compare the current price with that calculated average. It does not reveal an asset’s fair value, a fund’s intentions or where price must move next.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/vwap-meaning-en.webp.webp" /><img src="/assets/img/content/vwap-meaning-en.webp" alt="Recorded prices and traded quantities form a volume-weighted average, not a forecast." class="pictureImg" loading="eager" fetchpriority="high" width="1672" height="941" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
 <!-- Added English explanatory diagram: vwap-meaning-en.webp -->
 
-<h2 id="topic-01" style="margin:36px 0 16px">What VWAP shows</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">What VWAP shows</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A session VWAP averages recorded trading prices, giving greater weight to prices associated with larger traded quantities. Its calculation starts again at the beginning of each trading session. Other settings can start at the beginning of a week, a month or a selected event. Before reading the line, check its starting point: two indicators called VWAP can cover different periods.</p>
 <p>The average need not be the price at which most trading occurred. Trading can be concentrated at two distant prices while the average falls between them. A distribution of trading across price levels requires more information than one average.</p>
 <!-- Added English explanatory diagram: vwap-start-distribution-en.webp -->
 
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/vwap2.png.webp 672w, /assets/img/reading/1000/vwap2.png.webp 1000w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/vwap2.png.webp" /><img src="/assets/img/content/vwap2.png" width="1000" height="500" alt="Choose the instrument, data source and session or anchor. From that start, divide the running sum of price times quantity by the running total of traded quantity to get VWAP. Compare the current price with this average." class="pictureImg" loading="lazy"></picture>
-<h2 id="topic-02" style="margin:36px 0 16px">How VWAP is calculated</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">How VWAP is calculated</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>When individual trades are available, multiply each trade’s price by its quantity, add those products and divide by the total quantity. In symbols, VWAP = sum of (price × quantity) / total quantity. Every observation must belong to the same selected period. Quantity means units traded, such as shares or contracts, not the number of people trading.</p>
 <!-- Added English explanatory diagram: vwap-trade-formula-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/vwap-trade-formula-en.webp.webp 672w, /assets/img/reading/896/vwap-trade-formula-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/vwap-trade-formula-en.webp" width="1448" height="1086" alt="Trade-level VWAP sums price times quantity and divides by total units traded within the same period." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
@@ -33,12 +34,14 @@
 <p>Each new observation adds to the accumulated totals. As earlier volume builds up, a new trade of the same size has less influence on the average. A sufficiently large new quantity can still move it substantially. With zero total volume, the division is undefined: a usable VWAP needs suitable volume data.</p>
 <!-- Added English explanatory diagram: vwap-accumulation-en.webp -->
 
-<h2 id="topic-03" style="margin:36px 0 16px">VWAP versus moving averages</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">VWAP versus moving averages</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <a href="https://arapovtrade.com/en/freestudying/moving-averages#topic-01" target="_blank" rel="noopener">simple moving average</a> usually averages prices over a fixed number of recent periods. Session VWAP accumulates price and volume from the session’s starting point. It does not discard the earliest bars after a fixed number of new bars unless a particular implementation explicitly uses a rolling window.</p>
 <p>A volume-weighted moving average, or VWMA, also uses volume, but normally covers a rolling window. The oldest bar leaves when a new one enters. Anchored VWAP keeps accumulating from its selected start. Before comparing these lines, check the calculation, price source and starting point rather than their colours alone.</p>
 <!-- Added English explanatory diagram: vwap-window-comparison-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/vwap-window-comparison-en.webp.webp" /><img src="/assets/img/content/vwap-window-comparison-en.webp" width="1280" height="801" alt="Session and anchored VWAP accumulate from a start; SMA and VWMA normally use a rolling window, with VWMA volume weighting." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
-<h2 id="topic-04" style="margin:36px 0 16px">Data sources and trading sessions</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">Data sources and trading sessions</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>VWAP uses the trades supplied by its data source. Futures data can describe one contract on one exchange. Share data can cover a single venue or a combined feed. Do not assume that every share chart includes all trading in that share: first check which trades the provider includes.</p>
 <p>The same cryptocurrency pair can have different trades, prices and volumes on different exchanges. One exchange’s VWAP is not the average entry price of every holder of the coin. In a market open around the clock, a daily reset is a selected boundary. Check its time and rules. Switching data providers can change the line without changing the formula.</p>
 <!-- Added English explanatory diagram: vwap-data-coverage-en.webp -->
@@ -49,7 +52,8 @@
 <p>For a session line, check whether the calculation includes trading before and after the main session. Platforms can include different bars. Match the instrument, provider, session, price source and chart interval before comparing values. On an unfinished bar, its high, low, close and volume can change, so the current VWAP can change too.</p>
 <!-- Added English explanatory diagram: vwap-session-checks-en.webp -->
 
-<h2 id="topic-05" style="margin:36px 0 16px">VWAP as an execution benchmark</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">VWAP as an execution benchmark</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>VWAP can be a benchmark for evaluating an order’s execution over an agreed period. A purchase average below the comparable benchmark is cheaper relative to it; for a sale, the comparison reverses. The period and data must match. Comparing a morning purchase with the whole day is a different assessment that includes subsequent market movement.</p>
 <p>An <a href="https://arapovtrade.com/en/freestudying/order-types#topic-08" target="_blank" rel="noopener">execution algorithm</a> can distribute a large order over time while trying to approach VWAP. <a class="linkrefinto" href="https://www.interactivebrokers.com/docs/tws-api/order-types/algorithmic-orders/ib-algorithms/vwap" target="_blank" rel="noopener noreferrer">Interactive Brokers describes its VWAP algorithm as a best-effort attempt</a>: reaching the benchmark or filling the entire order is not guaranteed. An algorithmic order and a calculated line on a chart are different tools.</p>
 <!-- Added English explanatory diagram: vwap-execution-benchmark-en.webp -->
@@ -57,7 +61,8 @@
 <p>That use does not establish that every fund buys near the line or that price must return to it. VWAP averages completed trades involving both buyers and sellers. It does not reveal a particular buyer’s entry, later exits or remaining holdings. You cannot conclude that everyone who bought above VWAP is still holding a loss.</p>
 <!-- Added English explanatory diagram: vwap-holdings-en.webp -->
 
-<h2 id="topic-06" style="margin:36px 0 16px">Reading VWAP on a chart</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06" style="margin:36px 0 16px">Reading VWAP on a chart</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Price above the line is above the calculated average for the selected period; price below it is below that average. This is a comparison, not an instruction to buy or sell. Sustained movement on one side can help describe the current trend. A large distance from the line does not automatically make the asset expensive or cheap.</p>
 <p>Near VWAP, observe whether price pauses, crosses and returns, or continues through. A reclaim describes a move back across the line followed by holding on the other side; a rejection describes an approach followed by a turn away. Define what counts as holding or turning before testing the observation. A touch alone does not establish either outcome.</p>
 <p> Start with price structure and <a href="https://arapovtrade.com/en/freestudying/chart-reading#topic-05" target="_blank" rel="noopener">meaningful levels</a>, then ask whether VWAP adds useful information. The chart-reading guide develops that first step. A price level and VWAP at the same place are not necessarily independent confirmations: both can reflect the same price history. Record the subsequent reaction instead of assuming the overlap will hold.</p>
@@ -67,18 +72,21 @@
 <!-- Added English explanatory diagram: vwap-return-continuation-en.webp -->
 
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/941/vwap3.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/vwap3.png.webp" /><img src="/assets/img/content/vwap3.png" width="941" height="706" alt="Four VWAP examples show repeated crossings in a range, a trend above the line, a reclaim that crosses and holds above it, and a rejection that approaches and turns away." class="pictureImg" loading="lazy"></picture>
-<h2 id="topic-07" style="margin:36px 0 16px">What VWAP bands show</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07" style="margin:36px 0 16px">What VWAP bands show</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>VWAP bands plot boundaries above and below the average. TradingView offers a <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/" target="_blank" rel="noopener noreferrer">standard-deviation mode</a>, which measures how widely prices differ from the average, and a percentage mode. The formula for that spread and volume weighting depend on the implementation. The same multiplier can therefore produce different widths in different modes.</p>
 <p>Touching an upper band shows a distance from the selected calculation, not compulsory overpricing; touching a lower band does not compel a recovery. Two bands do not establish a fixed probability that future prices will stay inside them. During sustained movement, price can continue near an outer boundary instead of returning to the centre.</p>
 <!-- Added English explanatory diagram: vwap-band-meaning-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/vwap-band-meaning-en.webp.webp" /><img src="/assets/img/content/vwap-band-meaning-en.webp" width="1200" height="751" alt="VWAP band modes can yield different widths; touching a band neither compels reversal nor establishes a fixed containment probability." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
-<h2 id="topic-08" style="margin:36px 0 16px">Setting up VWAP and Anchored VWAP</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">08</span><h2 id="topic-08" style="margin:36px 0 16px">Setting up VWAP and Anchored VWAP</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In TradingView, add Volume Weighted Average Price to the price chart. Check <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000502018-volume-weighted-average-price-vwap/" target="_blank" rel="noopener noreferrer">Anchor Period, which sets the start or reset</a>, Source, which chooses the price input, and the band mode. HLC3 was defined above. A session calculation on a chart where one bar represents the entire session loses the within-session detail. Use a smaller chart interval if that detail is the task.</p>
 <p>Anchored VWAP accumulates from a selected point, such as an event or a visible high or low, rather than necessarily resetting every day. With a fixed anchor, subsequent data keep entering the same totals. Moving the anchor changes the period being described and therefore changes the question the line answers.</p>
 <p>Choose a manual anchor for an identifiable reason, not by moving it after a failed observation until the chart looks convincing. If a low was only identifiable after later bars, a historical test must not treat its selection as available earlier. An automatic anchored indicator can move its start when a new extreme or maximum-volume bar appears. Read that rule separately from the behaviour of a fixed manual anchor.</p>
 <!-- Added English explanatory diagram: vwap-anchor-checks-en.webp -->
 
-<h2 id="topic-09" style="margin:36px 0 16px">How to test a VWAP rule</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">09</span><h2 id="topic-09" style="margin:36px 0 16px">How to test a VWAP rule</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>My <a href="https://arapovtrade.com/en/freestudying/freeeducation#effort" target="_blank" rel="noopener">course’s section on volume analysis</a> examines trading activity and the response of price. The average can help describe a selected period, while the behaviour of price near meaningful areas still needs to be observed directly.</p>
 <p>I use a four-hour bar to <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=1371s" target="_blank" rel="noopener noreferrer">compare exchange volume with tick volume (22:51)</a>. One tells me how many shares changed hands. The other counts quote updates. Which one you use determines how much weight that bar carries in your VWAP calculation.</p>
 <p>To test a VWAP condition, record the data source, starting point, reaction required and time of observation. Compare the same actions with and without that condition, retaining failures as well as apparent successes. The risk-management guide addresses the <a href="https://arapovtrade.com/en/freestudying/risk-management#topic-02" target="_blank" rel="noopener">planned money loss</a>; an attractive line does not set that budget.</p>
@@ -87,6 +95,7 @@
 
 
 
+</div></details>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="vwap-indicator" [dark]="isDark"></app-article-visual-practice>
 <h2 id="topic-10" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>How does VWAP work?</span></summary><div class="library-faq-answer"><p>VWAP is the average price over a defined period, weighted by trading volume. Multiply each trade’s price by its quantity, add the results and divide by the total quantity. A session VWAP resets when the trading session starts, and a bar-based VWAP approximates the trade-by-trade calculation.</p></div></details>

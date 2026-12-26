@@ -18,6 +18,9 @@ class TargetScroll {
       const target = this.document.getElementById(id);
       const view = this.document.defaultView;
       if (!target || !view) return;
+      // Reveal the native article accordion before measuring a deep link.
+      const fold = target.closest<HTMLDetailsElement>('details.article-fold-section');
+      if (fold) fold.open = true;
       if (offset === undefined) {
         // A large change in document height or a quick Back can cancel a
         // smooth scroll. Position the results as soon as the list is rendered.

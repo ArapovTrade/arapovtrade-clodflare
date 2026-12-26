@@ -9,14 +9,14 @@
 <header>
 <h1>Індикатор MACD: лінії, гістограма та перевірка сигналів</h1>
 </header>
-<article>
+<article class="article-folded">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">MACD</span></dfn> показує різницю двох згладжених середніх ціни. За його лініями й стовпчиками можна порівняти просування руху та зміну розривів. Щоб прочитати показання, потрібно відрізнити основну лінію, її сигнальну середню та нуль.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/macd-indicator-opening-uk.webp.webp" /><img src="/assets/img/content/macd-indicator-opening-uk.webp" alt="Розрив між двома середніми ціни збільшує або зменшує їхню різницю; у точці перетину різниця дорівнює нулю" class="pictureImg" loading="eager" fetchpriority="high" width="1774" height="887" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
 <!-- UK educational illustration -->
 
 <p>Індикатор перераховує доступні ціни. Корисне запитання до нього конкретне: чи змінилося співвідношення середніх і що при цьому відбулося на самій ціні?</p>
-<h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Як розрахувати лінії MACD і гістограму</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Як розрахувати лінії MACD і гістограму</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Назва Moving Average Convergence Divergence означає сходження й розходження ковзних середніх. Індикатор розробив <a class="linkrefinto" href="https://www.oreilly.com/library/view/technical-analysis-power/0131479024/0131479024_ch08.html" target="_blank" rel="noopener noreferrer">Джеральд Аппель</a>. У поширеному варіанті основна лінія дорівнює різниці експоненціальних середніх EMA за 12 і 26 періодів. Період тут є кількістю свічок; свічка об’єднує ціни за один часовий інтервал.</p>
 <p>Експоненціальна середня надає свіжим цінам більшу вагу, зберігаючи вплив попереднього розрахунку. Коротша, швидка EMA зазвичай раніше реагує на зміну, ніж довша, повільна. Механізм згладжування окремо розкриває матеріал про <a href="https://arapovtrade.com/uk/freestudying/moving-averages#topic-01" target="_blank" rel="noopener">ковзні середні</a>.</p>
 <p>Зараз я можу показати вам обидві EMA на останній закритій свічці. А якою буде відстань між ними, коли закриється наступна? Для цього треба знати, <a class="linkrefinto" href="https://www.youtube.com/watch?v=cwTS-V00I_o&amp;t=2471s" target="_blank" rel="noopener noreferrer">де закриється сама свічка (41:11)</a>.</p>
@@ -29,7 +29,8 @@
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/macd-calculation-uk.webp.webp" /><img src="/assets/img/content/macd-calculation-uk.webp" width="1774" height="887" alt="Навчальні значення акції: EMA12 105, EMA26 102, MACD 3, сигнал 2 та гістограма 1 долар" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture></div>
 <p>Результат виражений в одиницях ціни, а не у відсотках. Однакові значення різних інструментів не доводять однакової сили руху: ціни та масштаби коливань можуть різнитися. MACD не має фіксованої верхньої чи нижньої межі, тому універсального числа перекупленості для нього немає.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/macdindicator2-uk.png.webp 672w, /assets/img/reading/900/macdindicator2-uk.png.webp 900w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/macdindicator2-uk.png.webp" /><img src="https://arapovtrade.com/assets/img/content/macdindicator2-uk.png" width="900" height="600" alt="Умовна тижнева схема ф’ючерса на японську єну. У точці A MACD перетинає сигнальну лінію, і гістограма змінює знак. У точці B MACD перетинає нуль, коли швидка EMA ціни перетинає повільну." loading="lazy" /></picture>
-<h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Перетин сигнальної лінії MACD і перехід через нуль</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Перетин сигнальної лінії MACD і перехід через нуль</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Коли основна лінія проходить сигнальну знизу вгору, гістограма переходить із від’ємних значень у додатні. За зворотного перетину вона стає від’ємною. Це два відображення тієї самої зміни різниці, а не два незалежні підтвердження.</p>
 <!-- UK educational illustration -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/macd-signal-cross-uk.webp.webp" /><img src="/assets/img/content/macd-signal-cross-uk.webp" width="1454" height="727" alt="Перетини MACD і сигналу в обидва боки змінюють знак гістограми та описують одну подію" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture></div>
@@ -45,7 +46,8 @@
 <p>Флет є коливанням ціни в діапазоні без стійкого просування в один бік. Повернення всередині нього можуть багато разів змінювати порядок ліній. Якщо кожне пересічення перетворювати на нову угоду, часті зміни відкритих купівель чи продажів додають витрат. Потрібно <a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-system#topic-05" target="_blank" rel="noopener">перевірити всі умови входу й виходу</a>, включно з невдалими перетинами.</p>
 <!-- UK educational illustration -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/macd-range-uk.webp.webp" /><img src="/assets/img/content/macd-range-uk.webp" width="1774" height="887" alt="Повторні перетини у флеті додають витрат за частих змін угод; невдалі випадки теж перевіряють" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture></div>
-<h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Що означає дивергенція MACD</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Що означає дивергенція MACD</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Дивергенція MACD</span></dfn> є розбіжністю відповідних поворотних точок ціни й індикатора. За звичайного ведмежого варіанта ціна формує вищу вершину, а MACD нижчу. За бичачого ціна формує нижчий мінімум, а мінімум MACD вищий за попередній.</p>
 <!-- UK educational illustration -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/macd-divergence-uk.webp.webp" /><img src="/assets/img/content/macd-divergence-uk.webp" width="1574" height="787" alt="Звичайна ведмежа та бичача дивергенція: відповідні вершини або мінімуми ціни й основної лінії MACD" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;"></picture></div>
@@ -54,7 +56,8 @@
 <p>Після розбіжності перевірте, чи перестала ціна оновлювати важливу вершину або мінімум, чи утворила протилежну послідовність поворотів і як реагує біля позначеної області. <a href="https://arapovtrade.com/uk/freestudying/chart-reading#topic-04" target="_blank" rel="noopener">Читання графіка</a> пояснює ці спостереження докладніше. Дивергенція ставить питання для перевірки, але не визначає готового входу.</p>
 <!-- UK educational illustration -->
 
-<h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Налаштування та часовий масштаб</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Налаштування та часовий масштаб</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Параметри 12, 26, 9 задають періоди швидкої, повільної та сигнальної середніх. Це поширений початковий набір, а не доведений найкращий варіант кожного ринку. На годинному графіку використовують годинні дані, на денному — денні; однакові числа не означають однакового часу.</p>
 <p>Коротші періоди зазвичай сильніше реагують на свіжі зміни, довші згладжують більше. Швидша реакція не гарантує точнішого рішення. Для іншого набору спочатку зафіксуйте параметри, потім застосуйте їх до всіх відібраних випадків.</p>
 <!-- UK educational illustration -->
@@ -67,7 +70,8 @@
 <p>Таймфрейм є тривалістю однієї свічки. На меншому масштабі місцеве зниження може дати від’ємний MACD, поки на більшому він додатний. Різні послідовності цін описують різні частини руху; їх не потрібно сприймати як голосування про майбутнє.</p>
 <!-- UK educational illustration -->
 
-<h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Як перевіряти MACD разом із ціною</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Як перевіряти MACD разом із ціною</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><a href="https://arapovtrade.com/uk/freestudying/stochastic-oscillator#topic-01" target="_blank" rel="noopener">Стохастик</a> порівнює закриття з максимумом і мінімумом вибраного діапазону, MACD порівнює середні. Тому їхні події не зобов’язані збігатися. <a href="https://arapovtrade.com/uk/freestudying/rsi-indicator#topic-02" target="_blank" rel="noopener">RSI</a> також використовує інше співвідношення цінових змін. Усі три індикатори розраховують за ціною, тому збіг їхніх показань сам по собі не є незалежним підтвердженням руху.</p>
 <p>У <a href="https://arapovtrade.com/uk/freestudying/freeeducation#indicatorsInTrading" target="_blank" rel="noopener">розділі курсу про індикатори</a> я залишаю основою структуру руху, рівні та порівняння ціни з торговим обсягом, кількістю проторгованих одиниць. Після збитку я спочатку пропоную перевірити виконання правила. Налаштування зберігають для навчальної серії, а момент їх зміни записують окремо.</p>
 <!-- UK educational illustration -->
@@ -83,6 +87,7 @@
 
 
 
+</div></details>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" kind="macd-indicator" [dark]="isDark"></app-article-visual-practice>
 <h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2>
 <div class="library-faq">

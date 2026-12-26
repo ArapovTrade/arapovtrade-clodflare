@@ -7,11 +7,11 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>DeFi explained: swaps, loans, returns and risks</h1></header>
-<article>
+<article class="article-folded">
 <p id="topic-intro"><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="DeFi">DeFi</dfn></strong>, short for decentralised finance, covers financial operations carried out through programs on a blockchain, a shared record of network transactions. These include exchanging tokens, borrowing and supplying assets for other participants to use. Instead of using a conventional bank account, you sign actions with a crypto wallet. Before committing funds, establish where the assets go, what pays the return and what conditions govern getting them back.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/defi-intro-en.webp.webp" /><img src="/assets/img/content/defi-intro-en.webp" alt="Before committing funds to DeFi, check where assets go, what pays the return and how funds can return; a wallet signature does not remove the conditions." class="pictureImg" loading="eager" fetchpriority="high" width="1672" height="941" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
-<section><h2 id="topic-01" style="margin:36px 0 16px">How a DeFi operation works</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">How a DeFi operation works</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>DeFi uses liquidity pools that hold assets for swaps, <a href="https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-01" target="_blank" rel="noopener">stablecoins</a> intended to track a reference value, and price oracles, services that supply external prices to programs. Users can swap tokens, supply assets for lending, borrow against committed assets or provide liquidity for other users’ swaps. A quoted return does not establish profit: losses can arise from changing asset prices, borrowing costs, pool rules or program failures.</p>
 <p> These services can depend on one another, so a problem with a stablecoin or price feed can affect a connected loan or pool. A smart contract is a program on a blockchain that carries out defined actions when its conditions are met. You sign a request with your wallet, the network processes it and the program updates the asset records.</p>
 <p> The website is usually an interface to that program. Check the network and contract address; a familiar name or logo does not establish that you are using the intended service.</p>
@@ -23,8 +23,9 @@
 <!-- English educational illustration: defi-permissions-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/defi-permissions-en.webp.webp" /><img loading="lazy" src="/assets/img/content/defi-permissions-en.webp" width="2400" height="1600" alt="Wallet connection does not necessarily move funds; later signatures may permit spending, so check the recipient, token and limit." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-02" style="margin:36px 0 16px">Token swaps, liquidity pools and impermanent loss</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">Token swaps, liquidity pools and impermanent loss</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A decentralised exchange, or DEX, lets users exchange assets through a blockchain. One design uses a liquidity pool: tokens participants have deposited into a program. An automated market maker, or AMM, calculates exchange terms under the pool's rules. Other exchanges can use different formulas or order books, lists of waiting buy and sell orders.</p>
 <p>A swap removes one token from a pool and adds another, changing the available quantities. A trade that is large relative to those quantities can worsen its own average exchange price. This is price impact. Conditions can also change while the request waits to be processed. A slippage tolerance sets an acceptable execution limit; it does not remove the trade's own effect on price. The <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/memecoins#topic-02" target="_blank" rel="noopener">memecoin sale example</a> shows how selling a holding valued at $200 on screen can bring in just $120 before fees.</p>
 <p>For a swap of a fixed amount, the interface may specify a minimum quantity to receive. If execution cannot satisfy it, the transaction fails under the program's rules. A network fee may still be charged for processing that failed transaction. Before signing, compare the estimated output with the minimum output, the exchange fee and the network fee.</p>
@@ -33,8 +34,9 @@
 <!-- English educational illustration: defi-pool-comparison-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/defi-pool-comparison-en.webp.webp" /><img loading="lazy" src="/assets/img/content/defi-pool-comparison-en.webp" width="2400" height="1600" alt="Pool shares contain changing token quantities and can fall behind keeping the original tokens; fees need not offset the difference." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-03" style="margin:36px 0 16px">Collateral-backed loans and liquidation</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">Collateral-backed loans and liquidation</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In a lending protocol, some participants supply tokens and others borrow against collateral, assets committed to support the debt. For example, a user can supply ETH and borrow stablecoins while keeping the collateral dependent on the ETH price. The loan must be repaid in the specified asset with accrued interest. Falling collateral value and growing debt can both weaken the borrower's position.</p>
 <p>The maximum permitted initial loan and the liquidation threshold are different settings. Liquidation allows other participants to repay eligible debt and receive collateral with an incentive under the protocol's rules. Valuation commonly uses a price oracle, a service that supplies prices to the program. Incorrect price data can therefore affect the collateral assessment too.</p>
 <p>Aave uses a <a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noopener">health factor</a> to assess debt coverage after applying the liquidation threshold. Consider one hypothetical collateral asset worth USD 2,000, a threshold of 80% and debt worth USD 1,000. The health factor is 2,000 × 0.8 ÷ 1,000 = 1.6.</p>
@@ -43,8 +45,9 @@
 <!-- English educational illustration: defi-health-factor-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/defi-health-factor-en.webp.webp" /><img loading="lazy" src="/assets/img/content/defi-health-factor-en.webp" width="2800" height="1867" alt="Hypothetical Aave health factor falls from 1.6 to 0.96 as collateral falls from USD 2,000 to USD 1,200 with unchanged 80% threshold and USD 1,000 debt." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-04" style="margin:36px 0 16px">Where returns come from and what TVL measures</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">Where returns come from and what TVL measures</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>The source of a payment depends on the operation. Suppliers may receive borrowers' interest, while exchange-pool providers may receive part of traders' fees. A protocol may also distribute reward tokens. Receiving those tokens is not the same as receiving cash income: their price, saleability and distribution conditions affect the outcome.</p>
 <p>An advertised annual rate often reflects current conditions rather than a rate locked in for the next year. Annual percentage rate, or APR, normally excludes reinvesting the return. Annual percentage yield, or APY, includes assumed compounding, earning a further return on reinvested rewards. Compare the payment asset, calculation method, reinvestment frequency and costs. Check separately what funds the reward.</p>
 
@@ -53,8 +56,9 @@
 <p>TVL is not the quantity available for a particular swap or withdrawal. A large total can span different assets and operations. Check the availability of the token you need, actual costs and the source of rewards alongside that total. A long operating history and a large recorded value are information about a service, not substitutes for examining its rules and dependencies.</p>
 <!-- English educational illustration: defi-return-sources-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/defi-return-sources-en.webp.webp" /><img loading="lazy" src="/assets/img/content/defi-return-sources-en.webp" width="2800" height="2100" alt="DeFi payments can come from interest paid by borrowers, trading fees or reward tokens. APR normally excludes reinvestment, while APY assumes compounding. The value locked in a protocol can rise when the deposited tokens become more expensive, even if their quantities stay the same." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
-</section>
-<section><h2 id="topic-05" style="margin:36px 0 16px">Checks before using DeFi</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">Checks before using DeFi</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A code audit can identify weaknesses without guaranteeing their absence. Check which version and programs were examined, whether anything changed afterwards and who can make further changes. Losses can also arise through price data, a linked token, a bridge between networks or permission to spend assets, rather than a defect in the core program alone.</p>
 <p>Record the network, program addresses, purpose of the operation, payment source and conditions for recovering funds. Read withdrawal restrictions, collateral rules and management powers. Check whether you can revoke an unwanted spending permission and which assets it covers. <a href="https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-03" target="_blank" rel="noopener">Crypto risks and scams</a> explains common deception and wallet-protection problems.</p>
 <!-- English educational illustration: defi-audit-dependencies-en.webp -->
@@ -62,8 +66,9 @@
 
 <p>In my course, the <a href="https://arapovtrade.com/en/freestudying/freeeducation#size" target="_blank" rel="noopener">section on calculating quantity</a> starts with the instrument's parameters and the money the trader is prepared to lose. That check has a limit here: a market-price stop cannot protect against a program defect or an authorised token transfer. Separately assess what you could lose if a program or dependency fails, and practise the action in a learning environment when the protocol provides one.</p>
 <p>A small test operation helps check the steps and costs, but does not establish future safety. If you cannot explain the payment source or the conditions for getting funds back, a high advertised rate does not supply the missing information. Find those conditions in the documentation and identify which dependencies remain outside your control.</p>
-</section>
 
+
+</div></details></section>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="defi" [dark]="isDark"></app-article-visual-practice>
 <section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq"><details class="highlight-box owl_link-box" name="article-faq"><summary><span>What is DeFi?</span></summary><div class="library-faq-answer"><p>DeFi covers financial operations through blockchain programs, such as token exchanges and loans backed by assets committed to support the debt. A wallet signs the actions. Removing a bank does not remove risks arising from programs, assets or external data.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Why can a liquidity pool produce a loss?</span></summary><div class="library-faq-answer"><p>The token quantities in a pool share change under the pool's rules. As relative prices move, its value can fall behind simply keeping the original tokens. Fees need not offset that difference, and the tokens and program can introduce other losses.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Where does a DeFi return come from?</span></summary><div class="library-faq-answer"><p>Payments may come from a share of trading fees, borrowers' interest or reward tokens. Check the payment source, payment asset and costs. More tokens do not necessarily mean a greater money value.</p></div></details></div></section>
 <section><p class="article-author-compact" id="topic-07"><em>Author:</em>&nbsp;<a href="https://arapovtrade.com/en">Igor Arapov</a></p></section>

@@ -7,18 +7,19 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>Relative Strength Index (RSI): calculation and how to read it</h1></header>
-<article>
+<article class="article-folded">
 <p>RSI, the <strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Relative Strength Index">Relative Strength Index</dfn></strong>, compares average upward and downward price changes and puts the result on a scale from 0 to 100. A high reading means upward changes dominate its calculation; a low reading means downward changes dominate. It does not count buyers or predict that price must turn at 30 or 70.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/rsi-meaning-en.webp.webp" /><img src="/assets/img/content/rsi-meaning-en.webp" alt="RSI compares average upward and downward price changes on a scale from zero to one hundred." class="pictureImg" loading="eager" fetchpriority="high" width="1672" height="941" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:28px auto;"></picture>
 
 <!-- Added English explanatory diagram: rsi-meaning-en.webp -->
 
-<h2 id="topic-01" style="margin:36px 0 16px">What RSI measures</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">What RSI measures</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>J. Welles Wilder introduced RSI in his 1978 book <a class="linkrefinto" href="https://archive.org/details/newconceptsintec00wild" target="_blank" rel="noopener noreferrer">New Concepts in Technical Trading Systems</a>. It is an oscillator, an indicator with a bounded numerical scale. The usual setting uses <a class="linkrefinto" href="https://archive.org/details/newconceptsintec00wild" target="_blank" rel="noopener noreferrer">closing prices and a length of 14 bars</a>. Each bar represents a period on the chart, such as a minute, an hour or a day, so 14 periods do not always mean two weeks.</p>
 <p>RSI measures the size of changes, not just how many bars rose. Several small increases and one large fall can produce a different picture from counting rising and falling bars. A reading of 60 does not mean that 60% of participants are buying or that a trade has a 60% chance of profit. The calculation contains no information about their money or intentions.</p>
 <p>The name relative strength refers here to gains versus losses in one instrument's price. Comparing a share with a market index requires a different calculation. The <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/trading-indicators#topic-02" target="_blank" rel="noopener">trading-indicators guide</a> explains how RSI fits alongside other ways of processing chart data.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/rsiindex4.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/rsiindex4.png.webp" /><img src="https://arapovtrade.com/assets/img/content/rsiindex4.png" width="1050" height="525" alt="Schematic rising price chart with RSI(14) staying above 70, showing that an overbought reading alone does not time a reversal." loading="lazy"></picture>
-<h2 id="topic-02" style="margin:36px 0 16px">How RSI is calculated</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">How RSI is calculated</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>For each bar, subtract the previous closing price from the new close. If the close rose, record the increase as a gain and zero as the loss. If it fell, record the size of the decrease as a positive loss and zero as the gain. If the close is unchanged, both are zero. Average each complete series separately, keeping these zeros in the calculation.</p>
 <!-- Added English explanatory diagram: rsi-change-series-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/rsi-change-series-en.webp.webp" /><img src="/assets/img/content/rsi-change-series-en.webp" width="2400" height="1024" alt="For each closing-price change, record a gain and zero loss, zero gain and a positive loss, or zeros for an unchanged close; retain zero entries in both averages." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
@@ -29,14 +30,16 @@
 <p>If average loss is zero and average gain is positive, RSI is treated as 100. With zero gain and positive loss, it is 0. If both are zero, the original ratio is undefined; what the platform displays on completely unchanged data depends on its implementation. Do not turn that special case into a trading signal.</p>
 <!-- Added English explanatory diagram: rsi-formula-cases-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/rsi-formula-cases-en.webp.webp" /><img src="/assets/img/content/rsi-formula-cases-en.webp" width="1672" height="941" alt="RS = average gain / average loss; RSI = 100 − 100 / (1 + RS). Equal nonzero averages give 50; zero loss with a positive gain gives 100; zero gain with a positive loss gives 0. Both averages zero leave an undefined ratio; platform displays vary." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
-<h2 id="topic-03" style="margin:36px 0 16px">A simple RSI calculation example</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">A simple RSI calculation example</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Use an illustrative share priced in US dollars. After the initial average of 14 changes, average gain is USD 1.50 and average loss is USD 1. Then RS = 1.50 / 1 = 1.5, and RSI = 100 − 100 / 2.5 = 60. These averages include the zero entries in each respective series, not only the bars with gains or losses.</p>
 <!-- Added English explanatory diagram: rsi-example-initial-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/rsi-example-initial-en.webp.webp" /><img src="/assets/img/content/rsi-example-initial-en.webp" width="3344" height="1882" alt="Illustrative share in USD: average gain 1.50 and average loss 1 give RS 1.5 and RSI 60; both average series include zero entries." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 <p>The next bar closes USD 2 higher. Updated average gain is (1.50 × 13 + 2) / 14 ≈ 1.5357; updated average loss is (1 × 13 + 0) / 14 ≈ 0.9286. Their ratio is about 1.6538, giving RSI of about 62.32. The new gain lifts the reading, but earlier losses still affect it. Keep full precision inside the calculation and round only the displayed result.</p>
 <!-- Added English explanatory diagram: rsi-example-update-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/rsi-example-update-en.webp.webp" /><img src="/assets/img/content/rsi-example-update-en.webp" width="1440" height="810" alt="After the illustrative share closes USD 2 higher, Wilder averages become about 1.5357 for gains and 0.9286 for losses; RS is about 1.6538 and RSI about 62.32." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
-<h2 id="topic-04" style="margin:36px 0 16px">What do RSI levels 30 and 70 mean?</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">What do RSI levels 30 and 70 mean?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Readings above 70 are traditionally called overbought, and readings below 30 oversold. These names describe an extreme balance of recent price changes in RSI. They do not establish that an asset is too expensive or too cheap compared with its underlying value.</p>
 <p>RSI can remain high while a strong upward move continues, or low while price keeps falling. Selling solely because it exceeds 70, or buying solely because it falls below 30, can put the trade against an ongoing move. Returning from an extreme zone also does not guarantee a reversal.</p>
 <!-- Added English explanatory diagram: rsi-extreme-readings-en.webp -->
@@ -45,7 +48,8 @@
 <p>RSI's usual operating range can shift upward during rising markets and downward during falling markets. In <a href="https://www.ifta.org/assets/docs/d_ifta_journal_22.pdf#page=77" target="_blank" rel="noopener">Constance Brown’s examples</a>, RSI in a bull market found support around 40–46 and rose towards 80–90. In a bear market, rallies stalled around 65–68 and RSI fell towards 20–30. These are observed models, not mandatory limits for every instrument. Interpret 30, 50 and 70 with the chosen settings and the current price movement.</p>
 <!-- Added English explanatory diagram: rsi-market-context-en.webp -->
 
-<h2 id="topic-05" style="margin:36px 0 16px">Choosing the RSI length and timeframe</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">Choosing the RSI length and timeframe</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A length of 14 is a common starting point, not the best setting for every trade. Shorter lengths generally respond faster and reach extremes more often; longer lengths smooth changes more. Faster response does not itself mean a more accurate signal. Test the length together with a specific rule rather than changing it after each loss.</p>
 <p>The timeframe is the duration of one bar. A 14-period RSI on an hourly chart processes hourly closes; on a daily chart it processes daily closes. High and moderate readings on different charts can both be correct because they use different data sequences. How to combine charts is a rule of the chosen trading system, not an automatic property of RSI.</p>
 <!-- Added English explanatory diagram: rsi-length-timeframe-en.webp -->
@@ -54,7 +58,8 @@
 <p>To compare platforms, match the instrument, price feed, timeframe, input price and length. Initial averaging and available history matter too. The unfinished bar's latest price keeps changing, so its RSI can change. If the rule requires a completed bar, check the final reading rather than a temporary crossing that later disappears.</p>
 <!-- Added English explanatory diagram: rsi-platform-checks-en.webp -->
 
-<h2 id="topic-06" style="margin:36px 0 16px">What RSI divergence means</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06" style="margin:36px 0 16px">What RSI divergence means</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Divergence means selected price extremes and RSI extremes disagree. In ordinary bullish divergence, price makes a lower low while the corresponding RSI low is higher. In bearish divergence, price makes a higher high while RSI's corresponding high is lower. Compare two matching swings on the same chart, not unrelated points from different periods.</p>
 <p>The disagreement shows that the new price extreme is not accompanied by the same gain-to-loss relationship in RSI. It may precede a pullback, sideways movement or reversal, but it does not set their timing. Several divergences can appear while a strong trend continues. If a program identifies an extreme only after later bars, that completed marker was not available at the extreme itself.</p>
 <!-- Added English explanatory diagram: rsi-divergence-en.webp -->
@@ -67,7 +72,8 @@
 <p>When using RSI alongside another indicator, check whether both use the same price data. <a href="https://arapovtrade.com/en/freestudying/macd-indicator#topic-01" target="_blank" rel="noopener">MACD</a> compares moving averages of price. Both indicators can react to the same price changes, so their agreement can reflect a single piece of evidence.</p>
 <!-- Added English explanatory diagram: rsi-shared-input-en.webp -->
 
-<h2 id="topic-07" style="margin:36px 0 16px">Using RSI without expecting a forecast</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07" style="margin:36px 0 16px">Using RSI without expecting a forecast</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In the <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/freeeducation#indicatorsInTrading" target="_blank" rel="noopener">course's section on indicators</a>, I explain their supporting role. My approach begins with price structure, levels and trading volume, the quantity traded in the selected data source.</p>
 <p>The optional <a class="linkrefinto" href="https://www.youtube.com/watch?v=cwTS-V00I_o&amp;t=2456s" target="_blank" rel="noopener noreferrer">video on indicator lag</a> explains why I do not build training around finding a perfect indicator. Describe what price is doing first, then ask what additional information the line gives.</p>
 <!-- Added English explanatory diagram: rsi-supporting-role-en.webp -->
@@ -77,6 +83,7 @@
 
 
 
+</div></details>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="rsi-indicator" [dark]="isDark"></app-article-visual-practice>
 <h2 id="topic-08" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>What does RSI show in simple terms?</span></summary><div class="library-faq-answer"><p>RSI compares average upward and downward price changes on a scale from 0 to 100. It does not count buyers and sellers or display the probability of profit.</p></div></details>

@@ -7,12 +7,12 @@
          <div class="free-courses_main-container">
            <main lang="uk">
 <header><h1>Стохастик: розрахунок, згладжування та перевірка сигналів</h1></header>
-<article>
+<article class="article-folded">
 <p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Стохастик</span></dfn>, або Stochastic Oscillator,</strong> порівнює ціну закриття з найвищою та найнижчою цінами вибраного відрізка графіка. Результат показують на шкалі від 0 до 100. Це допомагає визначити положення закриття всередині діапазону й відділити його від подальшого згладжування ліній.</p>
 <!-- Ukrainian educational illustration: stochastic-intro-uk.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/stochastic-intro-uk.webp.webp 672w, /assets/img/reading/896/stochastic-intro-uk.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/stochastic-intro-uk.webp" width="1234" height="617" alt="Стохастик порівнює закриття з межами вибраного вікна на шкалі від 0 до 100; початкове положення відрізняється від згладженої лінії" class="pictureImg" loading="eager" fetchpriority="high" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture></div>
 <p>Високе показання саме не визначає майбутнього падіння, низьке не обіцяє зростання. Для перевірки важливо назвати подію: наближення до межі шкали, вихід із зони чи перетин двох ліній. Ці умови описують різні зміни.</p>
-<section><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Як стохастик порівнює закриття з діапазоном</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Як стохастик порівнює закриття з діапазоном</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Індикатор пов’язують із <a class="linkrefinto" href="https://cmtassociation.org/technically_speaking/technically-speaking-may-2011/" target="_blank" rel="noopener noreferrer">Джорджем Лейном та його колегами</a>. На панелі основну лінію називають <strong>%K</strong>, сигнальну <strong>%D</strong>. Свічка або бар об’єднує ціни за один часовий інтервал. Період розрахунку задає кількість таких інтервалів, за які шукають найвищу та найнижчу ціни.</p>
 <p>Для початкового розрахунку беруть останнє закриття, найнижчий мінімум і найвищий максимум вибраних барів. Відстань між максимумом і мінімумом є шириною діапазону. Відстань від мінімуму до закриття ділять на цю ширину й множать на 100: <strong>початковий %K = (закриття − мінімум) / (максимум − мінімум) × 100</strong>.</p>
 <!-- Ukrainian educational illustration: stochastic-formula-uk.webp -->
@@ -28,8 +28,9 @@
 
 <p><strong>Згладжування</strong> усереднює кілька послідовних показань. Наприклад, проста середня додає їх і ділить суму на кількість. Це послаблює частину швидких коливань, але затримує реакцію. Після такого усереднення основна лінія вже не зобов’язана точно відповідати положенню тільки останнього закриття.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/stochastic3-uk.png.webp 672w, /assets/img/reading/1024/stochastic3-uk.png.webp 1024w" sizes="90vw" /><source type="image/webp" srcset="/assets/img/reading/full/stochastic3-uk.png.webp" /><img src="/assets/img/content/stochastic3-uk.png" width="3200" height="2400" alt="Тижневі свічки ф’ючерса на фунт й дві лінії стохастика" class="pictureImg" loading="lazy" /></picture></div>
-</section>
-<section><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Що означають параметри стохастика 14, 3, 3</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Що означають параметри стохастика 14, 3, 3</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>У <strong>Fast Stochastic</strong> основна %K відповідає початковому розрахунку, а %D є її простою середньою за три бари. У <strong>Slow Stochastic</strong> спочатку згладжують саму %K, потім обчислюють середню %D. <strong>Full Stochastic</strong> дозволяє окремо вибрати початкове вікно й обидва періоди усереднення.</p>
 <!-- Ukrainian educational illustration: stochastic-variants-uk.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/stochastic-variants-uk.webp.webp" /><img src="/assets/img/content/stochastic-variants-uk.webp" width="1400" height="599" alt="Fast використовує початковий K і просту середню D за три бари; Slow згладжує K, потім D; Full дозволяє вибрати вікно й обидва усереднення" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture></div>
@@ -46,8 +47,9 @@
 <p>На незавершеній свічці остання ціна, максимум і мінімум можуть змінитися. Лінії та перетини теж оновлюються. Якщо умова потребує закриття, перевіряйте завершений інтервал, зокрема обраний більший період, якщо індикатор використовує його дані.</p>
 <!-- Ukrainian educational illustration: stochastic-live-bar-uk.webp -->
 
-</section>
-<section><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Рівні 20 і 80 та перетини %K і %D</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Рівні 20 і 80 та перетини %K і %D</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Показання вище 80 зазвичай називають <strong>перекупленістю</strong>, нижче 20 <strong>перепроданістю</strong>. Ці слова описують верхню й нижню області розрахунку. Вони не є оцінкою справедливої вартості й не показують кількості покупців або їхніх грошей.</p>
 <p>Тренд є стійким просуванням ціни в обраному масштабі. Під час сильного зростання закриття можуть довго залишатися біля верхніх меж нових вікон, тому стохастик зберігає високі значення. За падіння можливий зворотний стан. Продаж тільки через 80 чи купівля тільки через 20 можуть опинитися проти руху, що триває.</p>
 <!-- Ukrainian educational illustration: stochastic-zones-uk.webp -->
@@ -65,8 +67,9 @@
 
 <p>На схемі видно свічки й синю та помаранчеву лінії %K і %D. Вона допомагає розрізнити лінії, але не є набором точних вихідних цін для розрахунку. У навчальній перевірці використовуйте котирування й налаштування свого графіка, а не оцінку цифр за декоративною схемою.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/stochastic2-uk.jpg.webp" /><img src="/assets/img/content/stochastic2-uk.jpg" width="1448" height="1086" alt="На умовній схемі синя %K спершу проходить нижче 80 у точці A, а згодом перетинає помаранчеву %D зверху вниз у точці B. Свічки схематичні, без точних вихідних цін." class="pictureImg" loading="lazy"   style="display:block;width:100%;max-width:800px;height:auto;margin:32px auto;"></picture></div>
-</section>
-<section><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Як перевіряти дивергенцію стохастика</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Як перевіряти дивергенцію стохастика</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Дивергенція є розбіжністю відповідних поворотних точок ціни й індикатора. За звичайного <strong>ведмежого</strong> варіанта ціна формує вищу вершину, а вибрана лінія стохастика нижчу. За <strong>бичачого</strong> ціна формує нижчий мінімум, а мінімум лінії вищий за попередній. Порівнюють відповідні хвилі одного масштабу.</p>
 <!-- Ukrainian educational illustration: stochastic-divergence-uk.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/stochastic-divergence-uk.webp.webp" /><img src="/assets/img/content/stochastic-divergence-uk.webp" width="1200" height="749" alt="Абстрактна дивергенція: нижчий мінімум ціни та вищий мінімум вибраної лінії у бичачому варіанті; вища вершина ціни та нижча вершина лінії у ведмежому; відповідні хвилі не визначають часу розвороту" class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture></div>
@@ -74,8 +77,9 @@
 <p>До розмітки виберіть лінію, %K або %D, та відповідні цінові точки. Не переходьте між лініями після відомого результату, щоб знайти бажане розходження. Позначте потрібну наступну зміну ціни й умову скасування припущення. Якщо її немає, сама форма дивергенції не підтверджує угоди.</p>
 <!-- Ukrainian educational illustration: stochastic-divergence-check-uk.webp -->
 
-</section>
-<section><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування стохастика</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування стохастика</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><a href="https://arapovtrade.com/uk/freestudying/rsi-indicator#topic-02" target="_blank" rel="noopener">RSI</a> порівнює згладжені прирости та зниження ціни, стохастик порівнює закриття з межами вікна. Різні формули відповідають на різні запитання. Їхні показання не зобов’язані збігатися; збіг не стає автоматично незалежним доказом.</p>
 <p>Stochastic RSI є іншим індикатором: положення в діапазоні визначають за готовими значеннями RSI, а не безпосередньо за цінами. Схожа назва не дозволяє переносити його показання у звичайний стохастик.</p>
 <p><a href="https://arapovtrade.com/uk/freestudying/moving-averages#topic-01" target="_blank" rel="noopener">Ковзна середня</a> згладжує ціну в її власних одиницях. Стохастик оцінює відносне положення закриття у вікні. Низький стохастик разом зі спадною середньою можливий, коли ціна перебуває біля нижньої частини діапазону ринку, що падає. Такий стан не є помилкою формул.</p>
@@ -89,8 +93,9 @@
 <p>Подія стохастика не задає кількості інструмента чи допустимої втрати. Для можливої угоди потрібні окремі умови входу, виходу та розміру; їхній зв’язок пояснює <a href="https://arapovtrade.com/uk/freestudying/risk-management#topic-02" target="_blank" rel="noopener">ризик-менеджмент</a>. Порівнюйте результати однакових правил з умовою індикатора й без неї, включно з витратами.</p>
 <!-- Ukrainian educational illustration: stochastic-test-uk.webp -->
 
-</section>
 
+
+</div></details></section>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" kind="stochastic-oscillator" [dark]="isDark"></app-article-visual-practice>
 <section>
 <h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><div class="library-faq">

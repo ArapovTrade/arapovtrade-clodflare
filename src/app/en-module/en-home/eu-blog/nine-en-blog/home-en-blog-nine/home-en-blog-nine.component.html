@@ -7,11 +7,11 @@
          <div class="free-courses_main-container">
            <main lang="en">
 <header><h1>Bitcoin halving: the subsidy, timing and price limits</h1></header>
-<article>
+<article class="article-folded">
 <p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Bitcoin Halving">Bitcoin halving</dfn></strong> cuts the permitted creation of new BTC per block in half. The event occurs every 210,000 blocks, rather than on a fixed calendar date. To understand its effect, separate new issuance from miners' total receipts and from the price buyers pay for Bitcoin.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/halving1-en.webp.webp" /><img src="/assets/img/content/halving1-en.webp" width="1400" height="788" alt="Bitcoin halving cuts newly issued BTC per block in half without automatically halving transaction fees or existing holdings." loading="eager" fetchpriority="high" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
 
-<section><h2 id="topic-01" style="margin:36px 0 16px">What Bitcoin halving reduces</h2>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">What Bitcoin halving reduces</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A miner assembles transactions into a proposed block and performs computational work to find a valid solution. An accepted block can pay newly issued BTC and fees from its included transactions. The new BTC are called the block subsidy. Halving cuts the permitted new BTC subsidy per block in half, not automatically the fees or every payment a miner receives.</p>
 <!-- English educational illustration: replacement -->
 
@@ -23,8 +23,9 @@
 <!-- English educational illustration: additional explanation -->
 
 
-</section>
-<section><h2 id="topic-02" style="margin:36px 0 16px">How Bitcoin halving dates are estimated</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">How Bitcoin halving dates are estimated</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>The network targets <a class="linkrefinto" href="https://github.com/bitcoin/bitcoin/blob/v29.0/src/kernel/chainparams.cpp" target="_blank" rel="noopener noreferrer">an average interval of about ten minutes between blocks</a>. Individual blocks can arrive sooner or later. Reaching 210,000 more blocks therefore takes roughly four years, but not an identical number of days each time. The event's condition is a block height, not a date supplied by a countdown website.</p>
 <p><a class="linkrefinto" href="https://raw.githubusercontent.com/bitcoin/bitcoin/v29.0/src/validation.cpp" target="_blank" rel="noopener noreferrer">The initial subsidy was 50 BTC per block</a>. At height 210,000 it became 25 BTC, at 420,000 it became 12.5 BTC, and at 630,000 it became 6.25 BTC. These values refer to new coins, excluding transaction fees. They describe the issuance rule rather than the total earnings of a mining business.</p>
 <p><a class="linkrefinto" href="https://www.sec.gov/Archives/edgar/data/1878848/000187884825000023/irenlimited-exx992sep2024x.htm#:~:text=and%20cut%20in%20half%20again%20to%203.125%20Bitcoins" target="_blank" rel="noopener noreferrer">The fourth halving</a> occurred at <a class="linkrefinto" href="https://ordinals.com/block/840000" target="_blank" rel="noopener noreferrer">block 840,000 on 20 April 2024 in UTC</a>. <a class="linkrefinto" href="https://raw.githubusercontent.com/bitcoin/bitcoin/v29.0/src/validation.cpp" target="_blank" rel="noopener noreferrer">Its subsidy fell from 6.25 to 3.125 BTC per block</a>. A publication using a different time zone may label the event 19 April. Check the block height and time zone instead of treating two calendar labels as different events.</p>
@@ -33,8 +34,9 @@
 <!-- English educational illustration: additional explanation -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/672/halving-block-height-en.webp.webp 672w, /assets/img/reading/896/halving-block-height-en.webp.webp 896w" sizes="90vw" /><img src="/assets/img/content/halving-block-height-en.webp" width="1200" height="576" alt="Bitcoin subsidy amounts at the article&#x27;s block-height boundaries, with calendar timing estimated from the pace of blocks." loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;;margin:32px auto"></picture>
 
-</section>
-<section><h2 id="topic-03" style="margin:36px 0 16px">How transaction fees affect miners’ rewards after a halving</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">How transaction fees affect miners’ rewards after a halving</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A block's total reward includes its subsidy and transaction fees. Halving does not prescribe those fees, which depend on the transactions included and the demand for block space. Consequently, the change in the total reward need not equal the percentage reduction in the subsidy.</p>
 <p>For one hypothetical comparison, let the pre-halving subsidy be 6.25 BTC and the chosen block's fees be 0.5 BTC. The total is 6.25 + 0.5 = 6.75 BTC. With the subsidy reduced to 3.125 BTC and the same assumed fees, the total is 3.125 + 0.5 = 3.625 BTC. The subsidy halved; the combined amount did not.</p>
 <!-- English educational illustration: additional explanation -->
@@ -42,8 +44,9 @@
 
 <p>To express the reward in dollars, use the BTC price. To calculate profit, deduct electricity, equipment and other operating costs. A participant in a mining pool, a group sharing computational work and proceeds, receives payment under its distribution rules. That payment need not be an entire block reward.</p>
 <p>If some miners switch off equipment, the network's total computational work can decline and blocks can temporarily arrive more slowly. <a class="linkrefinto" href="https://raw.githubusercontent.com/bitcoin/bitcoin/v29.0/src/pow.cpp" target="_blank" rel="noopener noreferrer">The difficulty of the required calculation is adjusted</a> under network rules to move the average pace toward its target. Difficulty does not have to rise after a halving, and its adjustment does not reimburse a company's costs.</p>
-</section>
-<section><h2 id="topic-04" style="margin:36px 0 16px">Must the Bitcoin price rise after halving?</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">Must the Bitcoin price rise after halving?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>No. Lower new issuance changes one source of supply; it does not set a market price. Owners of existing BTC can also sell, while potential buyers can increase or reduce demand. Fewer newly created coins do not guarantee that fewer coins are offered for sale at every moment.</p>
 <p>Participants know the issuance schedule in advance and can act on expectations before the boundary arrives. If purchases based on that expectation have already occurred, the subsidy change need not create another wave of demand. A purchase made before a known event can still lose value.</p>
 <p>When comparing past cycles, specify the venue and the start and end of each price-measurement period. A gain from the halving date to a selected peak differs from a gain over the same fixed period after each event. Choosing only favourable peaks can produce a pattern that disappears under another consistent comparison.</p>
@@ -53,16 +56,18 @@
 
 <p>There have been few halvings, each taking place under different demand, product access and wider market conditions. A rise after an event does not establish that the event alone caused it. A claim that each subsequent price rise must be weaker is also not a Bitcoin protocol rule and needs a stated dataset and comparison method.</p>
 <p>Exchange-traded funds can be one route through which investors obtain access to Bitcoin's price, but they are not required to buy a fixed quantity of BTC each day. The <a href="https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-03" target="_blank" rel="noopener">Bitcoin ETF guide</a> explains the product and its creation and redemption arrangements. A rise in <a href="https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-03" target="_blank" rel="noopener">Bitcoin dominance</a> after a halving need not reflect new demand for BTC either. Bitcoin’s share of the selected market value can grow simply because other assets lose value.</p>
-</section>
-<section><h2 id="topic-05" style="margin:36px 0 16px">How to assess Bitcoin halving forecasts</h2>
+
+</div></details></section>
+<section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">How to assess Bitcoin halving forecasts</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Write down the established fact separately from the expectation. The target block and permitted subsidy are network rules; an expected price rise is a hypothesis. If the purchase argument consists only of a date, it still lacks <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/trading-system#topic-03" target="_blank" rel="noopener">an entry condition and an exit plan</a>. A known event is not a promise of a profitable trade.</p>
 <p>In my course, I introduce <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/freeeducation#fundamentalAnalysis" target="_blank" rel="noopener">fundamental analysis</a> after chart structure and trading volume, the quantity traded in the chosen data source. A halving announcement adds context. Use your trading rules to decide whether there is an entry and where you would exit.</p>
 <p>When checking someone else's forecast, find the event height, the subsidy source and the method used to compare prices. Ask what must happen beyond the issuance reduction, and what observation would contradict the forecast. Without a stated period, data and a condition for being wrong, an attractive rising line is not a conclusion you can properly check.</p>
 <!-- English educational illustration: additional explanation -->
 
 
-</section>
 
+
+</div></details></section>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="en" kind="bitcoin-halving" [dark]="isDark"></app-article-visual-practice>
 <section><h2 id="topic-06" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq"><details class="highlight-box owl_link-box" name="article-faq"><summary><span>What is Bitcoin halving?</span></summary><div class="library-faq-answer"><p>Bitcoin halving cuts the permitted new BTC subsidy per block in half every 210,000 blocks. Transaction fees do not automatically halve with the subsidy, and existing holders do not lose half their coins.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Why does a halving happen about every four years?</span></summary><div class="library-faq-answer"><p>The boundary is a number of blocks, and the network targets an average interval of about ten minutes. Individual block arrival times vary. Around four years is therefore an estimate, rather than a fixed calendar rule.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Does the Bitcoin price have to rise after halving?</span></summary><div class="library-faq-answer"><p>Bitcoin’s price can rise or fall after a halving. Issuance falls, while price also depends on buyers and sales of existing coins. Past price changes do not guarantee that a similar movement will follow another halving.</p></div></details></div></section>
 <section><p class="article-author-compact" id="topic-07"><em>Author:</em>&nbsp;<a href="https://arapovtrade.com/en">Igor Arapov</a></p></section>

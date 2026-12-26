@@ -5,7 +5,7 @@ import { injectTargetScroll } from './target-scroll';
 
 @Component({
   standalone: true,
-  template: '<div id="anchor-test"></div>',
+  template: '<div id="anchor-test"></div><details class="article-fold-section"><summary><h2 id="fold-anchor">Section</h2></summary><p>Body</p></details>',
 })
 class ScrollHost {
   readonly shell = injectTargetScroll(80);
@@ -34,6 +34,22 @@ describe('Scroll targets', () => {
     expect(scroll.calls.mostRecent().args as unknown[]).toEqual([
       { top: window.scrollY + 185, behavior: 'smooth' },
     ]);
+  });
+
+  it('opens an article accordion before scrolling to its heading', () => {
+    const fixture = TestBed.createComponent(ScrollHost);
+    const details: HTMLDetailsElement = fixture.nativeElement.querySelector('details');
+    const heading: HTMLElement = fixture.nativeElement.querySelector('#fold-anchor');
+    spyOn(window, 'scrollTo');
+    const measure = spyOn(heading, 'getBoundingClientRect').and.callFake(() => {
+      expect(details.open).toBeTrue();
+      return new DOMRect(0, 240);
+    });
+    expect(details.open).toBeFalse();
+    fixture.componentInstance.article('fold-anchor');
+    fixture.detectChanges();
+    expect(measure).toHaveBeenCalled();
+    expect(details.open).toBeTrue();
   });
 
   it('keeps native modified clicks and only navigates to a new fragment', () => {

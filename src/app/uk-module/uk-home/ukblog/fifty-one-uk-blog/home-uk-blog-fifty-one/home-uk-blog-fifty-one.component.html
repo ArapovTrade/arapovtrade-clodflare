@@ -6,10 +6,10 @@
          <div class="m-right hero-section"></div>
          <div class="free-courses_main-container">
            <main lang="uk">
-<header><h1>Індикатор ATR: істинний діапазон, розрахунок та захисний вихід</h1></header><article><p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="ATR (Average True Range)">ATR</dfn>, або середній істинний діапазон, вимірює розмір недавніх коливань ціни з урахуванням стрибків між інтервалами.</strong> Він допомагає порівняти розмах руху та відстань до захисного виходу. Показник не визначає, купувати чи продавати, і не встановлює ціни наступного розвороту.</p>
+<header><h1>Індикатор ATR: істинний діапазон, розрахунок та захисний вихід</h1></header><article class="article-folded"><p><strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="ATR (Average True Range)">ATR</dfn>, або середній істинний діапазон, вимірює розмір недавніх коливань ціни з урахуванням стрибків між інтервалами.</strong> Він допомагає порівняти розмах руху та відстань до захисного виходу. Показник не визначає, купувати чи продавати, і не встановлює ціни наступного розвороту.</p>
 <!-- Ukrainian educational illustration: atr-intro-uk.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/atr-intro-uk.webp.webp" /><img src="/assets/img/content/atr-intro-uk.webp" width="2300" height="1294" alt="Розмір недавніх коливань; Стрибки між інтервалами враховано; ATR не визначає напрямку" class="pictureImg" loading="eager" fetchpriority="high" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture></div>
-<h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Що показує ATR</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin-top:40px;margin-bottom:16px;">Що показує ATR</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Волатильність є мінливістю ціни. ATR оцінює її через діапазони барів, відстані між цінами за вибрані інтервали. Бар або свічка об’єднує ціни одного інтервалу, закриттям називають його останню ціну. Веллс Вайлдер представив індикатор у книзі «<a class="linkrefinto" href="https://archive.org/details/newconceptsintec00wild" target="_blank" rel="noopener noreferrer">Нові концепції технічних торгових систем</a>» 1978 року.</p>
 <p>ATR має ті самі одиниці, що котирування інструмента. Для акції, частки компанії, з ціною в доларах показник теж виражений у доларах. Це не відсоток і не втрата всього рахунку. Грошовий результат залежить також від кількості придбаних одиниць, тобто розміру позиції.</p>
 <!-- Ukrainian educational illustration: atr-units-uk.webp -->
@@ -20,7 +20,8 @@
 <p>ATR може зростати під час підвищення та падіння ціни: він враховує розмір відстаней, а не знак руху. Напрямок і попередні крайні точки перевіряють на самому графіку; основи цього порівняння пояснює <a href="https://arapovtrade.com/uk/freestudying/chart-reading#topic-04" target="_blank" rel="noopener">читання графіка</a>.</p>
 <p>Пояснюючи, <a class="linkrefinto" href="https://www.youtube.com/watch?v=cwTS-V00I_o&amp;t=2500s" target="_blank" rel="noopener noreferrer">як змінюється волатильність (41:40)</a>, я наводжу простий приклад. За день ринок може пройти 10 пунктів, може 40, а може й 100. А тепер скажіть, у який бік?</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/atrindicator333-uk.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/atrindicator333-uk.png.webp" /><img src="https://arapovtrade.com/assets/img/content/atrindicator333-uk.png" width="4000" height="1800" alt="Два навчальні приклади ATR: під час зростання й падіння ціни істинний діапазон становить 5 $, тому ATR(14) зростає з 3 $ приблизно до 3,14 $." loading="lazy"></picture></div>
-<h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Як обчислюють ATR</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin-top:40px;margin-bottom:16px;">Як обчислюють ATR</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Спочатку для кожного бара визначають істинний діапазон, True Range, або TR. Різниця максимуму та мінімуму може пропустити стрибок від попереднього закриття. TR охоплює як відстань усередині поточного бара, так і відстані від попереднього закриття до його крайніх цін.</p>
 <p>Позначимо максимум поточного бара H, мінімум L, попереднє закриття Cprev. Вертикальні риски позначають модуль: відстань беруть без від’ємного знака. Формула <strong>TR = max(H − L, |H − Cprev|, |L − Cprev|)</strong> вибирає найбільше із трьох значень.</p>
 <!-- Ukrainian educational illustration: atr-tr-formula-uk.webp -->
@@ -34,7 +35,8 @@
 <p>У TradingView <a class="linkrefinto" href="https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/" target="_blank" rel="noopener noreferrer">початковий спосіб згладжування ATR називається RMA</a> та відповідає <a class="linkrefinto" href="https://ta-lib.org/functions/rma.html" target="_blank" rel="noopener noreferrer">цьому розрахунку Вайлдера</a>. Можна вибрати інше усереднення. Однаковий період сам не гарантує однакової лінії в різних програмах: звірте метод, початкову історію та джерело котирувань.</p>
 <!-- Ukrainian educational illustration: atr-platform-uk.webp -->
 
-<h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Приклад розрахунку ATR</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top:40px;margin-bottom:16px;">Приклад розрахунку ATR</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>На навчальному денному графіку акції ціни наведені в доларах. Попереднє закриття становить 100, поточний максимум 105, мінімум 102, закриття 104. Відстань усередині дня дорівнює 105 − 102 = 3 доларам, але шлях від попереднього закриття більший.</p>
 <p>Три відстані дорівнюють 3, 5 і 2 доларам, тому TR становить 5. Нехай попередній ATR(14), уже обчислений за Вайлдером, дорівнює 3 доларам. Новий ATR = (3 × 13 + 5) / 14 ≈ 3,142857, приблизно <strong>3,14 долара</strong>.</p>
 <!-- Ukrainian educational illustration: atr-example-tr-uk.webp -->
@@ -44,7 +46,8 @@
 <p>Новий істинний діапазон 5 не зробив середню рівною 5: його вплив усереднений із попереднім значенням. Усередині формули зберігайте точність, округлюйте для показу результату. Раннє округлення та інша початкова історія можуть пояснити невеликі відмінності з платформою.</p>
 <!-- Ukrainian educational illustration: atr-precision-uk.webp -->
 
-<h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Як вибрати період та порівняти показання</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin-top:40px;margin-bottom:16px;">Як вибрати період та порівняти показання</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Період 14 є поширеним початковим налаштуванням, а не обов’язковим правилом. За того самого згладжування коротший період сильніше реагує на нові діапазони, довший змінюється повільніше. Налаштування перевіряють до відомого результату, замість вибору зручної лінії після нього.</p>
 <!-- Ukrainian educational illustration: atr-period-uk.webp -->
 
@@ -57,7 +60,8 @@
 <p>ATR% не є ймовірністю руху на 3,02 відсотка чи обіцяною дохідністю. Він виражає спостережений розмах відносно ціни. Для цієї формули потрібне ненульове закриття; звичайне порівняння додатної відносної величини передбачає додатну ціну.</p>
 <!-- Ukrainian educational illustration: atr-relative-conditions-uk.webp -->
 
-<h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Що означають зростання та зниження ATR</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Що означають зростання та зниження ATR</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>За згладжування Вайлдера ATR зростає, коли поточний TR перевищує попередній ATR, і знижується, коли TR менший за нього. Зростання ATR може супроводжувати продовження спрямованого руху, різкий рух у протилежний бік або широкі коливання без сталого напрямку.</p>
 <p>Зниження ATR означає менший згладжений діапазон, але не обов’язково зупинку ціни. Просування може тривати невеликими барами.</p>
 <p>Низький ATR не визначає сторони наступного <a href="https://arapovtrade.com/uk/freestudying/breakout-strategy#topic-02" target="_blank" rel="noopener">виходу з цінового діапазону</a>. Якщо ціна проходить його межу, перевіряють подальшу реакцію. Сам показник не відрізняє втриманий вихід від швидкого повернення й не дає завершеної умови входу.</p>
@@ -67,7 +71,8 @@
 <p>На незавершеному барі максимум і мінімум можуть змінитися, а разом із ними TR та ATR. Якщо правило використовує закриті бари, дочекайтеся завершення інтервалу. Перевірка за готовим історичним числом і дія за мінливою поточною лінією є різними умовами.</p>
 <!-- Ukrainian educational illustration: atr-live-bar-uk.webp -->
 
-<h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Як застосовувати ATR до стоп-лосу</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06" style="margin-top:40px;margin-bottom:16px;">Як застосовувати ATR до стоп-лосу</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Стоп-лос задає умову захисного виходу, коли припущення про угоду не підтверджується. Спочатку визначте зміну ціни, яка скасовує вашу ідею, потім зіставте відстань до неї з недавнім розмахом. ATR допомагає оцінити цю відстань, але сама зручність вузького стопа не обґрунтовує його місця.</p>
 <!-- Ukrainian educational illustration: atr-stop-uk.webp -->
 
@@ -85,7 +90,8 @@
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/atr-chandelier-uk.webp.webp" /><img src="/assets/img/content/atr-chandelier-uk.webp" width="2300" height="1102" alt="Chandelier Exit: розрахункова лінія. Для довгої позиції вона нижча за максимум на кілька ATR, для короткої вища за мінімум на кілька ATR. Перетин оцінюють за правилом виходу, а не як доказ розвороту." class="pictureImg" loading="lazy" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture></div>
 <!-- Ukrainian educational illustration: atr-chandelier-rules-uk.webp -->
 
-<h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування ATR</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07" style="margin-top:40px;margin-bottom:16px;">Як перевірити застосування ATR</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Зафіксуйте інструмент, джерело цін, часовий масштаб, період і згладжування. Для одного завершеного бара порівняйте три відстані TR та перевірте оновлення ATR. Якщо число відрізняється від значення на платформі, спочатку звірте параметри й доступну історію.</p>
 <p>Виберіть відрізок низьких значень та наступного розширення. Перевірте, чи ціна зростала, падала або змінювала напрямок. Це відділяє розмір коливань від їхнього напрямку й дозволяє перевірити, що саме додає показник.</p>
 <p>До відкриття позиції запишіть умову скасування ідеї, спосіб вибору відстані та дію за зростання коливань. Потім перевіряйте <a href="https://arapovtrade.com/uk/freestudying/trading-system#topic-05" target="_blank" rel="noopener">те саме правило</a> у вдалих і невдалих випадках. Рухома лінія індикатора не повинна непомітно збільшувати визначений грошовий ризик.</p>
@@ -93,6 +99,7 @@
 
 
 
+</div></details>
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" kind="atr-indicator" [dark]="isDark"></app-article-visual-practice>
 <section>
 <h2 id="topic-08" style="margin-top:40px;margin-bottom:16px;">Часті запитання</h2><div class="library-faq"><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Що таке ATR?</span></summary><div class="library-faq-answer"><p>Усереднений істинний діапазон недавніх барів, зокрема відстані від попереднього закриття. Він вимірює розмір коливань в одиницях ціни та не визначає майбутнього напрямку.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Чому ATR враховує попереднє закриття?</span></summary><div class="library-faq-answer"><p>Висота поточного бара може пропустити стрибок між інтервалами. TR вибирає найбільше із поточного діапазону та двох відстаней від попереднього закриття до нових крайніх цін.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Як використовувати ATR для оцінки відстані до стоп-лосу?</span></summary><div class="library-faq-answer"><p>Спочатку визначають зміну ціни, яка скасовує ідею, потім порівнюють відстань з ATR. За більшої відстані та незмінного грошового ліміту кількість зменшують. Множник ATR не гарантує захисту від спрацювання.</p></div></details></div></section><section><p class="article-author-compact" id="topic-09"><em>Автор:</em>&nbsp;<a href="https://arapovtrade.com/uk">Ігор Арапов</a></p></section>

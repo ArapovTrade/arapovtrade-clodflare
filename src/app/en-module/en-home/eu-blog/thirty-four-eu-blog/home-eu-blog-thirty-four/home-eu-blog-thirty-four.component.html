@@ -9,7 +9,7 @@
 <header>
 <h1>Trading order types: market, limit and stop orders</h1>
 </header>
-<article>
+<article class="article-folded">
 <p>A <strong><dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Trading order">trading order</dfn></strong> is an instruction to buy or sell an asset under specified conditions. You choose the instrument, the direction and the quantity. The order type controls how that instruction reaches the market and which prices it can accept.</p>
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/orders-market-example-en.webp.webp" /><img loading="eager" fetchpriority="high" src="/assets/img/content/orders-market-example-en.webp" width="1354" height="677" alt="The fifty-share market buy costs $5,020 and averages $100.40 per share before fees" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
@@ -18,7 +18,7 @@
 
 
 
-<h2 id="topic-01" style="margin:36px 0 16px">How an order becomes a trade</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01" style="margin:36px 0 16px">How an order becomes a trade</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>The three basic choices are market, limit and stop orders. A market order seeks execution at available prices; a limit order controls the acceptable price; a stop order waits for a trigger before its specified execution instruction becomes active. These choices trade off execution speed, price control and activation conditions, and none guarantees a complete fill under every condition.</p>
 <p> An order book lists available buy and sell orders by price. The best available buying price is the <strong>bid</strong>; the best available selling price is the <strong>ask</strong>. A market buy trades with sellers, starting at the ask. A market sell trades with buyers, starting at the bid.</p>
 <p>The gap between the bid and ask is the spread. Both quotes can change as participants place, execute or cancel orders. The last-traded price describes a completed trade, not the price promised for your next one. The broader explanation of trading venues and participants is in <a href="https://arapovtrade.com/en/freestudying/how-exchange-works" target="_blank" rel="noopener">how an exchange works</a>.</p>
@@ -26,7 +26,8 @@
 
 
 <p>An order and a position are different things. An order may be waiting, partially filled, cancelled or rejected; a position is the quantity you already hold after execution. Check the order status after submitting it. If the platform reports a rejection, read the reason rather than assuming that a trade took place.</p>
-<h2 id="topic-02" style="margin:36px 0 16px">Market orders: trade at available prices</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02" style="margin:36px 0 16px">Market orders: trade at available prices</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Market order">market order</dfn> seeks execution at the best available opposing prices. It suits a task where execution matters more than setting a maximum buying price or minimum selling price. An ordinary market order has no limit price chosen by the trader.</p>
 <p>Consider a simplified order book with 30 shares offered at $100 and another 20 at $101. You submit a market order to buy 50 shares. If those offers remain available and there are no better offers, the purchase costs 30 × $100 + 20 × $101 = $5,020. The average fill price is $5,020 ÷ 50 = <strong>$100.40 per share</strong>, before fees.</p>
 <!-- English educational illustration: orders-market-example-en.webp -->
@@ -35,7 +36,8 @@
 <p>The displayed ask was $100, but there were not enough shares at that price. The difference between the expected price and the actual fill is called <strong>slippage</strong>. Quotes can also change while your order is being sent. Slippage is separate from the spread and can improve your price as well as worsen it.</p>
 <p>A market order is not a promise that any quantity will fill under any conditions. <a class="linkrefinto" href="https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions/frequently-asked-questions-rule-605-regulation-nms" target="_blank" rel="noopener noreferrer">Trading may be halted</a>, opposing orders may be unavailable, or the venue may apply a <a class="linkrefinto" href="https://www.cmegroup.com/rulebook/files/CBOT_Definitions.pdf#page=5" target="_blank" rel="noopener noreferrer">protective price range</a>. Depending on its rules, an unfilled balance <a class="linkrefinto" href="https://www.bybit.com/en/help-center/article/Market-Order-with-Slippage-Tolerance" target="_blank" rel="noopener noreferrer">may be cancelled</a> or left as a limit order. Check what your platform means by Market for the instrument you trade.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/marketorder.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/marketorder.png.webp" /><img loading="lazy" src="https://arapovtrade.com/assets/img/content/marketorder.png" width="1104" height="736" alt="Separate examples in the same starting order book. A market buy of 10 fills at the USD 101 ask, reducing the displayed ask quantity from 20 to 10. A market sell of 10 fills at the USD 99 bid, reducing the displayed bid quantity from 40 to 30." class="pictureImg"></picture></div>
-<h2 id="topic-03" style="margin:36px 0 16px">Limit orders: control the acceptable price</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin:36px 0 16px">Limit orders: control the acceptable price</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <strong>limit order</strong> sets <a class="linkrefinto" href="/en/freestudying/can-you-make-money-trading-on-your-phone#topic-02" target="_blank" rel="noopener">the most you will pay when buying</a> or the least you will accept when selling. A buy limit of $100 allows a fill at $100 or less, but not at $101. A sell limit works in the opposite direction: it allows a sale at the limit or above it. If you <a class="linkrefinto" href="/en/freestudying/telegram-trading-signals#topic-01" target="_blank" rel="noopener">read a buy signal late</a>, the price may never return to your limit that day.</p>
 <p>Return to the first example, with 30 shares offered at $100 and 20 at $101. A limit order to buy 50 shares at $100 could initially buy only the 30 shares available at that price. The other 20 could remain waiting if the order instructions permit it. At that point you hold 30 shares, not 50.</p>
 <p>A price touching your limit does not guarantee a fill. There may be too little opposing quantity, or other orders may take priority over yours. Nasdaq gives <a href="https://nasdaqtrader.com/trader.aspx?id=tradingusequities" target="_blank" rel="noopener">earlier displayed limit orders priority at the same price</a>. CME uses different rules by product. For some agricultural contracts, it <a href="https://www.cmegroup.com/education/articles-and-reports/overview-what-makes-ags-markets-work" target="_blank" rel="noopener">combines time priority with allocation in proportion to order size</a>.</p>
@@ -43,7 +45,8 @@
 <!-- English educational illustration: orders-limit-quantity-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/orders-limit-quantity-en.webp.webp" /><img loading="lazy" src="/assets/img/content/orders-limit-quantity-en.webp" width="1774" height="887" alt="A buy limit of $100 fills 30 of the requested 50 shares at $100. The remaining 20 shares wait only if the order instructions allow it." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
-<h2 id="topic-04" style="margin:36px 0 16px">Stop orders: activate after a price condition</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04" style="margin:36px 0 16px">Stop orders: activate after a price condition</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Stop order">stop order</dfn> waits for an activation condition. With a standard stop-market order, meeting that condition releases a market order. The stop price determines when the instruction starts; it does not fix the eventual fill price.</p>
 <p>A <strong>buy stop</strong> is normally placed above the current price to buy after a rise. A <strong>sell stop</strong> is normally placed below it to sell after a fall. Either can open or close a position. A sell stop can close an existing purchase; a buy stop can close a short position, a trade opened by selling with the intention of buying back later.</p>
 <!-- English educational illustration: orders-stop-activation-en.webp -->
@@ -53,7 +56,8 @@
 <p>Traders may place similar protective orders near visible highs and lows. If many stop-market orders activate together, the resulting buying or selling can accelerate a move when opposing quantity is limited. That mechanism does not establish who caused the move or whether anyone targeted your order. Trading interpretations of these areas are discussed in <a href="https://arapovtrade.com/en/freestudying/liquidity-pools#topic-02" target="_blank" rel="noopener">liquidity pools</a>.</p>
 <p>In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-QeM2eUdR" target="_blank" rel="noopener">Bitcoin review on 31 October 2021</a>, I expected a break below 61,000 to take the price towards 58,000. Why did I think the decline might continue below 58,000? If buyers’ stops triggered, their sell orders could add to the pressure.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1002/stoporder-en.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/stoporder-en.png.webp" /><img loading="lazy" src="https://arapovtrade.com/assets/img/content/stoporder-en.png" width="1002" height="627" alt="How a stop order activates" class="pictureImg"></picture></div>
-<h2 id="topic-05" style="margin:36px 0 16px">Stop-market vs stop-limit orders</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin:36px 0 16px">Stop-market vs stop-limit orders</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Stop-limit order">stop-limit order</dfn> uses two prices. The stop price activates the instruction; the limit price controls the acceptable execution price. After activation, it behaves as a limit order.</p>
 <p>A separate gap example shows why that distinction matters. You want to sell an existing holding using a stop price of $100 and a sell limit of $99. Once activated, the order permits a sale at $99 or above. If the next available bid is already $97, the order cannot sell there and may remain unfilled.</p>
 <!-- English educational illustration: orders-gap-example-en.webp -->
@@ -62,7 +66,8 @@
 <p>A stop-market order instead releases a market sell. It may fill at $97 or across several available prices. It still cannot guarantee an immediate exit during a trading halt, without available buyers or under venue restrictions. The trade-off is between a price restriction and the risk of remaining in the position because of that restriction.</p>
 <p>If leaving the position matters more than refusing a particular price, a stop-limit may not meet your protective objective. If a worse price is unacceptable, the limit preserves that requirement, but you must accept possible non-execution. A button labelled Stop-loss does not tell you which order type sits behind it.</p>
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/stoplimitorder-en.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/stoplimitorder-en.png.webp" /><img loading="lazy" src="https://arapovtrade.com/assets/img/content/stoplimitorder-en.png" width="1643" height="957" alt="Activation and execution of a stop-limit order" class="pictureImg"></picture></div>
-<h2 id="topic-06" style="margin:36px 0 16px">Stop-loss, take-profit and trailing stops</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">06</span><h2 id="topic-06" style="margin:36px 0 16px">Stop-loss, take-profit and trailing stops</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Stop-loss">stop-loss</dfn> describes the purpose of an instruction: exit if the price moves against the trade. A take-profit instruction aims to exit at a profit target. The mechanism depends on the platform; a protective exit may use stop-market or stop-limit instructions, while a profit target often uses a limit order.</p>
 <!-- English educational illustration: orders-exit-purpose-en.webp -->
 
@@ -75,7 +80,8 @@
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/1024/TrailingStopOrder-en.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/TrailingStopOrder-en.png.webp" /><img loading="lazy" src="/assets/img/content/TrailingStopOrder-en.png" width="1600" height="1600" alt="For a long position, the trailing sell trigger rises with the reference price and does not fall; for a short position, the trailing buy trigger falls and does not rise." style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
 
-<h2 id="topic-07" style="margin:36px 0 16px">Time in force and linked orders</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">07</span><h2 id="topic-07" style="margin:36px 0 16px">Time in force and linked orders</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><strong>Time in force</strong> tells the platform how long an order should remain active. Other instructions determine whether it may fill partially and what happens to any unfilled balance.</p>
 <ul>
 <li><strong>Day:</strong> an unfilled order expires at the end of the specified trading session.</li>
@@ -91,7 +97,8 @@
 <!-- English educational illustration: orders-oco-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/orders-oco-en.webp.webp" /><img loading="lazy" src="/assets/img/content/orders-oco-en.webp" width="3344" height="1882" alt="OCO links a profit target and protective exit while requiring partial-fill and cancellation checks" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
 
-<h2 id="topic-08" style="margin:36px 0 16px">Iceberg orders and algorithmic execution</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">08</span><h2 id="topic-08" style="margin:36px 0 16px">Iceberg orders and algorithmic execution</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>An <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Iceberg order">iceberg order</dfn> displays only part of its total quantity. As the visible portion fills, quantity is replenished from the hidden remainder according to the venue's rules. This allows a participant to trade without showing the whole order at once.</p>
 <!-- English educational illustration: orders-iceberg-quantity-en.webp -->
 <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/orders-iceberg-quantity-en.webp.webp" /><img loading="lazy" src="/assets/img/content/orders-iceberg-quantity-en.webp" width="1214" height="607" alt="An iceberg displays only part of total quantity and replenishes from a hidden remainder under venue rules" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto"></picture>
@@ -104,7 +111,8 @@
 
 
 
-<h2 id="topic-09" style="margin:36px 0 16px">How to check an order before and after submission</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">09</span><h2 id="topic-09" style="margin:36px 0 16px">How to check an order before and after submission</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In my <a class="linkrefinto" href="https://arapovtrade.com/en/freestudying/freeeducation#ordertypes" target="_blank" rel="noopener">course section on order types</a>, buy and sell instructions are connected to the price condition chosen for a trade. A limit can wait for an acceptable price, while a stop can activate after a specified level. Learning those commands lets you express a plan.</p>
 <p>The video <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=298s" target="_blank" rel="noopener">Limit and market orders</a> adds a practical explanation of how buying and selling instructions interact.</p>
 <p>On a demo account, submit a market order and a limit order, then compare their status, fill prices and filled quantity. Set a stop and check both its activation condition and the order released after activation. This teaches platform commands, although simulated fills do not reproduce every real-market condition.</p>
@@ -114,6 +122,7 @@
 
 
 
+</div></details>
 <app-article-trainer data-article-completion-practice="" id="order-execution-trainer" kind="orders" lang="en" />
 <section><h2 id="topic-10" style="margin:36px 0 16px">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq">
