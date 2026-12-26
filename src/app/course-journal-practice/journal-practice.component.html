@@ -1,0 +1,43 @@
+<div class="journal-wrap" [class.journal-dark]="dark">
+ <details class="journal-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="journal-heading">
+   <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
+   <span>{{t.title}}</span><i aria-hidden="true"></i>
+  </summary>
+  <div class="journal-body">
+   <p>{{t.intro}}</p>
+   <p class="journal-plan">{{t.plan}}</p>
+   <div class="journal-overall">
+    <span>{{t.account}}</span><strong class="journal-overall-net" [class.gain]="overall.net>0" [class.loss]="overall.net<0">{{signed(overall.net)}}</strong>
+   </div>
+   <div class="journal-filters" role="group" [attr.aria-label]="t.subset">
+    @for(f of filters;track f){<button type="button" [attr.aria-pressed]="filter()===f" (click)="choose(f)">{{t[f]}}</button>}
+   </div>
+   <section class="journal-selected" [attr.aria-label]="t.subset" aria-live="polite" aria-atomic="true">
+    <h4>{{t.subset}}</h4>
+    <div class="journal-metrics">
+     <div><span>{{t.count}}</span><strong class="journal-count">{{metrics().count}}</strong></div>
+     <div><span>{{t.total}}</span><strong class="journal-net" [class.gain]="metrics().net>0" [class.loss]="metrics().net<0">{{signed(metrics().net)}}</strong></div>
+     <div><span>{{t.mean}}</span><strong class="journal-mean" [class.gain]="metrics().mean>0" [class.loss]="metrics().mean<0">{{signed(metrics().mean)}}</strong></div>
+    </div>
+   </section>
+   <ul class="journal-trades" [attr.aria-label]="t[filter()]">
+    @for(trade of visible();track trade.id){
+     <li class="journal-trade">
+      <div class="journal-trade-title">
+       <strong>{{t.trade}} {{trade.id}}</strong>
+       <span class="journal-tag" [class.violation]="!trade.adherent">{{trade.adherent?t.adherent:t.violation}}</span>
+       <span class="journal-reason">{{t[trade.reason]}}</span>
+      </div>
+      <dl class="journal-values">
+       <div><dt>{{t.gross}}</dt><dd>{{signed(trade.grossCents)}}</dd></div>
+       <div><dt>{{t.expense}}</dt><dd>{{money(trade.expenseCents)}}</dd></div>
+       <div><dt>{{t.net}}</dt><dd [class.gain]="netCents(trade)>0" [class.loss]="netCents(trade)<0">{{signed(netCents(trade))}}</dd></div>
+      </dl>
+     </li>
+    }
+   </ul>
+   <div class="journal-explain"><p>{{t.explain}}</p><p class="journal-note">{{t.note}}</p></div>
+  </div>
+ </details>
+</div>

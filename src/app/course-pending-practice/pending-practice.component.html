@@ -1,0 +1,35 @@
+<div class="micro-wrap" [class.micro-dark]="dark">
+ <details class="micro-card" [open]="opened()" (toggle)="toggle($event)">
+  <summary class="micro-heading"><img src="/assets/img/content/course-module-list.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>{{t.practice}}: {{t.title}}</span><i aria-hidden="true"></i></summary>
+  <div class="micro-body">
+   <p>{{t.intro}}</p>
+   <div class="micro-tabs micro-two" role="group" [attr.aria-label]="t.scenario">@for(s of scenarios;track s.id;let i=$index){<button type="button" [attr.aria-pressed]="scenarioIndex()===i" (click)="selectScenario(i)">{{t.scenario}} {{label(i)}}</button>}</div>
+   <div class="micro-tabs pending-orders" role="group" [attr.aria-label]="t.order">
+    @for(o of orders;track o){<button type="button" [attr.aria-pressed]="selectedOrder()===o" (click)="choose(o)"><span>{{t[o]}}</span><small>{{o==='limit'?t.limit98:o==='stop'?t.trigger102:t.trigger102+' / '+t.cap103}}</small></button>}
+   </div>
+   <figure class="micro-figure pending-figure">
+    <figcaption><b>{{t.chart}}</b><span>{{t.step}} {{step()+1}} / {{quotes().length}}</span></figcaption>
+    <svg class="pending-chart" viewBox="0 0 350 177" role="img" [attr.aria-label]="t.chart+' · '+t.ask+' '+ask()+' · '+t.step+' '+(step()+1)">
+     @if(!completed()){<rect class="micro-future" [attr.x]="x(step())" [attr.y]="chart.top" [attr.width]="chart.right-x(step())" [attr.height]="chart.bottom-chart.top"/>}
+     @for(tick of ticks;track tick){<line class="micro-grid" [attr.x1]="chart.left" [attr.x2]="chart.right" [attr.y1]="y(tick)" [attr.y2]="y(tick)"/><text class="micro-axis" x="310" [attr.y]="y(tick)+4">{{tick}}</text>}
+     @if(selectedOrder()==='limit'){<line class="pending-limit-line" [attr.x1]="chart.left" [attr.x2]="chart.right" [attr.y1]="y(limitPrice)" [attr.y2]="y(limitPrice)"/>}
+     @if(selectedOrder()==='stop'||selectedOrder()==='stopLimit'){<line class="pending-trigger-line" [attr.x1]="chart.left" [attr.x2]="chart.right" [attr.y1]="y(trigger)" [attr.y2]="y(trigger)"/>}
+     @if(selectedOrder()==='stopLimit'){<line class="pending-limit-line" [attr.x1]="chart.left" [attr.x2]="chart.right" [attr.y1]="y(cap)" [attr.y2]="y(cap)"/>}
+     <polyline class="pending-path" [attr.points]="path()"/>
+     @for(q of visible();track $index;let i=$index){<circle class="pending-dot" [attr.cx]="x(i)" [attr.cy]="y(q)" r="3"/>}
+     @if(state();as s){@if(s.activationStep!==null&&s.activationPrice!==null){<circle class="pending-activation" [attr.cx]="x(s.activationStep)" [attr.cy]="y(s.activationPrice)" r="7"/>}
+     @if(s.fillStep!==null&&s.fillPrice!==null){<circle class="pending-fill" [attr.cx]="x(s.fillStep)" [attr.cy]="y(s.fillPrice)" r="4.6"/>}}
+     @for(i of [0,2,4,6];track i){<text class="micro-axis" [attr.x]="x(i)" y="168" text-anchor="middle">{{i+1}}</text>}
+    </svg>
+    <div class="pending-legend"><span><i class="pending-ask-key"></i>Ask</span>@if(selectedOrder()==='limit'){<span><i class="pending-limit-key"></i>{{t.limit98}}</span>}@if(selectedOrder()==='stop'||selectedOrder()==='stopLimit'){<span><i class="pending-trigger-key"></i>{{t.trigger102}}</span>}@if(selectedOrder()==='stopLimit'){<span><i class="pending-limit-key"></i>{{t.cap103}}</span>}</div>
+   </figure>
+   <div class="micro-stats micro-two pending-quotes" aria-live="polite"><div><span>{{t.ask}}</span><b>{{ask()}}</b></div><div><span>{{t.fill}}</span><b>{{state()?.fillPrice??'—'}}</b></div></div>
+   @if(state();as s){
+    <div class="micro-feedback pending-state" aria-live="polite"><b [class.profit]="s.status==='executed'">{{t[s.status]}}</b>@if(s.activationPrice!==null){<p>{{t.activation}}: {{s.activationPrice}}</p>}@if(completed()&&s.status!=='executed'){<p>{{t.notFilled}}</p>}</div>
+   }
+   <div class="micro-actions pending-actions"><button type="button" class="micro-primary" [disabled]="selectedOrder()===null||completed()" (click)="next()">{{t.next}} →</button><button type="button" class="micro-reset" (click)="reset()">{{t.reset}}</button></div>
+   @if(selectedOrder()!==null){<p class="micro-explain">{{orderRule}}</p>}
+   <p class="micro-note">{{t.note}}</p>
+  </div>
+ </details>
+</div>
