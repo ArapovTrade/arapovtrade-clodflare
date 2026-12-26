@@ -284,3 +284,71 @@
   }
   .course-practice-cta-link img{width:36px;height:30px}
 }
+
+
+/* Independent capstone below the eight modules; deliberately outside the
+   course chapter disclosure group and its progress counter. */
+.free-courses_main-container main > article .course-final-task.course-final-disclosure {
+  --final-edge: #dbe6ec;
+  --final-accent: #087bb4;
+  --final-ink: #102b45;
+  --final-head: #f7fbfd;
+  box-sizing: border-box;
+  margin: 38px 0 26px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--final-edge);
+  box-shadow: none;
+  overflow: hidden;
+}
+.free-courses_main-container main > article.course-theme-dark .course-final-task.course-final-disclosure {
+  --final-edge: #426278;
+  --final-accent: #ffcd29;
+  --final-ink: #eef5fa;
+  --final-head: transparent;
+  box-shadow: none;
+}
+.free-courses_main-container main > article .course-final-disclosure > .course-final-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  padding: 14px 18px;
+  box-sizing: border-box;
+  cursor: pointer;
+  list-style: none;
+  background: var(--final-head);
+  touch-action: manipulation;
+}
+.course-final-disclosure > .course-final-summary::-webkit-details-marker {display:none}
+.course-final-disclosure > .course-final-summary::marker {content:""}
+.free-courses_main-container main > article .course-final-disclosure > .course-final-summary h3 {
+  font: 700 clamp(18px,2vw,21px)/1.3 Lato,Arial,sans-serif !important;
+  margin: 0!important;
+  padding: 0!important;
+  min-width: 0;
+  color: var(--final-ink)!important;
+  -webkit-text-fill-color: var(--final-ink)!important;
+  background: none!important;
+}
+.course-final-disclosure > .course-final-summary::after {
+  content: "";
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border-right: 2px solid var(--final-accent);
+  border-bottom: 2px solid var(--final-accent);
+  transform: rotate(45deg);
+  margin: 0 4px 5px;
+}
+.course-final-disclosure[open] > .course-final-summary {border-bottom:1px solid var(--final-edge)}
+.course-final-disclosure[open] > .course-final-summary::after {transform:rotate(225deg);margin-top:6px}
+.course-final-disclosure > .course-final-summary:focus-visible {outline:2px solid var(--final-accent);outline-offset:-3px}
+.course-final-disclosure > .course-final-content {padding:18px 22px 20px;overflow-wrap:anywhere}
+@media(max-width:600px) {
+  .free-courses_main-container main > article .course-final-task.course-final-disclosure {margin:32px 0 24px}
+  .free-courses_main-container main > article .course-final-disclosure > .course-final-summary {min-height:56px;padding:12px 14px}
+  .course-final-disclosure > .course-final-content {padding:14px 16px}
+}

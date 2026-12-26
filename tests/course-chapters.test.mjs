@@ -59,3 +59,18 @@ test('un-numbered simulator disclosure is in the practical module and separate f
   assert.equal(attr(link,'href'),`/${lang}/freestudying/trading-practice#historical-replay`);
  }
 });
+
+test('final assignment is a separate, closed native disclosure after the modules and outside course progress',()=>{
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file);assert.equal(parsed.errors.length,0);
+  const nodes=[...all(parsed.rootNodes)],final=nodes.filter(n=>attr(n,'aria-labelledby')==='course-final-task-title');
+  assert.equal(final.length,1,lang);const task=final[0];
+  assert.equal(task.name,'details');assert.equal(attr(task,'open'),undefined);assert.equal(attr(task,'name'),undefined);assert.equal(attr(task,'data-course-part'),undefined);
+  const dashboard=nodes.find(n=>attr(n,'id')==='course-contents');assert.ok(dashboard);
+  assert.ok(![...all(dashboard.children)].includes(task));assert.ok(nodes.indexOf(task)>nodes.indexOf(dashboard));
+  assert.ok(task.children.find(n=>n.name==='summary'&&n.children.some(c=>attr(c,'id')==='course-final-task-title')));
+  const body=task.children.find(n=>cls(n,'course-final-content'));assert.ok(body);
+  assert.equal([...all(body.children)].filter(n=>n.name==='li').length,5);
+  assert.ok([...all(body.children)].some(n=>attr(n,'href')===`/${lang}/freestudying/freeeducation#size`));
+ }
+});
