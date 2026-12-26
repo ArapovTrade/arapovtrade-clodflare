@@ -42,6 +42,12 @@ test('eight visually independent modules contain every lesson once, in configura
   for(const [i,card] of cards.entries()){
    const m=modules[i];assert.equal(attr(card,'data-course-module'),m.id);assert.equal(attr(card,'id'),'course-module-'+m.id);assert.equal(attr(card,'open'),undefined);
    assert.deepEqual([...all(card.children)].filter(n=>n.name==='details'&&cls(n,'course-chapter')&&attr(n,'data-course-part')).map(n=>attr(n,'data-course-part')),m.chapters);
+   const footer=[...all(card.children)].find(n=>cls(n,'course-module-footer'));
+   const first=ids.indexOf(m.chapters[0]),last=ids.indexOf(m.chapters.at(-1));
+   const prefix={ru:'Разделы',uk:'Розділи',en:'Lessons'}[lang];
+   const extra=m.id==='practice'?{ru:' + тренажёр',uk:' + тренажер',en:' + simulator'}[lang]:'';
+   assert.equal(footer.children[0].children[0].value,`${prefix} ${String(first).padStart(2,'0')}–${String(last).padStart(2,'0')}${extra}`);
+   assert.equal(footer.children[1].children[0].value,`0 / ${m.chapters.length}`);
   }
   assert.equal(nodes.filter(n=>n.name==='details'&&cls(n,'course-toc')).length,0);
  }
@@ -72,5 +78,25 @@ test('final assignment is a separate, closed native disclosure after the modules
   const body=task.children.find(n=>cls(n,'course-final-content'));assert.ok(body);
   assert.equal([...all(body.children)].filter(n=>n.name==='li').length,5);
   assert.ok([...all(body.children)].some(n=>attr(n,'href')===`/${lang}/freestudying/freeeducation#size`));
+ }
+});
+
+test('course practice precedes all related archive links within the chapter',()=>{
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file);
+  let checked=0;
+  for(const part of [...all(parsed.rootNodes)].filter(n=>n.name==='details'&&cls(n,'course-chapter'))){
+   const body=part.children.find(n=>cls(n,'course-chapter-body'));
+   if(!body)continue;
+   const children=body.children.filter(n=>n.name);
+   const practice=children.filter(n=>['app-course-chart-exercise','app-chart-reading-trainer'].includes(n.name)||cls(n,'course-practice-cta'));
+   const links=children.filter(n=>cls(n,'course-practice'));
+   if(practice.length&&links.length){
+    checked++;
+    assert.ok(practice.every(n=>children.indexOf(n)<children.indexOf(links[0])),lang+': '+attr(part,'data-course-part'));
+    assert.ok(children.slice(children.indexOf(practice[0]),children.indexOf(links[0])).every(n=>practice.includes(n)));
+   }
+  }
+  assert.equal(checked,7,lang);
  }
 });

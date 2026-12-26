@@ -1,5 +1,6 @@
-// Dated links sit between the lesson and its self-check.
-.free-courses_main-container main article > p.course-practice {
+// Dated related links follow the practical exercises.
+.free-courses_main-container main article > p.course-practice,
+.free-courses_main-container main article .course-chapter-body > p.course-practice {
   border-inline-start: 3px solid #7db8d8;
   padding-inline-start: 1rem;
   text-align: start;
