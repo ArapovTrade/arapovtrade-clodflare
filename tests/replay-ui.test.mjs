@@ -13,13 +13,13 @@ new Function('exports',ts.transpileModule(grouping.getText(ast),{compilerOptions
 const {groupReplayControls}=exports;
 const anchor=(price,kind,evidence='Known control level')=>({price,kind,evidence,sourceField:'original'});
 
-test('control rows group labels, deduplicate and preserve only documented ranges',()=>{
+test('control rows exclude forecast targets and invalidation zones before grouping and deduplication',()=>{
  const pound='Рост выше зоны 1,37–1,38 поставил бы эту оценку под сомнение.';
  const groups=groupReplayControls([anchor(1.37,'invalidation',pound),anchor(1.38,'invalidation',pound),anchor(1.37,'invalidation'),anchor(1.4,'invalidation'),anchor(1.32,'support')]);
- assert.deepEqual(groups,[{kind:'invalidation',values:[[1.37,1.38],[1.4]]},{kind:'support',values:[[1.32]]}]);
- assert.deepEqual(groupReplayControls([anchor(42500,'target'),anchor(40000,'target')]),[{kind:'target',values:[[42500],[40000]]}]);
+ assert.deepEqual(groups,[{kind:'support',values:[[1.32]]}]);
+ assert.deepEqual(groupReplayControls([anchor(42500,'target'),anchor(40000,'target')]),[]);
  assert.deepEqual(groupReplayControls([anchor(45000,'support','Диапазон от 42 000 до 45 000'),anchor(42000,'support')]),[{kind:'support',values:[[42000,45000]]}]);
- assert.deepEqual(groupReplayControls([anchor(1.37,'invalidation','1,371–1,38'),anchor(1.38,'invalidation')]),[{kind:'invalidation',values:[[1.37],[1.38]]}]);
+ assert.deepEqual(groupReplayControls([anchor(45000,'target'),anchor(45000,'support')]),[{kind:'support',values:[[45000]]}]);
 });
 
 test('reveal controls follow chart and precede decisions without author forecast',()=>{
@@ -131,7 +131,7 @@ test('actual data source and intermediate outcome are shown, and progression is 
  assert.doesNotMatch(source,/Math.random/);
 });
 
-test('author resistance and invalidation levels have contrasting dashed lines and labels',()=>{
+test('historical resistance levels have contrasting dashed lines and labels',()=>{
  const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
  assert.match(html,/class="replay-author-level" \[class\.replay-author-bearish\]="a.kind==='resistance'"/);
  assert.match(html,/class="replay-author-label" \[class\.replay-author-bearish\]/);
@@ -174,19 +174,19 @@ test('final review contains only the conclusion, signed price change and source 
  assert.ok(finished.indexOf('feedback')<finished.indexOf('replay-period-change'));
 });
 
-test('chart domain includes every documented price and draws forecast levels without suggesting direction',()=>{
+test('chart domain includes historical price levels but excludes forecast levels',()=>{
  assert.match(source,/const controlPrices=author.flatMap\(a=>a.prices\)/);
  assert.match(source,/Math.min\(rowLow,\.\.\.controlPrices\),upper=Math.max\(rowHigh,\.\.\.controlPrices\)/);
  assert.doesNotMatch(source,/localSpan|clipped/);
  assert.doesNotMatch(html,/a.clipped/);
- const graphCode='class GraphHarness { '+member('graph')+' }';
+ const graphCode='class GraphHarness { '+member('authorControls')+' '+member('graph')+' }';
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,authorControls:()=>[{kind:'target',prices:[77000,78000]},{kind:'resistance',prices:[105000]},{kind:'support',prices:[86000]}],confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
-  const a=g.graph();assert.ok(a.lo<77000&&a.hi>105000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2','3']);
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,controlGroups:()=>groupReplayControls([anchor(77000,'target'),anchor(78000,'target'),anchor(105000,'resistance'),anchor(86000,'support'),anchor(120000,'invalidation')]),confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
+  const a=g.graph();assert.ok(a.lo>78000&&a.hi>105000&&a.hi<120000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2']);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
-  const target=a.authorLevels.find(l=>l.kind==='reference');assert.equal(target.label,'Key zone: 77000–78000');assert.ok(target.y2>target.y1);assert.ok(target.y1>a.candles[0].wickBottom);
+  assert.ok(!a.authorLevels.some(l=>['target','invalidation'].includes(l.kind)));
  }
 });
 
@@ -251,7 +251,7 @@ test('terminal panel sits below playback controls and original screenshot is rep
  assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
  assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
  assert.match(html,/@if\(finished\(\)\)\{[\s\S]*class="replay-archive-link" \[href\]="archive"/);
- assert.match(source,/forecast\?\(a.prices.length>1\?this.tr.keyZone:this.tr.keyLevel\):this.cat\[a.kind\]/);
+ assert.doesNotMatch(source,/forecast\?\(a.prices.length/);
  assert.match(html,/displayedPosition\(\);as position/);
 });
 
@@ -304,10 +304,10 @@ test('replay controls reserve the same toolbar height and legend slots throughou
  assert.match(html,/replay-step-hint-short/);
  const code='class LegendHarness { '+member('chartFocusKey')+' }';
  const Legend=new Function('computed',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return LegendHarness;')(computed);
- const h=new Legend();h.lang='ru';h.focusLabel=f=>f.label[h.lang];h.focus=()=>({label:{ru:'Первый'},extra:[{label:{ru:'Второй'}}]});
+ const h=new Legend();h.lang='ru';h.focusLabel=f=>f.label[h.lang];h.focusPeriod=()=> '01.01';h.focus=()=>({label:{ru:'Первый'},extra:[{label:{ru:'Второй'}}]});
  let visible=[{i:0},{i:1}];h.graph=()=>({authorLevels:[{},{}],highlights:visible});
- assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:true},{marker:'4',label:'Второй',visible:true}]);
- visible=[{i:1}];assert.deepEqual(h.chartFocusKey(),[{marker:'3',label:'Первый',visible:false},{marker:'4',label:'Второй',visible:true}]);
+ assert.deepEqual(h.chartFocusKey(),[{marker:'A',label:'Первый',period:'01.01',visible:true},{marker:'B',label:'Второй',period:'01.01',visible:true}]);
+ visible=[{i:1}];h.graph=()=>({authorLevels:[],highlights:visible});assert.deepEqual(h.chartFocusKey(),[{marker:'A',label:'Первый',period:'01.01',visible:false},{marker:'B',label:'Второй',period:'01.01',visible:true}]);
 });
 
 
@@ -328,4 +328,28 @@ test('grouped prices cannot break inside mobile legend numbers',()=>{
  assert.equal(group('Approach to 80,000'),'Approach to 80,000');
  const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');
  assert.match(css,/replay-chart-key li>span:last-child\{overflow-wrap:normal;word-break:normal/);
+});
+
+test('all thirty cases retain observed controls and all 52 events without forecast levels',()=>{
+ const values=name=>{const code=ts.transpileModule(readFileSync(new URL(name,root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const out={};new Function('exports',code)(out);return out;};
+ const {replaySources}=values('historical-replay-source.data.ts');
+ const {replayFocus}=values('replay-focus.data.ts');
+ const {coinloreCandles}=values('coinlore-candles.data.ts');
+ const code='class ControlsHarness { '+['authorControls','focusPeriod'].map(member).join(' ')+' }';
+ const H=new Function('computed',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ControlsHarness;')(computed);
+ let events=0,empty=0,forecastCases=0;
+ for(const c of replaySources){
+  const h=new H(),f=replayFocus[c.id],parts=[f,...(f.extra??[])];
+  h.controlGroups=()=>groupReplayControls(c.anchors);h.focus=()=>f;
+  h.selected=()=>({candles:coinloreCandles.slice(c.marketStartIndex,c.marketStartIndex+c.revealIndex+1)});
+  h.shortDate=s=>s.slice(8,10)+'.'+s.slice(5,7);
+  const controls=h.authorControls();if(c.anchors.some(a=>['target','invalidation'].includes(a.kind)))forecastCases++;
+  if(!controls.length){empty++;assert.equal(c.id,'NcjlaV9v');}
+  assert.ok(controls.every(a=>!['target','invalidation'].includes(a.kind)));
+  if(c.id==='dr8Q1fRA')assert.deepEqual(controls,[{kind:'reference',prices:[95000]}]);
+  for(const event of parts){events++;assert.ok(event.to<=c.cutoffIndex);for(const lang of ['ru','uk','en']){h.lang=lang;const period=h.focusPeriod(event);assert.ok(period.length>=5);if(event.from!==event.to)assert.ok(period.includes('–'))}}
+ }
+ assert.equal(events,52);assert.equal(empty,1);assert.equal(forecastCases,14);
+ assert.match(html,/@if\(graph\(\).compact\)\{\s*<div class="replay-chart-key">/);
+ assert.match(html,/t.chartLevels/);assert.match(html,/t.chartEvents/);assert.match(html,/f.period/);
 });

@@ -24,7 +24,7 @@
       </select></div>
     </div>
     <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{tr.decisionPrompt}}</p></div></div>
-    <div class="replay-chart-block" #chartBlock>
+    <div class="replay-chart-block" [class.replay-chart-compact]="graph().compact" #chartBlock>
       <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
       <div class="replay-chart-tools">
         <span>@if(!confirmed()&&quickStage()&&!quickError()){
@@ -86,15 +86,29 @@
             <title>{{f.label}}</title>
             <line class="replay-focus-leader" [attr.data-focus-marker]="f.marker" [class.replay-point-leader]="!!f.point" [attr.x1]="f.lx+f.labelW/2" [attr.y1]="f.ly+9" [attr.x2]="f.point?f.point.x:f.x+f.width/2" [attr.y2]="f.point?f.point.y:f.ly>f.y?f.y+f.height:f.y"/>
             @if(f.point;as point){<circle class="replay-focus-point" [attr.cx]="point.x" [attr.cy]="point.y" r="3.5" [attr.data-focus-date]="point.date" [attr.data-focus-price]="point.price" [attr.data-focus-anchor]="point.anchor" [attr.data-focus-marker]="f.marker"><title>{{f.label}} · {{date(point.date)}}</title></circle>}
-            <rect class="replay-focus-tag" [attr.x]="f.lx" [attr.y]="f.ly" [attr.width]="f.labelW" height="18" rx="4"/><text class="replay-focus-text" [attr.x]="f.lx+f.labelW/2" [attr.y]="f.ly+12.5" text-anchor="middle">{{f.displayLabel}}</text>
+            <rect class="replay-focus-tag" [attr.x]="f.lx" [attr.y]="f.ly" [attr.width]="f.labelW" height="18" [attr.rx]="graph().compact?9:4"/><text class="replay-focus-text" [attr.x]="f.lx+f.labelW/2" [attr.y]="f.ly+12.5" text-anchor="middle">{{f.displayLabel}}</text>
           }
         </svg>
       </div>
       @if(graph().compact){
-        <ul class="replay-chart-key">
-          @for(a of graph().authorLevels;track a.i){<li><span class="replay-key-badge" [class.replay-key-bearish]="a.kind==='resistance'">{{a.marker}}</span><span>{{a.label}}</span></li>}
-          @for(f of chartFocusKey();track f.marker){<li [class.replay-key-outside]="!f.visible" [attr.title]="!f.visible?t.outsideWindow:null" [attr.aria-label]="!f.visible?f.label+' · '+t.outsideWindow:null"><span class="replay-key-badge replay-key-focus">{{f.marker}}</span><span>{{f.label}}</span></li>}
-        </ul>
+        <div class="replay-chart-key">
+          @if(graph().authorLevels.length){
+            <div class="replay-key-group">
+              <p class="replay-key-heading">{{t.chartLevels}}</p>
+              <ul [attr.aria-label]="t.chartLevels">
+              @for(a of graph().authorLevels;track a.i){<li><span class="replay-key-badge" [class.replay-key-bearish]="a.kind==='resistance'">{{a.marker}}</span><span>{{a.label}}</span></li>}
+              </ul>
+            </div>
+          }
+          @if(chartFocusKey().length){
+            <div class="replay-key-group">
+              <p class="replay-key-heading">{{t.chartEvents}}</p>
+              <ul [attr.aria-label]="t.chartEvents">
+              @for(f of chartFocusKey();track f.marker){<li [class.replay-key-outside]="!f.visible" [attr.title]="!f.visible?t.outsideWindow:null" [attr.aria-label]="!f.visible?f.label+' · '+t.outsideWindow:null"><span class="replay-key-badge replay-key-focus">{{f.marker}}</span><span><span class="replay-key-date">{{f.period}}</span> · {{f.label}}</span></li>}
+              </ul>
+            </div>
+          }
+        </div>
       }
     </div>
     <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">

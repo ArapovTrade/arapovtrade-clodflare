@@ -47,7 +47,9 @@ const labels = {
   unavailable:'Сохранение в браузере недоступно.',
   case:'Учебная ситуация',
   publication:'Дата публикации',
-  visible:'Последняя открытая свеча',
+  visible:'Последняя показанная свеча',
+  chartLevels:'Уровни',
+  chartEvents:'События на свечах',
   timeframe:'Дневные свечи BTC/USD (UTC)',
   instruction:'Следующие свечи скрыты.',
   graph:'Дневной свечной график',
@@ -85,7 +87,9 @@ const labels = {
   unavailable:'Збереження в браузері недоступне.',
   case:'Навчальна ситуація',
   publication:'Дата публікації',
-  visible:'Остання відкрита свічка',
+  visible:'Остання показана свічка',
+  chartLevels:'Рівні',
+  chartEvents:'Події на свічках',
   timeframe:'Денні свічки BTC/USD (UTC)',
   instruction:'Наступні свічки приховані.',
   graph:'Денний свічковий графік',
@@ -123,7 +127,9 @@ const labels = {
   unavailable:'Browser storage is unavailable.',
   case:'Practice scenario',
   publication:'Publication date',
-  visible:'Last revealed candle',
+  visible:'Last displayed candle',
+  chartLevels:'Levels',
+  chartEvents:'Candle events',
   timeframe:'Daily BTC/USD candles (UTC)',
   instruction:'Future candles are hidden.',
   graph:'Educational candlestick chart',
@@ -168,6 +174,8 @@ export type ReplayControlGroup = {kind:ReplayControl['kind'],values:readonly (re
 export function groupReplayControls(anchors:readonly ReplayControl[]):ReplayControlGroup[] {
  const groups=new Map<ReplayControl['kind'],ReplayControl[]>();
  for(const anchor of anchors){
+  // Forecast targets and invalidation zones are author opinions, not chart observations.
+  if(anchor.kind==='target'||anchor.kind==='invalidation')continue;
   if(!groups.has(anchor.kind))groups.set(anchor.kind,[]);
   groups.get(anchor.kind)!.push(anchor);
  }
@@ -249,7 +257,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   return this.recent()?all.slice(-30):all;
  });
  readonly authorControls=computed(()=>{
-  const source=this.focus()?.sourceLevels??[];
+  const source=(this.focus()?.sourceLevels??[]).filter(a=>a.kind!=='target'&&a.kind!=='invalidation');
   const main=this.controlGroups().flatMap(group=>group.values.map(values=>({kind:group.kind,prices:values})))
    .filter(a=>!source.some(s=>s.kind===a.kind&&a.prices.every(p=>s.prices.includes(p))));
   const priorities={support:0,resistance:0,brokenSupport:0,brokenResistance:0,invalidation:1,reference:2,target:3};
@@ -272,7 +280,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const maxVolume=Math.max(1,...rows.map(r=>r[5]));
   const author=this.authorControls();
   const rowLow=Math.min(...rows.map(r=>r[3])),rowHigh=Math.max(...rows.map(r=>r[2]));
-  // Fit every documented level and target, even in the 30-candle view.
+  // Fit historical chart levels, even in the 30-candle view; forecasts are excluded.
   // The domain uses revealed candles and original analysis only, never future candles.
   const controlPrices=author.flatMap(a=>a.prices);
   const lower=Math.min(rowLow,...controlPrices),upper=Math.max(rowHigh,...controlPrices);
@@ -288,13 +296,12 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    .map(x=>({...x,y:y(x.price),labelY:y(x.price),color:x.type==='entry'?(this.tradeSide()==='long'?'#18775e':'#b64b3c'):x.type==='target'?'var(--replay-support)':'var(--replay-resistance)'})).sort((a,b)=>a.y-b.y);
   for(let i=0;i<levels.length;i++)levels[i].labelY=Math.max(top+9,i?levels[i-1].labelY+19:top+9,levels[i].y);
   if(levels.length&&levels.at(-1)!.labelY>top+plotH-9){levels.at(-1)!.labelY=top+plotH-9;for(let i=levels.length-2;i>=0;i--)levels[i].labelY=Math.min(levels[i].labelY,levels[i+1].labelY-19);}
-  // Draw documented support, resistance and forecast levels with prices, keeping labels separated.
+  // Draw documented historical levels with prices, keeping labels separated.
   const authorLevels=author.map((a,i)=>{
    const ys=a.prices.map(y),y1=Math.min(...ys),y2=Math.max(...ys);
-   const forecast=a.kind==='target'||a.kind==='invalidation';
-   const label=(forecast?(a.prices.length>1?this.tr.keyZone:this.tr.keyLevel):this.cat[a.kind])+': '+this.controlPrices([a.prices]);
+   const label=this.cat[a.kind]+': '+this.controlPrices([a.prices]);
    const marker=String(i+1),displayLabel=compact?marker:label,labelWidth=compact?20:Math.min(plotW-8,Math.max(36,label.length*6.4+12));
-   return {...a,kind:forecast?'reference' as const:a.kind,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth,labelX:left+4};
+   return {...a,i,y1,y2,center:(y1+y2)/2,labelY:(y1+y2)/2,label,marker,displayLabel,labelWidth,labelX:left+4};
   }).sort((a,b)=>a.center-b.center);
   // Mobile legend follows the vertical price order, not the order of the source data.
   authorLevels.forEach((a,index)=>{a.marker=String(index+1);if(compact)a.displayLabel=a.marker;});
@@ -314,7 +321,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const volume=f.kind==='volume';
    const y1=point?point.y-4:volume?volumeBase-Math.max(...items.map(c=>c.volumeHeight))-3:Math.max(top,Math.min(...items.map(c=>c.wickTop))-5);
    const y2=point?point.y+4:volume?volumeBase:Math.min(top+plotH,Math.max(...items.map(c=>c.wickBottom))+5);
-   const label=this.focusLabel(f),marker=String(authorLevels.length+i+1),displayLabel=compact?marker:label;
+   const label=this.focusLabel(f),marker=String.fromCharCode(65+i),displayLabel=compact?marker:label;
    const labelW=compact?20:Math.min(plotW,Math.max(45,label.length*6.5+16));
    const lx=Math.max(left,Math.min(x1+(x2-x1-labelW)/2,left+plotW-labelW));
    // A low is labeled next to/below the actual wick; a high next to/above it.
@@ -408,8 +415,15 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  // Keep every source annotation's legend slot stable as the 30-candle window
  // advances. Hide the unavailable label without removing its reserved layout slot.
  readonly chartFocusKey=computed(()=>{
-  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String(g.authorLevels.length+i+1),label:this.focusLabel(r),visible:g.highlights.some(h=>h.i===i)})):[];
+  const f=this.focus(),g=this.graph();return f?[f,...(f.extra??[])].map((r,i)=>({marker:String.fromCharCode(65+i),label:this.focusLabel(r),period:this.focusPeriod(r),visible:g.highlights.some(h=>h.i===i)})):[];
  });
+
+ focusPeriod(f:ReplayFocus):string{
+  const rows=this.selected().candles,from=rows[f.from]?.[0],to=rows[f.to]?.[0];
+  if(!from||!to)return '';
+  const format=(s:string)=>this.lang==='en'?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')):this.shortDate(s);
+  return from===to?format(from):format(from)+'–'+format(to);
+ }
 
  /** Explicit point semantics: the annotated candle's own low/high or a real
   * crossed price inside its range. Never position a low label at its top. */

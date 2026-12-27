@@ -68,10 +68,12 @@
 /* The archived author charts are optional at entry, and visible at the finish. */
 
 /* User-reviewed source annotations, distinct from the learner's stop and target. */
-:host{--replay-author:#005ca8;--replay-author-red:#ba3a35;--replay-author-red-bg:rgba(186,58,53,.09);--replay-focus:#005fa6;--replay-focus-bg:rgba(0,126,200,.075)}
-:host-context(.dark-theme-main-cont){--replay-author:#8ad0ff;--replay-author-red:#ff9790;--replay-author-red-bg:rgba(255,151,144,.13);--replay-focus:#acdfff;--replay-focus-bg:rgba(90,175,235,.13)}
+:host{--replay-author:#005ca8;--replay-author-red:#ba3a35;--replay-author-red-bg:rgba(186,58,53,.09);--replay-focus:#005fa6;--replay-focus-bg:rgba(0,126,200,.075);--replay-author-bg:rgba(0,126,200,.075)}
+:host-context(.dark-theme-main-cont){--replay-author:#8ad0ff;--replay-author-red:#ff9790;--replay-author-red-bg:rgba(255,151,144,.13);--replay-focus:#acdfff;--replay-focus-bg:rgba(90,175,235,.13);--replay-author-bg:rgba(90,175,235,.13)}
+.replay-chart-compact{--replay-focus:#66558c;--replay-focus-bg:rgba(102,85,140,.07)}
+:host-context(.dark-theme-main-cont) .replay-chart-compact{--replay-focus:#d4c4f1;--replay-focus-bg:rgba(174,151,218,.13)}
 .replay-author-level{stroke:var(--replay-author);stroke-width:1.85;stroke-dasharray:7 4;opacity:1;pointer-events:none}
-.replay-author-zone{fill:var(--replay-focus-bg);pointer-events:none}
+.replay-author-zone{fill:var(--replay-author-bg);pointer-events:none}
 .replay-author-level.replay-author-bearish{stroke:var(--replay-author-red)}
 .replay-author-zone.replay-author-bearish{fill:var(--replay-author-red-bg)}
 .replay-author-label.replay-author-bearish{fill:var(--replay-author-red)}
@@ -94,12 +96,16 @@
 .replay-author-tag{fill:var(--replay-chart-bg);stroke:var(--replay-author);stroke-width:.7;pointer-events:none}
 .replay-author-tag.replay-author-bearish{stroke:var(--replay-author-red)}
 .replay-focus-leader{stroke:var(--replay-focus);stroke-width:.85;pointer-events:none}
-.replay-chart-key{margin:0;padding:9px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;border-top:1px solid var(--replay-line);font:600 12px/1.3 Lato,Arial,sans-serif;color:var(--replay-text)}
-.replay-chart-key li{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.replay-chart-key{margin:0;padding:9px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid var(--replay-line);font:600 12px/1.3 Lato,Arial,sans-serif;color:var(--replay-text)}
+.replay-key-group,.replay-key-group ul{display:grid;gap:4px;min-width:0;margin:0;padding:0;list-style:none}
+.replay-key-group+.replay-key-group{border-top:1px solid var(--replay-line);padding-top:8px}
+.replay-key-heading{margin:0;font:700 11.5px/1.3 Lato,Arial,sans-serif;color:var(--replay-muted)}
+.replay-key-date{white-space:nowrap;color:var(--replay-muted)}
+.replay-chart-key li{display:flex;align-items:flex-start;gap:6px;min-width:0;max-width:100%}
 .replay-chart-key li>span:last-child{overflow-wrap:normal;word-break:normal;min-width:0}
 .replay-key-badge{display:inline-flex;flex:0 0 19px;height:19px;align-items:center;justify-content:center;border:1px solid var(--replay-author);border-radius:4px;color:var(--replay-author);background:var(--replay-chart-bg);font-weight:700}
 .replay-key-badge.replay-key-bearish{border-color:var(--replay-author-red);color:var(--replay-author-red)}
-.replay-key-badge.replay-key-focus{border-color:var(--replay-focus);color:var(--replay-focus)}
+.replay-key-badge.replay-key-focus{border-color:var(--replay-focus);color:var(--replay-focus);border-radius:50%}
 @media(max-width:650px){.replay-chart-tools>span{font-size:12px}.replay-chart-tools .replay-quiet{font-size:12px;flex:0 0 auto;max-width:110px}}
 
 
@@ -167,7 +173,7 @@
  .replay-chart-tools{padding:1px 8px;gap:4px}
  .replay-chart-tools .replay-quiet{padding:3px 0;min-height:30px}
  .replay-locked-entry{min-height:27px;padding:0 8px 3px;gap:6px}
- .replay-chart-key{padding:5px 7px;gap:3px 8px;font-size:11.5px;line-height:1.25}
+ .replay-chart-key{padding:7px 8px;gap:7px;font-size:11.5px;line-height:1.3}
  .replay-chart-key li{gap:4px}
  .replay-key-badge{flex-basis:17px;height:17px}
  .replay-reveal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:4px 5px;margin:0 0 6px;align-items:center}
