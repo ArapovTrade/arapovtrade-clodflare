@@ -23,6 +23,13 @@ const catalogLabels = {
  en:{title:'Practice from the course and articles',subtitle:'Exercises and trainers by topic',intro:'The “Practice from the course and articles” section brings together interactive exercises and trainers by topic. Choose a topic that interests you and go directly to the practice.'}
 } as const;
 
+
+const tileLabels = {
+ ru:{materials:'заданий и тренажёров',routesTitle:'Практика по маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',replayTitle:'Тренажёр торговых сценариев',replayDescription:'Исторические графики BTC и учебные сделки',scenarios:'ситуаций'},
+ uk:{materials:'завдань і тренажерів',routesTitle:'Практика за маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',replayTitle:'Тренажер торгових сценаріїв',replayDescription:'Історичні графіки BTC та навчальні угоди',scenarios:'ситуацій'},
+ en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',replayTitle:'Trading scenario trainer',replayDescription:'Historical BTC charts and practice trades',scenarios:'scenarios'}
+} as const;
+
 export interface PracticeState { choices: Record<string, number>; known: string[]; }
 const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
 const validSelf = new Set(selfChecks.map(t=>t.id));
@@ -75,6 +82,7 @@ export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;
  readonly materialGroups = materialPracticeGroups;
+ readonly materialTotal = materialPracticeGroups.reduce((total,group)=>total+group.links.length,0);
  readonly visual = practiceVisuals;
  readonly selectedRoute = signal('beginner');
  readonly mode = signal<'practice'|'self'>('practice');
@@ -112,6 +120,9 @@ export class PracticePageComponent implements OnDestroy {
  }
  get t(){return labels[this.lang];}
  get catalog(){return catalogLabels[this.lang];}
+ get tiles(){return tileLabels[this.lang];}
+ openReplayTile(event:Event,replay:HistoricalReplayComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open && !replay.expanded())replay.toggle();}
+ private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
  rememberMaterialGroup(group:MaterialPracticeGroup,event:MouseEvent){
@@ -145,7 +156,9 @@ export class PracticePageComponent implements OnDestroy {
      }
      if(!initial)return;
    }
-   if(hash==='#historical-replay'&&!initial)return;
+   if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){this.expandTile('practice-replay-workshop');if(hash==='#historical-replay'&&!initial)return;}
+   else if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');
+   else if(hash==='#practice-replay-workshop')this.expandTile('practice-replay-workshop');
    const id=hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');
    const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
    this.select(route.id,false);

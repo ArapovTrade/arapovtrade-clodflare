@@ -71,10 +71,10 @@
           <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
           @for(level of graph().levels;track level.type){
-            @if(level.type!=='entry'){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.color" stroke-width="1.6" stroke-dasharray="6 4"/>}
+            @if(level.type!=='entry'&&!level.edge){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.color" stroke-width="1.6" stroke-dasharray="6 4"/>}
             <line [attr.x1]="graph().w-graph().right" [attr.x2]="graph().w-graph().right+3" [attr.y1]="level.y" [attr.y2]="level.labelY" [attr.stroke]="level.color" stroke-width="1.3"/>
             <rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.labelY-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.color"/>
-            <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'">{{level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}</text>
+            <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'" [attr.textLength]="level.edge&&axisPrice(level.price).length>7?graph().right-10:null" lengthAdjust="spacingAndGlyphs">{{level.edge==='above'?'↑ ':level.edge==='below'?'↓ ':level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}<title>{{level.type==='stop'?tr.stop:level.type==='target'?tr.target:tr.entry}}: {{axisPrice(level.price)}}</title></text>
           }
           @for(a of graph().authorLevels;track a.i){
             <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="a.labelX-4" [attr.x2]="a.labelX" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
@@ -118,6 +118,7 @@
       @if(confirmed()){<button type="button" class="replay-quiet replay-reset" (click)="reset()">{{t.again}}</button>}
     <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     </div>
+    @if(!confirmed()&&!quickTrade()&&(tradeStop().trim()||tradeTarget().trim())&&!activeTradePlan()){<p class="replay-error replay-manual-incomplete" role="status">{{t.manualIncomplete}}</p>}
     @if(displayedPosition();as position){
       <section class="replay-result replay-trade-result replay-terminal" [class.replay-terminal-locked]="confirmed()" [attr.aria-label]="tr.positionTitle" aria-live="polite">
         <div class="replay-position-head">

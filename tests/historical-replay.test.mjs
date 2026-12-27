@@ -139,7 +139,7 @@ test('breakout annotations describe the observed direction, not possible future 
  const at=(c,price)=>c.anchors.find(a=>a.price===price);
  const entry=byId('ue3Citqs'),bar=entry.candles[entry.cutoffIndex];
  assert.ok(bar[1]<67000&&bar[4]>67000,'67,000 was crossed upward by the visible candle');
- assert.equal(at(entry,67000).kind,'resistance');
+ assert.equal(at(entry,67000).kind,'brokenResistance');
  assert.equal(at(entry,60000).kind,'support');
  const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
  assert.equal(replayFocus[entry.id].label.ru,'Пробой сопротивления');
@@ -219,4 +219,19 @@ test('teaching marks distinguish breakout, retest, neckline, return and observed
  const [returnAfter,approach]=parts('WyqbM2gN');
  assert.equal(at('WyqbM2gN',returnAfter)[0],'2026-11-05');assert.ok(at('WyqbM2gN',returnAfter)[4]<at('WyqbM2gN',returnAfter)[1]);
  assert.equal(at('WyqbM2gN',approach)[0],'2026-11-06');assert.ok(at('WyqbM2gN',approach)[3]>75000);
+});
+
+test('observed June highs replace projected 67,000–67,500 and 90,000 is absent from October annotations',()=>{
+ const {replayFocus}=values('src/app/practice/replay/replay-focus.data.ts');
+ const c=historicalReplay.cases.find(c=>c.id==='4c1WUsVF');
+ assert.ok(c.anchors.filter(a=>[67000,67500].includes(a.price)).every(a=>a.kind==='target'));
+ const peaks=replayFocus[c.id].extra;
+ assert.deepEqual(peaks.map(f=>[f.point,c.candles[f.from][0],Math.round(c.candles[f.from][2])]),[['high','2026-06-03',67457],['high','2026-06-15',67256]]);
+ const october=historicalReplay.cases.find(c=>c.id==='7jiJyd58');
+ assert.ok(!october.anchors.some(a=>a.price===90000));assert.ok(october.anchors.some(a=>a.price===84000&&a.kind==='reference'));assert.ok(october.anchors.some(a=>a.price===85000&&a.kind==='resistance'));
+ const projected=[['a5xTR5FI',/77[  ,]000|78[  ,]000/],['NcjlaV9v',/50[  ,]000|80[  ,]000/],['XFciigjC',/100[  ,]000/],['qfni5RKN',/78[  ,]000/],['ZRKeo2bs',/50[  ,]000/],['oJNmaWHu',/50[  ,]000/],['WyqbM2gN',/50[  ,]000/],['cVCa9eIL',/90[  ,]000/]];
+ for(const [id,rx] of projected){const row=historicalReplay.cases.find(c=>c.id===id);for(const l of langs)assert.doesNotMatch(row.feedback[l],rx,id+' '+l);}
+ for(const c of historicalReplay.cases)for(const l of langs)assert.doesNotMatch(c.feedback[l],/цель|ціль|target|invalidation/i,c.id+' '+l);
+ const may=historicalReplay.cases.find(c=>c.id==='xHOC4JNX'),neck=replayFocus[may.id].extra[0],day=replayFocus[may.id].extra[2];
+ assert.ok(may.candles.slice(neck.from+1,day.from).every(r=>r[4]>day.point));assert.ok(may.candles[day.from][4]<day.point);
 });

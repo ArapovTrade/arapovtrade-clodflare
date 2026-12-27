@@ -80,6 +80,37 @@ describe('Workshop progress and navigation', () => {
     } finally { history.replaceState(history.state, '', before); }
   });
 
+  it('opens the correct tile for existing route and replay fragments without resetting replay navigation', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    const before = location.href;
+    const routeTile = document.createElement('details');
+    routeTile.id = 'practice-route-workshop';
+    const replayTile = document.createElement('details');
+    replayTile.id = 'practice-replay-workshop';
+    document.body.append(routeTile,replayTile);
+    try {
+      history.replaceState(history.state, '', location.pathname+location.search+'#practice-topic-markets');
+      page['syncHash']();
+      expect(routeTile.open).toBe(true);
+      expect(page.selectedRoute()).toBe('markets');
+      page.switchMode('self');
+      page.step(1);
+      const index = page.currentIndex();
+      history.replaceState(history.state, '', location.pathname+location.search+'#historical-replay');
+      page['syncHash']();
+      expect(replayTile.open).toBe(true);
+      expect(page.selectedRoute()).toBe('markets');
+      expect(page.mode()).toBe('self');
+      expect(page.currentIndex()).toBe(index);
+    } finally {
+      routeTile.remove();
+      replayTile.remove();
+      history.replaceState(history.state, '', before);
+    }
+  });
+
   it('keeps old achievements by ID but gives no credit for replacements', () => {
     const saved = parsePracticeState(JSON.stringify({
       choices: {'ind-sma':1, 'vol-gold-initiative':2, 'price-channel':0, 'risk-correlated':1, 'begin-limit':99},

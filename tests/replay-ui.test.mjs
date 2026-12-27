@@ -92,15 +92,19 @@ function makeHarness(overrides={}){
  Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,persistAttempt(){},storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
-test('blank or incomplete calculator does not block replay and is never counted as a trade',()=>{
- for(const fields of [{},{tradeStop:sig('95')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')}]){
-  const h=makeHarness(fields);assert.equal(h.canReveal(),true);assert.equal(h.tradePlan(),null);
-  h.reveal(1);
-  assert.equal(h.confirmed(),true);assert.equal(h.visibleIndex(),1);assert.equal(h.tradeResult(),null);
-  h.setTradeValue('stop','95');
-  h.reveal(7);assert.equal(h.finished(),true);assert.equal(h.canReveal(),false);assert.equal(h.completionCount,1);assert.equal(h.tradeResult(),null);
-  h.reveal(1);assert.equal(h.completionCount,1);
+test('blank calculator permits observation, incomplete or invalid manual input must not silently discard the position',()=>{
+ const empty=makeHarness();empty.reveal(1);assert.equal(empty.confirmed(),true);assert.equal(empty.tradeResult(),null);
+ empty.reveal(7);assert.equal(empty.finished(),true);assert.equal(empty.completionCount,1);
+ for(const fields of [{tradeStop:sig('95')},{tradeTarget:sig('110')},{tradeStop:sig('105'),tradeTarget:sig('110')},{tradeSize:sig('20000'),tradeStop:sig('95'),tradeTarget:sig('110')}]) {
+  const h=makeHarness(fields),stop=h.tradeStop(),target=h.tradeTarget();assert.equal(h.tradePlan(),null);
+  h.reveal(1);assert.equal(h.confirmed(),false);assert.equal(h.visibleIndex(),0);assert.equal(h.tradeResult(),null);
+  assert.equal(h.tradeExpanded(),true);assert.equal(h.manualLevelsExpanded(),true);
+  assert.equal(h.tradeStop(),stop);assert.equal(h.tradeTarget(),target);
+  h.setTradeValue('stop','');h.setTradeValue('target','');h.reveal(7);
+  assert.equal(h.finished(),true);assert.equal(h.completionCount,1);assert.equal(h.tradeResult(),null);
  }
+ const fixed=makeHarness({tradeStop:sig('95')});fixed.reveal(1);fixed.setTradeValue('target','110');fixed.reveal(1);assert.ok(fixed.tradeResult());
+ assert.match(html,/t.manualIncomplete/);
 });
 test('valid plan is locked on first reveal, and reset allows a new valid trade',()=>{
  const h=makeHarness({tradeStop:sig('95'),tradeTarget:sig('110')});
@@ -180,13 +184,17 @@ test('chart domain includes historical price levels but excludes forecast levels
  assert.doesNotMatch(source,/localSpan|clipped/);
  assert.doesNotMatch(html,/a.clipped/);
  const graphCode='class GraphHarness { '+member('authorControls')+' '+member('graph')+' }';
- const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,()=>null);
+ const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,v=>v===''?null:Number(v));
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
   Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,controlGroups:()=>groupReplayControls([anchor(77000,'target'),anchor(78000,'target'),anchor(105000,'resistance'),anchor(86000,'support'),anchor(120000,'invalidation')]),confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
   const a=g.graph();assert.ok(a.lo>78000&&a.hi>105000&&a.hi<120000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2']);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
   assert.ok(!a.authorLevels.some(l=>['target','invalidation'].includes(l.kind)));
+  g.tradeStop=()=> '50000';g.tradeTarget=()=> '200000';const withLevels=g.graph();assert.equal(withLevels.lo,a.lo);assert.equal(withLevels.hi,a.hi);
+  assert.deepEqual(withLevels.levels.map(l=>[l.type,l.price,l.edge]),[['target',200000,'above'],['stop',50000,'below']]);
+  assert.ok(withLevels.levels.every(l=>l.y>=a.top&&l.y<=a.top+a.plotH&&l.labelY>=a.top&&l.labelY<=a.top+a.plotH));
+  assert.match(html,/level.type!=='entry'&&!level.edge/);
  }
 });
 
@@ -330,7 +338,7 @@ test('grouped prices cannot break inside mobile legend numbers',()=>{
  assert.match(css,/replay-chart-key li>span:last-child\{overflow-wrap:normal;word-break:normal/);
 });
 
-test('all thirty cases retain observed controls and all 52 events without forecast levels',()=>{
+test('all thirty cases retain observed controls and all 54 events without forecast levels',()=>{
  const values=name=>{const code=ts.transpileModule(readFileSync(new URL(name,root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const out={};new Function('exports',code)(out);return out;};
  const {replaySources}=values('historical-replay-source.data.ts');
  const {replayFocus}=values('replay-focus.data.ts');
@@ -349,7 +357,7 @@ test('all thirty cases retain observed controls and all 52 events without foreca
   if(c.id==='dr8Q1fRA')assert.deepEqual(controls,[{kind:'reference',prices:[95000]}]);
   for(const event of parts){events++;assert.ok(event.to<=c.cutoffIndex);for(const lang of ['ru','uk','en']){h.lang=lang;const period=h.focusPeriod(event);assert.ok(period.length>=5);if(event.from!==event.to)assert.ok(period.includes('–'))}}
  }
- assert.equal(events,52);assert.equal(empty,1);assert.equal(forecastCases,14);
+ assert.equal(events,54);assert.equal(empty,1);assert.equal(forecastCases,14);
  assert.match(html,/@if\(graph\(\).compact\)\{\s*<div class="replay-chart-key">/);
  assert.match(html,/t.chartLevels/);assert.match(html,/t.chartEvents/);assert.match(html,/f.period/);
 });

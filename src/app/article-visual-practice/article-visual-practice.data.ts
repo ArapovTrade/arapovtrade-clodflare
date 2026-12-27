@@ -3,8 +3,8 @@ import { thirdPractices } from './article-visual-practice-third.data';
 import { secondPractices } from './article-visual-practice-second.data';
 export type PracticeLang='ru'|'uk'|'en';
 type Localized=Record<PracticeLang,string>;
-export interface PracticeSeries {label:Localized;values:number[];color:string;dashed:boolean;pointsOnly?:boolean;}
-interface Scenario {chartTitle:Localized;labels:string[];localizedLabels?:Record<PracticeLang,string[]>;series:PracticeSeries[];description:Localized;question:Localized;options:Localized[];correct:number;explanation:Localized;candles?:boolean;hideChart?:boolean;bar?:boolean;volume?:number[];zones?:{lo:number;hi:number;color:string}[];revealZones?:{lo:number;hi:number;color:string}[];}
+export interface PracticeSeries {label:Localized;values:number[];color:string;dashed:boolean;pointsOnly?:boolean;revealAfterAnswer?:boolean;revealLast?:number;}
+interface Scenario {chartTitle:Localized;labels:string[];localizedLabels?:Record<PracticeLang,string[]>;series:PracticeSeries[];description:Localized;question:Localized;options:Localized[];correct:number;explanation:Localized;candles?:boolean;hideChart?:boolean;bar?:boolean;volume?:number[];zones?:{lo:number;hi:number;color:string}[];revealZones?:{lo:number;hi:number;color:string}[];revealChart?:boolean;waveLabels?:boolean;}
 export interface ArticlePractice {title:Localized;cases:Scenario[];}
 export const practiceLabels={
   "ru": {
@@ -307,7 +307,8 @@ const practiceData={
           "uk": "TR = max(4, 10, 6) = 10. Розрив від попереднього закриття входить у розрахунок, а не тільки відстань між H і L.",
           "en": "TR = max(4, 10, 6) = 10. The gap from the previous close is included, not just H−L."
         },
-        "bar": true
+        "bar": true,
+        "revealChart": true
       },
       {
         "chartTitle": {
@@ -347,7 +348,8 @@ const practiceData={
               3.43
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           }
         ],
         "description": {
@@ -813,7 +815,8 @@ const practiceData={
               104
             ],
             "color": "#16865e",
-            "dashed": false
+            "dashed": false,
+            "revealAfterAnswer": true
           }
         ],
         "description": {
@@ -888,7 +891,8 @@ const practiceData={
               106.29
             ],
             "color": "#16865e",
-            "dashed": false
+            "dashed": false,
+            "revealAfterAnswer": true
           }
         ],
         "description": {
@@ -1516,7 +1520,8 @@ const practiceData={
               112.36
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           },
           {
             "label": {
@@ -1532,7 +1537,8 @@ const practiceData={
               112.36
             ],
             "color": "#16865e",
-            "dashed": true
+            "dashed": true,
+            "revealAfterAnswer": true
           },
           {
             "label": {
@@ -1548,7 +1554,8 @@ const practiceData={
               107.64
             ],
             "color": "#ba6443",
-            "dashed": true
+            "dashed": true,
+            "revealAfterAnswer": true
           }
         ],
         "description": {
@@ -1613,7 +1620,8 @@ const practiceData={
               142.36
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           },
           {
             "label": {
@@ -1629,7 +1637,8 @@ const practiceData={
               140
             ],
             "color": "#16865e",
-            "dashed": true
+            "dashed": true,
+            "revealAfterAnswer": true
           },
           {
             "label": {
@@ -1645,7 +1654,8 @@ const practiceData={
               142.36
             ],
             "color": "#ba6443",
-            "dashed": true
+            "dashed": true,
+            "revealAfterAnswer": true
           }
         ],
         "description": {

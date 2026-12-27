@@ -50,6 +50,7 @@ const labels = {
   visible:'Последняя показанная свеча',
   chartLevels:'Уровни',
   chartEvents:'События на свечах',
+  manualIncomplete:'Заполните стоп и цель корректно либо очистите оба поля для просмотра без сделки.',
   timeframe:'Дневные свечи BTC/USD (UTC)',
   instruction:'Следующие свечи скрыты.',
   graph:'Дневной свечной график',
@@ -90,6 +91,7 @@ const labels = {
   visible:'Остання показана свічка',
   chartLevels:'Рівні',
   chartEvents:'Події на свічках',
+  manualIncomplete:'Коректно заповніть стоп і ціль або очистіть обидва поля для перегляду без угоди.',
   timeframe:'Денні свічки BTC/USD (UTC)',
   instruction:'Наступні свічки приховані.',
   graph:'Денний свічковий графік',
@@ -130,6 +132,7 @@ const labels = {
   visible:'Last displayed candle',
   chartLevels:'Levels',
   chartEvents:'Candle events',
+  manualIncomplete:'Enter valid stop and target prices, or clear both fields to continue without a trade.',
   timeframe:'Daily BTC/USD candles (UTC)',
   instruction:'Future candles are hidden.',
   graph:'Educational candlestick chart',
@@ -292,8 +295,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const ticks=Array.from({length:5},(_,i)=>({price:hi-span*i/4,y:top+plotH*i/4}));
   const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
   const levels=[...((!this.confirmed()||this.activeTradePlan())?[{type:'stop' as const,price:replayPrice(this.tradeStop())},{type:'target' as const,price:replayPrice(this.tradeTarget())}]:[]),...(this.showTradeEntry()?[{type:'entry' as const,price:this.tradeEntry()}]:[])]
-   .filter((x):x is {type:'stop'|'target'|'entry',price:number}=>x.price!==null&&x.price>=lo&&x.price<=hi)
-   .map(x=>({...x,y:y(x.price),labelY:y(x.price),color:x.type==='entry'?(this.tradeSide()==='long'?'#18775e':'#b64b3c'):x.type==='target'?'var(--replay-support)':'var(--replay-resistance)'})).sort((a,b)=>a.y-b.y);
+   .filter((x):x is {type:'stop'|'target'|'entry',price:number}=>x.price!==null&&(x.type!=='entry'||(x.price>=lo&&x.price<=hi)))
+   .map(x=>({...x,edge:x.price>hi?'above':x.price<lo?'below':null,y:y(Math.max(lo,Math.min(hi,x.price))),labelY:y(Math.max(lo,Math.min(hi,x.price))),color:x.type==='entry'?(this.tradeSide()==='long'?'#18775e':'#b64b3c'):x.type==='target'?'var(--replay-support)':'var(--replay-resistance)'})).sort((a,b)=>a.y-b.y);
   for(let i=0;i<levels.length;i++)levels[i].labelY=Math.max(top+9,i?levels[i-1].labelY+19:top+9,levels[i].y);
   if(levels.length&&levels.at(-1)!.labelY>top+plotH-9){levels.at(-1)!.labelY=top+plotH-9;for(let i=levels.length-2;i>=0;i--)levels[i].labelY=Math.min(levels[i].labelY,levels[i+1].labelY-19);}
   // Draw documented historical levels with prices, keeping labels separated.
@@ -586,7 +589,11 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   if(!this.canReveal()||!Number.isFinite(step)||step<=0)return;
   if(!this.confirmed()){
    // Never silently turn an invalid but explicitly requested position into observation.
-   if(this.quickTrade()&&!this.activeTradePlan()){this.tradeExpanded.set(true);this.quickStage.set(null);return;}
+   if(!this.activeTradePlan()&&(this.quickTrade()||this.tradeStop().trim()||this.tradeTarget().trim())){
+    this.tradeExpanded.set(true);this.quickStage.set(null);
+    if(!this.quickTrade())this.manualLevelsExpanded.set(true);
+    this.persistAttempt();return;
+   }
    // A Buy/Sell click fixes the direction even if no exit levels were supplied.
    this.quickStage.set(null);this.quickError.set(null);this.confirmed.set(true);
   }

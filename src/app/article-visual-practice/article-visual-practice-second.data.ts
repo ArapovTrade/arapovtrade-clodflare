@@ -52,9 +52,9 @@ export const secondPractices={
         },
         "options": [
           {
-            "ru": "Да: 2 выше 100, 3 не самая короткая, 4 выше 110",
-            "uk": "Так: 2 вище 100, 3 не найкоротша, 4 вище 110",
-            "en": "Yes: 2 above 100, 3 not shortest, 4 above 110"
+            "ru": "Да: все три ценовых правила соблюдены",
+            "uk": "Так: усі три цінові правила дотримано",
+            "en": "Yes: all three price rules are met"
           },
           {
             "ru": "Нет: волна 4 зашла в область волны 1",
@@ -72,7 +72,8 @@ export const secondPractices={
           "ru": "Волны 1, 3 и 5 имеют длины 10, 21 и 15. Минимумы 104 и 117 соблюдают границы 100 и 110. Ценовые условия выполнены; для полноценной разметки отдельно проверяют подволны.",
           "uk": "Хвилі 1, 3 та 5 мають довжини 10, 21 і 15. Мінімуми 104 та 117 дотримуються меж 100 і 110. Цінові умови виконано; для повноцінної розмітки окремо перевіряють підхвилі.",
           "en": "Waves 1, 3 and 5 measure 10, 21 and 15. Lows at 104 and 117 respect 100 and 110. The price rules are met; a complete wave count also checks subdivisions."
-        }
+        },
+        "waveLabels": true
       },
       {
         "chartTitle": {
@@ -108,9 +109,9 @@ export const secondPractices={
           }
         ],
         "description": {
-          "ru": "Проверяем другой вариант обычного восходящего импульса. Учитывайте длины направленных волн.",
-          "uk": "Перевіряємо інший варіант звичайного висхідного імпульсу. Врахуйте довжини спрямованих хвиль.",
-          "en": "Check another proposed ordinary upward impulse. Consider the lengths of directional waves."
+          "ru": "Проверяем другой вариант обычного восходящего импульса. Цифры на графике — окончания волн; 0 — начало. Сравните длины волн 1, 3 и 5.",
+          "uk": "Перевіряємо інший варіант звичайного висхідного імпульсу. Цифри на графіку — завершення хвиль; 0 — початок. Порівняйте довжини хвиль 1, 3 та 5.",
+          "en": "Check another proposed ordinary upward impulse. Numbers mark wave endpoints; 0 marks the beginning. Compare the lengths of waves 1, 3 and 5."
         },
         "question": {
           "ru": "Какое правило нарушено?",
@@ -124,9 +125,9 @@ export const secondPractices={
             "en": "Wave 4 falls below 110"
           },
           {
-            "ru": "Третья волна оказалась самой короткой: 6 против 10 и 12",
-            "uk": "Третя хвиля виявилася найкоротшою: 6 проти 10 та 12",
-            "en": "Wave 3 is shortest: 6 versus 10 and 12"
+            "ru": "Третья волна оказалась самой короткой",
+            "uk": "Третя хвиля виявилася найкоротшою",
+            "en": "Wave 3 is the shortest"
           },
           {
             "ru": "Волна 2 вернулась к началу первой",
@@ -139,7 +140,8 @@ export const secondPractices={
           "ru": "Длины волн 1, 3 и 5 — 10, 6 и 12. Самая короткая здесь третья, поэтому именно этот счёт обычного импульса не подходит. Требуется альтернативная разметка.",
           "uk": "Довжини хвиль 1, 3 і 5 — 10, 6 та 12. Найкоротша тут третя, тому саме цей рахунок звичайного імпульсу не підходить. Потрібна альтернативна розмітка.",
           "en": "Waves 1, 3 and 5 measure 10, 6 and 12. Wave 3 is shortest, so this particular ordinary impulse count is invalid. Consider an alternative count."
-        }
+        },
+        "waveLabels": true
       }
     ]
   },

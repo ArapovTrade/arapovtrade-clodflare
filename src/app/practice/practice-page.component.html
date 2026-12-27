@@ -4,11 +4,15 @@
   <nav class="practice-crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a><span aria-hidden="true"> / </span><a [href]="returnHref(selectedRoute())">{{t.routes}}</a><span aria-hidden="true"> / </span><span>{{t.title}}</span></nav>
   <p class="practice-intro">{{t.intro}}</p>
   <p class="practice-catalog-intro">{{catalog.intro}}</p>
-  <details class="practice-material-catalog" id="practice-material-catalog">
-    <summary class="practice-catalog-heading">
-      <img src="/assets/img/content/course-module-chart.svg" width="48" height="40" alt="" loading="lazy" decoding="async">
-      <span class="practice-catalog-label"><strong>{{catalog.title}}</strong><small>{{catalog.subtitle}}</small></span>
-      <span class="practice-catalog-chevron" aria-hidden="true"></span>
+  <section class="course-dashboard practice-module-dashboard" [attr.aria-label]="t.title">
+  <div class="course-module-grid">
+  <details class="course-module practice-material-catalog" id="practice-material-catalog" name="practice-main-module">
+    <summary class="practice-module-summary">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-chart.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">01</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{catalog.title}}</h3>
+      <p class="course-module-description">{{catalog.subtitle}}</p>
+      <span class="course-module-footer"><span>{{materialTotal}} {{tiles.materials}}</span></span>
+
     </summary>
     <div class="practice-catalog-grid">
       @for(group of materialGroups; track group.id){
@@ -27,6 +31,15 @@
       }
     </div>
   </details>
+  <details class="course-module practice-route-module" id="practice-route-workshop" name="practice-main-module">
+    <summary class="practice-module-summary">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-list.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">02</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{tiles.routesTitle}}</h3>
+      <p class="course-module-description">{{tiles.routesDescription}}</p>
+      <span class="course-module-footer"><span>{{totalPractice}} {{tiles.exercises}} · {{totalSelf}} {{tiles.questions}}</span><b class="course-module-progress">{{solved()+known()}} / {{totalPractice+totalSelf}}</b></span>
+      <span class="course-module-progress-track" aria-hidden="true"><span [style.width.%]="(solved()+known())*100/(totalPractice+totalSelf)"></span></span>
+    </summary>
+  <div class="course-module-body">
   <section class="practice-selector-panel" [attr.aria-label]="t.route">
   <section class="practice-progress" [class.practice-pending]="!ready()" [attr.aria-hidden]="!ready()?'true':null" [attr.aria-label]="t.progress"><strong>{{t.progress}}</strong><div class="practice-progress-row"><span>{{t.solved}}</span><b>{{solved()}} / {{totalPractice}}</b></div><div class="practice-bar" role="progressbar" [attr.aria-label]="t.solved" aria-valuemin="0" [attr.aria-valuemax]="totalPractice" [attr.aria-valuenow]="solved()"><span [style.width.%]="solved()*100/totalPractice"></span></div><div class="practice-progress-row"><span>{{t.self}}</span><b>{{known()}} / {{totalSelf}}</b></div><div class="practice-bar" role="progressbar" [attr.aria-label]="t.self" aria-valuemin="0" [attr.aria-valuemax]="totalSelf" [attr.aria-valuenow]="known()"><span [style.width.%]="known()*100/totalSelf"></span></div><small>{{persistent()?t.save:t.unavailable}}</small></section>
   <h2 class="practice-section-title">{{t.route}}</h2>
@@ -53,6 +66,21 @@
     <p class="practice-note" [hidden]="!ready() || (mode()==='practice'?practiceDone(route.id)!==tasks[route.id].length:selfDone(route.id)!==questions[route.id].length)">{{t.finish}}</p>
     </div>
   </details>}
-<app-historical-replay [lang]="lang" [routeId]="selectedRoute()"></app-historical-replay>
+  </div>
+  </details>
+  <details class="course-module practice-replay-module" id="practice-replay-workshop" name="practice-main-module" (toggle)="openReplayTile($event,replay)">
+    <summary class="practice-module-summary">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-volume.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{tiles.replayTitle}}</h3>
+      <p class="course-module-description">{{tiles.replayDescription}}</p>
+      <span class="course-module-footer"><span>{{replay.cases.length}} {{tiles.scenarios}}</span><b class="course-module-progress">{{replay.completed().length}} / {{replay.cases.length}}</b></span>
+      <span class="course-module-progress-track" aria-hidden="true"><span [style.width.%]="replay.progress()"></span></span>
+    </summary>
+    <div class="course-module-body">
+      <app-historical-replay #replay [lang]="lang" [routeId]="selectedRoute()"></app-historical-replay>
+    </div>
+  </details>
+  </div>
+  </section>
 </article>
 </app-library-article>

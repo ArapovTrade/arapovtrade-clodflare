@@ -1,3 +1,4 @@
+@use '../styles/course-chapters';
 :host {display:block;position:relative;}
 .practice-entry-anchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:150px;}
 /* Match the hydrated presentation immediately, while retaining all SSR details for no-script readers. */
@@ -41,7 +42,7 @@
 // The material catalogue is a navigation index, not another progress system.
 // Keep the existing workshop and its route controls below it unchanged.
 .practice-catalog-intro{margin:32px 0 30px;color:var(--pp-text);font:400 clamp(17px,1.25vw,20px)/1.5 Lato,Arial,sans-serif}
-.practice-material-catalog,.practice-material-group{min-width:0;border:1px solid var(--pp-border);border-radius:13px;background:var(--pp-card);padding:0;box-shadow:0 3px 0 color-mix(in srgb,var(--pp-border) 48%,transparent)}
+.practice-material-catalog:not(.course-module),.practice-material-group{min-width:0;border:1px solid var(--pp-border);border-radius:13px;background:var(--pp-card);padding:0;box-shadow:0 3px 0 color-mix(in srgb,var(--pp-border) 48%,transparent)}
 .practice-material-catalog{margin:34px 0 46px;scroll-margin-top:84px}
 .practice-material-group{margin:0;border-radius:12px;scroll-margin-top:84px}
 .practice-catalog-heading,.practice-catalog-group-heading{list-style:none;display:flex;align-items:center;gap:12px;padding:15px;min-height:72px;border-radius:12px;background:linear-gradient(130deg,var(--pp-card),var(--pp-selected));cursor:pointer;margin:0;min-width:0}
@@ -66,3 +67,26 @@
 @media(min-width:1000px){.practice-material-group[open]{grid-column:1/-1}.practice-material-group[open]>.practice-catalog-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
 @media(max-width:999px){.practice-catalog-grid{grid-template-columns:1fr;gap:10px;padding:12px}.practice-catalog-group-heading{padding:10px 13px;min-height:65px}}
 @media(max-width:650px){.practice-catalog-intro{margin:24px 0 26px}.practice-material-catalog{margin:26px 0 34px}.practice-catalog-heading{padding:12px;gap:10px}.practice-catalog-label strong{font-size:18px}.practice-catalog-grid{padding:9px}.practice-catalog-group-heading img{width:42px;flex-basis:42px}.practice-catalog-group-heading .practice-catalog-label strong{font-size:16px}}
+
+
+/* Workshop tiles use the course's exact visual language. Content and anchors
+   are native details, kept in server HTML rather than lazily inserted. */
+.practice-page .practice-module-dashboard{margin:28px 0 26px}
+.practice-page .practice-catalog-intro{margin:20px 0 26px}
+.practice-module-dashboard .course-module{margin:0 0 4px;padding:0}
+.practice-module-dashboard .course-module h3.course-module-title{font:700 clamp(21px,2.1vw,25px)/1.24 Lato,Arial,sans-serif!important;letter-spacing:0;hyphens:none;overflow-wrap:normal}
+.practice-module-dashboard .course-module p.course-module-description{hyphens:none;overflow-wrap:normal}
+.practice-module-dashboard .practice-catalog-grid{padding:14px}
+.practice-module-dashboard .practice-selector-panel{margin:0 0 20px;padding:16px}
+.practice-module-dashboard .course-module-body{overflow-anchor:none}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard{--cc-bg:#122c40;--cc-card:#19384d;--cc-border:#3e637a;--cc-line:#345164;--cc-ink:#eef5fa;--cc-muted:#b7c9d7;--cc-accent:#ffcd29;--cc-on:#10283b;--cc-green:#83d6bb}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard .course-module{border-color:#3e637a;box-shadow:0 4px 0 #0b2337,0 10px 20px rgba(0,0,0,.2),inset 0 1px 0 #5a849c}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard .course-module>summary{background:linear-gradient(140deg,#19384d,#24445a)}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard .course-module>summary::before{display:none}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard .course-module-progress-track{background:#345164}
+:host-context(.dark-theme-main-cont) .practice-module-dashboard .course-module-progress-track span{background:#ffcd29}
+@media(max-width:650px){
+ .practice-module-dashboard .course-module-body{padding:9px}
+ .practice-module-dashboard .practice-catalog-grid{padding:9px}
+ .practice-module-dashboard .practice-selector-panel{padding:12px 8px}
+}

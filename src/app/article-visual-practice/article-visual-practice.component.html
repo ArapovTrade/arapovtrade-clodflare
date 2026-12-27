@@ -7,26 +7,27 @@
     @for(c of exercise.cases;track $index){<button type="button" [attr.aria-pressed]="index()===$index" (click)="choose($index)">{{t.case}} {{$index+1}}</button>}
    </div>
    <p>{{scenario.description[lang]}}</p>
-   @if(!scenario.hideChart){<figure class="micro-figure">
+   @if(chartVisible){<figure class="micro-figure">
     <figcaption><b>{{scenario.chartTitle[lang]}}</b><span>{{t.illustrative}}</span></figcaption>
     <svg class="visual-plot" viewBox="0 0 360 174" role="img" [attr.aria-label]="scenario.chartTitle[lang]">
      <title>{{scenario.chartTitle[lang]}}</title>
-     @for(tick of ticks;track $index){<line class="micro-grid" x1="36" x2="330" [attr.y1]="Y(tick)" [attr.y2]="Y(tick)"/><text class="micro-axis" x="32" [attr.y]="Y(tick)+3" text-anchor="end">{{format(tick)}}</text>}
-     @for(zone of visibleZones;track $index){<rect class="visual-zone" [attr.fill]="zone.color" opacity=".12" x="36" [attr.y]="Y(zone.hi)" width="294" [attr.height]="Y(zone.lo)-Y(zone.hi)"/><line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" x1="36" x2="330" [attr.y1]="Y(zone.hi)" [attr.y2]="Y(zone.hi)"/>@if(zone.lo!==zone.hi){<line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" x1="36" x2="330" [attr.y1]="Y(zone.lo)" [attr.y2]="Y(zone.lo)"/>}}
+     @for(tick of ticks;track $index){<line class="micro-grid" [attr.x1]="plotLeft" [attr.x2]="plotRight" [attr.y1]="Y(tick)" [attr.y2]="Y(tick)"/><text class="micro-axis" [attr.x]="plotLeft-4" [attr.y]="Y(tick)+3" text-anchor="end">{{format(tick)}}</text>}
+     @for(zone of visibleZones;track $index){<rect class="visual-zone" [attr.fill]="zone.color" opacity=".12" [attr.x]="plotLeft" [attr.y]="Y(zone.hi)" [attr.width]="plotWidth" [attr.height]="Y(zone.lo)-Y(zone.hi)"/><line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" [attr.x1]="plotLeft" [attr.x2]="plotRight" [attr.y1]="Y(zone.hi)" [attr.y2]="Y(zone.hi)"/>@if(zone.lo!==zone.hi){<line [attr.stroke]="zone.color" stroke-dasharray="5 3" stroke-width="1.4" [attr.x1]="plotLeft" [attr.x2]="plotRight" [attr.y1]="Y(zone.lo)" [attr.y2]="Y(zone.lo)"/>}}
      @if(scenario.candles){
       @for(v of scenario.series[0].values;track $index){<line [attr.stroke]="candleColor($index)" stroke-width="2" [attr.x1]="X($index)" [attr.x2]="X($index)" [attr.y1]="Y(scenario.series[1].values[$index])" [attr.y2]="Y(scenario.series[2].values[$index])"/><rect [attr.fill]="candleColor($index)" [attr.x]="X($index)-candleWidth/2" [attr.y]="candleTop($index)" [attr.width]="candleWidth" [attr.height]="candleHeight($index)"/>}
      }@else if(scenario.bar){
       @for(v of scenario.series[0].values;track $index){<rect fill="#087fba" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="Y(v)" [attr.height]="Y(0)-Y(v)"/>}
      }@else{
-      @for(s of scenario.series;track $index){@if(!s.pointsOnly){<polyline class="series-line" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.dashed?'5 4':null" [attr.points]="points(s)"/>}@if(!s.dashed){@for(v of s.values;track $index){<circle [attr.fill]="s.color" [attr.cx]="X($index)" [attr.cy]="Y(v)" r="2.7"/>}}}
+      @for(s of visibleSeries;track $index){@if(!s.pointsOnly){<polyline class="series-line" [attr.stroke]="s.color" [attr.stroke-dasharray]="s.dashed?'5 4':null" [attr.points]="points(s)"/>}@if(!s.dashed){@for(v of s.values;track $index){<circle [attr.fill]="s.color" [attr.cx]="X($index)" [attr.cy]="Y(v)" r="2.7"/>}}}
      }
-     @for(label of (scenario.localizedLabels?.[lang]??scenario.labels);track $index){<text class="micro-axis" [attr.x]="X($index)" y="164" text-anchor="middle">{{label}}</text>}
+     @if(scenario.waveLabels){@for(label of scenario.labels;track $index){<text class="visual-wave-label" [attr.x]="X($index)" [attr.y]="waveY($index)" text-anchor="middle">{{label}}</text>}}@else{@for(label of (scenario.localizedLabels?.[lang]??scenario.labels);track $index){<text class="micro-axis" [attr.x]="X($index)" y="164" text-anchor="middle">{{label}}</text>}}
     </svg>
-    @if(scenario.volume){<svg class="visual-plot" viewBox="0 0 360 82" role="img" [attr.aria-label]="lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'"><text class="micro-axis" x="34" y="12">{{lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'}}</text>@for(v of scenario.volume;track $index){<rect fill="#087fba" opacity=".65" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="76-volumeHeight(v)" [attr.height]="volumeHeight(v)"/>}</svg>}@if(!scenario.candles){<div class="visual-legend">@for(s of scenario.series;track $index){<span><i [style.background]="s.color"></i>{{s.label[lang]}}</span>}</div>}
+    @if(scenario.volume){<svg class="visual-plot" viewBox="0 0 360 82" role="img" [attr.aria-label]="lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'"><text class="micro-axis" [attr.x]="plotLeft" y="12">{{lang==='ru'?'Объём':lang==='uk'?'Обсяг':'Volume'}}</text>@for(v of scenario.volume;track $index){<rect fill="#087fba" opacity=".65" [attr.x]="X($index)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="76-volumeHeight(v)" [attr.height]="volumeHeight(v)"/>}</svg>}@if(!scenario.candles){<div class="visual-legend">@for(s of visibleSeries;track $index){<span><i [style.background]="s.color"></i>{{s.label[lang]}}</span>}</div>}
    </figure>
    <div class="visual-values" [attr.aria-label]="t.values">
-    @for(s of scenario.series;track $index){<div><b>{{s.label[lang]}}</b><span>{{formatted(s)}}</span></div>}
+    @for(s of visibleSeries;track $index){<div><b>{{s.label[lang]}}</b><span>{{formatted(s)}}</span></div>}
    </div>
+   @if(scenario.waveLabels&&answer!==null){<div class="visual-wave-lengths" [attr.aria-label]="lang==='ru'?'Длины направленных волн':lang==='uk'?'Довжини спрямованих хвиль':'Directional wave lengths'">@for(w of waveLengths;track w.wave){<span>{{waveLabel}} {{w.wave}} <b>{{format(w.length)}}</b></span>}</div>}
    }
    <p class="visual-question"><strong>{{scenario.question[lang]}}</strong></p>
    <div class="visual-choices" role="group" [attr.aria-label]="scenario.question[lang]">
