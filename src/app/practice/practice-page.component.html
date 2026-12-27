@@ -82,5 +82,16 @@
   </details>
   </div>
   </section>
+  <section class="practice-workshop-faq" aria-labelledby="practice-faq-heading">
+    <h2 id="practice-faq-heading">{{faq.title}}</h2>
+    <div class="library-faq">
+      @for(item of faq.items;track item.question){
+        <details name="practice-workshop-faq" class="highlight-box owl_link-box">
+          <summary><span>{{item.question}}</span></summary>
+          <div class="library-faq-answer"><p>{{item.answer}}</p></div>
+        </details>
+      }
+    </div>
+  </section>
 </article>
 </app-library-article>

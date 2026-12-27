@@ -30,6 +30,24 @@ const tileLabels = {
  en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',replayTitle:'Trading scenario trainer',replayDescription:'Historical BTC charts and practice trades',scenarios:'scenarios'}
 } as const;
 
+const workshopFaq = {
+ ru:{title:'Часто задаваемые вопросы',items:[
+  {question:'С какого раздела начать новичку?',answer:'Начните с практики по маршрутам и выберите направление «С нуля до демосчёта». Если уже знакомы с основами, откройте практику из курса и статей и выберите нужную тему.'},
+  {question:'Как сохраняется прогресс без регистрации?',answer:'Прогресс сохраняется в этом браузере автоматически. При возвращении с того же устройства и браузера выполненные задания доступны, если данные сайта не были очищены. Регистрация не нужна.'},
+  {question:'Чем учебные схемы отличаются от исторических графиков?',answer:'Учебные схемы иллюстрируют конкретное правило на условных значениях. Исторические графики BTC/USD построены на дневных данных CoinLore. В тренажёре последующие свечи открываются постепенно, чтобы проверить своё решение. Все сделки учебные, без реальных денег.'}
+ ]},
+ uk:{title:'Часті запитання',items:[
+  {question:'З якого розділу почати новачкові?',answer:'Почніть із практики за маршрутами та оберіть напрямок «З нуля до деморахунку». Якщо вже знайомі з основами, відкрийте практику з курсу та статей і оберіть потрібну тему.'},
+  {question:'Як зберігається прогрес без реєстрації?',answer:'Прогрес автоматично зберігається в цьому браузері. Після повернення з того самого пристрою та браузера виконані завдання доступні, якщо дані сайту не було очищено. Реєстрація не потрібна.'},
+  {question:'Чим навчальні схеми відрізняються від історичних графіків?',answer:'Навчальні схеми ілюструють конкретне правило на умовних значеннях. Історичні графіки BTC/USD побудовані за денними даними CoinLore. У тренажері наступні свічки відкриваються поступово, щоб перевірити власне рішення. Усі угоди навчальні, без реальних грошей.'}
+ ]},
+ en:{title:'Frequently asked questions',items:[
+  {question:'Which section should a beginner start with?',answer:'Start with practice by learning route and choose the route from scratch to a demo account. If you know the basics, open the course and article practice and choose the topic you want to review.'},
+  {question:'How is my progress saved without registration?',answer:'Progress is saved automatically in this browser. When you return on the same device and browser, completed exercises remain available if the site data has not been cleared. No registration is required.'},
+  {question:'How do illustrative charts differ from historical charts?',answer:'Illustrative charts explain a specific rule using hypothetical values. Historical BTC/USD charts use daily CoinLore data. In the trainer, subsequent candles are revealed gradually so you can assess your decision. All trades are educational and use no real money.'}
+ ]}
+} as const;
+
 export interface PracticeState { choices: Record<string, number>; known: string[]; }
 const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
 const validSelf = new Set(selfChecks.map(t=>t.id));
@@ -121,6 +139,7 @@ export class PracticePageComponent implements OnDestroy {
  get t(){return labels[this.lang];}
  get catalog(){return catalogLabels[this.lang];}
  get tiles(){return tileLabels[this.lang];}
+ get faq(){return workshopFaq[this.lang];}
  openReplayTile(event:Event,replay:HistoricalReplayComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open && !replay.expanded())replay.toggle();}
  private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
