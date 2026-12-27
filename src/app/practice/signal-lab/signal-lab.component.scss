@@ -119,3 +119,6 @@
  .chart-head{align-items:center}
  .chart-head .windows .control-hint{margin:0!important}
 }
+
+/* Empty-state message: wrap instead of forcing horizontal table scroll on phones. */
+@media(max-width:650px){.lab .signals-table td[colspan]{white-space:normal;overflow-wrap:anywhere}}

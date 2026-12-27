@@ -83,3 +83,71 @@ const defaultLong=portfolio(data,aiSignals,DEFAULTS),defaultReverse=portfolio(da
 assert(near(defaultLong.final,10764.900000529307)&&defaultLong.deals.length===4&&defaultLong.wins===3,'frozen AI Long');
 assert(near(defaultReverse.final,13648.392856215782)&&defaultReverse.deals.length===9&&defaultReverse.wins===6,'frozen AI reverse');
 console.log(count+' portfolio/grid/AI parameter combinations and synthetic gap/fee/prefix invariants PASS; '+aiCount+' AI independent balances verified');
+
+// Same actual funding rule in capped and unlimited modes. The unlimited mode
+// must never stop at an artificial step count and must preserve refused funds.
+let unlimitedCount=0;
+for(const rule of Object.values(all))for(const mode of ['long','reverse'] as const)for(const capital of [1000,5000,10000,50000])for(const fee of [0,.05,.1,.2,.5])for(const stake of [100,250,500,1000])for(const multiplier of [1.5,2,3]){
+ const opts={...DEFAULTS,mode,capital,fee,stake,multiplier,limitSteps:false};
+ const a=portfolio(data,rule.signals,opts,true);verify(a,capital,fee);
+ assert(a.stopped!=='limit','no artificial martingale limit');
+ let balance=capital,required=stake,streak=0,maxStreak=0;
+ for(const d of a.deals){assert(near(d.notional,required),'unlimited martingale stake');assert(d.notional*(1+fee/100)<=balance+1e-6,'real funding');balance+=d.pnl;if(d.pnl< -1e-9){streak++;maxStreak=Math.max(maxStreak,streak);required=stake*multiplier**streak;}else{streak=0;required=stake;}}
+ assert(a.maxStreak===maxStreak,'actual max streak');
+ if(a.stopped==='capital'){const f=a.fundingRefusals?.[0];assert(f&&f.required+f.fee>f.available&&near(f.available,a.final),'real refusal and preserved funds');assert(a.final>0,'capital refusal not exhaustion');}
+ else assert(!a.fundingRefusals?.length,'no fabricated refusal');
+ unlimitedCount++;
+}
+for(const capital of [1000,5000,10000,50000])for(const fee of [0,.05,.1,.2,.5])for(const stake of [100,250,500,1000])for(const spacing of [2,3,5,10])for(const take of [1,2,3,5]){
+ const a=grid(data,{...DEFAULTS,capital,fee,stake,spacing,take,limitSteps:false});verify(a,capital,fee);
+ assert(a.equity.every(e=>e.value>=-1e-6),'grid has no leverage');
+ assert((a.fundingRefusals?.length??0)===a.blocked,'funding refusal count');
+ assert(a.fundingRefusals?.every(f=>f.required+f.fee>f.available-1e-9),'grid real refusal');
+ unlimitedCount++;
+}
+
+// Independent reference of 24x2 using marked notional reserved from cash,
+// all 365 closes, and exact same fixed signals. Compare both cap modes.
+let referenceCount=0;
+for(const limitSteps of [true,false])for(const mode of ['long','reverse'] as const)for(const [name,def] of Object.entries(all)){
+ const a=portfolio(data,def.signals,{...DEFAULTS,mode,limitSteps},true);
+ let cash=10000,stakes=500,peak=10000,dd=0,fees=0,streak=0,stopped:string|null=null;
+ let pos:{dir:number;qty:number;entry:number;notional:number}|null=null;
+ let refusal:{i:number;required:number;fee:number;available:number}|null=null;
+ const eq:number[]=[],deals:number[]=[];
+ function close(price:number){if(!pos)return;const p=pos,gross=p.qty*(price-p.entry)*p.dir,exitFee=p.qty*price*.001,net=gross-p.notional*.001-exitFee;cash+=p.notional+gross-exitFee;fees+=exitFee;deals.push(net);if(net< -1e-9){streak++;stakes*=2;if(limitSteps&&streak>3)stopped='limit';}else{streak=0;stakes=500;}pos=null;if(cash<=0)stopped='exhausted';}
+ for(let i=0;i<data.length;i++){const [,o,,,c]=data[i],s=def.signals.find(e=>e.i===i-1)?.dir;const mark=(p:number)=>cash+(pos?pos.notional+pos.qty*(p-pos.entry)*pos.dir:0);
+  if(pos&&mark(o)<=0){close(o);stopped='exhausted';}
+  if(s&&!stopped){if(pos&&(pos as {dir:number}).dir!==s)close(o);if(!pos&&!stopped&&(s===1||mode==='reverse')){const cost=stakes*.001;if(stakes+cost>cash+1e-9){stopped='capital';refusal={i,required:stakes,available:cash,fee:cost};}else{cash-=stakes+cost;fees+=cost;pos={dir:s,qty:stakes/o,entry:o,notional:stakes};}}}
+  if(pos&&mark(c)<=0){close(c);stopped='exhausted';}if(i===data.length-1)close(c);
+  const e=mark(c);eq.push(e);peak=Math.max(peak,e);dd=Math.max(dd,100*(peak-e)/peak);
+ }
+ assert(near(a.final,cash)&&near(a.drawdown,dd)&&near(a.fees,fees)&&a.deals.length===deals.length&&a.deals.every((x,i)=>near(x.pnl,deals[i]))&&a.equity.every((x,i)=>near(x.value,eq[i]))&&(a.stopped??null)===stopped,'independent martingale '+name+' '+mode);
+ if(refusal){const r=refusal as {i:number;required:number;fee:number;available:number},f=a.fundingRefusals?.[0];assert(f&&f.i===r.i&&near(f.required,r.required)&&near(f.available,r.available)&&near(f.fee,r.fee),'independent refusal');}
+ referenceCount++;
+}
+
+// Independent grid cash/quantity reference, exact 365 closes and default
+// parameters both with and without an artificial purchase limit.
+for(const limitSteps of [true,false]){
+ const a=grid(data,{...DEFAULTS,limitSteps});
+ let free=10000,orders:{price:number;qty:number}[]=[],anchor=0,peak=10000,dd=0,fees=0,block=false,maxUsed=0,maxBuys=0,blocked=0,pending='start',deals:number[]=[];
+ const stake=500,commission=stake*.001,qty=()=>orders.reduce((t,o)=>t+o.qty,0),cost=()=>orders.length*stake,avg=()=>qty()?cost()/qty():0;
+ for(let i=0;i<data.length;i++){const [,o,,,c]=data[i];
+  if((pending==='start'&&!orders.length)||(pending==='add'&&orders.length)){
+   if(stake+commission<=free+1e-9){free-=stake+commission;fees+=commission;if(!orders.length){anchor=o;block=false;}orders.push({price:o,qty:stake/o});maxUsed=Math.max(maxUsed,orders.length*(stake+commission));maxBuys=Math.max(maxBuys,orders.length);}
+   else if(!block){block=true;blocked++;}
+  }else if(pending==='exit'&&orders.length){const proceeds=qty()*o,exitFee=proceeds*.001;free+=proceeds-exitFee;fees+=exitFee;deals.push(proceeds-exitFee-orders.length*(stake+commission));orders=[];block=false;anchor=0;}
+  pending='';
+  if(i===data.length-1){if(orders.length){const proceeds=qty()*c,exitFee=proceeds*.001;free+=proceeds-exitFee;fees+=exitFee;deals.push(proceeds-exitFee-orders.length*(stake+commission));orders=[];}}
+  else if(orders.length){if(c>=avg()*1.03)pending='exit';else if((!limitSteps||orders.length<8)&&!block&&c<=anchor*(.95**orders.length))pending='add';}
+  else if(free>=stake+commission)pending='start';else if(!block){block=true;blocked++;}
+  const e=free+qty()*c;peak=Math.max(peak,e);dd=Math.max(dd,100*(peak-e)/peak);assert(near(e,a.equity[i].value),'independent grid equity '+i);
+ }
+ assert(near(free,a.final)&&near(fees,a.fees)&&near(dd,a.drawdown)&&near(maxUsed,a.maxUsed!)&&maxBuys===a.maxSteps&&blocked===a.blocked&&deals.length===a.deals.length&&deals.every((d,i)=>near(d,a.deals[i].pnl)),'independent grid both modes');
+ assert(near(a.final,limitSteps?9298.185287985425:9516.714042458269),'frozen grid defaults');
+ referenceCount++;
+}
+const deniedGrid=grid(candles([[100,95],[95,80],[80,90]]),{...DEFAULTS,capital:1000,stake:1000,limitSteps:false});
+assert(near(deniedGrid.final,1000)&&deniedGrid.blocked===1&&deniedGrid.fundingRefusals?.[0].available===1000,'grid insufficient purchase preserves cash');
+console.log(unlimitedCount+' unlimited parameter combinations PASS; '+referenceCount+' independent capped/unlimited model comparisons PASS');

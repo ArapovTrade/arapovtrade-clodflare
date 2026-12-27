@@ -96,7 +96,13 @@ class AiTradingElement extends HTMLElement{
    if(!mobile)out+='<text class="tick" x="'+(boundary+4)+'" y="'+(T+13)+'">'+escape(t.future)+'</text>';
   }
   for(let i=lo;i<=visible;i++){const [,o,h,l,c]=DATA[i],xx=x(i),fill=c>=o?'#378569':'#b34f42';out+='<line x1="'+xx+'" x2="'+xx+'" y1="'+y(norm(h))+'" y2="'+y(norm(l))+'" stroke="'+fill+'"/><rect class="candle" data-i="'+i+'" x="'+(xx-cw/2)+'" y="'+Math.min(y(norm(o)),y(norm(c)))+'" width="'+cw+'" height="'+Math.max(1,Math.abs(y(norm(o))-y(norm(c))))+'" fill="'+fill+'"><title>'+this.date(i)+' · '+(normalized?this.number(norm(c)):this.price(c))+'</title></rect>';}
-  if(year){for(const e of TRIALS){const xx=x(e.i),yy=y(DATA[e.i][4]);out+='<g class="marker" data-marker="'+e.k+'" role="button" tabindex="0" aria-label="'+this.date(e.i)+' '+escape(this.label(e.decision))+'"><circle cx="'+xx+'" cy="'+yy+'" r="10" fill="transparent"/><circle cx="'+xx+'" cy="'+yy+'" r="'+(e.k===s.chosen?7:mobile?3.5:4.5)+'" fill="'+color(e.decision)+'" stroke="'+(e.k===s.chosen?'#006e9d':'white')+'" stroke-width="'+(e.k===s.chosen?2.5:1.2)+'"/><title>'+this.date(e.i)+' · '+escape(this.label(e.decision))+'</title></g>';}}
+  if(year){for(const [k,e] of TRIALS.entries()){
+   const xx=x(e.i),yy=y(DATA[e.i][4]);
+   // Partition the plot by midpoints between neighboring control dates.
+   // Full-height, nonoverlapping touch zones select the closest date by X.
+   const left=k===0?L:(x(TRIALS[k-1].i)+xx)/2,right=k===TRIALS.length-1?L+PW:(x(TRIALS[k+1].i)+xx)/2;
+   out+='<g class="marker" data-marker="'+e.k+'" role="button" tabindex="0" aria-label="'+this.date(e.i)+' '+escape(this.label(e.decision))+'"><rect class="marker-hit" x="'+left+'" y="'+T+'" width="'+Math.max(0,right-left)+'" height="'+PH+'" fill="transparent"/><circle pointer-events="none" cx="'+xx+'" cy="'+yy+'" r="'+(e.k===s.chosen?7:mobile?3.5:4.5)+'" fill="'+color(e.decision)+'" stroke="'+(e.k===s.chosen?'#006e9d':'white')+'" stroke-width="'+(e.k===s.chosen?2.5:1.2)+'"/><title>'+this.date(e.i)+' · '+escape(this.label(e.decision))+'</title></g>';
+  }}
   else{
    out+='<circle cx="'+x(p.i)+'" cy="'+y(norm(DATA[p.i][4]))+'" r="5" fill="'+color(p.decision)+'" stroke="white" stroke-width="1.5"/>';
    const e=this.evaluation;
