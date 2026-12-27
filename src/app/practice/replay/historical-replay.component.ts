@@ -206,6 +206,10 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  @Input({required:true}) lang:ReplayLanguage='ru';
  @Input({required:true}) routeId='beginner';
  private readonly document=inject(DOCUMENT);
+ private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
+ readonly fullscreen=signal(false);
+ private scrollLock?:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null};
+ get fullscreenLabel(){return this.lang==='ru'?(this.fullscreen()?'Выйти из полноэкранного режима':'Полноэкранный режим'):this.lang==='uk'?(this.fullscreen()?'Вийти з повноекранного режиму':'Повноекранний режим'):(this.fullscreen()?'Exit fullscreen':'Fullscreen');}
  readonly cases=cases;readonly routes=learningRoutes;
  readonly selectedId=signal(cases[0].id);readonly expanded=signal(false);readonly ready=signal(false);
  readonly selectedMeta=computed(()=>cases.find(c=>c.id===this.selectedId())??cases[0]);
@@ -471,6 +475,38 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  }
  constructor(){afterNextRender(()=>{const view=this.document.defaultView;if(!view)return;this.loadProgress();this.restoreAttempt();this.ready.set(true);this.hashListener=()=>this.handleHash();this.storageListener=e=>{if(e.key===REPLAY_KEY||e.key===null)this.loadProgress();};view.addEventListener('hashchange',this.hashListener);view.addEventListener('storage',this.storageListener);this.handleHash();if(this.expanded())void this.loadReplay();});}
  ngOnChanges(changes:SimpleChanges){if(changes['routeId']&&!this.attemptInProgress()){this.chooseCase(this.firstForRoute());}}
+ private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
+ private readonly fullscreenKey=(event:KeyboardEvent)=>{
+  if(!this.fullscreen())return;
+  if(event.key==='Escape'){event.preventDefault();this.exitFullscreen();return;}
+  if(event.key!=='Tab')return;
+  const panel=this.host.nativeElement.querySelector<HTMLElement>('.replay-card');if(!panel)return;
+  const all=Array.from(panel.querySelectorAll<HTMLElement>('button:not([disabled]),select,input:not([disabled]),summary,a[href]')).filter(el=>el.getClientRects().length>0);
+  if(!all.length)return;const first=all[0],last=all.at(-1)!;
+  if(!panel.contains(this.document.activeElement)||event.shiftKey&&this.document.activeElement===first||!event.shiftKey&&this.document.activeElement===last){
+   event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});
+  }
+ };
+ toggleFullscreen(){
+  if(this.fullscreen()){this.exitFullscreen();return;}
+  const w=this.document.defaultView,body=this.document.body,html=this.document.documentElement,panel=this.host.nativeElement.querySelector<HTMLElement>('.replay-card');
+  if(!w||!body||!html||!panel)return;
+  const save=(el:HTMLElement,names:string[])=>names.map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)] as [string,string,string]);
+  this.scrollLock={x:w.scrollX,y:w.scrollY,body:save(body,['position','top','left','right','width','overflow']),html:save(html,['overflow']),focus:this.document.activeElement instanceof HTMLElement?this.document.activeElement:null,details:this.host.nativeElement.closest('details')};
+  body.style.setProperty('position','fixed','important');body.style.setProperty('top',-this.scrollLock.y+'px','important');body.style.setProperty('left',-this.scrollLock.x+'px','important');body.style.setProperty('right','0','important');body.style.setProperty('width','100%','important');body.style.setProperty('overflow','hidden','important');html.style.setProperty('overflow','hidden','important');
+  this.anchorAlignment?.abort();this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-replay-fullscreen','');
+  this.document.addEventListener('keydown',this.fullscreenKey);this.scrollLock.details?.addEventListener('toggle',this.fullscreenDetails);
+  w.requestAnimationFrame(()=>{panel.scrollTop=0;panel.querySelector<HTMLElement>('.replay-fullscreen-toggle')?.focus({preventScroll:true});});
+ }
+ exitFullscreen(restoreScroll=true){
+  const lock=this.scrollLock;if(!lock)return;this.scrollLock=undefined;
+  this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-replay-fullscreen');
+  this.document.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
+  const restore=(el:HTMLElement,values:Array<[string,string,string]>)=>values.forEach(([name,value,priority])=>value?el.style.setProperty(name,value,priority):el.style.removeProperty(name));
+  restore(this.document.body,lock.body);restore(this.document.documentElement,lock.html);
+  const w=this.document.defaultView;
+  if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});});
+ }
  get t(){return labels[this.lang];}
  get tr(){return tradeLabels[this.lang];}
  get cat(){return categoryLabels[this.lang];}
@@ -505,7 +541,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c||c.id===this.selectedId())return;this.selectedId.set(c.id);this.reset();}
  reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();}
  nextCase(){this.newCase();this.scrollToTrainer();}
- toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else this.document.documentElement.classList.remove('replay-direct-load');}
+ toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else{this.exitFullscreen();this.document.documentElement.classList.remove('replay-direct-load');}}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);const align=!suppressPracticeReloadAnchor(this.document,hash.slice(1));void this.loadReplay(align);if(align)this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
  /** The trainer is below server-rendered exercises whose height changes on
   * hydration. Only this component owns its anchors. Re-align while layout
@@ -529,7 +565,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   }
   void this.document.fonts?.ready.then(align);
  }
- private scrollToTrainer(){const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
+ private scrollToTrainer(){if(this.fullscreen()){this.host.nativeElement.querySelector<HTMLElement>('.replay-card')?.scrollTo({top:0,behavior:'instant'});return;}const view=this.document.defaultView;if(!view)return;if(this.scrollFrame)view.cancelAnimationFrame(this.scrollFrame);this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=view.requestAnimationFrame(()=>{this.scrollFrame=0;const target=this.document.getElementById('historical-replay');if(target)view.scrollTo({top:Math.max(0,view.scrollY+target.getBoundingClientRect().top-80),behavior:'instant'});});});}
  // sessionStorage belongs to the current browser tab. Safari may discard/reload
  // the document while switching apps; losing a trade on that reload is avoidable.
  private persistAttempt(){
@@ -605,5 +641,5 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   this.visibleIndex.set(to);this.persistAttempt();
   if(to===this.selected().revealIndex)this.storeCompletion();
  }
- ngOnDestroy(){this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();this.dockObserver?.disconnect();this.document.documentElement.classList.remove('replay-exercise-visible');}
+ ngOnDestroy(){this.exitFullscreen(false);this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);if(this.scrollFrame)view?.cancelAnimationFrame(this.scrollFrame);this.observer?.disconnect();this.dockObserver?.disconnect();this.document.documentElement.classList.remove('replay-exercise-visible');}
 }

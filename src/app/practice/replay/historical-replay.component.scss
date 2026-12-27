@@ -222,3 +222,71 @@
 /* Repeated taps on replay controls are actions, not Safari's double-tap zoom.
    Keep ordinary scrolling and deliberate pinch-to-zoom available. */
 .replay-section button,.replay-section select,.replay-data-source a{touch-action:manipulation}
+
+// The same replay card is enlarged, not recreated. Its controls, trade and
+// actual candle data remain intact. On phones keep playback and P/L directly
+// under the chart; the long annotation legend remains available below them.
+.replay-chart-head{align-items:center}
+.replay-chart-symbol{flex:1;min-width:0}
+.replay-chart-head .replay-chart-date{min-width:0;flex-shrink:1}
+.replay-fullscreen-toggle{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0;padding:6px;color:var(--replay-link);border:1px solid var(--replay-border);border-radius:8px;background:var(--replay-card);cursor:pointer}
+.replay-fullscreen-toggle svg{width:24px;height:24px;display:block}
+.replay-card.replay-fullscreen{position:fixed;inset:0;height:100dvh;max-height:100dvh;z-index:2147483000;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--replay-card);color:var(--replay-text);margin:0}
+.replay-fullscreen>*{flex-shrink:0}
+.replay-fullscreen .replay-selector,.replay-fullscreen .replay-case-header{display:none}
+.replay-fullscreen .replay-chart-block{display:contents}
+.replay-fullscreen .replay-chart-head{order:0;position:sticky;top:0;z-index:3;border:1px solid var(--replay-border);border-radius:8px 8px 0 0;padding:2px 8px;min-height:48px}
+.replay-fullscreen .replay-chart-tools{order:1;min-height:32px;padding:2px 8px;background:var(--replay-chart-bg);border-inline:1px solid var(--replay-border)}
+.replay-fullscreen .replay-quick-trade{order:2;min-height:48px;padding:0 8px 4px;background:var(--replay-chart-bg);border-inline:1px solid var(--replay-border);display:flex;align-items:center;flex-wrap:wrap}
+.replay-fullscreen .replay-quick-controls .replay-option{min-height:44px}
+.replay-fullscreen .replay-chart{order:3;height:clamp(240px,calc(100dvh - 325px),660px);border:1px solid var(--replay-border);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+.replay-fullscreen .replay-reveal{order:4;margin:6px 0}
+.replay-fullscreen .replay-terminal,.replay-fullscreen .replay-interim{order:5;margin:4px 0 6px}
+.replay-fullscreen .replay-chart-key{order:6;border:1px solid var(--replay-border);border-radius:8px;background:var(--replay-chart-bg);margin:4px 0 8px}
+.replay-fullscreen .replay-manual-incomplete,.replay-fullscreen .replay-decision{order:7}
+.replay-fullscreen .replay-final-result{order:8}
+.replay-fullscreen .replay-case-navigation{order:9}
+@media(min-width:651px) and (min-height:650px){
+ .replay-fullscreen .replay-chart{height:clamp(300px,calc(100dvh - 365px),740px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .replay-fullscreen .replay-chart{height:clamp(200px,calc(100dvh - 155px),360px)}
+}
+
+// The enclosing workshop tile already supplies the trainer title, progress
+// and native expand/collapse. Keep only one compact, accessible introduction
+// and one scenario selector; the selected title is read from that selector.
+.replay-section{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.replay-how{margin:0 0 7px;padding:0;color:var(--replay-muted);font:400 14px/1.35 Lato,Arial,sans-serif}
+.replay-how summary{min-height:44px;display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--replay-link);font-weight:700;list-style:none}
+.replay-how summary::-webkit-details-marker{display:none}
+.replay-how summary::before{content:"›";font-size:18px;line-height:1}
+.replay-how[open] summary::before{transform:rotate(90deg)}
+.replay-how p{margin:0 0 10px;color:var(--replay-muted);font-size:14px;line-height:1.4}
+.replay-card:not(.replay-fullscreen){padding:0}
+.replay-card:not(.replay-fullscreen) .replay-selector{padding:0;margin:0 0 8px;background:transparent;border:0}
+.replay-card:not(.replay-fullscreen) .replay-selector label{font-size:13px;margin:0 0 4px}
+.replay-card:not(.replay-fullscreen) .replay-selector select{min-height:44px;height:44px;padding:6px 32px 6px 9px;font-size:16px}
+.replay-card:not(.replay-fullscreen) .replay-case-header h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.replay-card:not(.replay-fullscreen) .replay-case-header small{font-size:12px;margin:0 0 3px}
+.replay-card:not(.replay-fullscreen) .replay-case-header p{margin:0 0 6px;font-size:14px;line-height:1.35}
+.replay-card:not(.replay-fullscreen) .replay-chart-block{margin:6px 0}
+.replay-save-note{display:block;margin:9px 0 0;color:var(--replay-muted);font:400 12px/1.35 Lato,Arial,sans-serif}
+.replay-fullscreen .replay-save-note{order:10}
+.replay-fullscreen .replay-chart-block>*{flex-shrink:0}
+@media(max-width:650px){
+ .replay-how{margin-bottom:3px}
+ .replay-how summary{min-height:44px;font-size:13px}
+ .replay-card:not(.replay-fullscreen) .replay-selector{margin-bottom:7px}
+ .replay-card:not(.replay-fullscreen) .replay-case-header small{font-size:11px}
+ .replay-card:not(.replay-fullscreen) .replay-case-header p{font-size:13px}
+}
+// Reserve a little extra portrait space for the live position metrics.
+@media(max-width:650px) and (min-height:760px){
+ .replay-fullscreen .replay-chart{height:clamp(240px,calc(100dvh - 355px),660px)}
+}
+// Reserve the same space before and after opening future candles.
+.replay-fullscreen .replay-chart-tools{min-height:36px}
+@media(max-width:650px){
+ .replay-fullscreen .replay-reveal{grid-template-rows:44px 36px}
+}

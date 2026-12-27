@@ -41,7 +41,7 @@ test('one compact, accessible situation selector contains every assignment on de
  assert.match(selector,/c.title\[lang\]/);
  assert.doesNotMatch(selector,/<button|type="checkbox"|replay-category|replay-filter|replay-recommended/);
  assert.doesNotMatch(source,/mobileFiltersExpanded|onlyIncomplete|setCategory\(/);
- assert.match(html,/<details class="replay-intro-mobile"><summary>/);
+ assert.match(html,/<details class="replay-how"><summary>/);
  assert.match(css,/\.replay-intro-mobile\{display:none\}/);
  assert.match(html,/archiveHref\(\)/);
  assert.match(source,/cases.slice\(cases.indexOf\(this.selectedMeta\(\)\)\+1\)/);
@@ -263,8 +263,10 @@ test('terminal panel sits below playback controls and original screenshot is rep
  assert.match(html,/displayedPosition\(\);as position/);
 });
 
-test('trainer open button is primary and expanded collapse button is transparent secondary',()=>{
- assert.match(html,/\[class\.replay-primary\]="!expanded\(\)" \[class\.replay-secondary\]="expanded\(\)"/);
+test('the enclosing workshop tile owns expand/collapse and progress; trainer has a compact instructions disclosure',()=>{
+ assert.match(html,/<details class="replay-how"><summary>\{\{t.aboutTrainer\}\}/);
+ assert.doesNotMatch(html,/class="replay-start"|class="replay-progress"|class="replay-total"/);
+ assert.match(html,/class="replay-save-note"/);
 });
 
 test('calculator preview computes position volume without opening a trade and exact inputs remain optional',()=>{

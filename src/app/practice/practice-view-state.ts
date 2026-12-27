@@ -58,7 +58,7 @@ export function savePracticeView(doc:Document,state:PracticeViewState){
 export function practiceScrollY(doc:Document):number{
   const w=doc.defaultView;if(!w)return 0;
   // The terminal freezes the body at -scrollY while its overlay is open.
-  const lock=doc.querySelector('app-free-analysis[data-free-analysis-fullscreen]');
+  const lock=doc.querySelector('app-free-analysis[data-free-analysis-fullscreen],app-historical-replay[data-replay-fullscreen]');
   if(lock&&doc.body.style.position==='fixed'){const y=-parseFloat(doc.body.style.top);if(Number.isFinite(y)&&y>=0)return y;}
   return Math.max(0,w.scrollY);
 }

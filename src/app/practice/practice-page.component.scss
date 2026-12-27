@@ -101,3 +101,42 @@
 .practice-page .practice-intro{margin:0 0 27px;}
 .practice-page .practice-intro > p{font:400 1.1rem/23px Lato,"Lato Article Fallback",Arial,sans-serif;margin:16px 0;color:var(--pp-text);}
 @media(min-width:1220px){.practice-page .practice-intro > p{line-height:27px;}}
+
+// Stronger visual hierarchy inside the route card: one colored header,
+// a separate progress panel, and clearly delineated individual routes.
+.practice-route-module {
+  --route-card-border:#b9cbd6;
+  --route-progress-bg:#f6f8fa;
+  --route-progress-track:#cbdce5;
+  --route-active-bg:#edf7fd;
+}
+:host-context(.dark-theme-main-cont) .practice-route-module {
+  --route-card-border:#54758a;
+  --route-progress-bg:#19364a;
+  --route-progress-track:#496a7d;
+  --route-active-bg:#244a61;
+}
+.practice-module-dashboard .practice-route-module .practice-selector-panel {
+  background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 24px;
+}
+.practice-route-module .practice-selector-panel .practice-progress {
+  background:var(--route-progress-bg);border:1px solid var(--route-card-border);border-radius:12px;
+  padding:15px 16px;margin:0 0 24px;box-shadow:none;
+}
+.practice-route-module .practice-selector-panel .practice-section-title {margin:0 0 14px!important;}
+.practice-route-module .practice-selector-panel .practice-grid {gap:12px;}
+.practice-route-module .practice-selector-panel .practice-grid .practice-card {
+  background:var(--pp-card);border:1px solid var(--route-card-border);border-left-width:4px;
+  border-radius:11px;box-shadow:0 2px 4px rgba(12,38,58,.055);padding:13px 15px;gap:6px;
+}
+.practice-route-module .practice-selector-panel .practice-grid .practice-card.active {
+  background:var(--route-active-bg);border-color:var(--pp-link);border-left-width:4px;
+  box-shadow:none;
+}
+.practice-route-module .practice-selector-panel .practice-bar,
+.practice-route-module .practice-selector-panel .practice-card-mini {background:var(--route-progress-track);}
+@media(max-width:650px){
+  .practice-route-module .practice-selector-panel .practice-progress {padding:13px 12px;margin-bottom:22px;}
+  .practice-route-module .practice-selector-panel .practice-grid {gap:12px;}
+  .practice-route-module .practice-selector-panel .practice-grid .practice-card {padding:12px 12px;}
+}

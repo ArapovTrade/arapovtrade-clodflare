@@ -4877,7 +4877,8 @@ body:has(.popup-mainBlock) {
 }
 
 // Fullscreen practice must not be covered by floating site controls at any viewport width.
-html:has(app-free-analysis[data-free-analysis-fullscreen]) .contact-dock :is(.popup-button, .scroll-to-top) {
+html:has(app-free-analysis[data-free-analysis-fullscreen]) .contact-dock :is(.popup-button, .scroll-to-top),
+html:has(app-historical-replay[data-replay-fullscreen]) .contact-dock :is(.popup-button, .scroll-to-top) {
   visibility: hidden !important;
   pointer-events: none !important;
 }

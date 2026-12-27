@@ -1,22 +1,12 @@
 <section id="historical-replay" class="replay-section" [class.replay-expanded]="expanded()" [class.replay-ready]="ready()" [class.replay-loading-panel]="expanded()&&!dataset()" [attr.aria-label]="t.title">
   @for(route of routes;track route.id){<span class="replay-entry-anchor" [id]="'replay-route-'+route.id" aria-hidden="true"></span>}
-  <div class="replay-intro-panel">
-  <div class="replay-head">
-    <div><h2>{{t.title}}</h2><p class="replay-intro-desktop">{{t.intro}}</p><details class="replay-intro-mobile"><summary>{{t.aboutTrainer}}</summary><p>{{t.intro}}</p></details></div>
-    <div class="replay-total" [attr.aria-label]="t.completed"><strong>{{completed().length}} / {{cases.length}}</strong><small>{{t.completed}}</small></div>
-  </div>
-  <div class="replay-progress" role="progressbar" [attr.aria-label]="t.completed" aria-valuemin="0" [attr.aria-valuemax]="cases.length" [attr.aria-valuenow]="completed().length"><span [style.width.%]="progress()"></span></div>
-  <div class="replay-start" [hidden]="!ready()">
-    <button type="button" [class.replay-primary]="!expanded()" [class.replay-secondary]="expanded()" [attr.aria-expanded]="expanded()" aria-controls="historical-replay-panel" (click)="toggle()">{{expanded()?t.collapse:t.start}} {{expanded()?'↑':'↓'}}</button>
-    <small>{{persistent()?t.save:t.unavailable}}</small>
-  </div>
-  </div>
+  <details class="replay-how"><summary>{{t.aboutTrainer}}</summary><p>{{t.intro}}</p></details>
   <div class="replay-nojs"><p>{{t.nojs}}</p><ul>@for(c of cases;track c.id){<li><a [href]="c.sourceUrl">{{date(c.publishedAt)}} · {{c.originalTitle[lang]}}</a></li>}</ul></div>
   @if(expanded()&&!dataset()){
   <div class="replay-loading" role="status">@if(loadFailed()){<p>{{cat.loadError}}</p><button type="button" class="replay-secondary" (click)="loadReplay()">{{cat.retry}}</button>}@else{<p>{{cat.loading}}</p>}</div>
 }
 @if(expanded()&&dataset()){
-  <div id="historical-replay-panel" class="replay-card">
+  <div id="historical-replay-panel" class="replay-card" [class.replay-fullscreen]="fullscreen()" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.title:null">
     <div class="replay-selector">
       <label for="replay-case">{{t.all}}</label>
       <div class="replay-select-wrap"><select id="replay-case" [value]="selectedId()" (change)="chooseCase($any($event.target).value)">
@@ -25,7 +15,7 @@
     </div>
     <div class="replay-case-header"><div><small class="replay-muted">{{t.case}} {{cases.indexOf(selectedMeta())+1}} {{t.of}} {{cases.length}} · {{t.publication}} {{date(selected().publishedAt)}}</small><h3>{{selected().title[lang]}}</h3><p>{{tr.decisionPrompt}}</p></div></div>
     <div class="replay-chart-block" [class.replay-chart-compact]="graph().compact" #chartBlock>
-      <div class="replay-chart-head"><div><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div></div>
+      <div class="replay-chart-head"><div class="replay-chart-symbol"><strong>{{symbol()}}</strong><small>{{t.timeframe}}</small></div><div class="replay-chart-date"><small>{{t.visible}}</small><b>{{date(latest()[0])}}</b></div><button type="button" class="replay-fullscreen-toggle" [attr.aria-label]="fullscreenLabel" [title]="fullscreenLabel" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m11 5V4h-5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button></div>
       <div class="replay-chart-tools">
         <span>@if(!confirmed()&&quickStage()&&!quickError()){
           <span class="replay-step-hint-long">{{quickHint}}</span><span class="replay-step-hint-short" [attr.title]="quickHint">{{quickStage()==='stop'?tr.quickStopShort:tr.quickTargetShort}}</span>
@@ -190,5 +180,6 @@
       </section>
     }
     <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
+    <small class="replay-save-note">{{persistent()?t.save:t.unavailable}}</small>
   </div>}
 </section>
