@@ -65,3 +65,57 @@
  .direction-examples{grid-template-columns:1fr;gap:5px}
  .direction-example{padding:6px;font-size:12px}
 }
+
+/* Desktop: show the controls, chart and accuracy cards together. Keep phone
+   chart heights and touch targets intact; only the desktop plot is compact. */
+@media(min-width:761px){
+ .lab .evaluation-title{margin-bottom:5px!important}
+ .direction-guide{padding:8px;margin-bottom:8px}
+ .direction-flow{gap:5px;margin-bottom:6px}
+ .flow-card{min-height:46px;padding:5px 7px}
+ .direction-examples{gap:6px;margin-bottom:5px}
+ .direction-example{padding:5px 7px;gap:2px;flex-direction:row;align-items:center;flex-wrap:wrap}
+ .direction-example .badge{margin:0}
+ .direction-guide .control-hint{margin:3px 0 0!important}
+ .controls{gap:4px 10px;margin-bottom:6px;align-items:center}
+ .horizons{flex:1 1 420px;gap:4px}
+ .filters{flex:0 0 auto;gap:4px}
+ .group .control-question{font-size:13px;margin:0 0 1px}
+ .lab .control-hint{font-size:11px!important;margin:1px 0 0!important}
+ .controls .btn,.windows .btn{min-height:32px;padding:5px 9px;font-size:12px}
+ .chart-head,.chart-foot{padding:5px 9px;gap:4px;font-size:11px}
+ .chart-head b{font-size:13px}
+ .windows{padding-top:4px;gap:4px}
+ .windows .control-question{flex:0 1 auto;margin-right:5px}
+ .windows .btn{min-width:30px}
+ .panel-title{font-size:11px;padding:2px 8px;line-height:1.15}
+ .legend{gap:6px;margin:5px 0;font-size:11px;line-height:1.2}
+ .section-title{margin:9px 0 5px;gap:5px}
+ .section-title h3{font-size:16px!important}
+ .section-title .tag{font-size:11px;padding:3px 6px}
+ .stats{gap:6px;margin:6px 0 8px}
+ .metric{padding:6px 8px}
+ .metric small{font-size:11px;line-height:1.2}
+ .metric b{font-size:21px;line-height:1.15;margin:3px 0}
+ .metric span{font-size:10px;line-height:1.2}
+}
+@media(min-width:761px) and (max-height:760px){
+ .lab .controls{gap:3px 8px;margin-bottom:4px}
+ .chart-head,.chart-foot{padding:4px 8px}
+ .windows{padding-top:3px}
+ .legend{margin:4px 0}
+ .section-title{margin:6px 0 4px}
+ .stats{margin:4px 0 6px}
+ .metric{padding:5px 7px}
+}
+
+.chart-symbol{display:flex;align-items:center;justify-content:space-between;gap:5px;flex:1 1 100%;min-width:0}
+.direction-guide #lab-horizon-hint{margin:1px 0 6px!important}
+@media(min-width:761px){
+ .horizons{flex:1 1 auto}
+ .horizons .control-question{flex:0 1 auto;margin:0 5px 0 0}
+ .chart-symbol{flex:0 0 auto;align-items:flex-start;flex-direction:column;gap:2px;padding-right:7px}
+ .chart-head .windows{flex:1 1 440px;border-top:0;padding-top:0}
+ .chart-head{align-items:center}
+ .chart-head .windows .control-hint{margin:0!important}
+}
