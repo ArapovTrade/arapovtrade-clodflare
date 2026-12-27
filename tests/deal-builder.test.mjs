@@ -67,3 +67,15 @@ test('all three locale dictionaries cover the same keys, six steps and four reas
  const {DEAL_COPY}=out;
  for(const lang of ['ru','uk','en']){const c=DEAL_COPY[lang];assert.deepEqual(Object.keys(c),Object.keys(DEAL_COPY.ru));assert.equal(c.names.length,6);assert.equal(c.questions.length,6);assert.equal(c.descriptions.length,6);assert.equal(c.labels.length,6);assert.equal(c.reasons.length,4);}
 });
+
+test('Russian and Ukrainian trainer copy consistently uses formal forms of address',()=>{
+ const source=readFileSync(new URL('../src/app/deal-builder/deal-builder.copy.ts',import.meta.url),'utf8');
+ const copy={};new Function('exports',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(copy);
+ const ru=copy.DEAL_COPY.ru,uk=copy.DEAL_COPY.uk;
+ assert.equal(ru.questions[0],'Куда, по вашему мнению, может двигаться цена?');
+ assert.equal(uk.questions[0],'Куди, на вашу думку, може рухатися ціна?');
+ for(const [locale,words] of [[ru,['ты','твой','твоего','твоему','собери','оцени','выбери','кликни','впиши','введи','задай','открывай','укажи']],[uk,['ти','твій','твого','твою','побудуй','оціни','обери','натисни','введи','задай','відкривай','вкажи']]]){
+  const tokens=JSON.stringify(locale).toLocaleLowerCase().match(/\p{L}+/gu)??[];
+  for(const word of words)assert.ok(!tokens.includes(word),word);
+ }
+});
