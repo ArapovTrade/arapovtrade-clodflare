@@ -12,8 +12,8 @@ export const MANIFEST = '/assets/build-retention.json';
 // These two historic bundles must not be publicly reintroduced by retention.
 const REVOKED_BUNDLES = new Set(['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js']);
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const MAX_FILES = 10000; // still independently bounded by MAX_STATIC_FILES and manifest size
-const MAX_STATIC_FILES = 19000; // leave 1,000 files below the Workers Free limit
+const MAX_FILES = 10500; // still independently bounded by MAX_STATIC_FILES and manifest size
+const MAX_STATIC_FILES = 19500; // leave 500 files below the Workers Free limit
 const FETCH_CONCURRENCY = 8;
 const FETCH_ATTEMPTS = 3;
 const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);

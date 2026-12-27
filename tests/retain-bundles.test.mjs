@@ -144,7 +144,11 @@ test('large release bursts fit a bounded budget without approaching the free sta
   // The observed production release burst: 7,119 retired bundles and 513 MiB.
   assert.doesNotThrow(() => validateRetentionCapacity(389, 7119, 513 * 1024 * 1024, 9425));
   assert.doesNotThrow(() => validateRetentionCapacity(393, 9155, 694538184, 9569));
-  assert.throws(() => validateRetentionCapacity(374, 10000, 100, 9397), /Retention file limit/);
+  // The approved seven-card release, with global sidebar links, remains below both limits.
+  assert.doesNotThrow(() => validateRetentionCapacity(393, 9650, 730995807, 9656));
+  assert.doesNotThrow(() => validateRetentionCapacity(500, 10000, 100, 9499));
+  assert.throws(() => validateRetentionCapacity(501, 10000, 100, 9499), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(500, 10000, 100, 9500), /safe Cloudflare limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 769 * 1024 * 1024, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 17000), /safe Cloudflare limit/);
 });
