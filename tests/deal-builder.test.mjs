@@ -5,8 +5,8 @@ import ts from 'typescript';
 const source=readFileSync(new URL('../src/app/deal-builder/deal-builder.model.ts',import.meta.url),'utf8');
 const exports={};
 new Function('exports', ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exports);
-const {SCENES,entry,initialPlan,initialProgress,restoreProgress,sizing,startLevel,validStops,evaluate,advance,revealAll}=exports;
-const plan=(extra={})=>({...initialPlan(),step:6,side:'buy',level:100,reason:0,...extra});
+const {SCENES,entry,entryKind,plannedEntry,entryCompatible,entryFill,initialPlan,initialProgress,restoreProgress,sizing,startLevel,validStops,evaluate,advance,revealAll}=exports;
+const plan=(extra={})=>({...initialPlan(),step:6,side:'buy',level:100,reason:2,...extra});
 test('all five educational situations use finite, valid OHLC and exactly 20 initial candles',()=>{
  assert.equal(SCENES.length,5);
  for(const sc of SCENES){assert.equal(sc.past.length,20);assert.equal(sc.future.length,6);
@@ -92,4 +92,54 @@ test('price step starts at current visible whole-dollar quote and preserves mean
  v.plans[0]=plan({step:6,level:.01,reveal:6});assert.equal(restoreProgress(v).plans[0].level,.01);
  const html=readFileSync(new URL('../src/app/deal-builder/deal-builder.component.html',import.meta.url),'utf8');
  for(const key of ['level','stop','target'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*min="1"[^>]*step="1"'));
+});
+
+test('entry condition and direction govern the planned entry and sizing',()=>{
+ const sc=SCENES[0],long=plan({reason:0,level:103,stop:99,target:111});
+ assert.equal(plannedEntry(sc,long),103);assert.equal(entryCompatible(sc,long),true);assert.equal(sizing(sc,long).units,25);
+ for(const side of ['buy','sell'])for(const reason of [0,1])for(const level of [101,102,103]){
+  const p=plan({side,reason,level});
+  assert.equal(entryCompatible(sc,p),reason===0?(side==='buy'?level>102:level<102):(side==='buy'?level<102:level>102));
+ }
+ assert.equal(plannedEntry(sc,plan({reason:2,level:103})),102);
+ assert.equal(plannedEntry(sc,plan({reason:3,level:103})),102);
+});
+test('pending orders neither fill nor accrue P/L until their level is reached',()=>{
+ const sc={past:[[100,102,98,100]],future:[[100,102,99,101],[101,103,100,102],[102,106,101,105]]};
+ const p=plan({reason:0,level:104,stop:99,target:110,reveal:2});
+ assert.equal(entryFill(sc,p),null);assert.equal(evaluate(sc,p),null);
+ const full={...p,reveal:3},f=entryFill(sc,full);assert.equal(f.price,104);assert.equal(f.candle,3);assert.equal(evaluate(sc,full).kind,'end');assert.equal(evaluate(sc,full).pnl,20);
+ const none={...p,level:109,target:115,reveal:3};assert.equal(evaluate(sc,none).kind,'unfilled');assert.equal(evaluate(sc,none).pnl,null);
+});
+test('conditional entry first-candle ordering is conservative on both sides',()=>{
+ const scene=future=>({past:[[100,101,99,100]],future});
+ const cases=[
+  [plan({reason:0,level:103,stop:98,target:108,reveal:1}),[100,109,99,107],'target'],
+  [plan({reason:0,level:103,stop:98,target:108,reveal:1}),[100,105,97,103],'ambiguous'],
+  [plan({reason:0,level:103,stop:98,target:108,reveal:1}),[100,109,97,103],'ambiguous'],
+  [plan({reason:0,side:'sell',level:97,stop:102,target:92,reveal:1}),[100,101,91,94],'target'],
+  [plan({reason:0,side:'sell',level:97,stop:102,target:92,reveal:1}),[100,103,96,97],'ambiguous'],
+  [plan({reason:1,level:97,stop:92,target:102,reveal:1}),[100,101,91,94],'stop'],
+  [plan({reason:1,level:97,stop:92,target:102,reveal:1}),[100,103,96,98],'ambiguous'],
+  [plan({reason:1,side:'sell',level:103,stop:108,target:98,reveal:1}),[100,109,99,107],'stop'],
+  [plan({reason:1,side:'sell',level:103,stop:108,target:98,reveal:1}),[100,105,97,103],'ambiguous']
+ ];
+ for(const [p,c,kind] of cases){const x=evaluate(scene([c]),p);assert.equal(x.kind,kind,JSON.stringify(p));}
+});
+test('gaps execute at opening price while preserving planned risk and capital cap',()=>{
+ const scene=future=>({past:[[100,101,99,100]],future});
+ let p=plan({reason:0,level:103,stop:99,target:110,reveal:1}),sc=scene([[105,107,104,106]]);
+ let f=entryFill(sc,p);assert.equal(f.price,105);assert.equal(f.units,25);assert.equal(f.risk,150);assert.equal(evaluate(sc,p).pnl,25);
+ sc=scene([[111,112,109,110]]);assert.equal(evaluate(sc,p).kind,'cancelled');assert.equal(evaluate(sc,p).pnl,null);
+ p=plan({reason:1,level:97,stop:92,target:105,reveal:1});sc=scene([[95,96,94,95]]);
+ assert.equal(entryFill(sc,p).price,95);assert.equal(entryFill(sc,p).risk,60);
+ p=plan({reason:0,level:103,stop:102,target:110,capital:100,risk:100,reveal:1});sc=scene([[106,108,105,107]]);
+ assert.ok(entryFill(sc,p).units*106<=100+1e-9);
+});
+test('confirmed legacy market trades retain their actual historical semantics; drafts use new entry logic',()=>{
+ const v=initialProgress();delete v.version;
+ v.plans[0]=plan({reason:0,level:103,reveal:6});
+ const restored=restoreProgress(v);assert.equal(restored.version,2);assert.equal(restored.plans[0].legacyMarket,true);assert.equal(plannedEntry(SCENES[0],restored.plans[0]),102);assert.equal(evaluate(SCENES[0],restored.plans[0]).pnl,200);
+ v.plans[0]=plan({reason:0,level:103,step:4,reveal:0});assert.equal(plannedEntry(SCENES[0],restoreProgress(v).plans[0]),103);
+ v.plans[0]=plan({reason:0,level:101,step:4,reveal:0});assert.equal(restoreProgress(v).plans[0].step,3);
 });

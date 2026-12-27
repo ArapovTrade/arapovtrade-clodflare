@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,ViewChild,afterNextRender,computed,inject,signal} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {DEAL_COPY} from './deal-builder.copy';
-import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,evaluate,initialPlan,initialProgress,restoreProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
+import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,entryKind,entryCompatible,entryFill,plannedEntry,evaluate,initialPlan,initialProgress,restoreProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
 
 const STORAGE_KEY='arapovtrade.deal-builder.v1';
 type Lang='ru'|'uk'|'en';
@@ -27,15 +27,18 @@ export class DealBuilderComponent implements OnDestroy{
  readonly scenes=SCENES;
  readonly p=computed(()=>this.progress().plans[this.progress().index]);
  readonly scene=computed(()=>SCENES[this.progress().index]);
- readonly entry=computed(()=>entry(this.scene()));
+ readonly marketPrice=computed(()=>entry(this.scene()));
+ readonly entry=computed(()=>plannedEntry(this.scene(),this.p()));
+ readonly entryMode=computed(()=>entryKind(this.p()));
+ readonly fill=computed(()=>entryFill(this.scene(),this.p()));
  readonly calculation=computed(()=>sizing(this.scene(),this.p()));
  readonly exit=computed(()=>evaluate(this.scene(),this.p()));
  readonly rows=computed(()=>this.scene().past.concat(this.scene().future.slice(0,this.p().reveal)));
  readonly completed=computed(()=>this.p().step===6&&(!!this.exit()||this.p().reveal>=this.scene().future.length));
  readonly currentPrice=computed(()=>this.rows().at(-1)![3]);
  readonly activePnl=computed(()=>{
-  const size=this.calculation();if(!size)return 0;
-  return (this.currentPrice()-this.entry())*(this.p().side==='sell'?-1:1)*size.units;
+  const fill=this.fill();if(!fill||fill.kind!=='filled')return 0;
+  return (this.currentPrice()-fill.price)*(this.p().side==='sell'?-1:1)*fill.units;
  });
  constructor(){
   afterNextRender(()=>{
@@ -73,10 +76,23 @@ export class DealBuilderComponent implements OnDestroy{
  private go(index:number){this.progress.update(v=>({...v,index}));this.syncTool();this.save();}
  chooseDirection(side:Direction){
   if(this.p().step!==1)return;
-  const e=this.entry();
+  const e=this.marketPrice();
   this.update({...this.p(),side,...(side==='skip'?{level:null,reason:null}:{}),stop:side==='sell'?e+4:e-4,target:side==='sell'?e-8:e+8});
  }
- chooseReason(reason:number){if(this.p().step===3)this.update({...this.p(),reason});}
+ chooseReason(reason:number){
+  if(this.p().step!==3)return;const old=this.p(),p={...old,reason,legacyMarket:false};
+  const e=plannedEntry(this.scene(),p),before=plannedEntry(this.scene(),old);
+  if(old.reason!==reason||old.stop===before+(old.side==='sell'?4:-4)&&old.target===before+(old.side==='sell'?-8:8)){
+   p.stop=e+(p.side==='sell'?4:-4);p.target=e+(p.side==='sell'?-8:8);
+  }
+  this.update(p);
+ }
+ get conditionAbove(){return this.entryMode()==='breakout'?this.p().side==='buy':this.p().side==='sell';}
+ get entryCondition(){return this.p().reason===null?'':this.entryMode()==='market'?this.t.marketEntry:this.conditionAbove?this.t.levelAbove:this.t.levelBelow;}
+ get plannedEntryLabel(){return this.entryMode()==='market'?this.t.enter:this.t.plannedEntry;}
+ get actualEntryText(){const f=this.fill();return f?.kind==='filled'?this.t.actualEntry+' '+this.formatPrice(f.price)+' USD · '+this.t.quantity+' '+this.format(f.units,4)+' '+this.t.units+' · '+this.t.actualRiskAtFill+' '+this.format(f.risk)+' USD':'';}
+ get resultMessage(){const x=this.exit();return x?.kind==='unfilled'?this.t.unfilledText:x?.kind==='cancelled'?this.t.cancelledText:this.t.ambiguous;}
+
  setTool(tool:Tool){if(this.p().step===4&&(tool==='stop'||tool==='target'))this.tool.set(tool);}
  field(event:Event,key:PriceField){
   const step=this.p().step;
@@ -91,7 +107,7 @@ export class DealBuilderComponent implements OnDestroy{
   switch(p.step){
    case 1:return p.side!=='';
    case 2:return validPrice(p.level);
-   case 3:return p.reason!==null;
+   case 3:return entryCompatible(this.scene(),p);
    case 4:return validStops(this.scene(),p);
    case 5:return !!this.calculation();
    default:return true;
@@ -100,7 +116,10 @@ export class DealBuilderComponent implements OnDestroy{
  next(){
   const p=this.p();if(!this.canNext)return;
   if(p.step===1&&p.side==='skip'){this.update({...p,step:6});this.syncTool();return;}
-  if(p.step<6){this.update({...p,step:p.step+1,...(p.step===1?{level:startLevel(this.scene(),p.level)}:{})});this.syncTool();return;}
+  if(p.step<6){
+   let next={...p,step:p.step+1,...(p.step===1?{level:startLevel(this.scene(),p.level)}:{})};
+   if(p.step===3&&!validStops(this.scene(),p)){const e=this.entry();next={...next,stop:e+(p.side==='sell'?4:-4),target:e+(p.side==='sell'?-8:8)};}
+   this.update(next);this.syncTool();return;}
   if(this.completed()){this.go((this.progress().index+1)%SCENES.length);return;}
   this.update(advance(this.scene(),p));
  }
@@ -126,9 +145,9 @@ export class DealBuilderComponent implements OnDestroy{
  bodyH(c:Candle){return Math.max(1.8,Math.abs(this.y(c[0])-this.y(c[3])));}
  get marks(){
   const p=this.p(),m:{kind:'level'|'entry'|'stop'|'target';price:number;label:string}[]=[];
-  if(p.step>=2&&validPrice(p.level))m.push({kind:'level',price:p.level,label:this.t.levelShort});
+  if(p.step>=2&&validPrice(p.level)&&!(p.step>=4&&p.side!=='skip'&&p.level===this.entry()))m.push({kind:'level',price:p.level,label:this.t.levelShort});
   if(p.step>=4&&p.side!=='skip'){
-   m.push({kind:'entry',price:this.entry(),label:this.t.enter});
+   const fill=this.fill();m.push({kind:'entry',price:this.entry(),label:fill?.kind==='filled'&&fill.price===this.entry()?this.t.enter:this.plannedEntryLabel});
    if(validPrice(p.stop))m.push({kind:'stop',price:p.stop,label:this.t.stop});
    if(validPrice(p.target))m.push({kind:'target',price:p.target,label:this.t.target});
   }
@@ -138,7 +157,7 @@ export class DealBuilderComponent implements OnDestroy{
   // Scale depends solely on visible prices and user's plan; never on unexposed future OHLC.
   const vals=this.rows().flatMap(c=>[c[1],c[2]]),p=this.p();
   if(p.step>=2&&validPrice(p.level))vals.push(p.level);
-  if(p.step>=4&&p.side!=='skip'){vals.push(this.entry());if(validPrice(p.stop))vals.push(p.stop);if(validPrice(p.target))vals.push(p.target);}
+  if(p.step>=4&&p.side!=='skip'){vals.push(this.entry());if(validPrice(p.stop))vals.push(p.stop);if(validPrice(p.target))vals.push(p.target);const f=this.fill();if(f?.kind==='filled')vals.push(f.price);}
   const min=Math.min(...vals),max=Math.max(...vals),pad=Math.max(1,(max-min)*.08);
   const raw=(max-min+2*pad)/5,base=10**Math.floor(Math.log10(raw));
   const interval=[1,2,2.5,5,10].map(n=>n*base).find(n=>n>=raw)??base*10;
