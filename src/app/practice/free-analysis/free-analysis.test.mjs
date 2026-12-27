@@ -18,7 +18,7 @@ test('all 30 real cases reveal only chosen dates; 180 market outcomes match esta
  for(const c of cases){
   assert.equal(m.visibleRows(c,0).at(-1)[0],c.candles[c.cutoffIndex][0]);
   for(const days of [1,7,c.revealIndex-c.cutoffIndex]){
-   const rows=m.visibleRows(c,days);assert.deepEqual(rows,c.candles.slice(m.startIndex(c),c.cutoffIndex+days+1));
+   const rows=m.visibleRows(c,days);assert.deepEqual(rows,coinloreCandles.slice(c.marketStartIndex+m.startIndex(c),c.marketStartIndex+c.cutoffIndex+days+1));
    for(const side of ['long','short']){
     const entry=c.candles[c.cutoffIndex][4];
     const p={side,entry,stop:entry*(side==='long'?.95:1.05),target:entry*(side==='long'?1.10:.90),kind:'market'};
@@ -184,7 +184,7 @@ test('zoom windows preserve absolute candle indices and never add future candles
  for(const c of cases)for(const days of [0,1,7,c.revealIndex-c.cutoffIndex])for(const kind of ['15','30','all']){
   const a={...m.emptyAttempt(),days,viewWindow:kind};
   const all=m.visibleRows(c,days),win=m.visibleWindow(c,a),n=kind==='all'?all.length:Math.min(Number(kind),all.length);
-  assert.equal(win.length,n);assert.equal(win.at(-1)[0],c.candles[c.cutoffIndex+days][0]);assert.equal(win[0][0],c.candles[m.windowStart(c,a)][0]);
+  assert.equal(win.length,n);assert.equal(win.at(-1)[0],c.candles[c.cutoffIndex+days][0]);assert.equal(win[0][0],coinloreCandles[c.marketStartIndex+m.windowStart(c,a)][0]);
  }
 });
 test('zone and brush coordinates survive zoom/reload, preserve old geometry and bound stroke samples',()=>{
@@ -282,4 +282,27 @@ test('confirmed reset epoch prevents stale pre-reset operations from resurrectin
  const ids=Array.from({length:200},(_,i)=>String(i));
  const state=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:reset},appliedOps:ids,revision:14}),cases);
  assert.equal(state.revision,14);assert.equal(state.appliedOps.length,128);assert.equal(state.appliedOps.at(-1),'199');assert.equal(state.attempts[c.id].resetEpoch,'new-reset');
+});
+
+test('extended 60-day past preserves every legacy coordinate, and negative prefix drawings and trade state survive reload',()=>{
+ for(const c of cases){
+  const old=m.emptyAttempt(),globalCutoff=c.marketStartIndex+c.cutoffIndex;
+  assert.equal(m.visibleRows(c,0).length,Math.min(60,globalCutoff+1));
+  assert.equal(m.visibleRows(c,999).length,Math.min(60,globalCutoff+1)+c.revealIndex-c.cutoffIndex);
+  assert.equal(m.startIndex(c),Math.max(0,globalCutoff-59)-c.marketStartIndex);
+  const a={...old,days:7,side:'long',entry:c.candles[c.cutoffIndex+2][4],tradeStartDay:2,closedAtDay:7};
+  const oldMark={kind:'trend',a:{index:Math.max(0,c.cutoffIndex-29),price:c.candles[Math.max(0,c.cutoffIndex-29)][3]},b:{index:c.cutoffIndex,price:c.candles[c.cutoffIndex][4]},createdDays:0};
+  const marks=[oldMark],first=m.startIndex(c);
+  if(first<0){
+   const rows=m.visibleRows(c,0);
+   marks.push({kind:'ray',geometry:true,a:{index:first+.3,price:rows[0][3]},b:{index:first+2.5,price:rows[3][2]},createdDays:0});
+   marks.push({kind:'zone',geometry:true,a:{index:first,price:rows[0][3]},b:{index:first+2,price:rows[2][2]},createdDays:0});
+   marks.push({kind:'brush',points:[{index:first-.1,price:rows[0][3]},{index:first+1.2,price:rows[1][4]}],createdDays:0});
+  }
+  const input={...a,marks,viewWindow:'all'};
+  const restored=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:input}}),cases).attempts[c.id];
+  assert.deepEqual(restored.marks,marks);assert.equal(restored.tradeStartDay,2);assert.equal(restored.closedAtDay,7);
+  assert.deepEqual(m.evaluateFree(m.planFor(restored,c),c,7,7),m.evaluateFree(m.planFor(a,c),{...c,historyBefore:[]},7,7));
+  assert.ok(m.visibleRows(c,0).every((row,i)=>row[0]===coinloreCandles[c.marketStartIndex+first+i][0]));
+ }
 });

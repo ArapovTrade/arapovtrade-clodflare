@@ -235,3 +235,24 @@ test('observed June highs replace projected 67,000–67,500 and 90,000 is absent
  const may=historicalReplay.cases.find(c=>c.id==='xHOC4JNX'),neck=replayFocus[may.id].extra[0],day=replayFocus[may.id].extra[2];
  assert.ok(may.candles.slice(neck.from+1,day.from).every(r=>r[4]>day.point));assert.ok(may.candles[day.from][4]<day.point);
 });
+
+test('all 30 chart prefixes contain only earlier real CoinLore candles while legacy case coordinates stay intact',()=>{
+ for(const c of historicalReplay.cases){
+  const absolute=c.marketStartIndex+c.cutoffIndex,first=Math.max(0,absolute-59);
+  assert.deepEqual(c.historyBefore,coinloreCandles.slice(first,c.marketStartIndex));
+  const all=[...c.historyBefore,...c.candles.slice(0,c.cutoffIndex+1)];
+  assert.equal(all.length,Math.min(60,absolute+1));
+  assert.deepEqual(all,coinloreCandles.slice(first,absolute+1));
+  assert.equal(all.at(-1)[0],c.candles[c.cutoffIndex][0]);
+  for(let day=0;day<=c.revealIndex-c.cutoffIndex;day++){
+   const rows=[...c.historyBefore,...c.candles.slice(0,c.cutoffIndex+day+1)],start=c.cutoffIndex+day-rows.length+1;
+   assert.equal(start,0-c.historyBefore.length);
+   assert.equal(rows.at(-1)[0],coinloreCandles[absolute+day][0]);
+   assert.equal(rows.length,all.length+day);
+   for(const count of [15,30,rows.length]){
+    const window=rows.slice(-count),localStart=c.cutoffIndex+day-window.length+1;
+    assert.equal(window[0][0],coinloreCandles[c.marketStartIndex+localStart][0]);
+   }
+  }
+ }
+});

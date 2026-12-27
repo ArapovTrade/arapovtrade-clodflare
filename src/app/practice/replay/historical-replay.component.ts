@@ -63,6 +63,7 @@ const labels = {
   allCandles:'Весь период',
   recent:'Последние 30 свечей',
   recentShort:'30 свечей',
+  fifteen:'15 свечей',
   outsideWindow:'За пределами видимого периода',
   result:'Разбор ситуации',
   change:'Изменение цены',
@@ -105,6 +106,7 @@ const labels = {
   allCandles:'Увесь період',
   recent:'Останні 30 свічок',
   recentShort:'30 свічок',
+  fifteen:'15 свічок',
   outsideWindow:'Поза видимим періодом',
   result:'Розбір ситуації',
   change:'Зміна ціни',
@@ -147,6 +149,7 @@ const labels = {
   allCandles:'Full period',
   recent:'Latest 30 candles',
   recentShort:'30 candles',
+  fifteen:'15 candles',
   outsideWindow:'Outside visible period',
   result:'Scenario review',
   change:'Price change',
@@ -175,7 +178,7 @@ export function quickChartPrice(x:number,y:number,g:{left:number;top:number;plot
  return Number.isFinite(price)&&price>0?price:null;
 }
 export function replaySlice(c:ReplayCase,index:number, recent:boolean):readonly ReplayCandle[] {
- const rows=c.candles.slice(0,Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1);return recent?rows.slice(-30):rows;
+ const rows=[...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex-59),Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1)];return recent?rows.slice(-30):rows;
 }
 export type ReplayControlGroup = {kind:ReplayControl['kind'],values:readonly (readonly number[])[]};
 export function groupReplayControls(anchors:readonly ReplayControl[]):ReplayControlGroup[] {
@@ -230,7 +233,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  archiveHref(){const raw=this.selected().authorArchiveUrl;return raw?raw.replace('/ru/','/'+this.lang+'/'):'';}
 
  readonly visibleIndex=signal(cases[0].cutoffIndex);
- readonly confirmed=signal(false);readonly recent=signal(false);
+ readonly confirmed=signal(false);readonly recent=signal(false);readonly zoom15=signal(false);
  // Once a replay starts, the attempt is independent of incidental route/hash changes.
  private attemptInProgress(){return this.confirmed()||this.quickTrade()||!!this.tradeStop()||!!this.tradeTarget();}
  readonly completed=signal<readonly string[]>([]);readonly persistent=signal(true);readonly width=signal(700);readonly height=signal(330);
@@ -265,7 +268,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly focus=computed(()=>replayFocus[this.selectedId()]);
  readonly rows=computed(()=>{
   const all=replaySlice(this.selected(),this.visibleIndex(),false);
-  return this.recent()?all.slice(-30):all;
+  return this.zoom15()?all.slice(-15):this.recent()?all.slice(-30):all;
  });
  readonly authorControls=computed(()=>{
   const source=(this.focus()?.sourceLevels??[]).filter(a=>a.kind!=='target'&&a.kind!=='invalidation');
@@ -297,8 +300,8 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   const lower=Math.min(rowLow,...controlPrices),upper=Math.max(rowHigh,...controlPrices);
   const padding=Math.max(1e-10,(upper-lower)*.06,upper*.0005),lo=lower-padding,hi=upper+padding,span=hi-lo;
   const y=(price:number)=>top+(hi-price)*plotH/span;
-  const rightGap=Math.min(compact?28:54,Math.max(compact?16:22,plotW*.075));
-  const spacing=(plotW-rightGap)/rows.length,bodyW=Math.max(1.5,Math.min(12,spacing*.64));
+  const rightGap=Math.min(plotW*.2,Math.max(compact?18:22,plotW*(compact?.12:.2)));
+  const spacing=(plotW-rightGap)/rows.length,bodyW=Math.max(1.5,Math.min(compact?12:40,spacing*.65));
   const candles=rows.map((r,i)=>({r,x:left+(i+.5)*spacing,wickTop:y(r[2]),wickBottom:y(r[3]),bodyTop:y(Math.max(r[1],r[4])),bodyHeight:Math.max(1.2,Math.abs(y(r[1])-y(r[4]))),volumeHeight:Math.max(1,volumeH*r[5]/maxVolume),color:r[4]>=r[1]?'var(--replay-up)':'var(--replay-down)'}));
   const ticks=Array.from({length:5},(_,i)=>({price:hi-span*i/4,y:top+plotH*i/4}));
   const count=w<430?3:5,dates=Array.from({length:count},(_,i)=>Math.round((rows.length-1)*i/(count-1))).map(i=>({date:rows[i][0],x:candles[i].x}));
@@ -323,7 +326,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   }
   const focusData=this.focus(), regions=focusData?[focusData,...(focusData.extra??[])]:[];
   const highlights=regions.map((f,i)=>{
-   const firstIndex=this.selected().candles.findIndex(r=>r[0]===rows[0][0]);
+   const firstIndex=this.visibleIndex()-rows.length+1;
    const items=candles.filter((_,index)=>firstIndex+index>=f.from&&firstIndex+index<=f.to);
    if(!items.length)return null;
    const value=this.focusPointValue(f);
@@ -539,7 +542,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  signed(n:number){return (n>0?'+':'')+this.number(n,2)+'%';}
  done(id:string){return this.completed().includes(id);}
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c||c.id===this.selectedId())return;this.selectedId.set(c.id);this.reset();}
- reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();}
+ reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.zoom15?.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();}
  nextCase(){this.newCase();this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else{this.exitFullscreen();this.document.documentElement.classList.remove('replay-direct-load');}}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);const align=!suppressPracticeReloadAnchor(this.document,hash.slice(1));void this.loadReplay(align);if(align)this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
@@ -572,7 +575,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
   if(!this.ready())return;
   try{const storage=this.document.defaultView?.sessionStorage;if(!storage)return;
    if(!this.attemptInProgress()){storage.removeItem(ATTEMPT_KEY);return;}
-   storage.setItem(ATTEMPT_KEY,JSON.stringify({id:this.selectedId(),index:this.visibleIndex(),confirmed:this.confirmed(),recent:this.recent(),side:this.tradeSide(),quick:this.quickTrade(),stage:this.quickStage(),equity:this.tradeEquity(),size:this.tradeSize(),fee:this.tradeFee(),stop:this.tradeStop(),target:this.tradeTarget()}));
+   storage.setItem(ATTEMPT_KEY,JSON.stringify({id:this.selectedId(),index:this.visibleIndex(),confirmed:this.confirmed(),recent:this.recent(),zoom15:this.zoom15?.()??false,side:this.tradeSide(),quick:this.quickTrade(),stage:this.quickStage(),equity:this.tradeEquity(),size:this.tradeSize(),fee:this.tradeFee(),stop:this.tradeStop(),target:this.tradeTarget()}));
   }catch{/* Storage can be denied; in-memory replay still works. */}
  }
  private restoreAttempt(){
@@ -580,10 +583,13 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
    const a=JSON.parse(raw),c=cases.find(x=>x.id===a?.id);
    if(!c||!Number.isInteger(a.index)||a.index<c.cutoffIndex||a.index>c.revealIndex||typeof a.confirmed!=='boolean'||a.confirmed!==(a.index>c.cutoffIndex)||typeof a.recent!=='boolean'||typeof a.quick!=='boolean'||!['long','short'].includes(a.side)||![null,'stop','target'].includes(a.stage)||![a.equity,a.size,a.fee,a.stop,a.target].every(x=>typeof x==='string'&&x.length<=18))return;
    if(!a.confirmed&&!a.quick&&!a.stop&&!a.target)return;
-   this.selectedId.set(c.id);this.visibleIndex.set(a.index);this.confirmed.set(a.confirmed);this.recent.set(a.recent);this.tradeSide.set(a.side);this.tradeEquity.set(a.equity);this.tradeSize.set(a.size);this.tradeFee.set(a.fee);this.tradeStop.set(a.stop);this.tradeTarget.set(a.target);this.quickTrade.set(a.quick);this.quickStage.set(a.confirmed?null:a.stage);this.expanded.set(true);
+   this.selectedId.set(c.id);this.visibleIndex.set(a.index);this.confirmed.set(a.confirmed);this.recent.set(a.recent);this.zoom15?.set(a.recent&&a.zoom15===true);this.tradeSide.set(a.side);this.tradeEquity.set(a.equity);this.tradeSize.set(a.size);this.tradeFee.set(a.fee);this.tradeStop.set(a.stop);this.tradeTarget.set(a.target);this.quickTrade.set(a.quick);this.quickStage.set(a.confirmed?null:a.stage);this.expanded.set(true);
   }catch{/* Ignore malformed or unavailable storage. */}
  }
- toggleRecent(){this.recent.update(v=>!v);this.persistAttempt();}
+ toggleRecent(){this.recent.update(v=>!v);this.zoom15?.set(false);this.persistAttempt();}
+ // Keep the single existing compact control: all -> 30 -> 15 -> all.
+ get nextChartWindow(){return this.zoom15()?this.t.allCandles:this.recent()||this.rows().length<=30?this.t.fifteen:this.graph().compact?this.t.recentShort:this.t.recent;}
+ toggleChartWindow(){if(this.zoom15()){this.recent.set(false);this.zoom15.set(false);}else if(this.recent()||this.rows().length<=30){this.recent.set(true);this.zoom15.set(true);}else{this.recent.set(true);this.zoom15.set(false);}this.persistAttempt();}
  private loadProgress(){try{this.completed.set(parseReplayCompleted(this.document.defaultView?.localStorage.getItem(REPLAY_KEY)??null));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private storeCompletion(){const done=[...new Set([...this.completed(),this.selectedId()])];this.completed.set(done);try{this.document.defaultView?.localStorage.setItem(REPLAY_KEY,JSON.stringify(done));this.persistent.set(true);}catch{this.persistent.set(false);}}
  leaveQuickMode(){this.quickTrade.set(false);this.quickStage.set(null);this.quickError.set(null);}

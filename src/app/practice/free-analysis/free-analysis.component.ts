@@ -67,7 +67,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly volumeMax=computed(()=>Math.max(1,...this.rows().map(r=>r[5])));
  readonly tradeLines=computed(()=>{const a=this.attempt(),o=this.result();if(o?.status==='cancelled'||o?.status==='pending'&&a.days===this.maxDays()||o?.status==='filled'&&(o.closed||o.entryBarUncertain))return [];return [{kind:'entry',price:o?.status==='filled'?o.fill:a.entry},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
  readonly boundaryLines=computed(()=>this.tradeLines().filter(l=>l.kind!=='entry'));
- readonly executionMarkers=computed(()=>{const c=this.current(),o=this.result(),p=this.plan();if(!c||!p||o?.status!=='filled')return [];const list=[{kind:p.side==='long'?'buy':'sell',date:o.date,price:o.fill,text:p.side==='long'?'Buy':'Sell'}];if(o.closed&&!o.entryBarUncertain&&o.result.reason!=='ambiguous')list.push({kind:'exit',date:o.result.date,price:o.result.exit,text:'Close'});const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(120,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
+ readonly executionMarkers=computed(()=>{const c=this.current(),o=this.result(),p=this.plan();if(!c||!p||o?.status!=='filled')return [];const list=[{kind:p.side==='long'?'buy':'sell',date:o.date,price:o.fill,text:p.side==='long'?'Buy':'Sell'}];if(o.closed&&!o.entryBarUncertain&&o.result.reason!=='ambiguous')list.push({kind:'exit',date:o.result.date,price:o.result.exit,text:'Close'});const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(120,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
   if(markers.length===2){const [a,b]=markers;if(Math.abs(a.ly-b.ly)<16&&a.lx<b.lx+b.w&&b.lx<a.lx+a.w)b.ly=a.ly+17<=this.plotBottom-14?a.ly+17:a.ly-17;}return markers;});
  get t(){return freeLabels[this.lang];}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
@@ -87,7 +87,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
  });
  get plotWidth(){return this.geometry.candleWidth;}
- get candleWidth(){return Math.max(1,Math.min(11,this.plotWidth/Math.max(1,this.rows().length)*.65));}
+ get candleWidth(){return Math.max(1,Math.min(this.svgWidth<500?11:40,this.plotWidth/Math.max(1,this.rows().length)*.65));}
  async open(){
   if(this.ready()||this.loading()||this.disposed)return;
   this.loading.set(true);this.failed.set(false);
@@ -257,7 +257,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  zoomIn(){if(this.rows().length<=15)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...this.attempt(),viewWindow:this.rows().length>30?'30':'15'});}
  zoomOut(){if(this.attempt().viewWindow==='all')return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...this.attempt(),viewWindow:this.attempt().viewWindow==='15'&&this.allRows().length>30?'30':'all'});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
- crosshairDate(){const c=this.current(),p=this.cursor();return c&&p?c.candles[p.index]?.[0]??'':'';}
+ crosshairDate(){const p=this.cursor();return p?this.rows()[p.index-this.viewStart()]?.[0]??'':'';}
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
  y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}

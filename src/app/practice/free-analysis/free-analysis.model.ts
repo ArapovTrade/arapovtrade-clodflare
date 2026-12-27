@@ -13,8 +13,9 @@ export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry
 export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
-export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex-29);}
-export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return c.candles.slice(startIndex(c),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1);}
+// Negative chart-local positions denote older real candles in the added prefix.
+export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex-59)-(c.historyBefore?.length??0);}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex-59),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
 function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
  const long=side==='long';
  return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));
@@ -213,7 +214,7 @@ export function nextIncompleteCase(state:FreeState,cases:readonly ReplayCase[]):
 /** Leave terminal-style breathing space to the right without adding synthetic candles. */
 export function chartGeometry(svgWidth:number){
  const left=12,right=svgWidth-59,plotWidth=Math.max(1,right-left);
- const padding=Math.min(plotWidth*.2,Math.max(18,plotWidth*(svgWidth<500?.11:.14)));
+ const padding=Math.min(plotWidth*.2,Math.max(18,plotWidth*(svgWidth<500?.12:.20)));
  return {left,right,candleRight:right-padding,candleWidth:plotWidth-padding};
 }
 

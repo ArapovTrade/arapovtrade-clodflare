@@ -28,7 +28,7 @@ export interface ReplayCaseMeta {
   readonly title:ReplayText; readonly originalTitle:ReplayText;
 }
 export interface ReplayCase extends ReplaySourceCase, ReplayCaseMeta {
-  readonly candles:readonly ReplayCandle[];readonly feedback:ReplayText;
+  readonly candles:readonly ReplayCandle[];readonly historyBefore?:readonly ReplayCandle[];readonly feedback:ReplayText;
   readonly stats:Readonly<{initialClose:number;firstStepClose:number;endClose:number;windowLow:number;windowHigh:number;changePct:number;lowDate:string;highDate:string}>;
 }
 export interface ReplayDataset {readonly schemaVersion:3;readonly kind:'historical-ohlcv';readonly cases:readonly ReplayCase[];}
