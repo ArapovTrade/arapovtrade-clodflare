@@ -522,3 +522,14 @@ test('legacy migration closes only stranded other-graph positions and never cred
  const expected=m.demoAccount(s,cs).balance+m.demoAccount(s,cs).positions.find(p=>p.caseId===d.id).outcome.result.net;
  const migrated=m.migrateDemoContext(s,cs);assert.equal(migrated.tradeBarrier,'initial');assert.ok(Math.abs(m.demoAccount(migrated,cs).balance-expected)<1e-8);assert.deepEqual(m.demoAccount(migrated,cs).positions.map(p=>p.position.tradeEpoch),['current']);assert.deepEqual(m.migrateDemoContext(migrated,cs),migrated);assert.equal(migrated.attempts[d.id].days,4);assert.equal(migrated.attempts[e.id].days,4);
 });
+
+test('chart projection removes manually and automatically closed positions and their out-of-scale prices',()=>{
+ const c=cases[0],cs=cases,e=c.candles[c.cutoffIndex][4],next=c.candles[c.cutoffIndex+1];let s={id:c.id,attempts:{}};
+ const attempt=()=>s.attempts[c.id]??m.emptyAttempt();const update=n=>{s=m.applyDemoAttempt(s,cs,c.id,attempt(),n);};
+ update(m.openDemoTrade(attempt(),c,'short','keep'));update(m.openDemoTrade(attempt(),c,'long','manual'));
+ update(m.withPrice(attempt(),e*10,'target',e));let a=attempt(),rows=m.visibleWindow(c,a),base=m.chartRange(rows,[],m.emptyAttempt(),c);assert.ok(m.chartRange(rows,[],a,c).hi>base.hi);assert.equal(m.plottedCasePositions(a,c).length,2);
+ update({...a,closedAtDay:0});a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.deepEqual(m.chartRange(rows,[],a,c),base);assert.equal(m.demoAccount(s,cs).balance,9998);assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,true);
+ const side=next[3]<e?'long':'short',stop=side==='long'?(next[3]+e)/2:(next[2]+e)/2;
+ assert.ok(side==='long'?stop<e:stop>e);update(m.openDemoTrade(attempt(),c,side,'auto'));update(m.withPrice(attempt(),stop,'stop',e));assert.equal(m.plottedCasePositions(attempt(),c).length,2);update(m.advanceAttempt(attempt(),c,1));a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,true);assert.equal(m.demoAccount(s,cs).positions.length,1);
+ const restored=m.restoreFreeState(JSON.stringify(s),cs).attempts[c.id];assert.deepEqual(m.plottedCasePositions(restored,c).map(v=>v.position.tradeEpoch),['keep']);
+});

@@ -4,7 +4,7 @@ import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow } from '../chart-zoom';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
@@ -51,7 +51,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly allRows=computed(()=>{const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
  readonly rows=computed(()=>{const c=this.current();return c?visibleWindow(c,this.attempt()):[]});
  readonly viewStart=computed(()=>{const c=this.current();return c?windowStart(c,this.attempt()):0;});
- readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt()):{lo:0,hi:100,step:20});
+ readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current()):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
  readonly maxDays=computed(()=>{const c=this.current();return c?c.revealIndex-c.cutoffIndex:0});
@@ -68,6 +68,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly accountCanOpen=computed(()=>hasDemoFunds(this.state(),this.cases()));
  readonly canOpenTrade=computed(()=>!!this.current()&&canOpenDemoTrade(this.state(),this.cases()));
  readonly casePositions=computed(()=>{const c=this.current();return c?activeCasePositions(this.attempt(),c):[]});
+ readonly plottedPositions=computed(()=>{const c=this.current();return c?plottedCasePositions(this.attempt(),c):[]});
  readonly canCloseTrade=computed(()=>{const r=this.result(),a=this.attempt();return r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0);});
  readonly canEditBoundary=computed(()=>{const r=this.result();return this.attempt().days<this.maxDays()&&r?.status==='filled'&&!r.closed&&!r.entryBarUncertain;});
  readonly activeBoundary=computed(()=>this.editingTrade()==='stop'||this.editingTrade()==='target');
@@ -75,13 +76,12 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly ticks=computed(()=>{const {lo,hi,step}=this.range();return Array.from({length:Math.min(12,Math.round((hi-lo)/step)+1)},(_,i)=>lo+i*step);});
  readonly dateTicks=computed(()=>{const n=this.rows().length;return [...new Set(this.svgWidth<350?[0,Math.floor((n-1)/2),n-1]:[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1])];});
  readonly volumeMax=computed(()=>Math.max(1,...this.rows().map(r=>r[5])));
- readonly tradeLines=computed(()=>{const a=this.attempt(),o=this.result();if(o?.status==='cancelled'||o?.status==='pending'&&a.days===this.maxDays()||o?.status==='filled'&&(o.closed||o.entryBarUncertain))return [];return [{kind:'entry',price:o?.status==='filled'?o.fill:a.entry},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
+ readonly tradeLines=computed(()=>{const a=this.attempt(),p=this.plottedPositions().find(v=>v.position.tradeEpoch===a.tradeEpoch);if(!p)return [];return [{kind:'entry',price:p.outcome.fill},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
  readonly boundaryLines=computed(()=>this.tradeLines().filter(l=>l.kind!=='entry'));
- readonly otherTradeLines=computed(()=>this.casePositions().filter(p=>p.position.tradeEpoch!==this.attempt().tradeEpoch).map(p=>({id:p.position.tradeEpoch,side:p.position.side,price:p.outcome.status==='filled'?p.outcome.fill:p.position.entry})));
+ readonly otherTradeLines=computed(()=>this.plottedPositions().filter(p=>p.position.tradeEpoch!==this.attempt().tradeEpoch).map(p=>({id:p.position.tradeEpoch,side:p.position.side,price:p.outcome.fill})));
  readonly executionMarkers=computed(()=>{
-  const c=this.current(),o=this.result(),p=this.plan();if(!c)return [];
-  const list=this.casePositions().flatMap((v,i)=>v.outcome.status==='filled'?[{id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,text:(this.casePositions().length>1?'#'+(i+1)+' ':'')+(v.position.side==='long'?'Buy':'Sell')}]:[]);
-  if(p&&o?.status==='filled'&&o.closed){const id=this.attempt().tradeEpoch??'closed';list.push({id,kind:p.side==='long'?'buy':'sell',date:o.date,price:o.fill,text:p.side==='long'?'Buy':'Sell'});if(!o.entryBarUncertain&&o.result.reason!=='ambiguous')list.push({id,kind:'exit',date:o.result.date,price:o.result.exit,text:'Close'});}
+  const c=this.current();if(!c)return [];
+  const positions=this.plottedPositions();const list=positions.map((v,i)=>({id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,text:(positions.length>1?'#'+(i+1)+' ':'')+(v.position.side==='long'?'Buy':'Sell')}));
   const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
   markers.sort((a,b)=>a.ly-b.ly);let bottom=-4;for(const m of markers){m.ly=Math.max(m.ly,bottom+17);bottom=m.ly;}if(bottom>this.plotBottom-14){let ceiling=this.plotBottom-14;for(const m of [...markers].reverse()){m.ly=Math.min(m.ly,ceiling);ceiling=m.ly-17;}}
   return markers;

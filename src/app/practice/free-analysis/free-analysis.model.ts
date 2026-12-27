@@ -220,13 +220,14 @@ function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}
  const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
  return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step,step};
 }
-export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt):{lo:number;hi:number;step:number}{
+export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase):{lo:number;hi:number;step:number}{
  const prices=rows.flatMap(r=>[r[2],r[3]]);
  if(!prices.length)return {lo:0,hi:100,step:20};
  const base=paddedRange(prices);
  const extra:number[]=[];
  for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
- for(const p of [a.entry,a.stop,a.target,...(a.otherPositions??[]).flatMap(p=>[p.entry,p.stop,p.target])])if(priceValid(p))extra.push(p);
+ const tradePrices=c?plottedCasePositions(a,c).flatMap(p=>[p.outcome.fill,p.position.stop,p.position.target]):[a.entry,a.stop,a.target,...(a.otherPositions??[]).flatMap(p=>[p.entry,p.stop,p.target])];
+ for(const p of tradePrices)if(priceValid(p))extra.push(p);
  // A mark selected inside the existing chart must not rescale the candles. Expand
  // only if a restored user annotation or previously selected price is outside its bounds.
  return extra.some(p=>p<base.lo||p>base.hi)?paddedRange([...prices,...extra]):base;
@@ -359,6 +360,8 @@ function outcomeFor(a:FreeAttempt,c:ReplayCase){const p=planFor(a,c);return p?ev
 function isActiveOutcome(o:FreeOutcome|null,a:FreeAttempt,c:ReplayCase){return o?.status==='filled'&&!o.closed||o?.status==='pending'&&a.days<c.revealIndex-c.cutoffIndex;}
 function positionMap(a:FreeAttempt,c:ReplayCase){const map=new Map<string,FreeTrade>();for(const p of a.otherPositions??[])map.set(p.tradeEpoch,p);const current=tradeSnapshot(a,c.id);if(current)map.set(current.tradeEpoch,current);return map;}
 export function activeCasePositions(a:FreeAttempt,c:ReplayCase){return [...positionMap(a,c).values()].flatMap(p=>{const attempt=positionAttempt(a,p),outcome=outcomeFor(attempt,c);return isActiveOutcome(outcome,attempt,c)?[{position:p,outcome:outcome!,caseId:c.id}]:[];}).sort((a,b)=>(a.position.tradeStartDay??0)-(b.position.tradeStartDay??0)||a.position.tradeEpoch.localeCompare(b.position.tradeEpoch));}
+/** Only determinate, currently open positions may affect the plot or price scale. */
+export function plottedCasePositions(a:FreeAttempt,c:ReplayCase){return activeCasePositions(a,c).flatMap(p=>p.outcome.status==='filled'&&!p.outcome.closed&&!p.outcome.entryBarUncertain?[{...p,outcome:p.outcome}]:[]);}
 function packPositions(a:FreeAttempt,c:ReplayCase,map:Map<string,FreeTrade>,selected:string|undefined):FreeAttempt{
  const cur=selected?map.get(selected):undefined;
  const others=[...map.values()].filter(p=>p.tradeEpoch!==selected&&isActiveOutcome(outcomeFor(positionAttempt(a,p),c),a,c));
