@@ -61,7 +61,7 @@ describe('Localized links', () => {
       expect(translatedFragment('practice-signal-lab',lang,lang==='en'?'ru':'en')).toBe('practice-signal-lab');
       expect(currentLibraryFragment({pathname:workshop,hash:'#practice-ai-trading'},null)).toBe('practice-ai-trading');
       expect(translatedFragment('practice-ai-trading',lang,lang==='en'?'ru':'en')).toBe('practice-ai-trading');
-      for(const id of ['practice-bot-backtest']){expect(currentLibraryFragment({pathname:workshop,hash:'#'+id},null)).toBe(id);expect(translatedFragment(id,lang,lang==='en'?'ru':'en')).toBe(id);}
+      for(const id of ['practice-bot-backtest','practice-averaging-backtest']){expect(currentLibraryFragment({pathname:workshop,hash:'#'+id},null)).toBe(id);expect(translatedFragment(id,lang,lang==='en'?'ru':'en')).toBe(id);}
       expect(currentLibraryFragment({ pathname: workshop, hash: '' }, 'practice-topic-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: map, hash: '' }, 'learning-route-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: workshop, hash: '#invalid/fragment' }, 'practice-topic-price')).toBeNull();

@@ -3,7 +3,7 @@ import {calculateIndicators,calculateCombinations,INDICATORS,COMBINATIONS,type L
 import {COMBINATION_COPY} from '../signal-lab/signal-lab.copy';
 import {AI_DECISIONS,AI_TRIALS} from '../ai-trading/ai-trading.data';
 import {portfolio,grid,aiTradeSignals,DEFAULTS,type Mode,type Settings,type Result} from './bot-backtest.model';
-import {COPY,AI_TAB_COPY} from './bot-backtest.copy';
+import {COPY,AI_TAB_COPY,AVERAGING_COPY} from './bot-backtest.copy';
 import {STYLE} from './bot-backtest.style';
 
 const N=data.length;
@@ -18,30 +18,37 @@ class BotBacktestElement extends HTMLElement{
  private settings:Settings={...DEFAULTS,mode:'reverse'};
  private rule:LabKind='sma';
  private source:'indicators'|'ai'='indicators';
+ private averageMode:'grid'|'martin'='grid';
+ private initialized=false;
  private selectedAI:number|null=null;
  private range=365; private start=0; private page=0; private selected:number|null=null;
  private output!:Result; private observer?:ResizeObserver;private frame=0;
  private get locale():Lang{const l=this.getAttribute('lang')??document.documentElement.lang;return l.startsWith('uk')?'uk':l.startsWith('en')?'en':'ru';}
  private get copy(){return COPY[this.locale];}
- private get mode():Mode{return 'bot';}
+ private get isAveraging(){return this.getAttribute('mode')==='averaging';}
+ private get mode():Mode{return this.isAveraging?this.averageMode:'bot';}
  private get index(){return this.mode==='bot'?0:this.mode==='grid'?1:2;}
  private el<T extends HTMLElement=HTMLElement>(id:string){return this.root.getElementById(id) as T;}
  private fmt(v:number,d=2){return v.toLocaleString(this.locale,{minimumFractionDigits:d,maximumFractionDigits:d});}
  private usd(v:number){return this.fmt(v)+' $';}
  private date(i:number){return data[i][0].split('-').reverse().join('.');}
  static get observedAttributes(){return ['lang','mode'];}
- connectedCallback(){this.mount();}
+ connectedCallback(){if(!this.initialized){if(this.isAveraging)this.settings.mode='long';this.initialized=true;}this.mount();}
  disconnectedCallback(){this.observer?.disconnect();cancelAnimationFrame(this.frame);}
  attributeChangedCallback(){if(this.isConnected)this.mount();}
  private mount(){
   this.observer?.disconnect();cancelAnimationFrame(this.frame);
-  const c=this.copy,t=c.table,g=c.chart,ai=AI_TAB_COPY[this.locale];
-  this.root.innerHTML=`<style>${STYLE}</style><section class="panel" aria-label="${esc(c.titles[0])}"><div class="strategy-tabs" role="group" aria-label="${esc(c.titles[0])}"><button class="btn" data-source="indicators">${ai.indicators}</button><button class="btn" data-source="ai">${ai.ai}</button></div><div class="rule"><p id="source-intro"></p><p id="rule-copy"></p></div><div id="controls" class="controls"></div><div id="stats" class="stats" aria-live="polite"></div><div class="chart"><div class="chart-head"><b>BTC/USD · 1${this.locale==='en'?'D':'Д'}</b><span id="dates"></span><div class="cluster"><button class="btn" id="left" aria-label="${t[10]}">‹</button><button class="btn" data-range="45">${g[1]}</button><button class="btn" data-range="90">${g[2]}</button><button class="btn" data-range="365">${g[3]}</button><button class="btn" id="right" aria-label="${t[11]}">›</button></div></div><svg id="price" role="img" aria-label="BTC/USD"></svg><div class="chart-head"><b>${g[4]}</b><span>${g[5]}</span></div><svg id="equity" role="img" aria-label="${g[4]}"></svg></div><div class="legend">${[g[6],...(this.mode==='grid'?[]:[g[7]]),g[8],g[9]].map((l,i)=>`<span style="--c:${({'buy':'#378569','short':'#b34f42','exit':'#006e9d','blocked':'#af8030'})[i===0?'buy':l===g[7]?'short':l===g[8]?'exit':'blocked']}">${l}</span>`).join('')}</div><p class="note" id="ai-marks" hidden>${ai.marks}</p><div class="risk ai-explanation" id="ai-explanation" hidden></div><div class="risk" id="risk"></div><details id="ai-decisions" hidden><summary>${ai.decisions}</summary><div class="ai-points" id="ai-points"></div><p id="ai-point-detail"></p></details><div class="section"><h2>${t[0]}</h2><span id="count"></span></div><div class="table"><table><thead><tr>${t.slice(1,9).map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><button class="btn" id="prevpage">${t[10]}</button><span id="page"></span><button class="btn" id="nextpage">${t[11]}</button></div><div class="risk" id="detail"></div><details><summary>${c.methodTitle}</summary><p>${c.method[this.index]}</p></details><p class="note">${c.note} <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore ↗</a> · ${c.foot}</p></section>`;
+  const c=this.copy,t=c.table,g=c.chart,ai=AI_TAB_COPY[this.locale],av=AVERAGING_COPY[this.locale];
+  this.root.innerHTML=`<style>${STYLE}</style><section class="panel" aria-label="${esc(this.isAveraging?av.title:c.titles[0])}"><div class="strategy-tabs" role="group" aria-label="${esc(this.isAveraging?av.title:c.titles[0])}">${this.isAveraging?`<button class="btn" data-average="grid">${av.grid}</button><button class="btn" data-average="martin">${av.martin}</button>`:`<button class="btn" data-source="indicators">${ai.indicators}</button><button class="btn" data-source="ai">${ai.ai}</button>`}</div><div class="rule"><p id="source-intro"></p><p id="rule-copy"></p></div><div id="controls" class="controls"></div><div id="stats" class="stats" aria-live="polite"></div><div class="chart"><div class="chart-head"><b>BTC/USD · 1${this.locale==='en'?'D':'Д'}</b><span id="dates"></span><div class="cluster"><button class="btn" id="left" aria-label="${t[10]}">‹</button><button class="btn" data-range="45">${g[1]}</button><button class="btn" data-range="90">${g[2]}</button><button class="btn" data-range="365">${g[3]}</button><button class="btn" id="right" aria-label="${t[11]}">›</button></div></div><svg id="price" role="img" aria-label="BTC/USD"></svg><div class="chart-head"><b>${g[4]}</b><span>${g[5]}</span></div><svg id="equity" role="img" aria-label="${g[4]}"></svg></div><div class="legend">${[g[6],...(this.mode==='grid'?[]:[g[7]]),g[8],g[9]].map((l,i)=>`<span style="--c:${({'buy':'#378569','short':'#b34f42','exit':'#006e9d','blocked':'#af8030'})[i===0?'buy':l===g[7]?'short':l===g[8]?'exit':'blocked']}">${l}</span>`).join('')}</div><p class="note" id="ai-marks" hidden>${ai.marks}</p><div class="risk ai-explanation" id="ai-explanation" hidden></div><div class="risk" id="risk"></div><details id="ai-decisions" hidden><summary>${ai.decisions}</summary><div class="ai-points" id="ai-points"></div><p id="ai-point-detail"></p></details><div class="section"><h2>${t[0]}</h2><span id="count"></span></div><div class="table"><table><thead><tr>${t.slice(1,9).map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><button class="btn" id="prevpage">${t[10]}</button><span id="page"></span><button class="btn" id="nextpage">${t[11]}</button></div><div class="risk" id="detail"></div><details><summary>${c.methodTitle}</summary><p>${c.method[this.index]}</p></details><p class="note">${c.note} <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore ↗</a> · ${c.foot}</p></section>`;
+  this.root.querySelectorAll<HTMLButtonElement>('[data-average]').forEach(b=>b.onclick=()=>{
+   const mode=b.dataset['average']==='martin'?'martin':'grid';if(mode===this.averageMode)return;
+   this.averageMode=mode;this.selected=null;this.selectedAI=null;this.page=0;this.mount();
+  });
   this.root.querySelectorAll<HTMLButtonElement>('[data-source]').forEach(b=>b.onclick=()=>{
    const source=b.dataset['source']==='ai'?'ai':'indicators';if(source===this.source)return;
    this.source=source;this.selected=null;this.selectedAI=null;this.page=0;this.controls();this.render();
   });
-  this.el('ai-points').innerHTML=AI_DECISIONS.map(([i,decision],k)=>`<button class="btn ai-point ${decision.toLowerCase()}" data-ai-point="${k}">${this.date(i)} · ${decision}</button>`).join('');
+  this.el('ai-points').innerHTML=(this.isAveraging?[]:AI_DECISIONS).map(([i,decision],k)=>`<button class="btn ai-point ${decision.toLowerCase()}" data-ai-point="${k}">${this.date(i)} · ${decision}</button>`).join('');
   this.root.querySelectorAll<HTMLButtonElement>('[data-ai-point]').forEach(b=>b.onclick=()=>this.selectAI(Number(b.dataset['aiPoint']),true));
   this.controls();this.el<HTMLButtonElement>('left').onclick=()=>{this.start=Math.max(0,this.start-Math.floor(this.range/2));this.draw();};
   this.el<HTMLButtonElement>('right').onclick=()=>{this.start=Math.min(N-this.range,this.start+Math.floor(this.range/2));this.draw();};
@@ -73,16 +80,17 @@ class BotBacktestElement extends HTMLElement{
   if(this.mode!=='grid'){if(this.source==='indicators')html+=pick(l[2],'rule',[...INDICATORS,...COMBINATIONS].map(k=>[k,COMBINATION_COPY[this.locale].rules[k][0]] as const));html+=pick(l[3],'mode',[['long',h[1]],['reverse',h[2]]]);}
   if(this.mode==='bot')html+=pick(l[4],'allocation',percentages([10,25,50,90]),h[3]);
   if(this.mode==='grid')html+=pick(l[5],'spacing',percentages([2,3,5,10]),h[4])+pick(l[6],'stake',amounts([100,250,500,1000]))+pick(l[7],'maxBuys',ints([3,5,8,12]),h[5])+pick(l[8],'take',percentages([1,2,3,5]),h[6]);
-  if(this.mode==='martin')html+=pick(l[9],'stake',amounts([100,250,500,1000]))+pick(l[10],'multiplier',[1.5,2,3].map(v=>[v,'×'+this.fmt(v,v===1.5?1:0)] as const),h[7])+pick(l[11],'maxSteps',ints([2,3,4,5]));
+  if(this.mode==='martin')html+=pick(l[9],'stake',amounts([100,250,500,1000]))+pick(l[10],'multiplier',[1.5,2,3].map(v=>[v,'×'+this.fmt(v,v===1.5?1:0)] as const),h[7])+pick(l[11],'maxSteps',ints([2,3,4,5]),AVERAGING_COPY[this.locale].limitHint);
   this.el('controls').innerHTML=html;this.el('controls').classList.toggle('ai-controls',this.source==='ai');
   this.root.querySelectorAll<HTMLSelectElement>('select').forEach(e=>e.onchange=()=>{const key=e.dataset['key'] as Key;if(key==='rule')this.rule=e.value as LabKind;else if(key==='mode')this.settings.mode=e.value==='reverse'?'reverse':'long';else this.settings[key]=Number(e.value);this.page=0;this.selected=null;this.selectedAI=null;this.render();});
  }
  private render(){
   const c=this.copy,t=c.table,s=c.stats,r=c.risk,settings=this.settings;
-  const ai=AI_TAB_COPY[this.locale],isAI=this.source==='ai';
+  const ai=AI_TAB_COPY[this.locale],av=AVERAGING_COPY[this.locale],isAI=!this.isAveraging&&this.source==='ai';
   const a=this.output=this.mode==='grid'?grid(data,settings):portfolio(data,isAI?AI_SIGNALS:getDefinitions()[this.rule].signals,settings,this.mode==='martin');
+  this.root.querySelectorAll<HTMLButtonElement>('[data-average]').forEach(b=>{const chosen=b.dataset['average']===this.averageMode;b.classList.toggle('on',chosen);b.setAttribute('aria-pressed',String(chosen));});
   this.root.querySelectorAll<HTMLButtonElement>('[data-source]').forEach(b=>{const chosen=b.dataset['source']===this.source;b.classList.toggle('on',chosen);b.setAttribute('aria-pressed',String(chosen));});
-  this.el('source-intro').textContent=isAI?ai.method:c.intro[this.index];
+  this.el('source-intro').textContent=this.isAveraging?(this.mode==='grid'?av.gridIntro:av.martinIntro):isAI?ai.method:c.intro[this.index];
   const rule=COMBINATION_COPY[this.locale].rules[this.rule];this.el('rule-copy').textContent=isAI?ai.distinction:'Buy: '+rule[2]+' Sell: '+rule[3];
   this.el('rule-copy').hidden=this.mode==='grid';
   this.el('ai-marks').hidden=!isAI;this.el('ai-decisions').hidden=!isAI;

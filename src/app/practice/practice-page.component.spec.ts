@@ -72,7 +72,7 @@ describe('Workshop progress and navigation', () => {
       page.switchMode('self');
       page.step(1);
       const index = page.currentIndex();
-      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay', '#replay-route-risk', '#practice-replay-workshop', '#practice-free-analysis', '#practice-deal-builder','#practice-signal-lab','#practice-ai-trading','#practice-bot-backtest']) {
+      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay', '#replay-route-risk', '#practice-replay-workshop', '#practice-free-analysis', '#practice-deal-builder','#practice-signal-lab','#practice-ai-trading','#practice-bot-backtest','#practice-averaging-backtest']) {
         history.replaceState(history.state, '', location.pathname+location.search+fragment);
         page['syncHash']();
         expect(page.selectedRoute()).toBe('markets');
