@@ -148,3 +148,8 @@ test('empty numeric fields show an example without inventing a zero trade price'
  const html=readFileSync(new URL('../src/app/deal-builder/deal-builder.component.html',import.meta.url),'utf8');
  for(const key of ['level','stop','target','capital','risk'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*placeholder="0\.00"'));
 });
+
+test('user example closes at 110.5 without reaching the 113 target',()=>{
+ const sc=SCENES[0],p=plan({reason:0,level:105,stop:101,target:113,reveal:6});
+ assert.deepEqual(evaluate(sc,p),{kind:'end',candle:6,price:110.5,pnl:137.5,r:1.375});
+});

@@ -137,7 +137,9 @@ export class DealBuilderComponent implements OnDestroy{
  readonly bottom=27;
  get plotW(){return this.W-this.left-this.right;}
  get plotH(){return this.H-this.top-this.bottom;}
- get spacing(){return this.plotW/(this.scene().past.length+this.scene().future.length);}
+ // Reserve five empty candle slots to the right, including after the final reveal.
+ readonly rightPaddingSlots=5;
+ get spacing(){return this.plotW/(this.scene().past.length+this.scene().future.length+this.rightPaddingSlots);}
  get candleW(){return Math.max(4,Math.min(12,this.spacing*.58));}
  x(i:number){return this.left+this.spacing*(i+.5);}
  y(price:number){const s=this.scale();return this.top+(s.hi-price)/(s.hi-s.lo)*this.plotH;}
@@ -167,7 +169,7 @@ export class DealBuilderComponent implements OnDestroy{
  });
  readonly dayTicks=[0,6,12,18,24];
  get shadeStart(){return this.left+this.rows().length*this.spacing;}
- get shadeWidth(){return Math.max(0,this.left+this.plotW-this.shadeStart);}
+ get shadeWidth(){return Math.max(0,(this.scene().past.length+this.scene().future.length-this.rows().length)*this.spacing);}
  get chartActive(){return this.p().step===2||(this.p().step===4&&this.tool()!==null);}
  get markLabels(){
   // Keep adjacent price labels legible, even if levels nearly overlap.

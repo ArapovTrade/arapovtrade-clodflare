@@ -29,7 +29,7 @@
    }
    @if (shadeWidth>0) {
     <rect class="future-shade" [attr.x]="shadeStart" [attr.y]="top" [attr.width]="shadeWidth" [attr.height]="plotH"/>
-    @if (p().reveal===0) { <text class="future-label" [attr.x]="shadeStart+shadeWidth/2" [attr.y]="top+20" text-anchor="middle">{{ t.future }}</text> }
+    @if (p().reveal===0) { <text class="future-label" [attr.x]="(shadeStart+left+plotW)/2" [attr.y]="top+20" text-anchor="middle">{{ t.future }}</text> }
    }
    @for (c of rows(); track $index) {
     <g [class.up]="c[3]>=c[0]" [class.down]="c[3]<c[0]">
@@ -111,6 +111,7 @@
     @if(result.pnl===null){<strong>{{ t.exits[result.kind] }}</strong><p>{{ resultMessage }}</p>}
     @else{
      <div class="result-summary"><strong>{{ signed(result.pnl) }} USD · {{ signed(result.r!) }}R</strong><b>{{ t.exits[result.kind] }}</b></div>
+     @if(result.kind==='end'&&result.price!==null){<p data-result-detail="end">{{ t.finalPriceClose }} {{ formatPrice(result.price) }} USD.</p>}
      <p>{{ t.resultNote }}</p>
     }
    </div>
