@@ -442,3 +442,53 @@ test('previous and next case navigation is chronological and independent of part
  assert.equal(JSON.stringify(state),before);
  state.id=cases.at(-1).id;assert.equal(m.adjacentCase(state,cases,'next').id,cases[0].id);
 });
+
+test('demo account four positions same chart, exact realized/unrealized fees and reload',()=>{
+ const c=cases[0],cs=cases;let state={id:c.id,attempts:{}};
+ const attempt=()=>state.attempts[c.id]??m.emptyAttempt();
+ const update=(next,reset=false)=>{state=m.applyDemoAttempt(state,cs,c.id,attempt(),next,reset);};
+ const open=(side,id)=>update(m.openDemoTrade(attempt(),c,side,id));
+ const close=(id)=>{update(m.selectDemoPosition(attempt(),c,id));update({...attempt(),closedAtDay:attempt().days});};
+ const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} != ${b}`);
+ for(let i=0;i<4;i++)open(i%2?'short':'long','trade-'+i);
+ let a=m.demoAccount(state,cs);assert.equal(a.positions.length,4);approx(a.openNet,-8);approx(a.balance,10000);approx(a.equity,9992);approx(a.free,5992);
+ assert.equal(m.canOpenDemoTrade(state,cs),false);open('long','blocked');assert.equal(m.demoAccount(state,cs).positions.length,4);
+ update(m.advanceAttempt(attempt(),c,7));a=m.demoAccount(state,cs);
+ const result=id=>{const p=a.positions.find(v=>v.position.tradeEpoch===id);return p.outcome.result.net};
+ const net0=result('trade-0');close('trade-0');let b=m.demoAccount(state,cs);assert.equal(b.positions.length,3);approx(b.balance,10000+net0);approx(b.equity,a.equity);approx(b.free,a.free+1000);
+ // Replay old close and old opening ID after it was pruned: neither may duplicate.
+ const oldClosed=attempt();update(m.selectDemoPosition(attempt(),c,'trade-1'));update(m.openDemoTrade(attempt(),c,'short','new'));assert.equal(m.demoAccount(state,cs).positions.length,4);
+ const beforeBalance=m.demoAccount(state,cs).balance;state=m.applyDemoAttempt(state,cs,c.id,oldClosed,oldClosed);approx(m.demoAccount(state,cs).balance,beforeBalance);
+ state=m.restoreFreeState(JSON.stringify(state),cs);assert.equal(m.demoAccount(state,cs).positions.length,4);approx(m.demoAccount(state,cs).balance,beforeBalance);
+ assert.equal(new Set(m.demoAccount(state,cs).positions.map(x=>x.position.tradeEpoch)).size,4);
+});
+test('demo account close all actual positions on reset, never erase realized loss or double settle',()=>{
+ const c=cases[0],cs=cases;let s={id:c.id,attempts:{}};
+ let a=m.emptyAttempt();for(let i=0;i<3;i++){let n=m.openDemoTrade(a,c,i%2?'short':'long','r'+i);s=m.applyDemoAttempt(s,cs,c.id,a,n);a=s.attempts[c.id];}
+ s=m.applyDemoAttempt(s,cs,c.id,a,m.advanceAttempt(a,c,3));a=s.attempts[c.id];const previous=m.demoAccount(s,cs),reset={...m.emptyAttempt(),resetEpoch:'reset1'};
+ s=m.applyDemoAttempt(s,cs,c.id,a,reset,true);const after=m.demoAccount(s,cs);assert.equal(after.positions.length,0);assert.ok(Math.abs(after.balance-previous.equity)<1e-8);assert.equal(after.balance,after.free);
+ assert.deepEqual(m.applyDemoAttempt(s,cs,c.id,a,reset,true),s);
+ // Previously accepted closed generation remains retired, even if old operation resurfaces.
+ const fresh=s.attempts[c.id],repeat=m.openDemoTrade(fresh,c,'long','r0');s=m.applyDemoAttempt(s,cs,c.id,fresh,repeat);assert.equal(m.demoAccount(s,cs).positions.length,0);
+});
+test('demo account concurrent opens and targeted mutations across same/different cases',()=>{
+ const c=cases[0],d=cases[1],cs=cases;let s={id:c.id,attempts:{}};const empty=m.emptyAttempt();
+ const left=m.openDemoTrade(empty,c,'long','A'),right=m.openDemoTrade(empty,c,'short','B');
+ s=m.applyDemoAttempt(s,cs,c.id,empty,left);s=m.applyDemoAttempt(s,cs,c.id,empty,right);assert.equal(m.demoAccount(s,cs).positions.length,2);
+ const base=s.attempts[c.id],one=m.selectDemoPosition(base,c,'A');s=m.applyDemoAttempt(s,cs,c.id,base,one);
+ const stop=m.withPrice(one,one.entry*.95,'stop',one.entry);const two=m.selectDemoPosition(one,c,'B');s=m.applyDemoAttempt(s,cs,c.id,one,two);
+ s=m.applyDemoAttempt(s,cs,c.id,one,stop);assert.equal(s.attempts[c.id].tradeEpoch,'B');assert.equal(s.attempts[c.id].otherPositions.find(x=>x.tradeEpoch==='A').stop,stop.stop);
+ s=m.applyDemoAttempt(s,cs,d.id,empty,m.openDemoTrade(empty,d,'long','C'));s=m.applyDemoAttempt(s,cs,d.id,empty,m.openDemoTrade(empty,d,'short','D'));assert.equal(m.demoAccount(s,cs).positions.length,4);
+ const blocked=m.openDemoTrade(s.attempts[d.id],d,'short','E');s=m.applyDemoAttempt(s,cs,d.id,s.attempts[d.id],blocked);assert.equal(m.demoAccount(s,cs).positions.length,4);
+ const before=m.demoAccount(s,cs),selected=s.attempts[c.id];s=m.applyDemoAttempt(s,cs,c.id,selected,{...selected,closedAtDay:0});const after=m.demoAccount(s,cs);assert.equal(after.positions.length,3);assert.equal(after.balance,before.balance-2);
+ const onlyLow={id:c.id,attempts:{},realizedNet:-9500};assert.equal(m.canOpenDemoTrade(onlyLow,cs),false);assert.equal(m.demoAccount(m.applyDemoAttempt(onlyLow,cs,c.id,empty,left),cs).positions.length,0);
+});
+test('demo account legacy migration excludes old closed results, includes open, settles actual auto stop and target',()=>{
+ const c=cases[0],d=cases[1],cs=cases;const old={...m.emptyAttempt(),days:3,side:'long',entry:c.candles[c.cutoffIndex][4]},closed={...m.emptyAttempt(),days:3,side:'short',entry:d.candles[d.cutoffIndex][4],closedAtDay:3};
+ let s=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:old,[d.id]:closed}}),cs),a=m.demoAccount(s,cs);assert.equal(a.balance,10000);assert.equal(a.positions.length,1);assert.ok(a.positions[0].position.tradeEpoch.startsWith('legacy-'));
+ const prev=s.attempts[c.id];s=m.applyDemoAttempt(s,cs,c.id,prev,{...prev,closedAtDay:3});assert.ok(Math.abs(m.demoAccount(s,cs).balance-a.equity)<1e-8);
+ // Deterministically create closeable stops on the next real candle, using the actual range.
+ const f=c.candles[c.cutoffIndex+1],e=c.candles[c.cutoffIndex][4];s={id:c.id,attempts:{}};let p=m.emptyAttempt();
+ for(const [side,id] of [['long','SL'],['short','TP']]){let n=m.openDemoTrade(p,c,side,id);s=m.applyDemoAttempt(s,cs,c.id,p,n);p=s.attempts[c.id];const price=(e+f[3])/2;if(price<e){n=m.withPrice(p,price,side==='long'?'stop':'target',e);s=m.applyDemoAttempt(s,cs,c.id,p,n);p=s.attempts[c.id];}}
+ const next=m.advanceAttempt(p,c,1),expected=m.activeCasePositions(p,c).map(v=>m.evaluateFree(m.planFor(m.positionAttempt(p,v.position),c),c,1)).filter(o=>o.closed).reduce((sum,o)=>sum+o.result.net,0);s=m.applyDemoAttempt(s,cs,c.id,p,next);assert.ok(Math.abs(m.demoAccount(s,cs).balance-10000-expected)<1e-8);const again=m.applyDemoAttempt(s,cs,c.id,p,next);assert.equal(m.demoAccount(again,cs).balance,m.demoAccount(s,cs).balance);
+});

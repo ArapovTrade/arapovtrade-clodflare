@@ -11,8 +11,9 @@ export interface Point {index:number;price:number;}
 export type Mark=({kind:'level';price:number}|{kind:'trend'|'ray'|'zone';a:Point;b:Point}|{kind:'brush';points:Point[]})&{createdDays?:number;geometry?:true};
 export interface BoundarySnapshot {day:number;stop:number|null;target:number|null;}
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
-export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow;boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;}
-export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;}
+export interface FreeTrade {tradeEpoch:string;side:TradeSide;entry:number;stop:number|null;target:number|null;closedAtDay:number|null;tradeStartDay:number|null;boundaryChanges?:BoundarySnapshot[];}
+export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow;boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;otherPositions?:FreeTrade[];}
+export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
 /** Free analysis can continue through the already available market archive,
  * while author-scenario cases and their original metadata remain untouched. */
@@ -192,12 +193,24 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
    if(!planFor(a,c))a=noTrade(a);
    const p=planFor(a,c);if(p&&Number.isInteger(r.closedAtDay)&&r.closedAtDay>=(p.tradeStartDay??0)&&r.closedAtDay<=a.days){const result=evaluateFree(p,c,r.closedAtDay,r.closedAtDay);if(result?.status==='filled'&&result.manual)a.closedAtDay=r.closedAtDay;}
   }
+  if(a.side&&a.entry!==null&&!a.tradeEpoch)a.tradeEpoch=legacyTradeId(a,c.id);
+  if(Array.isArray(r.otherPositions)){
+   const positions:FreeTrade[]=[];
+   for(const item of r.otherPositions.slice(0,MAX_DEMO_POSITIONS-1)){
+    if(!item||typeof item.tradeEpoch!=='string'||item.tradeEpoch===a.tradeEpoch||positions.some(p=>p.tradeEpoch===item.tradeEpoch))continue;
+    const decoded=restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:{...item,days:a.days,otherPositions:undefined}}}),[c]).attempts[c.id];
+    const saved=decoded&&tradeSnapshot(decoded,c.id);if(saved&&isActiveOutcome(outcomeFor(decoded,c),decoded,c))positions.push(saved);
+   }
+   if(positions.length)a.otherPositions=positions;
+  }
   a.decisionChecked=hasDecision(a,c);a.completed=a.completed||(a.days===c.revealIndex-c.cutoffIndex&&a.decisionChecked);
   attempts[c.id]=a;
  }
  const appliedOps=Array.isArray(data.appliedOps)?data.appliedOps.filter((id:unknown):id is string=>typeof id==='string'&&id.length<=120).slice(-128):[];
+ const realizedNet=typeof data.realizedNet==='number'&&Number.isFinite(data.realizedNet)?data.realizedNet:0;
+ const retiredTradeIds=Array.isArray(data.retiredTradeIds)?[...new Set<string>(data.retiredTradeIds.filter((v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=120))]:[];
  const revision=Number.isInteger(data.revision)&&data.revision>=0?data.revision:0;
- return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
+ return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
  }catch{return fallback;}
 }
 function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
@@ -212,7 +225,7 @@ export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:
  const base=paddedRange(prices);
  const extra:number[]=[];
  for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
- for(const p of [a.entry,a.stop,a.target])if(priceValid(p))extra.push(p);
+ for(const p of [a.entry,a.stop,a.target,...(a.otherPositions??[]).flatMap(p=>[p.entry,p.stop,p.target])])if(priceValid(p))extra.push(p);
  // A mark selected inside the existing chart must not rescale the candles. Expand
  // only if a restored user annotation or previously selected price is outside its bounds.
  return extra.some(p=>p<base.lo||p>base.hi)?paddedRange([...prices,...extra]):base;
@@ -330,4 +343,73 @@ export function randomCaseId(state:FreeState,cases:readonly ReplayCase[],rng:()=
  const pool=randomCasePool(state,cases).cases;if(!pool.length)return null;
  const r=rng(),index=Number.isFinite(r)?Math.min(pool.length-1,Math.max(0,Math.floor(r*pool.length))):0;
  return pool[index].id;
+}
+
+/** Pure demo-account projection. Positions use case-local trading clocks, while
+ * the canonical account accepts each independent generation's close exactly once. */
+export const MAX_DEMO_POSITIONS=4;
+function legacyTradeId(a:FreeAttempt,caseId:string){return `legacy-${caseId}-${a.resetEpoch??'initial'}-${a.tradeStartDay??0}-${a.side}-${a.entry}`.slice(0,120);}
+export function tradeSnapshot(a:FreeAttempt,caseId:string):FreeTrade|null{
+ if(!a.side||!priceValid(a.entry))return null;
+ return {tradeEpoch:a.tradeEpoch??legacyTradeId(a,caseId),side:a.side,entry:a.entry,stop:a.stop,target:a.target,tradeStartDay:a.tradeStartDay,closedAtDay:a.closedAtDay,boundaryChanges:a.boundaryChanges??[]};
+}
+export function positionAttempt(a:FreeAttempt,p:FreeTrade):FreeAttempt{return {...a,...p,otherPositions:undefined};}
+function outcomeFor(a:FreeAttempt,c:ReplayCase){const p=planFor(a,c);return p?evaluateFree(p,c,a.days,a.closedAtDay):null;}
+function isActiveOutcome(o:FreeOutcome|null,a:FreeAttempt,c:ReplayCase){return o?.status==='filled'&&!o.closed||o?.status==='pending'&&a.days<c.revealIndex-c.cutoffIndex;}
+function positionMap(a:FreeAttempt,c:ReplayCase){const map=new Map<string,FreeTrade>();for(const p of a.otherPositions??[])map.set(p.tradeEpoch,p);const current=tradeSnapshot(a,c.id);if(current)map.set(current.tradeEpoch,current);return map;}
+export function activeCasePositions(a:FreeAttempt,c:ReplayCase){return [...positionMap(a,c).values()].flatMap(p=>{const attempt=positionAttempt(a,p),outcome=outcomeFor(attempt,c);return isActiveOutcome(outcome,attempt,c)?[{position:p,outcome:outcome!,caseId:c.id}]:[];}).sort((a,b)=>(a.position.tradeStartDay??0)-(b.position.tradeStartDay??0)||a.position.tradeEpoch.localeCompare(b.position.tradeEpoch));}
+function packPositions(a:FreeAttempt,c:ReplayCase,map:Map<string,FreeTrade>,selected:string|undefined):FreeAttempt{
+ const cur=selected?map.get(selected):undefined;
+ const others=[...map.values()].filter(p=>p.tradeEpoch!==selected&&isActiveOutcome(outcomeFor(positionAttempt(a,p),c),a,c));
+ const packed=cur?positionAttempt(a,cur):{...noTrade(a),tradeEpoch:undefined};
+ return {...packed,otherPositions:others.length?others:undefined};
+}
+export function selectDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{const map=positionMap(a,c);return map.has(id)?packPositions(a,c,map,id):null;}
+export function openDemoTrade(a:FreeAttempt,c:ReplayCase,side:TradeSide,epoch:string):FreeAttempt|null{
+ if(!epoch||epoch.length>120)return null;const price=c.candles[c.cutoffIndex+a.days]?.[4];if(!priceValid(price))return null;
+ const map=positionMap(a,c);if(map.has(epoch))return null;
+ map.set(epoch,{tradeEpoch:epoch,side,entry:price,stop:null,target:null,tradeStartDay:a.days,closedAtDay:null,boundaryChanges:[]});
+ return packPositions({...a,decisionChecked:hasDecision(a,c)},c,map,epoch);
+}
+export function demoAccount(state:FreeState,cases:readonly ReplayCase[]){
+ const balance=FREE_EQUITY+(state.realizedNet??0);let openNet=0,committed=0;
+ const positions=cases.flatMap((c,i)=>{const a=state.attempts[c.id];return a?activeCasePositions(a,c).map((p,index)=>({...p,caseNumber:i+1,positionNumber:index+1,selected:state.id===c.id&&tradeSnapshot(a,c.id)?.tradeEpoch===p.position.tradeEpoch})):[];});
+ for(const {outcome:o} of positions){committed+=FREE_NOTIONAL;if(o.status==='filled'&&!o.entryBarUncertain)openNet+=o.result.net;}
+ const equity=balance+openNet,free=equity-committed;
+ return {balance,equity,free,openNet,committed,positions};
+}
+export function hasDemoFunds(state:FreeState,cases:readonly ReplayCase[]){return demoAccount(state,cases).free+1e-8>=FREE_NOTIONAL*(1+2*FREE_FEE/100);}
+export function canOpenDemoTrade(state:FreeState,cases:readonly ReplayCase[]){const a=demoAccount(state,cases);return a.positions.length<MAX_DEMO_POSITIONS&&a.free+1e-8>=FREE_NOTIONAL*(1+2*FREE_FEE/100);}
+const sameValue=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],caseId:string,base:FreeAttempt,next:FreeAttempt,reset=false):FreeState{
+ const c=cases.find(c=>c.id===caseId);if(!c)return state;
+ const latest=state.attempts[caseId]??emptyAttempt(),before=positionMap(latest,c),baseMap=positionMap(base,c);
+ if((base.resetEpoch??'')!==(latest.resetEpoch??''))return state;
+ let realizedNet=state.realizedNet??0;const retired=new Set(state.retiredTradeIds??[]);
+ if(reset){
+  if(base.days!==latest.days||!sameValue([...baseMap].sort(),[...before].sort()))return state;
+  for(const p of before.values()){const o=outcomeFor(positionAttempt(latest,p),c);if(o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch))realizedNet+=o.result.net;retired.add(p.tradeEpoch);}
+  return {...state,realizedNet,retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:next}};
+ }
+ const latestTrade=tradeSnapshot(latest,c.id),baseTrade=tradeSnapshot(base,c.id),newTrade=tradeSnapshot(next,c.id);
+ const preserve=(a:FreeAttempt)=>({...a,...(latestTrade??{side:null,entry:null,stop:null,target:null,tradeStartDay:null,closedAtDay:null,boundaryChanges:[],tradeEpoch:undefined}),otherPositions:latest.otherPositions});
+ const chart=mergeAttemptChanges(preserve(base),preserve(next),latest,c);
+ const map=new Map(before);let selected=latestTrade?.tradeEpoch;
+ if(newTrade&&newTrade.tradeEpoch!==baseTrade?.tradeEpoch){
+  if(baseMap.has(newTrade.tradeEpoch)){
+   if(map.has(newTrade.tradeEpoch))selected=newTrade.tradeEpoch;
+  }else if(!map.has(newTrade.tradeEpoch)&&!retired.has(newTrade.tradeEpoch)&&latest.days===base.days&&chart.days===base.days&&canOpenDemoTrade(state,cases)&&newTrade.tradeStartDay===latest.days&&newTrade.entry===c.candles[c.cutoffIndex+latest.days][4]){
+   map.set(newTrade.tradeEpoch,newTrade);selected=newTrade.tradeEpoch;
+  }
+ }else if(newTrade&&baseTrade&&!sameValue(newTrade,baseTrade)){
+  const existing=map.get(baseTrade.tradeEpoch);
+  if(existing&&sameValue(existing,baseTrade)&&latest.days===base.days&&isActiveOutcome(outcomeFor(positionAttempt(latest,existing),c),latest,c))map.set(newTrade.tradeEpoch,newTrade);
+ }
+ for(const [id,p] of before){const updated=map.get(id);if(!updated)continue;
+  const old=outcomeFor(positionAttempt(latest,p),c),now=outcomeFor(positionAttempt(chart,updated),c);
+  if(isActiveOutcome(old,latest,c)&&now?.status==='filled'&&now.closed&&!now.entryBarUncertain&&!retired.has(id))realizedNet+=now.result.net;
+  if(!isActiveOutcome(now,chart,c))retired.add(id);
+ }
+ const attempt=packPositions(chart,c,map,selected);
+ return {...state,realizedNet,retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
 }

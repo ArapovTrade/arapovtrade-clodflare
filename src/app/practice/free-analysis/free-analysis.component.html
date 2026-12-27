@@ -16,13 +16,8 @@
 </div>
 <div class="trade-controls">
 <div class="tools trade-row">
-@if(canOpenTrade()){
-<button type="button" class="long" [attr.aria-label]="t.long+' Buy'" (click)="side('long')">Buy</button>
-<button type="button" class="short" [attr.aria-label]="t.short+' Sell'" (click)="side('short')">Sell</button>
-}@else if(canEditBoundary()){
-<button type="button" [class.active]="editingTrade()==='stop'" [attr.aria-pressed]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button>
-<button type="button" [class.active]="editingTrade()==='target'" [attr.aria-pressed]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button>
-}@else{<span class="trade-row-status">{{attempt().days===maxDays()?t.noFutureBoundary:t.tradeDone}}</span>}
+<button type="button" class="long" [disabled]="!canOpenTrade()" [attr.aria-label]="t.long+' Buy'" (click)="side('long')">Buy</button>
+<button type="button" class="short" [disabled]="!canOpenTrade()" [attr.aria-label]="t.short+' Sell'" (click)="side('short')">Sell</button>
 <button type="button" class="close-position" [disabled]="!canCloseTrade()" [attr.aria-label]="t.closePosition" [title]="t.closePosition" (click)="closePosition()">{{t.closeTrade}}</button>
 </div>
 </div>
@@ -63,16 +58,17 @@
 @else if(m.kind==='ray'){<line clip-path="url(#free-analysis-brush-plot)" class="mark ray" [attr.x1]="xIndex(m.a.index<m.b.index?m.a.index:m.b.index)" [attr.x2]="rayEnd(m.a,m.b).x" [attr.y1]="y(m.a.index<m.b.index?m.a.price:m.b.price)" [attr.y2]="rayEnd(m.a,m.b).y"/>}
 @else{<line clip-path="url(#free-analysis-brush-plot)" class="mark trend" [attr.x1]="xIndex(m.a.index)" [attr.x2]="xIndex(m.b.index)" [attr.y1]="y(m.a.price)" [attr.y2]="y(m.b.price)"/>}
 }
+@for(line of otherTradeLines();track line.id){<line class="trade-line entry other-position" [class.buy]="line.side==='long'" [class.sell]="line.side==='short'" [attr.data-position-line]="line.id" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>}
 @for(line of tradeLines();track line.kind){
-<line class="trade-line" [class.entry]="line.kind==='entry'" [class.buy]="line.kind==='entry'&&attempt().side==='long'" [class.sell]="line.kind==='entry'&&attempt().side==='short'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>
+<line class="trade-line" [attr.data-position-line]="line.kind==='entry'?attempt().tradeEpoch:null" [class.entry]="line.kind==='entry'" [class.buy]="line.kind==='entry'&&attempt().side==='long'" [class.sell]="line.kind==='entry'&&attempt().side==='short'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>
 }
 @for(label of graphLabels();track $index){
 <path class="label-connector" [attr.d]="'M 12 '+y(label.price)+' L 16 '+label.y+' L 23 '+label.y" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'"/>
 <rect class="label-bg" x="23" [attr.y]="label.y-7" [attr.width]="labelWidth(label.text)" height="14" rx="3"/>
 <text class="line-label" x="27" [attr.y]="label.y+3.5" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'">{{label.text}}</text>
 }
-@for(m of executionMarkers();track m.kind){
-<g class="execution-marker" [class.buy]="m.kind==='buy'" [class.sell]="m.kind==='sell'" [class.exit-marker]="m.kind==='exit'">
+@for(m of executionMarkers();track m.id+m.kind){
+<g class="execution-marker" [attr.data-position-marker]="m.id" [class.buy]="m.kind==='buy'" [class.sell]="m.kind==='sell'" [class.exit-marker]="m.kind==='exit'">
 <line [attr.x1]="m.x" [attr.y1]="m.y" [attr.x2]="m.lx+m.w/2" [attr.y2]="m.ly+13"/>
 <circle [attr.cx]="m.x" [attr.cy]="m.y" r="3.5"/>
 <rect [attr.x]="m.lx" [attr.y]="m.ly" [attr.width]="m.w" height="15" rx="3"/>
@@ -92,6 +88,28 @@
 <button type="button" class="primary" [disabled]="!revealAllowed()" (click)="reveal(maxDays())">{{t.end}} →</button>
 <div class="situation-navigation"><button type="button" class="previous-situation-action" [disabled]="!previousCase()" (click)="previousSituation()">← {{t.previousSituation}}</button><button type="button" class="primary next-situation-action" [disabled]="!nextCase()" (click)="nextSituation()">{{t.nextSituation}} →</button></div>
 </div>
+<section class="demo-account" [attr.aria-label]="t.accountTitle">
+ <div class="account-header"><strong>{{t.accountTitle}} · USD</strong><details><summary>{{t.calculation}}</summary><p>{{t.accountHelp}}</p></details></div>
+ <div class="account-totals">
+  <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}}</strong></div>
+  <div><span>{{t.accountEquity}}</span><strong [attr.data-account-equity]="account().equity">{{money(account().equity)}}</strong></div>
+  <div><span>{{t.accountFree}}</span><strong [attr.data-account-free]="account().free" [class.negative]="account().free<0">{{money(account().free)}}</strong></div>
+  <div><span>{{t.accountOpenPnl}}</span><strong [attr.data-account-open-pnl]="account().openNet" [class.positive]="account().openNet>0" [class.negative]="account().openNet<0">{{signed(account().openNet)}}</strong></div>
+ </div>
+ @if(account().positions.length){
+ <div class="account-positions" [attr.aria-label]="t.accountPositions">
+  <div class="account-position-heading"><span>{{t.accountPositions}}</span><span>{{account().positions.length}} / 4</span></div>
+  @for(item of account().positions;track item.position.tradeEpoch;let i=$index){
+  <div class="account-position" [class.selected]="item.selected" [attr.data-account-position]="item.position.tradeEpoch">
+   <button type="button" class="position-select" [attr.aria-pressed]="item.selected" (click)="selectPosition(item.caseId,item.position.tradeEpoch)"><span [attr.title]="t.case+' '+item.caseNumber" [attr.data-account-position-number]="item.positionNumber">@if(item.caseId!==state().id){<small class="position-case">{{item.caseNumber}}/</small>}#{{item.positionNumber}} · <strong [class.positive]="item.position.side==='long'" [class.negative]="item.position.side==='short'">{{item.position.side==='long'?'Buy':'Sell'}}</strong></span><span [attr.data-account-position-entry]="item.outcome.status==='filled'?item.outcome.fill:item.position.entry">{{fmt(item.outcome.status==='filled'?item.outcome.fill:item.position.entry)}}</span><strong [attr.data-account-position-pnl]="positionNet(item.outcome)" [class.positive]="(positionNet(item.outcome)??0)>0" [class.negative]="(positionNet(item.outcome)??0)<0">{{positionNet(item.outcome)===null?'—':signed(positionNet(item.outcome)!)}}</strong></button>
+   <button type="button" class="position-sltp" [attr.aria-expanded]="sltpOpen()===item.position.tradeEpoch&&item.selected" [attr.aria-label]="t.sltp" (click)="selectPosition(item.caseId,item.position.tradeEpoch,true)">SL/TP</button>
+   @if(item.selected&&sltpOpen()===item.position.tradeEpoch){<div class="position-boundaries"><button type="button" [disabled]="!canEditBoundary()" [class.active]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button><button type="button" [disabled]="!canEditBoundary()" [class.active]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button></div>}
+  </div>
+  }
+ </div>
+ }
+ @if(!canOpenTrade()){<p class="account-limit">{{account().positions.length>=4?t.positionLimit:t.insufficientFunds}}</p>}
+</section>
 @if(result();as o){
 <div class="outcome" aria-live="polite">
 <div class="position-row">

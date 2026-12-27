@@ -4,7 +4,7 @@ import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow } from '../chart-zoom';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,mergeAttemptChanges,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
@@ -29,6 +29,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly brushDraft=signal<Point[]>([]);private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
  readonly error=signal<keyof typeof freeLabels.ru|null>(null);
  readonly resetAsk=signal(false);
+ readonly sltpOpen=signal<string|null>(null);
  readonly editingMark=signal<number|null>(null);readonly editingTrade=signal<'entry'|'stop'|'target'|null>(null);
  readonly width=signal(600);
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);
@@ -62,7 +63,10 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly remainingCase=computed(()=>nextIncompleteCase(this.state(),this.cases()));
  readonly randomFresh=computed(()=>randomCasePool(this.state(),this.cases()).fresh);
  readonly locked=computed(()=>{const a=this.attempt(),p=this.plan();return !!p&&(a.days>(p.tradeStartDay??0)||a.closedAtDay!==null);});
- readonly canOpenTrade=computed(()=>{const c=this.current();return !!c&&canOpenPosition(this.attempt(),c);});
+ readonly account=computed(()=>demoAccount(this.state(),this.cases()));
+ readonly accountCanOpen=computed(()=>hasDemoFunds(this.state(),this.cases()));
+ readonly canOpenTrade=computed(()=>!!this.current()&&canOpenDemoTrade(this.state(),this.cases()));
+ readonly casePositions=computed(()=>{const c=this.current();return c?activeCasePositions(this.attempt(),c):[]});
  readonly canCloseTrade=computed(()=>{const r=this.result(),a=this.attempt();return r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0);});
  readonly canEditBoundary=computed(()=>{const r=this.result();return this.attempt().days<this.maxDays()&&r?.status==='filled'&&!r.closed&&!r.entryBarUncertain;});
  readonly activeBoundary=computed(()=>this.editingTrade()==='stop'||this.editingTrade()==='target');
@@ -72,8 +76,15 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly volumeMax=computed(()=>Math.max(1,...this.rows().map(r=>r[5])));
  readonly tradeLines=computed(()=>{const a=this.attempt(),o=this.result();if(o?.status==='cancelled'||o?.status==='pending'&&a.days===this.maxDays()||o?.status==='filled'&&(o.closed||o.entryBarUncertain))return [];return [{kind:'entry',price:o?.status==='filled'?o.fill:a.entry},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
  readonly boundaryLines=computed(()=>this.tradeLines().filter(l=>l.kind!=='entry'));
- readonly executionMarkers=computed(()=>{const c=this.current(),o=this.result(),p=this.plan();if(!c||!p||o?.status!=='filled')return [];const list=[{kind:p.side==='long'?'buy':'sell',date:o.date,price:o.fill,text:p.side==='long'?'Buy':'Sell'}];if(o.closed&&!o.entryBarUncertain&&o.result.reason!=='ambiguous')list.push({kind:'exit',date:o.result.date,price:o.result.exit,text:'Close'});const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(120,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
-  if(markers.length===2){const [a,b]=markers;if(Math.abs(a.ly-b.ly)<16&&a.lx<b.lx+b.w&&b.lx<a.lx+a.w)b.ly=a.ly+17<=this.plotBottom-14?a.ly+17:a.ly-17;}return markers;});
+ readonly otherTradeLines=computed(()=>this.casePositions().filter(p=>p.position.tradeEpoch!==this.attempt().tradeEpoch).map(p=>({id:p.position.tradeEpoch,side:p.position.side,price:p.outcome.status==='filled'?p.outcome.fill:p.position.entry})));
+ readonly executionMarkers=computed(()=>{
+  const c=this.current(),o=this.result(),p=this.plan();if(!c)return [];
+  const list=this.casePositions().flatMap((v,i)=>v.outcome.status==='filled'?[{id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,text:(this.casePositions().length>1?'#'+(i+1)+' ':'')+(v.position.side==='long'?'Buy':'Sell')}]:[]);
+  if(p&&o?.status==='filled'&&o.closed){const id=this.attempt().tradeEpoch??'closed';list.push({id,kind:p.side==='long'?'buy':'sell',date:o.date,price:o.fill,text:p.side==='long'?'Buy':'Sell'});if(!o.entryBarUncertain&&o.result.reason!=='ambiguous')list.push({id,kind:'exit',date:o.result.date,price:o.result.exit,text:'Close'});}
+  const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
+  markers.sort((a,b)=>a.ly-b.ly);let bottom=-4;for(const m of markers){m.ly=Math.max(m.ly,bottom+17);bottom=m.ly;}if(bottom>this.plotBottom-14){let ceiling=this.plotBottom-14;for(const m of [...markers].reverse()){m.ly=Math.min(m.ly,ceiling);ceiling=m.ly-17;}}
+  return markers;
+ });
  get t(){return freeLabels[this.lang];}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
  get svgWidth(){return Math.max(205,this.width()-57);}
@@ -87,7 +98,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  get candleRight(){return this.geometry.candleRight;}
  readonly graphLabels=computed(()=>{
   const labels:Array<{kind:string;text:string;price:number;anchor:number;y:number}>=this.attempt().marks.flatMap((m,i)=>m.kind==='brush'?[]:[{kind:m.kind,text:this.width()<500||this.mode()==='trade'?'#'+(i+1):(i+1)+': '+this.fmt(m.kind==='level'?m.price:m.b.price),price:m.kind==='level'?m.price:m.b.price,anchor:m.kind==='level'?12:this.xIndex(m.b.index),y:0}]);
-  for(const l of this.tradeLines()){if(l.kind==='entry'&&this.executionMarkers().some(m=>m.kind!=='exit'))continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
+  for(const l of this.tradeLines()){if(l.kind==='entry'&&this.executionMarkers().some(m=>m.kind!=='exit'&&m.id===this.attempt().tradeEpoch))continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
   labels.sort((a,b)=>b.price-a.price);const spacing=13;let last=-2;for(const l of labels){l.y=Math.max(10,this.y(l.price),last+spacing);last=l.y;}
   if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
  });
@@ -118,9 +129,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private applyOperation(state:FreeState,op:StorageOperation):FreeState{
   const c=this.cases().find(c=>c.id===op.caseId);if(!c)return state;
   if(op.kind==='navigation')return {...state,id:op.caseId};
-  const latest=state.attempts[op.caseId]??op.base;
-  const attempt=mergeAttemptChanges(op.base,op.next,latest,c,op.reset);
-  return {...state,attempts:{...state.attempts,[op.caseId]:attempt}};
+  return applyDemoAttempt(state,this.cases(),op.caseId,op.base,op.next,op.reset);
  }
  private syncStorage(latest:FreeState,external=false){
   if(this.disposed)return;const local=this.state();let optimistic=latest;
@@ -216,10 +225,10 @@ export class FreeAnalysisComponent implements OnDestroy {
  private update(a:FreeAttempt,reset=false){
   const local=this.state(),c=this.current();if(!c)return;
   const id=this.opId(),base=local.attempts[local.id]??emptyAttempt(),next=reset?{...a,resetEpoch:id}:a;
-  this.state.set({...local,attempts:{...local.attempts,[local.id]:next}});
+  this.state.set(applyDemoAttempt(local,this.cases(),local.id,base,next,reset));
   this.enqueueOperation({id,created:Date.now(),caseId:local.id,kind:'attempt',base,next,reset});
  }
- selectCase(id:string){if(!this.cases().some(c=>c.id===id))return;this.state.update(s=>({...s,id}));this.mode.set('analysis');this.tool.set('level');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.cancelEdit();this.enqueueOperation({id:this.opId(),created:Date.now(),caseId:id,kind:'navigation'});}
+ selectCase(id:string){if(!this.cases().some(c=>c.id===id))return;this.state.update(s=>({...s,id}));this.mode.set('analysis');this.tool.set('level');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation({id:this.opId(),created:Date.now(),caseId:id,kind:'navigation'});}
  randomSituation(){const id=randomCaseId(this.state(),this.cases());if(id)this.selectCase(id);}
  toggleFullscreen(){if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;
   const save=(el:HTMLElement,names:string[])=>names.map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)] as [string,string,string]);
@@ -236,7 +245,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  changeMode(mode:'analysis'|'trade'){this.cancelEdit();this.mode.set(mode);this.first.set(null);this.cursor.set(null);this.error.set(null);}
  changeTool(tool:'level'|'trend'|'brush'|'zone'|'crosshair'){if(this.mode()!=='analysis')this.changeMode('analysis');this.cancelEdit();this.tool.set(tool);this.first.set(null);this.cursor.set(null);this.error.set(null);}
- side(s:TradeSide){const c=this.current();if(!c||!this.canOpenTrade())return;const next=openMarketTrade(this.attempt(),c,s,this.opId());if(!next)return;this.changeMode('trade');this.update(next);this.error.set(null);}
+ side(s:TradeSide){const c=this.current();if(!c||!this.canOpenTrade())return;const next=openDemoTrade(this.attempt(),c,s,this.opId());if(!next)return;this.sltpOpen.set(null);this.changeMode('trade');this.update(next);this.error.set(null);}
+ selectPosition(caseId:string,id:string,showBoundaries=false){if(this.state().id!==caseId)this.selectCase(caseId);const c=this.current();if(!c)return;const next=selectDemoPosition(this.attempt(),c,id);if(!next)return;this.changeMode('trade');this.update(next);this.sltpOpen.set(showBoundaries&&this.sltpOpen()!==id?id:null);}
+ positionNet(o:ReturnType<typeof evaluateFree>){return o?.status==='filled'&&!o.entryBarUncertain?o.result.net:null;}
  private tradePrice(price:number){
   const edit=this.editingTrade(),c=this.current();if(!this.canEditBoundary()||!c||(edit!=='stop'&&edit!=='target'))return;
   const a=withPrice(this.attempt(),price,edit,c.candles[c.cutoffIndex+this.attempt().days][4]);
@@ -255,8 +266,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  nextSituation(){this.navigateSituation(this.nextCase());}
  previousSituation(){this.navigateSituation(this.previousCase());}
  reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c)this.update(advanceAttempt(this.attempt(),c,days));}
- closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.update({...a,closedAtDay:a.days});}}
- reset(){this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('level');}
+ closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.sltpOpen.set(null);this.update({...a,closedAtDay:a.days});}}
+ reset(){this.sltpOpen.set(null);this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('level');}
  x(i:number){return 12+(i+.5)*this.plotWidth/Math.max(1,this.rows().length);}
  rayEnd(a:Point,b:Point){const maxIndex=this.viewStart()+(this.plotRight-12)/this.plotWidth*this.rows().length-.5;const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
  xIndex(i:number){return this.x(i-this.viewStart());}
@@ -274,6 +285,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}
  fmt(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
+ money(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
  signed(n:number){return (n>0?'+':'')+this.fmt(n);}
  shortDate(d:string){return this.lang==='en'?d.slice(5):d.slice(8)+'.'+d.slice(5,7);}
  get geometricTool(){return this.mode()==='analysis'&&(this.tool()==='zone'||this.tool()==='trend');}
@@ -341,7 +353,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const kind=this.tool()==='zone'?'zone' as const:editing!==null&&a.marks[editing]?.kind==='trend'?'trend' as const:'ray' as const;
   const mark={kind,a:first,b:p,createdDays:a.days,geometry:true as const};this.update({...a,marks:editing===null?[...a.marks,mark]:a.marks.map((m,i)=>i===editing?mark:m)});this.finishDrawing(p);
  }
- get hint(){if(this.mode()==='trade'&&!this.activeBoundary())return this.canOpenTrade()?this.t.chooseSide:this.canEditBoundary()?this.t.optional:this.attempt().days===this.maxDays()?this.t.noFutureBoundary:this.t.tradeDone;if(this.editingTrade()==='stop')return this.t.stopHint;if(this.editingTrade()==='target')return this.t.targetHint;if(this.editingTrade()==='entry')return this.t.editHint;if(this.brushActive)return this.t.brushHint;if(this.crosshairActive)return this.t.crosshairHint;if(this.mode()==='analysis'&&this.tool()==='zone')return this.first()?this.t.zoneSecond:this.t.zoneHint;if(this.mode()==='analysis')return this.tool()==='level'?this.t.levelHint:this.first()?this.t.trendSecond:this.t.trendHint;
+ get hint(){if(this.mode()==='trade'&&!this.activeBoundary())return this.canEditBoundary()?this.t.optional:this.canOpenTrade()&&!this.plan()?this.t.chooseSide:this.attempt().days===this.maxDays()?this.t.noFutureBoundary:this.t.tradeDone;if(this.editingTrade()==='stop')return this.t.stopHint;if(this.editingTrade()==='target')return this.t.targetHint;if(this.editingTrade()==='entry')return this.t.editHint;if(this.brushActive)return this.t.brushHint;if(this.crosshairActive)return this.t.crosshairHint;if(this.mode()==='analysis'&&this.tool()==='zone')return this.first()?this.t.zoneSecond:this.t.zoneHint;if(this.mode()==='analysis')return this.tool()==='level'?this.t.levelHint:this.first()?this.t.trendSecond:this.t.trendHint;
   switch(this.step()){case 'side':return this.t.chooseSide;case 'entry':return this.t.chooseSide;default:return this.t.optional;}}
  kindLabel(kind:string){return kind==='market'?this.t.marketKind:kind==='limit'?this.t.limitKind:this.t.stopKind;}
  lineLabel(kind:string){return kind==='entry'?(this.result()?.status==='filled'?(this.attempt().side==='long'?'Buy':'Sell'):this.t.pendingEntry):kind==='stop'?this.t.stop:this.t.target;}
