@@ -117,7 +117,7 @@
 @if(o.status==='filled'){
 <p class="position-entry"><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(o.fill)}}</strong> · {{o.date}}</p>
 @if(o.entryBarUncertain){<p class="position-status">{{t.uncertain}}</p>}@else{
-<p class="position-status">{{o.manual?t.manualClosed:o.result.reason==='stop'?t.closedStop:o.result.reason==='target'?t.closedTarget:o.result.reason==='ambiguous'?t.ambiguous:attempt().days===maxDays()?t.finished:t.marked}}</p>
+@if(!o.manual){<p class="position-status">{{o.result.reason==='stop'?t.closedStop:o.result.reason==='target'?t.closedTarget:o.result.reason==='ambiguous'?t.ambiguous:attempt().days===maxDays()?t.finished:t.marked}}</p>}
 <p class="position-net">{{t.net}}: <strong [class.positive]="o.result.net>0" [class.negative]="o.result.net<0">{{signed(o.result.net)}} USD</strong></p>
 }
 }@else{<p class="position-entry"><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(attempt().entry!)}}</strong> · {{t.pendingEntry}}</p><p class="position-status">{{o.status==='cancelled'?t.cancelled:attempt().days===maxDays()?t.expired:t.pending}}</p>}
