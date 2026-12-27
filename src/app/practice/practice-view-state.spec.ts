@@ -6,6 +6,10 @@ describe('Workshop reload view state',()=>{
     expect(parsePracticeView(JSON.stringify(view),view.hash)).toEqual(view as any);
     expect(parsePracticeView(JSON.stringify({...view,y:0,tile:null}),view.hash)?.tile).toBeNull();
   });
+  it('restores the new deal builder without confusing it with the terminal',()=>{
+    const builder={...view,hash:'#practice-deal-builder',tile:'practice-deal-builder'};
+    expect(parsePracticeView(JSON.stringify(builder),builder.hash)).toEqual(builder as any);
+  });
   it('migrates the old replay tile to the unified terminal without changing the saved hash or scroll',()=>{
     const old={...view,hash:'#historical-replay',tile:'practice-replay-workshop'};
     expect(parsePracticeView(JSON.stringify(old),old.hash)).toEqual({...old,tile:'practice-free-analysis'} as any);

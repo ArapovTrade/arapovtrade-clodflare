@@ -69,7 +69,7 @@
   </details>}
   </div>
   </details>
-  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" open (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
+  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
     <summary class="practice-module-summary">
       <span class="practice-trainer-alias" id="historical-replay" aria-hidden="true"></span><span class="practice-trainer-alias" id="practice-replay-workshop" aria-hidden="true"></span>
       @for(route of routes;track route.id){<span class="practice-trainer-alias" [attr.id]="'replay-route-'+route.id" aria-hidden="true"></span>}
@@ -80,6 +80,17 @@
     </summary>
     <div class="course-module-body">
       <app-free-analysis #freeAnalysis [lang]="lang"></app-free-analysis>
+    </div>
+  </details>
+  <details class="course-module practice-deal-module" id="practice-deal-builder" name="practice-main-module">
+    <summary class="practice-module-summary">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-sliders.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{tiles.dealTitle}}</h3>
+      <p class="course-module-description">{{tiles.dealDescription}}</p>
+      <span class="course-module-footer"><span>5 {{tiles.dealScenarios}}</span></span>
+    </summary>
+    <div class="course-module-body">
+      <app-deal-builder [language]="lang"></app-deal-builder>
     </div>
   </details>
   </div>

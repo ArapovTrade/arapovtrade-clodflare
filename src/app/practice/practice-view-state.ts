@@ -1,7 +1,7 @@
 // View state is tab-local and is consulted only on an actual document reload.
 // Cold links and history traversal retain their normal fragment navigation.
 const WORKSHOP = /^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/;
-export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-free-analysis'] as const;
+export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder'] as const;
 export type PracticeTileId = typeof PRACTICE_TILE_IDS[number];
 export interface PracticeViewState {
   hash: string; y: number; tile: PracticeTileId|null; group: string|null;

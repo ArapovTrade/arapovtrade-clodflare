@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { EMPTY } from 'rxjs';
-import { currentLibraryFragment, libraryPageIndex, translatedFragment } from './library-fragments';
+import { currentLibraryFragment, isReplayFragment, libraryPageIndex, translatedFragment } from './library-fragments';
 import { ServLangueageService } from './serv-langueage.service';
 import { PageNotFoundComponent } from '../page-not-found/page-not-found.component';
 
@@ -54,6 +54,9 @@ describe('Localized links', () => {
       expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-topic-price' }, null)).toBe('practice-topic-price');
       expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-catalog-group-risk' }, null)).toBe('practice-catalog-group-risk');
       expect(currentLibraryFragment({ pathname: workshop + '/', hash: '#practice-free-analysis' }, null)).toBe('practice-free-analysis');
+      expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-deal-builder' }, null)).toBe('practice-deal-builder');
+      expect(translatedFragment('practice-deal-builder',lang,lang==='en'?'ru':'en')).toBe('practice-deal-builder');
+      expect(isReplayFragment('practice-deal-builder')).toBeTrue();
       expect(currentLibraryFragment({ pathname: workshop, hash: '' }, 'practice-topic-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: map, hash: '' }, 'learning-route-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: workshop, hash: '#invalid/fragment' }, 'practice-topic-price')).toBeNull();

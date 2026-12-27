@@ -208,3 +208,19 @@ test('retained answer indices still credit the same 47 exercises from 46c680b0',
     for(const id of ids.split(' '))assert.equal(practiceTasks.find(t=>t.id===id)?.correct,index,id);
   });
 });
+
+test('workshop has four localized collapsed tools in matching native cards',()=>{
+ if(!existsSync(new URL(dist,root)))return;
+ const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder'];
+ const names={ru:'Конструктор сделки',uk:'Конструктор угоди',en:'Trade builder'};
+ for(const lang of langs){
+  const html=read(dist+lang+'/freestudying/trading-practice/index.html');
+  const p=nodes(html);
+  const cards=p.filter(n=>n.tagName==='details'&&n.attrs.name==='practice-main-module');
+  assert.deepEqual(cards.map(n=>n.attrs.id),ids);
+  assert.ok(cards.every(n=>n.attrs.open===undefined),lang);
+  assert.equal(p.filter(n=>n.tagName==='app-deal-builder').length,1,lang);
+  assert.ok(html.includes(names[lang]),lang);
+  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,lang);
+ }
+});

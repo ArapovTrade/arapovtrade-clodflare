@@ -42,7 +42,7 @@ test('early workshop reload preserves old trainer bookmarks and does not reserve
   runInNewContext(script,{location,window,history,performance:{getEntriesByType:()=>[{type}]},sessionStorage:{getItem:()=>JSON.stringify(snapshot)},setTimeout:()=>{}});
   return {location,window,history};
  }
- for(const l of ['ru','uk','en'])for(const [hash,tile] of [['#historical-replay','practice-replay-workshop'],['#replay-route-risk','practice-replay-workshop'],['#practice-free-analysis','practice-free-analysis']]){
+ for(const l of ['ru','uk','en'])for(const [hash,tile] of [['#historical-replay','practice-replay-workshop'],['#replay-route-risk','practice-replay-workshop'],['#practice-free-analysis','practice-free-analysis'],['#practice-deal-builder','practice-deal-builder']]){
   const path='/'+l+'/freestudying/trading-practice',reload=check(path,hash,'reload',tile);
   assert.equal(reload.location.hash,'');assert.equal(reload.history.scrollRestoration,'manual');
   reload.window.__arapovPracticeReload.restoreUrl();reload.window.__arapovPracticeReload.restoreNativeScroll();

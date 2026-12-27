@@ -72,7 +72,7 @@ describe('Workshop progress and navigation', () => {
       page.switchMode('self');
       page.step(1);
       const index = page.currentIndex();
-      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay', '#replay-route-risk', '#practice-replay-workshop', '#practice-free-analysis']) {
+      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay', '#replay-route-risk', '#practice-replay-workshop', '#practice-free-analysis', '#practice-deal-builder']) {
         history.replaceState(history.state, '', location.pathname+location.search+fragment);
         page['syncHash']();
         expect(page.selectedRoute()).toBe('markets');
@@ -91,7 +91,9 @@ describe('Workshop progress and navigation', () => {
     routeTile.id = 'practice-route-workshop';
     const replayTile = document.createElement('details');
     replayTile.id = 'practice-free-analysis';
-    document.body.append(routeTile,replayTile);
+    const builderTile = document.createElement('details');
+    builderTile.id = 'practice-deal-builder';
+    document.body.append(routeTile,replayTile,builderTile);
     try {
       history.replaceState(history.state, '', location.pathname+location.search+'#practice-topic-markets');
       page['syncHash']();
@@ -105,10 +107,14 @@ describe('Workshop progress and navigation', () => {
         page['syncHash']();
         expect(replayTile.open).toBe(true);
       }
+      history.replaceState(history.state, '', location.pathname+location.search+'#practice-deal-builder');
+      page['syncHash']();
+      expect(builderTile.open).toBe(true);
       expect(page.selectedRoute()).toBe('markets');
       expect(page.mode()).toBe('self');
       expect(page.currentIndex()).toBe(index);
     } finally {
+      builderTile.remove();
       routeTile.remove();
       replayTile.remove();
       history.replaceState(history.state, '', before);
