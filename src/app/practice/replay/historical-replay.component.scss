@@ -290,3 +290,7 @@
 @media(max-width:650px){
  .replay-fullscreen .replay-reveal{grid-template-rows:44px 36px}
 }
+
+@media(min-width:1600px){
+ .replay-card.replay-fullscreen{padding-inline:max(9px,calc((100vw - 1440px)/2));}
+}

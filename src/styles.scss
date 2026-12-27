@@ -4883,6 +4883,14 @@ html:has(app-historical-replay[data-replay-fullscreen]) .contact-dock :is(.popup
   pointer-events: none !important;
 }
 
+// Safari may paint sticky site elements above a fixed descendant. Hide the
+// underlying site chrome only while either chart overlay is active; retain
+// layout dimensions so exit restores the exact previous viewport.
+html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay[data-replay-fullscreen]) :is(.free-courses_main-container_side-bar, .free-courses_main-container_side-bar *, .header-new_block, .header-new_block *, footer.footer, footer.footer *, .next-page-block, .next-page-block *) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 // Sidebar artwork is decorative; preserve its intrinsic aspect ratio at every card size.
 .main-container_side-bar_groups .side-bar_groups-wrapper > .banner > img {
   object-fit: cover !important;

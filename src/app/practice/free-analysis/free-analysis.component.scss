@@ -95,3 +95,13 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .analysis-footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;max-width:100%;}
 .analysis-footer .reset{min-height:44px;padding:5px 8px;white-space:normal;}
 @media(max-width:500px){.analysis-footer{gap:4px 8px}.analysis-footer .reset{font-size:.8rem;padding:5px 7px}.analysis-footer a{font-size:.78rem}}
+
+// On wide desktop monitors keep a comfortable chart density and compact action buttons.
+@media(min-width:1000px){
+ .analysis-shell.fullscreen .trade-row{grid-template-columns:repeat(2,minmax(0,210px));justify-content:start;}
+ .analysis-shell.fullscreen .reveal{width:min(100%,640px);justify-self:start;}
+}
+@media(min-width:1600px){
+ .analysis-shell.fullscreen{padding-inline:max(12px,calc((100vw - 1440px)/2));}
+ .analysis-shell.fullscreen .fullscreen-toggle{right:max(9px,calc((100vw - 1440px)/2 + 8px));}
+}

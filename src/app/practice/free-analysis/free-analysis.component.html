@@ -92,7 +92,23 @@
 <button type="button" class="primary" [disabled]="!revealAllowed()" (click)="reveal(maxDays())">{{t.end}} →</button>
 </div>
 
-}@else{<div class="next-situation"><p>{{t.finishedPeriod}}</p><p><strong>{{t.completed}}: {{completedCount()}} / {{cases().length}}</strong></p>
+}
+@if(result();as o){
+<div class="outcome" aria-live="polite">
+@if(o.status==='filled'){
+<p><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(o.fill)}}</strong> · {{o.date}}</p>
+@if(o.entryBarUncertain){<p>{{t.uncertain}}</p>}@else{
+<p>{{o.manual?t.manualClosed:o.result.reason==='stop'?t.closedStop:o.result.reason==='target'?t.closedTarget:o.result.reason==='ambiguous'?t.ambiguous:attempt().days===maxDays()?t.finished:t.marked}}</p>
+@if(o.closed){<p>{{t.price}}: {{fmt(o.result.exit)}} · {{o.result.date}}</p>}
+<p>{{t.net}}: <strong [class.positive]="o.result.net>0" [class.negative]="o.result.net<0">{{signed(o.result.net)}} USD</strong></p>
+@if(!o.closed){<button type="button" (click)="closePosition()">{{t.closePosition}}</button>}
+}
+}@else{<p><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(attempt().entry!)}}</strong> · {{t.pendingEntry}}</p><p>{{o.status==='cancelled'?t.cancelled:attempt().days===maxDays()?t.expired:t.pending}}</p>}
+<details class="trade-terms"><summary>{{t.calculation}}</summary><p class="small">{{t.terms}}</p></details>
+</div>
+}
+
+@if(attempt().days===maxDays()){<div class="next-situation"><p>{{t.finishedPeriod}}</p><p><strong>{{t.completed}}: {{completedCount()}} / {{cases().length}}</strong></p>
 @if(nextCase()){<button type="button" class="primary" (click)="nextSituation()">{{t.nextSituation}} →</button>}@else if(completedCount()===cases().length){<p>{{t.allDone}}</p>}@else{<p>{{t.retryDecision}}</p>}</div>}
 @if(attempt().marks.length){
 <div class="mark-list" [attr.aria-label]="t.marks">
@@ -107,21 +123,6 @@
 @if(boundaryLines().length){
 <div class="plan-lines">
 @for(line of boundaryLines();track line.kind){<div [class.entry]="line.kind==='entry'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'"><span>{{lineLabel(line.kind)}}</span><strong>{{fmt(line.price)}}</strong>@if(canEditBoundary()){<button type="button" (click)="editTrade(line.kind)" [attr.aria-label]="t.edit+' '+lineLabel(line.kind)">✎</button>@if(line.kind!=='entry'){<button type="button" (click)="removeTradeBoundary(line.kind)" [attr.aria-label]="line.kind==='stop'?t.removeStop:t.removeTarget">{{'×'}}</button>}}</div>}
-</div>
-}
-
-@if(result();as o){
-<div class="outcome" aria-live="polite">
-@if(o.status==='filled'){
-<p><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(o.fill)}}</strong> · {{o.date}}</p>
-@if(o.entryBarUncertain){<p>{{t.uncertain}}</p>}@else{
-<p>{{o.manual?t.manualClosed:o.result.reason==='stop'?t.closedStop:o.result.reason==='target'?t.closedTarget:o.result.reason==='ambiguous'?t.ambiguous:attempt().days===maxDays()?t.finished:t.marked}}</p>
-@if(o.closed){<p>{{t.price}}: {{fmt(o.result.exit)}} · {{o.result.date}}</p>}
-<p>{{t.net}}: <strong [class.positive]="o.result.net>0" [class.negative]="o.result.net<0">{{signed(o.result.net)}} USD</strong></p>
-@if(!o.closed){<button type="button" (click)="closePosition()">{{t.closePosition}}</button>}
-}
-}@else{<p><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(attempt().entry!)}}</strong> · {{t.pendingEntry}}</p><p>{{o.status==='cancelled'?t.cancelled:attempt().days===maxDays()?t.expired:t.pending}}</p>}
-<details class="trade-terms"><summary>{{t.calculation}}</summary><p class="small">{{t.terms}}</p></details>
 </div>
 }
 
