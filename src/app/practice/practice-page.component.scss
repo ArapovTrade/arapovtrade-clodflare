@@ -166,4 +166,5 @@
 .practice-study{margin:32px 0;color:var(--pp-text)}
 .practice-study p{font:400 clamp(16px,1.2vw,18px)/1.5 Lato,Arial,sans-serif;margin:0 0 11px}
 
-.practice-robot-icon{display:block;width:100%;height:100%;max-width:none}
+// Mobile course styles also target generic SVG icons (23px). Keep the robot at the same full container size as neighboring image icons.
+.practice-module-dashboard .course-module-icon > svg.practice-robot-icon{display:block;width:100%;height:100%;max-width:none}
