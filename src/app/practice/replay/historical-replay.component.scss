@@ -243,9 +243,10 @@
 .replay-fullscreen .replay-reveal{order:4;margin:6px 0}
 .replay-fullscreen .replay-terminal,.replay-fullscreen .replay-interim{order:5;margin:4px 0 6px}
 .replay-fullscreen .replay-chart-key{order:6;border:1px solid var(--replay-border);border-radius:8px;background:var(--replay-chart-bg);margin:4px 0 8px}
-.replay-fullscreen .replay-manual-incomplete,.replay-fullscreen .replay-decision{order:7}
-.replay-fullscreen .replay-final-result{order:8}
-.replay-fullscreen .replay-case-navigation{order:9}
+.replay-fullscreen .replay-final-result{order:7}
+.replay-fullscreen .replay-manual-incomplete,.replay-fullscreen .replay-decision,.replay-fullscreen .replay-continued-settings{order:9}
+.replay-fullscreen .replay-history-end{order:5}
+.replay-fullscreen .replay-case-navigation{order:8}
 @media(min-width:651px) and (min-height:650px){
  .replay-fullscreen .replay-chart{height:clamp(300px,calc(100dvh - 365px),740px)}
 }
@@ -294,3 +295,39 @@
 @media(min-width:1600px){
  .replay-card.replay-fullscreen{padding-inline:max(9px,calc((100vw - 1440px)/2));}
 }
+
+
+// Visible chart zoom actions match the markup trainer, without moving the chart on each step.
+.replay-chart-tools>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.replay-zoom-controls{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:5px;white-space:nowrap}
+.replay-zoom-controls>span{font-size:12px;color:var(--replay-muted)}
+.replay-zoom-controls .replay-secondary{box-sizing:border-box;display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;min-height:42px;padding:0;font:700 20px/1 Lato,Arial,sans-serif;touch-action:manipulation}
+@media(max-width:650px){.replay-zoom-controls{gap:4px}.replay-zoom-controls .replay-secondary{width:44px;height:44px;min-height:44px}.replay-zoom-controls>span{font-size:11px}}
+
+/* Continuation remains a distinct part of the learner's historical practice. */
+.replay-practice-toolbar{flex-wrap:wrap;gap:5px 8px}
+.replay-chart-pnl{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+.replay-close-practice{min-height:40px;border:1px solid #bd5146;background:#bd5146;color:#fff;border-radius:7px;padding:6px 10px;font:700 13px/1.2 Lato,Arial,sans-serif;cursor:pointer}
+.replay-close-practice:focus-visible{outline:2px solid var(--replay-link);outline-offset:2px}
+.replay-continuation-buttons{margin-left:auto}
+.replay-continued-settings{margin:0 10px 6px;padding:6px 8px;border:1px solid var(--replay-grid);border-radius:7px;font-size:12px}
+.replay-continued-settings summary{color:var(--replay-link);cursor:pointer;font-weight:700}
+.replay-continued-settings p{margin:5px 0;color:var(--replay-muted);font-size:12px}
+.replay-history-end{font:700 12px/1.35 Lato,Arial,sans-serif;color:var(--replay-muted);margin:4px 0 8px}
+.replay-final-result>small{display:block;color:var(--replay-muted);font-size:12px;margin:0 0 7px}
+@media(max-width:650px){.replay-close-practice{min-height:44px;font-size:12px}.replay-chart-pnl{font-size:13px}.replay-continuation-buttons{margin-left:0}.replay-continued-settings{margin:0 8px 4px;padding:5px 7px}}
+
+.replay-result.replay-final-result{margin:8px 0 10px;padding:10px 12px}
+.replay-final-result h3{font:700 18px/1.3 Lato,Arial,sans-serif;margin:0 0 4px}
+.replay-final-result>small{font:400 12px/1.3 Lato,Arial,sans-serif;margin:0 0 5px}
+.replay-final-result p{font:400 14px/1.48 Lato,Arial,sans-serif;margin:0 0 5px}
+.replay-final-result .replay-period-change{margin:4px 0}
+.replay-final-result .replay-sources{font:700 13px/1.4 Lato,Arial,sans-serif;margin:5px 0 0;gap:6px 12px}
+.replay-continued-settings{margin:8px 0}
+
+.replay-practice-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.replay-practice-main{min-width:0;display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;min-height:40px}
+.replay-close-practice{align-self:start;white-space:nowrap}
+.replay-close-practice:disabled{background:var(--replay-card);border-color:var(--replay-border);color:var(--replay-muted);opacity:1;cursor:default}
+.replay-fullscreen .replay-practice-toolbar{display:grid}
+@media(max-width:650px){.replay-practice-main{min-height:44px;gap:4px}.replay-practice-main .replay-quick-controls{gap:4px}.replay-practice-main .replay-quick-controls .replay-option{min-width:60px;padding-inline:7px}}

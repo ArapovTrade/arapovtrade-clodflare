@@ -52,7 +52,7 @@ test('the calculator starts collapsed and the first replay step locks the trade,
  assert.match(source,/tradeExpanded=signal\(false\)/);
  assert.match(source,/this\.tradeExpanded\.set\(false\)/);
  assert.match(html,/id="replay-trade-content" \[hidden\]="!tradeExpanded\(\)"/);
- assert.match(source,/canReveal=computed\(\(\)=>this\.ready\(\)&&!this\.finished\(\)\)/);
+ assert.match(source,/canReveal=computed\(\(\)=>this\.ready\(\)&&!this\.dataEnd\(\)\)/);
  assert.doesNotMatch(html,/replay-steps|replay-action-row|id="replay-support"|id="replay-resistance"|id="replay-condition"|useTradeLevels/);
  assert.equal((html.match(/!canReveal\(\)/g)||[]).length,3);
  assert.ok(html.includes('id="replay-trade-fields"'));
@@ -82,14 +82,16 @@ const member=name=>component.members.find(m=>m.name?.getText(ast)===name).getTex
 const positionSource=readFileSync(new URL('replay-position.ts',root),'utf8');
 const positionExports={};
 new Function('exports',ts.transpileModule(positionSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(positionExports);
-const harnessCode='class ReplayHarness { '+['calculatorPlan','tradePlan','activeTradePlan','tradeResult','displayedPosition','finished','canReveal','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
+const zoomExports={};
+new Function('exports',ts.transpileModule(readFileSync(new URL('../chart-zoom.ts',root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(zoomExports);
+const harnessCode='class ReplayHarness { '+['calculatorPlan','tradePlan','activeTradePlan','tradeResult','originalPosition','displayedPosition','finished','revealLimit','dataEnd','canReveal','canClosePractice','canOpenPractice','continuedInputs','openContinuedTrade','closePracticeTrade','leaveQuickMode','startQuickTrade','cancelQuickTrade','acceptQuickPrice','setTradeSide','setTradeValue','reveal','reset'].map(member).join('\n')+' }';
 const computed=fn=>fn;
 const sig=initial=>{let value=initial;const read=()=>value;read.set=v=>{value=v};read.update=fn=>{value=fn(value)};return read;};
 const Harness=new Function('computed','planFixedPosition','planMarketPosition','evaluateTrade','valueTrade',ts.transpileModule(harnessCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ReplayHarness;')(computed,positionExports.planFixedPosition,positionExports.planMarketPosition,positionExports.evaluateTrade,positionExports.valueTrade);
 function makeHarness(overrides={}){
  const c={cutoffIndex:0,revealIndex:2,candles:[['S0',100,100,100,100,1],['S1',100,105,99,103,1],['S2',103,111,103,110,1]]};
  const h=new Harness();
- Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,persistAttempt(){},storeCompletion(){this.completionCount++},...overrides});
+ Object.assign(h,{ready:sig(true),confirmed:sig(false),visibleIndex:sig(0),recent:sig(false),chartWindow:sig('all'),zoom15:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),selected:()=>c,selectedMeta:()=>c,focus:()=>undefined,tradeEntry:()=>100,playbackCandles:()=>c.candles,playbackEnd:()=>c.candles.length-1,latest(){return this.playbackCandles()[this.visibleIndex()]},originalClosedAt:sig(null),continuedTrades:sig([]),continuedEquity:sig(''),continuedSize:sig(''),continuedFee:sig(''),continuedError:sig(false),tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),completionCount:0,persistAttempt(){},storeCompletion(){this.completionCount++},...overrides});
  return h;
 }
 test('blank calculator permits observation, incomplete or invalid manual input must not silently discard the position',()=>{
@@ -144,7 +146,7 @@ test('historical resistance levels have contrasting dashed lines and labels',()=
 });
 
 test('next exercise is present at every stage and selecting it wraps to the first without scoring skipped examples',()=>{
- const nav=html.slice(html.indexOf('class="replay-case-navigation"'));assert.match(nav,/\(click\)="nextCase\(\)"/);assert.doesNotMatch(nav,/disabled/);assert.match(nav,/candidates\(\).length\?t.nextCase:t.firstCase/);
+ const nav=html.slice(html.indexOf('class="replay-case-navigation"'),html.indexOf('</nav>',html.indexOf('class="replay-case-navigation"')));assert.match(nav,/\(click\)="nextCase\(\)"/);assert.doesNotMatch(nav,/disabled/);assert.match(nav,/candidates\(\).length\?t.nextCase:t.firstCase/);
  const rows=[{id:'one',cutoffIndex:0},{id:'two',cutoffIndex:1},{id:'three',cutoffIndex:2}];
  const code='class NavHarness { '+['candidates','newCase','nextCase'].map(member).join('\n')+' }';
  const Nav=new Function('computed','cases',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return NavHarness;')(computed,rows);
@@ -187,7 +189,7 @@ test('chart domain includes historical price levels but excludes forecast levels
  const G=new Function('computed','replayPrice',ts.transpileModule(graphCode,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return GraphHarness;')(computed,v=>v===''?null:Number(v));
  for(const w of [280,900]){
   const g=new G(),rows=[['2026-01-01',88000,91000,87000,90000,10],['2026-01-02',90000,98000,89000,95000,20]];
-  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,controlGroups:()=>groupReplayControls([anchor(77000,'target'),anchor(78000,'target'),anchor(105000,'resistance'),anchor(86000,'support'),anchor(120000,'invalidation')]),confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',showTradeEntry:()=>false,focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
+  Object.assign(g,{rows:()=>rows,width:()=>w,height:()=>300,axisPrecision:()=>0,controlGroups:()=>groupReplayControls([anchor(77000,'target'),anchor(78000,'target'),anchor(105000,'resistance'),anchor(86000,'support'),anchor(120000,'invalidation')]),confirmed:()=>false,tradeStop:()=>'',tradeTarget:()=>'',continuedTrades:()=>[],showTradeEntry:()=>false,chartTradeSide:()=> 'long',focus:()=>undefined,cat:{target:'Target',resistance:'Resistance',support:'Support'},tr:{keyLevel:'Key level',keyZone:'Key zone'},controlPrices:values=>values.flat().join('–')});
   const a=g.graph();assert.ok(a.lo>78000&&a.hi>105000&&a.hi<120000);assert.deepEqual(a.authorLevels.map(x=>x.marker),['1','2']);
   for(const l of a.authorLevels){assert.ok(l.y1>a.top&&l.y2<a.top+a.plotH);assert.doesNotMatch(l.label,/[↑↓]/);}
   assert.ok(!a.authorLevels.some(l=>['target','invalidation'].includes(l.kind)));
@@ -195,6 +197,8 @@ test('chart domain includes historical price levels but excludes forecast levels
   assert.deepEqual(withLevels.levels.map(l=>[l.type,l.price,l.edge]),[['target',200000,'above'],['stop',50000,'below']]);
   assert.ok(withLevels.levels.every(l=>l.y>=a.top&&l.y<=a.top+a.plotH&&l.labelY>=a.top&&l.labelY<=a.top+a.plotH));
   assert.match(html,/level.type!=='entry'&&!level.edge/);
+  g.rows=()=>Array.from({length:365},(_,i)=>['2026-01-'+String(i+1),88000,91000,87000,90000,10]);
+  const dense=g.graph();assert.equal(dense.candles.length,365);assert.ok(dense.bodyW<dense.spacing);assert.ok(dense.wickW<=dense.bodyW);
  }
 });
 
@@ -225,9 +229,9 @@ test('chart input rejects clicks outside the price region and calculates by exac
 });
 
 test('trade entry line and candle marker remain visible after revealing a valid trade',()=>{
- assert.match(source,/showTradeEntry=computed\(\(\)=>this.quickTrade\(\)\|\|!!this.tradePlan\(\)\)/);
+ assert.match(source,/showTradeEntry=computed\(\(\)=>!!this.continuedTrades\(\).length\|\|this.quickTrade\(\)\|\|!!this.tradePlan\(\)\)/);
  assert.match(source,/this.graph\(\).candles.find\(item=>item.r\[0\]===date\)/);
- assert.match(html,/@if\(showTradeEntry\(\)\)\{<line class="replay-quick-entry-line"/);
+ assert.match(html,/@if\(showTradeEntry\(\)&&chartTradeEntry\(\)>=graph\(\).lo&&chartTradeEntry\(\)<=graph\(\).hi\)\{<line class="replay-quick-entry-line"/);
  assert.match(html,/class="replay-trade-entry-marker"/);
  assert.match(html,/\[attr.data-entry-date\]="point.date"/);
 });
@@ -255,7 +259,7 @@ test('terminal preview updates from entry to each candle and remains fixed after
 });
 test('terminal panel sits below playback controls and original screenshot is replaced with a site link',()=>{
  const controls=html.indexOf('class="replay-reveal"'),position=html.indexOf('class="replay-result replay-trade-result replay-terminal"'),calculator=html.indexOf('class="replay-decision"');
- assert.ok(controls<position&&position<calculator);
+ const final=html.indexOf('class="replay-result replay-final-result"'),next=html.indexOf('class="replay-case-navigation"');assert.ok(controls<position&&position<final&&final<next&&next<calculator);
  assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
  assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
  assert.match(html,/@if\(finished\(\)\)\{[\s\S]*class="replay-archive-link" \[href\]="archive"/);
@@ -280,15 +284,20 @@ test('final link names a specific author analysis, using the established transla
 
 
 test('active mobile attempt survives a new document, duplicate case selection and explicit reset',()=>{
- const rows=[{id:'one',cutoffIndex:49,revealIndex:70},{id:'two',cutoffIndex:49,revealIndex:70}];
- const code='class AttemptHarness { '+['attemptInProgress','persistAttempt','restoreAttempt','chooseCase','reset','leaveQuickMode','toggleRecent'].map(member).join('\n')+' }';
- const Attempt=new Function('cases','ATTEMPT_KEY',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return AttemptHarness;')(rows,'attempt');
+ const rows=[{id:'one',cutoffIndex:49,revealIndex:70,publishedAt:'2026-11-01'},{id:'two',cutoffIndex:49,revealIndex:70,publishedAt:'2026-11-01'}];
+ const code='class AttemptHarness { '+['attemptInProgress','persistAttempt','restoreAttempt','chooseCase','reset','leaveQuickMode','toggleRecent','setChartWindow'].map(member).join('\n')+' }';
+ const helperSource=ast.statements.filter(s=>ts.isFunctionDeclaration(s)&&['maxStoredReplayIndex','parseContinuedTrades'].includes(s.name?.text)).map(s=>s.getText(ast).replace(/^export /,'')).join('\n');
+ const Attempt=new Function('cases','ATTEMPT_KEY','MARKET_END','parseChartWindow',ts.transpileModule(helperSource+'\n'+code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return AttemptHarness;')(rows,'attempt','2026-12-24',zoomExports.parseChartWindow);
  const stored=new Map(),storage={getItem:key=>stored.get(key)??null,setItem:(key,val)=>stored.set(key,val),removeItem:key=>stored.delete(key)};
- const make=()=>Object.assign(new Attempt(),{document:{defaultView:{sessionStorage:storage}},selectedId:sig('one'),selectedMeta(){return rows.find(row=>row.id===this.selectedId())},ready:sig(true),expanded:sig(false),confirmed:sig(false),visibleIndex:sig(49),recent:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig('')});
+ const make=()=>Object.assign(new Attempt(),{document:{defaultView:{sessionStorage:storage}},selectedId:sig('one'),selectedMeta(){return rows.find(row=>row.id===this.selectedId())},ready:sig(true),expanded:sig(false),confirmed:sig(false),visibleIndex:sig(49),recent:sig(false),chartWindow:sig('all'),zoom15:sig(false),tradeExpanded:sig(false),manualLevelsExpanded:sig(false),quickTrade:sig(false),quickStage:sig(null),quickError:sig(null),tradeSide:sig('long'),tradeEquity:sig('10000'),tradeSize:sig('1000'),tradeFee:sig('0.1'),tradeStop:sig(''),tradeTarget:sig(''),originalClosedAt:sig(null),continuedTrades:sig([]),continuedEquity:sig(''),continuedSize:sig(''),continuedFee:sig('')});
  const a=make();a.selectedId.set('two');a.quickTrade.set(true);a.tradeSide.set('short');a.tradeStop.set('85000');a.quickStage.set('target');a.persistAttempt();
  const b=make();b.restoreAttempt();assert.equal(b.selectedId(),'two');assert.equal(b.quickStage(),'target');assert.equal(b.tradeSide(),'short');assert.equal(b.tradeStop(),'85000');assert.equal(b.expanded(),true);
  b.chooseCase('two');assert.equal(b.quickTrade(),true);b.confirmed.set(true);b.visibleIndex.set(57);b.toggleRecent();
  const c=make();c.restoreAttempt();assert.equal(c.visibleIndex(),57);assert.equal(c.confirmed(),true);assert.equal(c.quickTrade(),true);assert.equal(c.quickStage(),null);assert.equal(c.recent(),true);
+ c.visibleIndex.set(74);c.originalClosedAt.set(70);c.continuedTrades.set([{entryIndex:72,closeIndex:null,side:'long',equity:10000,positionSize:1000,feePercent:0.1}]);c.setChartWindow('85');c.persistAttempt();
+ const extended=make();extended.restoreAttempt();assert.equal(extended.visibleIndex(),74);assert.equal(extended.originalClosedAt(),70);assert.equal(extended.chartWindow(),'85');assert.deepEqual(extended.continuedTrades(),c.continuedTrades());
+ const legacy=JSON.parse(stored.get('attempt'));delete legacy.window;delete legacy.marketEnd;legacy.index=70;legacy.recent=true;legacy.zoom15=true;stored.set('attempt',JSON.stringify(legacy));
+ const migrated=make();migrated.restoreAttempt();assert.equal(migrated.chartWindow(),'15');assert.equal(migrated.visibleIndex(),70);assert.equal(migrated.continuedTrades().length,0);
  c.reset();assert.equal(c.quickTrade(),false);assert.equal(c.visibleIndex(),49);assert.equal(stored.size,0);const d=make();d.restoreAttempt();assert.equal(d.expanded(),false);
  stored.set('attempt',JSON.stringify({id:'two',index:99}));d.restoreAttempt();assert.equal(d.expanded(),false);
 });
@@ -362,4 +371,69 @@ test('all thirty cases retain observed controls and all 54 events without foreca
  assert.equal(events,54);assert.equal(empty,1);assert.equal(forecastCases,14);
  assert.match(html,/@if\(graph\(\).compact\)\{\s*<div class="replay-chart-key">/);
  assert.match(html,/t.chartLevels/);assert.match(html,/t.chartEvents/);assert.match(html,/f.period/);
+});
+
+test('visible plus and minus zoom controls share at most five smooth steps',()=>{
+ const code='class ZoomHarness { '+['zoomChartIn','zoomChartOut','zoomChart','setChartWindow'].map(member).join('\n')+' }';
+ const Zoom=new Function('nextChartWindow',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return ZoomHarness;')(zoomExports.nextChartWindow);
+ for(const count of [24,30,60,100,128,365]){
+  let calls=0;
+  const z=Object.assign(new Zoom(),{chartWindow:sig('all'),recent:sig(false),zoom15:sig(false),totalVisibleCandles:()=>count,rows(){return Array(zoomExports.chartWindowCount(this.chartWindow(),count)).fill(0)},persistAttempt(){calls++;}});
+  const inwards=[count];for(let i=0;i<6;i++){z.zoomChartIn();if(inwards.at(-1)!==z.rows().length)inwards.push(z.rows().length);}
+  assert.equal(z.rows().length,15);assert.ok(inwards.length<=6);
+  if(count===128)assert.deepEqual(inwards,[128,85,45,15]);if(count===365)assert.deepEqual(inwards,[365,240,160,85,45,15]);
+  const before=calls;z.zoomChartIn();assert.equal(calls,before);
+  const outwards=[15];for(let i=0;i<6;i++){z.zoomChartOut();if(outwards.at(-1)!==z.rows().length)outwards.push(z.rows().length);}
+  assert.deepEqual(outwards,[...inwards].reverse());assert.equal(z.chartWindow(),'all');
+  const end=calls;z.zoomChartOut();assert.equal(calls,end);
+  z.setChartWindow('30');if(count>30){z.zoomChartOut();assert.ok(z.rows().length>30);}
+ }
+ assert.match(html,/class="replay-zoom-controls"/);assert.match(html,/\(click\)="zoomChartIn\(\)"/);assert.match(html,/\(click\)="zoomChartOut\(\)"/);
+});
+
+test('all 30 archives retain the original checkpoint and only reveal real contiguous future candles',()=>{
+ const values=name=>{const code=ts.transpileModule(readFileSync(new URL(name,root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;const out={};new Function('exports',code)(out);return out;};
+ const {replaySources}=values('historical-replay-source.data.ts'),{coinloreCandles}=values('coinlore-candles.data.ts');
+ const code=ast.statements.filter(s=>ts.isFunctionDeclaration(s)&&['continuedReplayCandles','replaySlice','maxStoredReplayIndex'].includes(s.name?.text)).map(s=>s.getText(ast)).join('\n');
+ const out={};new Function('exports','HISTORY_DAYS','MARKET_END',ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(out,100,'2026-12-24');
+ let extended=0;
+ for(const c of replaySources){
+  const original={...c,candles:coinloreCandles.slice(c.marketStartIndex,c.marketStartIndex+c.revealIndex+1),historyBefore:coinloreCandles.slice(0,c.marketStartIndex)};
+  const all=out.continuedReplayCandles(original,coinloreCandles);
+  assert.deepEqual(all.slice(0,original.candles.length),original.candles);
+  assert.equal(all.at(-1)[0],'2026-12-24');assert.equal(out.maxStoredReplayIndex(c),all.length-1);
+  assert.equal(c.revealIndex-c.cutoffIndex,c.id==='X8C7ZgOL'?27:28);
+  if(all.length>original.candles.length)extended++;
+  for(const i of [c.cutoffIndex,c.revealIndex,all.length-1]){
+   const visible=out.replaySlice(original,i,false,all);assert.equal(visible.at(-1)[0],all[i][0]);assert.equal(new Set(visible.map(r=>r[0])).size,visible.length);assert.ok(visible.every(r=>r[0]<=all[i][0]));
+  }
+ }
+ assert.equal(extended,29);
+});
+
+test('first end stops at author checkpoint, subsequent playback admits multiple learner trades without resetting feedback or completion',()=>{
+ const h=makeHarness();
+ const original=h.playbackCandles(),all=[...original,['S3',110,112,103,105,1],['S4',105,117,104,115,1],['S5',115,116,99,100,1]];
+ h.playbackCandles=()=>all;h.playbackEnd=()=>all.length-1;
+ h.startQuickTrade('long');h.reveal(7);assert.equal(h.visibleIndex(),2);assert.equal(h.completionCount,1);assert.equal(h.canClosePractice(),true);assert.equal(h.canOpenPractice(),false);
+ h.closePracticeTrade();const before=h.originalPosition();assert.equal(before.manual,true);assert.equal(before.result.exit,110);
+ h.openContinuedTrade('short');assert.equal(h.displayedPosition().plan.entry,110);assert.equal(h.displayedPosition().continuation,true);
+ h.reveal(1);assert.equal(h.visibleIndex(),3);assert.equal(h.displayedPosition().result.exit,105);h.closePracticeTrade();const closed=h.displayedPosition();assert.equal(closed.manual,true);
+ h.reveal(1);assert.deepEqual(h.displayedPosition(),closed);assert.deepEqual(h.originalPosition(),before);
+ h.openContinuedTrade('long');assert.equal(h.displayedPosition().plan.entry,115);h.reveal(10);assert.equal(h.visibleIndex(),5);assert.equal(h.completionCount,1);assert.equal(h.canReveal(),false);assert.equal(h.canClosePractice(),true);
+ h.closePracticeTrade();assert.equal(h.canOpenPractice(),false);assert.equal(h.continuedTrades().length,2);assert.deepEqual(h.originalPosition(),before);
+ h.reset();assert.equal(h.continuedTrades().length,0);assert.equal(h.originalClosedAt(),null);
+});
+
+test('close button remains in one fixed slot and enables immediately; early exits do not unlock author feedback',()=>{
+ const h=makeHarness();
+ assert.equal(h.canClosePractice(),false);
+ h.startQuickTrade('long');assert.equal(h.canClosePractice(),true);
+ h.closePracticeTrade();assert.equal(h.originalClosedAt(),0);assert.equal(h.canClosePractice(),false);assert.equal(h.canOpenPractice(),true);
+ const initial=h.originalPosition();assert.equal(initial.manual,true);assert.equal(initial.result.exit,100);
+ h.openContinuedTrade('short');assert.equal(h.canClosePractice(),true);assert.equal(h.finished(),false);
+ h.reveal(1);assert.equal(h.displayedPosition().result.exit,103);h.closePracticeTrade();assert.equal(h.canClosePractice(),false);assert.equal(h.finished(),false);
+ h.reveal(1);assert.equal(h.finished(),true);assert.equal(h.completionCount,1);assert.deepEqual(h.originalPosition(),initial);
+ assert.equal((html.match(/class="replay-close-practice"/g)||[]).length,1);assert.match(html,/class="replay-close-practice" \[disabled\]="!canClosePractice\(\)"/);
+ const css=readFileSync(new URL('historical-replay.component.scss',root),'utf8');assert.match(css,/replay-close-practice:disabled\{[^}]*opacity:1/);
 });

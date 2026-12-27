@@ -1,5 +1,6 @@
 import type { ReplayCase, ReplayCandle } from '../replay/historical-replay.data';
 import { HISTORY_DAYS } from '../replay/replay-model';
+import { chartWindowCount,parseChartWindow,type ChartWindow } from '../chart-zoom';
 import type { TradeSide, TradeResult } from '../replay/replay-position';
 import { evaluateTrade,planMarketPosition,valueTrade } from '../replay/replay-position';
 export const FREE_ANALYSIS_KEY='arapov-free-analysis-v1';
@@ -10,9 +11,24 @@ export interface Point {index:number;price:number;}
 export type Mark=({kind:'level';price:number}|{kind:'trend'|'ray'|'zone';a:Point;b:Point}|{kind:'brush';points:Point[]})&{createdDays?:number;geometry?:true};
 export interface BoundarySnapshot {day:number;stop:number|null;target:number|null;}
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
-export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:'15'|'30'|'all';boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;}
+export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow;boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;}
 export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
+/** Free analysis can continue through the already available market archive,
+ * while author-scenario cases and their original metadata remain untouched. */
+export type FreeReplayCase=ReplayCase&{readonly legacyRevealIndex:number};
+export function extendFreeCase(c:ReplayCase,market:readonly ReplayCandle[]):FreeReplayCase{
+ const candles=market.slice(c.marketStartIndex);
+ if(candles.length<c.candles.length||!c.candles.every((row,i)=>row.every((v,j)=>v===candles[i]?.[j])))throw new Error('Free analysis archive mismatch: '+c.id);
+ for(let i=c.candles.length;i<candles.length;i++){
+  const [date,o,h,l,close,v]=candles[i];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||![o,h,l,close,v].every(Number.isFinite)||l<=0||l>Math.min(o,close)||h<Math.max(o,close)||v<0||Date.parse(date)-Date.parse(candles[i-1][0])!==86400000)throw new Error('Free analysis archive gap: '+c.id);
+ }
+ const future=candles.slice(c.cutoffIndex+1),entry=candles[c.cutoffIndex][4],end=future.at(-1)!;
+ const low=future.reduce((a,b)=>b[3]<a[3]?b:a),high=future.reduce((a,b)=>b[2]>a[2]?b:a);
+ return {...c,legacyRevealIndex:c.revealIndex,candles,revealIndex:candles.length-1,
+  stats:{initialClose:entry,firstStepClose:future[0][4],endClose:end[4],windowLow:low[3],windowHigh:high[2],changePct:(end[4]/entry-1)*100,lowDate:low[0],highDate:high[0]}};
+}
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 // Negative chart-local positions denote older real candles in the added prefix.
 export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
@@ -117,6 +133,18 @@ export function evaluateFree(plan:FreePlan,c:ReplayCase,days:number,manualDay:nu
  const manual=validManual&&!entryBarUncertain&&result.reason==='marked';
  return {status:'filled',fill,date,result,entryBarUncertain,closed:!entryBarUncertain&&(result.reason!=='marked'||manual),manual};
 }
+/** Each new market position is an independent generation. A prior position's
+ * result remains intact until the learner explicitly chooses Buy or Sell. */
+export function canOpenPosition(a:FreeAttempt,c:ReplayCase):boolean{
+ const plan=planFor(a,c);if(!plan)return true;
+ const result=evaluateFree(plan,c,a.days,a.closedAtDay);
+ return result?.status==='filled'&&result.closed||result?.status==='cancelled'||result?.status==='pending'&&a.days>=c.revealIndex-c.cutoffIndex;
+}
+export function openMarketTrade(a:FreeAttempt,c:ReplayCase,side:TradeSide,epoch:string):FreeAttempt|null{
+ if(!epoch||epoch.length>120||!canOpenPosition(a,c))return null;
+ const price=c.candles[c.cutoffIndex+a.days]?.[4];if(!priceValid(price))return null;
+ return withPrice({...noTrade(a),side,tradeEpoch:epoch,decisionChecked:hasDecision(a,c)},price,'entry');
+}
 function isPoint(v:any,c:ReplayCase,days:number):v is Point{return v&&Number.isInteger(v.index)&&v.index>=startIndex(c)&&v.index<=c.cutoffIndex+days&&priceValid(v.price);}
 export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):FreeState{
  const first=cases[0]?.id??'';const fallback={id:first,attempts:{}};
@@ -127,11 +155,17 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
  for(const c of cases){
   const r=data.attempts[c.id];if(!r||typeof r!=='object')continue;
   let a=emptyAttempt();
-  if(r.viewWindow==='15'||r.viewWindow==='30')a.viewWindow=r.viewWindow;
+  a.viewWindow=parseChartWindow(r.viewWindow);
   if(typeof r.resetEpoch==='string'&&r.resetEpoch.length<=120)a.resetEpoch=r.resetEpoch;
+  if(typeof r.tradeEpoch==='string'&&r.tradeEpoch.length>0&&r.tradeEpoch.length<=120)a.tradeEpoch=r.tradeEpoch;
   a.days=Number.isInteger(r.days)?Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,r.days)):0;
   a.compared=a.days>0&&r.compared===true;
-  a.decisionChecked=r.decisionChecked===true;a.completed=r.completed===true&&a.days===c.revealIndex-c.cutoffIndex;
+  a.decisionChecked=r.decisionChecked===true;
+  // Preserve completion already earned at the previous 28-day limit.
+  // A new, previously incomplete scenario earns credit only at the archive end.
+  const legacy=(c as Partial<FreeReplayCase>).legacyRevealIndex;
+  a.completed=r.completed===true&&(a.days===c.revealIndex-c.cutoffIndex||
+    Number.isInteger(legacy)&&legacy!<=c.revealIndex&&a.days>=legacy!-c.cutoffIndex&&a.decisionChecked);
   a.marks=Array.isArray(r.marks)?r.marks.slice(0,MAX_MARKS).flatMap((m:any):Mark[]=>{
    if(!m||typeof m!=='object')return [];const createdDays=Number.isInteger(m.createdDays)&&m.createdDays>=0?Math.min(a.days,m.createdDays):0;
    if(m.kind==='level'&&priceValid(m.price))return [{kind:'level',price:m.price,createdDays}];
@@ -146,7 +180,7 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
     if(priceValid(r.target)&&(a.side==='long'?r.target>r.entry:r.target<r.entry))a.target=r.target;
     if(Array.isArray(r.boundaryChanges)&&r.boundaryChanges.length){
      const h:BoundarySnapshot[]=[];let previous=a.tradeStartDay-1,valid=true;
-     for(const item of r.boundaryChanges.slice(0,30)){
+     for(const item of r.boundaryChanges.slice(0,c.revealIndex-c.cutoffIndex+1)){
       if(!item||!Number.isInteger(item.day)||item.day<=previous||item.day<a.tradeStartDay||item.day>a.days){valid=false;break;}
       const ref=item.day===a.tradeStartDay?a.entry!:c.candles[c.cutoffIndex+item.day][4];
       if(!validBounds(a.side!,ref,item.stop,item.target)){valid=false;break;}
@@ -231,7 +265,7 @@ export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:n
  return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/Math.max(1,plotBottom-12)*(range.hi-range.lo))};
 }
 
-export function visibleWindow(c:ReplayCase,a:FreeAttempt){const rows=visibleRows(c,a.days),count=a.viewWindow==='15'?15:a.viewWindow==='30'?30:rows.length;return rows.slice(-count);}
+export function visibleWindow(c:ReplayCase,a:FreeAttempt){const rows=visibleRows(c,a.days),count=chartWindowCount(a.viewWindow,rows.length);return rows.slice(-count);}
 export function windowStart(c:ReplayCase,a:FreeAttempt){return startIndex(c)+visibleRows(c,a.days).length-visibleWindow(c,a).length;}
 export function appendBrushSample(points:readonly Point[],p:Point):Point[]{
  if(points.length<MAX_BRUSH_POINTS)return [...points,p];
@@ -260,7 +294,7 @@ export function mergeAttemptChanges(base:FreeAttempt,next:FreeAttempt,latest:Fre
    merged.marks=[...merged.marks,...additions].slice(0,MAX_MARKS);
   }
  }
- const trade=(a:FreeAttempt)=>({side:a.side,entry:a.entry,stop:a.stop,target:a.target,tradeStartDay:a.tradeStartDay,closedAtDay:a.closedAtDay,boundaryChanges:a.boundaryChanges??[]});
+ const trade=(a:FreeAttempt)=>({side:a.side,entry:a.entry,stop:a.stop,target:a.target,tradeStartDay:a.tradeStartDay,closedAtDay:a.closedAtDay,boundaryChanges:a.boundaryChanges??[],tradeEpoch:a.tradeEpoch});
  if(!same(trade(base),trade(next))&&same(trade(base),trade(latest))&&latest.days<=base.days)Object.assign(merged,trade(next));
  if(base.viewWindow!==next.viewWindow)merged.viewWindow=next.viewWindow;
  merged.compared=latest.compared||next.compared;

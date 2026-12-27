@@ -19,27 +19,31 @@
       <div class="replay-chart-tools">
         <span>@if(!confirmed()&&quickStage()&&!quickError()){
           <span class="replay-step-hint-long">{{quickHint}}</span><span class="replay-step-hint-short" [attr.title]="quickHint">{{quickStage()==='stop'?tr.quickStopShort:tr.quickTargetShort}}</span>
-        }@else{ {{confirmed()?t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}} }</span>
-        @if(rows().length>15||recent()){<button type="button" class="replay-quiet" [attr.aria-pressed]="recent()" (click)="toggleChartWindow()">{{nextChartWindow}}</button>}
+        }@else{ {{confirmed()?(finished()?t.continuation+' · ':t.authorPeriod+' · ')+t.dateAfter+': '+daysRevealed()+' / '+maxDays():t.instruction}} }</span>
+        <div class="replay-zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" class="replay-secondary" [disabled]="rows().length>=totalVisibleCandles()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut" (click)="zoomChartOut()">−</button><button type="button" class="replay-secondary" [disabled]="rows().length<=15" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn" (click)="zoomChartIn()">+</button></div>
       </div>
-      @if(!confirmed()){
-        <div class="replay-quick-trade">
-          <div class="replay-quick-controls" role="group" [attr.aria-label]="tr.quickTitle">
-            <button type="button" class="replay-option replay-quick-buy" [attr.aria-pressed]="quickTrade()&&tradeSide()==='long'" (click)="startQuickTrade('long')">{{tr.quickBuy}}</button>
-            <button type="button" class="replay-option replay-quick-sell" [attr.aria-pressed]="quickTrade()&&tradeSide()==='short'" (click)="startQuickTrade('short')">{{tr.quickSell}}</button>
-            @if(quickTrade()){<button type="button" class="replay-quiet" (click)="cancelQuickTrade()">{{tr.quickCancel}}</button>}
-          </div>
-          @if(quickStage()&&quickError()){<p class="replay-quick-hint replay-error" role="status">{{quickHint}}</p>}
-          @else if(quickTrade()&&!activeTradePlan()){<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
+      <div class="replay-quick-trade replay-locked-entry replay-practice-toolbar" aria-live="polite">
+        <div class="replay-practice-main">
+          @if(!confirmed()&&originalClosedAt()===null){
+            <div class="replay-quick-controls" role="group" [attr.aria-label]="tr.quickTitle">
+              <button type="button" class="replay-option replay-quick-buy" [attr.aria-pressed]="quickTrade()&&tradeSide()==='long'" (click)="startQuickTrade('long')">{{tr.quickBuy}}</button>
+              <button type="button" class="replay-option replay-quick-sell" [attr.aria-pressed]="quickTrade()&&tradeSide()==='short'" (click)="startQuickTrade('short')">{{tr.quickSell}}</button>
+              @if(quickTrade()){<button type="button" class="replay-quiet" (click)="cancelQuickTrade()">{{tr.quickCancel}}</button>}
+            </div>
+            @if(quickStage()&&quickError()){<p class="replay-quick-hint replay-error" role="status">{{quickHint}}</p>}
+            @else if(quickTrade()&&!activeTradePlan()){<p class="replay-quick-hint replay-error" role="status">{{tradeError()}}</p>}
+          }@else{
+            @if(displayedPosition();as position){
+              <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span>
+              <span [attr.title]="position.result.reason==='ambiguous'?tradeReason(position.result.reason):null">{{positionStatus(position)}}</span>
+              <strong class="replay-chart-pnl" [class.replay-positive]="position.result.net>=0" [class.replay-negative]="position.result.net<0">{{position.result.net>0?'+':''}}{{number(position.result.net,2)}} {{moneyUnit}}</strong>
+            }@else{<span>{{t.observationStatus}}</span>}
+            @if(canOpenPractice()){<div class="replay-quick-controls replay-continuation-buttons"><button type="button" class="replay-option replay-quick-buy" (click)="openContinuedTrade('long')">{{tr.quickBuy}}</button><button type="button" class="replay-option replay-quick-sell" (click)="openContinuedTrade('short')">{{tr.quickSell}}</button></div>}
+            @if(continuedError()){<p class="replay-error" role="status">{{t.invalidContinuation}}</p>}
+          }
         </div>
-      }@else if(displayedPosition();as position){
-        <div class="replay-quick-trade replay-locked-entry" aria-live="polite">
-          <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span>
-          <span [attr.title]="position.result.reason==='ambiguous'?tradeReason(position.result.reason):null">{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):position.result.reason==='ambiguous'?tr.ambiguousShort:tradeReason(position.result.reason)}}</span>
-        </div>
-      }@else{
-        <div class="replay-quick-trade replay-locked-entry" role="status">{{t.observationStatus}} · {{t.dateAfter.toLowerCase()}}: {{daysRevealed()}}</div>
-      }
+        <button type="button" class="replay-close-practice" [disabled]="!canClosePractice()" (click)="closePracticeTrade()">{{t.closeTrade}}</button>
+      </div>
       <div class="replay-chart" #chartWrap>
         <svg [class.replay-armed]="quickStage()" (click)="placeQuickLevel($event)" [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+symbol()+' · '+date(latest()[0])">
           <title>{{t.graph}} · {{date(latest()[0])}}</title>
@@ -55,16 +59,16 @@
             @if(a.y2-a.y1>1){<line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="a.y2" [attr.y2]="a.y2"/>}
           }
           @for(f of graph().highlights;track f.i){@if(!f.point){<rect class="replay-focus-zone" [class.replay-focus-primary]="f.primary" [attr.x]="f.x" [attr.y]="f.y" [attr.width]="f.width" [attr.height]="f.height" rx="4"/>}}
-          @if(showTradeEntry()){<line class="replay-quick-entry-line" [class.replay-sell-entry]="tradeSide()==='short'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="quickEntryY()" [attr.y2]="quickEntryY()"/>}
-          @for(c of graph().candles;track c.r[0]){<line class="replay-candle-wick" [attr.data-candle-date]="c.r[0]" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" stroke-width="1.25"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
-          @if(tradeEntryPoint();as point){<circle class="replay-trade-entry-marker" [class.replay-sell-entry]="tradeSide()==='short'" [attr.cx]="point.x" [attr.cy]="point.y" r="5" [attr.data-entry-date]="point.date"><title>{{tradeSide()==='long'?tr.quickBuy:tr.quickSell}} · {{price(tradeEntry())}} {{quoteDisplay}}</title></circle>}
+          @if(showTradeEntry()&&chartTradeEntry()>=graph().lo&&chartTradeEntry()<=graph().hi){<line class="replay-quick-entry-line" [class.replay-sell-entry]="chartTradeSide()==='short'" [attr.x1]="graph().left" [attr.x2]="graph().left+graph().plotW" [attr.y1]="quickEntryY()" [attr.y2]="quickEntryY()"/>}
+          @for(c of graph().candles;track c.r[0]){<line class="replay-candle-wick" [attr.data-candle-date]="c.r[0]" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.wickTop" [attr.y2]="c.wickBottom" [attr.stroke]="c.color" [attr.stroke-width]="graph().wickW"/><rect [attr.x]="c.x-graph().bodyW/2" [attr.y]="c.bodyTop" [attr.width]="graph().bodyW" [attr.height]="c.bodyHeight" [attr.fill]="c.color" rx=".55"/>}
+          @if(tradeEntryPoint();as point){<circle class="replay-trade-entry-marker" [class.replay-sell-entry]="chartTradeSide()==='short'" [attr.cx]="point.x" [attr.cy]="point.y" r="5" [attr.data-entry-date]="point.date"><title>{{chartTradeSide()==='long'?tr.quickBuy:tr.quickSell}} · {{price(chartTradeEntry())}} {{quoteDisplay}}</title></circle>}
           <line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="graph().volumeBase-graph().volumeH-4" [attr.y2]="graph().volumeBase-graph().volumeH-4" stroke="var(--replay-grid)" stroke-width="1"/>
           @for(c of graph().candles;track c.r[0]){<rect class="replay-volume-bar" [attr.x]="c.x-graph().bodyW/2" [attr.y]="graph().volumeBase-c.volumeHeight" [attr.width]="graph().bodyW" [attr.height]="c.volumeHeight" [attr.fill]="c.color" opacity=".55" rx=".3"/>}
           @for(level of graph().levels;track level.type){
             @if(level.type!=='entry'&&!level.edge){<line [attr.x1]="graph().left" [attr.x2]="graph().w-graph().right" [attr.y1]="level.y" [attr.y2]="level.y" [attr.stroke]="level.color" stroke-width="1.6" stroke-dasharray="6 4"/>}
             <line [attr.x1]="graph().w-graph().right" [attr.x2]="graph().w-graph().right+3" [attr.y1]="level.y" [attr.y2]="level.labelY" [attr.stroke]="level.color" stroke-width="1.3"/>
             <rect [attr.x]="graph().w-graph().right+2" [attr.y]="level.labelY-9" [attr.width]="graph().right-3" height="18" rx="3" [attr.fill]="level.color"/>
-            <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'" [attr.textLength]="level.edge&&axisPrice(level.price).length>7?graph().right-10:null" lengthAdjust="spacingAndGlyphs">{{level.edge==='above'?'↑ ':level.edge==='below'?'↓ ':level.type==='entry'?(tradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}<title>{{level.type==='stop'?tr.stop:level.type==='target'?tr.target:tr.entry}}: {{axisPrice(level.price)}}</title></text>
+            <text [attr.x]="graph().w-graph().right+5" [attr.y]="level.labelY+4" class="replay-level-label" [class.replay-entry-axis]="level.type==='entry'" [attr.textLength]="level.edge&&axisPrice(level.price).length>7?graph().right-10:null" lengthAdjust="spacingAndGlyphs">{{level.edge==='above'?'↑ ':level.edge==='below'?'↓ ':level.type==='entry'?(chartTradeSide()==='long'?'Buy ':'Sell '):''}}{{axisPrice(level.price)}}<title>{{level.type==='stop'?tr.stop:level.type==='target'?tr.target:tr.entry}}: {{axisPrice(level.price)}}</title></text>
           }
           @for(a of graph().authorLevels;track a.i){
             <line class="replay-author-level" [class.replay-author-bearish]="a.kind==='resistance'" [attr.x1]="a.labelX-4" [attr.x2]="a.labelX" [attr.y1]="a.center" [attr.y2]="a.labelY"/>
@@ -104,20 +108,21 @@
     <div class="replay-reveal" #revealControls role="group" [attr.aria-label]="t.dateAfter">
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(1)">{{t.revealDay}}</button>
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
-      <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())" [attr.aria-label]="t.revealAll"><span class="replay-reveal-long">{{t.revealAll}} →</span><span class="replay-reveal-short" aria-hidden="true">{{t.revealAllShort}} →</span></button>
+      <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())" [attr.aria-label]="finished()?t.continueEnd:t.revealAll"><span class="replay-reveal-long">{{finished()?t.continueEnd:t.revealAll}} →</span><span class="replay-reveal-short" aria-hidden="true">{{finished()?t.continueShort:t.revealAllShort}} →</span></button>
       @if(confirmed()){<button type="button" class="replay-quiet replay-reset" (click)="reset()">{{t.again}}</button>}
     <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     </div>
+    @if(dataEnd()){<p class="replay-history-end">{{t.historyEnd}}: {{date(latest()[0])}}</p>}
     @if(!confirmed()&&!quickTrade()&&(tradeStop().trim()||tradeTarget().trim())&&!activeTradePlan()){<p class="replay-error replay-manual-incomplete" role="status">{{t.manualIncomplete}}</p>}
     @if(displayedPosition();as position){
       <section class="replay-result replay-trade-result replay-terminal" [class.replay-terminal-locked]="confirmed()" [attr.aria-label]="tr.positionTitle" aria-live="polite">
         <div class="replay-position-head">
-          <h4>{{tr.positionTitle}} <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span></h4>
-          <small>{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):tradeReason(position.result.reason)}}</small>
+          <h4>{{position.continuation?t.continuedPractice:t.currentPractice}} <span class="replay-position-side" [class.replay-position-sell]="position.plan.side==='short'">{{position.plan.side==='long'?'Buy':'Sell'}}</span></h4>
+          <small>{{positionStatus(position)}}</small>
         </div>
         <dl class="replay-metrics replay-position-metrics">
           <div><dt>{{tr.positionEntry}}</dt><dd>{{price(position.plan.entry)}} {{quoteDisplay}}</dd></div>
-          <div><dt>{{position.result.reason==='marked'?(finished()?tr.positionEndPrice:tr.positionPrice):tr.positionExit}}</dt><dd>{{price(position.result.exit)}} {{quoteDisplay}}</dd></div>
+          <div><dt>{{position.closed?tr.positionExit:tr.positionPrice}}</dt><dd>{{price(position.result.exit)}} {{quoteDisplay}}</dd></div>
           <div><dt>{{tr.positionSizeShort}}</dt><dd>{{number(position.plan.notional,2)}} {{moneyUnit}}</dd></div>
           <div class="replay-position-pnl"><dt [attr.title]="tr.note">{{tr.net}}</dt><dd [class.replay-positive]="position.result.net>=0" [class.replay-negative]="position.result.net<0">{{position.result.net>0?'+':''}}{{number(position.result.net,2)}} {{moneyUnit}}</dd></div>
         </dl>
@@ -131,6 +136,17 @@
         <p>{{t.change}}: <strong [class.replay-negative]="snapshot.change<0" [class.replay-positive]="snapshot.change>=0">{{signed(snapshot.change)}}</strong></p>
       </section>
     }
+    @if(finished()){
+      <section class="replay-result replay-final-result" aria-live="polite">
+        <h3>{{t.result}}</h3>
+        <small>{{t.originalCheckpoint}} · {{originalDays()}} {{t.days}}</small>
+        <p>{{selected().feedback[lang]}}</p>
+        <p class="replay-period-change">{{t.change}}: <strong [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</strong></p>
+        <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
+      </section>
+    }
+    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
+        @if(canOpenPractice()){<details class="replay-continued-settings" [open]="continuedError()"><summary>{{t.continuationSetup}}</summary><p>{{t.continuationHint}}</p><div class="replay-trade-fields"><div><label for="continued-equity">{{moneyLabel(tr.equity)}}</label><input id="continued-equity" type="text" inputmode="decimal" [value]="continuedInputs.equity" (input)="setContinuedInput('equity',$any($event.target).value)"></div><div><label for="continued-size">{{moneyLabel(tr.positionSize)}}</label><input id="continued-size" type="text" inputmode="decimal" [value]="continuedInputs.size" (input)="setContinuedInput('size',$any($event.target).value)"></div><div><label for="continued-fee">{{tr.fee}}</label><input id="continued-fee" type="text" inputmode="decimal" [value]="continuedInputs.fee" (input)="setContinuedInput('fee',$any($event.target).value)"></div></div></details>}
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">
         <h4 class="replay-trade-title"><button type="button" class="replay-trade-toggle" [attr.aria-expanded]="tradeExpanded()" aria-controls="replay-trade-content" (click)="tradeExpanded.set(!tradeExpanded())"><span>{{tr.title}}</span><span aria-hidden="true">{{tradeExpanded()?'⌄':'›'}}</span></button></h4>
@@ -138,9 +154,9 @@
           <div id="replay-trade-fields">
             <div class="replay-trade-entry"><span>{{quoteLabel(tr.entry)}}: <strong>{{price(tradeEntry())}} {{quoteDisplay}}</strong></span><small>{{tr.entryNote}}</small></div>
             <div class="replay-trade-fields">
-              <div><label for="replay-equity">{{moneyLabel(tr.equity)}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
-              <div><label for="replay-size">{{moneyLabel(tr.positionSize)}}</label><input id="replay-size" inputmode="decimal" type="text" [value]="tradeSize()" [readonly]="confirmed()" (input)="setTradeValue('size',$any($event.target).value)"/></div>
-              <div><label for="replay-fee">{{tr.fee}}</label><input id="replay-fee" inputmode="decimal" type="text" [value]="tradeFee()" [readonly]="confirmed()" (input)="setTradeValue('fee',$any($event.target).value)"/></div>
+              <div><label for="replay-equity">{{moneyLabel(tr.equity)}}</label><input id="replay-equity" inputmode="decimal" type="text" [value]="tradeEquity()" [readonly]="confirmed()||originalClosedAt()!==null" (input)="setTradeValue('equity',$any($event.target).value)"/></div>
+              <div><label for="replay-size">{{moneyLabel(tr.positionSize)}}</label><input id="replay-size" inputmode="decimal" type="text" [value]="tradeSize()" [readonly]="confirmed()||originalClosedAt()!==null" (input)="setTradeValue('size',$any($event.target).value)"/></div>
+              <div><label for="replay-fee">{{tr.fee}}</label><input id="replay-fee" inputmode="decimal" type="text" [value]="tradeFee()" [readonly]="confirmed()||originalClosedAt()!==null" (input)="setTradeValue('fee',$any($event.target).value)"/></div>
               </div>
             @if(calculatorPlan();as preview){
               <dl class="replay-metrics replay-trade-metrics replay-volume-preview">
@@ -150,12 +166,12 @@
             <button type="button" class="replay-quiet replay-exact-toggle" [attr.aria-expanded]="manualLevelsExpanded()" aria-controls="replay-exact-levels" (click)="manualLevelsExpanded.set(!manualLevelsExpanded())">{{tr.exactLevels}} {{manualLevelsExpanded()?'⌄':'›'}}</button>
             <div id="replay-exact-levels" [hidden]="!manualLevelsExpanded()">
             <fieldset class="replay-scenario"><legend>{{tr.side}}</legend><div class="replay-trade-sides">
-              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()" (click)="setTradeSide('long')">{{tr.long}}</button>
-              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()" (click)="setTradeSide('short')">{{tr.short}}</button>
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='long'" [disabled]="confirmed()||originalClosedAt()!==null" (click)="setTradeSide('long')">{{tr.long}}</button>
+              <button type="button" class="replay-option" [attr.aria-pressed]="tradeSide()==='short'" [disabled]="confirmed()||originalClosedAt()!==null" (click)="setTradeSide('short')">{{tr.short}}</button>
             </div></fieldset>
             <div class="replay-trade-fields replay-trade-levels">
-              <div><label for="replay-stop">{{quoteLabel(tr.stop)}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
-              <div><label for="replay-target">{{quoteLabel(tr.target)}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()" (input)="setTradeValue('target',$any($event.target).value)"/></div>
+              <div><label for="replay-stop">{{quoteLabel(tr.stop)}}</label><input id="replay-stop" inputmode="decimal" type="text" [value]="tradeStop()" [readonly]="confirmed()||originalClosedAt()!==null" (input)="setTradeValue('stop',$any($event.target).value)"/></div>
+              <div><label for="replay-target">{{quoteLabel(tr.target)}}</label><input id="replay-target" inputmode="decimal" type="text" [value]="tradeTarget()" [readonly]="confirmed()||originalClosedAt()!==null" (input)="setTradeValue('target',$any($event.target).value)"/></div>
             </div>
               @if(activeTradePlan();as plan){
                 @if(plan.riskPercent!==null||plan.plannedLoss!==null||plan.plannedProfit!==null){
@@ -171,15 +187,6 @@
         </div>
       </section>
     </div>
-    @if(finished()){
-      <section class="replay-result replay-final-result" aria-live="polite">
-        <h3>{{t.result}}</h3>
-        <p>{{selected().feedback[lang]}}</p>
-        <p class="replay-period-change">{{t.change}}: <strong [class.replay-positive]="selected().stats.changePct>=0" [class.replay-negative]="selected().stats.changePct<0">{{signed(selected().stats.changePct)}}</strong></p>
-        <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
-      </section>
-    }
-    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
     <small class="replay-save-note">{{persistent()?t.save:t.unavailable}}</small>
   </div>}
 </section>

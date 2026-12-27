@@ -105,3 +105,36 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  .analysis-shell.fullscreen{padding-inline:max(12px,calc((100vw - 1440px)/2));}
  .analysis-shell.fullscreen .fullscreen-toggle{right:max(9px,calc((100vw - 1440px)/2 + 8px));}
 }
+
+// Keep playback directly after the plot; the live position and its close
+// action are the very next compact row, without changing chart geometry.
+.outcome{padding:8px 10px;gap:5px}
+.position-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+.position-row p{font-size:.85rem;line-height:1.3;margin:0}
+.position-entry{flex:1 1 auto}
+.position-status{flex:1 1 auto;color:var(--fa-text)}
+.position-net{margin-left:auto;white-space:nowrap}
+.position-net strong{font-variant-numeric:tabular-nums}
+.analysis-shell .close-position{flex:0 0 auto;min-height:44px;padding:6px 10px;background:#bd5146;border-color:#bd5146;color:#fff;font-size:.86rem}
+.position-exit{font-size:.8rem;color:var(--fa-text);margin:0}
+@media(max-width:650px){
+ .outcome{padding:7px 8px}
+ .position-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}
+ .position-entry,.position-status{grid-column:1/-1}
+ .position-row p{font-size:.78rem}
+ .position-net{white-space:normal;margin-left:0;min-width:0}
+ .analysis-shell .close-position{font-size:.79rem;padding:5px 8px}
+}
+
+
+// A short status on the left, continuation action on the right.
+.next-situation{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:8px 10px}
+.next-situation-status{min-width:0;display:grid;gap:3px;flex:1 1 auto}
+.next-situation p{margin:0;font-size:.85rem;line-height:1.35}
+.next-situation button{margin-left:auto;flex:0 0 auto;padding:7px 12px;min-height:44px;font-size:.85rem}
+@media(max-width:650px){.next-situation{padding:7px 8px;gap:5px}.next-situation p{font-size:.8rem}.next-situation button{font-size:.8rem}}
+
+// The close control always occupies the same place, glowing coral only for an open position.
+.analysis-shell .close-position{margin-left:auto}
+.analysis-shell .close-position:disabled{background:#fff;border-color:var(--fa-border);color:var(--fa-muted);opacity:1;cursor:default}
+@media(max-width:650px){.position-idle .position-status{grid-column:1}.position-idle .close-position{grid-column:2}.position-row .close-position{justify-self:end}}
