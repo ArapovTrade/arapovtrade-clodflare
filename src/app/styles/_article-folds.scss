@@ -23,12 +23,12 @@ main article.article-folded [data-article-completion-practice]{margin-top:30px!i
 @media(max-width:600px){main article.article-folded [data-article-completion-practice]{margin-top:24px!important;}}
 
 
-// Only the explicitly identified leading illustration, never the article's
+// Only leading illustrations individually checked to exceed the ATR reference, never the article's
 // cover, section graphs, interactive exercises or sidebar pictures.
 @media (min-width:1000px){
   .free-courses_main-container main article img[data-article-intro-image]{
     display:block;
-    --article-intro-max-width:70%;
+    --article-intro-max-width:min(70%, 570px);
     max-width:var(--article-intro-max-width)!important;
     height:auto!important;
     object-fit:contain;
