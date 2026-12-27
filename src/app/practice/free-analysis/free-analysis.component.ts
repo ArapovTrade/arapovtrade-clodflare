@@ -23,7 +23,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly attempt=computed(()=>this.state().attempts[this.state().id]??emptyAttempt());
  readonly mode=signal<'analysis'|'trade'>('analysis');
 
- readonly tool=signal<'level'|'trend'|'brush'|'zone'|'crosshair'>('level');
+ readonly tool=signal<'level'|'trend'|'brush'|'zone'|'crosshair'>('crosshair');
  readonly first=signal<Point|null>(null);
  readonly cursor=signal<Point|null>(null);
  readonly brushDraft=signal<Point[]>([]);private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
@@ -143,7 +143,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const changedBarrier=demoBarrier(local)!==demoBarrier(optimistic);
   const next={...optimistic,id:this.ready()&&!changedBarrier?local.id:optimistic.id};
   const changed=JSON.stringify(local.attempts[local.id]??null)!==JSON.stringify(next.attempts[local.id]??null);
-  this.state.set(next);if(external&&(changed||changedBarrier)){this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);}
+  this.state.set(next);if(external&&next.id!==local.id){this.mode.set('analysis');this.tool.set('crosshair');}if(external&&(changed||changedBarrier)){this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);}
  }
  private enqueueOperation(op:StorageOperation){
   this.pendingOps.push(op);
@@ -237,7 +237,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const op:StorageOperation={id,created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'attempt',base,next,reset};
   this.state.set(this.applyOperation(local,op));this.enqueueOperation(op);
  }
- selectCase(id:string){const local=this.state();if(local.id===id||!this.cases().some(c=>c.id===id))return;const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:id,sourceId:local.id,barrier:demoBarrier(local),kind:'navigation'};this.state.set(this.applyOperation(local,op));this.mode.set('analysis');this.tool.set('level');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation(op);}
+ selectCase(id:string){const local=this.state();if(local.id===id||!this.cases().some(c=>c.id===id))return;const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:id,sourceId:local.id,barrier:demoBarrier(local),kind:'navigation'};this.state.set(this.applyOperation(local,op));this.mode.set('analysis');this.tool.set('crosshair');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation(op);}
  resetAccount(){const local=this.state();const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'account-reset'};this.state.set(this.applyOperation(local,op));this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.enqueueOperation(op);}
  randomSituation(){const id=randomCaseId(this.state(),this.cases());if(id)this.selectCase(id);}
  toggleFullscreen(){if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;
@@ -277,7 +277,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  previousSituation(){this.navigateSituation(this.previousCase());}
  reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c)this.update(advanceAttempt(this.attempt(),c,days));}
  closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.sltpOpen.set(null);this.update({...a,closedAtDay:a.days});}}
- reset(){this.sltpOpen.set(null);this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('level');}
+ reset(){this.sltpOpen.set(null);this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('crosshair');}
  x(i:number){return 12+(i+.5)*this.plotWidth/Math.max(1,this.rows().length);}
  rayEnd(a:Point,b:Point){const maxIndex=this.viewStart()+(this.plotRight-12)/this.plotWidth*this.rows().length-.5;const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
  xIndex(i:number){return this.x(i-this.viewStart());}
