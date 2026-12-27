@@ -143,3 +143,8 @@ test('confirmed legacy market trades retain their actual historical semantics; d
  v.plans[0]=plan({reason:0,level:103,step:4,reveal:0});assert.equal(plannedEntry(SCENES[0],restoreProgress(v).plans[0]),103);
  v.plans[0]=plan({reason:0,level:101,step:4,reveal:0});assert.equal(restoreProgress(v).plans[0].step,3);
 });
+
+test('empty numeric fields show an example without inventing a zero trade price',()=>{
+ const html=readFileSync(new URL('../src/app/deal-builder/deal-builder.component.html',import.meta.url),'utf8');
+ for(const key of ['level','stop','target','capital','risk'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*placeholder="0\.00"'));
+});

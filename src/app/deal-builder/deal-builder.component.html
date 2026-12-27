@@ -69,7 +69,7 @@
    <button type="button" data-control="skip" [class.selected]="p().side==='skip'" [attr.aria-pressed]="p().side==='skip'" (click)="chooseDirection('skip')">{{ t.skip }}</button>
   </div>
  } @else if(p().step===2){
-  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().level??''" (input)="field($event,'level')"></label></div>
+  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().level??''" (input)="field($event,'level')"></label></div>
  } @else if(p().step===3){
   <div class="deal-choices reasons">
    @for(reason of t.reasons;track $index){ <button type="button" [attr.data-reason]="$index" [class.selected]="p().reason===$index" [attr.aria-pressed]="p().reason===$index" (click)="chooseReason($index)">{{ reason }}</button> }
@@ -84,15 +84,15 @@
    <button type="button" data-control="set-target" class="buy" [class.selected]="tool()==='target'" [attr.aria-pressed]="tool()==='target'" (click)="setTool('target')">{{ t.setTarget }}</button>
   </div>
   <div class="deal-fields">
-   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().stop??''" (input)="field($event,'stop')"></label>
-   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().target??''" (input)="field($event,'target')"></label>
+   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().stop??''" (input)="field($event,'stop')"></label>
+   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().target??''" (input)="field($event,'target')"></label>
    @if(ratio!==null){<small>{{ t.ratio }}: {{ format(ratio!) }}:1</small>}
   </div>
   @if(!canNext){<p class="deal-error" role="alert">{{ t.invalidStops }}</p>}
  } @else if(p().step===5){
   <div class="deal-fields">
-   <label>{{ t.capital }}<input data-field="capital" type="number" inputmode="decimal" min=".01" max="10000000" step="any" [value]="p().capital??''" (input)="field($event,'capital')"></label>
-   <label>{{ t.risk }}<input data-field="risk" type="number" inputmode="decimal" min=".01" max="100" step="any" [value]="p().risk??''" (input)="field($event,'risk')"></label>
+   <label>{{ t.capital }}<input data-field="capital" type="number" inputmode="decimal" placeholder="0.00" min=".01" max="10000000" step="any" [value]="p().capital??''" (input)="field($event,'capital')"></label>
+   <label>{{ t.risk }}<input data-field="risk" type="number" inputmode="decimal" placeholder="0.00" min=".01" max="100" step="any" [value]="p().risk??''" (input)="field($event,'risk')"></label>
   </div>
   @if(calculation();as size){
    <div class="deal-metrics">

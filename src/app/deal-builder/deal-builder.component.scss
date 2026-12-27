@@ -59,3 +59,5 @@
 @media(max-width:380px){.deal-metric span{display:block}}
 
 .entry-dot{fill:#305e8e;stroke:white;stroke-width:2}
+
+.deal-builder input::placeholder{color:var(--muted);opacity:.7}
