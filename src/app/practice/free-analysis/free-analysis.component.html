@@ -6,7 +6,7 @@
 <p class="intro">{{t.intro}}</p>
 <div class="scenario">
 <div class="scenario-picker"><label>{{t.case}}
-<select [value]="c.id" (change)="selectCase($any($event.target).value)">
+<select [ngModel]="c.id" (ngModelChange)="selectCase($event)">
 @for(item of cases();track item.id;let i=$index){<option [value]="item.id">{{i+1}} / {{cases().length}} · {{item.candles[item.cutoffIndex][0]}}</option>}
 </select></label><button type="button" class="random-case" (click)="randomSituation()">{{randomFresh()?t.randomCase:t.randomSaved}}</button></div>
 <div class="scenario-date"><span>{{t.date}}</span><strong>{{rows()[rows().length-1][0]}}</strong></div>

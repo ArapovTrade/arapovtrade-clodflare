@@ -70,11 +70,15 @@ export function isReplayFragment(fragment: string | null): boolean {
   return fragment === 'practice-free-analysis' || fragment === 'practice-replay-workshop' || fragment === 'historical-replay' || /^replay-route-(?:beginner|markets|price|indicators|volume|system|risk|psychology|crypto|expectations)$/.test(fragment ?? '');
 }
 
-// Archive pagination and review links update the address with pushState,
-// so the Angular route may still hold the previous review's fragment.
+// The archive, learning routes and workshop update the browser fragment
+// directly (including restoration on reload). Angular's snapshot can be stale.
 export function currentLibraryFragment(location: Pick<Location, 'pathname' | 'hash'> | null,
                                        snapshot: string | null): string | null {
-  if (!location?.pathname.endsWith('/freestudying/arapov-tradingview-ideas-6-years')) return snapshot;
+  if (!location) return snapshot;
+  const path = location.pathname;
+  const ownsFragment = path.endsWith('/freestudying/arapov-tradingview-ideas-6-years') ||
+    /^\/(?:ru|uk|en)\/freestudying\/(?:trading-practice|library-knowledge-map)\/?$/.test(path);
+  if (!ownsFragment) return snapshot;
   const id = location.hash.slice(1).split('?', 1)[0];
   return /^[\w-]+$/.test(id) ? id : null;
 }

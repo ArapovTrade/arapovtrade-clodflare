@@ -116,12 +116,16 @@ test('every module has a separate practice index with exact direct exercise link
    assert.equal(links.length,counts[i]);
    for(const link of links){
     const href=attr(link,'href');assert.ok(!visited.has(href));visited.add(href);
-    if(href.startsWith('#')){
-     const id=href.slice(1),t=members.filter(n=>attr(n,'id')===id);
+    const coursePrefix=`/${lang}/freestudying/freeeducation#`;
+    if(href.startsWith(coursePrefix)){
+     const id=href.slice(coursePrefix.length),t=members.filter(n=>attr(n,'id')===id);
      assert.equal(t.length,1);assert.equal(attr(t[0],'data-course-practice-target'),'');
+     assert.equal(attr(link,'(click)'),`navigateTo('${id}', $event)`);
+     assert.equal(new URL(href,'https://arapovtrade.com/').pathname,`/${lang}/freestudying/freeeducation`);
     }else assert.ok([ `/${lang}/freestudying/order-types#order-execution-trainer`, `/${lang}/freestudying/crypto-perpetuals-margin#leverage-trainer`, `/${lang}/freestudying/risk-management#deposit-trainer`].includes(href));
    }
   }
   assert.equal(visited.size,28);
+  assert.deepEqual(new Set([...visited].filter(href=>href.startsWith(`/${lang}/freestudying/freeeducation#`)).map(href=>href.split('#')[1])),new Set(targets.map(t=>attr(t,'id'))));
  }
 });

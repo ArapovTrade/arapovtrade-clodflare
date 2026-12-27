@@ -1,5 +1,6 @@
 import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
+import {FormsModule} from '@angular/forms';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
@@ -11,7 +12,7 @@ const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean};
 type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
-@Component({selector:'app-free-analysis',standalone:true,templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
+@Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
  @Input() lang:ReplayLanguage='ru';
  private readonly doc=inject(DOCUMENT);

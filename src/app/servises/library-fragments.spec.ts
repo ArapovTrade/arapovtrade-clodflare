@@ -45,6 +45,30 @@ describe('Localized links', () => {
     expect(currentLibraryFragment(null, 'topic-03')).toBe('topic-03');
   });
 
+  it('uses the actual selected learning route or workshop fragment after history changes and reload', () => {
+    for (const lang of ['ru', 'uk', 'en']) {
+      const map = '/' + lang + '/freestudying/library-knowledge-map';
+      const workshop = '/' + lang + '/freestudying/trading-practice';
+      expect(currentLibraryFragment({ pathname: map, hash: '#learning-route-price' }, 'learning-route-beginner')).toBe('learning-route-price');
+      expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-topic-price' }, 'practice-topic-beginner')).toBe('practice-topic-price');
+      expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-topic-price' }, null)).toBe('practice-topic-price');
+      expect(currentLibraryFragment({ pathname: workshop, hash: '#practice-catalog-group-risk' }, null)).toBe('practice-catalog-group-risk');
+      expect(currentLibraryFragment({ pathname: workshop + '/', hash: '#practice-free-analysis' }, null)).toBe('practice-free-analysis');
+      expect(currentLibraryFragment({ pathname: workshop, hash: '' }, 'practice-topic-price')).toBeNull();
+      expect(currentLibraryFragment({ pathname: map, hash: '' }, 'learning-route-price')).toBeNull();
+      expect(currentLibraryFragment({ pathname: workshop, hash: '#invalid/fragment' }, 'practice-topic-price')).toBeNull();
+    }
+  });
+
+  it('does not override Angular fragments on FAQ or unrelated articles', () => {
+    const location = { pathname: '/ru/freestudying/trading-faq-getting-started', hash: '#question-f004' };
+    const fragment = currentLibraryFragment(location, 'question-p001-s06');
+    expect(fragment).toBe('question-p001-s06');
+    expect(translatedFragment(fragment, 'ru', 'en')).toBe('question-en-trading-for-beginners-06');
+    expect(currentLibraryFragment({ pathname: '/ru/freestudying/chart-reading', hash: '#topic-02' }, 'topic-03')).toBe('topic-03');
+    expect(currentLibraryFragment({ pathname: '/ru/freestudying/trading-practice-extra', hash: '#practice-topic-price' }, 'topic-04')).toBe('topic-04');
+  });
+
   it('distinguishes shared questions from similar numbering', () => {
     expect(translatedFragment('question-f004', 'uk', 'en')).toBe('question-en-f004');
     expect(translatedFragment('question-en-n010', 'en', 'ru')).toBe('question-n010');

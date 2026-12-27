@@ -123,9 +123,15 @@ test('thematic questions belong to their lesson and every check is reachable',()
 
 test('translations preserve examples, unit labels and the logic of the answers',()=>{
   function numbers(text, lang) {
-    const normalized=lang==='en' ? text.replaceAll(',','') : text.replace(/(?<=\d)\s(?=\d{3}(?!\d))/g,'').replaceAll(',','.');
+    const normalized=lang==='en' ? text.replace(/\bfour-hour\b/gi,'4-hour').replace(/\bzero\b/gi,'0').replaceAll(',','') : text.replace(/четыр[её]хчасов[а-яё]*|чотиригодинн[а-яіїєґ]*/gi,'4-hour').replace(/(?<=\d)\s(?=\d{3}(?!\d))/g,'').replaceAll(',','.');
     return (normalized.match(/\d+(?:\.\d+)?/g)??[]).map(Number).sort();
   }
+  // A spelled-out timeframe and its numerical notation mean exactly the same value.
+  assert.deepEqual(numbers('four-hour chart', 'en'), [4]);
+  assert.deepEqual(numbers('4-hour chart', 'en'), [4]);
+  assert.deepEqual(numbers('zero are allowed', 'en'), [0]);
+  assert.deepEqual(numbers('четырёхчасовым трендом', 'ru'), [4]);
+  assert.deepEqual(numbers('чотиригодинним трендом', 'uk'), [4]);
   for(const x of [...practiceTasks,...selfChecks]){
     for(const field of [x.prompt,x.explanation,x.question,x.answer,...(x.options??[])].filter(Boolean)){
       for(const lang of langs){
@@ -135,17 +141,21 @@ test('translations preserve examples, unit labels and the logic of the answers',
     }
   }
   const byId=Object.fromEntries(selfChecks.map(q=>[q.id,q]));
-  for(const [l,back,stop,volume] of [
-    ['ru',/вернулась под/i,/стоп/i,/объём/i],
-    ['uk',/повернулася під/i,/стоп/i,/обся[гз]/i],
-    ['en',/back below/i,/stop/i,/volume/i]
+  // The current questions put the observed evidence in the prompt and ask the
+  // learner for its conclusion. Validate the actual prompt and answer separately.
+  for(const [l,back,stop,volume,rejected,belowLow,aboveHigh] of [
+    ['ru',/вернулся под/i,/стоп/i,/объём/i,/нет\. цена не удержалась выше зоны/i,/под минимумом отката/i,/над его максимумом/i],
+    ['uk',/повернувся під/i,/стоп/i,/обся[гз]/i,/ні\. ціна не утрималася вище зони/i,/під мінімумом відкату/i,/над його максимумом/i],
+    ['en',/back below/i,/stop/i,/volume/i,/no\. price failed to hold above the zone/i,/below the pullback low/i,/above the pullback high/i]
   ]){
     const answer=id=>byId['self-'+id].answer[l];
-    assert.match(answer('working-with-levels-2'),back);
-    assert.match(answer('working-with-levels-2'),volume);
+    const question=id=>byId['self-'+id].question[l];
+    assert.match(question('working-with-levels-2'),back);
+    assert.match(question('working-with-levels-2'),volume);
+    assert.match(answer('working-with-levels-2'),rejected);
     assert.match(answer('fear-1'),stop);
-    assert.match(answer('howToLeave-1'),/\b2\b/);
-    assert.match(answer('howToLeave-1'),/\b4\b/);
+    assert.match(answer('howToLeave-1'),belowLow);
+    assert.match(answer('howToLeave-1'),aboveHigh);
     assert.match(answer('adx-direction'),/−DI/);
     assert.match(answer('adx-direction'),/\+DI/);
   }
