@@ -11,7 +11,7 @@ export const materialPracticeGroups: readonly MaterialPracticeGroup[] = [
     {"slug": "crypto-perpetuals-margin", "fragment": "leverage-trainer", "title": {"ru": "Тренажёр кредитного плеча и маржи", "uk": "Тренажер кредитного плеча та маржі", "en": "Leverage and margin simulator"}},
     {"slug": "order-types", "fragment": "order-execution-trainer", "title": {"ru": "Тренажёр исполнения ордеров", "uk": "Тренажер виконання ордерів", "en": "Order execution simulator"}},
     {"slug": "risk-management", "fragment": "deposit-trainer", "title": {"ru": "Тренажёр управления депозитом", "uk": "Тренажер управління депозитом", "en": "Account balance simulator"}},
-    {"slug": "trading-practice", "fragment": "historical-replay", "title": {"ru": "Тренажёр исторических торговых сценариев", "uk": "Тренажер історичних торгових сценаріїв", "en": "Historical trading scenario trainer"}},
+    {"slug": "trading-practice", "fragment": "practice-free-analysis", "title": {"ru": "Торговый тренажёр", "uk": "Торговий тренажер", "en": "Trading simulator"}},
   ] },
   { id: "technical", title: {"ru": "Технический анализ", "uk": "Технічний аналіз", "en": "Technical analysis"}, icon: "chart", links: [
     {"slug": "ai-in-trading", "fragment": "article-topic-practice", "title": {"ru": "Проверка расчётов ИИ", "uk": "Перевірка розрахунків ШІ", "en": "Checking AI calculations"}},

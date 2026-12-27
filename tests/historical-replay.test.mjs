@@ -89,20 +89,23 @@ test('long and short outcomes, gaps, same candle uncertainty, fees and mark-to-m
  const later=evaluateTrade(p,[row(100,111,98,109),row(90,92,89,91)]);assert.equal(later.reason,'target');assert.equal(later.exit,110);
 });
 function nodes(html){const out=[];function walk(n){out.push({...n,attrs:Object.fromEntries((n.attrs||[]).map(a=>[a.name,a.value]))});for(const ch of n.childNodes??[])walk(ch);}walk(parse(html));return out;}
-test('all locales expose ordinary practice and trainer links, unique entry anchors and original sources in static HTML',()=>{
- const dist='dist/project-arapov/browser/';
+test('all locales expose one trading simulator, canonical links and legacy entry anchors in static HTML',()=>{
+ const dist=process.env.ARAPOV_BROWSER_DIST??'dist/project-arapov/browser/';
  if(!existsSync(new URL(dist,root)))return;
  for(const l of langs){
   const practice=l+'/freestudying/trading-practice',map=l+'/freestudying/library-knowledge-map';
   const p=nodes(read(dist+practice+'/index.html')),m=nodes(read(dist+map+'/index.html'));
-  assert.equal(p.filter(n=>n.attrs.id==='historical-replay').length,1,l);
-  assert.equal(p.filter(n=>n.attrs.id==='historical-replay-panel').length,0,'model loaded only on interaction');
-  for(const r of routes){assert.equal(p.filter(n=>n.attrs.id==='replay-route-'+r.id).length,1,l+r.id);assert.ok(m.some(n=>n.attrs.href==='/'+practice+'#replay-route-'+r.id&&n.attrs.class?.includes('learning-replay-button')),l+r.id);}
-  for(const c of historicalReplay.cases){assert.ok(p.some(n=>n.attrs.href===c.sourceUrl),l+c.id);assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);}
+  assert.equal(p.filter(n=>n.attrs.id==='historical-replay').length,1,l+' legacy alias');
+  assert.equal(p.filter(n=>n.attrs.id==='practice-free-analysis').length,1,l+' canonical');
+  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,l+' single trainer');
+  assert.equal(p.filter(n=>n.tagName==='app-historical-replay').length,0,l+' retired author trainer');
+  for(const r of routes)assert.equal(p.filter(n=>n.attrs.id==='replay-route-'+r.id).length,1,l+r.id);
+  assert.equal(m.filter(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'&&n.attrs.class?.includes('learning-replay-button')).length,routes.length,l+' route links');
+  for(const c of historicalReplay.cases)assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);
   const homepage=read(dist+(l==='uk'?'index.html':l+'/main/index.html'));
-  const labels={ru:'30 учебных графиков',uk:'30 навчальних графіків',en:'30 educational charts'};
+  const labels={ru:'30 учебных графиков',uk:'30 навчальних графіків',en:'30 educational Bitcoin charts'};
   assert.ok(homepage.includes(labels[l]),l+' homepage case count');
-  const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#historical-replay'),l);
+  const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'),l);
  }
 });
 

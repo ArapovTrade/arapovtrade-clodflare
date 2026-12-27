@@ -6,6 +6,10 @@ describe('Workshop reload view state',()=>{
     expect(parsePracticeView(JSON.stringify(view),view.hash)).toEqual(view as any);
     expect(parsePracticeView(JSON.stringify({...view,y:0,tile:null}),view.hash)?.tile).toBeNull();
   });
+  it('migrates the old replay tile to the unified terminal without changing the saved hash or scroll',()=>{
+    const old={...view,hash:'#historical-replay',tile:'practice-replay-workshop'};
+    expect(parsePracticeView(JSON.stringify(old),old.hash)).toEqual({...old,tile:'practice-free-analysis'} as any);
+  });
   it('rejects a different hash, invalid scroll coordinates, route, card, mode and index',()=>{
     expect(parsePracticeView(JSON.stringify(view),'')).toBeNull();
     for(const bad of [{y:-1},{y:Infinity},{y:1e9},{tile:'other'},{route:'https://external'},{group:'<x>'},{mode:'other'},{index:-1},{index:200}]){

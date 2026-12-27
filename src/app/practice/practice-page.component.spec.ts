@@ -62,7 +62,7 @@ describe('Workshop progress and navigation', () => {
     expect(page.solved()).toBe(0);
   });
 
-  it('keeps the chosen route, tab and current question when jumping to catalog or replay', () => {
+  it('keeps the chosen route, tab and current question when jumping to catalog or trainer', () => {
     const fixture = TestBed.createComponent(PracticePageComponent);
     fixture.detectChanges();
     const page = fixture.componentInstance;
@@ -72,7 +72,7 @@ describe('Workshop progress and navigation', () => {
       page.switchMode('self');
       page.step(1);
       const index = page.currentIndex();
-      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay']) {
+      for (const fragment of ['#practice-material-catalog', '#practice-catalog-group-indicators', '#historical-replay', '#replay-route-risk', '#practice-replay-workshop', '#practice-free-analysis']) {
         history.replaceState(history.state, '', location.pathname+location.search+fragment);
         page['syncHash']();
         expect(page.selectedRoute()).toBe('markets');
@@ -82,7 +82,7 @@ describe('Workshop progress and navigation', () => {
     } finally { history.replaceState(history.state, '', before); }
   });
 
-  it('opens the correct tile for existing route and replay fragments without resetting replay navigation', () => {
+  it('opens only the unified tile for existing route and trainer fragments without resetting route navigation', () => {
     const fixture = TestBed.createComponent(PracticePageComponent);
     fixture.detectChanges();
     const page = fixture.componentInstance;
@@ -90,7 +90,7 @@ describe('Workshop progress and navigation', () => {
     const routeTile = document.createElement('details');
     routeTile.id = 'practice-route-workshop';
     const replayTile = document.createElement('details');
-    replayTile.id = 'practice-replay-workshop';
+    replayTile.id = 'practice-free-analysis';
     document.body.append(routeTile,replayTile);
     try {
       history.replaceState(history.state, '', location.pathname+location.search+'#practice-topic-markets');
@@ -100,9 +100,11 @@ describe('Workshop progress and navigation', () => {
       page.switchMode('self');
       page.step(1);
       const index = page.currentIndex();
-      history.replaceState(history.state, '', location.pathname+location.search+'#historical-replay');
-      page['syncHash']();
-      expect(replayTile.open).toBe(true);
+      for(const fragment of ['#historical-replay','#replay-route-risk','#practice-replay-workshop','#practice-free-analysis']){
+        history.replaceState(history.state, '', location.pathname+location.search+fragment);
+        page['syncHash']();
+        expect(replayTile.open).toBe(true);
+      }
       expect(page.selectedRoute()).toBe('markets');
       expect(page.mode()).toBe('self');
       expect(page.currentIndex()).toBe(index);

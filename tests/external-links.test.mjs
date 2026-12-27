@@ -47,8 +47,13 @@ test('only library and external links in article text open a new tab', () => {
         if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);
         continue;
       }
+      // The simulator's required data attribution is an external source link.
+      if (file === 'practice/free-analysis/free-analysis.component.html' && attrs.href === 'https://www.coinlore.com') {
+        if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);
+        continue;
+      }
       // The practice simulator is a course action rather than a reading link.
-      const coursePractice = /home-(ru|uk|en)-fourty-five\.component\.html$/.test(file) && /^\/(ru|uk|en)\/freestudying\/trading-practice#historical-replay$/.test(attrs.href ?? '');
+      const coursePractice = /home-(ru|uk|en)-fourty-five\.component\.html$/.test(file) && /^\/(ru|uk|en)\/freestudying\/trading-practice#practice-free-analysis$/.test(attrs.href ?? '');
       if (!inText || coursePractice || !isReadingLink(attrs.href)) {
         if (attrs.target && attrs.target !== '_self') issues.push(location);
         continue;

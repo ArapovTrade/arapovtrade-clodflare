@@ -1,7 +1,7 @@
 // View state is tab-local and is consulted only on an actual document reload.
 // Cold links and history traversal retain their normal fragment navigation.
 const WORKSHOP = /^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/;
-export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-replay-workshop','practice-free-analysis'] as const;
+export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-free-analysis'] as const;
 export type PracticeTileId = typeof PRACTICE_TILE_IDS[number];
 export interface PracticeViewState {
   hash: string; y: number; tile: PracticeTileId|null; group: string|null;
@@ -22,6 +22,7 @@ function key(view: Window) { return RELOAD_KEY+view.location.pathname+view.locat
 export function parsePracticeView(raw: string|null, hash: string): PracticeViewState|null {
   try {
     const s=JSON.parse(raw??'null');
+    if(s?.tile==='practice-replay-workshop')s.tile='practice-free-analysis';
     if(!s||s.hash!==hash||!Number.isFinite(s.y)||s.y<0||s.y>1000000||
       !(s.tile===null||PRACTICE_TILE_IDS.includes(s.tile))||
       !(s.group===null||typeof s.group==='string'&&/^[a-z-]+$/.test(s.group))||
@@ -58,7 +59,7 @@ export function savePracticeView(doc:Document,state:PracticeViewState){
 export function practiceScrollY(doc:Document):number{
   const w=doc.defaultView;if(!w)return 0;
   // The terminal freezes the body at -scrollY while its overlay is open.
-  const lock=doc.querySelector('app-free-analysis[data-free-analysis-fullscreen],app-historical-replay[data-replay-fullscreen]');
+  const lock=doc.querySelector('app-free-analysis[data-free-analysis-fullscreen]');
   if(lock&&doc.body.style.position==='fixed'){const y=-parseFloat(doc.body.style.top);if(Number.isFinite(y)&&y>=0)return y;}
   return Math.max(0,w.scrollY);
 }

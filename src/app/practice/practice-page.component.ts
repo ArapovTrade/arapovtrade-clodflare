@@ -6,18 +6,17 @@ import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, unitKey, 
 import { LearningProgressService } from '../learning/learning-progress.service';
 import { PracticeTask, practiceTasks } from './practice.data';
 import { selfChecks, SelfCheck } from './selfcheck.data';
-import { HistoricalReplayComponent } from './replay/historical-replay.component';
 import { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
 import { practiceVisuals } from './practice-visuals.data';
 import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracticeLink } from './material-practice-catalog.data';
-import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl } from './practice-view-state';
+import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl, suppressPracticeReloadAnchor } from './practice-view-state';
 
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
 const labels = {
- ru:{title:'Практикум по трейдингу',intro:["Выберите интересующую тему из 100 заданий и тренажёров курса и статей. Закрепляйте теорию в 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам.", "В тренажёре торговых сценариев разбирайте 30 исторических графиков биткоина по публикациям 2026 года. Принимайте решения и оценивайте риск и результат учебных сделок с помощью калькулятора позиции.", "В тренажёре разметки графика подготовьтесь к работе в торговом терминале: отмечайте уровни и линии тренда, рисуйте кистью и проверяйте учебные сделки на исторических свечах."],library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',retrySolved:'Повторить без потери зачёта',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
- uk:{title:'Практикум з трейдингу',intro:["Оберіть цікаву для вас тему серед 100 завдань і тренажерів курсу та статей. Закріплюйте теорію в 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами.", "У тренажері торгових сценаріїв розбирайте 30 історичних графіків біткоїна за публікаціями 2026 року. Ухвалюйте рішення й оцінюйте ризик і результат навчальних угод за допомогою калькулятора позиції.", "У тренажері розмітки графіка підготуйтеся до роботи в торговому терміналі: позначайте рівні й лінії тренду, малюйте пензлем і перевіряйте навчальні угоди на історичних свічках."],library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',retrySolved:'Повторити без втрати зарахування',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
- en:{title:'Trading Practice Workshop',intro:["Choose a topic from 100 exercises and trainers in the course and articles. Reinforce the theory with 50 practical exercises and 64 self-check questions across ten learning routes.", "Explore 30 historical Bitcoin charts based on 2026 publications in the trading scenario trainer. Make decisions and use the position calculator to assess risk and the outcomes of practice trades.", "Prepare for working in a trading terminal with the chart markup trainer: mark levels and trend lines, draw with the brush, and test practice trades on historical candles."],library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',retrySolved:'Retry without losing credit',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
+ ru:{title:'Практикум по трейдингу',intro:["Выберите интересующую тему из 100 заданий и тренажёров курса и статей. Закрепляйте теорию в 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам.", "В торговом тренажёре анализируйте исторические графики биткоина, отмечайте уровни и линии тренда, открывайте учебные сделки и оценивайте результаты на учебном счёте."],library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',retrySolved:'Повторить без потери зачёта',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
+ uk:{title:'Практикум з трейдингу',intro:["Оберіть цікаву для вас тему серед 100 завдань і тренажерів курсу та статей. Закріплюйте теорію в 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами.", "У торговому тренажері аналізуйте історичні графіки біткоїна, позначайте рівні й лінії тренду, відкривайте навчальні угоди та оцінюйте результати на навчальному рахунку."],library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',retrySolved:'Повторити без втрати зарахування',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
+ en:{title:'Trading Practice Workshop',intro:["Choose a topic from 100 exercises and trainers in the course and articles. Reinforce the theory with 50 practical exercises and 64 self-check questions across ten learning routes.", "In the trading simulator, analyse historical Bitcoin charts, mark levels and trend lines, open practice trades, and review your results in a practice account."],library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',retrySolved:'Retry without losing credit',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
 } as const;
 const catalogLabels = {
  ru:{title:'Практика из курса и статей',subtitle:'Задания и тренажёры по темам',intro:'В разделе «Практика из курса и статей» собраны интерактивные задания и тренажёры по темам. Выберите интересующую тему и переходите непосредственно к практике.'},
@@ -27,26 +26,26 @@ const catalogLabels = {
 
 
 const tileLabels = {
- ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',replayTitle:'Тренажёр торговых сценариев',replayDescription:'Исторические графики BTC и учебные сделки',scenarios:'ситуаций',freeTitle:'Тренажёр разметки графика',freeDescription:'Освойте инструменты разметки графика и подготовьтесь к анализу в торговом терминале',freeMode:'Свободный режим'},
- uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',replayTitle:'Тренажер торгових сценаріїв',replayDescription:'Історичні графіки BTC та навчальні угоди',scenarios:'ситуацій',freeTitle:'Тренажер розмітки графіка',freeDescription:'Опануйте інструменти розмітки графіка й підготуйтеся до аналізу в торговому терміналі',freeMode:'Вільний режим'},
- en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',replayTitle:'Trading scenario trainer',replayDescription:'Historical BTC charts and practice trades',scenarios:'scenarios',freeTitle:'Chart markup trainer',freeDescription:'Master chart drawing tools and prepare for analysis in a trading terminal',freeMode:'Free practice'}
+ ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',scenarios:'графиков',freeTitle:'Торговый тренажёр',freeDescription:'Исторические графики BTC и учебный счёт'},
+ uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',scenarios:'графіків',freeTitle:'Торговий тренажер',freeDescription:'Історичні графіки BTC і навчальний рахунок'},
+ en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',scenarios:'charts',freeTitle:'Trading simulator',freeDescription:'Historical BTC charts and a practice account'}
 } as const;
 
 const workshopFaq = {
  ru:{title:'Часто задаваемые вопросы',items:[
   {question:'С какого раздела начать новичку?',answer:'Начните с практики по маршрутам и выберите направление «С нуля до демосчёта». Если уже знакомы с основами, откройте практику из курса и статей и выберите нужную тему.'},
   {question:'Как сохраняется прогресс без регистрации?',answer:'Прогресс сохраняется в этом браузере автоматически. При возвращении с того же устройства и браузера выполненные задания доступны, если данные сайта не были очищены. Регистрация не нужна.'},
-  {question:'Чем учебные схемы отличаются от исторических графиков?',answer:'Учебные схемы иллюстрируют конкретное правило на условных значениях. Исторические графики BTC/USD построены на дневных данных CoinLore. В тренажёре разметки графика можно нанести свою разметку и проверить идею, раскрывая последующие свечи. Все сделки учебные, без реальных денег.'}
+  {question:'Чем учебные схемы отличаются от исторических графиков?',answer:'Учебные схемы иллюстрируют конкретное правило на условных значениях. Исторические графики BTC/USD построены на дневных данных CoinLore. В торговом тренажёре можно нанести свою разметку и проверить идею, раскрывая последующие свечи. Все сделки учебные, без реальных денег.'}
  ]},
  uk:{title:'Часті запитання',items:[
   {question:'З якого розділу почати новачкові?',answer:'Почніть із практики за маршрутами та оберіть напрямок «З нуля до деморахунку». Якщо вже знайомі з основами, відкрийте практику з курсу та статей і оберіть потрібну тему.'},
   {question:'Як зберігається прогрес без реєстрації?',answer:'Прогрес автоматично зберігається в цьому браузері. Після повернення з того самого пристрою та браузера виконані завдання доступні, якщо дані сайту не було очищено. Реєстрація не потрібна.'},
-  {question:'Чим навчальні схеми відрізняються від історичних графіків?',answer:'Навчальні схеми ілюструють конкретне правило на умовних значеннях. Історичні графіки BTC/USD побудовані за денними даними CoinLore. У тренажері розмітки графіка можна зробити власну розмітку та перевірити ідею, відкриваючи наступні свічки. Усі угоди навчальні, без реальних грошей.'}
+  {question:'Чим навчальні схеми відрізняються від історичних графіків?',answer:'Навчальні схеми ілюструють конкретне правило на умовних значеннях. Історичні графіки BTC/USD побудовані за денними даними CoinLore. У торговому тренажері можна зробити власну розмітку та перевірити ідею, відкриваючи наступні свічки. Усі угоди навчальні, без реальних грошей.'}
  ]},
  en:{title:'Frequently asked questions',items:[
   {question:'Which section should a beginner start with?',answer:'Start with practice by learning route and choose the route from scratch to a demo account. If you know the basics, open the course and article practice and choose the topic you want to review.'},
   {question:'How is my progress saved without registration?',answer:'Progress is saved automatically in this browser. When you return on the same device and browser, completed exercises remain available if the site data has not been cleared. No registration is required.'},
-  {question:'How do illustrative charts differ from historical charts?',answer:'Illustrative charts explain a specific rule using hypothetical values. Historical BTC/USD charts use daily CoinLore data. In the chart markup trainer, you can mark up the chart and test your idea as subsequent candles are revealed. All trades are educational and use no real money.'}
+  {question:'How do illustrative charts differ from historical charts?',answer:'Illustrative charts explain a specific rule using hypothetical values. Historical BTC/USD charts use daily CoinLore data. In the trading simulator, you can mark up the chart and test your idea as subsequent candles are revealed. All trades are educational and use no real money.'}
  ]}
 } as const;
 
@@ -104,7 +103,7 @@ function selfCheckSource(task: SelfCheck): string {
 }
 
 @Component({
-    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, HistoricalReplayComponent, FreeAnalysisComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
  readonly lang: LearningLanguage;
@@ -132,6 +131,7 @@ export class PracticePageComponent implements OnDestroy {
  private hashListener?:()=>void;
  private storageListener?:(event:StorageEvent)=>void;
  private stopViewState?:()=>void;
+ private trainerAlignment?:AbortController;
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
    this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
    afterNextRender(()=>{
@@ -210,7 +210,6 @@ export class PracticePageComponent implements OnDestroy {
  get tiles(){return tileLabels[this.lang];}
  get faq(){return workshopFaq[this.lang];}
  openFreeAnalysisTile(event:Event,analysis:FreeAnalysisComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open)analysis.open();}
- openReplayTile(event:Event,replay:HistoricalReplayComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open && !replay.expanded())replay.toggle();}
  private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
@@ -245,13 +244,23 @@ export class PracticePageComponent implements OnDestroy {
      }
      if(!initial)return;
    }
-   if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){this.expandTile('practice-replay-workshop');if(hash==='#historical-replay'&&!initial)return;}
-   else if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');
-   else if(hash==='#practice-replay-workshop')this.expandTile('practice-replay-workshop');
-   else if(hash==='#practice-free-analysis')this.expandTile('practice-free-analysis');
-   const id=hash.replace(/^#(?:practice-(?:route|topic)-|replay-route-)/,'');
+   const trainer=hash==='#practice-free-analysis'||hash==='#practice-replay-workshop'||hash==='#historical-replay'||this.routes.some(r=>hash==='#replay-route-'+r.id);
+   if(trainer){this.expandTile('practice-free-analysis');if(!suppressPracticeReloadAnchor(this.document,hash.slice(1)))this.alignTrainer(hash);if(!initial)return;}
+   else{this.trainerAlignment?.abort();if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');}
+   // Legacy route-specific replay bookmarks now open the same unrestricted demo.
+   const id=trainer?'':hash.replace(/^#practice-(?:route|topic)-/,'');
    const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
    this.select(route.id,false);
+ }
+ /** Legacy and canonical links share the terminal. Align while lazy content
+  * settles, never during a reload or after a reader's deliberate scroll. */
+ private alignTrainer(hash:string){
+   const view=this.document.defaultView;if(!view)return;this.trainerAlignment?.abort();
+   const cancel=this.trainerAlignment=new AbortController(),stop=()=>cancel.abort();
+   for(const type of ['wheel','touchstart','pointerdown','keydown','hashchange'])view.addEventListener(type,stop,{passive:true,signal:cancel.signal});
+   const align=()=>{if(cancel.signal.aborted||view.location.hash!==hash)return;const tile=this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null;if(!tile?.open)return;const delta=tile.getBoundingClientRect().top-95;if(Math.abs(delta)>2)view.scrollTo({top:Math.max(0,view.scrollY+delta),behavior:'instant'});};
+   for(const delay of [0,80,220,500,1100,2200]){const timer=view.setTimeout(()=>{align();if(delay===2200)stop();},delay);cancel.signal.addEventListener('abort',()=>view.clearTimeout(timer),{once:true});}
+   void this.document.fonts?.ready.then(align);
  }
  select(id: string, changeHash = true) {
    if (!this.routes.some(r => r.id === id)) return;
@@ -286,5 +295,5 @@ export class PracticePageComponent implements OnDestroy {
  }
  timestamp(sec:number){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
  videoTimestamp(url:string){const seconds=Number(new URL(url).searchParams.get('t')?.replace(/s$/,''));return this.timestamp(seconds);}
- ngOnDestroy(){this.stopViewState?.();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}
+ ngOnDestroy(){this.trainerAlignment?.abort();this.stopViewState?.();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}
 }

@@ -4,6 +4,7 @@ import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow } from '../chart-zoom';
+import {preserveChartViewport} from '../chart-navigation-scroll';
 import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
@@ -38,7 +39,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
  private readonly onViewportResize=()=>{const w=this.doc.defaultView;if(w)this.viewportHeight.set(Math.round(w.visualViewport?.height??w.innerHeight));};
  private readonly fullscreenKey=(event:KeyboardEvent)=>{if(!this.fullscreen())return;if(event.key==='Escape'){event.preventDefault();this.exitFullscreen();return;}if(event.key!=='Tab')return;const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(!shell)return;const focusable=Array.from(shell.querySelectorAll<HTMLElement>('button:not([disabled]),select,summary,a[href],svg[tabindex="0"]')).filter(e=>e.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1)!;if(!shell.contains(this.doc.activeElement)||event.shiftKey&&this.doc.activeElement===first||!event.shiftKey&&this.doc.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}};
- private resize?:ResizeObserver;private dockObserver?:IntersectionObserver;private dockInView=false;private disposed=false;
+ private navigationAlignment?:AbortController;private resize?:ResizeObserver;private dockObserver?:IntersectionObserver;private dockInView=false;private disposed=false;
  private readonly tabId=Math.random().toString(36).slice(2)+Date.now().toString(36);
  private operationSeq=0;private pendingOps:StorageOperation[]=[];private draining=false;private canonicalAvailable=false;private retryStorage:number|undefined;private storageChannel?:BroadcastChannel;
  private readonly storageListener=(event:StorageEvent)=>{
@@ -122,7 +123,7 @@ export class FreeAnalysisComponent implements OnDestroy {
    if(typeof IntersectionObserver!=='undefined'){this.dockObserver=new IntersectionObserver(([entry])=>{this.dockInView=!!entry?.isIntersecting&&this.host.nativeElement.closest('details')?.open!==false;this.syncDockVisibility();});this.dockObserver.observe(this.host.nativeElement);}
   }catch{if(!this.disposed)this.failed.set(true);}finally{if(!this.disposed)this.loading.set(false);}
  }
- ngOnDestroy(){this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
+ ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
  private readStored():FreeState|null{try{const raw=this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY);return raw?restoreFreeState(raw,this.cases()):null;}catch{this.storageAvailable.set(false);return null;}}
  private writeStored(state:FreeState):boolean{try{this.doc.defaultView?.localStorage.setItem(FREE_ANALYSIS_KEY,JSON.stringify(state));return true;}catch{this.storageAvailable.set(false);return false;}}
@@ -240,14 +241,14 @@ export class FreeAnalysisComponent implements OnDestroy {
  selectCase(id:string){const local=this.state();if(local.id===id||!this.cases().some(c=>c.id===id))return;const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:id,sourceId:local.id,barrier:demoBarrier(local),kind:'navigation'};this.state.set(this.applyOperation(local,op));this.mode.set('analysis');this.tool.set('crosshair');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation(op);}
  resetAccount(){const local=this.state();const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'account-reset'};this.state.set(this.applyOperation(local,op));this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.enqueueOperation(op);}
  randomSituation(){const id=randomCaseId(this.state(),this.cases());if(id)this.selectCase(id);}
- toggleFullscreen(){if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;
+ toggleFullscreen(){this.navigationAlignment?.abort();if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;
   const save=(el:HTMLElement,names:string[])=>names.map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)] as [string,string,string]);
   this.scrollLock={x:w.scrollX,y:w.scrollY,body:save(body,['position','top','left','right','width','overflow']),html:save(html,['overflow']),focus:this.doc.activeElement instanceof HTMLElement?this.doc.activeElement:null,details:this.host.nativeElement.closest('details'),dockWasVisible:this.dockInView};
   body.style.setProperty('position','fixed','important');body.style.setProperty('top',-this.scrollLock.y+'px','important');body.style.setProperty('left',-this.scrollLock.x+'px','important');body.style.setProperty('right','0','important');body.style.setProperty('width','100%','important');body.style.setProperty('overflow','hidden','important');html.style.setProperty('overflow','hidden','important');
   this.onViewportResize();w.addEventListener('resize',this.onViewportResize);w.visualViewport?.addEventListener('resize',this.onViewportResize);this.doc.addEventListener('keydown',this.fullscreenKey);this.scrollLock.details?.addEventListener('toggle',this.fullscreenDetails);
   this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-free-analysis-fullscreen','');this.syncDockVisibility();w.requestAnimationFrame(()=>{const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(shell){shell.scrollTop=0;shell.querySelector<HTMLElement>('.fullscreen-toggle')?.focus({preventScroll:true});}});
  }
- exitFullscreen(restoreScroll=true){const lock=this.scrollLock;if(!lock)return;this.scrollLock=null;const w=this.doc.defaultView;
+ exitFullscreen(restoreScroll=true){this.navigationAlignment?.abort();const lock=this.scrollLock;if(!lock)return;this.scrollLock=null;const w=this.doc.defaultView;
   this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.onViewportResize);w?.visualViewport?.removeEventListener('resize',this.onViewportResize);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
   const restore=(el:HTMLElement,values:Array<[string,string,string]>)=>values.forEach(([name,value,priority])=>value?el.style.setProperty(name,value,priority):el.style.removeProperty(name));
   restore(this.doc.body,lock.body);restore(this.doc.documentElement,lock.html);
@@ -272,7 +273,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  cancelEdit(){this.abortBrush();this.editingMark.set(null);this.editingTrade.set(null);}
  editMark(i:number){const m=this.attempt().marks[i];if(!m)return;this.changeMode('analysis');this.changeTool(m.kind==='level'?'level':m.kind==='brush'?'brush':m.kind==='zone'?'zone':'trend');this.editingMark.set(i);}
  editTrade(kind:string){if(!this.canEditBoundary()||(kind!=='stop'&&kind!=='target'))return;this.changeMode('trade');this.editingTrade.set(kind);}
- private navigateSituation(c:ReplayCase|undefined){if(!c)return;this.selectCase(c.id);const w=this.doc.defaultView;w?.requestAnimationFrame(()=>this.host.nativeElement.querySelector('.chart-area')?.scrollIntoView({block:'center',behavior:w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}
+ private navigateSituation(c:ReplayCase|undefined){if(!c)return;this.navigationAlignment?.abort();this.navigationAlignment=preserveChartViewport(this.host.nativeElement,'.chart > svg',this.fullscreen()?'.analysis-shell':null,()=>this.selectCase(c.id));}
  nextSituation(){this.navigateSituation(this.nextCase());}
  previousSituation(){this.navigateSituation(this.previousCase());}
  reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c)this.update(advanceAttempt(this.attempt(),c,days));}

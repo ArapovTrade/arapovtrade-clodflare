@@ -11,7 +11,7 @@ const {selfChecks}=values('src/app/practice/selfcheck.data.ts');
 const {practiceVisuals}=values('src/app/practice/practice-visuals.data.ts');
 const routes=JSON.parse(read('src/app/learning/learning-routes.data.ts').match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
 const langs=['ru','uk','en'];
-const dist='dist/project-arapov/browser/';
+const dist=process.env.ARAPOV_BROWSER_DIST??'dist/project-arapov/browser/';
 function nodes(html){const result=[];function walk(n){result.push({...n,attrs:Object.fromEntries((n.attrs||[]).map(a=>[a.name,a.value]))});for(const c of n.childNodes??[])walk(c)}walk(parse(html));return result;}
 test('50 distinct localized practice tasks, five per learning route, and 64 self-checks',()=>{
  assert.equal(practiceTasks.length,50);assert.equal(new Set(practiceTasks.map(t=>t.id)).size,50);assert.equal(selfChecks.length,64);assert.equal(new Set(selfChecks.map(t=>t.id)).size,64);
@@ -85,7 +85,7 @@ test('homepage trainer link sits in one normal text paragraph, with no redundant
   assert.equal(paragraph.length,1,l);
   const links=paragraph[0].childNodes.filter(n=>n.tagName==='a');
   assert.equal(links.length,1,l);
-  assert.equal(links[0].attrs.find(a=>a.name==='href').value,'/'+l+'/freestudying/trading-practice#historical-replay');
+  assert.equal(links[0].attrs.find(a=>a.name==='href').value,'/'+l+'/freestudying/trading-practice#practice-free-analysis');
  }
 });
 

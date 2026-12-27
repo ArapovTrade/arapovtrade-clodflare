@@ -69,24 +69,14 @@
   </details>}
   </div>
   </details>
-  <details class="course-module practice-replay-module" id="practice-replay-workshop" name="practice-main-module" (toggle)="openReplayTile($event,replay)">
-    <summary class="practice-module-summary">
-      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-volume.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{tiles.replayTitle}}</h3>
-      <p class="course-module-description">{{tiles.replayDescription}}</p>
-      <span class="course-module-footer"><span>{{replay.cases.length}} {{tiles.scenarios}}</span><b class="course-module-progress">{{replay.completed().length}} / {{replay.cases.length}}</b></span>
-      <span class="course-module-progress-track" aria-hidden="true"><span [style.width.%]="replay.progress()"></span></span>
-    </summary>
-    <div class="course-module-body">
-      <app-historical-replay #replay [lang]="lang" [routeId]="selectedRoute()"></app-historical-replay>
-    </div>
-  </details>
   <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
     <summary class="practice-module-summary">
-      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <span class="practice-trainer-alias" id="historical-replay" aria-hidden="true"></span><span class="practice-trainer-alias" id="practice-replay-workshop" aria-hidden="true"></span>
+      @for(route of routes;track route.id){<span class="practice-trainer-alias" [attr.id]="'replay-route-'+route.id" aria-hidden="true"></span>}
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></span>
       <h3 class="course-module-title">{{tiles.freeTitle}}</h3>
       <p class="course-module-description">{{tiles.freeDescription}}</p>
-      <span class="course-module-footer"><span>{{tiles.freeMode}}</span></span>
+      <span class="course-module-footer"><span>30 {{tiles.scenarios}}</span></span>
     </summary>
     <div class="course-module-body">
       <app-free-analysis #freeAnalysis [lang]="lang"></app-free-analysis>

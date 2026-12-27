@@ -62,7 +62,7 @@ test('un-numbered simulator disclosure is in the practical module and separate f
   assert.equal(attr(cards[0],'data-course-part'),undefined);
   assert.equal([...all(cards[0].children)].filter(n=>cls(n,'course-chapter-number')).length,0);
   const link=[...all(cards[0].children)].find(n=>cls(n,'course-trainer-link'));
-  assert.equal(attr(link,'href'),`/${lang}/freestudying/trading-practice#historical-replay`);
+  assert.equal(attr(link,'href'),`/${lang}/freestudying/trading-practice#practice-free-analysis`);
  }
 });
 
