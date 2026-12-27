@@ -97,19 +97,26 @@ export class ArticlesService {
       'trading-faq': 'trading-faq.webp',
       'library-knowledge-map': 'library-learning-routes-v1.webp',
       'volume-analysis': 'volmarketanalisys.webp',
-      'market-microstructure': 'stockorderbook.webp',
+      'trading-practice': 'trading-practice.webp',
     };
     // Only sidebar cards use these copies.
     return this.ukrArtickles
       .filter(article => Object.hasOwn(thumbnails, article.linkUkr))
+      .sort((a,b)=>Number(b.linkUkr==='trading-practice')-Number(a.linkUkr==='trading-practice'))
       .map(article => {
         const file = thumbnails[article.linkUkr];
+        // Reuse the workshop's existing cover variants rather than introducing
+        // three more static assets for a sidebar-only link.
+        if(article.linkUkr==='trading-practice'){
+          const src='/assets/img/covers/544/trading-practice.webp.webp';
+          const sidebarSrcset=src+' 1x, /assets/img/covers/896/trading-practice.webp.webp 2x, /assets/img/content/trading-practice.webp 3x';
+          return {...article,imgUkr:src,imgUk:src,imgEn:src,sidebarSrcset};
+        }
         const thumbnail = '/assets/img/sidebar/' + file;
         // At 3x the visible square already uses all 210 original rows.
-        // For the order book, the original is also smaller than a lossless 2x copy.
         const sidebarSrcset = [
           `/assets/img/sidebar/70/${file} 1x`,
-          ...(file === 'stockorderbook.webp' ? [] : [`/assets/img/sidebar/140/${file} 2x`]),
+          `/assets/img/sidebar/140/${file} 2x`,
           `${thumbnail} 3x`,
         ].join(', ');
         return { ...article, imgUkr: thumbnail, imgUk: thumbnail, imgEn: thumbnail, sidebarSrcset };
