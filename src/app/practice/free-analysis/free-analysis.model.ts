@@ -240,6 +240,10 @@ export function reviewMark(mark:Mark,c:ReplayCase,days:number):MarkReview|null{
 export function completedCases(state:FreeState,cases:readonly ReplayCase[]):number{
  return cases.filter(c=>{const a=state.attempts[c.id];return !!a&&(a.completed||hasDecision(a,c)&&a.days>=c.revealIndex-c.cutoffIndex);}).length;
 }
+export function adjacentCase(state:FreeState,cases:readonly ReplayCase[],direction:'previous'|'next'):ReplayCase|undefined{
+ const index=cases.findIndex(c=>c.id===state.id);if(index<0||cases.length<2)return undefined;
+ return direction==='previous'?cases[index-1]:cases[(index+1)%cases.length];
+}
 export function nextIncompleteCase(state:FreeState,cases:readonly ReplayCase[]):ReplayCase|undefined{
  const index=cases.findIndex(c=>c.id===state.id);
  const order=[...cases.slice(index+1),...cases.slice(0,index)];

@@ -342,3 +342,17 @@
  .replay-reveal>.replay-data-source,.replay-reveal:has(>.replay-reset)>.replay-data-source{grid-row:3;grid-column:1/-1;min-height:24px}
  .replay-fullscreen .replay-reveal{grid-template-rows:44px auto auto}
 }
+
+
+// Two adjacent case navigation actions, with previous disabled at the first case.
+.replay-reveal>.replay-case-navigation{gap:6px}
+.replay-case-navigation .replay-secondary{min-height:44px;white-space:normal}
+@media(max-width:650px){
+ .replay-reveal>.replay-case-navigation{grid-column:1/-1;grid-row:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ .replay-case-navigation .replay-secondary,.replay-reveal>.replay-case-navigation .replay-primary{width:100%;min-width:0;font-size:12px;padding:6px 4px;line-height:1.2;grid-column:auto;grid-row:auto}
+ .replay-reveal>.replay-reset{grid-column:1;grid-row:3}
+ .replay-reveal:has(>.replay-reset)>.replay-data-source{grid-column:2/-1;grid-row:3}
+}
+@media(min-width:651px){
+ .replay-reveal>.replay-case-navigation .replay-primary,.replay-reveal>.replay-case-navigation .replay-secondary{font:700 13px/1.2 Lato,Arial,sans-serif;padding:7px 9px;min-height:44px}
+}

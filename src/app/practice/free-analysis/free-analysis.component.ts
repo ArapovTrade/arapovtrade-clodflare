@@ -4,7 +4,7 @@ import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow } from '../chart-zoom';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,mergeAttemptChanges,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,mergeAttemptChanges,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
@@ -57,7 +57,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly decisionMade=computed(()=>{const c=this.current();return !!c&&hasDecision(this.attempt(),c);});
  readonly revealAllowed=computed(()=>{const c=this.current();return !!c&&canReveal(this.attempt(),c)});
  readonly completedCount=computed(()=>completedCases(this.state(),this.cases()));
- readonly nextCase=computed(()=>nextIncompleteCase(this.state(),this.cases()));
+ readonly nextCase=computed(()=>adjacentCase(this.state(),this.cases(),'next'));
+ readonly previousCase=computed(()=>adjacentCase(this.state(),this.cases(),'previous'));
+ readonly remainingCase=computed(()=>nextIncompleteCase(this.state(),this.cases()));
  readonly randomFresh=computed(()=>randomCasePool(this.state(),this.cases()).fresh);
  readonly locked=computed(()=>{const a=this.attempt(),p=this.plan();return !!p&&(a.days>(p.tradeStartDay??0)||a.closedAtDay!==null);});
  readonly canOpenTrade=computed(()=>{const c=this.current();return !!c&&canOpenPosition(this.attempt(),c);});
@@ -249,7 +251,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  cancelEdit(){this.abortBrush();this.editingMark.set(null);this.editingTrade.set(null);}
  editMark(i:number){const m=this.attempt().marks[i];if(!m)return;this.changeMode('analysis');this.changeTool(m.kind==='level'?'level':m.kind==='brush'?'brush':m.kind==='zone'?'zone':'trend');this.editingMark.set(i);}
  editTrade(kind:string){if(!this.canEditBoundary()||(kind!=='stop'&&kind!=='target'))return;this.changeMode('trade');this.editingTrade.set(kind);}
- nextSituation(){const c=this.nextCase();if(c&&this.attempt().days===this.maxDays()){this.selectCase(c.id);const w=this.doc.defaultView;w?.requestAnimationFrame(()=>this.host.nativeElement.querySelector('.chart-area')?.scrollIntoView({block:'center',behavior:w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}}
+ private navigateSituation(c:ReplayCase|undefined){if(!c)return;this.selectCase(c.id);const w=this.doc.defaultView;w?.requestAnimationFrame(()=>this.host.nativeElement.querySelector('.chart-area')?.scrollIntoView({block:'center',behavior:w.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}
+ nextSituation(){this.navigateSituation(this.nextCase());}
+ previousSituation(){this.navigateSituation(this.previousCase());}
  reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c)this.update(advanceAttempt(this.attempt(),c,days));}
  closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.update({...a,closedAtDay:a.days});}}
  reset(){this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('level');}

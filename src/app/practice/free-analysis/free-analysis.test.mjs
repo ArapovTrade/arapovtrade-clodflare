@@ -429,3 +429,16 @@ test('all persisted shared chart zoom presets round-trip, including legacy 30, w
  assert.equal(chartZoom.nextChartWindow('30',128,'in'),'15');
  assert.equal(chartZoom.nextChartWindow('30',128,'out'),'45');
 });
+
+
+test('previous and next case navigation is chronological and independent of partial progress or completion',()=>{
+ const state={id:cases[0].id,attempts:{}};
+ assert.equal(m.adjacentCase(state,cases,'previous'),undefined);
+ assert.equal(m.adjacentCase(state,cases,'next').id,cases[1].id);
+ state.id=cases[10].id;state.attempts[state.id]={...m.emptyAttempt(),days:6};
+ const before=JSON.stringify(state);
+ assert.equal(m.adjacentCase(state,cases,'previous').id,cases[9].id);
+ assert.equal(m.adjacentCase(state,cases,'next').id,cases[11].id);
+ assert.equal(JSON.stringify(state),before);
+ state.id=cases.at(-1).id;assert.equal(m.adjacentCase(state,cases,'next').id,cases[0].id);
+});

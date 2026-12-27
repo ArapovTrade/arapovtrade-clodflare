@@ -110,7 +110,7 @@
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
       <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())" [attr.aria-label]="finished()?t.continueEnd:t.revealAll"><span class="replay-reveal-long">{{finished()?t.continueEnd:t.revealAll}} →</span><span class="replay-reveal-short" aria-hidden="true">{{finished()?t.continueShort:t.revealAllShort}} →</span></button>
       @if(confirmed()){<button type="button" class="replay-quiet replay-reset" (click)="reset()">{{t.again}}</button>}
-    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
+    <nav class="replay-case-navigation"><button type="button" class="replay-secondary previous-exercise" [disabled]="!previousCandidate()" (click)="previousCase()">{{t.previousCase}}</button><button type="button" class="replay-primary next-exercise" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
     <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     </div>
     @if(dataEnd()){<p class="replay-history-end">{{t.historyEnd}}: {{date(latest()[0])}}</p>}

@@ -78,7 +78,7 @@ const labels = {
   change:'Изменение цены',
   original:'Исходный сценарий публикации',
   theory:'Повторить теорию',
-  nextCase:'Следующее задание →',
+  nextCase:'Следующее задание →', previousCase:'← Предыдущее задание',
   firstCase:'К первому заданию →',
   nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',
   observationStatus:'Без позиции',
@@ -122,7 +122,7 @@ const labels = {
   change:'Зміна ціни',
   original:'Початковий сценарій публікації',
   theory:'Повторити теорію',
-  nextCase:'Наступне завдання →',
+  nextCase:'Наступне завдання →', previousCase:'← Попереднє завдання',
   firstCase:'До першого завдання →',
   nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',
   observationStatus:'Без позиції',
@@ -166,7 +166,7 @@ const labels = {
   change:'Price change',
   original:'Original publication scenario',
   theory:'Review the theory',
-  nextCase:'Next exercise →',
+  nextCase:'Next exercise →', previousCase:'← Previous exercise',
   firstCase:'Back to the first exercise →',
   nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',
   observationStatus:'No position',
@@ -237,6 +237,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  readonly continuedEquity=signal('');readonly continuedSize=signal('');readonly continuedFee=signal('');readonly continuedError=signal(false);
  readonly controlGroups=computed(()=>groupReplayControls(this.selected().anchors));
  readonly candidates=computed(()=>cases.slice(cases.indexOf(this.selectedMeta())+1));
+ readonly previousCandidate=computed(()=>cases[cases.indexOf(this.selectedMeta())-1]);
  readonly pricePrecision=computed(()=>{const p=this.selected().stats.initialClose;return p<.001?8:p<.1?6:p<2?5:p<100?3:2;});
  readonly axisPrecision=computed(()=>this.selected().stats.initialClose>=1000?0:this.pricePrecision());
  readonly symbol=computed(()=>this.selectedMeta().symbol.split(':').at(-1)??this.selectedMeta().symbol);
@@ -595,6 +596,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  chooseCase(id:string){const c=cases.find(item=>item.id===id);if(!c||c.id===this.selectedId())return;this.selectedId.set(c.id);this.reset();}
  reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.zoom15?.set(false);this.chartWindow?.set('all');this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.originalClosedAt?.set(null);this.continuedTrades?.set([]);this.continuedEquity?.set('');this.continuedSize?.set('');this.continuedFee?.set('');this.continuedError?.set(false);this.leaveQuickMode();this.persistAttempt();}
  nextCase(){this.newCase();this.scrollToTrainer();}
+ previousCase(){const previous=this.previousCandidate();if(!previous)return;this.chooseCase(previous.id);this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else{this.exitFullscreen();this.document.documentElement.classList.remove('replay-direct-load');}}
  private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);const align=!suppressPracticeReloadAnchor(this.document,hash.slice(1));void this.loadReplay(align);if(align)this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
  /** The trainer is below server-rendered exercises whose height changes on

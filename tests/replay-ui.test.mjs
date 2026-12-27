@@ -146,12 +146,12 @@ test('historical resistance levels have contrasting dashed lines and labels',()=
 });
 
 test('next exercise is present at every stage and selecting it wraps to the first without scoring skipped examples',()=>{
- const nav=html.slice(html.indexOf('class="replay-case-navigation"'),html.indexOf('</nav>',html.indexOf('class="replay-case-navigation"')));assert.match(nav,/\(click\)="nextCase\(\)"/);assert.doesNotMatch(nav,/disabled/);assert.match(nav,/candidates\(\).length\?t.nextCase:t.firstCase/);
+ const nav=html.slice(html.indexOf('class="replay-case-navigation"'),html.indexOf('</nav>',html.indexOf('class="replay-case-navigation"')));assert.match(nav,/\(click\)="nextCase\(\)"/);assert.match(nav,/\[disabled\]="!previousCandidate\(\)"/);assert.doesNotMatch(nav,/class="replay-primary next-exercise"[^>]*disabled/);assert.match(nav,/candidates\(\).length\?t.nextCase:t.firstCase/);
  const rows=[{id:'one',cutoffIndex:0},{id:'two',cutoffIndex:1},{id:'three',cutoffIndex:2}];
- const code='class NavHarness { '+['candidates','newCase','nextCase'].map(member).join('\n')+' }';
+ const code='class NavHarness { '+['candidates','previousCandidate','newCase','nextCase','previousCase'].map(member).join('\n')+' }';
  const Nav=new Function('computed','cases',ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return NavHarness;')(computed,rows);
  const n=new Nav();let current=rows[0],scrolls=0;n.selectedMeta=()=>current;n.chooseCase=id=>{current=rows.find(row=>row.id===id)};n.scrollToTrainer=()=>{scrolls++};
- for(const id of ['two','three','one','two']){n.nextCase();assert.equal(current.id,id)}assert.equal(scrolls,4);
+ for(const id of ['two','three','one','two']){n.nextCase();assert.equal(current.id,id)}n.previousCase();assert.equal(current.id,'one');n.previousCase();assert.equal(current.id,'one');assert.equal(scrolls,5);
 });
 
 test('chart has a real right-hand candle margin, compact legend and no permanent candle readout',()=>{
