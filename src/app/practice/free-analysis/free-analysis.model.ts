@@ -13,7 +13,7 @@ export interface BoundarySnapshot {day:number;stop:number|null;target:number|nul
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
 export interface FreeTrade {tradeEpoch:string;side:TradeSide;entry:number;stop:number|null;target:number|null;closedAtDay:number|null;tradeStartDay:number|null;boundaryChanges?:BoundarySnapshot[];}
 export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow;boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;otherPositions?:FreeTrade[];}
-export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];}
+export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];tradeBarrier?:string;}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
 /** Free analysis can continue through the already available market archive,
  * while author-scenario cases and their original metadata remain untouched. */
@@ -209,8 +209,9 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
  const appliedOps=Array.isArray(data.appliedOps)?data.appliedOps.filter((id:unknown):id is string=>typeof id==='string'&&id.length<=120).slice(-128):[];
  const realizedNet=typeof data.realizedNet==='number'&&Number.isFinite(data.realizedNet)?data.realizedNet:0;
  const retiredTradeIds=Array.isArray(data.retiredTradeIds)?[...new Set<string>(data.retiredTradeIds.filter((v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=120))]:[];
+ const tradeBarrier=typeof data.tradeBarrier==='string'&&data.tradeBarrier.length>0&&data.tradeBarrier.length<=120?data.tradeBarrier:undefined;
  const revision=Number.isInteger(data.revision)&&data.revision>=0?data.revision:0;
- return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
+ return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(tradeBarrier?{tradeBarrier}:{}),...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
  }catch{return fallback;}
 }
 function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
@@ -412,4 +413,48 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
  }
  const attempt=packPositions(chart,c,map,selected);
  return {...state,realizedNet,retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
+}
+
+/** The account generation rotates whenever the chart context changes or the
+ * account is reset. The barrier is persisted alongside account and attempts. */
+export function demoBarrier(state:FreeState){return state.tradeBarrier??'initial';}
+function clearAccountTrades(state:FreeState,cases:readonly ReplayCase[],settle:boolean,keepCase?:string):FreeState{
+ let realizedNet=settle?(state.realizedNet??0):0;const retired=new Set<string>(settle?state.retiredTradeIds??[]:[]),attempts={...state.attempts};
+ for(const c of cases){const a=attempts[c.id];if(!a||c.id===keepCase)continue;
+  for(const p of positionMap(a,c).values()){
+   const o=outcomeFor(positionAttempt(a,p),c);
+   // Previously closed results are never credited again. Unknown intraday or
+   // unfilled legacy positions are canceled, not assigned a made-up execution.
+   if(settle&&o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch))realizedNet+=o.result.net;
+   if(settle)retired.add(p.tradeEpoch);
+  }
+  attempts[c.id]={...noTrade(a),tradeEpoch:undefined,otherPositions:undefined};
+ }
+ return {...state,realizedNet,retiredTradeIds:[...retired],attempts};
+}
+/** Migrate previously allowed cross-graph positions without dropping their P/L.
+ * The saved graph retains its open positions on initial activation/reload. */
+export function migrateDemoContext(state:FreeState,cases:readonly ReplayCase[]):FreeState{
+ if(state.tradeBarrier)return state;
+ return {...clearAccountTrades(state,cases,true,state.id),tradeBarrier:'initial'};
+}
+export function switchDemoCase(state:FreeState,cases:readonly ReplayCase[],caseId:string,epoch:string,barrier:string,sourceId=state.id):FreeState{
+ if(!epoch||epoch.length>120||demoBarrier(state)!==barrier||!cases.some(c=>c.id===caseId)||sourceId===caseId&&state.id===caseId)return state;
+ return {...clearAccountTrades(state,cases,true),id:caseId,tradeBarrier:epoch};
+}
+export function resetDemoAccount(state:FreeState,cases:readonly ReplayCase[],epoch:string,barrier:string):FreeState{
+ if(!epoch||epoch.length>120||demoBarrier(state)!==barrier)return state;
+ return {...clearAccountTrades(state,cases,false),tradeBarrier:epoch};
+}
+/** Retain independent drawing, progress and zoom edits queued by another tab,
+ * but never apply an older account generation's trade action to a new position. */
+export function mergeObsoleteChartEdit(state:FreeState,cases:readonly ReplayCase[],caseId:string,base:FreeAttempt,next:FreeAttempt,reset:boolean):FreeState{
+ const c=cases.find(c=>c.id===caseId);if(!c||reset)return state;
+ const latest=state.attempts[caseId]??emptyAttempt();if((base.resetEpoch??'')!==(latest.resetEpoch??''))return state;
+ const {side,entry,stop,target,tradeStartDay,closedAtDay,boundaryChanges,tradeEpoch,otherPositions}=latest;
+ const preserve=(a:FreeAttempt)=>({...a,side,entry,stop,target,tradeStartDay,closedAtDay,boundaryChanges,tradeEpoch,otherPositions});
+ // Old reveals must not move a newly opened position's trading clock. Other
+ // independent chart edits can still safely merge on either chart.
+ const proposed=preserve(next);if(activeCasePositions(latest,c).length&&next.days!==base.days)proposed.days=base.days;
+ const merged=mergeAttemptChanges(preserve(base),proposed,latest,c);return {...state,attempts:{...state.attempts,[caseId]:preserve(merged)}};
 }

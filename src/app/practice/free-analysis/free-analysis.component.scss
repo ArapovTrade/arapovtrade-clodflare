@@ -188,3 +188,9 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 }
 
 .position-case{font-size:.68rem;color:var(--fa-text)}
+
+.account-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px 12px;flex-wrap:wrap;min-width:0}
+.account-header-actions:has(details[open]){flex-basis:100%;justify-content:space-between}
+.account-header-actions .account-reset{background:transparent;color:var(--fa-blue);border:0;box-shadow:none;min-height:44px;font-size:.78rem;padding:4px 6px;white-space:nowrap;text-decoration:underline}
+.account-reset-confirm{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid var(--fa-border);border-radius:7px;padding:8px}.account-reset-confirm p{grid-column:1/-1;font-size:.8rem;line-height:1.35;margin:0}.account-reset-confirm button{min-height:44px;font-size:.85rem}
+@media(max-width:650px){.account-header-actions{gap:3px 8px}.account-header-actions .account-reset{padding:4px;font-size:.74rem}}

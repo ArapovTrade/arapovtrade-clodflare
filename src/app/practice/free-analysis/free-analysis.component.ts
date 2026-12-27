@@ -4,12 +4,12 @@ import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow } from '../chart-zoom';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean};
-type StorageOperation={id:string;created:number;caseId:string;kind:'navigation'}|{id:string;created:number;caseId:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
+type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
 @Component({selector:'app-free-analysis',standalone:true,templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
  @Input() lang:ReplayLanguage='ru';
@@ -29,6 +29,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly brushDraft=signal<Point[]>([]);private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
  readonly error=signal<keyof typeof freeLabels.ru|null>(null);
  readonly resetAsk=signal(false);
+ readonly accountResetAsk=signal(false);
  readonly sltpOpen=signal<string|null>(null);
  readonly editingMark=signal<number|null>(null);readonly editingTrade=signal<'entry'|'stop'|'target'|null>(null);
  readonly width=signal(600);
@@ -128,15 +129,21 @@ export class FreeAnalysisComponent implements OnDestroy {
  private opId(){return this.tabId+'-'+String(++this.operationSeq).padStart(8,'0');}
  private applyOperation(state:FreeState,op:StorageOperation):FreeState{
   const c=this.cases().find(c=>c.id===op.caseId);if(!c)return state;
-  if(op.kind==='navigation')return {...state,id:op.caseId};
+  if(op.kind==='navigation')return switchDemoCase(state,this.cases(),op.caseId,op.id,op.barrier,op.sourceId);
+  if(op.kind==='account-reset')return resetDemoAccount(state,this.cases(),op.id,op.barrier);
+  if(demoBarrier(state)!==op.barrier)return mergeObsoleteChartEdit(state,this.cases(),op.caseId,op.base,op.next,op.reset);
+  // A tab must never open a position on a graph different from the canonical
+  // account context. Chart-only edits can still be merged independently.
+  if(op.caseId!==state.id)return mergeObsoleteChartEdit(state,this.cases(),op.caseId,op.base,op.next,op.reset);
   return applyDemoAttempt(state,this.cases(),op.caseId,op.base,op.next,op.reset);
  }
  private syncStorage(latest:FreeState,external=false){
   if(this.disposed)return;const local=this.state();let optimistic=latest;
   for(const op of this.pendingOps)if(!latest.appliedOps?.includes(op.id))optimistic=this.applyOperation(optimistic,op);
-  const next={...optimistic,id:this.ready()?local.id:optimistic.id};
+  const changedBarrier=demoBarrier(local)!==demoBarrier(optimistic);
+  const next={...optimistic,id:this.ready()&&!changedBarrier?local.id:optimistic.id};
   const changed=JSON.stringify(local.attempts[local.id]??null)!==JSON.stringify(next.attempts[local.id]??null);
-  this.state.set(next);if(external&&changed){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);}
+  this.state.set(next);if(external&&(changed||changedBarrier)){this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);}
  }
  private enqueueOperation(op:StorageOperation){
   this.pendingOps.push(op);
@@ -153,10 +160,12 @@ export class FreeAnalysisComponent implements OnDestroy {
     const key=store.key(i);if(!key?.startsWith(OP_PREFIX))continue;
     try{
      const raw=JSON.parse(store.getItem(key)??'null');if(!raw||typeof raw.id!=='string'||key!==OP_PREFIX+raw.id||raw.id.length>120||!Number.isFinite(raw.created)||!this.cases().some(c=>c.id===raw.caseId))continue;
-     if(raw.kind==='navigation'){ops.push(raw);continue;}
+     const barrier=typeof raw.barrier==='string'&&raw.barrier.length<=120?raw.barrier:'initial';
+     if(raw.kind==='navigation'){ops.push({...raw,barrier,sourceId:typeof raw.sourceId==='string'?raw.sourceId:''});continue;}
+     if(raw.kind==='account-reset'){ops.push({...raw,barrier});continue;}
      if(raw.kind!=='attempt')continue;
      const decode=(a:unknown)=>restoreFreeState(JSON.stringify({id:raw.caseId,attempts:{[raw.caseId]:a}}),this.cases()).attempts[raw.caseId];
-     const base=decode(raw.base),next=decode(raw.next);if(base&&next)ops.push({...raw,base,next,reset:raw.reset===true});
+     const base=decode(raw.base),next=decode(raw.next);if(base&&next)ops.push({...raw,barrier,base,next,reset:raw.reset===true});
     }catch{}
    }
    return ops;
@@ -204,7 +213,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   try{
    for(let rounds=0;rounds<60;rounds++){
     const batch=await this.serialized(authority=>{
-     const mirror=this.readStored(),latest=authority??mirror??{id:this.state().id,attempts:{}};
+     const mirror=this.readStored(),latest=migrateDemoContext(authority??mirror??{id:this.state().id,attempts:{}},this.cases());
      const unique=new Map<string,StorageOperation>();for(const op of this.readJournal())unique.set(op.id,op);for(const op of this.pendingOps)unique.set(op.id,op);
      const ordered=[...unique.values()].sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id));
      const done=new Set(latest.appliedOps??[]),work=ordered.filter(op=>!done.has(op.id)).slice(0,32);
@@ -225,10 +234,11 @@ export class FreeAnalysisComponent implements OnDestroy {
  private update(a:FreeAttempt,reset=false){
   const local=this.state(),c=this.current();if(!c)return;
   const id=this.opId(),base=local.attempts[local.id]??emptyAttempt(),next=reset?{...a,resetEpoch:id}:a;
-  this.state.set(applyDemoAttempt(local,this.cases(),local.id,base,next,reset));
-  this.enqueueOperation({id,created:Date.now(),caseId:local.id,kind:'attempt',base,next,reset});
+  const op:StorageOperation={id,created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'attempt',base,next,reset};
+  this.state.set(this.applyOperation(local,op));this.enqueueOperation(op);
  }
- selectCase(id:string){if(!this.cases().some(c=>c.id===id))return;this.state.update(s=>({...s,id}));this.mode.set('analysis');this.tool.set('level');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation({id:this.opId(),created:Date.now(),caseId:id,kind:'navigation'});}
+ selectCase(id:string){const local=this.state();if(local.id===id||!this.cases().some(c=>c.id===id))return;const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:id,sourceId:local.id,barrier:demoBarrier(local),kind:'navigation'};this.state.set(this.applyOperation(local,op));this.mode.set('analysis');this.tool.set('level');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation(op);}
+ resetAccount(){const local=this.state();const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'account-reset'};this.state.set(this.applyOperation(local,op));this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.enqueueOperation(op);}
  randomSituation(){const id=randomCaseId(this.state(),this.cases());if(id)this.selectCase(id);}
  toggleFullscreen(){if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;
   const save=(el:HTMLElement,names:string[])=>names.map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)] as [string,string,string]);

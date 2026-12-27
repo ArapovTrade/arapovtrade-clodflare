@@ -89,7 +89,8 @@
 <div class="situation-navigation"><button type="button" class="previous-situation-action" [disabled]="!previousCase()" (click)="previousSituation()">← {{t.previousSituation}}</button><button type="button" class="primary next-situation-action" [disabled]="!nextCase()" (click)="nextSituation()">{{t.nextSituation}} →</button></div>
 </div>
 <section class="demo-account" [attr.aria-label]="t.accountTitle">
- <div class="account-header"><strong>{{t.accountTitle}} · USD</strong><details><summary>{{t.calculation}}</summary><p>{{t.accountHelp}}</p></details></div>
+ <div class="account-header"><strong>{{t.accountTitle}} · USD</strong><div class="account-header-actions"><details><summary>{{t.calculation}}</summary><p>{{t.accountHelp}}</p></details><button type="button" class="account-reset" data-account-reset (click)="accountResetAsk.set(true)">{{t.accountReset}}</button></div></div>
+ @if(accountResetAsk()){<div class="account-reset-confirm" role="group" [attr.aria-label]="t.accountReset"><p>{{t.accountResetConfirm}}</p><button type="button" data-account-reset-confirm (click)="resetAccount()">{{t.yes}}</button><button type="button" data-account-reset-cancel (click)="accountResetAsk.set(false)">{{t.cancel}}</button></div>}
  <div class="account-totals">
   <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}}</strong></div>
   <div><span>{{t.accountEquity}}</span><strong [attr.data-account-equity]="account().equity">{{money(account().equity)}}</strong></div>

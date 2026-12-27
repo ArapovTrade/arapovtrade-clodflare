@@ -492,3 +492,33 @@ test('demo account legacy migration excludes old closed results, includes open, 
  for(const [side,id] of [['long','SL'],['short','TP']]){let n=m.openDemoTrade(p,c,side,id);s=m.applyDemoAttempt(s,cs,c.id,p,n);p=s.attempts[c.id];const price=(e+f[3])/2;if(price<e){n=m.withPrice(p,price,side==='long'?'stop':'target',e);s=m.applyDemoAttempt(s,cs,c.id,p,n);p=s.attempts[c.id];}}
  const next=m.advanceAttempt(p,c,1),expected=m.activeCasePositions(p,c).map(v=>m.evaluateFree(m.planFor(m.positionAttempt(p,v.position),c),c,1)).filter(o=>o.closed).reduce((sum,o)=>sum+o.result.net,0);s=m.applyDemoAttempt(s,cs,c.id,p,next);assert.ok(Math.abs(m.demoAccount(s,cs).balance-10000-expected)<1e-8);const again=m.applyDemoAttempt(s,cs,c.id,p,next);assert.equal(m.demoAccount(again,cs).balance,m.demoAccount(s,cs).balance);
 });
+
+test('switching graphs settles every active position exactly once and retains case markup, days and progress',()=>{
+ const c=cases[0],d=cases[1],e=cases[2],cs=cases;let s={id:c.id,attempts:{},realizedNet:37,tradeBarrier:'initial'};
+ for(const [k,side,id] of [[c,'long','A'],[c,'short','B'],[d,'long','C'],[d,'short','D']]){
+  const a=s.attempts[k.id]??m.emptyAttempt();s=m.applyDemoAttempt(s,cs,k.id,a,m.openDemoTrade(a,k,side,id));}
+ for(const k of [c,d]){const a=s.attempts[k.id],advanced=m.advanceAttempt(a,k,3);s=m.applyDemoAttempt(s,cs,k.id,a,{...advanced,marks:[{kind:'level',price:k.candles[k.cutoffIndex][4],createdDays:0}],viewWindow:'15'});}
+ const original=s,expected=m.demoAccount(s,cs).equity;const next=m.switchDemoCase(s,cs,d.id,'switch-one','initial',c.id);
+ assert.equal(next.id,d.id);assert.equal(next.tradeBarrier,'switch-one');assert.ok(Math.abs(m.demoAccount(next,cs).balance-expected)<1e-8);assert.equal(m.demoAccount(next,cs).positions.length,0);assert.equal(m.demoAccount(next,cs).free,m.demoAccount(next,cs).balance);
+ for(const k of [c,d]){const before=original.attempts[k.id],after=next.attempts[k.id];for(const key of ['days','marks','decisionChecked','completed','viewWindow'])assert.deepEqual(after[key],before[key]);assert.equal(after.entry,null);assert.equal(after.otherPositions,undefined);}
+ assert.deepEqual(m.switchDemoCase(next,cs,e.id,'stale-switch','initial',c.id),next);
+ assert.deepEqual(m.switchDemoCase(next,cs,d.id,'same','switch-one',d.id),next);
+ const decoded=m.restoreFreeState(JSON.stringify(next),cs);assert.equal(decoded.tradeBarrier,'switch-one');assert.equal(decoded.realizedNet,next.realizedNet);assert.equal(m.demoAccount(decoded,cs).positions.length,0);
+});
+test('account reset preserves every progress field and drops all old trade generations without settlement',()=>{
+ const c=cases[0],cs=cases;let s={id:c.id,attempts:{},realizedNet:-425,tradeBarrier:'navigation-1'};
+ let a=m.emptyAttempt();s=m.applyDemoAttempt(s,cs,c.id,a,m.openDemoTrade(a,c,'long','old'));a=s.attempts[c.id];s=m.applyDemoAttempt(s,cs,c.id,a,{...m.advanceAttempt(a,c,7),marks:[{kind:'level',price:a.entry,createdDays:0}],viewWindow:'45'});a=s.attempts[c.id];
+ const reset=m.resetDemoAccount(s,cs,'account-reset-1','navigation-1'),x=m.demoAccount(reset,cs);assert.deepEqual([x.balance,x.equity,x.free,x.openNet,x.positions.length],[10000,10000,10000,0,0]);assert.equal(reset.tradeBarrier,'account-reset-1');
+ for(const key of ['days','marks','decisionChecked','completed','viewWindow'])assert.deepEqual(reset.attempts[c.id][key],a[key]);
+ assert.deepEqual(m.resetDemoAccount(reset,cs,'duplicate','navigation-1'),reset);
+ const fresh=m.openDemoTrade(reset.attempts[c.id],c,'short','new'),opened=m.applyDemoAttempt(reset,cs,c.id,reset.attempts[c.id],fresh);assert.equal(m.demoAccount(opened,cs).positions.length,1);
+ const stale=m.mergeObsoleteChartEdit(opened,cs,c.id,a,{...a,closedAtDay:a.days,marks:[...a.marks,{kind:'level',price:a.entry+100,createdDays:a.days}]},false);assert.equal(m.demoAccount(stale,cs).balance,10000);assert.equal(m.demoAccount(stale,cs).positions[0].position.tradeEpoch,'new');assert.equal(stale.attempts[c.id].marks.length,2);
+ // An old reveal cannot move a newly opened trade's clock.
+ const advanced=m.mergeObsoleteChartEdit(stale,cs,c.id,a,m.advanceAttempt(a,c,7),false);assert.equal(advanced.attempts[c.id].days,a.days);assert.equal(m.demoAccount(advanced,cs).positions.length,1);
+});
+test('legacy migration closes only stranded other-graph positions and never credits old closed results',()=>{
+ const c=cases[0],d=cases[1],e=cases[2],cs=cases;let s={id:c.id,attempts:{},realizedNet:11};
+ for(const [k,id] of [[c,'current'],[d,'stranded'],[e,'already-closed']]){let a=m.emptyAttempt();s=m.applyDemoAttempt(s,cs,k.id,a,m.openDemoTrade(a,k,'long',id));a=s.attempts[k.id];s=m.applyDemoAttempt(s,cs,k.id,a,m.advanceAttempt(a,k,4));if(k===e){a=s.attempts[k.id];s=m.applyDemoAttempt(s,cs,k.id,a,{...a,closedAtDay:4});}}
+ const expected=m.demoAccount(s,cs).balance+m.demoAccount(s,cs).positions.find(p=>p.caseId===d.id).outcome.result.net;
+ const migrated=m.migrateDemoContext(s,cs);assert.equal(migrated.tradeBarrier,'initial');assert.ok(Math.abs(m.demoAccount(migrated,cs).balance-expected)<1e-8);assert.deepEqual(m.demoAccount(migrated,cs).positions.map(p=>p.position.tradeEpoch),['current']);assert.deepEqual(m.migrateDemoContext(migrated,cs),migrated);assert.equal(migrated.attempts[d.id].days,4);assert.equal(migrated.attempts[e.id].days,4);
+});
