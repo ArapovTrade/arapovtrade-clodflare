@@ -18,7 +18,7 @@ class BotBacktestElement extends HTMLElement{
  private output!:Result; private observer?:ResizeObserver;private frame=0;
  private get locale():Lang{const l=this.getAttribute('lang')??document.documentElement.lang;return l.startsWith('uk')?'uk':l.startsWith('en')?'en':'ru';}
  private get copy(){return COPY[this.locale];}
- private get mode():Mode{const m=this.getAttribute('mode');return m==='grid'||m==='martin'?m:'bot';}
+ private get mode():Mode{return 'bot';}
  private get index(){return this.mode==='bot'?0:this.mode==='grid'?1:2;}
  private el<T extends HTMLElement=HTMLElement>(id:string){return this.root.getElementById(id) as T;}
  private fmt(v:number,d=2){return v.toLocaleString(this.locale,{minimumFractionDigits:d,maximumFractionDigits:d});}

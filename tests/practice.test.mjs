@@ -209,9 +209,9 @@ test('retained answer indices still credit the same 47 exercises from 46c680b0',
   });
 });
 
-test('workshop has nine localized collapsed tools in matching native cards',()=>{
+test('workshop has seven localized collapsed tools in matching native cards',()=>{
  if(!existsSync(new URL(dist,root)))return;
- const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-signal-lab','practice-ai-trading','practice-bot-backtest','practice-grid-backtest','practice-martin-backtest'];
+ const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-signal-lab','practice-ai-trading','practice-bot-backtest'];
  const names={ru:'Конструктор сделки',uk:'Конструктор угоди',en:'Trade builder'};
  for(const lang of langs){
   const html=read(dist+lang+'/freestudying/trading-practice/index.html');
@@ -223,7 +223,8 @@ test('workshop has nine localized collapsed tools in matching native cards',()=>
   assert.ok(html.includes(names[lang]),lang);
   assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,lang);
   assert.equal(p.filter(n=>n.tagName==='app-bot-backtest').length,0,lang);
-  assert.ok(html.includes('9 298,19')||html.includes('9,298.19'),lang);
+  assert.ok(html.includes('13,97%')||html.includes('13.97%'),lang);
+  assert.ok(!html.includes('practice-grid-backtest')&&!html.includes('practice-martin-backtest'),lang);
   assert.equal(p.filter(n=>n.attrs.id==='practice-study-heading').length,1,lang);
  }
 });
