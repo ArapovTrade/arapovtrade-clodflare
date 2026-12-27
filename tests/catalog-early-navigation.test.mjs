@@ -51,3 +51,5 @@ test('early workshop reload preserves old trainer bookmarks and does not reserve
   const other=check('/'+l+'/freestudying/risk-management',hash,'reload',tile);assert.equal(other.location.hash,hash);
  }
 });
+
+test('new lab fragment is owned by the workshop and its local reload state',()=>{const source=readFileSync(new URL('../src/app/practice/practice-page.component.ts',import.meta.url),'utf8');assert.ok(source.includes("hash==='#practice-signal-lab'"));assert.ok(source.includes('arapov-practice-lab-view-v1:'));});

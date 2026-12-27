@@ -146,17 +146,19 @@
 // as the course and route cards.
 .practice-trainer-alias{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:95px}
 
-// Equalize the four collapsed tiles by their tallest required content,
-// without stretching an expanded terminal to the collapsed card height.
+// Equalize the five collapsed tiles without stretching an expanded module.
 .practice-module-dashboard .course-module-grid{grid-auto-rows:1fr}
 @media(min-width:601px){
  .practice-module-dashboard .course-module-grid:has(>#practice-material-catalog[open]){grid-template-rows:auto 1fr 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]),.practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:1fr auto 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:1fr 1fr auto}
+ .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]){grid-template-rows:1fr auto 1fr 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:1fr auto 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:1fr 1fr auto 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-signal-lab[open]){grid-template-rows:1fr 1fr auto}
 }
 @media(max-width:600px){
- .practice-module-dashboard .course-module-grid:has(>#practice-material-catalog[open]){grid-template-rows:auto 1fr 1fr 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]){grid-template-rows:1fr auto 1fr 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:1fr 1fr auto 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:1fr 1fr 1fr auto}
+ .practice-module-dashboard .course-module-grid:has(>#practice-material-catalog[open]){grid-template-rows:auto 1fr 1fr 1fr 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]){grid-template-rows:1fr auto 1fr 1fr 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:1fr 1fr auto 1fr 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:1fr 1fr 1fr auto 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-signal-lab[open]){grid-template-rows:1fr 1fr 1fr 1fr auto}
 }

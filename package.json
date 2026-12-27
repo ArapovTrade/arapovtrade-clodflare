@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
-    "build": "ng build && node tools/retain-bundles.mjs",
+    "build": "ng build && node tools/build-signal-lab.mjs && node tools/retain-bundles.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:projectArapov": "node dist/project-arapov/server/server.mjs"
@@ -37,6 +37,7 @@
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
+    "esbuild": "0.28.1",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
