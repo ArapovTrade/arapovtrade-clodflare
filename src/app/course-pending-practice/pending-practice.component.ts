@@ -25,10 +25,12 @@ export class PendingPracticeComponent implements OnDestroy {
  ngOnDestroy(){if(this.hashListener)this.doc.defaultView?.removeEventListener('hashchange',this.hashListener);}
  get t(){return pendingCopy[this.lang]??pendingCopy.ru;}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);}
- selectScenario(i:number){if(i>=0&&i<scenarios.length){this.scenarioIndex.set(i);this.reset();}}
- choose(o:PendingOrder){if(orders.includes(o)){this.step.set(0);this.selectedOrder.set(o);}}
+ selectScenario(i:number){if(i>=0&&i<scenarios.length){if(i===this.scenarioIndex())return;this.scenarioIndex.set(i);this.step.set(0);}}
+ choose(o:PendingOrder){if(orders.includes(o)&&o!==this.selectedOrder()){this.step.set(0);this.selectedOrder.set(o);}}
  next(){if(this.selectedOrder()&&!this.completed())this.step.update(i=>i+1);}
+ repeat(){this.step.set(0);}
  reset(){this.step.set(0);this.selectedOrder.set(null);}
  label(i:number){return this.lang==='en'?['A','B'][i]:['А','Б'][i];}
+ get status(){const s=this.state();if(!s)return '';if(s.status==='executed')return this.t.executed+' · '+s.fillPrice+' · '+this.t.step+' '+(s.fillStep!+1);if(this.completed())return this.t.notFilled;if(s.status==='activatedLimit')return this.t.activation+': '+s.activationPrice+'. '+this.t.activatedLimit;return this.t[s.status];}
  get orderRule(){return this.selectedOrder()==='limit'?this.t.limitRule:this.selectedOrder()==='stop'?this.t.stopRule:this.selectedOrder()==='stopLimit'?this.t.stopLimitRule:'';}
 }

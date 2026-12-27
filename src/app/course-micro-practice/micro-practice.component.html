@@ -80,6 +80,7 @@
     <div class="micro-stats micro-two" aria-live="polite"><div><span>{{t.priceChange}}</span><b>{{signed(price()-entry)}}</b></div><div><span>{{t.pnl}}</span><b [class.profit]="pnl>0" [class.loss]="pnl<0">{{signed(pnl)}}</b></div></div>
     <p class="micro-explain">{{t.directionRule}}</p><p class="micro-sub">{{t.costs}}</p>
    } @else {
+    @if(!started()){<p aria-live="polite">{{stop()===null?t.stopStep:target()===null?t.targetStep:t.startStep}}</p>}
     <div class="micro-levels">
      @for(kind of levels;track kind){
       <label [class.stop-label]="kind==='stop'" [class.target-label]="kind==='target'">{{t[kind]}}

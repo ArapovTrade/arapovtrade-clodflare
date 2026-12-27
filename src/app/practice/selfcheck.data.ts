@@ -66,14 +66,14 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-spredLotLongShort-1",
     "chapter": "spredLotLongShort",
     "question": {
-      "ru": "Какой спред между ценами покупки 1,0850 и продажи 1,0848 в примере?",
-      "uk": "Який спред між цінами купівлі 1,0850 і продажу 1,0848 у прикладі?",
-      "en": "What is the spread if you can buy at 1.0850 and sell at 1.0848?"
+      "ru": "EUR/USD: Ask = 1,0850, Bid = 1,0848, один пипс = 0,0001. Чему равен спред в пипсах?",
+      "uk": "EUR/USD: Ask = 1,0850, Bid = 1,0848, один піпс = 0,0001. Чому дорівнює спред у піпсах?",
+      "en": "EUR/USD: Ask = 1.0850, Bid = 1.0848, one pip = 0.0001. What is the spread in pips?"
     },
     "answer": {
-      "ru": "Разница составляет 0,0002, или 2 пипса при стандартном для этой пары пипсе 0,0001.",
-      "uk": "Різниця становить 0,0002, або 2 піпси, якщо стандартний піпс для цієї пари дорівнює 0,0001.",
-      "en": "The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair."
+      "ru": "(1,0850 − 1,0848) / 0,0001 = 2 пипса.",
+      "uk": "(1,0850 − 1,0848) / 0,0001 = 2 піпси.",
+      "en": "(1.0850 − 1.0848) / 0.0001 = 2 pips."
     }
   },
   {
@@ -304,14 +304,14 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-working-with-levels-2",
     "chapter": "working-with-levels",
     "question": {
-      "ru": "В примере с фьючерсом на евро цена вышла выше синей зоны сопротивления. Что произошло дальше?",
-      "uk": "У прикладі з ф’ючерсом на євро ціна вийшла вище синьої зони опору. Що сталося далі?",
-      "en": "In the Euro futures example, price broke above the blue resistance zone. What happened next?"
+      "ru": "Фьючерс на евро вышел выше зоны сопротивления, вернулся под неё, а диапазоны следующих баров роста сократились. Затем широкий бар снижения на высоком объёме прошёл ниже ближайших поддержек. Подтвердился ли выход выше сопротивления?",
+      "uk": "Ф’ючерс на євро вийшов вище зони опору, повернувся під неї, а діапазони наступних висхідних барів звузилися. Потім широкий низхідний бар на великому обсязі пройшов нижче найближчих підтримок. Чи підтвердився вихід вище опору?",
+      "en": "Euro futures broke above a resistance zone, fell back below it, and subsequent up bars narrowed. A wide down bar on high volume then broke nearby support levels. Was the breakout above resistance confirmed?"
     },
     "answer": {
-      "ru": "Цена вернулась под зону. Диапазон следующих баров роста сократился. Затем широкий бар снижения на высоком объёме прошёл ниже ближайших уровней поддержки.",
-      "uk": "Ціна повернулася під зону. Діапазон наступних висхідних барів звузився. Потім широкий низхідний бар на великому обсязі пройшов нижче найближчих рівнів підтримки.",
-      "en": "Price fell back below the zone. The next up bars had narrower ranges. A wide down bar on high volume then broke through nearby support levels."
+      "ru": "Нет. Цена не удержалась выше зоны, рост ослабевал, затем цена прошла ниже поддержек.",
+      "uk": "Ні. Ціна не утрималася вище зони, зростання слабшало, потім ціна пройшла нижче підтримок.",
+      "en": "No. Price failed to hold above the zone, the rally weakened, and price then broke support."
     }
   },
   {
@@ -421,9 +421,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "How do you calculate position size for a chosen risk?"
     },
     "answer": {
-      "ru": "Объём позиции = допустимая денежная потеря / (расстояние до стопа × стоимость пункта для одного контракта). В примере 350 / 1 500 ≈ 0,233 контракта.",
-      "uk": "Обсяг позиції = допустима грошова втрата / (відстань до стопа × вартість пункту для одного контракту). У прикладі 350 / 1 500 ≈ 0,233 контракту.",
-      "en": "Position size = acceptable monetary loss / (stop distance × point value for one contract). In the example, 350 / 1,500 ≈ 0.233 contracts."
+      "ru": "Объём позиции = допустимая денежная потеря / (расстояние до стопа × стоимость пункта для одного контракта). В примере 350 / 1 500 ≈ 0,233 контракта. Если торгуют только целыми контрактами, допустимо 0; сделку пропускают.",
+      "uk": "Обсяг позиції = допустима грошова втрата / (відстань до стопа × вартість пункту для одного контракту). У прикладі 350 / 1 500 ≈ 0,233 контракту. Якщо торгують лише цілими контрактами, допустимо 0; угоду пропускають.",
+      "en": "Position size = acceptable monetary loss / (stop distance × point value for one contract). In the example, 350 / 1,500 ≈ 0.233 contracts. If only whole contracts are traded, zero are allowed; skip the trade."
     }
   },
   {
@@ -584,28 +584,28 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-system-2",
     "chapter": "system",
     "question": {
-      "ru": "На графике фьючерса на евро цена пробила сопротивление. Что проверяют в точках 4 и 5 перед покупкой?",
-      "uk": "На графіку ф’ючерсу на євро ціна пробила опір. Що перевіряють у точках 4 і 5 перед купівлею?",
-      "en": "In the Euro futures example, price breaks above resistance. What do you check at points 4 and 5 before a long entry?"
+      "ru": "Фьючерс на евро вышел из диапазона выше сопротивления, затем откатился. С каким минимумом сравнивают минимум отката и какого движения ждут перед покупкой в системе курса?",
+      "uk": "Ф’ючерс на євро вийшов із діапазону вище опору, потім відкотився. З яким мінімумом порівнюють мінімум відкату і якого руху чекають перед купівлею в системі курсу?",
+      "en": "Euro futures break above a range’s resistance, then pull back. Which previous low do you compare the pullback low with, and what move do you wait for before buying in the course system?"
     },
     "answer": {
-      "ru": "Минимум отката в точке 4 должен остаться выше минимума диапазона 2. Затем проверяют, вернулась ли цена выше УСП и возобновился ли рост в точке 5.",
-      "uk": "Перевіряють, чи мінімум відкату в точці 4 вищий за мінімум діапазону 2. Потім дивляться, чи повернулася ціна вище РЗП і чи відновилося зростання в точці 5.",
-      "en": "The low at point 4 must stay above the low of range 2 in this setup. Then check that price moves back above the PCL and rallies again at point 5."
+      "ru": "Минимум отката должен остаться выше минимума предыдущего диапазона. Затем проверяют возврат цены выше уровня смены приоритета (УСП) и возобновление роста.",
+      "uk": "Мінімум відкату має залишитися вище мінімуму попереднього діапазону. Потім перевіряють повернення ціни вище рівня зміни пріоритету (РЗП) і відновлення зростання.",
+      "en": "The pullback low must stay above the low of the previous range. Then check that price moves back above the priority change level (PCL) and rallies again."
     }
   },
   {
     "id": "self-howToLeave-1",
     "chapter": "howToLeave",
     "question": {
-      "ru": "В модели курса сравните откат в точке 4 с диапазоном 2. Где планируют стоп при покупке и при продаже?",
-      "uk": "У моделі курсу порівняйте відкат у точці 4 з діапазоном 2. Де планують стоп для купівлі й продажу?",
-      "en": "In the course setup, compare the pullback at point 4 with range 2. Where would you plan the stop for a long and for a short?"
+      "ru": "В модели курса перед покупкой минимум отката выше минимума предыдущего диапазона; перед продажей максимум отката ниже максимума предыдущего диапазона. Где планируют стоп в каждом случае?",
+      "uk": "У моделі курсу перед купівлею мінімум відкату вищий за мінімум попереднього діапазону; перед продажем максимум відкату нижчий за максимум попереднього діапазону. Де планують стоп у кожному випадку?",
+      "en": "In the course setup, before a long entry the pullback low is above the previous range low; before a short entry the pullback high is below the previous range high. Where would you plan each stop?"
     },
     "answer": {
-      "ru": "Для покупки минимум точки 4 должен быть выше минимума диапазона 2. Стоп ставят под минимумом точки 4. Для продажи максимум точки 4 должен быть ниже максимума диапазона 2. Стоп ставят над максимумом точки 4.",
-      "uk": "Для купівлі мінімум точки 4 має бути вищим за мінімум діапазону 2. Стоп ставлять під мінімумом точки 4. Для продажу максимум точки 4 має бути нижчим за максимум діапазону 2. Стоп ставлять над максимумом точки 4.",
-      "en": "For a long, the low at point 4 must be above the low of range 2. Place the stop below the low at point 4. For a short, the high at point 4 must be below the high of range 2. Place the stop above the high at point 4."
+      "ru": "При покупке стоп ставят под минимумом отката, а при продаже — над его максимумом.",
+      "uk": "Під час купівлі стоп ставлять під мінімумом відкату, а під час продажу — над його максимумом.",
+      "en": "For a long, place the stop below the pullback low; for a short, above the pullback high."
     }
   },
   {

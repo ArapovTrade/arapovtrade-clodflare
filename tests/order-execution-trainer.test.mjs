@@ -42,3 +42,10 @@ test('resting limit joins own side at selected price and alters spread',()=>{
  const same=order('buy','limit',8,9990);assert.deepEqual(same.afterBook.bids[0],{price:9990,quantity:13});
  const empty=order('buy','market',24);assert.deepEqual(empty.afterBook.asks,[]);assert.deepEqual(empty.afterBook.bids,TRAINING_BOOK.bids);
 });
+
+test('sell 24 shows exact three-decimal weighted price and slippage for partial fill',()=>{
+ const r=order('sell','market',24);
+ assert.equal(r.filled,20);assert.equal(r.remaining,4);
+ assert.equal(r.fills.reduce((sum,f)=>sum+f.price*f.quantity,0),199590);
+ approximate(r.averagePrice,9979.5);approximate(r.slippage,10.5);
+});

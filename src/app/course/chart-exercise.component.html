@@ -10,21 +10,23 @@
   @if (opened()) {
    @if (areas.length && !checked()) {
     <div class="chart-exercise-step" aria-live="polite">
-     <span>{{text.steps?.[step]}}</span><span>{{selected().length}} / {{areas.length}}</span>
+     <span>{{editIndex()!==null?labels.selected+' #'+(editIndex()!+1):markHint}}</span><span>{{selected().length}} / {{areas.length}}</span>
     </div>
    }
+   @if(areas.length){<div class="chart-exercise-tools"><button type="button" [attr.aria-pressed]="zoomed()" (click)="zoomed.set(!zoomed())">{{zoomed()?zoomOutLabel:zoomLabel}}</button>@if(!checked()){@for(p of selected();track $index){<button type="button" [attr.aria-pressed]="editIndex()===$index" (click)="editIndex.set($index)">{{editLabel}} #{{$index+1}}</button>}}</div>}
    <figure #chartFigure [id]="chartId" class="chart-exercise-figure">
+    <div class="chart-exercise-scroll" [class.chart-exercise-zoom]="zoomed()">
     <svg class="chart-exercise-image" [class.chart-interactive]="areas.length && !checked()" [attr.viewBox]="viewBox" [attr.tabindex]="areas.length && !checked()?0:null" [attr.role]="areas.length && !checked()?'application':'img'" [attr.aria-label]="showAuthor()?labels.author:text.title" (click)="tap($event)" (keydown)="keyboard($event)" xmlns="http://www.w3.org/2000/svg">
      <image [attr.href]="imageHref" x="0" y="0" [attr.width]="frame.width" [attr.height]="frame.height" preserveAspectRatio="none"/>
      @if (!showAuthor() && areas.length) {
       @for (p of selected(); track $index) {
-       @if (areas[$index].kind==='level') {
-        <line [attr.x1]="areas[$index].x" [attr.x2]="areas[$index].x+areas[$index].w" [attr.y1]="p.y" [attr.y2]="p.y" class="chart-exercise-mark" [class.chart-mark-bad]="checked()&&!isCorrect($index,p)" [class.chart-mark-good]="checked()&&isCorrect($index,p)"/>
+       @if (range) {
+        <line [attr.x1]="cropLeft" [attr.x2]="cropRight" [attr.y1]="p.y" [attr.y2]="p.y" class="chart-exercise-mark" [class.chart-mark-bad]="checked()&&!isCorrect($index,p)" [class.chart-mark-good]="checked()&&isCorrect($index,p)"/>
        } @else {
         <circle [attr.cx]="p.x" [attr.cy]="p.y" r="13" class="chart-exercise-point" [class.chart-mark-bad]="checked()&&!isCorrect($index,p)" [class.chart-mark-good]="checked()&&isCorrect($index,p)"/>
        }
-       <circle [attr.cx]="areas[$index].kind==='level'?areas[$index].x+18:p.x" [attr.cy]="areas[$index].kind==='level'?p.y:p.y-25" r="11" class="chart-exercise-number"/>
-       <text [attr.x]="areas[$index].kind==='level'?areas[$index].x+18:p.x" [attr.y]="areas[$index].kind==='level'?p.y:p.y-25" class="chart-exercise-number-text">{{ $index+1 }}</text>
+       <circle [attr.cx]="range?cropLeft+18:p.x" [attr.cy]="range?p.y:p.y-25" r="11" class="chart-exercise-number"/>
+       <text [attr.x]="range?cropLeft+18:p.x" [attr.y]="range?p.y:p.y-25" class="chart-exercise-number-text">{{ $index+1 }}</text>
       }
       @if (checked()) {
        @for (area of areas; track $index) {
@@ -36,16 +38,17 @@
       }
      }
     </svg>
+    </div>
     <figcaption><span>{{showAuthor()?labels.author:labels.initial}} · {{frame.time}}</span><span>TradingView</span>@if (showAuthor()) {<a class="chart-frame-link" [href]="chartHref" (click)="openFrame($event,chartFigure,false)">{{labels.my}}</a>}</figcaption>
    </figure>
    @if (areas.length && !checked()) {
     <p class="chart-exercise-hint">{{labels.approx}}</p>
     <span class="chart-exercise-sr">{{labels.keys}}</span>
    }
-   @if (!areas.length && !checked()) {
+   @if (!areas.length) {
     <div class="chart-exercise-choices" role="group" [attr.aria-label]="labels.select">
       @for (choice of text.options; track $index) {
-       <button type="button" [class.chart-option-picked]="option()===$index" [attr.aria-pressed]="option()===$index" (click)="choose($index)">{{choice}}</button>
+       <button type="button" [class.chart-option-picked]="option()===$index" [class.chart-option-correct]="checked()&&exercise.correct===$index" [class.chart-option-wrong]="checked()&&option()===$index&&exercise.correct!==$index" [disabled]="checked()" [attr.aria-pressed]="option()===$index" (click)="choose($index)">{{choice}} @if(checked()&&option()===$index){<small>{{selectedLabel}}</small>} @if(checked()&&exercise.correct===$index){<small>{{correctLabel}} ✓</small>}</button>
       }
     </div>
    }
@@ -59,7 +62,7 @@
       <strong>{{correct?labels.correct:labels.review}}</strong>
       @if (areas.length){<span class="chart-exercise-score">{{labels.points}}: {{score}} / {{areas.length}}</span>}
       <p>{{explanationLink.before}}<a class="chart-frame-link" [href]="chartHref" (click)="openFrame($event,chartFigure,true)">{{explanationLink.link}}</a>{{explanationLink.after}}</p>
-      @if (areas.length){<p class="chart-exercise-hint">{{labels.correctArea}}: {{areas[0].label[lang]}}; {{areas[1].label[lang]}}.</p>}
+      @if (areas.length){<p class="chart-exercise-hint">{{labels.correctArea}}: {{areas[0].label[lang]}}; {{areas[1].label[lang]}}.</p>@for(p of selected();track $index){@if(markLabel($index,p)){<p class="chart-exercise-hint">#{{$index+1}} · {{markLabel($index,p)}}</p>}}}
     </div>
     <div class="chart-exercise-actions">
      <button class="chart-exercise-secondary" type="button" (click)="reset()">{{labels.reset}}</button>

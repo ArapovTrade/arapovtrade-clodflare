@@ -15,7 +15,7 @@
         <line x1="38" x2="296" [attr.y1]="Y(price)" [attr.y2]="Y(price)" class="trend-grid"/>
         <text x="32" [attr.y]="Y(price)+4" class="trend-axis trend-price">{{price}}</text>
        }
-       @for(time of timeTicks;track time){
+       @for(time of times(example.points);track time){
         <line [attr.x1]="X(time)" [attr.x2]="X(time)" y1="12" y2="154" class="trend-grid"/>
         <text [attr.x]="X(time)" y="174" class="trend-axis trend-time">{{time}}</text>
        }
@@ -43,10 +43,10 @@
        <div class="trend-measure">
         <strong>{{t[example.id]}}</strong>
         <div><b>{{t.impulse}}</b>
-         @for(wave of example.impulses;track $index){<span>+{{wave.size}} {{t.unit}} / {{wave.duration}} {{t.periods}} · {{speed(wave.speed)}} {{t.speed}}</span>}
+         @for(wave of example.impulses;track $index){<span>+{{wave.size}} {{t.unit}} / {{wave.duration}} {{periods(wave.duration)}} · {{speed(wave.speed)}} {{t.speed}}</span>}
         </div>
         <div><b>{{t.pullback}}</b>
-         @for(wave of example.pullbacks;track $index){<span>−{{wave.size}} {{t.unit}} / {{wave.duration}} {{t.periods}} · {{speed(wave.speed)}} {{t.speed}}</span>}
+         @for(wave of example.pullbacks;track $index){<span>−{{wave.size}} {{t.unit}} / {{wave.duration}} {{periods(wave.duration)}} · {{speed(wave.speed)}} {{t.speed}}</span>}
         </div>
        </div>
       }

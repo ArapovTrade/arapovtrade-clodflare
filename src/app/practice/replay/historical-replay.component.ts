@@ -70,6 +70,7 @@ const labels = {
   nextCase:'Следующее задание →',
   firstCase:'К первому заданию →',
   nojs:'Для интерактивного раскрытия свечей включите JavaScript. Исходные исторические разборы доступны по ссылкам ниже.',
+  observationStatus:'Без позиции',
   dateAfter:'Дней открыто'
  },
  uk: {
@@ -111,6 +112,7 @@ const labels = {
   nextCase:'Наступне завдання →',
   firstCase:'До першого завдання →',
   nojs:'Для інтерактивного розкриття свічок увімкніть JavaScript. Початкові історичні розбори доступні за посиланнями нижче.',
+  observationStatus:'Без позиції',
   dateAfter:'Днів відкрито'
  },
  en: {
@@ -152,6 +154,7 @@ const labels = {
   nextCase:'Next exercise →',
   firstCase:'Back to the first exercise →',
   nojs:'Enable JavaScript for interactive candle replay. The original historical analyses are linked below.',
+  observationStatus:'No position',
   dateAfter:'Days revealed'
  }
 } as const;

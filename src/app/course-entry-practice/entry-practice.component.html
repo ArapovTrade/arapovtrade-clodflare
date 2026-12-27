@@ -34,8 +34,7 @@
    @if(feedback();as f){
     <div class="entry-feedback" [class.entry-retry]="!f.correct" role="status" aria-live="polite">
      <b>{{f.correct?t.correct:t.retry}}</b>
-     <p>{{t.reasons[f.decision.reason]}}</p>
-     @if(f.correct){<small>{{done()?t.done:t.next}}</small>}
+     @if(f.correct&&f.decision.choice==='wait'){<p>{{t.next}} {{revealed()}} / {{selected().after.length}}. {{t.question}}</p>}@else{<p>{{t.reasons[f.decision.reason]}}</p>@if(f.correct){<small>{{t.done}}</small>}}
     </div>
    }
    <div class="entry-actions"><button class="entry-reset" type="button" (click)="reset()">{{t.reset}}</button></div>

@@ -405,9 +405,9 @@ export const secondPractices={
           }
         ],
         "description": {
-          "ru": "Бычья последовательность трёх закрытых свечей. Отметьте промежуток между максимумом первой и минимумом третьей.",
-          "uk": "Бичача послідовність трьох закритих свічок. Відмітьте проміжок між максимумом першої та мінімумом третьої.",
-          "en": "Three closed candles in a bullish sequence. Locate the interval between the high of the first and the low of the third."
+          "ru": "Бычья последовательность трёх закрытых свечей. Выберите границы промежутка между максимумом первой и минимумом третьей.",
+          "uk": "Бичача послідовність трьох закритих свічок. Оберіть межі проміжку між максимумом першої та мінімумом третьої.",
+          "en": "Three closed candles in a bullish sequence. Choose the boundaries of the interval between the high of the first and the low of the third."
         },
         "question": {
           "ru": "Какие границы у бычьего FVG?",
@@ -1586,28 +1586,26 @@ export const secondPractices={
     "cases": [
       {
         "chartTitle": {
-          "ru": "Результат открытой позиции",
-          "uk": "Результат відкритої позиції",
-          "en": "Open-position result"
+          "ru": "Цена акции ($)",
+          "uk": "Ціна акції ($)",
+          "en": "Share price ($)"
         },
         "labels": [
-          "82",
-          "79.5",
-          "78",
-          "75"
+          "1",
+          "2",
+          "3"
         ],
         "series": [
           {
             "label": {
-              "ru": "P/L 20 акций ($)",
-              "uk": "P/L 20 акцій ($)",
-              "en": "P/L for 20 shares ($)"
+              "ru": "Цена ($)",
+              "uk": "Ціна ($)",
+              "en": "Price ($)"
             },
             "values": [
-              0,
-              -50,
-              -80,
-              -140
+              82,
+              79.5,
+              78
             ],
             "color": "#087fba",
             "dashed": false

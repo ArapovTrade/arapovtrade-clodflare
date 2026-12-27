@@ -48,7 +48,7 @@
           <span [attr.title]="position.result.reason==='ambiguous'?tradeReason(position.result.reason):null">{{position.result.reason==='marked'?(finished()?tr.positionEnd:tr.positionOpen):position.result.reason==='ambiguous'?tr.ambiguousShort:tradeReason(position.result.reason)}}</span>
         </div>
       }@else{
-        <div class="replay-quick-trade replay-locked-entry" role="status">{{tr.observation}}</div>
+        <div class="replay-quick-trade replay-locked-entry" role="status">{{t.observationStatus}} · {{t.dateAfter.toLowerCase()}}: {{daysRevealed()}}</div>
       }
       <div class="replay-chart" #chartWrap>
         <svg [class.replay-armed]="quickStage()" (click)="placeQuickLevel($event)" [attr.viewBox]="'0 0 '+graph().w+' '+graph().h" width="100%" height="100%" role="img" [attr.aria-label]="t.graph+' · '+symbol()+' · '+date(latest()[0])">

@@ -409,7 +409,8 @@ export const fourthPractices={
               970
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           }
         ],
         "description": {
@@ -517,15 +518,16 @@ export const fourthPractices={
     "cases": [
       {
         "chartTitle": {
-          "ru": "Купленные акции и действующий остаток",
-          "uk": "Куплені акції та чинний залишок",
-          "en": "Filled shares and active remainder"
+          "ru": "Купленные акции, остаток и план",
+          "uk": "Куплені акції, залишок і план",
+          "en": "Filled shares, active remainder and plan"
         },
         "labels": [
           "A",
           "B",
           "C"
         ],
+         "localizedLabels": {"ru":["A","B","C: План"],"uk":["A","B","C: План"],"en":["A","B","C: Plan"]},
         "series": [
           {
             "label": {
@@ -548,9 +550,9 @@ export const fourthPractices={
           "en": "After placing a limit order for 10 shares at $20, the internet drops. History shows 4 filled shares (A), original remainder 6 still active (B). You consider sending another 6 (C)."
         },
         "question": {
-          "ru": "Сколько акций окажется в портфеле, если обе активные заявки исполнятся полностью?",
-          "uk": "Скільки акцій опиниться в портфелі, якщо обидві активні заявки виконаються повністю?",
-          "en": "How many shares will be held if both active orders fill completely?"
+          "ru": "Если отправить ещё одну заявку на 6 акций и обе исполнятся, сколько акций будет с учётом четырёх уже купленных?",
+          "uk": "Якщо відправити ще одну заявку на 6 акцій і обидві виконаються, скільки акцій буде з урахуванням чотирьох уже куплених?",
+          "en": "If you submit another order for 6 shares and both orders fill, how many shares will you hold including the four already bought?"
         },
         "options": [
           {
@@ -743,9 +745,9 @@ export const fourthPractices={
           }
         ],
         "description": {
-          "ru": "Те же начальные 500 $ и пять монет. A — просто держать их до цены 90 $. B — бот завершил сделки с чистой прибылью 15 $, исходные монеты остались. Других операций нет.",
-          "uk": "Ті самі початкові 500 $ і п’ять монет. A — просто тримати їх до ціни 90 $. B — бот завершив угоди з чистим прибутком 15 $, вихідні монети залишилися. Інших операцій немає.",
-          "en": "Same starting $500 and five coins. A simply holds until price reaches $90. B earns $15 net from completed bot trades while retaining the original coins. No other activity."
+          "ru": "В начале 500 $ и пять монет по 100 $, всего 1 000 $. A — просто держать их до цены 90 $. B — бот завершил сделки с чистой прибылью 15 $, исходные монеты остались. Других операций нет.",
+          "uk": "На початку 500 $ і п’ять монет по 100 $, усього 1 000 $. A — просто тримати їх до ціни 90 $. B — бот завершив угоди з чистим прибутком 15 $, вихідні монети залишилися. Інших операцій немає.",
+          "en": "Start with $500 and five coins worth $100 each, $1,000 in total. A simply holds until price reaches $90. B earns $15 net from completed bot trades while retaining the original coins. No other activity."
         },
         "question": {
           "ru": "Что показало сравнение?",
@@ -771,9 +773,9 @@ export const fourthPractices={
         ],
         "correct": 0,
         "explanation": {
-          "ru": "Без бота 950 $, с ботом 965 $. Разница 15 $, но оба результата меньше первоначальных 1000 $. Это полезное сравнение с альтернативой в одном и том же ценовом сценарии.",
-          "uk": "Без бота 950 $, з ботом 965 $. Різниця 15 $, але обидва результати менші за початкові 1000 $. Це корисне порівняння з альтернативою в одному й тому самому ціновому сценарії.",
-          "en": "Without bot $950, with bot $965. The difference is $15, but both are below the original $1,000. This compares an alternative under the same price scenario."
+          "ru": "Без бота 950−1000=−50 $, с ботом 965−1000=−35 $. Разница +15 $. Это полезное сравнение с альтернативой в одном и том же ценовом сценарии.",
+          "uk": "Без бота 950−1000=−50 $, з ботом 965−1000=−35 $. Різниця +15 $. Це корисне порівняння з альтернативою в одному й тому самому ціновому сценарії.",
+          "en": "Without the bot: $950−$1,000=−$50; with the bot: $965−$1,000=−$35. The difference is +$15. This compares an alternative under the same price scenario."
         }
       }
     ]
@@ -1863,9 +1865,9 @@ export const fourthPractices={
       },
       {
         "chartTitle": {
-          "ru": "Неоконченная реакция на уровень",
-          "uk": "Незавершена реакція на рівень",
-          "en": "An incomplete reaction at the level"
+          "ru": "Проверка реакции у 100",
+          "uk": "Перевірка реакції біля 100",
+          "en": "Checking the reaction near 100"
         },
         "labels": [
           "1",

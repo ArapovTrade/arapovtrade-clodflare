@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { learningReturnHref } from '../learning/learning-controls';
 import { LearningProgressService, LEARNING_STORAGE_KEY } from '../learning/learning-progress.service';
+import { practiceTasks } from './practice.data';
+import { selfChecks } from './selfcheck.data';
 import { materialPracticeGroups } from './material-practice-catalog.data';
 import { PRACTICE_KEY, PracticePageComponent, parsePracticeState } from './practice-page.component';
 
@@ -116,8 +118,8 @@ describe('Workshop progress and navigation', () => {
       choices: {'ind-sma':1, 'vol-gold-initiative':2, 'price-channel':0, 'risk-correlated':1, 'begin-limit':99},
       known: ['self-demo-2','self-demo-2','self-roadmap-2','self-fear-2',null]
     }));
-    expect(saved).toEqual({choices:{'ind-sma':1},known:['self-demo-2']});
-    expect(parsePracticeState('{')).toEqual({choices:{},known:[]});
+    expect(saved).toEqual({choices:{'ind-sma':1},known:['self-demo-2'],solved:['ind-sma']});
+    expect(parsePracticeState('{')).toEqual({choices:{},known:[],solved:[]});
   });
 
   it('never displays a rewritten alternative as a previous answer', () => {
@@ -130,6 +132,64 @@ describe('Workshop progress and navigation', () => {
     page.chooseOption(task,1);
     page.check(task);
     expect(parsePracticeState(localStorage.getItem(PRACTICE_KEY)).choices[task.id]).toBe(1);
+  });
+
+  it('keeps credit after retry, a wrong second attempt and a reload', () => {
+    localStorage.setItem(PRACTICE_KEY, JSON.stringify({choices:{'begin-broker':0},known:[],optionsVersion:2}));
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    const task = page.tasks['beginner'].find(t=>t.id==='begin-broker')!;
+    expect(page.solved()).toBe(1);
+    expect(page.practiceDone('beginner')).toBe(1);
+    page.retry(task);
+    expect(page.answer(task)).toBeUndefined();
+    expect(page.selected(task)).toBeUndefined();
+    expect(page.solved()).toBe(1);
+    expect(parsePracticeState(localStorage.getItem(PRACTICE_KEY)).solved).toContain(task.id);
+    fixture.destroy();
+
+    const reopened = TestBed.createComponent(PracticePageComponent);
+    reopened.detectChanges();
+    const restored = reopened.componentInstance;
+    expect(restored.solved()).toBe(1);
+    expect(restored.firstIncomplete('beginner','practice')).not.toBe(restored.tasks['beginner'].indexOf(task));
+    restored.chooseOption(task, (task.correct+1)%task.options.length);
+    restored.check(task);
+    expect(restored.answer(task)).not.toBe(task.correct);
+    expect(restored.solved()).toBe(1);
+    expect(parsePracticeState(localStorage.getItem(PRACTICE_KEY)).solved).toContain(task.id);
+    restored.retry(task);
+    expect(restored.solved()).toBe(1);
+    restored.chooseOption(task, task.correct);
+    restored.check(task);
+    expect(restored.solved()).toBe(1);
+  });
+
+  it('retains all 50 unique exercise credits and 64 self checks through repeat attempts and storage', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    for (const task of practiceTasks) {
+      page.chooseOption(task, (task.correct+1)%task.options.length);
+      page.check(task);
+      page.retry(task);
+      expect(page.hasCredit(task)).toBe(false);
+      page.chooseOption(task, task.correct);
+      page.check(task);
+      page.retry(task);
+      expect(page.hasCredit(task)).toBe(true);
+    }
+    for (const task of selfChecks) page.markSelf(task,true);
+    expect(page.solved()).toBe(50);
+    expect(page.known()).toBe(64);
+    const saved = parsePracticeState(localStorage.getItem(PRACTICE_KEY));
+    expect(saved.solved.length).toBe(50);
+    expect(saved.known.length).toBe(64);
+    expect(saved.choices).toEqual({});
+    const legacy = parsePracticeState(JSON.stringify({choices:Object.fromEntries(practiceTasks.map(t=>[t.id,t.correct])),known:selfChecks.map(q=>q.id),optionsVersion:2}));
+    expect(legacy.solved.length).toBe(50);
+    expect(legacy.known.length).toBe(64);
   });
 
   it('resumes at the first unfinished lesson and counts a shared check once', () => {

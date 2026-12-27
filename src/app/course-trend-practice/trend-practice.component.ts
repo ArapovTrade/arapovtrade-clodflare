@@ -35,5 +35,7 @@ export class TrendPracticeComponent implements OnDestroy {
  Y(price:number){return 12+(PRICE_MAX-price)/(PRICE_MAX-PRICE_MIN)*142;}
  poly(points:readonly Point[]){return points.map(p=>this.X(p.time)+','+this.Y(p.price)).join(' ');}
  description(points:readonly Point[]){return this.t.desc+': '+points.map(p=>'('+p.time+'; '+p.price+')').join(', ');}
+ times(points:readonly Point[]){return [...new Set(points.map(p=>p.time))];}
+ periods(n:number){return this.lang==='en'?(n===1?'period':'periods'):this.lang==='uk'?(n===1?'період':n>=2&&n<=4?'періоди':'періодів'):(n===1?'период':n>=2&&n<=4?'периода':'периодов');}
  speed(n:number){return new Intl.NumberFormat(this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US',{maximumFractionDigits:1}).format(n);}
 }

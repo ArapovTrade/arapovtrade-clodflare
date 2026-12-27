@@ -15,3 +15,5 @@
 .visual-wave-lengths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-4px 0 14px}
 .visual-wave-lengths span{border:1px solid var(--border);border-radius:8px;padding:6px 4px;text-align:center;background:var(--panel);font:400 12px Lato,Arial,sans-serif;color:var(--muted)}
 .visual-wave-lengths b{display:block;margin-top:3px;color:var(--ink);font-size:16px}
+
+.visual-actions{flex-wrap:wrap;gap:8px}.visual-actions .micro-reset:disabled{opacity:.5;cursor:default}

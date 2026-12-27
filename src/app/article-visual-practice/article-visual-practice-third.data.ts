@@ -383,7 +383,8 @@ export const thirdPractices={
               112.68
             ],
             "color": "#16865e",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           }
         ],
         "description": {

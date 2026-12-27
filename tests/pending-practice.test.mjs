@@ -40,3 +40,20 @@ test('hidden future quotes have no effect on visible path or initial state',()=>
  assert.equal(quotePath(scenarios[0].quotes,0),quotePath(scenarios[1].quotes,0));
  for(const s of scenarios)for(let i=0;i<s.quotes.length;i++)assert.equal(quotePath(s.quotes,i).split(' ').length,i+1);
 });
+
+test('active order and scenario are idempotent; switching scenarios preserves order and rewinds; repeat is separate from reset',()=>{
+ const source=readFileSync(new URL('../src/app/course-pending-practice/pending-practice.component.ts',import.meta.url),'utf8');
+ const ast=ts.createSourceFile('pending-practice.component.ts',source,ts.ScriptTarget.Latest,true);
+ const cls=ast.statements.find(s=>ts.isClassDeclaration(s));
+ const member=name=>cls.members.find(m=>m.name?.getText(ast)===name).getText(ast);
+ const Harness=new Function('scenarios','orders',ts.transpileModule('class Harness{'+['choose','selectScenario','next','repeat','reset'].map(member).join('\n')+'}',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText+';return Harness;')(scenarios,orders);
+ const sig=initial=>{let v=initial;const read=()=>v;read.set=x=>v=x;read.update=f=>v=f(v);return read;};
+ const h=new Harness();Object.assign(h,{scenarioIndex:sig(0),selectedOrder:sig(null),step:sig(0),completed:()=>h.step()===6});
+ h.next();assert.equal(h.step(),0);
+ h.choose('stopLimit');h.next();h.next();assert.equal(h.step(),2);
+ h.choose('stopLimit');h.selectScenario(0);assert.equal(h.step(),2);assert.equal(h.selectedOrder(),'stopLimit');
+ h.selectScenario(1);assert.equal(h.step(),0);assert.equal(h.selectedOrder(),'stopLimit');
+ for(let i=0;i<8;i++)h.next();assert.equal(h.step(),6);
+ h.repeat();assert.equal(h.step(),0);assert.equal(h.selectedOrder(),'stopLimit');
+ h.reset();assert.equal(h.selectedOrder(),null);
+});

@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, Input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Area, ChartPoint, ExerciseId, ExerciseLang, chartExercises, matchedPointFlags, scorePoints } from './chart-exercise.data';
+import { Area, ChartPoint, ExerciseId, ExerciseLang, chartExercises, matchedPointFlags, scorePoints, pointMatches } from './chart-exercise.data';
 
 const frameMentions: Partial<Record<ExerciseId, Record<ExerciseLang, string>>> = {
  range:{ru:'авторском кадре',uk:'авторському кадрі',en:'author’s frame'},
@@ -34,6 +34,18 @@ export class ChartExerciseComponent {
  readonly checked=signal(false);
  readonly showAuthor=signal(false);
  readonly cursor=signal<ChartPoint|null>(null);
+ readonly zoomed=signal(false);
+ readonly editIndex=signal<number|null>(null);
+ get markHint(){return this.lang==='ru'?'Отметьте две точки на графике. Порядок любой.':this.lang==='uk'?'Позначте дві точки на графіку. Порядок довільний.':'Mark two points on the chart, in either order.';}
+ get zoomLabel(){return this.lang==='ru'?'Увеличить':this.lang==='uk'?'Збільшити':'Zoom in';}
+ get zoomOutLabel(){return this.lang==='ru'?'Уменьшить':this.lang==='uk'?'Зменшити':'Zoom out';}
+ get editLabel(){return this.lang==='ru'?'Переместить':this.lang==='uk'?'Перемістити':'Move';}
+ get selectedLabel(){return this.lang==='ru'?'Ваш ответ':this.lang==='uk'?'Ваша відповідь':'Your answer';}
+ get correctLabel(){return this.lang==='ru'?'Верный ответ':this.lang==='uk'?'Правильна відповідь':'Correct answer';}
+ get range(){return this.exerciseId==='range';}
+ get cropLeft(){return this.exercise.initial.crop[0];}
+ get cropRight(){return this.cropLeft+this.exercise.initial.crop[2];}
+ markLabel(i:number,p:ChartPoint){return this.isCorrect(i,p)?this.areas.find(a=>pointMatches(a,p))?.label[this.lang]??'':'';}
 
  get exercise(){return chartExercises[this.exerciseId];}
  get text(){return this.exercise.copy[this.lang];}
@@ -70,7 +82,9 @@ export class ChartExerciseComponent {
   if(this.checked()||this.showAuthor()||!this.areas.length)return;
   const [x,y,w,h]=this.exercise.initial.crop;
   if(!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<x||point.x>x+w||point.y<y||point.y>y+h)return;
-  this.selected.update(old=>old.length<this.areas.length?[...old,point]:[...old.slice(0,-1),point]);
+  const edit=this.editIndex();
+  this.selected.update(old=>edit!==null?old.map((p,i)=>i===edit?point:p):old.length<this.areas.length?[...old,point]:old);
+  this.editIndex.set(null);
   this.cursor.set(null);
  }
  tap(event:MouseEvent){
@@ -93,6 +107,6 @@ export class ChartExerciseComponent {
   this.cursor.set({x:Math.min(x+w,Math.max(x,p.x+(event.key==='ArrowRight'?delta:event.key==='ArrowLeft'?-delta:0))),y:Math.min(y+h,Math.max(y,p.y+(event.key==='ArrowDown'?delta:event.key==='ArrowUp'?-delta:0)))});
  }
  isCorrect(index:number,point:ChartPoint){return !!matchedPointFlags(this.areas,this.selected())[index];}
- check(){if(this.ready){this.checked.set(true);this.cursor.set(null);}}
- reset(){this.selected.set([]);this.option.set(null);this.checked.set(false);this.showAuthor.set(false);this.cursor.set(null);}
+ check(){if(this.ready){this.checked.set(true);this.cursor.set(null);this.editIndex.set(null);}}
+ reset(){this.selected.set([]);this.option.set(null);this.checked.set(false);this.showAuthor.set(false);this.cursor.set(null);this.editIndex.set(null);this.zoomed.set(false);}
 }

@@ -58,7 +58,20 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  candleTop(i:number){return Math.min(this.Y(this.scenario.series[0].values[i]),this.Y(this.scenario.series[3].values[i]));}
  candleHeight(i:number){return Math.max(1.7,Math.abs(this.Y(this.scenario.series[0].values[i])-this.Y(this.scenario.series[3].values[i])));}
  candleColor(i:number){return this.scenario.series[3].values[i]>=this.scenario.series[0].values[i]?'#16865e':'#ba4b43';}
- volumeHeight(v:number){return 58*v/Math.max(...(this.scenario.volume??[1]));}
+ get volumeMax(){return Math.ceil(Math.max(...(this.scenario.volume??[1]))/300)*300;}
+ volumeHeight(v:number){return 58*v/this.volumeMax;}
+ get volumeTicks(){return [0,this.volumeMax/3,this.volumeMax*2/3,this.volumeMax];}
+ get fvgPoints(){return this.kind==='imbalance-fvg'&&this.answer!==null?(this.index()===0?[{i:0,v:102},{i:2,v:106}]:[{i:3,v:105}]):[];}
+ get explanation(){
+  if(this.kind==='trading-without-a-stop-loss'&&this.index()===0&&this.answer!==null){
+   const notes={ru:['50 $ — убыток по цене 79,50 $, а не по текущей 78 $.','','140 $ — только гипотетический убыток по цене 75 $.'],uk:['50 $ — збиток за ціни 79,50 $, а не за поточної 78 $.','','140 $ — лише гіпотетичний збиток за ціни 75 $.'],en:['$50 is the loss at $79.50, not the current $78.','','$140 would be the hypothetical loss at $75.']};
+   const note=notes[this.lang][this.answer];return note?note+' '+this.scenario.explanation[this.lang]:this.scenario.explanation[this.lang];
+  }
+  return this.scenario.explanation[this.lang];
+ }
+ get volumeFocus(){return this.kind==='why-traders-buy-high-and-sell-low'&&this.answer!==null;}
+ get repeatLabel(){return this.lang==='ru'?'Повторить эту ситуацию':this.lang==='uk'?'Повторити цю ситуацію':'Retry this scenario';}
+ get resetLabel(){return this.lang==='ru'?'Сбросить обе':this.lang==='uk'?'Скинути обидві':'Reset both';}
  formatted(s:PracticeSeries){return s.values.every(v=>v===s.values[0])?this.format(s.values[0]):s.values.map(v=>this.format(v)).join(' · ');}
  get ticks(){const b=this.bounds;return Array.from({length:Math.round((b.hi-b.lo)/b.step)+1},(_,i)=>b.lo+i*b.step);}
  X(i:number){return this.plotLeft+(i+.5)*this.plotWidth/this.n;}
@@ -68,7 +81,26 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  format(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:this.kind==='bitcoin-halving'?3:2}).format(n);}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);this.syncDock();}
  choose(i:number){if(i>=0&&i<this.exercise.cases.length)this.index.set(i);}
- select(i:number){if(this.answer===null)this.answers.update(a=>({...a,[this.index()]:i}));}
+ select(i:number){
+  if(this.answer!==null)return;
+  const index=this.index();
+  this.answers.update(a=>({...a,[index]:i}));
+  const view=this.doc.defaultView;
+  view?.requestAnimationFrame(()=>view.requestAnimationFrame(()=>{
+   if(this.index()!==index||this.answer===null)return;
+   const feedback=this.host.nativeElement.querySelector<HTMLElement>('.micro-feedback');
+   const selected=this.host.nativeElement.querySelector<HTMLElement>('.visual-choices [aria-pressed="true"]');
+   if(!feedback||!selected)return;
+   const f=feedback.getBoundingClientRect(), a=selected.getBoundingClientRect();
+   const height=view.visualViewport?.height??view.innerHeight;
+   if(f.top+48>height-55){
+    const maxShift=Math.max(0,a.top-65);
+    const shift=Math.min(Math.max(0,f.top+Math.min(98,f.height)-height+55),maxShift);
+    if(shift>0)view.scrollBy({top:shift,behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+   }
+  }));
+ }
+ repeat(){const i=this.index();this.answers.update(a=>Object.fromEntries(Object.entries(a).filter(([key])=>Number(key)!==i)));}
  reset(){this.index.set(0);this.answers.set({});}
 }
 

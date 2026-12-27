@@ -35,6 +35,8 @@ test('re-entry and averaging calculations, limits and stop scenarios',()=>{
  assert.deepEqual(m.series[1].values,[0,1,2,3].map(i=>m.series[0].values.slice(0,i+1).reduce((x,y)=>x+y,0)));
  assert.equal(600-350,250);assert.ok(m.series[0].values[3]>250);
  const [s1,s2]=data['trading-without-a-stop-loss'].cases;
- assert.deepEqual(s1.series[0].values,[82,79.5,78,75].map(p=>20*(p-82)));
+ assert.deepEqual(s1.series[0].values,[82,79.5,78]);
+ assert.equal(20*(s1.series[0].values.at(-1)-82),-80);
+ assert.equal(s1.series[0].values.includes(75),false);
  assert.equal(s2.series[0].values[0]-s2.series[0].values[1],60);
 });
