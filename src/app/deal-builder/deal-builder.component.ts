@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,ViewChild,afterNextRender,computed,inject,signal} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {DEAL_COPY} from './deal-builder.copy';
-import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,evaluate,initialPlan,initialProgress,restoreProgress,revealAll,sizing,validPrice,validRisk,validStops} from './deal-builder.model';
+import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,evaluate,initialPlan,initialProgress,restoreProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
 
 const STORAGE_KEY='arapovtrade.deal-builder.v1';
 type Lang='ru'|'uk'|'en';
@@ -56,6 +56,7 @@ export class DealBuilderComponent implements OnDestroy{
  get t(){return DEAL_COPY[this.language]??DEAL_COPY.ru;}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
  format(v:number,digits=2){return new Intl.NumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(v)<.5*10**(-digits)?0:v);}
+ formatPrice(v:number){return new Intl.NumberFormat(this.locale,{maximumFractionDigits:2}).format(v);}
  signed(v:number){return (v>0?'+':'')+this.format(v);}
  private save(){
   if(!this.loaded)return;
@@ -82,7 +83,7 @@ export class DealBuilderComponent implements OnDestroy{
   if((key==='level'&&step!==2)||((key==='stop'||key==='target')&&step!==4)||((key==='capital'||key==='risk')&&step!==5))return;
   const input=event.target as HTMLInputElement;
   const v=input.valueAsNumber;
-  const value=(key==='risk'?validRisk(v):validPrice(v))?v:null;
+  const value=(key==='risk'?validRisk(v):validPrice(v)&&(key==='capital'||v>=1))?v:null;
   this.update({...this.p(),[key]:value});
  }
  get canNext(){
@@ -99,7 +100,7 @@ export class DealBuilderComponent implements OnDestroy{
  next(){
   const p=this.p();if(!this.canNext)return;
   if(p.step===1&&p.side==='skip'){this.update({...p,step:6});this.syncTool();return;}
-  if(p.step<6){this.update({...p,step:p.step+1});this.syncTool();return;}
+  if(p.step<6){this.update({...p,step:p.step+1,...(p.step===1?{level:startLevel(this.scene(),p.level)}:{})});this.syncTool();return;}
   if(this.completed()){this.go((this.progress().index+1)%SCENES.length);return;}
   this.update(advance(this.scene(),p));
  }
@@ -164,8 +165,8 @@ export class DealBuilderComponent implements OnDestroy{
   const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
   const p=point.matrixTransform(matrix.inverse());
   if(p.x<this.left||p.x>this.left+this.plotW||p.y<this.top||p.y>this.top+this.plotH)return;
-  const s=this.scale(),price=Math.round((s.hi-(p.y-this.top)/this.plotH*(s.hi-s.lo))*10)/10;
-  if(!validPrice(price))return;
+  const s=this.scale(),price=Math.round(s.hi-(p.y-this.top)/this.plotH*(s.hi-s.lo));
+  if(!validPrice(price)||price<1)return;
   const key=this.p().step===2?'level':this.tool();
   if(key)this.update({...this.p(),[key]:price});
  }

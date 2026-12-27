@@ -43,20 +43,20 @@
    @for (m of markLabels; track m.kind) {
     <g [class]="'label '+m.kind">
      <rect [attr.x]="left+2" [attr.y]="m.labelY-12" [attr.width]="W<480?107:125" height="14" rx="2"/>
-     <text [attr.x]="left+5" [attr.y]="m.labelY">{{ m.label }} {{ format(m.price) }}</text>
+     <text [attr.x]="left+5" [attr.y]="m.labelY">{{ m.label }} {{ formatPrice(m.price) }}</text>
     </g>
    }
    @if (exit(); as outcome) {
     @if(outcome.price!==null){ <circle class="exit-dot" [class.loss]="(outcome.pnl??0)<0" [attr.cx]="x(scene().past.length+outcome.candle-1)" [attr.cy]="y(outcome.price)" r="5"/> }
    }
   </svg>
-  <div class="deal-chart-foot"><span>{{ t.price }}: <b>{{ format(currentPrice()) }}</b></span><span>{{ t.synthetic }}</span></div>
+  <div class="deal-chart-foot"><span>{{ t.price }}: <b>{{ formatPrice(currentPrice()) }}</b></span><span>{{ t.synthetic }}</span></div>
  </figure>
  @if(p().step>=4&&p().side!=='skip'){
   <div class="deal-metrics">
-   <div class="deal-metric entry"><small>{{ t.enter }}</small><strong>{{ format(entry()) }}</strong> <span>USD</span></div>
-   <div class="deal-metric stop"><small>{{ t.stop }}</small><strong>{{ p().stop===null?'—':format(p().stop!) }}</strong> <span>USD</span></div>
-   <div class="deal-metric target"><small>{{ t.target }}</small><strong>{{ p().target===null?'—':format(p().target!) }}</strong> <span>USD</span></div>
+   <div class="deal-metric entry"><small>{{ t.enter }}</small><strong>{{ formatPrice(entry()) }}</strong> <span>USD</span></div>
+   <div class="deal-metric stop"><small>{{ t.stop }}</small><strong>{{ p().stop===null?'—':formatPrice(p().stop!) }}</strong> <span>USD</span></div>
+   <div class="deal-metric target"><small>{{ t.target }}</small><strong>{{ p().target===null?'—':formatPrice(p().target!) }}</strong> <span>USD</span></div>
   </div>
  }
  @if(p().step===1){
@@ -66,7 +66,7 @@
    <button type="button" data-control="skip" [class.selected]="p().side==='skip'" [attr.aria-pressed]="p().side==='skip'" (click)="chooseDirection('skip')">{{ t.skip }}</button>
   </div>
  } @else if(p().step===2){
-  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" min=".01" max="10000000" step="any" [value]="p().level??''" (input)="field($event,'level')"></label></div>
+  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().level??''" (input)="field($event,'level')"></label></div>
  } @else if(p().step===3){
   <div class="deal-choices reasons">
    @for(reason of t.reasons;track $index){ <button type="button" [attr.data-reason]="$index" [class.selected]="p().reason===$index" [attr.aria-pressed]="p().reason===$index" (click)="chooseReason($index)">{{ reason }}</button> }
@@ -77,8 +77,8 @@
    <button type="button" data-control="set-target" class="buy" [class.selected]="tool()==='target'" [attr.aria-pressed]="tool()==='target'" (click)="setTool('target')">{{ t.setTarget }}</button>
   </div>
   <div class="deal-fields">
-   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" min=".01" max="10000000" step="any" [value]="p().stop??''" (input)="field($event,'stop')"></label>
-   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" min=".01" max="10000000" step="any" [value]="p().target??''" (input)="field($event,'target')"></label>
+   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().stop??''" (input)="field($event,'stop')"></label>
+   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" min="1" max="10000000" step="1" [value]="p().target??''" (input)="field($event,'target')"></label>
    @if(ratio!==null){<small>{{ t.ratio }}: {{ format(ratio!) }}:1</small>}
   </div>
   @if(!canNext){<p class="deal-error" role="alert">{{ t.invalidStops }}</p>}
@@ -113,7 +113,7 @@
    </div>
   }
   @if(p().side!=='skip'){
-   <p class="deal-plan">{{ t.planned }}: {{ p().side==='buy'?t.buy:t.sell }} · {{ t.reasons[p().reason!] }} · {{ t.levelShort }} {{ format(p().level!) }} · {{ t.quantity }} {{ format(calculation()!.units,4) }} {{ t.units }}.</p>
+   <p class="deal-plan">{{ t.planned }}: {{ p().side==='buy'?t.buy:t.sell }} · {{ t.reasons[p().reason!] }} · {{ t.levelShort }} {{ formatPrice(p().level!) }} · {{ t.quantity }} {{ format(calculation()!.units,4) }} {{ t.units }}.</p>
   }
   <div class="deal-choices">
    @if(completed()){<button type="button" class="deal-repeat" data-control="repeat" (click)="repeat()">{{ t.repeat }}</button>}

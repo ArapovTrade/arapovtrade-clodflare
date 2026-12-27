@@ -20,6 +20,10 @@ export const initialPlan = ():Plan => ({step:1,side:'',level:null,reason:null,st
 export const initialProgress = ():Progress => ({index:0,plans:SCENES.map(initialPlan)});
 export const entry = (scene:Scene):number=>scene.past[scene.past.length-1][3];
 export const validPrice = (x:unknown):x is number=> typeof x==='number'&&Number.isFinite(x)&&x>=.01&&x<=1e7;
+// Start the editable key level at the visible price, not at the numeric input's minimum.
+export function startLevel(scene:Scene,level:number|null):number{
+ return validPrice(level)&&level>=1?level:Math.max(1,Math.round(entry(scene)));
+}
 export const validRisk = (x:unknown):x is number=>typeof x==='number'&&Number.isFinite(x)&&x>0&&x<=100;
 export function validStops(scene:Scene,p:Plan):boolean {
  const e=entry(scene);
@@ -67,6 +71,9 @@ function normalizedPlan(raw:unknown,scene:Scene):Plan {
  if(typeof v.step!=='number'||!Number.isInteger(v.step)||v.step<1||v.step>6)return initialPlan();
  const p:Plan={step:v.step,side:v.side as Direction,level:validPrice(v.level)?v.level:null,reason:typeof v.reason==='number'&&Number.isInteger(v.reason)&&v.reason>=0&&v.reason<=3?v.reason:null,
  stop:validPrice(v.stop)?v.stop:null,target:validPrice(v.target)?v.target:null,capital:validPrice(v.capital)?v.capital:null,risk:validRisk(v.risk)?v.risk:null,reveal:0};
+ // Repair only an unfinished level step created by the old empty input's 0.01 spinner.
+ // Keep previously chosen meaningful levels and all confirmed trades unchanged.
+ if(p.step===2&&(p.side==='buy'||p.side==='sell'))p.level=startLevel(scene,p.level);
  if(p.side==='skip'){if(p.step!==1&&p.step!==6)return initialPlan();}
  else if((p.step>=2&&!p.side)||(p.step>=3&&p.level===null)||(p.step>=4&&p.reason===null)||(p.step>=5&&!validStops(scene,p))||(p.step>=6&&!sizing(scene,p)))return initialPlan();
  if(p.step===6&&typeof v.reveal==='number'&&Number.isInteger(v.reveal))p.reveal=Math.max(0,Math.min(scene.future.length,v.reveal));

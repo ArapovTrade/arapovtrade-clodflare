@@ -5,7 +5,7 @@ import ts from 'typescript';
 const source=readFileSync(new URL('../src/app/deal-builder/deal-builder.model.ts',import.meta.url),'utf8');
 const exports={};
 new Function('exports', ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exports);
-const {SCENES,entry,initialPlan,initialProgress,restoreProgress,sizing,validStops,evaluate,advance,revealAll}=exports;
+const {SCENES,entry,initialPlan,initialProgress,restoreProgress,sizing,startLevel,validStops,evaluate,advance,revealAll}=exports;
 const plan=(extra={})=>({...initialPlan(),step:6,side:'buy',level:100,reason:0,...extra});
 test('all five educational situations use finite, valid OHLC and exactly 20 initial candles',()=>{
  assert.equal(SCENES.length,5);
@@ -78,4 +78,18 @@ test('Russian and Ukrainian trainer copy consistently uses formal forms of addre
   const tokens=JSON.stringify(locale).toLocaleLowerCase().match(/\p{L}+/gu)??[];
   for(const word of words)assert.ok(!tokens.includes(word),word);
  }
+});
+
+test('price step starts at current visible whole-dollar quote and preserves meaningful old levels',()=>{
+ for(const sc of SCENES){
+  assert.equal(startLevel(sc,null),Math.round(entry(sc)));
+  assert.equal(startLevel(sc,.01),Math.round(entry(sc)));
+  assert.equal(startLevel(sc,99.7),99.7);
+ }
+ const v=initialProgress();v.plans[0]=plan({step:2,level:.01});
+ assert.equal(restoreProgress(v).plans[0].level,102);
+ v.plans[0]=plan({step:2,level:99.7});assert.equal(restoreProgress(v).plans[0].level,99.7);
+ v.plans[0]=plan({step:6,level:.01,reveal:6});assert.equal(restoreProgress(v).plans[0].level,.01);
+ const html=readFileSync(new URL('../src/app/deal-builder/deal-builder.component.html',import.meta.url),'utf8');
+ for(const key of ['level','stop','target'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*min="1"[^>]*step="1"'));
 });
