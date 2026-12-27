@@ -15,7 +15,7 @@ export class BeginnerLossesEnComponent {
     { value: 0, label: 'None' },
     { value: 5, label: '5 shares' },
     { value: 10, label: '10 shares' },
-    { value: 20, label: '20 shares' },
+    { value: 15, label: '15 shares' },
   ];
 
   // The first ten shares lose $2 each. Each additional share loses $1.

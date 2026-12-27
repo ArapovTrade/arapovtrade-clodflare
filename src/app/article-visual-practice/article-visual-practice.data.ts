@@ -233,9 +233,9 @@ const practiceData={
         ],
         "correct": 1,
         "explanation": {
-          "ru": "Разница DI уменьшилась; ADX отражает ослабление сглаженной направленности. −DI пока выше +DI, поэтому автор сценария мог бы ожидать реакцию цены перед сменой приоритета.",
-          "uk": "Різниця DI зменшилась; ADX відображає послаблення згладженої спрямованості. −DI поки вище +DI, тому автор сценарію міг би чекати на реакцію ціни перед зміною пріоритету.",
-          "en": "The DI gap has narrowed; ADX reflects weaker smoothed directional movement. −DI is still above +DI, so one might wait for a price reaction before changing the directional bias."
+          "ru": "Разрыв между линиями DI сократился, ADX снизился, но −DI всё ещё выше +DI. Проверьте гипотезу разворота по структуре цены. Одного сближения линий недостаточно.",
+          "uk": "Розрив між лініями DI скоротився, ADX знизився, але −DI досі вище +DI. Перевірте гіпотезу розвороту за структурою ціни. Самого зближення ліній замало.",
+          "en": "The DI gap narrowed and ADX fell, but −DI remains above +DI. Test the reversal hypothesis against price structure. The narrowing gap alone is insufficient."
         }
       }
     ]
@@ -1930,7 +1930,8 @@ const practiceData={
               110
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           },
           {
             "label": {
@@ -1977,32 +1978,32 @@ const practiceData={
           "en": "After a decline, price oscillated for a time between support at 105 and resistance at 112. Bar 6 closes below support; bar 7 returns inside."
         },
         "question": {
-          "ru": "Какой сценарий стоит проверить после возврата?",
-          "uk": "Який сценарій варто перевірити після повернення?",
-          "en": "Which scenario is worth checking after the return?"
+          "ru": "Что ослабило бы гипотезу спринга после возврата в диапазон?",
+          "uk": "Що послабило б гіпотезу спрингу після повернення в діапазон?",
+          "en": "What would weaken the spring hypothesis after the return to the range?"
         },
         "options": [
           {
-            "ru": "Потенциальный спринг и продолжение реакции вверх",
-            "uk": "Потенційний спринг і продовження реакції вгору",
-            "en": "Potential spring and continued upward reaction"
+            "ru": "Повторное снижение с закрытиями ниже 105",
+            "uk": "Повторне зниження із закриттями нижче 105",
+            "en": "Another decline with closes below 105"
           },
           {
-            "ru": "Завершённое распределение выше 112",
-            "uk": "Завершений розподіл вище 112",
-            "en": "Completed distribution above 112"
+            "ru": "Рост к верхней границе диапазона 112",
+            "uk": "Зростання до верхньої межі діапазону 112",
+            "en": "A rise toward the range high at 112"
           },
           {
-            "ru": "Цена осталась ниже 105",
-            "uk": "Ціна залишилася нижче 105",
-            "en": "Price remained below 105"
+            "ru": "Повторный тест 105 с закрытием выше",
+            "uk": "Повторний тест 105 із закриттям вище",
+            "en": "A retest of 105 with a close above it"
           }
         ],
         "correct": 0,
         "explanation": {
-          "ru": "Прокол нижней границы и возврат позволяют предположить спринг. Для сценария накопления наблюдаем последующую реакцию, тест и объём. Здесь показана только ценовая схема.",
-          "uk": "Прокол нижньої межі та повернення дозволяють припустити спринг. Для сценарію накопичення спостерігаємо подальшу реакцію, тест та обсяг. Тут показано лише цінову схему.",
-          "en": "The break below and return suggest a possible spring. For an accumulation scenario, observe subsequent reaction, test and volume. This is a price-only diagram."
+          "ru": "После возврата с 104 на 106 новые закрытия под поддержкой ослабили бы версию спринга. Здесь следующее закрытие на 110. Оно согласуется с отскоком, но для оценки накопления нужны также тест и объём.",
+          "uk": "Після повернення зі 104 до 106 нові закриття під підтримкою послабили б версію спрингу. Тут наступне закриття на 110. Воно узгоджується з відскоком, але для оцінки накопичення потрібні також тест і обсяг.",
+          "en": "After the recovery from 104 to 106, renewed closes below support would weaken the spring hypothesis. The next close here is 110, consistent with a bounce. Assessing accumulation also requires a retest and volume."
         }
       },
       {
@@ -2039,7 +2040,8 @@ const practiceData={
               107
             ],
             "color": "#087fba",
-            "dashed": false
+            "dashed": false,
+            "revealLast": 1
           },
           {
             "label": {
@@ -2086,32 +2088,32 @@ const practiceData={
           "en": "After a rally, price oscillates in the 105–112 area; bar 6 closes above 112 and bar 7 returns below."
         },
         "question": {
-          "ru": "Какую гипотезу позволяет проверить эта ценовая структура?",
-          "uk": "Яку гіпотезу дозволяє перевірити ця цінова структура?",
-          "en": "Which hypothesis does this price structure suggest testing?"
+          "ru": "Что ещё стоит проверить для гипотезы UTAD?",
+          "uk": "Що ще варто перевірити для гіпотези UTAD?",
+          "en": "What else should you check for a possible UTAD?"
         },
         "options": [
           {
-            "ru": "Спринг под нижней границей",
-            "uk": "Спринг під нижньою межею",
-            "en": "A spring below the lower boundary"
+            "ru": "Были ли признаки накопления перед пробоем поддержки",
+            "uk": "Чи були ознаки накопичення перед пробоєм підтримки",
+            "en": "Whether accumulation preceded a break below support"
           },
           {
-            "ru": "Возможный ап-траст после распределения (UTAD)",
-            "uk": "Можливий ап-траст після розподілу (UTAD)",
-            "en": "Possible upthrust after distribution (UTAD)"
+            "ru": "Есть ли признаки распределения по структуре и объёму",
+            "uk": "Чи є ознаки розподілу за структурою та обсягом",
+            "en": "Whether structure and volume suggest distribution"
           },
           {
-            "ru": "Закрепление выше 112",
-            "uk": "Закріплення вище 112",
-            "en": "Acceptance above 112"
+            "ru": "Подтвердился ли пробой вверх закрытиями над 112",
+            "uk": "Чи підтвердився пробій угору закриттями над 112",
+            "en": "Whether closes above 112 confirmed an upside breakout"
           }
         ],
         "correct": 1,
         "explanation": {
-          "ru": "После выхода над сопротивлением цена вернулась в диапазон. Если предшествующая структура и объёмы соответствуют распределению, такой эпизод может быть UTAD; дальнейшая реакция уточнит сценарий.",
-          "uk": "Після виходу над опором ціна повернулася в діапазон. Якщо попередня структура й обсяги відповідають розподілу, такий епізод може бути UTAD; подальша реакція уточнить сценарій.",
-          "en": "After moving above resistance, price returns to the range. If prior structure and volume fit distribution, the episode may be UTAD; subsequent reaction will refine the scenario."
+          "ru": "После выхода на 114 цена вернулась под 112 и закрылась на 111, затем на 107. Это согласуется с неудачным пробоем. Для версии UTAD нужны признаки предшествующего распределения. Объём здесь не показан.",
+          "uk": "Після виходу на 114 ціна повернулася під 112 і закрилася на 111, потім на 107. Це узгоджується з невдалим пробоєм. Для версії UTAD потрібні ознаки попереднього розподілу. Обсяг тут не показано.",
+          "en": "After reaching 114, price fell back below 112 and closed at 111, then 107. This fits a failed breakout. UTAD also requires evidence of prior distribution. Volume is not shown here."
         }
       }
     ]

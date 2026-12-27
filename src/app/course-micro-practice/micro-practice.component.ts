@@ -93,6 +93,7 @@ export class MicroPracticeComponent implements OnDestroy {
  get risk(){return this.stop()===null?null:Math.abs(ENTRY-this.stop()!);}
  get reward(){return this.target()===null?null:Math.abs(this.target()!-ENTRY);}
  get ratio(){return this.risk&&this.reward?(this.reward/this.risk).toFixed(2).replace(/\.?0+$/,''):'—';}
+ get meetsRatio(){return this.risk!==null&&this.risk>0&&this.reward!==null&&this.reward>=3*this.risk;}
  get ready(){return this.stop()!==null&&this.target()!==null;}
  get planGood(){return this.ready&&planMatches(this.scenario().side,this.stop()!,this.target()!,this.scenario().extreme,this.scenario().opposite);}
  start(){if(this.ready&&!this.started()){this.started.set(true);this.invalid.set(false);}}

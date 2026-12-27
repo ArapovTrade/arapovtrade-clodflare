@@ -409,9 +409,9 @@ export const thirdPractices={
             "en": "1%"
           },
           {
-            "ru": "24%",
-            "uk": "24%",
-            "en": "24%"
+            "ru": "12%",
+            "uk": "12%",
+            "en": "12%"
           }
         ],
         "correct": 0,

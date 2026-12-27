@@ -16,6 +16,7 @@ const ru = {
  placement:'Нажмите на график или выберите цену в списке.',locked:'Уровни сделки зафиксированы.',invalid:'Уровни должны находиться по разные стороны от цены входа.',start:'Начать сделку',reveal:'Открыть следующую свечу',revealed:'Открыто свечей',stopHit:'Достигнут стоп',targetHit:'Достигнута цель',ambiguous:'Оба уровня достигнуты в одной свече: порядок касаний неизвестен.',end:'Сценарий завершён',
  planGood:'Стоп расположен за экстремумом отката, цель — у выделенной противоположной зоны.',
  planReview:'В этом примере автор размещает стоп за экстремумом отката и выбирает ближайшую противоположную зону. Сопоставьте с этим свои уровни.',
+ ratioMet:'До учёта затрат потенциальная прибыль не меньше утроенного риска, как требует модель курса.',ratioMissed:'До учёта затрат потенциальная прибыль меньше утроенного риска. По модели курса такую сделку пропускают.',
  planSeparate:'Расположение уровней оценивается отдельно от результата сделки. Убыток по плану и нарушение плана — разные ситуации.',
  execution:'Учебное исполнение по выбранной цене без расходов и проскальзывания. Свечи заранее заданы.',
  future:'Следующие свечи',completed:'Результат сделки'
@@ -36,6 +37,7 @@ const uk:typeof ru = {
  placement:'Натисніть на графік або оберіть ціну зі списку.',locked:'Рівні угоди зафіксовано.',invalid:'Рівні мають бути по різні боки від ціни входу.',start:'Розпочати угоду',reveal:'Відкрити наступну свічку',revealed:'Відкрито свічок',stopHit:'Досягнуто стопа',targetHit:'Досягнуто цілі',ambiguous:'Обидва рівні досягнуті в одній свічці: порядок дотиків невідомий.',end:'Сценарій завершено',
  planGood:'Стоп розміщено за екстремумом відкату, ціль — біля виділеної протилежної зони.',
  planReview:'У цьому прикладі автор розміщує стоп за екстремумом відкату й обирає найближчу протилежну зону. Зіставте з цим свої рівні.',
+ ratioMet:'До врахування витрат потенційний прибуток не менший за потроєний ризик, як вимагає модель курсу.',ratioMissed:'До врахування витрат потенційний прибуток менший за потроєний ризик. За моделлю курсу таку угоду пропускають.',
  planSeparate:'Розміщення рівнів оцінюється окремо від результату угоди. Збиток за планом і порушення плану — різні ситуації.',
  execution:'Навчальне виконання за обраною ціною без витрат і прослизання. Свічки задані заздалегідь.',
  future:'Наступні свічки',completed:'Результат угоди'
@@ -56,6 +58,7 @@ const en:typeof ru = {
  placement:'Tap the chart or select a price from the list.',locked:'Trade levels are locked.',invalid:'Levels must be on opposite sides of the entry price.',start:'Start trade',reveal:'Reveal next candle',revealed:'Candles revealed',stopHit:'Stop reached',targetHit:'Target reached',ambiguous:'Both levels were reached in one candle: the order of touches is unknown.',end:'Scenario complete',
  planGood:'The stop is beyond the pullback extreme and the target is at the marked opposing zone.',
  planReview:'In this example, the author places the stop beyond the pullback extreme and chooses the nearest opposing zone. Compare your levels with this plan.',
+ ratioMet:'Before costs the target offers at least 3 times the risk, as required by the course model.',ratioMissed:'Before costs the potential reward is less than 3 times the risk. Under the course rules, skip this trade.',
  planSeparate:'Assess level placement separately from the trade outcome. A planned loss and a broken rule are different situations.',
  execution:'Illustrative execution at the chosen price without costs or slippage. Candles are predetermined.',
  future:'Next candles',completed:'Trade result'

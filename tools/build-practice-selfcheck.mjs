@@ -75,7 +75,10 @@ const neutral={
  'self-spredLotLongShort-1':{
   question:l('EUR/USD: Ask = 1,0850, Bid = 1,0848, один пипс = 0,0001. Чему равен спред в пипсах?', 'EUR/USD: Ask = 1,0850, Bid = 1,0848, один піпс = 0,0001. Чому дорівнює спред у піпсах?', 'EUR/USD: Ask = 1.0850, Bid = 1.0848, one pip = 0.0001. What is the spread in pips?'),
   answer:l('(1,0850 − 1,0848) / 0,0001 = 2 пипса.', '(1,0850 − 1,0848) / 0,0001 = 2 піпси.', '(1.0850 − 1.0848) / 0.0001 = 2 pips.')},
- 'self-size-2':{question:l('Лимит риска 350 долларов, риск одного контракта 1 500 долларов. Сколько целых контрактов допустимо открыть?','Ліміт ризику 350 доларів, ризик одного контракту 1 500 доларів. Скільки цілих контрактів допустимо відкрити?','Risk limit $350, risk per contract $1,500. How many whole contracts can be opened?')},
+ 'self-size-2':{question:l('Лимит риска 350 долларов, риск одного контракта 150 долларов. Сколько целых контрактов допустимо открыть?','Ліміт ризику 350 доларів, ризик одного контракту 150 доларів. Скільки цілих контрактів допустимо відкрити?','Risk limit $350, risk per contract $150. How many whole contracts can be opened?'),
+  answer:l('Допустимы 2 контракта. Риск 2 × 150 = 300 долларов укладывается в лимит 350, а 3 × 150 = 450 уже превышает его.',
+           'Допустимі 2 контракти. Ризик 2 × 150 = 300 доларів вкладається в ліміт 350, а 3 × 150 = 450 уже перевищує його.',
+           'You can open 2 contracts. Risk of 2 × $150 = $300 is within the $350 limit, but 3 × $150 = $450 exceeds it.')},
  'self-effort-2':{answer:{...all['self-effort-2'].answer,ru:'При высоком объёме и слабом продвижении цены движение могут сдерживать встречные заявки. Если диапазоны баров расширяются, проверьте, куда смещаются цены закрытия и продолжается ли движение.'}}
 };
 for(const [id,override] of Object.entries(neutral)){if(!all[id])throw Error('Missing original self-check '+id);Object.assign(all[id],override);}
@@ -147,9 +150,9 @@ const articles = [
   question: l('Сигнал опубликован утром, а вы прочитали его вечером. Что записать, чтобы проверить, смогли бы вы повторить результат канала?',
               'Сигнал опублікували вранці, а ви прочитали його ввечері. Що записати, щоб перевірити, чи змогли б ви повторити результат каналу?',
               'You read a morning trade alert in the evening. What should you record to see whether you could replicate the channel’s result?'),
-  answer: l('Запишите время прочтения и доступную тогда цену входа. Повторите проверку для выхода. Учитывайте все сигналы за выбранный срок, отметьте пропущенные и вычтите стоимость подписки.',
-            'Запишіть час прочитання й доступну тоді ціну входу. Повторіть перевірку для виходу. Врахуйте всі сигнали за обраний період, позначте пропущені й відніміть вартість підписки.',
-            'Record when you read the message and the entry price available then. Do the same for the exit. Track every alert during the chosen period, flag missed ones and deduct the subscription cost.')
+  answer: l('Запишите время прочтения и доступную тогда цену входа. Повторите проверку для выхода. Для входа и выхода запишите исполненный объём и комиссии. При фактических ценах исполнения спред уже учтён. Учитывайте все сигналы за выбранный срок, отметьте пропущенные и вычтите стоимость подписки.',
+            'Запишіть час прочитання й доступну тоді ціну входу. Повторіть перевірку для виходу. Для входу й виходу запишіть виконаний обсяг і комісії. У фактичних цінах виконання спред уже враховано. Врахуйте всі сигнали за обраний період, позначте пропущені й відніміть вартість підписки.',
+            'Record when you read the message and the entry price available then. Do the same for the exit. Record filled size and fees on entry and exit. Actual fill prices already include the spread. Track every alert during the chosen period, flag missed ones and deduct the subscription cost.')
  },
  {
   id: 'self-copy-fill', article: 'copy-trading#topic-03',

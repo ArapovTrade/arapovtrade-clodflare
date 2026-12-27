@@ -109,7 +109,7 @@
   }
  </div>
  }
- @if(!canOpenTrade()){<p class="account-limit">{{account().positions.length>=4?t.positionLimit:t.insufficientFunds}}</p>}
+ @if(attempt().days<maxDays()&&!canOpenTrade()){<p class="account-limit">{{account().positions.length>=4?t.positionLimit:t.insufficientFunds}}</p>}
 </section>
 @if(result();as o){
 <div class="outcome" aria-live="polite">

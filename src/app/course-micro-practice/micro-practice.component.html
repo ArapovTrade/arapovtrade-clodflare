@@ -98,7 +98,8 @@
     @if(started()){
      <div class="micro-feedback" aria-live="polite"><b>{{t.revealed}}: {{revealed()}}</b>
       @if(outcome()){<h4>{{outcomeLabel}}</h4>@if(exitResult!==null){<div>{{t.completed}}: <strong [class.profit]="exitResult>0" [class.loss]="exitResult<0">{{signed(exitResult)}}</strong> · {{t.exit}}: {{exitPrice}}</div>}}
-      <p>{{planGood?t.planGood:t.planReview}}</p><p>{{t.planSeparate}}</p>
+      <p>{{planGood?t.planGood:t.planReview}}</p>
+      <p>{{meetsRatio?t.ratioMet:t.ratioMissed}}</p><p>{{t.planSeparate}}</p>
      </div>
     }
     <p class="micro-sub">{{t.execution}}</p>

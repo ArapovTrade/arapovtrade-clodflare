@@ -115,7 +115,7 @@ export const materialPracticeGroups: readonly MaterialPracticeGroup[] = [
     {"slug": "freeeducation", "fragment": "reading-practice-trend", "title": {"ru": "Тренд и флет", "uk": "Тренд і флет", "en": "Trends and ranges"}},
     {"slug": "freeeducation", "fragment": "course-practice-priority", "title": {"ru": "Найдите основание импульса", "uk": "Знайдіть основу імпульсу", "en": "Find the origin of the impulse"}},
     {"slug": "freeeducation", "fragment": "reading-practice-levels", "title": {"ru": "Поддержка и сопротивление", "uk": "Підтримка й опір", "en": "Support and resistance"}},
-    {"slug": "freeeducation", "fragment": "course-practice-reversal", "title": {"ru": "Найдите более высокий минимум", "uk": "Знайдіть вищий мінімум", "en": "Find the higher low"}},
+    {"slug": "freeeducation", "fragment": "course-practice-reversal", "title": {"ru": "Сравните два минимума", "uk": "Порівняйте два мінімуми", "en": "Compare the two lows"}},
     {"slug": "freeeducation", "fragment": "trend-practice-strength", "title": {"ru": "Сила тренда", "uk": "Сила тренду", "en": "Trend strength"}},
     {"slug": "freeeducation", "fragment": "volume-practice-reading", "title": {"ru": "Читаем объём на графике", "uk": "Читаємо обсяг на графіку", "en": "Reading volume on a chart"}},
     {"slug": "freeeducation", "fragment": "course-practice-level-return", "title": {"ru": "Проверьте возврат выше уровня", "uk": "Перевірте повернення вище рівня", "en": "Check the return above a level"}},

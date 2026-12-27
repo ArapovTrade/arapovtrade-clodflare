@@ -65,7 +65,7 @@ export class HomeEnBlogTwentyThreeComponent implements OnInit {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
 
     this.gerRandom();
   }
@@ -225,7 +225,7 @@ export class HomeEnBlogTwentyThreeComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-26T00:00:00Z',
+          dateModified: '2026-12-27T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/volume-analysis',

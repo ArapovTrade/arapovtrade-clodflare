@@ -15,7 +15,7 @@ export class BeginnerLossesRuComponent {
     { value: 0, label: 'Ни одной' },
     { value: 5, label: '5 акций' },
     { value: 10, label: '10 акций' },
-    { value: 20, label: '20 акций' },
+    { value: 15, label: '15 акций' },
   ];
 
   // The first ten shares lose $2 each. Each additional share loses $1.

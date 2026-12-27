@@ -1558,9 +1558,9 @@ export const secondPractices={
             "en": "Profit tripled"
           },
           {
-            "ru": "Стратегия теперь обязательно прибыльная",
-            "uk": "Стратегія тепер обов’язково прибуткова",
-            "en": "The strategy is now necessarily profitable"
+            "ru": "Доля дней с поздними покупками снизилась на 40%",
+            "uk": "Частка днів із пізніми купівлями знизилася на 40%",
+            "en": "The share of days with late purchases fell by 40%"
           },
           {
             "ru": "Доля дней с покупками после 17:30 снизилась с 60% до 20%",
@@ -1570,9 +1570,9 @@ export const secondPractices={
         ],
         "correct": 2,
         "explanation": {
-          "ru": "Раньше поздние покупки встречались в шести днях из десяти, после введения ограничения — в двух. Изменение финансового результата проверяем отдельно по журналу с учётом расходов.",
-          "uk": "Раніше пізні покупки траплялися в шести днях із десяти, після введення обмеження — у двох. Зміну фінансового результату перевіряємо окремо за журналом з урахуванням витрат.",
-          "en": "Late purchases occurred on six of ten days before the restriction and two after it. Check changes in financial results separately in the journal, including costs."
+          "ru": "Доля снизилась с 60% до 20%. Разница — 40 процентных пунктов. Относительно исходных 60% снижение составило 40 / 60 = 2/3. О прибыли по этим данным судить нельзя.",
+          "uk": "Частка знизилася з 60% до 20%. Різниця — 40 відсоткових пунктів. Відносно початкових 60% зниження становило 40 / 60 = 2/3. Про прибуток за цими даними судити не можна.",
+          "en": "The share fell from 60% to 20%, a difference of 40 percentage points. Relative to the original 60%, the decline was 40 / 60 = 2/3. These figures do not tell us about profit."
         }
       }
     ]

@@ -884,9 +884,9 @@ export const fourthPractices={
             "en": "The trader's full profit"
           },
           {
-            "ru": "Половину прибыли трейдера",
-            "uk": "Половину прибутку трейдера",
-            "en": "Half the trader's profit"
+            "ru": "Результат половины позиции, как при исполнении 50% заявки",
+            "uk": "Результат половини позиції, як за виконання 50% заявки",
+            "en": "Half the position’s result, as if 50% of the order had filled"
           },
           {
             "ru": "По этой неисполненной позиции торгового результата нет",
@@ -896,9 +896,9 @@ export const fourthPractices={
         ],
         "correct": 2,
         "explanation": {
-          "ru": "Неисполненная покупка не создаёт позицию. Сравнивать нужно фактические сделки подписчика, а не автоматически переносить отчёт другого человека.",
-          "uk": "Невиконана купівля не створює позицію. Порівнювати потрібно фактичні угоди підписника, а не автоматично переносити звіт іншої людини.",
-          "en": "An unfilled buy creates no position. Compare the follower's actual fills instead of automatically using another person's report."
+          "ru": "При частичном исполнении учитывают только купленный объём и фактические цены. Здесь заявка вовсе не исполнилась. У подписчика нет сделки, по которой можно считать прибыль.",
+          "uk": "За часткового виконання враховують лише куплений обсяг і фактичні ціни. Тут заявку взагалі не виконано. У підписника немає угоди, за якою можна рахувати прибуток.",
+          "en": "With a partial fill, use only the filled quantity and actual prices. Here nothing filled, so the subscriber has no trade on which to calculate a profit."
         },
         "hideChart": true
       }
@@ -2312,25 +2312,25 @@ export const fourthPractices={
           "en": "A trader documented an invalidation condition. Price reaches it, and the trader is tempted to relabel the purchase an investment just to avoid realizing a loss."
         },
         "question": {
-          "ru": "Как оценить решение относительно первоначального плана?",
-          "uk": "Як оцінити рішення відносно початкового плану?",
-          "en": "How should the decision be evaluated against the original plan?"
+          "ru": "Что нужно проверить, прежде чем считать такое удержание инвестицией?",
+          "uk": "Що потрібно перевірити, перш ніж вважати таке утримання інвестицією?",
+          "en": "What should you check before treating this holding as an investment?"
         },
         "options": [
           {
-            "ru": "Новое название автоматически изменяет риск",
-            "uk": "Нова назва автоматично змінює ризик",
-            "en": "A new label automatically changes the risk"
+            "ru": "Можно ли продлить срок, сохранив прежний лимит риска",
+            "uk": "Чи можна продовжити строк, зберігши попередній ліміт ризику",
+            "en": "Whether the holding period can be extended within the old risk limit"
           },
           {
-            "ru": "Это самостоятельная смена задачи; нужно оценить её отдельно, не подменяя торговый план",
-            "uk": "Це окрема зміна мети; потрібно оцінити її окремо, не підміняючи торговий план",
-            "en": "This changes the objective; evaluate it separately rather than substituting it for the trade plan"
+            "ru": "Есть ли отдельное основание владеть активом долгосрочно",
+            "uk": "Чи є окрема підстава володіти активом довгостроково",
+            "en": "Whether there is an independent reason to own the asset long term"
           },
           {
-            "ru": "Любая убыточная сделка уже инвестиция",
-            "uk": "Будь-яка збиткова угода вже інвестиція",
-            "en": "Any losing trade is already an investment"
+            "ru": "Сколько нужно роста для возврата к цене покупки",
+            "uk": "Скільки потрібно зростання для повернення до ціни купівлі",
+            "en": "How far price needs to rise to reach the purchase price"
           }
         ],
         "correct": 1,

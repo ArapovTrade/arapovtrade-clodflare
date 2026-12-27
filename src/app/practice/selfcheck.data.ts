@@ -113,9 +113,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "What happens to a stop-limit order once its activation condition is met?"
     },
     "answer": {
-      "ru": "После активации создаётся лимитная заявка на покупку или продажу.",
-      "uk": "Після активації створюється лімітна заявка на купівлю або продаж.",
-      "en": "It creates a limit order to buy or sell."
+      "ru": "После активации появляется лимитная заявка. Покупка возможна по лимиту или дешевле, продажа — по лимиту или дороже. Если подходящей встречной заявки нет, исполнения может не быть.",
+      "uk": "Після активації з’являється лімітна заявка. Купівля можлива за лімітом або дешевше, продаж — за лімітом або дорожче. Якщо відповідної зустрічної заявки немає, виконання може не відбутися.",
+      "en": "Activation creates a limit order. It can buy at the limit or lower, or sell at the limit or higher. Without a matching order at an acceptable price, it may remain unfilled."
     }
   },
   {
@@ -170,8 +170,8 @@ export const selfChecks: readonly SelfCheck[] = [
     },
     "answer": {
       "ru": "В тренде на выбранном таймфрейме максимумы и минимумы последовательно повышаются или понижаются. Во флете цена движется между поддержкой и сопротивлением без такого смещения.",
-      "uk": "Тренд - спрямований рух із послідовністю максимумів і мінімумів. Під час флету ціна рухається вбік усередині вибраного діапазону.",
-      "en": "A trend is directional movement with a sequence of highs and lows. A trading range is sideways movement within selected boundaries."
+      "uk": "У тренді на вибраному таймфреймі максимуми й мінімуми послідовно зростають або знижуються. У флеті ціна рухається між підтримкою та опором без такого зміщення.",
+      "en": "In a trend, highs and lows on the chosen timeframe rise together or fall together. In a range, price moves between support and resistance without that progression."
     }
   },
   {
@@ -253,7 +253,7 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "What relationship between impulses and pullbacks suggests a weakening trend?"
     },
     "answer": {
-      "ru": "Импульсы в сторону тренда становятся короче, а откаты - глубже.",
+      "ru": "Импульсы по тренду становятся короче, а откаты — глубже. Это повод проверить, не ослабевает ли структура. Одного этого признака для входа недостаточно.",
       "uk": "Імпульси зменшуються, а відкати розширюються. Це привід перевірити ослаблення структури, а не самостійна підстава для ордера.",
       "en": "Impulses shrink while pullbacks expand. This is a reason to check for weakening structure, not a standalone entry signal."
     }
@@ -295,9 +295,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "What is a false breakout of a level?"
     },
     "answer": {
-      "ru": "Выход цены за отмеченный уровень с возвращением обратно.",
-      "uk": "Вихід ціни за позначений рівень із поверненням назад.",
-      "en": "Price moves beyond a marked level and then returns."
+      "ru": "Цена выходит за уровень и возвращается. Например, при проверке по закрытию одной свечи её максимум выше сопротивления, а закрытие снова под ним.",
+      "uk": "Ціна виходить за рівень і повертається. Наприклад, під час перевірки за закриттям однієї свічки її максимум вище опору, а закриття знову під ним.",
+      "en": "Price moves beyond a level and then returns. For example, using a single candle close as the test, the high exceeds resistance but the close is back below it."
     }
   },
   {
@@ -407,9 +407,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "Which two criteria should account funding and risk per trade meet?"
     },
     "answer": {
-      "ru": "Быть комфортными на текущем этапе развития и не угрожать финансовой безопасности.",
-      "uk": "Бути комфортними на поточному етапі розвитку й не загрожувати фінансовій безпеці.",
-      "en": "They should feel comfortable at your current stage and not threaten your financial security."
+      "ru": "Депозит и риск должны быть психологически комфортными и финансово посильными. Для проверки представьте 5 убытков подряд по 20 долларов. Сможете ли вы потерять 100 долларов без ущерба для бюджета и соблюдать план дальше?",
+      "uk": "Депозит і ризик мають бути психологічно комфортними та фінансово посильними. Для перевірки уявіть 5 збитків поспіль по 20 доларів. Чи зможете ви втратити 100 доларів без шкоди для бюджету й далі дотримуватися плану?",
+      "en": "Both should feel manageable and be affordable. Imagine 5 consecutive losses of $20 each. Could you lose $100 without straining your budget and still follow your plan?"
     }
   },
   {
@@ -430,14 +430,14 @@ export const selfChecks: readonly SelfCheck[] = [
     "id": "self-size-2",
     "chapter": "size",
     "question": {
-      "ru": "Лимит риска 350 долларов, риск одного контракта 1 500 долларов. Сколько целых контрактов допустимо открыть?",
-      "uk": "Ліміт ризику 350 доларів, ризик одного контракту 1 500 доларів. Скільки цілих контрактів допустимо відкрити?",
-      "en": "Risk limit $350, risk per contract $1,500. How many whole contracts can be opened?"
+      "ru": "Лимит риска 350 долларов, риск одного контракта 150 долларов. Сколько целых контрактов допустимо открыть?",
+      "uk": "Ліміт ризику 350 доларів, ризик одного контракту 150 доларів. Скільки цілих контрактів допустимо відкрити?",
+      "en": "Risk limit $350, risk per contract $150. How many whole contracts can be opened?"
     },
     "answer": {
-      "ru": "Округление вниз даёт 0 контрактов, поэтому сделку не открывают. Риск одного контракта составляет 1 500 долларов и превышает лимит 350 долларов.",
-      "uk": "Округлення вниз дає 0 контрактів, тому угоду не відкривають. Ризик одного контракту становить 1 500 доларів і перевищує ліміт 350 доларів.",
-      "en": "Rounding down gives 0 contracts, so the trade is not opened. One contract risks $1,500, exceeding the $350 limit."
+      "ru": "Допустимы 2 контракта. Риск 2 × 150 = 300 долларов укладывается в лимит 350, а 3 × 150 = 450 уже превышает его.",
+      "uk": "Допустимі 2 контракти. Ризик 2 × 150 = 300 доларів вкладається в ліміт 350, а 3 × 150 = 450 уже перевищує його.",
+      "en": "You can open 2 contracts. Risk of 2 × $150 = $300 is within the $350 limit, but 3 × $150 = $450 exceeds it."
     }
   },
   {
@@ -477,9 +477,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "How does confirmation bias differ from anchoring?"
     },
     "answer": {
-      "ru": "При предвзятости подтверждения ищут только аргументы за свою позицию. При эффекте якоря решение привязывают к цене входа вместо новых данных.",
-      "uk": "За упередження підтвердження шукають лише аргументи на користь своєї позиції. За ефекту якоря рішення прив’язують до ціни входу замість нових даних.",
-      "en": "With confirmation bias, you seek only evidence supporting your position. With anchoring, you tie the decision to the entry price instead of new information."
+      "ru": "При предвзятости подтверждения ищут доводы в пользу своей позиции и игнорируют возражения. При эффекте якоря исходному ориентиру, например цене входа, придают слишком большой вес даже после появления новых данных.",
+      "uk": "За упередження підтвердження шукають аргументи на користь своєї позиції й ігнорують заперечення. За ефекту якоря початковому орієнтиру, наприклад ціні входу, надають надмірної ваги навіть після появи нових даних.",
+      "en": "Confirmation bias favors evidence that supports a view and discounts contrary evidence. Anchoring gives too much weight to an initial reference, such as the entry price, even after new evidence appears."
     }
   },
   {
@@ -491,9 +491,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "How do written rules help reduce emotional influence on decisions?"
     },
     "answer": {
-      "ru": "Они уменьшают пространство для решений по настроению. Выставленный до сделки стоп помогает исполнить план.",
-      "uk": "Вони зменшують простір для рішень за настроєм. Стоп, визначений до входу й виставлений для позиції, допомагає виконати план.",
-      "en": "They leave less room for decisions driven by mood. A stop set before entry helps you follow the plan."
+      "ru": "Правила помогают следовать плану даже под влиянием эмоций. Например, уровень защиты выбирают до входа. Связанный с заявкой на вход защитный стоп вступает в силу только после открытия позиции.",
+      "uk": "Правила допомагають дотримуватися плану навіть під впливом емоцій. Наприклад, рівень захисту обирають до входу. Пов’язаний із заявкою на вхід захисний стоп набуває чинності лише після відкриття позиції.",
+      "en": "Written rules help you follow the plan even when emotions run high. For example, choose the protective level before entry. A protective stop attached to the entry order becomes active only once the position opens."
     }
   },
   {
@@ -885,9 +885,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "You read a morning trade alert in the evening. What should you record to see whether you could replicate the channel’s result?"
     },
     "answer": {
-      "ru": "Запишите время прочтения и доступную тогда цену входа. Повторите проверку для выхода. Учитывайте все сигналы за выбранный срок, отметьте пропущенные и вычтите стоимость подписки.",
-      "uk": "Запишіть час прочитання й доступну тоді ціну входу. Повторіть перевірку для виходу. Врахуйте всі сигнали за обраний період, позначте пропущені й відніміть вартість підписки.",
-      "en": "Record when you read the message and the entry price available then. Do the same for the exit. Track every alert during the chosen period, flag missed ones and deduct the subscription cost."
+      "ru": "Запишите время прочтения и доступную тогда цену входа. Повторите проверку для выхода. Для входа и выхода запишите исполненный объём и комиссии. При фактических ценах исполнения спред уже учтён. Учитывайте все сигналы за выбранный срок, отметьте пропущенные и вычтите стоимость подписки.",
+      "uk": "Запишіть час прочитання й доступну тоді ціну входу. Повторіть перевірку для виходу. Для входу й виходу запишіть виконаний обсяг і комісії. У фактичних цінах виконання спред уже враховано. Врахуйте всі сигнали за обраний період, позначте пропущені й відніміть вартість підписки.",
+      "en": "Record when you read the message and the entry price available then. Do the same for the exit. Record filled size and fees on entry and exit. Actual fill prices already include the spread. Track every alert during the chosen period, flag missed ones and deduct the subscription cost."
     }
   },
   {

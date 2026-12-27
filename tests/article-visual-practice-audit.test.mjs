@@ -33,3 +33,15 @@ test('axis layout and mobile contact-dock visibility use the exercise scope rath
  assert.match(component,/data-article-practice-visible/);
  assert.match(component,/dockObserver\?\.disconnect\(\)/);
 });
+
+test('Wyckoff decisions use the return inside the range and conceal the following close',()=>{
+ for(const [i,c] of data['wyckoff-method'].cases.entries()){
+  const price=c.series[0];
+  assert.equal(price.revealLast,1);
+  assert.deepEqual(price.values.slice(-3),[[104,106,110],[114,111,107]][i]);
+  for(const lang of ['ru','uk','en']){
+   assert.ok(![c.description,c.question,...c.options].some(x=>x[lang].includes(String(price.values.at(-1)))));
+   assert.ok(c.explanation[lang].includes(String(price.values.at(-1))));
+  }
+ }
+});

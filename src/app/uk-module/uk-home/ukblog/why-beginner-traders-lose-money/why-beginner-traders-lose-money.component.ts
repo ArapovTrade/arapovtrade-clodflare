@@ -15,7 +15,7 @@ export class BeginnerLossesUkComponent {
     { value: 0, label: 'Жодної' },
     { value: 5, label: '5 акцій' },
     { value: 10, label: '10 акцій' },
-    { value: 20, label: '20 акцій' },
+    { value: 15, label: '15 акцій' },
   ];
 
   // The first ten shares lose $2 each. Each additional share loses $1.

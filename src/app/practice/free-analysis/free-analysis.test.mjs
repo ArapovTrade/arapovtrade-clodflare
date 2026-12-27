@@ -547,3 +547,23 @@ test('chart projection removes manually and automatically closed positions and t
  assert.ok(side==='long'?stop<e:stop>e);update(m.openDemoTrade(attempt(),c,side,'auto'));update(m.withPrice(attempt(),stop,'stop',e));assert.equal(m.plottedCasePositions(attempt(),c).length,2);update(m.advanceAttempt(attempt(),c,1));a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,true);assert.equal(m.demoAccount(s,cs).positions.length,1);
  const restored=m.restoreFreeState(JSON.stringify(s),cs).attempts[c.id];assert.deepEqual(m.plottedCasePositions(restored,c).map(v=>v.position.tradeEpoch),['keep']);
 });
+
+test('the last candle allows settlement but never a new entry, across all 30 histories',()=>{
+ for(const source of cases){
+  const c=m.extendFreeCase(source,coinloreCandles), cs=[c], id=c.id;
+  const before={...m.emptyAttempt(),days:c.revealIndex-c.cutoffIndex-1};
+  const state={id,attempts:{[id]:before}};
+  assert.ok(m.canOpenDemoTrade(state,cs));
+  const buy=m.openDemoTrade(before,c,'long','buy');
+  const started=m.applyDemoAttempt(state,cs,id,before,buy);
+  const end=m.advanceAttempt(buy,c,1);
+  const final=m.applyDemoAttempt(started,cs,id,buy,end);
+  assert.equal(m.demoAccount(final,cs).positions.length,1);
+  assert.equal(m.canOpenDemoTrade(final,cs),false);
+  for(const side of ['long','short'])assert.equal(m.openDemoTrade(end,c,side,'late'),null);
+  const settled=m.applyDemoAttempt(final,cs,id,end,{...end,closedAtDay:end.days});
+  assert.equal(m.demoAccount(settled,cs).positions.length,0);
+  assert.equal(m.demoAccount(settled,cs).balance,m.demoAccount(final,cs).equity);
+  assert.equal(m.canOpenDemoTrade(settled,cs),false);
+ }
+});

@@ -371,7 +371,7 @@ function packPositions(a:FreeAttempt,c:ReplayCase,map:Map<string,FreeTrade>,sele
 }
 export function selectDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{const map=positionMap(a,c);return map.has(id)?packPositions(a,c,map,id):null;}
 export function openDemoTrade(a:FreeAttempt,c:ReplayCase,side:TradeSide,epoch:string):FreeAttempt|null{
- if(!epoch||epoch.length>120)return null;const price=c.candles[c.cutoffIndex+a.days]?.[4];if(!priceValid(price))return null;
+ if(!canReveal(a,c)||!epoch||epoch.length>120)return null;const price=c.candles[c.cutoffIndex+a.days]?.[4];if(!priceValid(price))return null;
  const map=positionMap(a,c);if(map.has(epoch))return null;
  map.set(epoch,{tradeEpoch:epoch,side,entry:price,stop:null,target:null,tradeStartDay:a.days,closedAtDay:null,boundaryChanges:[]});
  return packPositions({...a,decisionChecked:hasDecision(a,c)},c,map,epoch);
@@ -384,7 +384,10 @@ export function demoAccount(state:FreeState,cases:readonly ReplayCase[]){
  return {balance,equity,free,openNet,committed,positions};
 }
 export function hasDemoFunds(state:FreeState,cases:readonly ReplayCase[]){return demoAccount(state,cases).free+1e-8>=FREE_NOTIONAL*(1+2*FREE_FEE/100);}
-export function canOpenDemoTrade(state:FreeState,cases:readonly ReplayCase[]){const a=demoAccount(state,cases);return a.positions.length<MAX_DEMO_POSITIONS&&a.free+1e-8>=FREE_NOTIONAL*(1+2*FREE_FEE/100);}
+export function canOpenDemoTrade(state:FreeState,cases:readonly ReplayCase[]){
+ const c=cases.find(item=>item.id===state.id);
+ if(!c||!canReveal(state.attempts[state.id]??emptyAttempt(),c))return false;
+ const a=demoAccount(state,cases);return a.positions.length<MAX_DEMO_POSITIONS&&a.free+1e-8>=FREE_NOTIONAL*(1+2*FREE_FEE/100);}
 const sameValue=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],caseId:string,base:FreeAttempt,next:FreeAttempt,reset=false):FreeState{
  const c=cases.find(c=>c.id===caseId);if(!c)return state;
