@@ -4869,7 +4869,8 @@ body:has(.popup-mainBlock) {
 // Keep the fixed global dock from covering labels and playback controls during mobile practice.
 @media (max-width: 766px) {
   html.replay-exercise-visible .contact-dock :is(.popup-button, .scroll-to-top),
-  html:has(app-article-visual-practice[data-article-practice-visible]) .contact-dock :is(.popup-button, .scroll-to-top) {
+  html:has(app-article-visual-practice[data-article-practice-visible]) .contact-dock :is(.popup-button, .scroll-to-top),
+  html:has(app-free-analysis[data-free-analysis-visible]) .contact-dock :is(.popup-button, .scroll-to-top) {
     visibility: hidden !important;
     pointer-events: none !important;
   }

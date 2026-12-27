@@ -54,3 +54,12 @@
   height: auto;
   img { object-fit: contain; object-position: center; }
 }
+
+/* Keep workshop navigation quieter than article pagination. */
+.next-page-block.workshop-navigation .previous_page_text-block {
+  font-size: 16px;
+  line-height: 1.35;
+}
+@media (max-width: 766px) {
+  .next-page-block.workshop-navigation .previous_page_text-block { font-size: 14px; }
+}

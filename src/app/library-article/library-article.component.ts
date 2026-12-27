@@ -11,7 +11,7 @@ import { libraryGroups } from '../servises/library-groups';
 const labels = {
   ru: {
     title: 'titleRus', description: 'descrRus', categories: 'groupsRus',
-    previous: 'ПРЕДЫДУЩАЯ', next: 'СЛЕДУЮЩАЯ', article: 'СТАТЬЯ', workshopCourse:'К БЕСПЛАТНОМУ КУРСУ', workshopRoutes:'К МАРШРУТАМ ОБУЧЕНИЯ',
+    previous: 'ПРЕДЫДУЩАЯ', next: 'СЛЕДУЮЩАЯ', article: 'СТАТЬЯ', workshopCourse:'К бесплатному курсу', workshopRoutes:'К маршрутам обучения',
     filter: 'Фильтр по категориям', popular: 'Популярное',
     projects: 'Наши проекты доступны каждому желающему',
     choose: 'Выберите интересующую вас тему и начните обучение',
@@ -19,7 +19,7 @@ const labels = {
   },
   uk: {
     title: 'titleUkr', description: 'descrUkr', categories: 'groupsUkr',
-    previous: 'ПОПЕРЕДНЯ', next: 'НАСТУПНА', article: 'СТАТТЯ', workshopCourse:'ДО БЕЗКОШТОВНОГО КУРСУ', workshopRoutes:'ДО МАРШРУТІВ НАВЧАННЯ',
+    previous: 'ПОПЕРЕДНЯ', next: 'НАСТУПНА', article: 'СТАТТЯ', workshopCourse:'До безкоштовного курсу', workshopRoutes:'До маршрутів навчання',
     filter: 'Фільтр за категоріями', popular: 'Популярне',
     projects: 'Наші проєкти доступні всім охочим',
     choose: 'Вибирайте цікаву вам тему та починайте навчання',
@@ -27,7 +27,7 @@ const labels = {
   },
   en: {
     title: 'titleEn', description: 'descrEn', categories: 'groupsEng',
-    previous: 'PREVIOUS', next: 'NEXT', article: 'ARTICLE', workshopCourse:'TO THE FREE COURSE', workshopRoutes:'TO LEARNING ROUTES',
+    previous: 'PREVIOUS', next: 'NEXT', article: 'ARTICLE', workshopCourse:'To the free course', workshopRoutes:'To learning routes',
     filter: 'Filter by category', popular: 'Popular',
     projects: 'Our projects are available to everyone',
     choose: 'Choose a topic that interests you and start learning',

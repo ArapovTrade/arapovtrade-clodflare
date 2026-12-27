@@ -1,0 +1,263 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import ts from 'typescript';
+const root=new URL('../replay/',import.meta.url);
+function load(path,base=root,imports={}){
+ const code=ts.transpileModule(readFileSync(new URL(path,base),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+ const exports={};new Function('exports','require',code)(exports,name=>imports[name]);return exports;
+}
+const positions=load('replay-position.ts');
+const {createReplayModel}=load('replay-model.ts');
+const {coinloreCandles}=load('coinlore-candles.data.ts');
+const {replaySources}=load('historical-replay-source.data.ts');
+const m=load('free-analysis.model.ts',import.meta.url,{'../replay/replay-position':positions});
+const cases=replaySources.map(s=>createReplayModel(s,coinloreCandles));
+test('all 30 real cases reveal only chosen dates; 180 market outcomes match established replay',()=>{
+ assert.equal(cases.length,30);
+ for(const c of cases){
+  assert.equal(m.visibleRows(c,0).at(-1)[0],c.candles[c.cutoffIndex][0]);
+  for(const days of [1,7,c.revealIndex-c.cutoffIndex]){
+   const rows=m.visibleRows(c,days);assert.deepEqual(rows,c.candles.slice(m.startIndex(c),c.cutoffIndex+days+1));
+   for(const side of ['long','short']){
+    const entry=c.candles[c.cutoffIndex][4];
+    const p={side,entry,stop:entry*(side==='long'?.95:1.05),target:entry*(side==='long'?1.10:.90),kind:'market'};
+    const result=m.evaluateFree(p,c,days);
+    const pos=positions.planMarketPosition({...p,equity:10000,positionSize:1000,feePercent:.1});
+    assert.deepEqual(result.result,positions.evaluateTrade(pos,c.candles.slice(c.cutoffIndex+1,c.cutoffIndex+days+1)));
+   }
+  }
+ }
+});
+test('sequential valid plan, pending types, explicit no trade, limits',()=>{
+ const c=cases[0],e=c.candles[c.cutoffIndex][4];
+ let a={...m.emptyAttempt(),side:'long'};
+ assert.equal(m.canReveal(a,c),true);
+ a=m.withPrice(a,e-100,'entry');assert.equal(m.canReveal(a,c),true);
+ assert.equal(m.withPrice(a,e,'stop'),null);
+ a=m.withPrice(a,e-200,'stop');
+ a=m.withPrice(a,e+200,'target');assert.equal(m.planFor(a,c).kind,'limit');assert.equal(m.canReveal(a,c),true);
+ a=m.undoTrade(a);assert.equal(m.stepFor(a),'complete');assert.equal(m.canReveal(a,c),true);
+ assert.equal(m.canReveal(m.noTrade(a),c),true);assert.equal(m.canReveal({...m.noTrade(a),marks:[{kind:'level',price:e}]},c),true);
+});
+const row=(d,o,h,l,c)=>[d,o,h,l,c,100];
+const fake=(future)=>({cutoffIndex:0,revealIndex:future.length,candles:[row('2026-01-01',100,105,95,100),...future]});
+test('pending order never fills retrospectively; pending execution, gap and intraday ambiguity',()=>{
+ const p={side:'long',entry:98,stop:95,target:110,kind:'limit'};
+ const c=fake([row('2026-01-02',101,103,99,102),row('2026-01-03',101,103,97,100),row('2026-01-04',101,111,100,109)]);
+ assert.equal(m.evaluateFree(p,c,1).status,'pending');
+ assert.equal(m.evaluateFree(p,c,2).fill,98);assert.equal(m.evaluateFree(p,c,2).result.reason,'marked');
+ assert.equal(m.evaluateFree(p,c,3).result.reason,'target');
+ assert.equal(m.evaluateFree(p,fake([row('2026-01-02',93,99,91,98)]),1).status,'cancelled');
+ assert.equal(m.evaluateFree(p,fake([row('2026-01-02',100,112,96,99)]),1).entryBarUncertain,true);
+ const s={side:'short',entry:98,stop:104,target:90,kind:'stop'};
+ assert.equal(m.evaluateFree(s,fake([row('2026-01-02',97,99,89,90)]),1).fill,97);
+});
+test('storage hydration preserves per-case marks but rejects invalid values and future points',()=>{
+ const c=cases[0],d=cases[1];const raw={id:d.id,attempts:{[c.id]:{days:1000,note:'a'.repeat(600),marks:[{kind:'level',price:100},{kind:'trend',a:{index:c.cutoffIndex,price:100},b:{index:c.cutoffIndex+1,price:90}}],side:'long',entry:NaN,compared:true},[d.id]:{...m.emptyAttempt(),note:'saved'}}};
+ const state=m.restoreFreeState(JSON.stringify(raw),cases);
+ assert.equal(state.id,d.id);assert.equal('note' in state.attempts[d.id],false);assert.equal(state.attempts[c.id].days,c.revealIndex-c.cutoffIndex);
+ assert.equal(state.attempts[c.id].marks.length,1);assert.equal('note' in state.attempts[c.id],false);assert.equal(state.attempts[c.id].side,null);
+ assert.deepEqual(m.restoreFreeState('{',cases),{id:c.id,attempts:{}});
+});
+test('language keys aligned and available',()=>{const {freeLabels}=load('free-analysis.labels.ts',import.meta.url);assert.deepEqual(Object.keys(freeLabels.ru),Object.keys(freeLabels.uk));assert.deepEqual(Object.keys(freeLabels.ru),Object.keys(freeLabels.en));});
+
+test('placing any in-range mark or price never changes the visible scale (all 30 cases)',()=>{
+ for(const c of cases){const rows=m.visibleRows(c,0),a=m.emptyAttempt(),r=m.chartRange(rows,[],a);
+  for(const fraction of [0,.001,.1,.5,.9,.999,1]){
+   const p=r.lo+fraction*(r.hi-r.lo);
+   assert.deepEqual(m.chartRange(rows,[{kind:'level',price:p}],{...a,entry:p}),r);
+  }
+  assert.ok(m.chartRange(rows,[{kind:'level',price:r.hi*1.2}],a).hi>r.hi);
+ }
+});
+
+test('mark review uses revealed dates only, inclusive OHLC, chronological first touch, and no segment extrapolation',()=>{
+ const c=fake([row('2026-01-02',101,105,99,104),row('2026-01-03',103,110,101,106),row('2026-01-04',108,115,103,108)]);
+ const mark={kind:'level',price:105};
+ assert.equal(m.reviewMark(mark,c,0),null);
+ const first=m.reviewMark(mark,c,1);assert.equal(first.firstTouch,'2026-01-02');assert.equal(first.relation,'below');
+ const later=m.reviewMark(mark,c,3);assert.equal(later.firstTouch,'2026-01-02');assert.equal(later.relation,'above');
+ const ray={kind:'ray',a:{index:-1,price:95},b:{index:0,price:100}};
+ assert.equal(m.reviewMark(ray,c,1).firstTouch,'2026-01-02');assert.equal(m.reviewMark(ray,c,3).relation,'below');
+ assert.equal(m.reviewMark({...ray,kind:'trend'},c,3).kind,'trend');
+ const noTouch={kind:'level',price:110};assert.equal(m.reviewMark(noTouch,c,1).firstTouch,null);assert.equal(m.reviewMark(noTouch,c,2).firstTouch,'2026-01-03');
+});
+test('completion counts only full revealed periods and next situation preserves existing attempts',()=>{
+ const a=cases[0],b=cases[1],state={id:a.id,attempts:{[a.id]:{...m.emptyAttempt(),days:a.revealIndex-a.cutoffIndex,marks:[{kind:'level',price:100}]},[b.id]:{...m.emptyAttempt(),days:4}}};
+ assert.equal(m.completedCases(state,cases),1);assert.equal(m.nextIncompleteCase(state,cases).id,b.id);assert.equal(state.attempts[b.id].days,4);
+ const full={id:cases.at(-1).id,attempts:Object.fromEntries(cases.map(c=>[c.id,{...m.emptyAttempt(),days:c.revealIndex-c.cutoffIndex,marks:[{kind:'level',price:100}]}]))};
+ assert.equal(m.completedCases(full,cases),30);assert.equal(m.nextIncompleteCase(full,cases),undefined);
+});
+
+test('legacy empty reveals remain viewable but do not count; reserved space geometry has no fake candle index',()=>{
+ const c=cases[0],empty={...m.emptyAttempt(),days:1};assert.equal(m.canReveal(empty,c),true);
+ const state={id:c.id,attempts:{[c.id]:{...empty,days:c.revealIndex-c.cutoffIndex}}};
+ assert.equal(m.completedCases(state,cases),0);assert.equal(m.nextIncompleteCase(state,cases).id,cases[1].id);
+ for(const width of [205,260,320,600,780]){
+  const g=m.chartGeometry(width);const padding=g.right-g.candleRight;
+  assert.ok(padding>=18);assert.ok(padding<=(g.right-g.left)*.2);assert.equal(g.candleWidth,g.candleRight-g.left);
+  const lastX=g.left+29.5*g.candleWidth/30;assert.ok(lastX<g.candleRight&&g.candleRight<g.right);
+ }
+});
+
+test('all optional boundary combinations work for both sides and all order types on 30 real cases',()=>{
+ let n=0;
+ for(const c of cases)for(const side of ['long','short'])for(const kind of ['market','limit','stop'])for(const flags of [0,1,2,3]){
+  const e=c.candles[c.cutoffIndex][4],sign=side==='long'?1:-1,entry=kind==='market'?e:kind==='limit'?e*(1-.01*sign):e*(1+.01*sign);
+  const a={...m.emptyAttempt(),side,entry,stop:flags&1?entry*(1-.05*sign):null,target:flags&2?entry*(1+.05*sign):null};
+  const p=m.planFor(a,c);assert.equal(p.kind,kind);assert.equal(m.canReveal(a,c),true);
+  const result=m.evaluateFree(p,c,c.revealIndex-c.cutoffIndex);
+  assert.ok(result&&['pending','cancelled','filled'].includes(result.status));
+  if(kind==='market'){const expected=positions.evaluateTrade(positions.planMarketPosition({...p,equity:10000,positionSize:1000,feePercent:.1}),c.candles.slice(c.cutoffIndex+1,c.revealIndex+1));assert.deepEqual(result.result,expected);}
+  if(result.status==='filled'&&!result.entryBarUncertain){assert.ok(Number.isFinite(result.result.net));if(!a.stop&&!a.target)assert.equal(result.result.reason,'marked');}
+  n++;
+ }
+ assert.equal(n,720);
+});
+test('independent optional bounds, actual opening gaps and uncertain same-entry-candle exit',()=>{
+ const c=fake([row('2026-01-02',101,112,97,108),row('2026-01-03',106,111,100,105)]);
+ const base={side:'long',entry:98,stop:null,target:null,kind:'limit'};
+ const both=m.evaluateFree({...base,stop:95,target:110},c,1);assert.equal(both.entryBarUncertain,true);
+ assert.equal(m.evaluateFree({...base,target:110},c,1).entryBarUncertain,true);
+ assert.equal(m.evaluateFree({...base,stop:95},c,1).entryBarUncertain,false);
+ assert.equal(m.evaluateFree(base,c,1).result.exit,108);
+ const gap=fake([row('2026-01-02',93,99,91,98)]);
+ assert.equal(m.evaluateFree({...base,stop:95},gap,1).status,'cancelled');
+ assert.equal(m.evaluateFree({...base,target:110},gap,1).fill,93);
+ assert.equal(m.evaluateFree(base,gap,1).fill,93);
+ const short={side:'short',entry:102,stop:null,target:95,kind:'limit'};
+ assert.equal(m.evaluateFree(short,fake([row('2026-01-02',100,104,94,98)]),1).entryBarUncertain,true);
+ const c0=cases[0],a={...m.emptyAttempt(),side:'long',entry:100,target:110,stop:90};
+ assert.equal(m.removeBoundary(a,'stop').target,110);assert.equal(m.removeBoundary(a,'target').stop,90);
+ assert.equal(m.restoreFreeState(JSON.stringify({id:c0.id,attempts:{[c0.id]:m.removeBoundary(a,'stop')}}),cases).attempts[c0.id].target,110);
+});
+test('manual close uses last known close and remains fixed across later candles, never overrides automatic stop or unknown intraday result',()=>{
+ const c=fake([row('2026-01-02',100,105,97,104),row('2026-01-03',105,130,100,125)]);
+ const p={side:'long',entry:100,stop:null,target:null,kind:'market'};
+ const first=m.evaluateFree(p,c,1,1),later=m.evaluateFree(p,c,2,1);
+ assert.equal(first.manual,true);assert.equal(first.closed,true);assert.equal(first.result.exit,104);assert.deepEqual(first,later);
+ assert.ok(Math.abs(first.result.net-(40-2.04))<1e-9);
+ assert.equal(m.evaluateFree({...p,target:102},c,2,1).manual,false);
+ const uncertain=m.evaluateFree({side:'long',entry:98,stop:null,target:102,kind:'limit'},c,1,1);
+ assert.equal(uncertain.entryBarUncertain,true);assert.equal(uncertain.manual,false);
+ const real=cases[0],entry=real.candles[real.cutoffIndex][4],state={id:real.id,attempts:{[real.id]:{...m.emptyAttempt(),side:'short',entry,days:7,closedAtDay:1}}};
+ assert.equal(m.restoreFreeState(JSON.stringify(state),cases).attempts[real.id].closedAtDay,1);
+});
+
+test('late or edited marks are assessed only against later candles; empty scrolling is always available',()=>{
+ const c=fake([row('2026-01-02',100,105,96,102),row('2026-01-03',105,110,104,108),row('2026-01-04',107,110,101,104)]);
+ const mark={kind:'level',price:102,createdDays:1};
+ assert.equal(m.reviewMark(mark,c,1),null);assert.equal(m.reviewMark(mark,c,2).firstTouch,null);assert.equal(m.reviewMark(mark,c,3).firstTouch,'2026-01-04');
+ assert.equal(m.reviewMark({...mark,createdDays:3},c,3),null);
+ assert.equal(m.canReveal(m.emptyAttempt(),c),true);
+ const real=cases[0],start=real.cutoffIndex;const a={...m.emptyAttempt(),days:2,marks:[{kind:'ray',createdDays:2,a:{index:start+1,price:100},b:{index:start+2,price:102}}]};
+ const restored=m.restoreFreeState(JSON.stringify({id:real.id,attempts:{[real.id]:a}}),cases).attempts[real.id];
+ assert.equal(restored.marks[0].createdDays,2);
+});
+test('sticky completion needs a decision that was checked before full reveal, never a final-day mark',()=>{
+ const c=cases[0],max=c.revealIndex-c.cutoffIndex,e=m.emptyAttempt();
+ const blank=m.advanceAttempt(e,c,max);assert.equal(blank.completed,false);
+ const late={...blank,marks:[{kind:'level',price:100,createdDays:max}]};assert.equal(m.hasDecision(late,c),false);
+ const started={...e,marks:[{kind:'level',price:100,createdDays:0}]};const reviewed=m.advanceAttempt(started,c,1);assert.equal(reviewed.decisionChecked,true);
+ const deleted={...reviewed,marks:[]};const done=m.advanceAttempt(deleted,c,max);assert.equal(done.completed,true);
+ const state={id:c.id,attempts:{[c.id]:done}};assert.equal(m.completedCases(state,cases),1);
+ assert.equal(m.restoreFreeState(JSON.stringify(state),cases).attempts[c.id].completed,true);
+});
+test('late trade starts at the last visible close and pending execution never searches earlier revealed candles',()=>{
+ const c=fake([row('2026-01-02',100,110,90,105),row('2026-01-03',105,110,103,108),row('2026-01-04',109,112,101,110)]);
+ let a={...m.emptyAttempt(),side:'long',days:1};a=m.withPrice(a,105,'entry');const p=m.planFor(a,c);
+ assert.equal(p.kind,'market');assert.equal(p.tradeStartDay,1);
+ const immediate=m.evaluateFree(p,c,1);assert.equal(immediate.fill,105);assert.equal(immediate.date,'2026-01-02');assert.equal(immediate.result.exit,105);
+ const pending=m.planFor(m.withPrice(a,101,'entry'),c);assert.equal(pending.kind,'limit');
+ assert.equal(m.evaluateFree(pending,c,1).status,'pending');assert.equal(m.evaluateFree(pending,c,2).status,'pending');
+ const fill=m.evaluateFree(pending,c,3);assert.equal(fill.status,'filled');assert.equal(fill.date,'2026-01-04');assert.equal(fill.fill,101);
+ const closed=m.evaluateFree(p,c,1,1);assert.equal(closed.manual,true);assert.deepEqual(closed,m.evaluateFree(p,c,3,1));
+ const trueStart={...m.emptyAttempt(),side:'short',entry:100,tradeStartDay:0};
+ const immediateZero=m.evaluateFree(m.planFor(trueStart,c),c,0,0);assert.equal(immediateZero.manual,true);assert.equal(immediateZero.result.net,-2);
+ const real=cases[0],lateDay=4,late={...m.emptyAttempt(),side:'short',days:7,tradeStartDay:lateDay,entry:real.candles[real.cutoffIndex+lateDay][4],closedAtDay:lateDay};
+ const restored=m.restoreFreeState(JSON.stringify({id:real.id,attempts:{[real.id]:late}}),cases).attempts[real.id];
+ assert.equal(restored.tradeStartDay,lateDay);assert.equal(restored.closedAtDay,lateDay);
+});
+
+test('zoom windows preserve absolute candle indices and never add future candles, across all cases',()=>{
+ for(const c of cases)for(const days of [0,1,7,c.revealIndex-c.cutoffIndex])for(const kind of ['15','30','all']){
+  const a={...m.emptyAttempt(),days,viewWindow:kind};
+  const all=m.visibleRows(c,days),win=m.visibleWindow(c,a),n=kind==='all'?all.length:Math.min(Number(kind),all.length);
+  assert.equal(win.length,n);assert.equal(win.at(-1)[0],c.candles[c.cutoffIndex+days][0]);assert.equal(win[0][0],c.candles[m.windowStart(c,a)][0]);
+ }
+});
+test('zone and brush coordinates survive zoom/reload, preserve old geometry and bound stroke samples',()=>{
+ const c=cases[0],days=7,a={...m.emptyAttempt(),days,viewWindow:'15'},rows=m.visibleWindow(c,a),start=m.windowStart(c,a),range=m.chartRange(rows,[],a);
+ const point=m.brushPointFromPlot(250,90,320,rows.length,start,range);assert.ok(Number.isFinite(point.price));assert.ok(Number.isFinite(point.index));assert.equal(m.validBrushPoint(point,c,days),true);
+ const p0=m.brushPointFromPlot(20,100,320,rows.length,start,range);const zone={kind:'zone',createdDays:days,a:{index:start,price:rows[0][3]},b:{index:start+2,price:rows[2][2]}};
+ const marks=[zone,{kind:'brush',createdDays:days,points:[p0,point]},{kind:'level',price:100}];
+ const restored=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:{...a,marks}}}),cases).attempts[c.id];assert.equal(restored.viewWindow,'15');assert.deepEqual(restored.marks[0],zone);assert.deepEqual(restored.marks[1].points,[p0,point]);assert.equal(restored.marks[2].createdDays,0);
+ let stroke=[];for(let i=0;i<2000;i++)stroke=m.appendBrushSample(stroke,{index:i,price:100+i});
+ assert.ok(stroke.length<=m.MAX_BRUSH_POINTS);assert.equal(stroke[0].index,0);assert.equal(stroke.at(-1).index,1999);
+});
+
+test('geometric zone and trend endpoints can occupy the blank margin without becoming future data',()=>{
+ for(const c of cases)for(const mode of ['15','all']){
+  const a={...m.emptyAttempt(),days:1,viewWindow:mode},rows=m.visibleWindow(c,a),first=m.windowStart(c,a),width=320,g=m.chartGeometry(width),range=m.chartRange(rows,[],a);
+  const p=m.brushPointFromPlot(g.candleRight+2,100,width,rows.length,first,range),q=m.brushPointFromPlot(g.right,120,width,rows.length,first,range);
+  assert.ok(p.index>c.cutoffIndex+a.days);assert.ok(q.index>p.index);assert.equal(m.validBrushPoint(q,c,a.days),true);
+  const mark={kind:'zone',a:p,b:q,createdDays:a.days,geometry:true};
+  const old={kind:'zone',a:p,b:q,createdDays:a.days};
+  const restored=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:{...a,marks:[mark,old]}}}),cases).attempts[c.id];
+  assert.equal(restored.marks.length,1);assert.deepEqual(restored.marks[0],mark);assert.equal(m.visibleWindow(c,a).at(-1)[0],c.candles[c.cutoffIndex+1][0]);
+ }
+});
+
+test('prospective boundary changes use the current visible close and never retroactively trigger',()=>{
+ const c=fake([row('2026-01-02',100,122,85,120),row('2026-01-03',120,124,112,122),row('2026-01-04',120,125,105,115)]);
+ let a={...m.emptyAttempt(),side:'long',entry:100,tradeStartDay:0};
+ a=m.advanceAttempt(a,c,1);
+ assert.equal(m.withPrice(a,121,'stop',120),null);
+ a=m.withPrice(a,110,'stop',120);assert.ok(a);
+ assert.equal(a.boundaryChanges.at(-1).day,1);assert.equal(m.planFor(a,c).stop,110);
+ assert.equal(m.evaluateFree(m.planFor(a,c),c,1).result.reason,'marked');
+ a=m.advanceAttempt(a,c,1);assert.equal(m.evaluateFree(m.planFor(a,c),c,2).result.reason,'marked');
+ a=m.advanceAttempt(a,c,1);const r=m.evaluateFree(m.planFor(a,c),c,3);assert.equal(r.result.reason,'stop');assert.equal(r.result.exit,110);assert.equal(r.result.date,'2026-01-04');
+ assert.ok(Math.abs(r.result.net-(100-2.1))<1e-9);
+ const after=m.removeBoundary(a,'stop');assert.deepEqual(m.evaluateFree(m.planFor(after,c),c,3),r);
+});
+test('prospective take-profit and removal respect actual day, short rules and opening gap',()=>{
+ const c=fake([row('2026-01-02',100,106,78,80),row('2026-01-03',80,84,72,74),row('2026-01-04',68,72,64,67)]);
+ let a={...m.emptyAttempt(),side:'short',entry:100,tradeStartDay:0,days:1};
+ assert.equal(m.withPrice(a,79,'stop',80),null);assert.equal(m.withPrice(a,81,'target',80),null);
+ a=m.withPrice(a,70,'target',80);a=m.withPrice(a,90,'stop',80);
+ assert.equal(a.boundaryChanges.length,2);assert.deepEqual(a.boundaryChanges.at(-1),{day:1,target:70,stop:90});
+ a=m.advanceAttempt(a,c,1);assert.equal(m.evaluateFree(m.planFor(a,c),c,2).result.reason,'marked');
+ const removed=m.removeBoundary(a,'target'),r=m.evaluateFree(m.planFor(removed,c),c,3);assert.equal(r.result.reason,'marked');assert.equal(r.result.exit,67);
+ const active=m.evaluateFree(m.planFor(a,c),c,3);assert.equal(active.result.reason,'target');assert.equal(active.result.exit,68);
+});
+test('historical boundaries remain after reload, even when later stop is above original buy entry',()=>{
+ const c=cases[0],entry=c.candles[c.cutoffIndex][4];
+ // choose an actual later observed close different from entry; use the appropriate side
+ const day=Array.from({length:10},(_,i)=>i+1).find(i=>c.candles[c.cutoffIndex+i][4]!==entry),close=c.candles[c.cutoffIndex+day][4],side=close>entry?'long':'short';
+ const a={...m.emptyAttempt(),side,entry,tradeStartDay:0,days:day};
+ const moved=m.withPrice(a,(entry+close)/2,'stop',close);assert.ok(moved);const saved=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:moved}}),cases).attempts[c.id];
+ assert.deepEqual(saved.boundaryChanges,moved.boundaryChanges);assert.equal(saved.stop,moved.stop);assert.equal(m.evaluateFree(m.planFor(saved,c),c,day).result.reason,'marked');
+});
+
+test('same-case conflict merge preserves independently added marks, sticky completion, and refuses stale trade entries',()=>{
+ const c=cases[0],base=m.emptyAttempt(),mark1={kind:'level',price:90000,createdDays:0},mark2={kind:'level',price:91000,createdDays:0};
+ const combined=m.mergeAttemptChanges(base,{...base,marks:[mark2]},{...base,marks:[mark1]},c);
+ assert.deepEqual(combined.marks,[mark1,mark2]);
+ const latest=m.advanceAttempt({...base,marks:[mark1]},c,c.revealIndex-c.cutoffIndex);
+ const merged=m.mergeAttemptChanges(base,{...base,marks:[mark2]},latest,c);
+ assert.equal(merged.completed,true);assert.equal(merged.days,latest.days);assert.equal(merged.marks.at(-1).createdDays,latest.days);
+ const trade=m.withPrice({...base,side:'long'},c.candles[c.cutoffIndex][4],'entry');
+ const moved=m.mergeAttemptChanges(base,trade,m.advanceAttempt(base,c,1),c);assert.equal(moved.entry,null);assert.equal(moved.days,1);
+ assert.deepEqual(m.mergeAttemptChanges(latest,base,latest,c,true),base);
+});
+test('ray clipping computes the price on the exact visible intersection, including a second anchor beyond zoom',()=>{
+ const a={index:16.3,price:91200},b={index:26.1,price:97800},maxIndex=25.4,range={lo:85000,hi:100000};
+ const end=m.clippedRayEnd(a,b,maxIndex,range);
+ assert.equal(end.index,maxIndex);
+ const expected=a.price+(b.price-a.price)*(maxIndex-a.index)/(b.index-a.index);
+ assert.ok(Math.abs(end.price-expected)<1e-8);assert.ok(Math.abs(end.price-b.price)>400);
+ assert.deepEqual(m.clippedRayEnd(a,b,10,range),a);
+ const yClip=m.clippedRayEnd(a,b,40,{lo:85000,hi:95000});assert.ok(Math.abs(yClip.price-95000)<1e-8);
+});

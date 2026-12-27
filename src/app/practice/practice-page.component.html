@@ -80,6 +80,17 @@
       <app-historical-replay #replay [lang]="lang" [routeId]="selectedRoute()"></app-historical-replay>
     </div>
   </details>
+  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
+    <summary class="practice-module-summary">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{tiles.freeTitle}}</h3>
+      <p class="course-module-description">{{tiles.freeDescription}}</p>
+      <span class="course-module-footer"><span>{{tiles.freeMode}}</span></span>
+    </summary>
+    <div class="course-module-body">
+      <app-free-analysis #freeAnalysis [lang]="lang"></app-free-analysis>
+    </div>
+  </details>
   </div>
   </section>
   <section class="practice-workshop-faq" aria-labelledby="practice-faq-heading">

@@ -1,0 +1,274 @@
+import type { ReplayCase, ReplayCandle } from '../replay/historical-replay.data';
+import type { TradeSide, TradeResult } from '../replay/replay-position';
+import { evaluateTrade,planMarketPosition,valueTrade } from '../replay/replay-position';
+export const FREE_ANALYSIS_KEY='arapov-free-analysis-v1';
+export const FREE_EQUITY=10_000,FREE_NOTIONAL=1_000,FREE_FEE=0.1;
+export const MAX_MARKS=12;
+export const MAX_BRUSH_POINTS=240;
+export interface Point {index:number;price:number;}
+export type Mark=({kind:'level';price:number}|{kind:'trend'|'ray'|'zone';a:Point;b:Point}|{kind:'brush';points:Point[]})&{createdDays?:number;geometry?:true};
+export interface BoundarySnapshot {day:number;stop:number|null;target:number|null;}
+export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
+export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:'15'|'30'|'all';boundaryChanges?:BoundarySnapshot[];}
+export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;}
+export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
+export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
+export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex-29);}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return c.candles.slice(startIndex(c),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1);}
+function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
+ const long=side==='long';
+ return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));
+}
+export function planFor(a:FreeAttempt,c:ReplayCase):FreePlan|null{
+ if(!a.side||!priceValid(a.entry))return null;
+ const long=a.side==='long',tradeStartDay=Number.isInteger(a.tradeStartDay)&&a.tradeStartDay!>=0?Math.min(a.days,a.tradeStartDay!):0;
+ const last=c.candles[c.cutoffIndex+tradeStartDay][4];
+ const kind=a.entry===last?'market':(long?a.entry<last:a.entry>last)?'limit':'stop';
+ const history=a.boundaryChanges??[];
+ if(history.length){
+  let previous=tradeStartDay-1;
+  for(const h of history){
+   if(!Number.isInteger(h.day)||h.day<=previous||h.day<tradeStartDay||h.day>a.days)return null;
+   const reference=h.day===tradeStartDay?a.entry:c.candles[c.cutoffIndex+h.day][4];
+   if(!validBounds(a.side,reference,h.stop,h.target))return null;
+   previous=h.day;
+  }
+  if(history.at(-1)!.stop!==a.stop||history.at(-1)!.target!==a.target)return null;
+ }else if(!validBounds(a.side,a.entry,a.stop,a.target))return null;
+ return {side:a.side,entry:a.entry,stop:a.stop,target:a.target,kind,tradeStartDay,boundaryChanges:history};
+}
+export function stepFor(a:FreeAttempt):'side'|'entry'|'complete'{return !a.side?'side':a.entry===null?'entry':'complete';}
+function recordBoundaries(a:FreeAttempt,stop:number|null,target:number|null):FreeAttempt{
+ const history=a.boundaryChanges?.length?[...a.boundaryChanges]:[{day:a.tradeStartDay??0,stop:a.stop,target:a.target}];
+ const snapshot={day:a.days,stop,target};
+ if(history.at(-1)!.day===a.days)history[history.length-1]=snapshot;else history.push(snapshot);
+ return {...a,stop,target,boundaryChanges:history};
+}
+export function withPrice(a:FreeAttempt,price:number,step:'entry'|'stop'|'target',currentPrice?:number):FreeAttempt|null{
+ if(!a.side||!priceValid(price))return null;
+ if(step==='entry'){
+  if(!validBounds(a.side,price,a.stop,a.target))return null;
+  return {...a,entry:price,tradeStartDay:a.days,boundaryChanges:[]};
+ }
+ if(a.entry===null)return null;
+ const ref=currentPrice??a.entry,long=a.side==='long';
+ if(!priceValid(ref)||(step==='stop'&&(long?price>=ref:price<=ref))||(step==='target'&&(long?price<=ref:price>=ref)))return null;
+ // Validate the changed level against the visible close. An unchanged boundary which
+ // is already on the wrong side should have closed via a revealed candle, never be moved.
+ return recordBoundaries(a,step==='stop'?price:a.stop,step==='target'?price:a.target);
+}
+export function removeBoundary(a:FreeAttempt,kind:'stop'|'target'):FreeAttempt{return a.entry===null?a:recordBoundaries(a,kind==='stop'?null:a.stop,kind==='target'?null:a.target);}
+export function undoTrade(a:FreeAttempt):FreeAttempt{
+ if(a.target!==null)return removeBoundary(a,'target');
+ if(a.stop!==null)return removeBoundary(a,'stop');
+ if(a.entry!==null)return {...a,entry:null,tradeStartDay:null,boundaryChanges:[]};
+ return {...a,side:null};
+}
+export function noTrade(a:FreeAttempt):FreeAttempt{return {...a,side:null,entry:null,stop:null,target:null,closedAtDay:null,tradeStartDay:null,boundaryChanges:[]};}
+export function markCreatedDays(mark:Mark){return Number.isInteger(mark.createdDays)&&mark.createdDays!>=0?mark.createdDays!:0;}
+export function hasDecision(a:FreeAttempt,c:ReplayCase){const p=planFor(a,c);return a.decisionChecked||a.marks.some(m=>markCreatedDays(m)<a.days)||!!p&&(p.tradeStartDay??0)<a.days;}
+export function advanceAttempt(a:FreeAttempt,c:ReplayCase,days:number):FreeAttempt{const base=a.side&&!planFor(a,c)?noTrade(a):a;const next={...base,days:Math.min(c.revealIndex-c.cutoffIndex,a.days+Math.max(0,Math.floor(days)))};next.decisionChecked=hasDecision(next,c);next.completed=a.completed||(next.days===c.revealIndex-c.cutoffIndex&&next.decisionChecked);return next;}
+export function canReveal(a:FreeAttempt,c:ReplayCase){return a.days<c.revealIndex-c.cutoffIndex;}
+export type FreeOutcome={status:'pending'|'cancelled';date?:string}|{status:'filled';fill:number;date:string;result:TradeResult;entryBarUncertain:boolean;closed:boolean;manual:boolean;};
+function boundariesFor(plan:FreePlan,candleDay:number):{stop:number|null;target:number|null}{
+ const history=plan.boundaryChanges??[];
+ if(!history.length)return {stop:plan.stop,target:plan.target};
+ // A boundary set at a visible closing price is active only on later candles.
+ const match=[...history].reverse().find(h=>h.day<candleDay);
+ return match?{stop:match.stop,target:match.target}:{stop:null,target:null};
+}
+export function evaluateFree(plan:FreePlan,c:ReplayCase,days:number,manualDay:number|null=null):FreeOutcome|null{
+ const period=Math.min(days,c.revealIndex-c.cutoffIndex),startDay=plan.tradeStartDay??0;
+ if(!Number.isInteger(startDay)||startDay<0||startDay>period)return null;
+ const validManual=manualDay!==null&&Number.isInteger(manualDay)&&manualDay>=startDay&&manualDay<=period;
+ const future=c.candles.slice(c.cutoffIndex+startDay+1,c.cutoffIndex+(validManual?manualDay!:period)+1);
+ if(!future.length&&plan.kind!=='market')return {status:'pending'};
+ const long=plan.side==='long';
+ let fill=plan.entry,date=c.candles[c.cutoffIndex+startDay][0],rows=future,firstEvalDay=startDay+1,entryBarUncertain=false;
+ if(plan.kind!=='market'){
+  const limit=plan.kind==='limit';
+  const i=future.findIndex(row=>limit?(long?row[3]<=plan.entry:row[2]>=plan.entry):(long?row[2]>=plan.entry:row[3]<=plan.entry));
+  if(i<0)return {status:'pending'};
+  const row=future[i],atOpen=limit?(long?row[1]<=plan.entry:row[1]>=plan.entry):(long?row[1]>=plan.entry:row[1]<=plan.entry);
+  fill=atOpen?row[1]:plan.entry;date=row[0];
+  const active=boundariesFor(plan,startDay+1+i);
+  if(!validBounds(plan.side,fill,active.stop,active.target))return {status:'cancelled',date};
+  if(atOpen){rows=future.slice(i);firstEvalDay=startDay+1+i;}
+  else{
+   const stopHit=active.stop!==null&&(long?row[3]<=active.stop:row[2]>=active.stop);
+   const targetHit=active.target!==null&&(long?row[2]>=active.target:row[3]<=active.target);
+   if(stopHit||targetHit)entryBarUncertain=true;
+   rows=entryBarUncertain?[]:future.slice(i+1);firstEvalDay=startDay+2+i;
+  }
+ }
+ // Position size and fees are tied to the original actual execution, not later stop placement.
+ const pos=planMarketPosition({side:plan.side,equity:FREE_EQUITY,positionSize:FREE_NOTIONAL,feePercent:FREE_FEE,entry:fill,stop:null,target:null});
+ if(!pos)return {status:'cancelled',date};
+ const entryRow=c.candles.find(r=>r[0]===date)!;
+ let result=valueTrade(pos,date,entryRow[4]);
+ if(!entryBarUncertain){
+  for(let i=0;i<rows.length;i++){
+   const r=evaluateTrade({...pos,...boundariesFor(plan,firstEvalDay+i)},[rows[i]]);
+   if(r){result=r;if(r.reason!=='marked')break;}
+  }
+ }
+ const manual=validManual&&!entryBarUncertain&&result.reason==='marked';
+ return {status:'filled',fill,date,result,entryBarUncertain,closed:!entryBarUncertain&&(result.reason!=='marked'||manual),manual};
+}
+function isPoint(v:any,c:ReplayCase,days:number):v is Point{return v&&Number.isInteger(v.index)&&v.index>=startIndex(c)&&v.index<=c.cutoffIndex+days&&priceValid(v.price);}
+export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):FreeState{
+ const first=cases[0]?.id??'';const fallback={id:first,attempts:{}};
+ if(!raw)return fallback;
+ try {
+ const data=JSON.parse(raw);if(!data||typeof data!=='object'||!data.attempts||typeof data.attempts!=='object')return fallback;
+ const attempts:Record<string,FreeAttempt>={};
+ for(const c of cases){
+  const r=data.attempts[c.id];if(!r||typeof r!=='object')continue;
+  let a=emptyAttempt();
+  if(r.viewWindow==='15'||r.viewWindow==='30')a.viewWindow=r.viewWindow;
+  a.days=Number.isInteger(r.days)?Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,r.days)):0;
+  a.compared=a.days>0&&r.compared===true;
+  a.decisionChecked=r.decisionChecked===true;a.completed=r.completed===true&&a.days===c.revealIndex-c.cutoffIndex;
+  a.marks=Array.isArray(r.marks)?r.marks.slice(0,MAX_MARKS).flatMap((m:any):Mark[]=>{
+   if(!m||typeof m!=='object')return [];const createdDays=Number.isInteger(m.createdDays)&&m.createdDays>=0?Math.min(a.days,m.createdDays):0;
+   if(m.kind==='level'&&priceValid(m.price))return [{kind:'level',price:m.price,createdDays}];
+   if(m.kind==='brush'&&Array.isArray(m.points)){const points=m.points.slice(0,MAX_BRUSH_POINTS).filter((p:any)=>validBrushPoint(p,c,createdDays)).map((p:Point)=>({index:p.index,price:p.price}));if(points.length>=2)return [{kind:'brush',points,createdDays}];return [];}
+   if(m.kind==='trend'||m.kind==='ray'||m.kind==='zone'){const valid=(p:any)=>m.geometry===true?validBrushPoint(p,c,createdDays):isPoint(p,c,createdDays);if(valid(m.a)&&valid(m.b)&&Math.abs(m.a.index-m.b.index)>1e-6&&(m.kind!=='zone'||m.a.price!==m.b.price))return [{kind:m.kind,a:m.a,b:m.b,createdDays,...(m.geometry===true?{geometry:true as const}:{})}];}return [];
+  }):[];
+  if(r.side==='long'||r.side==='short'){
+   a.side=r.side;
+   if(priceValid(r.entry)){
+    a.entry=r.entry;a.tradeStartDay=Number.isInteger(r.tradeStartDay)&&r.tradeStartDay>=0?Math.min(a.days,r.tradeStartDay):0;
+    const validStop=priceValid(r.stop)&&(a.side==='long'?r.stop<r.entry:r.stop>r.entry);if(validStop)a.stop=r.stop;
+    if(priceValid(r.target)&&(a.side==='long'?r.target>r.entry:r.target<r.entry))a.target=r.target;
+    if(Array.isArray(r.boundaryChanges)&&r.boundaryChanges.length){
+     const h:BoundarySnapshot[]=[];let previous=a.tradeStartDay-1,valid=true;
+     for(const item of r.boundaryChanges.slice(0,30)){
+      if(!item||!Number.isInteger(item.day)||item.day<=previous||item.day<a.tradeStartDay||item.day>a.days){valid=false;break;}
+      const ref=item.day===a.tradeStartDay?a.entry!:c.candles[c.cutoffIndex+item.day][4];
+      if(!validBounds(a.side!,ref,item.stop,item.target)){valid=false;break;}
+      h.push({day:item.day,stop:item.stop,target:item.target});previous=item.day;
+     }
+     if(valid&&h.length){a.boundaryChanges=h;a.stop=h.at(-1)!.stop;a.target=h.at(-1)!.target;}
+    }
+   }
+   if(!planFor(a,c))a=noTrade(a);
+   const p=planFor(a,c);if(p&&Number.isInteger(r.closedAtDay)&&r.closedAtDay>=(p.tradeStartDay??0)&&r.closedAtDay<=a.days){const result=evaluateFree(p,c,r.closedAtDay,r.closedAtDay);if(result?.status==='filled'&&result.manual)a.closedAtDay=r.closedAtDay;}
+  }
+  a.decisionChecked=hasDecision(a,c);a.completed=a.completed||(a.days===c.revealIndex-c.cutoffIndex&&a.decisionChecked);
+  attempts[c.id]=a;
+ }
+ return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts};
+ }catch{return fallback;}
+}
+function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
+ const low=Math.min(...prices),high=Math.max(...prices),span=Math.max(high-low,low*.02,1);
+ const pad=span*.07,raw=(span+2*pad)/4,pow=10**Math.floor(Math.log10(raw)),unit=raw/pow;
+ const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
+ return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step,step};
+}
+export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt):{lo:number;hi:number;step:number}{
+ const prices=rows.flatMap(r=>[r[2],r[3]]);
+ if(!prices.length)return {lo:0,hi:100,step:20};
+ const base=paddedRange(prices);
+ const extra:number[]=[];
+ for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
+ for(const p of [a.entry,a.stop,a.target])if(priceValid(p))extra.push(p);
+ // A mark selected inside the existing chart must not rescale the candles. Expand
+ // only if a restored user annotation or previously selected price is outside its bounds.
+ return extra.some(p=>p<base.lo||p>base.hi)?paddedRange([...prices,...extra]):base;
+}
+
+export type MarkReview={kind:'trend'|'brush'|'zone'}|{kind:'level'|'ray';firstTouch:string|null;firstTouchPrice:number|null;lastDate:string;lastLinePrice:number|null;lastClose:number;relation:'above'|'below'|'equal'|'outside'};
+/** Evaluate a user's fixed geometry only against future candles actually revealed. Daily
+ * OHLCV shows a range intersection, not an exact intraday event or execution. */
+export function reviewMark(mark:Mark,c:ReplayCase,days:number):MarkReview|null{
+ const end=Math.min(c.revealIndex,c.cutoffIndex+Math.max(0,Math.floor(days)));
+ const createdIndex=c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,markCreatedDays(mark));
+ if(end<=createdIndex)return null;
+ if(mark.kind==='trend'||mark.kind==='brush'||mark.kind==='zone')return {kind:mark.kind};
+ const value=(index:number)=>mark.kind==='level'?mark.price:
+   mark.a.price+(index-mark.a.index)*(mark.b.price-mark.a.price)/(mark.b.index-mark.a.index);
+ let firstTouch:string|null=null,firstTouchPrice:number|null=null;
+ for(let i=createdIndex+1;i<=end;i++){
+  const line=value(i),r=c.candles[i];
+  if(priceValid(line)&&line>=r[3]&&line<=r[2]){firstTouch=r[0];firstTouchPrice=line;break;}
+ }
+ const latest=c.candles[end],line=value(end);
+ const relation=!priceValid(line)?'outside':Math.abs(latest[4]-line)<1e-8?'equal':latest[4]>line?'above':'below';
+ return {kind:mark.kind,firstTouch,firstTouchPrice,lastDate:latest[0],lastLinePrice:priceValid(line)?line:null,lastClose:latest[4],relation};
+}
+export function completedCases(state:FreeState,cases:readonly ReplayCase[]):number{
+ return cases.filter(c=>{const a=state.attempts[c.id];return !!a&&(a.completed||hasDecision(a,c)&&a.days>=c.revealIndex-c.cutoffIndex);}).length;
+}
+export function nextIncompleteCase(state:FreeState,cases:readonly ReplayCase[]):ReplayCase|undefined{
+ const index=cases.findIndex(c=>c.id===state.id);
+ const order=[...cases.slice(index+1),...cases.slice(0,index)];
+ return order.find(c=>{const a=state.attempts[c.id];return !a||!a.completed&&(!hasDecision(a,c)||a.days<c.revealIndex-c.cutoffIndex);});
+}
+
+/** Leave terminal-style breathing space to the right without adding synthetic candles. */
+export function chartGeometry(svgWidth:number){
+ const left=12,right=svgWidth-59,plotWidth=Math.max(1,right-left);
+ const padding=Math.min(plotWidth*.2,Math.max(18,plotWidth*(svgWidth<500?.11:.14)));
+ return {left,right,candleRight:right-padding,candleWidth:plotWidth-padding};
+}
+
+export function validBrushPoint(p:any,c:ReplayCase,days:number):p is Point{
+ const first=startIndex(c),count=c.cutoffIndex+days-first+1;
+ return !!p&&typeof p.index==='number'&&Number.isFinite(p.index)&&p.index>=first-.5&&p.index<=first+count*1.25-.5+1e-8&&priceValid(p.price);
+}
+/** x can be in the blank chart margin; the index is a drawing coordinate only, never a candle. */
+export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:number,start:number,range:{lo:number;hi:number}):Point|null{
+ if(rowsCount<=0||!Number.isFinite(x)||!Number.isFinite(y))return null;
+ const g=chartGeometry(svgWidth);
+ const xx=Math.max(g.left,Math.min(g.right,x)),yy=Math.max(12,Math.min(226,y));
+ return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/214*(range.hi-range.lo))};
+}
+
+export function visibleWindow(c:ReplayCase,a:FreeAttempt){const rows=visibleRows(c,a.days),count=a.viewWindow==='15'?15:a.viewWindow==='30'?30:rows.length;return rows.slice(-count);}
+export function windowStart(c:ReplayCase,a:FreeAttempt){return startIndex(c)+visibleRows(c,a.days).length-visibleWindow(c,a).length;}
+export function appendBrushSample(points:readonly Point[],p:Point):Point[]{
+ if(points.length<MAX_BRUSH_POINTS)return [...points,p];
+ // Preserve the entire stroke, including its first and last coordinates.
+ return [...points.filter((_,i)=>i%2===0||i===points.length-1),p];
+}
+
+/** Merge an edit made against the local tab's previous attempt into the latest
+ * persisted attempt. Separate cases are merged by the caller. A concurrent trade
+ * change or a newly revealed candle takes precedence over a stale trade action. */
+export function mergeAttemptChanges(base:FreeAttempt,next:FreeAttempt,latest:FreeAttempt,c:ReplayCase,reset=false):FreeAttempt{
+ if(reset)return next;
+ const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+ if(same(base,latest))return next;
+ // A reset deliberately performed in the other tab must not resurrect an old attempt.
+ if(latest.days<base.days&&!latest.completed&&!latest.decisionChecked)return latest;
+ const merged:FreeAttempt={...latest,days:Math.max(latest.days,next.days),marks:[...latest.marks]};
+ if(!same(base.marks,next.marks)){
+  if(same(base.marks,latest.marks)&&latest.days<=base.days)merged.marks=next.marks;
+  else {
+   const unused=[...next.marks],removed:Mark[]=[];
+   for(const m of base.marks){const i=unused.findIndex(v=>same(m,v));if(i>=0)unused.splice(i,1);else removed.push(m);}
+   for(const m of removed){const i=merged.marks.findIndex(v=>same(m,v));if(i>=0)merged.marks.splice(i,1);}
+   const additions=unused.map(m=>latest.days>base.days?{...m,createdDays:Math.max(markCreatedDays(m),latest.days)}:m);
+   merged.marks=[...merged.marks,...additions].slice(0,MAX_MARKS);
+  }
+ }
+ const trade=(a:FreeAttempt)=>({side:a.side,entry:a.entry,stop:a.stop,target:a.target,tradeStartDay:a.tradeStartDay,closedAtDay:a.closedAtDay,boundaryChanges:a.boundaryChanges??[]});
+ if(!same(trade(base),trade(next))&&same(trade(base),trade(latest))&&latest.days<=base.days)Object.assign(merged,trade(next));
+ if(base.viewWindow!==next.viewWindow)merged.viewWindow=next.viewWindow;
+ merged.compared=latest.compared||next.compared;
+ merged.decisionChecked=latest.decisionChecked||next.decisionChecked||hasDecision(merged,c);
+ merged.completed=latest.completed||next.completed||(merged.days===c.revealIndex-c.cutoffIndex&&merged.decisionChecked);
+ return merged;
+}
+/** Return the actual point of intersection with the right chart edge or price bounds.
+ * A second ray anchor may lie beyond the zoomed viewport; never use its Y at a different X. */
+export function clippedRayEnd(a:Point,b:Point,maxIndex:number,range:{lo:number;hi:number}):Point{
+ const left=a.index<b.index?a:b,right=a.index<b.index?b:a;
+ const slope=(right.price-left.price)/(right.index-left.index);
+ if(!Number.isFinite(slope))return left;
+ const stop=slope>0?left.index+(range.hi-left.price)/slope:slope<0?left.index+(range.lo-left.price)/slope:maxIndex;
+ const index=Math.max(left.index,Math.min(maxIndex,stop));
+ return {index,price:left.price+(index-left.index)*slope};
+}

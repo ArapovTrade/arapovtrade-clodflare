@@ -12,7 +12,7 @@
             <main [attr.lang]="lang">
               <header><h1>{{ article[text.title] }}</h1></header>
               <ng-content />
-              <div class="next-page-block">
+              <div class="next-page-block" [class.workshop-navigation]="workshop">
                 <a [routerLink]="workshop ? ['/',lang,'freestudying','freeeducation'] : navigation.previous" [attr.rel]="workshop ? null : 'prev'" class="previous_page" [ngClass]="dark() ? 'shadow-box-dark' : 'shadow-box-light'">
                   <svg class="previous_page_svg" width="6" height="10" viewBox="0 0 6 10" fill="none" aria-hidden="true">
                     <path d="M4.75 0.75L0.75 4.75L4.75 8.75" stroke="#BBC2C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
