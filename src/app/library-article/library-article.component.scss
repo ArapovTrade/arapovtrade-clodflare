@@ -63,3 +63,13 @@
 @media (max-width: 766px) {
   .next-page-block.workshop-navigation .previous_page_text-block { font-size: 14px; }
 }
+
+/* Align the workshop footer navigation with the sidebar's bottom on desktop.
+   Keep the existing minimum gap after the FAQ and leave article/mobile layouts unchanged. */
+@media (min-width: 1201px) {
+  .workshop-main {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    > .workshop-navigation { align-self: end; }
+  }
+}

@@ -9,7 +9,7 @@
                  [src]="cover" alt="" [attr.width]="workshop ? 1600 : 1672" [attr.height]="workshop ? 600 : 941" fetchpriority="high">
           </picture>
           <div class="free-courses_main-container">
-            <main [attr.lang]="lang">
+            <main [attr.lang]="lang" [class.workshop-main]="workshop">
               <header><h1>{{ article[text.title] }}</h1></header>
               <ng-content />
               <div class="next-page-block" [class.workshop-navigation]="workshop">
