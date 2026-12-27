@@ -14,7 +14,8 @@ type Lang=keyof typeof COPY;
 const esc=(v:string|number)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 class BotBacktestElement extends HTMLElement{
  private root=this.attachShadow({mode:'open'});
- private settings:Settings={...DEFAULTS};
+ // Start each fresh workshop instance with conditional Long/Short; the shared settings preserve a learner's manual choice across tabs.
+ private settings:Settings={...DEFAULTS,mode:'reverse'};
  private rule:LabKind='sma';
  private source:'indicators'|'ai'='indicators';
  private selectedAI:number|null=null;
