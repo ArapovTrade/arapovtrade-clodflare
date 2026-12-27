@@ -110,6 +110,7 @@
       <button type="button" class="replay-secondary" [disabled]="!canReveal()" (click)="reveal(7)">{{t.revealWeek}}</button>
       <button type="button" class="replay-primary" [disabled]="!canReveal()" (click)="reveal(maxDays())" [attr.aria-label]="finished()?t.continueEnd:t.revealAll"><span class="replay-reveal-long">{{finished()?t.continueEnd:t.revealAll}} →</span><span class="replay-reveal-short" aria-hidden="true">{{finished()?t.continueShort:t.revealAllShort}} →</span></button>
       @if(confirmed()){<button type="button" class="replay-quiet replay-reset" (click)="reset()">{{t.again}}</button>}
+    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
     <div class="replay-data-source"><a href="https://www.coinlore.com/" title="CoinLore" [attr.aria-label]="t.dataSource">{{t.dataSource}} ↗</a></div>
     </div>
     @if(dataEnd()){<p class="replay-history-end">{{t.historyEnd}}: {{date(latest()[0])}}</p>}
@@ -145,7 +146,6 @@
         <nav class="replay-sources" [attr.aria-label]="t.original">@if(archiveHref();as archive){<a class="replay-archive-link" [href]="archive">{{cat.archive}}</a>}<a [routerLink]="['/',lang,'freestudying',selected().theorySlug]">{{t.theory}}</a></nav>
       </section>
     }
-    <nav class="replay-case-navigation"><button type="button" class="replay-primary" (click)="nextCase()">{{candidates().length?t.nextCase:t.firstCase}}</button></nav>
         @if(canOpenPractice()){<details class="replay-continued-settings" [open]="continuedError()"><summary>{{t.continuationSetup}}</summary><p>{{t.continuationHint}}</p><div class="replay-trade-fields"><div><label for="continued-equity">{{moneyLabel(tr.equity)}}</label><input id="continued-equity" type="text" inputmode="decimal" [value]="continuedInputs.equity" (input)="setContinuedInput('equity',$any($event.target).value)"></div><div><label for="continued-size">{{moneyLabel(tr.positionSize)}}</label><input id="continued-size" type="text" inputmode="decimal" [value]="continuedInputs.size" (input)="setContinuedInput('size',$any($event.target).value)"></div><div><label for="continued-fee">{{tr.fee}}</label><input id="continued-fee" type="text" inputmode="decimal" [value]="continuedInputs.fee" (input)="setContinuedInput('fee',$any($event.target).value)"></div></div></details>}
     <div class="replay-decision" [class.replay-locked]="confirmed()">
       <section class="replay-trade">

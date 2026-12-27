@@ -23,6 +23,7 @@
 <button type="button" [class.active]="editingTrade()==='stop'" [attr.aria-pressed]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button>
 <button type="button" [class.active]="editingTrade()==='target'" [attr.aria-pressed]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button>
 }@else{<span class="trade-row-status">{{attempt().days===maxDays()?t.noFutureBoundary:t.tradeDone}}</span>}
+<button type="button" class="close-position" [disabled]="!canCloseTrade()" [attr.aria-label]="t.closePosition" [title]="t.closePosition" (click)="closePosition()">{{t.closeTrade}}</button>
 </div>
 </div>
 
@@ -85,17 +86,15 @@
 </svg>
 <div class="chart-price"><span>{{t.price}}: <strong>{{fmt(cursor()?.price??rows()[rows().length-1][4])}}</strong></span><span>{{crosshairActive&&crosshairDate()?crosshairDate():t.volume}}</span></div>
 </div></div>
-@if(attempt().days<maxDays()){
 <div class="reveal">
 <button type="button" [disabled]="!revealAllowed()" (click)="reveal(1)">{{t.day}}</button>
 <button type="button" [disabled]="!revealAllowed()" (click)="reveal(7)">{{t.week}}</button>
 <button type="button" class="primary" [disabled]="!revealAllowed()" (click)="reveal(maxDays())">{{t.end}} →</button>
+@if(nextCase()){<button type="button" class="primary next-situation-action" [disabled]="attempt().days!==maxDays()" (click)="nextSituation()">{{t.nextSituation}} →</button>}
 </div>
-
-}
-<div class="outcome" aria-live="polite">
-<div class="position-row" [class.position-idle]="!result()">
 @if(result();as o){
+<div class="outcome" aria-live="polite">
+<div class="position-row">
 @if(o.status==='filled'){
 <p class="position-entry"><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(o.fill)}}</strong> · {{o.date}}</p>
 @if(o.entryBarUncertain){<p class="position-status">{{t.uncertain}}</p>}@else{
@@ -103,17 +102,15 @@
 <p class="position-net">{{t.net}}: <strong [class.positive]="o.result.net>0" [class.negative]="o.result.net<0">{{signed(o.result.net)}} USD</strong></p>
 }
 }@else{<p class="position-entry"><strong class="direction" [class.positive]="attempt().side==='long'" [class.negative]="attempt().side==='short'">{{attempt().side==='long'?'Buy':'Sell'}} {{fmt(attempt().entry!)}}</strong> · {{t.pendingEntry}}</p><p class="position-status">{{o.status==='cancelled'?t.cancelled:attempt().days===maxDays()?t.expired:t.pending}}</p>}
-}@else{<p class="position-status">{{t.skip}}</p>}
-<button type="button" class="close-position" [disabled]="!canCloseTrade()" [attr.aria-label]="t.closePosition" [title]="t.closePosition" (click)="closePosition()">{{t.closeTrade}}</button>
+
 </div>
-@if(result();as o){
 @if(o.status==='filled'&&o.closed){<p class="position-exit">{{t.exit}}: {{fmt(o.result.exit)}} · {{o.result.date}}</p>}
 <details class="trade-terms"><summary>{{t.calculation}}</summary><p class="small">{{t.terms}}</p></details>
-}
 </div>
+}
 
 @if(attempt().days===maxDays()){<div class="next-situation"><div class="next-situation-status"><p>{{t.finishedPeriod}}</p><p><strong>{{t.completed}}: {{completedCount()}} / {{cases().length}}</strong></p></div>
-@if(nextCase()){<button type="button" class="primary" (click)="nextSituation()">{{t.nextSituation}} →</button>}@else if(completedCount()===cases().length){<p>{{t.allDone}}</p>}@else{<p>{{t.retryDecision}}</p>}</div>}
+@if(!nextCase()){@if(completedCount()===cases().length){<p>{{t.allDone}}</p>}@else{<p>{{t.retryDecision}}</p>}}</div>}
 @if(attempt().marks.length){
 <div class="mark-list" [attr.aria-label]="t.marks">
 @for(m of attempt().marks;track $index){

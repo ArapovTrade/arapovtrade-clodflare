@@ -169,7 +169,7 @@ test('chart has a real right-hand candle margin, compact legend and no permanent
 });
 
 test('final review contains only the conclusion, signed price change and source links',()=>{
- const finished=html.slice(html.indexOf('@if(finished()){'),html.indexOf('<nav class="replay-case-navigation"'));
+ const finished=html.slice(html.indexOf('@if(finished()){'),html.indexOf('<div class="replay-decision"'));
  assert.match(finished,/class="replay-result replay-final-result"/);
  assert.match(finished,/<h3>{{t.result}}<\/h3>/);
  assert.match(finished,/<p>{{selected\(\).feedback\[lang\]}}<\/p>/);
@@ -259,7 +259,7 @@ test('terminal preview updates from entry to each candle and remains fixed after
 });
 test('terminal panel sits below playback controls and original screenshot is replaced with a site link',()=>{
  const controls=html.indexOf('class="replay-reveal"'),position=html.indexOf('class="replay-result replay-trade-result replay-terminal"'),calculator=html.indexOf('class="replay-decision"');
- const final=html.indexOf('class="replay-result replay-final-result"'),next=html.indexOf('class="replay-case-navigation"');assert.ok(controls<position&&position<final&&final<next&&next<calculator);
+ const final=html.indexOf('class="replay-result replay-final-result"'),next=html.indexOf('class="replay-case-navigation"');assert.ok(controls<next&&next<position&&position<final&&final<calculator);
  assert.equal((html.match(/class="replay-result replay-trade-result/g)||[]).length,1);
  assert.doesNotMatch(html,/replay-reference-chart|selected\(\).sourceImageSize/);
  assert.match(html,/@if\(finished\(\)\)\{[\s\S]*class="replay-archive-link" \[href\]="archive"/);

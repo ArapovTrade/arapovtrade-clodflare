@@ -331,3 +331,14 @@
 .replay-close-practice:disabled{background:var(--replay-card);border-color:var(--replay-border);color:var(--replay-muted);opacity:1;cursor:default}
 .replay-fullscreen .replay-practice-toolbar{display:grid}
 @media(max-width:650px){.replay-practice-main{min-height:44px;gap:4px}.replay-practice-main .replay-quick-controls{gap:4px}.replay-practice-main .replay-quick-controls .replay-option{min-width:60px;padding-inline:7px}}
+
+
+// Operational controls stay beside the chart, not beneath the statistics.
+.replay-reveal>.replay-case-navigation{margin:0 0 0 auto;flex:0 0 auto;align-self:center;order:0}
+.replay-reveal>.replay-case-navigation .replay-primary{min-height:44px;white-space:normal}
+@media(max-width:650px){
+ .replay-reveal>.replay-case-navigation{grid-column:2/-1;grid-row:2;justify-self:end;width:auto;min-width:0}
+ .replay-reveal>.replay-case-navigation .replay-primary{width:auto;padding:6px 8px;font-size:12px;min-height:44px}
+ .replay-reveal>.replay-data-source,.replay-reveal:has(>.replay-reset)>.replay-data-source{grid-row:3;grid-column:1/-1;min-height:24px}
+ .replay-fullscreen .replay-reveal{grid-template-rows:44px auto auto}
+}
