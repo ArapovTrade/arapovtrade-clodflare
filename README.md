@@ -31,7 +31,7 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 ### Static asset retention across deployments
 
 `npm run build` builds the static site, bundles the lazy indicator signal lab from the
-shared CoinLore archive with `tools/build-signal-lab.mjs`, and then runs
+shared CoinLore archive with `tools/build-signal-lab.mjs` and `tools/build-ai-trading.mjs`, and then runs
 `tools/retain-bundles.mjs`. This preserves exact, content-hashed root-level
 JavaScript/CSS assets from the current live deployment for 30 days after
 retirement. The small `/assets/build-retention.json` inventory (noindex) is

@@ -59,6 +59,8 @@ describe('Localized links', () => {
       expect(isReplayFragment('practice-deal-builder')).toBeTrue();
       expect(currentLibraryFragment({pathname:workshop,hash:'#practice-signal-lab'},null)).toBe('practice-signal-lab');
       expect(translatedFragment('practice-signal-lab',lang,lang==='en'?'ru':'en')).toBe('practice-signal-lab');
+      expect(currentLibraryFragment({pathname:workshop,hash:'#practice-ai-trading'},null)).toBe('practice-ai-trading');
+      expect(translatedFragment('practice-ai-trading',lang,lang==='en'?'ru':'en')).toBe('practice-ai-trading');
       expect(currentLibraryFragment({ pathname: workshop, hash: '' }, 'practice-topic-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: map, hash: '' }, 'learning-route-price')).toBeNull();
       expect(currentLibraryFragment({ pathname: workshop, hash: '#invalid/fragment' }, 'practice-topic-price')).toBeNull();

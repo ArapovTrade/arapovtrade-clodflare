@@ -209,9 +209,9 @@ test('retained answer indices still credit the same 47 exercises from 46c680b0',
   });
 });
 
-test('workshop has five localized collapsed tools in matching native cards',()=>{
+test('workshop has six localized collapsed tools in matching native cards',()=>{
  if(!existsSync(new URL(dist,root)))return;
- const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-signal-lab'];
+ const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-signal-lab','practice-ai-trading'];
  const names={ru:'Конструктор сделки',uk:'Конструктор угоди',en:'Trade builder'};
  for(const lang of langs){
   const html=read(dist+lang+'/freestudying/trading-practice/index.html');

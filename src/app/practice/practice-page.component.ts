@@ -27,9 +27,9 @@ const catalogLabels = {
 
 
 const tileLabels = {
- ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',scenarios:'графиков',freeTitle:'Торговый тренажёр',freeDescription:'Исторические графики BTC, разметка графиков и сделки на учебном счёте.',dealTitle:'Конструктор сделки',dealDescription:'От анализа графика и выбора точки входа до расчёта риска и проверки результата.',dealScenarios:'учебных ситуаций',labTitle:'Лаборатория сигналов индикаторов',labDescription:'Историческая проверка отдельных и комбинированных сигналов на BTC/USD.',labCount:'15 индикаторов · 9 комбинаций'},
- uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',scenarios:'графіків',freeTitle:'Торговий тренажер',freeDescription:'Історичні графіки BTC, розмітка графіків та угоди на навчальному рахунку.',dealTitle:'Конструктор угоди',dealDescription:'Від аналізу графіка й вибору точки входу до розрахунку ризику та перевірки результату.',dealScenarios:'навчальних ситуацій',labTitle:'Лабораторія сигналів індикаторів',labDescription:'Історична перевірка окремих і комбінованих сигналів на BTC/USD.',labCount:'15 індикаторів · 9 комбінацій'},
- en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',scenarios:'charts',freeTitle:'Trading simulator',freeDescription:'Historical BTC charts, chart markup and trades in a practice account.',dealTitle:'Trade builder',dealDescription:'From chart analysis and choosing an entry point to calculating risk and checking the result.',dealScenarios:'practice scenarios',labTitle:'Indicator signal lab',labDescription:'Historical evaluation of individual and combined signals on BTC/USD.',labCount:'15 indicators · 9 combinations'}
+ ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',scenarios:'графиков',freeTitle:'Торговый тренажёр',freeDescription:'Исторические графики BTC, разметка графиков и сделки на учебном счёте.',dealTitle:'Конструктор сделки',dealDescription:'От анализа графика и выбора точки входа до расчёта риска и проверки результата.',dealScenarios:'учебных ситуаций',labTitle:'Лаборатория сигналов индикаторов',labDescription:'Историческая проверка отдельных и комбинированных сигналов на BTC/USD.',labCount:'15 индикаторов · 9 комбинаций',aiTitle:'Торговля с ИИ',aiDescription:'Проверьте точность направления, выбранного ИИ, на исторических графиках BTC/USD.',aiCount:'47 реальных решений ИИ'},
+ uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',scenarios:'графіків',freeTitle:'Торговий тренажер',freeDescription:'Історичні графіки BTC, розмітка графіків та угоди на навчальному рахунку.',dealTitle:'Конструктор угоди',dealDescription:'Від аналізу графіка й вибору точки входу до розрахунку ризику та перевірки результату.',dealScenarios:'навчальних ситуацій',labTitle:'Лабораторія сигналів індикаторів',labDescription:'Історична перевірка окремих і комбінованих сигналів на BTC/USD.',labCount:'15 індикаторів · 9 комбінацій',aiTitle:'Торгівля з ШІ',aiDescription:'Перевірте точність напрямку, обраного ШІ, на історичних графіках BTC/USD.',aiCount:'47 реальних рішень ШІ'},
+ en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',scenarios:'charts',freeTitle:'Trading simulator',freeDescription:'Historical BTC charts, chart markup and trades in a practice account.',dealTitle:'Trade builder',dealDescription:'From chart analysis and choosing an entry point to calculating risk and checking the result.',dealScenarios:'practice scenarios',labTitle:'Indicator signal lab',labDescription:'Historical evaluation of individual and combined signals on BTC/USD.',labCount:'15 indicators · 9 combinations',aiTitle:'Trading with AI',aiDescription:'Check the accuracy of AI-selected directions on historical BTC/USD charts.',aiCount:'47 actual AI decisions'}
 } as const;
 
 const workshopFaq = {
@@ -157,15 +157,17 @@ export class PracticePageComponent implements OnDestroy {
    const doc=this.document,abort=new AbortController(),signal=abort.signal;
    const snapshot=practiceReloadState(doc);
    const labKey='arapov-practice-lab-view-v1:'+w.location.pathname+w.location.search;
+   const aiKey='arapov-practice-ai-view-v1:'+w.location.pathname+w.location.search;
    const labTile=doc.getElementById('practice-signal-lab') as HTMLDetailsElement|null;
-   const savedLab=()=>{try{const v=JSON.parse(w.sessionStorage.getItem(labKey)??'null');return v?.hash===w.location.hash&&typeof v.open==='boolean'?v.open:null;}catch{return null;}};
+   const aiTile=doc.getElementById('practice-ai-trading') as HTMLDetailsElement|null;
+   const savedTool=(key:string)=>{try{const v=JSON.parse(w.sessionStorage.getItem(key)??'null');return v?.hash===w.location.hash&&typeof v.open==='boolean'?v.open:null;}catch{return null;}};
    let restoring=!!snapshot,frame=0;
    const save=()=>{
      if(restoring||signal.aborted)return;
      const tile=PRACTICE_TILE_IDS.find(id=>(doc.getElementById(id) as HTMLDetailsElement|null)?.open)??null;
      const group=tile==='practice-material-catalog'?doc.querySelector<HTMLElement>('.practice-material-group[open]')?.dataset['catalogGroup']??null:null;
      savePracticeView(doc,{hash:w.location.hash,y:practiceScrollY(doc),tile,group,route:this.selectedRoute(),mode:this.mode(),index:this.currentIndex()});
-     try{w.sessionStorage.setItem(labKey,JSON.stringify({hash:w.location.hash,open:!!labTile?.open}));}catch{}
+     try{w.sessionStorage.setItem(labKey,JSON.stringify({hash:w.location.hash,open:!!labTile?.open}));w.sessionStorage.setItem(aiKey,JSON.stringify({hash:w.location.hash,open:!!aiTile?.open}));}catch{}
    };
    const scheduleSave=()=>{if(restoring||frame||signal.aborted)return;frame=w.requestAnimationFrame(()=>{frame=0;save();});};
    let resize:ResizeObserver|undefined;
@@ -186,7 +188,8 @@ export class PracticePageComponent implements OnDestroy {
      // Persisted explicit closure overrides the stale URL fragment, and restore
      // the route's exact mode/index before measuring its rendered height.
      for(const id of PRACTICE_TILE_IDS){const tile=doc.getElementById(id) as HTMLDetailsElement|null;if(tile)tile.open=id===snapshot.tile;}
-     if(labTile){labTile.open=snapshot.tile===null&&(savedLab()??w.location.hash==='#practice-signal-lab');if(labTile.open)this.mountSignalLab();}
+     if(labTile){labTile.open=snapshot.tile===null&&(savedTool(labKey)??w.location.hash==='#practice-signal-lab');if(labTile.open)this.mountSignalLab();}
+     if(aiTile){aiTile.open=snapshot.tile===null&&(savedTool(aiKey)??w.location.hash==='#practice-ai-trading');if(aiTile.open)this.mountAiTrading();}
      if(snapshot.tile==='practice-material-catalog'&&snapshot.group){
        const group=doc.getElementById(this.materialGroupFragment(snapshot.group)) as HTMLDetailsElement|null;if(group)group.open=true;
      }
@@ -229,7 +232,17 @@ export class PracticePageComponent implements OnDestroy {
      script.onerror=()=>script.remove();this.document.head.appendChild(script);
    }
  }
- private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el){el.open=true;if(id==='practice-signal-lab')this.mountSignalLab();}}
+ openAiTrading(event:Event){if((event.currentTarget as HTMLDetailsElement|null)?.open)this.mountAiTrading();}
+ private mountAiTrading(){
+   const host=this.document.getElementById('ai-trading-host');if(!host||!this.document.defaultView)return;
+   let lab=host.querySelector('app-ai-trading');if(!lab){lab=this.document.createElement('app-ai-trading');host.appendChild(lab);}
+   lab.setAttribute('lang',this.lang);
+   if(!this.document.getElementById('ai-trading-module')){
+     const script=this.document.createElement('script');script.id='ai-trading-module';script.type='module';script.src='/assets/ai-trading/lab.js';
+     script.onerror=()=>script.remove();this.document.head.appendChild(script);
+   }
+ }
+ private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el){el.open=true;if(id==='practice-signal-lab')this.mountSignalLab();if(id==='practice-ai-trading')this.mountAiTrading();}}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
  rememberMaterialGroup(group:MaterialPracticeGroup,event:MouseEvent){
@@ -264,16 +277,18 @@ export class PracticePageComponent implements OnDestroy {
      if(!initial)return;
    }
    const trainer=hash==='#practice-free-analysis'||hash==='#practice-replay-workshop'||hash==='#historical-replay'||this.routes.some(r=>hash==='#replay-route-'+r.id);
-   const builder=hash==='#practice-deal-builder',lab=hash==='#practice-signal-lab';
-   if(trainer||builder||lab){
-     const tile=lab?'practice-signal-lab':builder?'practice-deal-builder':'practice-free-analysis';
-     this.expandTile(tile);
+   const builder=hash==='#practice-deal-builder',lab=hash==='#practice-signal-lab',ai=hash==='#practice-ai-trading';
+   if(trainer||builder||lab||ai){
+     const tile=ai?'practice-ai-trading':lab?'practice-signal-lab':builder?'practice-deal-builder':'practice-free-analysis';
+     // On an actual reload, let the saved view restore either an explicitly
+     // closed lazy tool or its open state before requesting the module.
+     if(!((lab||ai)&&initial&&practiceReloadState(this.document)))this.expandTile(tile);
      if(!suppressPracticeReloadAnchor(this.document,hash.slice(1)))this.alignTrainer(hash,tile);
      if(!initial)return;
    }
    else{this.trainerAlignment?.abort();if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');}
    // Legacy route-specific replay bookmarks now open the same unrestricted demo.
-   const id=trainer||builder||lab?'':hash.replace(/^#practice-(?:route|topic)-/,'');
+   const id=trainer||builder||lab||ai?'':hash.replace(/^#practice-(?:route|topic)-/,'');
    const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
    this.select(route.id,false);
  }
