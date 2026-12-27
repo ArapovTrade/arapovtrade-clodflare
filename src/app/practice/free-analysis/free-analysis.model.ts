@@ -12,9 +12,9 @@ export type Mark=({kind:'level';price:number}|{kind:'trend'|'ray'|'zone';a:Point
 export interface BoundarySnapshot {day:number;stop:number|null;target:number|null;}
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
 export interface FreeTrade {tradeEpoch:string;side:TradeSide;entry:number;stop:number|null;target:number|null;closedAtDay:number|null;tradeStartDay:number|null;boundaryChanges?:BoundarySnapshot[];}
-export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow;boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;otherPositions?:FreeTrade[];}
+export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow|'auto';boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;otherPositions?:FreeTrade[];}
 export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];tradeBarrier?:string;}
-export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
+export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'auto',boundaryChanges:[]};}
 /** Free analysis can continue through the already available market archive,
  * while author-scenario cases and their original metadata remain untouched. */
 export type FreeReplayCase=ReplayCase&{readonly legacyRevealIndex:number};
@@ -156,7 +156,7 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
  for(const c of cases){
   const r=data.attempts[c.id];if(!r||typeof r!=='object')continue;
   let a=emptyAttempt();
-  a.viewWindow=parseChartWindow(r.viewWindow);
+  a.viewWindow=r.viewWindow==='auto'||r.viewWindow===undefined?'auto':parseChartWindow(r.viewWindow);
   if(typeof r.resetEpoch==='string'&&r.resetEpoch.length<=120)a.resetEpoch=r.resetEpoch;
   if(typeof r.tradeEpoch==='string'&&r.tradeEpoch.length>0&&r.tradeEpoch.length<=120)a.tradeEpoch=r.tradeEpoch;
   a.days=Number.isInteger(r.days)?Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,r.days)):0;
@@ -284,8 +284,9 @@ export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:n
  return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/Math.max(1,plotBottom-12)*(range.hi-range.lo))};
 }
 
-export function visibleWindow(c:ReplayCase,a:FreeAttempt){const rows=visibleRows(c,a.days),count=chartWindowCount(a.viewWindow,rows.length);return rows.slice(-count);}
-export function windowStart(c:ReplayCase,a:FreeAttempt){return startIndex(c)+visibleRows(c,a.days).length-visibleWindow(c,a).length;}
+export function effectiveWindow(a:FreeAttempt,defaultWindow:ChartWindow):ChartWindow{return a.viewWindow==='auto'?defaultWindow:a.viewWindow;}
+export function visibleWindow(c:ReplayCase,a:FreeAttempt,defaultWindow:ChartWindow='all'){const rows=visibleRows(c,a.days),count=chartWindowCount(effectiveWindow(a,defaultWindow),rows.length);return rows.slice(-count);}
+export function windowStart(c:ReplayCase,a:FreeAttempt,defaultWindow:ChartWindow='all'){return startIndex(c)+visibleRows(c,a.days).length-visibleWindow(c,a,defaultWindow).length;}
 export function appendBrushSample(points:readonly Point[],p:Point):Point[]{
  if(points.length<MAX_BRUSH_POINTS)return [...points,p];
  // Preserve the entire stroke, including its first and last coordinates.

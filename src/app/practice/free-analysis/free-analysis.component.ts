@@ -3,9 +3,9 @@ import {DOCUMENT} from '@angular/common';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
-import { chartWindowCount,nextChartWindow } from '../chart-zoom';
+import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
@@ -34,6 +34,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly sltpOpen=signal<string|null>(null);
  readonly editingMark=signal<number|null>(null);readonly editingTrade=signal<'entry'|'stop'|'target'|null>(null);
  readonly width=signal(600);
+ private readonly defaultWindow=signal<ChartWindow>('85');
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
@@ -50,8 +51,8 @@ export class FreeAnalysisComponent implements OnDestroy {
   void this.drainStorage();
  };
  readonly allRows=computed(()=>{const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
- readonly rows=computed(()=>{const c=this.current();return c?visibleWindow(c,this.attempt()):[]});
- readonly viewStart=computed(()=>{const c=this.current();return c?windowStart(c,this.attempt()):0;});
+ readonly rows=computed(()=>{const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
+ readonly viewStart=computed(()=>{const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
  readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current()):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
@@ -110,6 +111,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  get candleStroke(){return Math.max(.12,Math.min(1,this.candleSlot*.35));}
  async open(){
   if(this.ready()||this.loading()||this.disposed)return;
+  const viewport=this.doc.defaultView;
+  if(viewport)this.defaultWindow.set(viewport.matchMedia?.('(max-width: 650px), (max-width: 950px) and (pointer: coarse)').matches?'45':'85');
   this.loading.set(true);this.failed.set(false);
   try{
    const [{historicalReplay},{coinloreCandles}]=await Promise.all([import('../replay/historical-replay.data'),import('../replay/coinlore-candles.data')]);
@@ -286,10 +289,10 @@ export class FreeAnalysisComponent implements OnDestroy {
  maxPrice(a:number,b:number){return Math.max(a,b);}
  zoneRect(a:Point,b:Point){return {x:Math.min(this.xIndex(a.index),this.xIndex(b.index)),y:Math.min(this.y(a.price),this.y(b.price)),width:Math.abs(this.xIndex(a.index)-this.xIndex(b.index)),height:Math.abs(this.y(a.price)-this.y(b.price))};}
  readonly canZoomIn=computed(()=>this.rows().length>15);
- readonly canZoomOut=computed(()=>chartWindowCount(this.attempt().viewWindow,this.allRows().length)<this.allRows().length);
+ readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),this.allRows().length)<this.allRows().length);
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
- private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(a.viewWindow,this.allRows().length,direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
+ private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),this.allRows().length,direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();return p?this.rows()[p.index-this.viewStart()]?.[0]??'':'';}
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}

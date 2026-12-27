@@ -189,6 +189,20 @@ test('zoom windows preserve absolute candle indices and never add future candles
   assert.equal(win.length,n);assert.equal(win.at(-1)[0],c.candles[c.cutoffIndex+days][0]);assert.equal(win[0][0],coinloreCandles[c.marketStartIndex+m.windowStart(c,a)][0]);
  }
 });
+test('first-view defaults use the device preset, never reveal future candles, and preserve explicit choices',()=>{
+ for(const c of cases)for(const preset of ['45','85']){
+  const a=m.emptyAttempt(),all=m.visibleRows(c,0),rows=m.visibleWindow(c,a,preset);
+  assert.equal(a.viewWindow,'auto');
+  assert.equal(rows.length,Math.min(Number(preset),all.length));
+  assert.equal(rows.at(-1)[0],c.candles[c.cutoffIndex][0]);
+  assert.equal(rows[0][0],coinloreCandles[c.marketStartIndex+m.windowStart(c,a,preset)][0]);
+  for(const viewWindow of ['auto','15','45','85','160','240','all']){
+   const restored=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:{...a,viewWindow}}}),cases).attempts[c.id];
+   assert.equal(restored.viewWindow,viewWindow);
+   assert.equal(m.effectiveWindow(restored,preset),viewWindow==='auto'?preset:viewWindow);
+  }
+ }
+});
 test('zone and brush coordinates survive zoom/reload, preserve old geometry and bound stroke samples',()=>{
  const c=cases[0],days=7,a={...m.emptyAttempt(),days,viewWindow:'15'},rows=m.visibleWindow(c,a),start=m.windowStart(c,a),range=m.chartRange(rows,[],a);
  const point=m.brushPointFromPlot(250,90,320,rows.length,start,range);assert.ok(Number.isFinite(point.price));assert.ok(Number.isFinite(point.index));assert.equal(m.validBrushPoint(point,c,days),true);
