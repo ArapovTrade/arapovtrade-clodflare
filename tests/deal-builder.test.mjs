@@ -153,3 +153,36 @@ test('user example closes at 110.5 without reaching the 113 target',()=>{
  const sc=SCENES[0],p=plan({reason:0,level:105,stop:101,target:113,reveal:6});
  assert.deepEqual(evaluate(sc,p),{kind:'end',candle:6,price:110.5,pnl:137.5,r:1.375});
 });
+
+test('opposite-side exit on intrabar entry is proven by close at or beyond the sole touched boundary',()=>{
+ const real=SCENES[0];
+ assert.equal(evaluate(real,plan({reason:0,level:106,stop:105,target:108,reveal:2})),null);
+ const buy=evaluate(real,plan({reason:0,level:106,stop:105,target:108,reveal:3}));
+ assert.equal(buy.kind,'stop');assert.equal(buy.candle,3);assert.equal(buy.price,105);assert.ok(Math.abs(buy.pnl+10000/106)<1e-9);
+ const sell=evaluate(real,plan({side:'sell',reason:1,level:106,stop:108,target:105,reveal:3}));
+ assert.deepEqual(sell,{kind:'target',candle:3,price:105,pnl:50,r:.5});
+ // All four combinations; exact equality qualifies, and closing on the near
+ // side leaves chronological uncertainty. Both touched always stays unknown.
+ const cases=[
+  {p:plan({reason:0,level:103,stop:98,target:108,reveal:1}),o:100,h:105,l:97,close:97,edge:98,near:99,bothH:109,bothL:97,kind:'stop'},
+  {p:plan({side:'sell',reason:0,level:97,stop:102,target:92,reveal:1}),o:100,h:103,l:95,close:103,edge:102,near:101,bothH:103,bothL:91,kind:'stop'},
+  {p:plan({reason:1,level:97,stop:92,target:102,reveal:1}),o:100,h:103,l:95,close:103,edge:102,near:101,bothH:103,bothL:91,kind:'target'},
+  {p:plan({side:'sell',reason:1,level:103,stop:108,target:98,reveal:1}),o:100,h:105,l:97,close:97,edge:98,near:99,bothH:109,bothL:97,kind:'target'}
+ ];
+ const scene=c=>({past:[[100,101,99,100]],future:[c,[100,110,90,100]]});
+ for(const t of cases){
+  for(const close of [t.close,t.edge]){
+   const sc=scene([t.o,t.h,t.l,close]);const result=evaluate(sc,t.p);
+   assert.equal(result.kind,t.kind); assert.equal(result.price,t.edge);assert.equal(result.candle,1); assert.equal(result.pnl,t.kind==='stop'?-100:100);
+   assert.deepEqual(evaluate(sc,{...t.p,reveal:2}),result);assert.equal(evaluate(sc,{...t.p,reveal:0}),null);
+  }
+  const near=evaluate(scene([t.o,t.h,t.l,t.near]),t.p);
+  assert.deepEqual(near,{kind:'ambiguous',candle:1,price:null,pnl:null,r:null});
+  const both=evaluate(scene([t.o,t.bothH,t.bothL,t.close]),t.p);
+  assert.deepEqual(both,{kind:'ambiguous',candle:1,price:null,pnl:null,r:null});
+ }
+ // A previously saved plan simply reevaluates its revealed candles; no migration,
+ // no additional candle revealed, no invalidation of existing plan values.
+ const saved=initialProgress();saved.plans[0]=plan({reason:0,level:106,stop:105,target:108,reveal:3});
+ assert.deepEqual(restoreProgress(saved),saved);
+});

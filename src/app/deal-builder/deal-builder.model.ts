@@ -83,9 +83,11 @@ export function evaluate(scene:Scene,p:Plan):Exit|null {
   const intrabar=fill.candle===i+1&&!fill.atOpen;
   let price:number|null=null,kind:ExitKind='end';
   if(intrabar){
-   // The exit in the same direction as the move that triggered the entry
-   // is definite when reached alone. The opposite-side touch is ambiguous.
-   if(hitStop&&hitTarget||mode==='breakout'&&hitStop||mode==='return'&&hitTarget)return unknown('ambiguous',i+1);
+   // Both exits leave their order unknown. If only the opposite-side exit
+   // was touched, a close at or beyond it proves it was reached after entry.
+   const closedBeyondStop=long?c<=stop:c>=stop;
+   const closedBeyondTarget=long?c>=target:c<=target;
+   if((hitStop&&hitTarget)||(mode==='breakout'&&hitStop&&!closedBeyondStop)||(mode==='return'&&hitTarget&&!closedBeyondTarget))return unknown('ambiguous',i+1);
    if(hitStop){price=stop;kind='stop';}
    else if(hitTarget){price=target;kind='target';}
   }else{
