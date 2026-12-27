@@ -1,4 +1,5 @@
-import {portfolio,grid,DEFAULTS,type Result} from './bot-backtest.model';
+import {AI_DECISIONS,AI_TRIALS} from '../ai-trading/ai-trading.data';
+import {portfolio,grid,aiTradeSignals,DEFAULTS,type Result} from './bot-backtest.model';
 import {coinloreCandles as data} from '../replay/coinlore-candles.data';
 import {calculateIndicators,calculateCombinations,type LabCandle,type RuleSignal} from '../signal-lab/signal-lab.model';
 const assert=(ok:unknown,msg:string)=>{if(!ok)throw Error(msg);};
@@ -55,4 +56,30 @@ const g=grid(candles([[100,95],[60,40],[30,50],[90,80],[80,80]]),{...DEFAULTS,ca
 verify(g,1000,DEFAULTS.fee);assert(g.marks.some(m=>m.kind==='buy'&&m.i===1&&m.price===60),'grid next open gap');
 const one=portfolio(candles([[100,100],[110,120],[130,140]]),[{i:0,dir:1}],{...DEFAULTS,capital:1000,fee:1,allocation:50});verify(one,1000,1);
 assert(near(one.final,1000+500*(140-110)/110-5-500*140/110*.01),'manual commission');
-console.log(count+' portfolio/grid parameter combinations and synthetic gap/fee/prefix invariants PASS');
+assert(JSON.stringify(AI_DECISIONS)===JSON.stringify(AI_TRIALS.map(t=>[t.i,t.decision])),'frozen decision projection');
+const aiSignals=aiTradeSignals(AI_DECISIONS);
+assert(aiSignals.length===32&&aiSignals.filter(t=>t.dir===1).length===11,'11/21/15');
+let aiCount=0;
+for(const mode of ['long','reverse'] as const)for(const capital of [1000,5000,10000,50000])for(const fee of [0,.05,.1,.2,.5])for(const allocation of [10,25,50,90]){
+ const opt={...DEFAULTS,mode,capital,fee,allocation},actual=portfolio(data,aiSignals,opt);verify(actual,capital,fee);
+ // Independent reference account: reserve entry notional in a separate balance,
+ // realise qty*price movement and commission on closing at next observed open.
+ let free=capital,fees=0,opened:{side:number;qty:number;entry:number;notional:number}|null=null,cycles=0,wins=0,losses=0;
+ const close=(price:number)=>{if(!opened)return;const p=opened,exitFee=p.qty*price*fee/100,net=p.side*p.qty*(price-p.entry)-p.notional*fee/100-exitFee;free+=p.notional+p.side*p.qty*(price-p.entry)-exitFee;fees+=exitFee;cycles++;if(net>1e-9)wins++;if(net< -1e-9)losses++;opened=null;};
+ for(let i=0;i<data.length;i++){
+  const [,o,,,c]=data[i],decision=AI_DECISIONS.find(d=>d[0]===i-1)?.[1];const side=decision==='BUY'?1:decision==='SELL'?-1:0;
+  if(side){if(opened&&(opened as {side:number}).side!==side)close(o);if(!opened&&(side===1||mode==='reverse')){const notional=free*allocation/100,entryFee=notional*fee/100;free-=notional+entryFee;fees+=entryFee;opened={side,qty:notional/o,entry:o,notional};}}
+  if(i===data.length-1)close(c);
+  const p=opened as {side:number;qty:number;entry:number;notional:number}|null;
+  const eq=free+(p?p.notional+p.side*p.qty*(c-p.entry):0);
+  assert(near(eq,actual.equity[i].value),'AI independent mark-to-market '+i);
+ }
+ assert(near(free,actual.final)&&near(fees,actual.fees)&&cycles===actual.deals.length&&wins===actual.wins&&losses===actual.losses,'AI independent deal/fee totals');
+ assert(actual.deals.every(d=>AI_DECISIONS.some(([i,decision])=>i===d.start-1&&(d.dir===1?decision==='BUY':decision==='SELL'))),'AI starts at next open after only Buy/Sell');
+ assert(actual.deals.every(d=>d.reason==='end'||AI_DECISIONS.some(([i,decision])=>i===d.end-1&&(d.dir===1?decision==='SELL':decision==='BUY'))),'AI only opposite closes');
+ aiCount++;
+}
+const defaultLong=portfolio(data,aiSignals,DEFAULTS),defaultReverse=portfolio(data,aiSignals,{...DEFAULTS,mode:'reverse'});
+assert(near(defaultLong.final,10764.900000529307)&&defaultLong.deals.length===4&&defaultLong.wins===3,'frozen AI Long');
+assert(near(defaultReverse.final,13648.392856215782)&&defaultReverse.deals.length===9&&defaultReverse.wins===6,'frozen AI reverse');
+console.log(count+' portfolio/grid/AI parameter combinations and synthetic gap/fee/prefix invariants PASS; '+aiCount+' AI independent balances verified');

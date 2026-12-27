@@ -1,4 +1,8 @@
 import type {LabCandle, RuleSignal, Side} from '../signal-lab/signal-lab.model';
+// A Skip is intentionally not emitted as an action, preserving any open position.
+export function aiTradeSignals(decisions:readonly (readonly [number,'BUY'|'SELL'|'SKIP'])[]):RuleSignal[]{
+ return decisions.flatMap(([i,decision])=>decision==='SKIP'?[]:[{i,dir:decision==='BUY'?1 as const:-1 as const}]);
+}
 export type Mode='bot'|'grid'|'martin';
 export interface Settings {
  capital:number; fee:number; allocation:number; mode:'long'|'reverse'; stake:number; multiplier:number; maxSteps:number; spacing:number; take:number; maxBuys:number;

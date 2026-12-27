@@ -474,3 +474,7 @@ export const AI_TRIALS:readonly AiTrial[]=[
   }
  }
 ];
+
+// Compact projection of the frozen ledger for the strategy backtest. Its equality
+// to the original immutable decisions is verified in ai-trading.test.mjs.
+export const AI_DECISIONS=[[29,"SELL"],[36,"SELL"],[43,"SKIP"],[50,"SKIP"],[57,"SKIP"],[64,"SELL"],[71,"SELL"],[78,"SKIP"],[85,"SKIP"],[92,"SELL"],[99,"SELL"],[106,"BUY"],[113,"BUY"],[120,"BUY"],[127,"BUY"],[134,"BUY"],[141,"SELL"],[148,"SKIP"],[155,"SELL"],[162,"SELL"],[169,"SKIP"],[176,"SKIP"],[183,"SKIP"],[190,"BUY"],[197,"BUY"],[204,"SKIP"],[211,"SELL"],[218,"SELL"],[225,"BUY"],[232,"SELL"],[239,"BUY"],[246,"SKIP"],[253,"SKIP"],[260,"SKIP"],[267,"BUY"],[274,"BUY"],[281,"SELL"],[288,"SELL"],[295,"SELL"],[302,"SKIP"],[309,"SELL"],[316,"SELL"],[323,"SELL"],[330,"SELL"],[337,"SKIP"],[344,"SELL"],[351,"SELL"]] as const;

@@ -8,11 +8,11 @@ function load(path){
  new Function('exports',ts.transpileModule(text,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exports);return exports;
 }
 const m=load('../src/app/practice/ai-trading/ai-trading.model.ts');
-const {AI_TRIALS:trials}=load('../src/app/practice/ai-trading/ai-trading.data.ts');
+const {AI_TRIALS:trials,AI_DECISIONS:decisions}=load('../src/app/practice/ai-trading/ai-trading.data.ts');
 const {coinloreCandles:data}=load('../src/app/practice/replay/coinlore-candles.data.ts');
 const sha=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 test('all 47 predetermined weekly control points, complete future windows, and exactly frozen Russian responses',()=>{
- assert.equal(trials.length,47);m.validateTrials(data,trials);
+ assert.equal(trials.length,47);assert.deepEqual(decisions,trials.map(t=>[t.i,t.decision]));m.validateTrials(data,trials);
  assert.deepEqual(trials.map(t=>t.i),Array.from({length:47},(_,k)=>29+7*k));
  assert.equal(sha(trials.map(t=>[t.k,t.i,t.decision,t.reason.ru])),'9e7fee6a83a8c99ea867e63f8399541735ce426cf016ced4158e057834684975');
  for(const t of trials){assert.deepEqual(Object.keys(t),['k','i','decision','reason']);assert.deepEqual(Object.keys(t.reason),['ru','uk','en']);assert.ok(t.reason.uk.length&&t.reason.en.length);}
