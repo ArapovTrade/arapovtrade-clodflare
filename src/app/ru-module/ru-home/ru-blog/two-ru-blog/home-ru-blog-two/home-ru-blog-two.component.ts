@@ -69,7 +69,7 @@ export class HomeRuBlogTwoComponent implements OnInit {
         'Где в трейдинге предполагают скопления стопов и заявок, как проверяют выход за уровень и возврат. Чем эти зоны отличаются от пулов ликвидности DeFi.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-20' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
 
     this.gerRandom();
   }
@@ -241,7 +241,7 @@ export class HomeRuBlogTwoComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-20T00:00:00Z',
+          dateModified: '2026-12-26T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/liquidity-pools',

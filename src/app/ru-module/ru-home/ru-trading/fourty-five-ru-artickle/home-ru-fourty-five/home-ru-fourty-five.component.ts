@@ -71,7 +71,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-15' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://arapovtrade.com/assets/img/content/freeeducationnew.webp',
@@ -369,7 +369,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
             'Бесплатный курс по трейдингу для начинающих - Игорь Арапов',
           description: courseMetadata.ru.description,
           datePublished: '2025-01-15T00:00:00+02:00',
-          dateModified: '2026-12-13T00:00:00+02:00',
+          dateModified: '2026-12-27T00:00:00+02:00',
           author: {
             '@type': 'Person',
             '@id': 'https://arapovtrade.com/#person',

@@ -68,7 +68,7 @@ export class HomeRuBlogFourtyTwoComponent implements OnInit {
         'Чем скальпинг отличается от дейтрейдинга и как выбрать стиль торговли с учётом расписания и комиссий. Пример расчёта результата короткой сделки.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-17' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
 
     this.gerRandom();
   }
@@ -240,7 +240,7 @@ export class HomeRuBlogFourtyTwoComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-17T00:00:00Z',
+          dateModified: '2026-12-26T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/trading-styles',

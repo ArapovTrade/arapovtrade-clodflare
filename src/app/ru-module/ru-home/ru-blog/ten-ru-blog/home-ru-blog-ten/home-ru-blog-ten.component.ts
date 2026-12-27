@@ -67,7 +67,7 @@ export class HomeRuBlogTenComponent implements OnInit {
         'Как работает арбитраж криптовалют между биржами. На примере сделки разбираю, как учесть комиссии и что произойдёт, если исполнится только одна заявка.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
 
     this.gerRandom();
   }
@@ -239,7 +239,7 @@ export class HomeRuBlogTenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-21T00:00:00Z',
+          dateModified: '2026-12-26T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/crypto-arbitrage',

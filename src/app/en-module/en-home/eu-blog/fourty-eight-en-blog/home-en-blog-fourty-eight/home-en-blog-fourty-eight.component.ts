@@ -65,7 +65,7 @@ export class HomeEnBlogFourtyEightComponent implements OnInit {
         'Apply the three Elliott wave rules to a five-wave impulse, check a sample wave count and see why some corrections are more complex than three simple waves.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
 
     this.gerRandom();
   }
@@ -225,7 +225,7 @@ export class HomeEnBlogFourtyEightComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-21T00:00:00Z',
+          dateModified: '2026-12-27T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/elliott-waves',

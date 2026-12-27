@@ -68,7 +68,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2025-01-15' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-12' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://arapovtrade.com/assets/img/content/freeeducationnew.webp',
@@ -257,7 +257,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
           headline: 'Free Trading Course for Beginners - Igor Arapov',
           description: courseMetadata.en.description,
           datePublished: '2025-01-15T00:00:00+02:00',
-          dateModified: '2026-12-12T00:00:00+02:00',
+          dateModified: '2026-12-27T00:00:00+02:00',
           author: {
             '@type': 'Person',
             '@id': 'https://arapovtrade.com/#person',

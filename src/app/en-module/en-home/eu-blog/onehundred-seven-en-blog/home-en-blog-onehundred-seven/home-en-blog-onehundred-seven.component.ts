@@ -228,7 +228,7 @@ export class HomeEnBlogOnehundredSevenComponent implements OnInit {
           description: tradingViewRecordMetadata.en.description,
           inLanguage: 'en',
           datePublished: '2026-02-21T00:00:00Z',
-          dateModified: '2026-12-20T00:00:00Z',
+          dateModified: '2026-12-24T00:00:00Z',
           articleSection: 'Trade Examples',
           image: [`https://arapovtrade.com${tradingViewRecordImage}`],
           mainEntityOfPage: {

@@ -68,7 +68,7 @@ export class HomeUkBlogFiftySevenComponent implements OnInit {
         'Як обчислюють середньозважену за обсягом ціну, чим VWAP відрізняється від ковзної середньої та як вибрати точку прив’язки в TradingView.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-21' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
 
     this.gerRandom();
   }
@@ -241,7 +241,7 @@ export class HomeUkBlogFiftySevenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-21T00:00:00Z',
+          dateModified: '2026-12-27T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/uk/freestudying/vwap-indicator',

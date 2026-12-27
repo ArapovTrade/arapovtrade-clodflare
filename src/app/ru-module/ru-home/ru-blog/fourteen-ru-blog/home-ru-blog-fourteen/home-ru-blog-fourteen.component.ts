@@ -69,7 +69,7 @@ export class HomeRuBlogFourteenComponent implements OnInit {
         'Как отличить рыночный риск от скама в криптовалюте, распознать фишинг и поддельную биржу. Что проверить, если за вывод средств требуют доплату.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
 
     this.gerRandom();
   }
@@ -242,7 +242,7 @@ export class HomeRuBlogFourteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-26T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/crypto-risks-scams',

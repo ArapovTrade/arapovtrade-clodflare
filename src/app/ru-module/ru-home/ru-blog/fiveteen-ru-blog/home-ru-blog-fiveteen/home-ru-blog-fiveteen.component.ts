@@ -68,7 +68,7 @@ export class HomeRuBlogFiveteenComponent implements OnInit {
         'Как работает стейкинг, чем различаются способы участия и откуда берутся награды. Условия выхода, штрафы и риски ликвидного стейкинга.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
 
     this.gerRandom();
   }
@@ -239,7 +239,7 @@ export class HomeRuBlogFiveteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-27T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/crypto-staking',

@@ -71,7 +71,7 @@ export class EnCryptoHomepageComponent
     });
     
     this.meta.updateTag({ name: 'datePublished', content: '2025-06-07' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-14' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
  
 
 

@@ -64,7 +64,7 @@ export class HomeEuBlogThirtyTwoComponent implements OnInit {
         'Follow an order from your broker to the exchange. See how buy and sell orders match, why fills can occur at different prices and how settlement works.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-16' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
 
     this.gerRandom();
   }
@@ -223,7 +223,7 @@ export class HomeEuBlogThirtyTwoComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-16T00:00:00Z',
+          dateModified: '2026-12-27T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/en/freestudying/how-exchange-works',

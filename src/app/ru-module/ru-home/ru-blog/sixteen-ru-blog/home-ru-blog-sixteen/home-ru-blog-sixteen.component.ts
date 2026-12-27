@@ -68,7 +68,7 @@ export class HomeRuBlogSixteenComponent implements OnInit {
         'Чем Ethereum отличается от Bitcoin, как рассчитать комиссию за перевод и что учитывать при анализе цены ETH. Как сопоставить уровни и объём на графике.',
     });
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-13' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-26' });
 
     this.gerRandom();
   }
@@ -239,7 +239,7 @@ export class HomeRuBlogSixteenComponent implements OnInit {
             },
           },
           datePublished: '2026-06-25T00:00:00Z',
-          dateModified: '2026-12-13T00:00:00Z',
+          dateModified: '2026-12-26T00:00:00Z',
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': 'https://arapovtrade.com/ru/freestudying/ethereum-guide',
