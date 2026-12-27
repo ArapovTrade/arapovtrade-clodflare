@@ -96,3 +96,8 @@
 .practice-page .practice-workshop-faq h2{margin:0 0 18px!important}
 .practice-page .practice-workshop-faq .library-faq-answer p{margin:0 0 12px!important}
 @media(max-width:650px){.practice-page .practice-workshop-faq{margin-top:42px}}
+
+// The introduction follows the same typography and paragraph rhythm as library articles.
+.practice-page .practice-intro{margin:0 0 27px;}
+.practice-page .practice-intro > p{font:400 1.1rem/23px Lato,"Lato Article Fallback",Arial,sans-serif;margin:16px 0;color:var(--pp-text);}
+@media(min-width:1220px){.practice-page .practice-intro > p{line-height:27px;}}

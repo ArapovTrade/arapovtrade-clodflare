@@ -8,6 +8,7 @@ import { categoryLabels } from './replay-categories.labels';
 import { evaluateTrade, valueTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
 import { tradeLabels } from './replay-position.labels';
 import { learningRoutes } from '../../learning/learning-routes.data';
+import { suppressPracticeReloadAnchor } from '../practice-view-state';
 
 export const REPLAY_KEY = 'arapov-replay-coinlore-v3';
 const ATTEMPT_KEY = 'arapov-replay-attempt-v1';
@@ -505,7 +506,7 @@ export class HistoricalReplayComponent implements OnChanges,OnDestroy {
  reset(){const c=this.selectedMeta();this.visibleIndex.set(c.cutoffIndex);this.confirmed.set(false);this.recent.set(false);this.tradeExpanded.set(false);this.manualLevelsExpanded.set(false);this.tradeSide.set('long');this.tradeStop.set('');this.tradeTarget.set('');this.leaveQuickMode();this.persistAttempt();}
  nextCase(){this.newCase();this.scrollToTrainer();}
  toggle(){this.expanded.update(v=>!v);if(this.expanded())void this.loadReplay();else this.document.documentElement.classList.remove('replay-direct-load');}
- private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);void this.loadReplay(true);this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
+ private handleHash(){const hash=this.document.defaultView?.location.hash??'';if(hash==='#historical-replay'||hash.startsWith('#replay-route-')){const id=hash.slice('#replay-route-'.length);if(!this.attemptInProgress()){if(hash.startsWith('#replay-route-')&&this.routes.some(r=>r.id===id)){this.chooseCase(this.firstForRoute(id));}else{this.chooseCase(this.firstForRoute());}}this.expanded.set(true);const align=!suppressPracticeReloadAnchor(this.document,hash.slice(1));void this.loadReplay(align);if(align)this.alignTrainerFragment();}else{this.anchorAlignment?.abort();this.document.documentElement.classList.remove('replay-direct-load');}}
  /** The trainer is below server-rendered exercises whose height changes on
   * hydration. Only this component owns its anchors. Re-align while layout
   * settles, including Safari's late native hash positioning, and immediately

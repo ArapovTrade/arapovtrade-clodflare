@@ -38,10 +38,45 @@
     <link rel="llms" href="https://arapovtrade.com/llms.txt" />
     <meta name="yandex-verification" content="c00029881ac76310" />
     <script>
-        if (/^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/.test(location.pathname) &&
-            /^#(?:historical-replay|replay-route-[a-z-]+)$/.test(location.hash)) {
-          document.documentElement.classList.add('replay-direct-load');
-        }
+        (() => {
+          if (!/^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/.test(location.pathname)) return;
+          // On reload only, hold the original fragment before the parser can
+          // jump to it. The hydrated workshop restores this exact URL without
+          // a hashchange event and then restores the user's saved viewport.
+          try {
+            const path = location.pathname + location.search, hash = location.hash;
+            const nav = performance.getEntriesByType('navigation')[0];
+            const s = JSON.parse(sessionStorage.getItem('arapov-practice-view-v1:' + path) || 'null');
+            const tiles = ['practice-material-catalog','practice-route-workshop','practice-replay-workshop','practice-free-analysis'];
+            if (nav?.type === 'reload' && s && s.hash === hash && Number.isFinite(s.y) && s.y >= 0 && s.y <= 1000000 &&
+                (s.tile === null || tiles.includes(s.tile)) && (s.group === null || /^[a-z-]+$/.test(s.group)) &&
+                typeof s.route === 'string' && /^[a-z-]+$/.test(s.route) &&
+                ['practice','self'].includes(s.mode) && Number.isInteger(s.index) && s.index >= 0 && s.index <= 100) {
+              const previous = history.scrollRestoration;
+              const held = { path, hash, previous, restored: false, cancelled: false,
+                restoreUrl() {
+                  if (this.restored) return;
+                  this.restored = true;
+                  if (location.pathname + location.search !== path || (location.hash && location.hash !== hash)) {
+                    this.cancelled = true;
+                    return;
+                  }
+                  if (location.hash !== hash) history.replaceState(history.state, '', path + hash);
+                },
+                restoreNativeScroll() { history.scrollRestoration = previous; }
+              };
+              window.__arapovPracticeReload = held;
+              history.scrollRestoration = 'manual';
+              if (hash) history.replaceState(history.state, '', path);
+              // Do not leave the URL stripped if the app never hydrates.
+              setTimeout(() => { if (!held.restored) { held.restoreUrl(); held.restoreNativeScroll(); } }, 8000);
+              return;
+            }
+          } catch {}
+          if (/^#(?:historical-replay|replay-route-[a-z-]+)$/.test(location.hash)) {
+            document.documentElement.classList.add('replay-direct-load');
+          }
+        })();
     </script>
   </head>
 

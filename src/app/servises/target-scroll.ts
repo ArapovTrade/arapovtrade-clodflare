@@ -1,6 +1,7 @@
 
 import { AfterRenderRef, Injectable, Injector, afterNextRender, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { suppressPracticeReloadAnchor } from '../practice/practice-view-state';
 
 @Injectable({ providedIn: 'root' })
 class TargetScroll {
@@ -13,6 +14,7 @@ class TargetScroll {
     // Keep the last request, preserving the previous callback order.
     this.waitingForFonts?.abort();
     this.pending?.destroy();
+    if (suppressPracticeReloadAnchor(this.document,id)) return;
     this.pending = afterNextRender(() => {
       this.pending = undefined;
       const target = this.document.getElementById(id);

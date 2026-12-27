@@ -2,8 +2,9 @@
 <app-library-article [lang]="lang" published="2026-12-25">
 <article class="practice-page" [attr.lang]="lang" [class.practice-ready]="ready()">
   <nav class="practice-crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a><span aria-hidden="true"> / </span><a [href]="returnHref(selectedRoute())">{{t.routes}}</a><span aria-hidden="true"> / </span><span>{{t.title}}</span></nav>
-  <p class="practice-intro">{{t.intro}}</p>
-  <p class="practice-catalog-intro">{{catalog.intro}}</p>
+  <div class="practice-intro">
+    @for(paragraph of t.intro;track $index){<p [class.practice-catalog-intro]="$first">{{paragraph}}</p>}
+  </div>
   <section class="course-dashboard practice-module-dashboard" [attr.aria-label]="t.title">
   <div class="course-module-grid">
   <details class="course-module practice-material-catalog" id="practice-material-catalog" name="practice-main-module">
