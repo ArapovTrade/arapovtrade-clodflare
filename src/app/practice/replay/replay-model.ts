@@ -1,7 +1,7 @@
 // Actual complete daily BTC/USD candles. No interpolation or synthetic wicks.
 import type { ReplayCase, ReplayCandle, ReplaySourceCase } from './historical-replay.data';
 export const REVEAL_DAYS = 28;
-export const HISTORY_DAYS = 60;
+export const HISTORY_DAYS = 100;
 const dayMs=86400000;
 export function createReplayModel(source:ReplaySourceCase, market:readonly ReplayCandle[]):ReplayCase {
  const {marketStartIndex:offset,cutoffIndex,revealIndex}=source;

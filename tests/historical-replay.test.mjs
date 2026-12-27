@@ -238,10 +238,10 @@ test('observed June highs replace projected 67,000–67,500 and 90,000 is absent
 
 test('all 30 chart prefixes contain only earlier real CoinLore candles while legacy case coordinates stay intact',()=>{
  for(const c of historicalReplay.cases){
-  const absolute=c.marketStartIndex+c.cutoffIndex,first=Math.max(0,absolute-59);
+  const absolute=c.marketStartIndex+c.cutoffIndex,first=Math.max(0,absolute-99);
   assert.deepEqual(c.historyBefore,coinloreCandles.slice(first,c.marketStartIndex));
   const all=[...c.historyBefore,...c.candles.slice(0,c.cutoffIndex+1)];
-  assert.equal(all.length,Math.min(60,absolute+1));
+  assert.equal(all.length,Math.min(100,absolute+1));
   assert.deepEqual(all,coinloreCandles.slice(first,absolute+1));
   assert.equal(all.at(-1)[0],c.candles[c.cutoffIndex][0]);
   for(let day=0;day<=c.revealIndex-c.cutoffIndex;day++){

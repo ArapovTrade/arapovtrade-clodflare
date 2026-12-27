@@ -8,10 +8,11 @@ function load(path,base=root,imports={}){
  const exports={};new Function('exports','require',code)(exports,name=>imports[name]);return exports;
 }
 const positions=load('replay-position.ts');
-const {createReplayModel}=load('replay-model.ts');
+const replayModel=load('replay-model.ts');
+const {createReplayModel}=replayModel;
 const {coinloreCandles}=load('coinlore-candles.data.ts');
 const {replaySources}=load('historical-replay-source.data.ts');
-const m=load('free-analysis.model.ts',import.meta.url,{'../replay/replay-position':positions});
+const m=load('free-analysis.model.ts',import.meta.url,{'../replay/replay-position':positions,'../replay/replay-model':replayModel});
 const cases=replaySources.map(s=>createReplayModel(s,coinloreCandles));
 test('all 30 real cases reveal only chosen dates; 180 market outcomes match established replay',()=>{
  assert.equal(cases.length,30);
@@ -284,12 +285,12 @@ test('confirmed reset epoch prevents stale pre-reset operations from resurrectin
  assert.equal(state.revision,14);assert.equal(state.appliedOps.length,128);assert.equal(state.appliedOps.at(-1),'199');assert.equal(state.attempts[c.id].resetEpoch,'new-reset');
 });
 
-test('extended 60-day past preserves every legacy coordinate, and negative prefix drawings and trade state survive reload',()=>{
+test('extended 100-day past preserves every legacy coordinate, and negative prefix drawings and trade state survive reload',()=>{
  for(const c of cases){
   const old=m.emptyAttempt(),globalCutoff=c.marketStartIndex+c.cutoffIndex;
-  assert.equal(m.visibleRows(c,0).length,Math.min(60,globalCutoff+1));
-  assert.equal(m.visibleRows(c,999).length,Math.min(60,globalCutoff+1)+c.revealIndex-c.cutoffIndex);
-  assert.equal(m.startIndex(c),Math.max(0,globalCutoff-59)-c.marketStartIndex);
+  assert.equal(m.visibleRows(c,0).length,Math.min(100,globalCutoff+1));
+  assert.equal(m.visibleRows(c,999).length,Math.min(100,globalCutoff+1)+c.revealIndex-c.cutoffIndex);
+  assert.equal(m.startIndex(c),Math.max(0,globalCutoff-99)-c.marketStartIndex);
   const a={...old,days:7,side:'long',entry:c.candles[c.cutoffIndex+2][4],tradeStartDay:2,closedAtDay:7};
   const oldMark={kind:'trend',a:{index:Math.max(0,c.cutoffIndex-29),price:c.candles[Math.max(0,c.cutoffIndex-29)][3]},b:{index:c.cutoffIndex,price:c.candles[c.cutoffIndex][4]},createdDays:0};
   const marks=[oldMark],first=m.startIndex(c);

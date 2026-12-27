@@ -3,6 +3,7 @@ import { Component, DOCUMENT, ElementRef, Input, OnChanges, OnDestroy, SimpleCha
 import { RouterLink } from '@angular/router';
 import type { ReplayCase, ReplayCaseMeta, ReplayCandle, ReplayLanguage, ReplayControl } from './historical-replay.data';
 import { replayFocus, type ReplayFocus } from './replay-focus.data';
+import { HISTORY_DAYS } from './replay-model';
 import { replayMetadata } from './historical-replay.metadata';
 import { categoryLabels } from './replay-categories.labels';
 import { evaluateTrade, valueTrade, planFixedPosition, planMarketPosition, TradeSide } from './replay-position';
@@ -178,7 +179,7 @@ export function quickChartPrice(x:number,y:number,g:{left:number;top:number;plot
  return Number.isFinite(price)&&price>0?price:null;
 }
 export function replaySlice(c:ReplayCase,index:number, recent:boolean):readonly ReplayCandle[] {
- const rows=[...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex-59),Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1)];return recent?rows.slice(-30):rows;
+ const rows=[...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),Math.max(c.cutoffIndex,Math.min(index,c.revealIndex))+1)];return recent?rows.slice(-30):rows;
 }
 export type ReplayControlGroup = {kind:ReplayControl['kind'],values:readonly (readonly number[])[]};
 export function groupReplayControls(anchors:readonly ReplayControl[]):ReplayControlGroup[] {

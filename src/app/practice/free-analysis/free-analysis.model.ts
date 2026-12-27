@@ -1,4 +1,5 @@
 import type { ReplayCase, ReplayCandle } from '../replay/historical-replay.data';
+import { HISTORY_DAYS } from '../replay/replay-model';
 import type { TradeSide, TradeResult } from '../replay/replay-position';
 import { evaluateTrade,planMarketPosition,valueTrade } from '../replay/replay-position';
 export const FREE_ANALYSIS_KEY='arapov-free-analysis-v1';
@@ -14,8 +15,8 @@ export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;applie
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 // Negative chart-local positions denote older real candles in the added prefix.
-export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex-59)-(c.historyBefore?.length??0);}
-export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex-59),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
+export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
 function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
  const long=side==='long';
  return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));
