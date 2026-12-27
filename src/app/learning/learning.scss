@@ -99,6 +99,26 @@
 @media(max-width:650px){.learning-panel .learning-resume .learning-button{width:100%}}
 
 .learning-panel .learning-route-card{position:relative;box-shadow:0 3px 9px rgba(13,55,80,.055)}
+// Match the neutral, easy-to-distinguish route cards in the practice workshop.
+// Keep the surrounding learning controls and every other page unchanged.
+#learning-routes:not(.learning-dark) {
+  background:#f6f8fa;border-color:#dce2e7;
+  box-shadow:0 4px 14px rgba(25,44,55,.045);
+}
+#learning-routes:not(.learning-dark) .learning-panel-head .learning-kicker{color:#607383}
+#learning-routes .learning-route-grid{gap:12px}
+#learning-routes:not(.learning-dark) .learning-route-card{
+  background:#fff;border-color:#c4d1d7;border-left-width:4px;
+  box-shadow:0 2px 7px rgba(25,44,55,.055);
+}
+#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-select-symbol,
+#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{color:#647583}
+#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{font-weight:600}
+#learning-routes:not(.learning-dark) .learning-route-card.learning-active{
+  background:#edf7fd;border-color:var(--lp-link);box-shadow:none;
+}
+#learning-routes:not(.learning-dark) .learning-route-card .learning-mini-progress{background:#e2e6e9}
+@media(max-width:650px){#learning-routes .learning-route-grid{gap:10px}}
 .learning-fragment-alias{position:absolute;top:0;left:0;width:0;height:0;scroll-margin-top:24px}
 
 .learning-secondary-nav{display:flex;gap:10px 22px;flex-wrap:wrap;margin:18px 0 32px;font:400 15px/1.5 Lato,Arial,sans-serif}
