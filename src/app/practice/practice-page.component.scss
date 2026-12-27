@@ -143,7 +143,8 @@
 
 // The sole trading terminal is a compact full-width third card, with hidden
 // legacy fragment anchors in its visible summary for old bookmarks and SSR.
-.practice-module-dashboard .practice-free-module{grid-column:1/-1}
+.practice-module-dashboard .practice-free-module{grid-column:1/-1;margin-top:16px}
+@media(max-width:650px){.practice-module-dashboard .practice-free-module{margin-top:12px}}
 .practice-trainer-alias{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:95px}
 .practice-free-module:not([open])>summary{display:grid;grid-template-columns:73px minmax(0,1fr);column-gap:16px;row-gap:3px;align-items:center;min-height:102px;height:auto;padding:13px 20px 15px}
 .practice-free-module:not([open]) .course-module-top{grid-column:1;grid-row:1/4;min-height:0;align-items:center}

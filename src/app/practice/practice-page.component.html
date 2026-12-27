@@ -69,7 +69,7 @@
   </details>}
   </div>
   </details>
-  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
+  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" open (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
     <summary class="practice-module-summary">
       <span class="practice-trainer-alias" id="historical-replay" aria-hidden="true"></span><span class="practice-trainer-alias" id="practice-replay-workshop" aria-hidden="true"></span>
       @for(route of routes;track route.id){<span class="practice-trainer-alias" [attr.id]="'replay-route-'+route.id" aria-hidden="true"></span>}
