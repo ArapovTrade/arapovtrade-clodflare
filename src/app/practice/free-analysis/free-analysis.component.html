@@ -1,23 +1,31 @@
-<section class="analysis-shell">
+<section class="analysis-shell" [class.fullscreen]="fullscreen()" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
 @if(loading()){<p role="status">{{t.load}}</p>}
 @if(failed()){<button type="button" (click)="open()">{{t.retry}}</button>}
 @if(ready()){
 @if(current(); as c){
 <p class="intro">{{t.intro}}</p>
 <div class="scenario">
-<label>{{t.case}}
+<div class="scenario-picker"><label>{{t.case}}
 <select [value]="c.id" (change)="selectCase($any($event.target).value)">
 @for(item of cases();track item.id;let i=$index){<option [value]="item.id">{{i+1}} / {{cases().length}} · {{item.candles[item.cutoffIndex][0]}}</option>}
-</select></label>
-<div><span>{{t.date}}</span><strong>{{rows()[rows().length-1][0]}}</strong></div>
-</div>
-<div class="modes">
-<button type="button" [class.active]="mode()==='analysis'" [attr.aria-pressed]="mode()==='analysis'" (click)="changeMode('analysis')">{{t.analysis}}</button>
-<button type="button" [class.active]="mode()==='trade'" [attr.aria-pressed]="mode()==='trade'" (click)="changeMode('trade')">{{t.trade}}</button>
+</select></label><button type="button" class="random-case" (click)="randomSituation()">{{randomFresh()?t.randomCase:t.randomSaved}}</button></div>
+<div class="scenario-date"><span>{{t.date}}</span><strong>{{rows()[rows().length-1][0]}}</strong></div>
 </div>
 <div class="instruction-slot" aria-live="polite">
 <p class="hint" [class.error]="!!error()">{{error()?t[error()!]:hint}}</p>
 </div>
+<div class="trade-controls">
+<div class="tools trade-row">
+@if(!plan()){
+<button type="button" class="long" [attr.aria-label]="t.long+' Buy'" (click)="side('long')">Buy</button>
+<button type="button" class="short" [attr.aria-label]="t.short+' Sell'" (click)="side('short')">Sell</button>
+}@else if(canEditBoundary()){
+<button type="button" [class.active]="editingTrade()==='stop'" [attr.aria-pressed]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button>
+<button type="button" [class.active]="editingTrade()==='target'" [attr.aria-pressed]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button>
+}@else{<span class="trade-row-status">{{attempt().days===maxDays()?t.noFutureBoundary:t.tradeDone}}</span>}
+</div>
+</div>
+
 <div class="chart-area with-tools">
 <div class="drawing-tools" role="group" [attr.aria-label]="t.analysis">
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='level'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='level'" [attr.aria-label]="t.level" [title]="t.level" (click)="changeTool('level')">━</button>
@@ -29,25 +37,24 @@
 <button type="button" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.clear" [title]="t.clear" (click)="clear()">×</button>
 </div>
 <div class="chart">
-<header><strong>BTC/USD</strong><span>{{t.days}}: {{attempt().days}} / {{maxDays()}}</span></header>
-<div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="attempt().viewWindow==='all'" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="rows().length<=15" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div>
-<svg [attr.viewBox]="'0 0 '+svgWidth+' 300'" [attr.tabindex]="mode()==='trade'&&!activeBoundary()?-1:0" role="img" [attr.aria-label]="t.chart" (click)="tap($event)" (pointerdown)="brushDown($event)" (pointermove)="hover($event)" (pointerup)="brushUp($event)" (pointercancel)="brushCancel($event)" (lostpointercapture)="brushCancel($event)" [class.brush-active]="brushActive" (pointerleave)="pointerLeave($event)" (keydown)="key($event)" [class.interactive]="mode()==='analysis'||activeBoundary()">
-<defs><clipPath id="free-analysis-brush-plot"><rect x="12" y="12" [attr.width]="plotRight-12" height="214"/></clipPath></defs>
-<rect x="0" y="0" [attr.width]="svgWidth" height="300" fill="var(--fa-chart)"/>
+<header><div class="chart-title"><strong>BTC/USD</strong><span>{{t.days}}: {{attempt().days}} / {{maxDays()}}</span></div><button type="button" class="fullscreen-toggle" [attr.aria-label]="fullscreen()?t.exitFullscreen:t.fullscreen" [title]="fullscreen()?t.exitFullscreen:t.fullscreen" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button><div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="attempt().viewWindow==='all'" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="rows().length<=15" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div></header>
+<svg [attr.viewBox]="'0 0 '+svgWidth+' '+svgHeight" [attr.tabindex]="mode()==='trade'&&!activeBoundary()?-1:0" role="img" [attr.aria-label]="t.chart" (click)="tap($event)" (pointerdown)="brushDown($event)" (pointermove)="hover($event)" (pointerup)="brushUp($event)" (pointercancel)="brushCancel($event)" (lostpointercapture)="brushCancel($event)" [class.brush-active]="brushActive" (pointerleave)="pointerLeave($event)" (keydown)="key($event)" [class.interactive]="mode()==='analysis'||activeBoundary()">
+<defs><clipPath id="free-analysis-brush-plot"><rect x="12" y="12" [attr.width]="plotRight-12" [attr.height]="pricePlotHeight"/></clipPath></defs>
+<rect x="0" y="0" [attr.width]="svgWidth" [attr.height]="svgHeight" fill="var(--fa-chart)"/>
 @for(tick of ticks();track $index){
 <line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="y(tick)" [attr.y2]="y(tick)"/>
 <text class="axis" [attr.x]="plotRight+5" [attr.y]="y(tick)+4">{{fmt(tick)}}</text>
 }
 @for(i of dateTicks();track i){
-<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="12" y2="286"/>
-<text class="axis" [attr.x]="x(i)" y="298" [attr.text-anchor]="i===0?'start':i===rows().length-1?'end':'middle'">{{shortDate(rows()[i][0])}}</text>
+<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="12" [attr.y2]="volumeBase"/>
+<text class="axis" [attr.x]="x(i)" [attr.y]="dateY" [attr.text-anchor]="i===0?'start':i===rows().length-1?'end':'middle'">{{shortDate(rows()[i][0])}}</text>
 }
 @for(row of rows();track row[0];let i=$index){
 <line [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.x1]="x(i)" [attr.x2]="x(i)" [attr.y1]="y(row[2])" [attr.y2]="y(row[3])"/>
 <rect [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.x]="x(i)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="row[4]>=row[1]?y(row[4]):y(row[1])" [attr.height]="row[4]===row[1]?1:row[4]>=row[1]?y(row[1])-y(row[4]):y(row[4])-y(row[1])"/>
-<rect class="volume" [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.x]="x(i)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="286-bar(row[5])" [attr.height]="bar(row[5])"/>
+<rect class="volume" [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.x]="x(i)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="volumeBase-bar(row[5])" [attr.height]="bar(row[5])"/>
 }
-<line class="grid" x1="12" [attr.x2]="plotRight" y1="234" y2="234"/>
+<line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="plotBottom+8" [attr.y2]="plotBottom+8"/>
 @for(m of attempt().marks;track $index){
 @if(m.kind==='level'){<line class="mark level" x1="12" [attr.x2]="plotRight" [attr.y1]="y(m.price)" [attr.y2]="y(m.price)"/>}
 @else if(m.kind==='zone'){<rect class="zone-mark" [attr.x]="zoneRect(m.a,m.b).x" [attr.y]="zoneRect(m.a,m.b).y" [attr.width]="zoneRect(m.a,m.b).width" [attr.height]="zoneRect(m.a,m.b).height" clip-path="url(#free-analysis-brush-plot)"/>}
@@ -74,7 +81,7 @@
 @if(first();as p){
 @if(cursor();as end){@if(tool()==='zone'){<rect class="zone-mark zone-preview" [attr.x]="zoneRect(p,end).x" [attr.y]="zoneRect(p,end).y" [attr.width]="zoneRect(p,end).width" [attr.height]="zoneRect(p,end).height" clip-path="url(#free-analysis-brush-plot)"/>}@else{<line class="trend-preview" [attr.x1]="xIndex(p.index)" [attr.y1]="y(p.price)" [attr.x2]="xIndex(end.index)" [attr.y2]="y(end.price)"/>}}
 <circle class="point" [attr.cx]="xIndex(p.index)" [attr.cy]="y(p.price)" r="5"/>}
-@if(cursor();as p){@if(crosshairActive){<line class="crosshair-line" [attr.x1]="xIndex(p.index)" [attr.x2]="xIndex(p.index)" y1="12" y2="286"/><line class="crosshair-line" x1="12" [attr.x2]="plotRight" [attr.y1]="y(p.price)" [attr.y2]="y(p.price)"/>}@else{<circle class="cursor" [attr.cx]="xIndex(p.index)" [attr.cy]="y(p.price)" r="6"/>}}
+@if(cursor();as p){@if(crosshairActive){<line class="crosshair-line" [attr.x1]="xIndex(p.index)" [attr.x2]="xIndex(p.index)" y1="12" [attr.y2]="volumeBase"/><line class="crosshair-line" x1="12" [attr.x2]="plotRight" [attr.y1]="y(p.price)" [attr.y2]="y(p.price)"/>}@else{<circle class="cursor" [attr.cx]="xIndex(p.index)" [attr.cy]="y(p.price)" r="6"/>}}
 </svg>
 <div class="chart-price"><span>{{t.price}}: <strong>{{fmt(cursor()?.price??rows()[rows().length-1][4])}}</strong></span><span>{{crosshairActive&&crosshairDate()?crosshairDate():t.volume}}</span></div>
 </div></div>
@@ -87,19 +94,6 @@
 
 }@else{<div class="next-situation"><p>{{t.finishedPeriod}}</p><p><strong>{{t.completed}}: {{completedCount()}} / {{cases().length}}</strong></p>
 @if(nextCase()){<button type="button" class="primary" (click)="nextSituation()">{{t.nextSituation}} →</button>}@else if(completedCount()===cases().length){<p>{{t.allDone}}</p>}@else{<p>{{t.retryDecision}}</p>}</div>}
-@if(mode()==='trade'){
-<div class="trade-controls">
-<div class="tools trade-row">
-@if(!plan()){
-<button type="button" class="long" [attr.aria-label]="t.long+' Buy'" (click)="side('long')">Buy</button>
-<button type="button" class="short" [attr.aria-label]="t.short+' Sell'" (click)="side('short')">Sell</button>
-}@else if(canEditBoundary()){
-<button type="button" [class.active]="editingTrade()==='stop'" [attr.aria-pressed]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button>
-<button type="button" [class.active]="editingTrade()==='target'" [attr.aria-pressed]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button>
-}@else{<span class="trade-row-status">{{attempt().days===maxDays()?t.noFutureBoundary:t.tradeDone}}</span>}
-</div>
-</div>
-}
 @if(attempt().marks.length){
 <div class="mark-list" [attr.aria-label]="t.marks">
 @for(m of attempt().marks;track $index){

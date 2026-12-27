@@ -4876,6 +4876,12 @@ body:has(.popup-mainBlock) {
   }
 }
 
+// Fullscreen practice must not be covered by floating site controls at any viewport width.
+html:has(app-free-analysis[data-free-analysis-fullscreen]) .contact-dock :is(.popup-button, .scroll-to-top) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 // Sidebar artwork is decorative; preserve its intrinsic aspect ratio at every card size.
 .main-container_side-bar_groups .side-bar_groups-wrapper > .banner > img {
   object-fit: cover !important;

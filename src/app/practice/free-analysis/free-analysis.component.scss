@@ -59,3 +59,35 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 /* The terminal action row keeps its height even after a trade closes on a narrow screen. */
 .trade-row{height:52px;grid-template-rows:52px;box-sizing:border-box}
 .trade-row-status{height:52px;line-height:1.2;margin:0}
+
+.scenario .scenario-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end;text-align:left}.scenario-picker .random-case{font-size:.83rem;max-width:100%;padding:8px 10px;white-space:normal;min-height:44px}
+.chart header .fullscreen-toggle{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:6px;flex-shrink:0;color:var(--fa-blue);border:1px solid var(--fa-border);border-radius:8px;background:#fff}.fullscreen-toggle svg{width:24px;height:24px;display:block;touch-action:manipulation}
+.analysis-shell.fullscreen{position:fixed;inset:0;height:100dvh;max-height:100dvh;z-index:2147483000;background:#fff;box-sizing:border-box;display:grid;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));color:var(--fa-ink)}
+.analysis-shell.fullscreen .intro{display:none}.analysis-shell.fullscreen .scenario{padding-right:52px}.analysis-shell.fullscreen .fullscreen-toggle{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right));z-index:2147483001;box-shadow:0 2px 8px #16364a33}.analysis-shell.fullscreen .chart{min-width:0}.analysis-shell.fullscreen .chart header{min-height:36px}
+@media(max-width:650px){.scenario .scenario-picker{grid-template-columns:1fr}.scenario-picker .random-case{justify-self:start}.analysis-shell.fullscreen .scenario{padding-right:52px}.analysis-shell.fullscreen .scenario-date{font-size:.8rem}}
+
+/* Compact terminal: trading actions are always visible directly above the chart. */
+.analysis-shell{gap:8px}
+.instruction-slot,.instruction-slot .hint{height:48px;min-height:48px;box-sizing:border-box}
+.instruction-slot .hint{display:flex;align-items:center;padding:5px 9px;font-size:.83rem;line-height:1.24}
+.trade-controls,.trade-row{height:48px;min-height:48px;grid-template-rows:48px}
+.trade-row button,.trade-row-status{height:48px;min-height:48px;line-height:1.14;font-size:.9rem}
+.trade-row button{padding:4px 7px}
+.chart header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3px 6px;flex-wrap:wrap}
+.chart-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.chart-title span{font-size:.78rem}
+.chart header .zoom-controls{display:flex;flex:0 0 auto;gap:4px;min-height:44px;padding:0;border:0;background:transparent;align-items:center}
+.chart header .fullscreen-toggle{order:3}
+.chart header .zoom-controls span{margin-right:4px}
+.chart-price{padding:5px 8px}
+@media(max-width:650px){
+ .analysis-shell{gap:6px}
+ .scenario .scenario-picker{grid-template-columns:minmax(0,1fr) minmax(0,128px);gap:5px}
+ .scenario-picker .random-case{font-size:.76rem;line-height:1.15;padding:4px 6px;min-height:44px;justify-self:stretch}
+ .scenario label{font-size:.79rem}
+ .chart header .zoom-controls{order:4;flex-basis:100%;justify-content:flex-end;border-top:1px solid var(--fa-border);padding-top:2px}
+ .chart header .zoom-controls span{margin-right:auto}
+ .analysis-shell.fullscreen{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top))}
+ .analysis-shell.fullscreen .scenario-picker{grid-template-columns:minmax(0,1fr) minmax(0,105px)}
+ .trade-row button,.trade-row-status{font-size:.82rem}
+}

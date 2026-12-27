@@ -261,3 +261,25 @@ test('ray clipping computes the price on the exact visible intersection, includi
  assert.deepEqual(m.clippedRayEnd(a,b,10,range),a);
  const yClip=m.clippedRayEnd(a,b,40,{lo:85000,hi:95000});assert.ok(Math.abs(yClip.price-95000)<1e-8);
 });
+
+test('random selection prioritizes untouched cases, then incomplete, then preserved cases, never current',()=>{
+ const [a,b,c,d]=cases;const state={id:a.id,attempts:{[b.id]:{...m.emptyAttempt(),marks:[{kind:'level',price:100}]},[c.id]:{...m.emptyAttempt(),days:1}}};
+ const before=JSON.stringify(state);assert.equal(m.randomCasePool(state,[a,b,c,d]).fresh,true);assert.equal(m.randomCaseId(state,[a,b,c,d],()=>0),d.id);
+ const allStarted={...state,attempts:{...state.attempts,[d.id]:{...m.emptyAttempt(),days:1}}};assert.equal(m.randomCasePool(allStarted,[a,b,c,d]).fresh,false);assert.equal(m.randomCaseId(allStarted,[a,b,c,d],()=>0),b.id);
+ const done={id:a.id,attempts:Object.fromEntries([a,b,c,d].map(x=>[x.id,{...m.emptyAttempt(),days:x.revealIndex-x.cutoffIndex,completed:true,decisionChecked:true}]))};
+ assert.equal(m.randomCaseId(done,[a,b,c,d],()=>.999),d.id);assert.equal(m.randomCaseId(done,[a],()=>0),null);assert.equal(JSON.stringify(state),before);
+});
+test('fullscreen-height brush mapping preserves exact normalized price coordinates',()=>{
+ const range={lo:80000,hi:110000},width=400,start=10,count=24,g=m.chartGeometry(width);
+ for(const fraction of [0,.2,.5,.8,1]){const normal=m.brushPointFromPlot(g.left+.5*g.candleWidth,12+214*fraction,width,count,start,range),expanded=m.brushPointFromPlot(g.left+.5*g.candleWidth,12+414*fraction,width,count,start,range,426);assert.deepEqual(normal,expanded);}
+});
+
+test('confirmed reset epoch prevents stale pre-reset operations from resurrecting a case; bounded operation ids restore',()=>{
+ const c=cases[0],base={...m.emptyAttempt(),marks:[{kind:'level',price:100}]},next={...base,marks:[...base.marks,{kind:'level',price:101}]};
+ const reset={...m.emptyAttempt(),resetEpoch:'new-reset'};
+ assert.deepEqual(m.mergeAttemptChanges(base,next,reset,c),reset);
+ assert.deepEqual(m.mergeAttemptChanges(base,reset,base,c,true),reset);
+ const ids=Array.from({length:200},(_,i)=>String(i));
+ const state=m.restoreFreeState(JSON.stringify({id:c.id,attempts:{[c.id]:reset},appliedOps:ids,revision:14}),cases);
+ assert.equal(state.revision,14);assert.equal(state.appliedOps.length,128);assert.equal(state.appliedOps.at(-1),'199');assert.equal(state.attempts[c.id].resetEpoch,'new-reset');
+});

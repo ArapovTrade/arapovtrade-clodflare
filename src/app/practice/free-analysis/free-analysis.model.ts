@@ -9,8 +9,8 @@ export interface Point {index:number;price:number;}
 export type Mark=({kind:'level';price:number}|{kind:'trend'|'ray'|'zone';a:Point;b:Point}|{kind:'brush';points:Point[]})&{createdDays?:number;geometry?:true};
 export interface BoundarySnapshot {day:number;stop:number|null;target:number|null;}
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
-export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:'15'|'30'|'all';boundaryChanges?:BoundarySnapshot[];}
-export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;}
+export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:'15'|'30'|'all';boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;}
+export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'all',boundaryChanges:[]};}
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex-29);}
@@ -126,6 +126,7 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
   const r=data.attempts[c.id];if(!r||typeof r!=='object')continue;
   let a=emptyAttempt();
   if(r.viewWindow==='15'||r.viewWindow==='30')a.viewWindow=r.viewWindow;
+  if(typeof r.resetEpoch==='string'&&r.resetEpoch.length<=120)a.resetEpoch=r.resetEpoch;
   a.days=Number.isInteger(r.days)?Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,r.days)):0;
   a.compared=a.days>0&&r.compared===true;
   a.decisionChecked=r.decisionChecked===true;a.completed=r.completed===true&&a.days===c.revealIndex-c.cutoffIndex;
@@ -158,7 +159,9 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
   a.decisionChecked=hasDecision(a,c);a.completed=a.completed||(a.days===c.revealIndex-c.cutoffIndex&&a.decisionChecked);
   attempts[c.id]=a;
  }
- return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts};
+ const appliedOps=Array.isArray(data.appliedOps)?data.appliedOps.filter((id:unknown):id is string=>typeof id==='string'&&id.length<=120).slice(-128):[];
+ const revision=Number.isInteger(data.revision)&&data.revision>=0?data.revision:0;
+ return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
  }catch{return fallback;}
 }
 function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
@@ -219,11 +222,11 @@ export function validBrushPoint(p:any,c:ReplayCase,days:number):p is Point{
  return !!p&&typeof p.index==='number'&&Number.isFinite(p.index)&&p.index>=first-.5&&p.index<=first+count*1.25-.5+1e-8&&priceValid(p.price);
 }
 /** x can be in the blank chart margin; the index is a drawing coordinate only, never a candle. */
-export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:number,start:number,range:{lo:number;hi:number}):Point|null{
+export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:number,start:number,range:{lo:number;hi:number},plotBottom=226):Point|null{
  if(rowsCount<=0||!Number.isFinite(x)||!Number.isFinite(y))return null;
  const g=chartGeometry(svgWidth);
- const xx=Math.max(g.left,Math.min(g.right,x)),yy=Math.max(12,Math.min(226,y));
- return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/214*(range.hi-range.lo))};
+ const xx=Math.max(g.left,Math.min(g.right,x)),yy=Math.max(12,Math.min(plotBottom,y));
+ return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/Math.max(1,plotBottom-12)*(range.hi-range.lo))};
 }
 
 export function visibleWindow(c:ReplayCase,a:FreeAttempt){const rows=visibleRows(c,a.days),count=a.viewWindow==='15'?15:a.viewWindow==='30'?30:rows.length;return rows.slice(-count);}
@@ -239,6 +242,7 @@ export function appendBrushSample(points:readonly Point[],p:Point):Point[]{
  * change or a newly revealed candle takes precedence over a stale trade action. */
 export function mergeAttemptChanges(base:FreeAttempt,next:FreeAttempt,latest:FreeAttempt,c:ReplayCase,reset=false):FreeAttempt{
  if(reset)return next;
+ if((base.resetEpoch??'')!==(latest.resetEpoch??''))return latest;
  const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
  if(same(base,latest))return next;
  // A reset deliberately performed in the other tab must not resurrect an old attempt.
@@ -271,4 +275,19 @@ export function clippedRayEnd(a:Point,b:Point,maxIndex:number,range:{lo:number;h
  const stop=slope>0?left.index+(range.hi-left.price)/slope:slope<0?left.index+(range.lo-left.price)/slope:maxIndex;
  const index=Math.max(left.index,Math.min(maxIndex,stop));
  return {index,price:left.price+(index-left.index)*slope};
+}
+
+/** Prefer genuinely unstarted situations; falling back never clears or conceals
+ * previously stored candles, decisions, marks or progress. */
+export function randomCasePool(state:FreeState,cases:readonly ReplayCase[]){
+ const alternatives=cases.filter(c=>c.id!==state.id);
+ const fresh=alternatives.filter(c=>{const a=state.attempts[c.id];return !a||a.days===0&&a.marks.length===0&&!a.side&&a.entry===null&&!a.completed&&!a.decisionChecked;});
+ if(fresh.length)return {cases:fresh,fresh:true};
+ const unfinished=alternatives.filter(c=>{const a=state.attempts[c.id];return !a||!a.completed&&!(a.days>=c.revealIndex-c.cutoffIndex&&hasDecision(a,c));});
+ return {cases:unfinished.length?unfinished:alternatives,fresh:false};
+}
+export function randomCaseId(state:FreeState,cases:readonly ReplayCase[],rng:()=>number=Math.random):string|null{
+ const pool=randomCasePool(state,cases).cases;if(!pool.length)return null;
+ const r=rng(),index=Number.isFinite(r)?Math.min(pool.length-1,Math.max(0,Math.floor(r*pool.length))):0;
+ return pool[index].id;
 }

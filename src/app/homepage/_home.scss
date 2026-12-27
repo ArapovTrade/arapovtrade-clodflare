@@ -103,7 +103,7 @@ $intro-line-height: null !default;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
+  gap: clamp(20px, 1.8vw, 28px);
   margin-top: 92px;
   z-index: 100;
 }
