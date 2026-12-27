@@ -1,6 +1,6 @@
 <section class="analysis-shell" [class.fullscreen]="fullscreen()" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
 @if(loading()){<p role="status">{{t.load}}</p>}
-@if(failed()){<button type="button" (click)="open()">{{t.retry}}</button>}
+@if(failed()){<button type="button" (click)="retryLoad()">{{t.retry}}</button>}
 @if(ready()){
 @if(current(); as c){
 <p class="intro">{{t.intro}}</p>

@@ -10,7 +10,7 @@ import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttemp
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
-type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean};
+type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
 type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
 @Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
@@ -127,6 +127,16 @@ export class FreeAnalysisComponent implements OnDestroy {
    if(typeof IntersectionObserver!=='undefined'){this.dockObserver=new IntersectionObserver(([entry])=>{this.dockInView=!!entry?.isIntersecting&&this.host.nativeElement.closest('details')?.open!==false;this.syncDockVisibility();});this.dockObserver.observe(this.host.nativeElement);}
   }catch{if(!this.disposed)this.failed.set(true);}finally{if(!this.disposed)this.loading.set(false);}
  }
+ /** WebKit can cache a failed dynamic import until a new document is loaded. */
+ async retryLoad(){
+  await this.open();
+  const w=this.doc.defaultView;
+  if(this.failed()&&!this.disposed&&w&&w.navigator.onLine!==false&&this.host.nativeElement.closest('details')?.open!==false)this.reloadAfterFailedImport(w);
+ }
+ private reloadAfterFailedImport(w:Window){
+  try{w.history.replaceState(w.history.state,'',w.location.pathname+w.location.search+'#practice-free-analysis');}catch{/* the saved open tile still restores on reload */}
+  w.location.reload();
+ }
  ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
  private readStored():FreeState|null{try{const raw=this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY);return raw?restoreFreeState(raw,this.cases()):null;}catch{this.storageAvailable.set(false);return null;}}
@@ -188,7 +198,7 @@ export class FreeAnalysisComponent implements OnDestroy {
      const authority=request.result?restoreFreeState(JSON.stringify(request.result),this.cases()):undefined;
      value=action(authority);store.put(value.state,'state');
     }catch(e){tx.abort();reject(e);}};
-    tx.oncomplete=()=>{this.canonicalAvailable=true;db.close();resolve(value!);};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error);};
+    tx.oncomplete=()=>{this.canonicalAvailable=true;db.close();resolve({...value!,committedToIndexedDB:true});};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error);};
    };
   });
  }
@@ -231,7 +241,20 @@ export class FreeAnalysisComponent implements OnDestroy {
      return {state,ids,more:ordered.some(op=>!done.has(op.id)),failed,changed:work.length>0};
     });
     const ids=new Set(batch.ids);this.pendingOps=this.pendingOps.filter(op=>!ids.has(op.id));
-    failed=batch.failed;if(!failed){try{for(const id of ids)this.doc.defaultView?.localStorage.removeItem(OP_PREFIX+id);}catch{this.storageAvailable.set(false);}this.syncStorage(batch.state,true);if(batch.changed)try{this.storageChannel?.postMessage(batch.state.revision??0);}catch{}}
+    failed=batch.failed;
+    if(!failed){
+     try{
+      const storage=this.doc.defaultView?.localStorage;
+      for(const id of ids)storage?.removeItem(OP_PREFIX+id);
+      if(!this.storageAvailable()&&storage?.getItem(FREE_ANALYSIS_KEY)===JSON.stringify(batch.state))this.storageAvailable.set(true);
+     }catch{this.storageAvailable.set(false);}
+     this.syncStorage(batch.state,true);if(batch.changed)try{this.storageChannel?.postMessage(batch.state.revision??0);}catch{}
+    }else if(batch.committedToIndexedDB){
+     // The current authoritative transaction succeeded even though the local
+     // mirror is unavailable. Display its actual state, without clearing the
+     // journal, claiming storage success or announcing a mirrored update.
+     this.syncStorage(batch.state,true);
+    }
     if(failed||(!batch.more&&!this.pendingOps.length))break;
    }
   }catch{failed=true;this.storageAvailable.set(false);if(!this.disposed&&this.retryStorage===undefined){this.retryStorage=this.doc.defaultView?.setTimeout(()=>{this.retryStorage=undefined;void this.drainStorage();},120);}}finally{this.draining=false;if(!failed&&!this.disposed&&(this.pendingOps.length||this.readJournal().length))void this.drainStorage();}

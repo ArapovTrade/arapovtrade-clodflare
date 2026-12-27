@@ -138,5 +138,5 @@
  </div>
  <p class="deal-hint">{{ p().step===6?t.lockedHint:t.confirmHint }}</p>
  <p class="deal-hint">{{ t.note }}</p>
- <p class="deal-hint">{{ t.save }}</p>
+ <p class="deal-hint" aria-live="polite">{{ storageAvailable()?t.save:t.noStorage }}</p>
 </section>

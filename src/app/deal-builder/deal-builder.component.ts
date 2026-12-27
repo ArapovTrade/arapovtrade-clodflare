@@ -22,6 +22,7 @@ export class DealBuilderComponent implements OnDestroy{
  private observer?:ResizeObserver;
  private loaded=false;
  readonly progress=signal<Progress>(initialProgress());
+ readonly storageAvailable=signal(true);
  readonly width=signal(760);
  readonly tool=signal<Tool>('level');
  readonly scenes=SCENES;
@@ -44,7 +45,9 @@ export class DealBuilderComponent implements OnDestroy{
   afterNextRender(()=>{
    const w=this.doc.defaultView;
    if(!w)return;
-   try{const v=w.localStorage.getItem(STORAGE_KEY);if(v)this.progress.set(restoreProgress(JSON.parse(v)));}catch{/* unavailable storage */}
+   let raw:string|null=null;
+   try{raw=w.localStorage.getItem(STORAGE_KEY);}catch{this.storageAvailable.set(false);}
+   if(raw)try{this.progress.set(restoreProgress(JSON.parse(raw)));}catch{/* invalid saved progress: use defaults */}
    this.loaded=true;this.syncTool();
    const el=this.plot?.nativeElement;
    if(el&&typeof ResizeObserver!=='undefined'){
@@ -63,7 +66,11 @@ export class DealBuilderComponent implements OnDestroy{
  signed(v:number){return (v>0?'+':'')+this.format(v);}
  private save(){
   if(!this.loaded)return;
-  try{this.doc.defaultView?.localStorage.setItem(STORAGE_KEY,JSON.stringify(this.progress()));}catch{/* unavailable storage */}
+  try{
+   const storage=this.doc.defaultView?.localStorage;if(!storage){this.storageAvailable.set(false);return;}
+   const value=JSON.stringify(this.progress());storage.setItem(STORAGE_KEY,value);
+   this.storageAvailable.set(storage.getItem(STORAGE_KEY)===value);
+  }catch{this.storageAvailable.set(false);}
  }
  private update(p:Plan){
   this.progress.update(v=>({...v,plans:v.plans.map((x,i)=>i===v.index?p:x)}));this.save();
