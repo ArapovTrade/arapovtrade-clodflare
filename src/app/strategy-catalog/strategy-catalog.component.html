@@ -1,11 +1,18 @@
 <app-library-article [lang]="lang" published="2026-12-28">
- <article class="strategy-page" [class.dark]="dark()" (click)="rememberNavigation($event)">
+ <article class="strategy-page" [class.dark]="dark()" [class.course-theme-dark]="dark()" (click)="rememberNavigation($event)">
   <nav class="crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a> / <a [href]="categoryHref">{{t.category}}</a> / <span>{{t.title}}</span></nav>
   <p>{{t.intro}}</p><p>{{t.intro2}}</p>
-  <nav class="sections" [attr.aria-label]="t.title">
-    @for(name of tabNames;track $index){<button type="button" class="section-tab" [attr.aria-pressed]="section()===$index" [attr.aria-controls]="'strategy-section-'+$index" (click)="setSection($index)"><span class="section-icon">@if($index<3){<span [innerHTML]="icons[$index]"></span>}@else{<img [src]="methodIcons[$index-3]" width="48" height="45" alt="" decoding="async">}</span><strong>{{name}}</strong><small>{{tabSubtitles[$index]}}</small></button>}
-  </nav>
-  <section id="strategy-section-0" [hidden]="section()!==0">
+  <section class="course-dashboard catalog-dashboard" [class.course-theme-dark]="dark()" [attr.aria-label]="t.title">
+   <div class="course-module-grid">
+    @for(name of tabNames;track $index;let tileIndex=$index){<details class="course-module catalog-module" name="catalog-module" [id]="'catalog-module-'+tileIndex" [open]="section()===tileIndex">
+      <summary class="catalog-module-summary" (click)="toggleSection(tileIndex,$event)" [attr.aria-controls]="'strategy-section-'+tileIndex">
+       <span class="course-module-top"><span class="course-module-icon">@if(tileIndex<3){<span class="catalog-module-svg" [innerHTML]="icons[tileIndex]"></span>}@else{<img [src]="methodIcons[tileIndex-3]" width="100" height="100" alt="" decoding="async">}</span><span class="course-module-index">{{tileIndex+1<10?'0':''}}{{tileIndex+1}}</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+       <h3 class="course-module-title">{{name}}</h3><p class="course-module-description">{{tabSubtitles[tileIndex]}}</p>
+      </summary>
+      <div class="course-module-body">
+      @switch(tileIndex){
+      @case(0){
+  <section id="strategy-section-0">
     <h2>{{t.tabs[0]}}</h2><p class="muted">{{sampleNote}}</p>
     <div class="info-card exit-card"><strong>{{exit.title}}</strong><p>{{exit.body}}</p><p class="muted">{{exit.settings}}</p></div>
     <div class="rule-tools">
@@ -44,7 +51,9 @@
     </section>}
     @if(!visibleTotal()){<p class="muted" role="status">{{t.empty}}</p>}
   </section>
-  <section id="strategy-section-1" [hidden]="section()!==1">
+      }
+      @case(1){
+  <section id="strategy-section-1">
     <h2>{{t.tabs[1]}}</h2>
     <article class="info-card"><div class="info-row"><div class="chart-wrap" [innerHTML]="schemes['grid']"></div><div><h3>{{t.grid}}</h3><p>{{t.gridDesc}}</p></div></div>
       <div class="mode-grid"><a [href]="work('practice-averaging-backtest',{key:'view',value:'grid-limited'})">{{t.capped}}<strong>{{t.gridLabel}}</strong></a><a [href]="work('practice-averaging-backtest',{key:'view',value:'grid-unlimited'})">{{t.uncapped}}<strong>{{t.gridUnlimited}}</strong></a></div>
@@ -55,21 +64,25 @@
       <p class="muted">{{martinRisk}} {{t.funds}}</p><a class="result-link primary" [href]="work('practice-averaging-backtest',{key:'view',value:'martin-limited'})">{{martinExample}} →</a>
     </article>
   </section>
-  <section id="strategy-section-2" [hidden]="section()!==2">
+      }
+      @case(2){
+  <section id="strategy-section-2">
     <h2>{{t.tabs[2]}}</h2>
     <article class="info-card"><div class="info-row"><div class="chart-wrap" [innerHTML]="schemes['bot']"></div><div><h3>{{t.bot}}</h3><p>{{t.botDesc}}</p><strong>{{t.botstat}}</strong></div></div><div class="rule-links"><a class="result-link primary" [href]="work('practice-bot-backtest',{key:'view',value:'indicators'})">{{t.show}} →</a></div></article>
     <article class="info-card"><div class="info-row"><div class="chart-wrap" [innerHTML]="schemes['ai']"></div><div><h3>{{t.ai}}</h3><p>{{t.aiDesc}}</p><strong>{{t.aistat}}</strong></div></div><div class="rule-links"><a class="result-link primary" [href]="work('practice-bot-backtest',{key:'view',value:'ai'})">{{t.show}} →</a><a class="result-link" [href]="work('practice-ai-trading')">{{t.aiLink}} →</a></div></article>
   </section>
-  @for(example of theory;track example.id){
-   <section [id]="'strategy-section-'+($index+3)" [hidden]="section()!==$index+3">
+      }
+      @default {
+       @if(tileIndex>=3&&tileIndex<=5){@if(theory[tileIndex-3];as example){
+   <section [id]="'strategy-section-'+tileIndex">
     <h2>{{example.title[lang]}}: {{example.subtitle[lang]}}</h2>
     <p class="theory-label">{{theoryLabels.label}}</p><p>{{example.intro[lang]}}</p>
     <article class="info-card theory-card"><div class="signals">
      <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="example.entrySvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{theoryLabels.entry}}</strong><p>{{example.entry[lang]}}</p></div></div>
-     <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="example.exitSvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{example.id==='price'?theoryLabels.risk:theoryLabels.exit}}</strong><p>{{example.exit[lang]}}</p></div></div>
+     <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="example.exitSvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{theoryLabels.exit}}</strong><p>{{example.exit[lang]}}</p></div></div>
     </div><p><a [href]="theoryHref(example.slug,example.fragment)">{{theoryLabels.details}}: {{example.linkTitle[lang]}} →</a></p></article>
-    <article class="info-card method-quiz">
-      <h3>{{quizLabels.title}}</h3><p class="muted">{{quizLabels.note}} · {{quizLabels.step}} {{quiz(example.id).step+1}} / 2</p>
+    <details class="method-practice"><summary class="method-practice-heading"><img src="/assets/img/content/course-module-chart.svg" width="44" height="36" alt="" loading="lazy" decoding="async"><span>{{quizLabels.title}}</span><i aria-hidden="true"></i></summary><article class="info-card method-quiz">
+      <p class="muted">{{quizLabels.note}} · {{quizLabels.step}} {{quiz(example.id).step+1}} / 2</p>
       @if(question(example.id);as q){
       <div class="quiz-layout"><div class="chart-wrap" [innerHTML]="q.chart"></div><div class="quiz-controls"><p>{{q.prompt[lang]}}</p>
         <div class="quiz-choices" role="group" [attr.aria-label]="q.prompt[lang]">@for(choice of q.choices;track $index){<button type="button" [attr.aria-pressed]="quiz(example.id).choice===$index" [class.correct-choice]="quiz(example.id).choice===$index&&$index===q.correct" [class.wrong-choice]="quiz(example.id).choice===$index&&$index!==q.correct" (click)="choose(example.id,$index)">{{choice[lang]}}</button>}</div>
@@ -77,9 +90,26 @@
       @if(quiz(example.id).choice!==null){<div class="quiz-feedback" role="status" [class.good]="quiz(example.id).choice===q.correct"><strong>{{quiz(example.id).choice===q.correct?quizLabels.correct:quizLabels.wrong}}</strong><p>{{q.explanation[lang]}}</p></div>}
       <div class="quiz-actions"><button type="button" (click)="resetQuiz(example.id)">{{quizLabels.reset}}</button>@if(quiz(example.id).choice===q.correct){@if(quiz(example.id).step===0){<button type="button" class="primary" (click)="nextQuiz(example.id)">{{quizLabels.next}}</button>}@else{<strong class="quiz-done" role="status">{{quizLabels.done}}</strong>}}</div>
       }
-    </article>
+    </article></details>
    </section>
-  }
+       }}@else{@if(studySections[tileIndex-6];as study){
+<section [id]="'strategy-section-'+study.section">
+   <h2>{{study.labels.title}}</h2><p>{{study.labels.intro}}</p>
+   <div class="rules patterns-list">@for(pattern of study.cards;track pattern.id){<details class="rule pattern-card" [id]="study.prefix+'-'+pattern.id">
+    <summary><span class="badge">{{$index+1}}</span><span class="rule-title"><strong>{{pattern.title[lang]}}</strong><small>{{pattern.summary[lang]}}</small></span><span class="arrow" aria-hidden="true">⌄</span></summary>
+    <div class="rule-inner"><div class="pattern-layout"><div><div class="chart-wrap" [innerHTML]="pattern.svg"></div><p class="caption">{{study.labels.note}}</p></div><div class="pattern-text"><p><strong>{{study.labels.entry}}.</strong> {{pattern.entry[lang]}}</p><p><strong>{{study.labels.invalid}}.</strong> {{pattern.invalid[lang]}}</p><p><strong>{{study.labels.target}}.</strong> {{pattern.target[lang]}}</p></div></div>
+      <p><a [href]="theoryHref(study.slug,pattern.fragment)">{{study.labels.source}} →</a></p>
+      <details class="method-practice pattern-practice"><summary class="method-practice-heading"><img src="/assets/img/content/course-module-chart.svg" width="44" height="36" alt="" loading="lazy" decoding="async"><span>{{study.labels.practice}}</span><i aria-hidden="true"></i></summary><article class="info-card method-quiz"><p class="muted">{{study.labels.note}}</p><p>{{pattern.exercise.question[lang]}}</p><div class="quiz-choices" role="group" [attr.aria-label]="pattern.exercise.question[lang]">@for(choice of pattern.exercise.choices;track $index){<button type="button" [attr.aria-pressed]="patternAnswers()[study.prefix+':'+pattern.id]===$index" [class.correct-choice]="patternAnswers()[study.prefix+':'+pattern.id]===$index&&pattern.exercise.correct===$index" [class.wrong-choice]="patternAnswers()[study.prefix+':'+pattern.id]===$index&&pattern.exercise.correct!==$index" (click)="choosePattern(study.prefix+':'+pattern.id,$index)">{{choice[lang]}}</button>}</div>
+      @if(patternAnswers()[study.prefix+':'+pattern.id]!==undefined){<div class="quiz-feedback" role="status" [class.good]="patternAnswers()[study.prefix+':'+pattern.id]===pattern.exercise.correct"><strong>{{patternAnswers()[study.prefix+':'+pattern.id]===pattern.exercise.correct?quizLabels.correct:quizLabels.wrong}}</strong><p>{{pattern.exercise.why[lang]}}</p></div>}<div class="quiz-actions"><button type="button" (click)="resetPattern(study.prefix+':'+pattern.id)">{{quizLabels.reset}}</button></div></article></details>
+    </div></details>}</div><p><a [href]="theoryHref(study.slug,'')">{{study.labels.article}} →</a></p>
+  </section>
+       }}
+      }
+      }
+      </div>
+    </details>}
+   </div>
+  </section>
   <section class="other-theory"><h2>{{theoryLabels.other}}</h2><ul>@for(item of otherTheory;track item.slug+item.fragment){<li><a [href]="theoryHref(item.slug,item.fragment)">{{item.title[lang]}} →</a></li>}</ul></section>
   <p class="muted source-note" [hidden]="section()>2">{{t.source}} <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore ↗</a>.</p>
   <section class="faq"><h2>{{faqTitle}}</h2><div class="faq-box">@for(q of t.faq;track $index){<details><summary>{{q}}</summary><p>{{t.answers[$index]}}</p></details>}</div></section>

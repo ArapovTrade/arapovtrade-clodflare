@@ -1,3 +1,4 @@
+@use '../styles/course-chapters';
 :host{display:block}
 .strategy-page{--text:#122f42;--muted:#496b7e;--blue:#006e9d;--heading:#075276;--line:#b6d9ec;--panel:#f2f9fe;--card:white;--tile:#e4f2fb;--gain:#258367;--loss:#a84b3f;color:var(--text);font:400 16px/1.47 Lato,sans-serif;min-width:0}
 .strategy-page.dark{--text:#f4f8fa;--muted:#bbd0db;--blue:#ffcd29;--heading:#ffcd29;--line:#6b7890;--panel:#182f3e;--card:#102534;--tile:#203c4b;--gain:#71d3b0;--loss:#ff9a8a}
@@ -9,14 +10,6 @@
 .strategy-page h2{font-size:25px;line-height:1.2;margin:27px 0 12px;color:var(--heading)}
 .strategy-page h3{font-size:18px;line-height:1.25;margin:0;color:var(--text)}
 .muted{font-size:14px;color:var(--muted)}
-.sections{margin:23px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.section-tab{border:1px solid var(--line);background:linear-gradient(140deg,var(--card),var(--tile));box-shadow:0 4px 0 rgba(0,130,204,.15);color:var(--text);border-radius:13px;padding:13px;min-height:132px;text-align:left;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:0}
-.section-tab[aria-pressed=true]{border-color:#159acf;box-shadow:0 4px 0 rgba(0,130,204,.3)}
-.dark .section-tab[aria-pressed=true]{border-color:var(--blue)}
-.section-tab strong{font-size:17px;line-height:1.22}
-.section-tab small{font-size:13px;color:var(--muted)}
-.section-icon{width:48px;height:45px;display:block}
-.section-icon::ng-deep svg,.chart-wrap::ng-deep svg{display:block;width:100%;height:100%}
 .rule-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:16px 0}
 .filters{display:flex;gap:5px;flex-wrap:wrap}
 .filters button,.rule-tools input{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:7px;padding:8px 11px;min-height:44px;font:600 14px/1.25 Lato,sans-serif}
@@ -65,7 +58,7 @@
 .source-note{margin-top:22px!important}
 .faq{margin:26px 0 18px}.faq-box{border-radius:10px;overflow:hidden;border:1px solid var(--line)}.faq details{padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}.faq details:last-child{border-bottom:0}.faq summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:34px}.faq p{font-size:14px}
 @media(max-width:1150px) and (min-width:761px){.signal{grid-template-columns:1fr}.signal .chart-wrap{max-width:158px;margin:auto}}
-@media(max-width:760px){.sections{grid-template-columns:1fr;gap:10px}.section-tab{min-height:88px;display:grid;grid-template-columns:48px minmax(0,1fr);align-content:center;column-gap:11px}.section-icon{grid-row:span 2}.section-tab strong{font-size:16px}.rule-tools input{width:100%}.rule>summary{padding:12px 10px;gap:8px}.rule-inner{padding:9px}.signals{grid-template-columns:1fr;gap:7px}.signal{padding:9px;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:11px;align-items:center}.caption{font-size:11px!important}.results{gap:7px}.result{padding:8px;font-size:12px}.result b{font-size:17px}.strategy-page h2{font-size:23px}.info-card{padding:11px}.info-row{grid-template-columns:100px minmax(0,1fr);gap:9px}}
+@media(max-width:760px){.rule-tools input{width:100%}.rule>summary{padding:12px 10px;gap:8px}.rule-inner{padding:9px}.signals{grid-template-columns:1fr;gap:7px}.signal{padding:9px;grid-template-columns:minmax(0,168px) minmax(0,1fr);gap:11px;align-items:center}.caption{font-size:11px!important}.results{gap:7px}.result{padding:8px;font-size:12px}.result b{font-size:17px}.strategy-page h2{font-size:23px}.info-card{padding:11px}.info-row{grid-template-columns:100px minmax(0,1fr);gap:9px}}
 @media(max-width:340px){.signal{padding:7px;gap:8px;grid-template-columns:minmax(0,150px) minmax(0,1fr)}.signal-text p{font-size:13px}.rule-inner{padding:7px}.rule-title strong{font-size:15px}.badge{min-width:30px}.info-row{grid-template-columns:80px minmax(0,1fr)}.mode-grid a{padding:8px;font-size:12px}}
 /* Article prose makes strong text blue/italic globally. Keep the approved
    catalogue card typography and semantic Buy/Sell colors within this page. */
@@ -75,7 +68,7 @@
 .strategy-page .signal.sell .signal-text strong{color:var(--loss)}
 
 .theory-label{display:inline-block;background:var(--tile);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--muted);font:600 13px Lato,sans-serif}.theory-card .signal{align-items:center}.other-theory ul{padding-left:22px}.other-theory li{margin:6px 0}.other-theory a{display:inline-flex;align-items:center;min-height:36px}
-.section-icon>span,.section-icon>img{display:block;width:100%;height:100%;object-fit:contain}
+
 
 /* Scoped contrast over the site-wide important dark link rule. */
 .strategy-page a.result-link.primary,.strategy-page a.result-link.primary:hover,.strategy-page a.result-link.primary:focus-visible{color:#fff!important;background:#006e9d;border-color:#006e9d}
@@ -88,3 +81,16 @@
 /* Educator method explanations are longer than short indicator rules. On
    phones preserve the square and give the explanation the full card width. */
 @media(max-width:760px){.theory-card .signal{grid-template-columns:1fr;align-items:start}.theory-card .signal .chart-wrap{max-width:168px;margin:auto}.theory-card .signal-text p{overflow-wrap:normal}}
+
+/* Method practice uses the same compact disclosure pattern as article practice. */
+.method-practice{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 3px 0 rgba(0,130,204,.13);overflow:hidden;margin:18px 0 12px;min-width:0;scroll-margin-top:90px}
+.method-practice-heading{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 15px;align-items:center;gap:10px;min-height:56px;padding:11px 15px;background:linear-gradient(150deg,var(--card),var(--tile));color:var(--text);font:700 18px/1.3 Lato,sans-serif;touch-action:manipulation}
+.method-practice-heading::-webkit-details-marker{display:none}.method-practice-heading::marker{content:''}.method-practice-heading img{width:44px;height:36px;object-fit:contain;margin:0!important}.method-practice-heading i{width:10px;height:10px;justify-self:end;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin:0 2px 4px 0}.method-practice[open] .method-practice-heading{border-bottom:1px solid var(--line)}.method-practice[open] .method-practice-heading i{transform:rotate(225deg);margin-top:6px}.method-practice .method-quiz{margin:0;border:0;border-radius:0}.method-practice .method-quiz>.muted:first-child{margin-top:0}
+
+.pattern-layout{display:grid;grid-template-columns:158px minmax(0,1fr);gap:13px;align-items:start}.pattern-layout .chart-wrap{max-width:168px;margin:auto}.pattern-text p{font-size:14px;margin:0 0 7px;line-height:1.45}.pattern-text p:last-child{margin-bottom:0}.pattern-practice{margin:12px 0 0}.pattern-practice .method-quiz>p{margin:0 0 10px}.pattern-practice .method-quiz>.muted{margin-bottom:8px}@media(max-width:760px){.pattern-layout{grid-template-columns:1fr}.pattern-layout .chart-wrap{margin:auto}.pattern-text p{font-size:15px}}
+/* Real course/workshop module classes; all sections are native collapsed tiles. */
+.catalog-dashboard{margin:28px 0 26px}.catalog-dashboard .course-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:16px;align-items:stretch}.catalog-dashboard .course-module{margin:0 0 4px;padding:0;min-width:0}.catalog-dashboard .course-module h3.course-module-title{font:700 clamp(21px,2.1vw,25px)/1.24 Lato,Arial,sans-serif!important;letter-spacing:0;hyphens:none;overflow-wrap:normal}.catalog-dashboard .course-module p.course-module-description{hyphens:none;overflow-wrap:normal}.catalog-dashboard .course-module:not([open])>summary{padding:8px 20px 9px;gap:3px;min-height:205px;height:205px}.catalog-dashboard .course-module-body{overflow-anchor:none}.catalog-dashboard .catalog-module-svg,.catalog-dashboard .catalog-module-svg::ng-deep svg{display:block;width:100%;height:100%;max-width:none}.catalog-dashboard .course-module-body>section>h2{scroll-margin-top:90px;margin-top:8px}.catalog-dashboard .course-module-body .rule-inner{min-width:0}.catalog-dashboard .catalog-module[open]{grid-column:1/-1}.catalog-dashboard .catalog-module-summary{touch-action:manipulation}
+@media(max-width:760px){.catalog-dashboard .course-module-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.catalog-dashboard .course-module:not([open])>summary{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 12px;align-items:center;padding:13px;min-height:160px;height:160px}.catalog-dashboard .course-module:not([open]) .course-module-top{grid-column:1;grid-row:1/5;min-height:0;align-self:center}.catalog-dashboard .course-module:not([open]) .course-module-icon{width:56px;height:46px;flex-basis:56px}.catalog-dashboard .course-module:not([open]) .course-module-index{display:none}.catalog-dashboard .course-module:not([open]) .course-module-chevron{position:absolute;top:12px;right:12px}.catalog-dashboard .course-module:not([open]) .course-module-title,.catalog-dashboard .course-module:not([open]) .course-module-description{grid-column:2}.catalog-dashboard .course-module:not([open]) .course-module-title{padding-right:16px}.catalog-dashboard .course-module h3.course-module-title{font-size:clamp(20px,5.2vw,24px)!important}.catalog-dashboard .course-module-body{padding:9px}.catalog-dashboard .course-module[open]>summary{grid-template-columns:55px minmax(0,1fr);padding:12px;gap:5px 10px}}
+@media(max-width:355px){.catalog-dashboard .course-module:not([open])>summary{grid-template-columns:49px minmax(0,1fr);column-gap:9px;padding:12px}.catalog-dashboard .course-module:not([open]) .course-module-icon{width:46px;height:38px;flex-basis:46px}}
+/* Match native closed disclosure rendering even in Safari's nested details. */
+.catalog-module:not([open])>.course-module-body,.pattern-card:not([open])>.rule-inner,.method-practice:not([open])>.method-quiz{display:none!important}
