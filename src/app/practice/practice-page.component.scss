@@ -173,8 +173,18 @@
  .practice-module-dashboard .course-module:not([open]) .course-module-footer{padding-top:2px}
 }
 
-.practice-roadmap{list-style:none;padding:0;margin:20px 0}
-.practice-roadmap li{padding:0 0 13px;margin:0 0 15px;border-bottom:1px solid var(--pp-border)}
-.practice-roadmap li:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.practice-roadmap h3{margin:0 0 7px!important;font:700 clamp(18px,1.75vw,22px)/1.3 Lato,Arial,sans-serif!important}
-.practice-roadmap p{margin:0!important;font:400 1.05rem/1.55 Lato,Arial,sans-serif;color:var(--pp-text)}
+
+
+/* Quiet, neutral blocks preserve the visual stages without competing with the training tiles. */
+.practice-roadmap{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.practice-roadmap li{position:relative;min-width:0;margin:0;padding:13px 17px 15px;background:#f6f7f8;border:1px solid #e2e6e9;border-radius:10px}
+:host-context(.dark-theme-main-cont) .practice-roadmap li{background:#1c3445;border-color:#3e5262}
+.practice-roadmap h3{margin:0 0 5px!important;font:700 clamp(18px,1.75vw,22px)/1.3 Lato,Arial,sans-serif!important}
+.practice-roadmap .roadmap-link{display:grid!important;grid-template-columns:32px minmax(0,1fr) 20px;align-items:center;gap:10px;color:var(--pp-text)!important;text-decoration:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;border:0!important}
+.practice-roadmap .roadmap-number{color:#667782!important;-webkit-text-fill-color:currentColor!important;font:700 16px/1 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+:host-context(.dark-theme-main-cont) .practice-roadmap .roadmap-number{color:#b2c1cc!important}
+.practice-roadmap .roadmap-arrow{font-size:20px;font-weight:400;color:var(--pp-link)!important;justify-self:end}
+.practice-roadmap .roadmap-link:hover .roadmap-title,.practice-roadmap .roadmap-link:focus-visible .roadmap-title{color:var(--pp-link);text-decoration:underline}
+.practice-roadmap .roadmap-link:focus-visible{outline:2px solid var(--pp-link);outline-offset:4px;border-radius:8px}
+.practice-roadmap p{margin:0 0 0 42px!important;font:400 1.05rem/1.55 Lato,Arial,sans-serif;color:var(--pp-text)}
+@media(max-width:650px){.practice-roadmap{gap:10px;margin:16px 0}.practice-roadmap li{padding:11px 12px 12px;border-radius:9px}.practice-roadmap .roadmap-link{grid-template-columns:27px minmax(0,1fr) 18px;gap:8px}.practice-roadmap .roadmap-number{font-size:14px}.practice-roadmap .roadmap-arrow{font-size:18px}.practice-roadmap p{margin:6px 0 0!important;font-size:15px;line-height:1.5}}
