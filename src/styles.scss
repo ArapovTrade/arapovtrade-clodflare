@@ -4879,6 +4879,20 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   pointer-events: none !important;
 }
 
+// Keep every sidebar link reachable on ordinary-height desktop displays.
+// A shorter sidebar stays sticky without an inner scroll; tall content scrolls
+// inside the available viewport. The tablet/mobile layout remains unchanged.
+@media (min-width: 1201px) {
+  .main-container_side-bar_groups {
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scroll-padding-block: 8px;
+  }
+}
+
 // Sidebar artwork is decorative; preserve its intrinsic aspect ratio at every card size.
 .main-container_side-bar_groups .side-bar_groups-wrapper > .banner > img {
   object-fit: cover !important;

@@ -38,3 +38,15 @@ test('favicon uses square ICO variants and Apple touch icons are actual lightwei
   assert.ok(png.length<25000);
  }
 });
+
+// The desktop sticky panel must allow every link to be reached at laptop heights.
+test('desktop sidebar is viewport-bounded, independently scrollable and leaves mobile layouts alone',()=>{
+ const css=readFileSync(new URL('src/styles.scss',root),'utf8');
+ const block=css.match(/@media \(min-width: 1201px\)\s*\{\s*\.main-container_side-bar_groups\s*\{([^}]+)\}/);
+ assert.ok(block,'desktop sidebar rule');
+ assert.match(block[1],/max-height:\s*calc\(100vh - 40px\)/);
+ assert.match(block[1],/max-height:\s*calc\(100dvh - 40px\)/);
+ assert.match(block[1],/overflow-y:\s*auto/);
+ const directive=readFileSync(new URL('src/app/servises/library-sidebar.directive.ts',root),'utf8');
+ assert.match(directive,/panel\.scrollHeight > panel\.clientHeight \+ 1/);
+});

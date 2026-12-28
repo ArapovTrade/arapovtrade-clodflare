@@ -1,7 +1,7 @@
 import { Directive, ElementRef, HostListener, inject } from '@angular/core';
 
-/** A sticky sidebar can be taller than the viewport. Keep keyboard focus visible
- * without introducing a second scroll area or moving links under the pointer. */
+/** Keep keyboard focus visible. Tall desktop sidebars now have a bounded
+ * scroll area: native focus scrolling should not shift the sticky panel. */
 @Directive({ selector: '[appLibrarySidebar]', standalone: true })
 export class LibrarySidebarDirective {
   private readonly panel = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -16,6 +16,11 @@ export class LibrarySidebarDirective {
     }
     if (!target.matches('a:focus-visible, input:focus-visible') ||
         getComputedStyle(panel).position !== 'sticky') return;
+
+    if (panel.scrollHeight > panel.clientHeight + 1) {
+      panel.style.removeProperty('--sidebar-top');
+      return;
+    }
 
     const item = (target.closest('label') ?? target).getBoundingClientRect();
     if (item.top >= 4 && item.bottom <= window.innerHeight - 4) return;
