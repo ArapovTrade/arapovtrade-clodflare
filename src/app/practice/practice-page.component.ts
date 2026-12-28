@@ -185,7 +185,8 @@ export class PracticePageComponent implements OnDestroy {
      if(restoring||signal.aborted)return;
      const tile=PRACTICE_TILE_IDS.find(id=>(doc.getElementById(id) as HTMLDetailsElement|null)?.open)??null;
      const group=tile==='practice-material-catalog'?doc.querySelector<HTMLElement>('.practice-material-group[open]')?.dataset['catalogGroup']??null:null;
-     savePracticeView(doc,{hash:w.location.hash,y:practiceScrollY(doc),tile,group,route:this.selectedRoute(),mode:this.mode(),index:this.currentIndex()});
+     const selfOpen=tile==='practice-route-workshop'&&this.mode()==='self'&&!!doc.querySelector('.practice-current-exercise .practice-feedback[open]');
+     savePracticeView(doc,{hash:w.location.hash,y:practiceScrollY(doc),tile,group,route:this.selectedRoute(),mode:this.mode(),index:this.currentIndex(),selfOpen});
    };
    const scheduleSave=()=>{if(restoring||frame||signal.aborted)return;frame=w.requestAnimationFrame(()=>{frame=0;save();});};
    let resize:ResizeObserver|undefined;
@@ -212,6 +213,11 @@ export class PracticePageComponent implements OnDestroy {
      if(this.routes.some(r=>r.id===snapshot.route)){
        this.select(snapshot.route,false);this.mode.set(snapshot.mode);
        this.currentIndex.set(Math.min(snapshot.index,this.listLength(snapshot.route,snapshot.mode)-1));
+       if(snapshot.tile==='practice-route-workshop'&&snapshot.mode==='self'&&snapshot.selfOpen===true){
+         const q=this.questions[snapshot.route][snapshot.index];
+         const feedback=q&&doc.getElementById('question-'+snapshot.route+'-'+q.id)?.querySelector<HTMLDetailsElement>('.practice-feedback');
+         if(feedback)feedback.open=true;
+       }
      }
      for(const type of ['wheel','touchstart','pointerdown','keydown','hashchange'])w.addEventListener(type,finish,{passive:true,signal});
      // Native Safari anchor positioning, fonts and lazy historical charts can
@@ -254,9 +260,16 @@ export class PracticePageComponent implements OnDestroy {
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
  rememberMaterialGroup(group:MaterialPracticeGroup,event:MouseEvent){
+   this.rememberPracticeReturn(event,group.id);
+ }
+ rememberPracticeReturn(event:MouseEvent,group:string|null=null){
    if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
    const view=this.document.defaultView;
-   if(view)view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#'+this.materialGroupFragment(group.id));
+   if(!view)return;
+   const route=this.selectedRoute(),mode=this.mode();
+   const hash=group?'#'+this.materialGroupFragment(group):'#practice-topic-'+route;
+   const practiceReturn=JSON.stringify({hash,y:practiceScrollY(this.document),tile:group?'practice-material-catalog':'practice-route-workshop',group,route,mode,index:this.currentIndex(),selfOpen:!group&&mode==='self'});
+   view.history.replaceState({...view.history.state,practiceReturn},'',view.location.pathname+view.location.search+hash);
  }
  materialCount(group: MaterialPracticeGroup){
    const n=group.links.length, trainer=group.id==='trainers';

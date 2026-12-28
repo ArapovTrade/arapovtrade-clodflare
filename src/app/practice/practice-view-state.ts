@@ -1,11 +1,11 @@
-// View state is tab-local and is consulted only on an actual document reload.
-// Cold links and history traversal retain their normal fragment navigation.
+// A reload uses tab-local state. A return from a study link uses only its own history entry.
+// Direct links still open at the requested fragment.
 const WORKSHOP = /^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/;
 export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-trade-journal'] as const;
 export type PracticeTileId = typeof PRACTICE_TILE_IDS[number];
 export interface PracticeViewState {
   hash: string; y: number; tile: PracticeTileId|null; group: string|null;
-  route: string; mode: 'practice'|'self'; index: number;
+  route: string; mode: 'practice'|'self'; index: number; selfOpen?: boolean;
 }
 const RELOAD_KEY = 'arapov-practice-view-v1:';
 interface ReloadView { hash: string; path: string; state: PracticeViewState|null; active: boolean }
@@ -35,8 +35,15 @@ function reloadView(doc: Document): ReloadView|null {
   if(reloads.has(doc))return reloads.get(doc)??null;
   const w=doc.defaultView;
   let result:ReloadView|null=null;
-  if(w&&WORKSHOP.test(w.location.pathname)&&
-     (w.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type==='reload'){
+  const type=(w?.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type;
+  if(w&&WORKSHOP.test(w.location.pathname)&&type==='back_forward'){
+    const hash=w.location.hash;
+    const state=parsePracticeView(w.history.state?.practiceReturn,hash);
+    if((state?.tile==='practice-material-catalog'&&state.group&&hash==='#practice-catalog-group-'+state.group)||
+       (state?.tile==='practice-route-workshop'&&state.group===null&&hash==='#practice-topic-'+state.route)){
+      result={hash,path:w.location.pathname,state,active:true};
+    }
+  }else if(w&&WORKSHOP.test(w.location.pathname)&&type==='reload'){
     const held=heldReload(w);
     if(held?.cancelled){reloads.set(doc,null);return null;}
     const hash=held?.hash??w.location.hash;
