@@ -64,8 +64,8 @@ export function theoryDiagram(id:LearningExample['id'],side:'entry'|'exit'):stri
   candles=[[103,105,100,104],[104,110,103,108],[108,108,100,101],[101,102,98,100.8],[100.8,104,100,103],[103,103.5,100.5,101.5],[101.5,106,101,105],...(entry?[[105,108,104,107] as Candle]:[[105,106,99,100] as Candle,[100,101,97,97.8] as Candle])];
   art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(100.5,'100.50',line,true,-1);
  }else if(price){
-  const structure:readonly Candle[]=[[101,103,100,102],[102,106,101.5,105],[105,110,104,109],[109,109.5,106,106.5],[106.5,107.5,105,106],[106,107.5,105.5,107]];
-  candles=entry?[...structure,[107,109,106.8,108.8],[108.8,110,108,109.5]]:[...structure,[107,107.3,102,102.5],[102.5,103,98.6,99]];
+  const structure:readonly Candle[]=[[101,103,100,102],[102,106,101.5,105],[105,110,104,109],[109,109.5,106,106.5],[106.5,107,105,106],[106,107.5,105.5,107],[107,107.2,105.8,106.8]];
+  candles=entry?[...structure,[106.8,109,106.5,108.8],[108.8,110,108,109.5]]:[...structure,[106.8,107.3,102,102.5],[102.5,103,98.6,99]];
   art=level(110,'110')+level(105,'105',line,true)+level(100,'100',red)+draw(candles);
   art+='<path d="M69 '+y(107.5)+'H150" stroke="'+green+'" stroke-width="1.6" stroke-dasharray="3 3"/>';
 
@@ -89,7 +89,7 @@ export const QUIZ_LABELS={
  en:{title:'Practice: make a decision',note:'New illustrative scenario · not market prices',step:'Step',correct:'Correct',wrong:'Think again',next:'Next step →',reset:'Start again',done:'Exercise complete'}
 } as const;
 const smart:readonly Candle[]=[[204,208,201,206],[206,207,200,201],[201,202,196,202],[202,205,201,204],[204,204.5,201,202],[202,207,201.5,206]];
-const trend:readonly Candle[]=[[61,65,60,64],[64,69,63,68],[68,72,67,71],[71,71.5,68,69],[69,70,66,67],[67,68,66.5,67.4]];
+const trend:readonly Candle[]=[[61,65,60,64],[64,69,63,68],[68,72,67,71],[71,71.5,68,69],[69,70,66,67],[67,67.4,66.5,67.1],[67.1,68,66.8,67.2],[67.2,67.45,66.7,67.4]];
 const wy:readonly Candle[]=[[304,318,300,315],[315,330,311,327],[327,329,300,301],[301,302,294,302],[302,312,301,309],[309,310,303,305]];
 export const PRACTICE:Record<LearningExample['id'],readonly [PracticeQuestion,PracticeQuestion]>={
  smc:[

@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, afterNextRender } from '@angular/core';
+import { Component, inject, signal, computed, afterNextRender, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -17,21 +17,56 @@ type Lang='ru'|'uk'|'en';
  selector:'app-strategy-catalog',standalone:true,imports:[LibraryArticleComponent,RouterLink],
  templateUrl:'./strategy-catalog.component.html',styleUrl:'./strategy-catalog.component.scss'
 })
-export class StrategyCatalogComponent {
+export class StrategyCatalogComponent implements OnDestroy {
  readonly lang=inject(ActivatedRoute).snapshot.data['strategyLang'] as Lang;
  readonly dark=toSignal(inject(ThemeservService).getTheme(),{initialValue:false});
  private readonly sanitizer=inject(DomSanitizer);
  private readonly doc=inject(DOCUMENT);
+ private cleanupNavigation?:()=>void;
+ private handledHash='';
+ readonly openDetails=signal<ReadonlySet<string>>(new Set(['strategy-sma']));
+ detailOpened(id:string){return this.openDetails().has(id);}
  constructor(){afterNextRender(()=>{
-  const win=this.doc.defaultView;if(!win)return;const old=win.history.state?.strategyCatalog;
-  if(old?.path===win.location.pathname&&Number.isInteger(old.section)&&old.section>=-1&&old.section<this.tabNames.length){this.section.set(old.section);if(Number.isFinite(old.scrollY)&&old.scrollY>=0)win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>win.scrollTo(0,old.scrollY)));return;}
-  // An explicit direct anchor selects the containing module. A plain entry
-  // stays closed, just like the course and workshop dashboards.
-  const anchor=win.location.hash.slice(1);if(!anchor)return;const target=this.doc.getElementById(anchor);const panel=target?.closest<HTMLElement>('.catalog-module');const index=panel?Number(panel.id.slice('catalog-module-'.length)):-1;
-  if(Number.isInteger(index)&&index>=0&&index<this.tabNames.length){this.section.set(index);if(target&&target!==panel&&target.tagName==='DETAILS')(target as HTMLDetailsElement).open=true;win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>target?.scrollIntoView({block:'start',behavior:'instant'})));}
+  const win=this.doc.defaultView;if(!win)return;
+  const restore=()=>{this.handledHash=win.location.hash;if(!this.restoreNavigation())this.openAnchor();};restore();
+  const hashChanged=()=>restore();
+  const save=()=>this.saveSection(win.scrollY);
+  // Native disclosure toggles (mouse, touch and keyboard) and page reloads
+  // save only this catalog's history entry, never shared learning storage.
+  const toggled=(event:Event)=>{const node=event.target as HTMLDetailsElement|null;if(!node?.matches?.('.strategy-page details'))return;if(node.matches('.rule[id],.method-practice[id]')&&node.open!==this.detailOpened(node.id)){this.openDetails.update(ids=>{const next=new Set(ids);if(node.open)next.add(node.id);else next.delete(node.id);return next;});}this.saveSection(win.scrollY);};
+  win.addEventListener('hashchange',hashChanged);win.addEventListener('pagehide',save);
+  this.doc.addEventListener('toggle',toggled,true);
+  this.cleanupNavigation=()=>{win.removeEventListener('hashchange',hashChanged);win.removeEventListener('pagehide',save);this.doc.removeEventListener('toggle',toggled,true);};
  });}
-
- private saveSection(scrollY?:number){const win=this.doc.defaultView;if(!win)return;try{win.history.replaceState({...win.history.state,strategyCatalog:{path:win.location.pathname,section:this.section(),scrollY}},'');}catch{/* navigation remains available if history is restricted */}}
+ ngOnDestroy(){this.cleanupNavigation?.();}
+ private detailNodes():HTMLDetailsElement[]{return Array.from(this.doc.querySelectorAll<HTMLDetailsElement>('.strategy-page details.rule[id],.strategy-page details.method-practice[id]'));}
+ private restoreNavigation():boolean{
+  const win=this.doc.defaultView;if(!win)return false;const old=win.history.state?.strategyCatalog;
+  if(old?.path!==win.location.pathname||(old.hash??'')!==win.location.hash||!Number.isInteger(old.section)||old.section< -1||old.section>=this.tabNames.length)return false;
+  this.section.set(old.section);
+  if(['all','single','combo'].includes(old.filter))this.filter.set(old.filter);
+  if(typeof old.query==='string')this.query.set(old.query);
+  if(old.quiz&&typeof old.quiz==='object'){const values:Record<string,{step:number;choice:number|null}>={};for(const id of Object.keys(this.quizzes)){const q=old.quiz[id];if(q&&(q.step===0||q.step===1)&&(q.choice===null||q.choice===0||q.choice===1))values[id]={step:q.step,choice:q.choice};}this.quizState.set(values);}
+  if(old.answers&&typeof old.answers==='object'){const values:Record<string,number>={};for(const study of this.studySections)for(const card of study.cards){const key=study.prefix+':'+card.id,v=old.answers[key];if(v===0||v===1)values[key]=v;}this.patternAnswers.set(values);}
+  if(Array.isArray(old.openDetails)){const valid=new Set(this.detailNodes().map(e=>e.id));this.openDetails.set(new Set<string>(old.openDetails.filter((id:unknown):id is string=>typeof id==='string'&&valid.has(id))));}
+  if(Number.isFinite(old.scrollY)&&old.scrollY>=0)win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>win.scrollTo(0,old.scrollY)));
+  return true;
+ }
+ private openAnchor(){
+  const win=this.doc.defaultView;if(!win)return;const anchor=win.location.hash.slice(1);if(!anchor)return;
+  const target=this.doc.getElementById(anchor);const panel=target?.closest<HTMLElement>('.catalog-module');const index=panel?Number(panel.id.slice('catalog-module-'.length)):-1;
+  if(!Number.isInteger(index)||index<0||index>=this.tabNames.length||!target)return;
+  this.section.set(index);if(index===0&&target.closest('.rule[id]')){this.filter.set('all');this.query.set('');}
+  const open=new Set(this.openDetails());for(let node:HTMLElement|null=target;node&&node!==panel;node=node.parentElement){if(node.tagName==='DETAILS'&&node.id)open.add(node.id);}this.openDetails.set(open);
+  win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});this.saveSection(win.scrollY);}));
+ }
+ private saveSection(scrollY?:number){
+  const win=this.doc.defaultView;if(!win)return;
+  // A route change can briefly leave the old component alive; never write
+  // its state to another article, or to an invalid/mismatched hash entry.
+  if(!win.location.pathname.endsWith('/freestudying/trading-strategies')||win.location.hash!==this.handledHash)return;
+  try{win.history.replaceState({...win.history.state,strategyCatalog:{path:win.location.pathname,hash:win.location.hash,section:this.section(),scrollY,openDetails:[...this.openDetails()],filter:this.filter(),query:this.query(),quiz:this.quizState(),answers:this.patternAnswers()}},'');}catch{/* navigation remains available if history is restricted */}
+ }
  toggleSection(index:number,event:MouseEvent){event.preventDefault();if(this.section()===index){this.section.set(-1);this.saveSection();return;}this.setSection(index);}
  setSection(index:number){
   if(!Number.isInteger(index)||index<0||index>=this.tabNames.length)return;
@@ -48,7 +83,11 @@ export class StrategyCatalogComponent {
    view.scrollTo({top:Math.max(0,view.scrollY+heading.getBoundingClientRect().top-margin),behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }));
  }
- rememberNavigation(event:MouseEvent){const target=event.target as Element|null;const anchor=target?.closest?.('a[href]') as HTMLAnchorElement|null;if(!anchor||anchor.target==='_blank'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const win=this.doc.defaultView;if(win&&anchor.href&&new URL(anchor.href).origin===win.location.origin)this.saveSection(win.scrollY);}
+ rememberNavigation(event:MouseEvent){const target=event.target as Element|null;const anchor=target?.closest?.('a[href]') as HTMLAnchorElement|null;const win=this.doc.defaultView;if(!win||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(anchor){if(anchor.target!=='_blank'&&anchor.href&&new URL(anchor.href).origin===win.location.origin)this.saveSection(win.scrollY);return;}
+  if(target?.closest?.('button,summary,input'))win.requestAnimationFrame(()=>this.saveSection(win.scrollY));
+ }
+
  readonly t=COPY[this.lang]; readonly exit=EXIT_COPY[this.lang];
  readonly categoryHref='/'+this.lang+'/freestudying#group-trade-examples';
  readonly section=signal(-1);readonly filter=signal<'all'|'single'|'combo'>('all');readonly query=signal('');
