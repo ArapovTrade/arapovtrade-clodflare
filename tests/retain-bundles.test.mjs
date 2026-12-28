@@ -146,12 +146,12 @@ test('large release bursts fit the approved bounded Workers Paid budget', () => 
   assert.doesNotThrow(() => validateRetentionCapacity(393, 9155, 694538184, 9569));
   // The approved seven-card release, with global sidebar links, remains below both limits.
   assert.doesNotThrow(() => validateRetentionCapacity(393, 9650, 730995807, 9656));
-  assert.doesNotThrow(() => validateRetentionCapacity(500, 11500, 100, 13499));
-  assert.throws(() => validateRetentionCapacity(501, 11500, 100, 10499), /Retention file limit/);
-  assert.throws(() => validateRetentionCapacity(500, 11500, 100, 13500), /safe Cloudflare limit/);
-  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 850 * 1024 * 1024, 9397));
-  assert.throws(() => validateRetentionCapacity(374, 2904, 850 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
-  assert.throws(() => validateRetentionCapacity(374, 2904, 100, 22096), /safe Cloudflare limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(500, 12500, 100, 14499));
+  assert.throws(() => validateRetentionCapacity(501, 12500, 100, 10499), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(500, 12500, 100, 14500), /safe Cloudflare limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 900 * 1024 * 1024, 9397));
+  assert.throws(() => validateRetentionCapacity(374, 2904, 900 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
+  assert.throws(() => validateRetentionCapacity(374, 2904, 100, 24096), /safe Cloudflare limit/);
 });
 
 

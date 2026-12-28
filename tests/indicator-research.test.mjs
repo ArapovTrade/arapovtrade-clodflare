@@ -56,3 +56,26 @@ test('all 45 prerendered pages have canonical, language alternatives, unique H1 
     }
   }
 });
+
+test('distinct decorative covers in all locales have optimized desktop and mobile variants',()=>{
+  const registry=readFileSync('src/app/servises/articles.service.ts','utf8');
+  for(const id of Object.keys(inv)){
+    const asset='research-'+id+'-cover.webp';
+    assert.equal((registry.match(new RegExp('/assets/img/content/'+asset,'g'))||[]).length,3,id);
+    for(const path of ['content/'+asset,'covers/544/'+asset+'.webp','covers/896/'+asset+'.webp'])
+      assert.ok(existsSync('public/assets/img/'+path),path);
+    for(const lang of locales){
+      const html=readFileSync(join(source,id+'.'+lang+'.html'),'utf8');
+      assert.ok(html.includes('/assets/img/indicator-research/'),id+lang);
+      assert.ok(!html.includes('/assets/img/content/'+asset),id+lang);
+      const rendered=join(build,lang,'freestudying',inv[id].slug,'index.html');
+      if(existsSync(rendered)){
+        const doc=readFileSync(rendered,'utf8');
+        const h1=doc.indexOf('<h1'), hero=doc.indexOf('research-cover');
+        assert.ok(hero>=0&&hero<h1,id+lang);
+        assert.ok(doc.slice(hero,h1).includes(asset),id+lang);
+        assert.ok(doc.indexOf('data-article-intro-image',h1)>h1,id+lang);
+      }
+    }
+  }
+});

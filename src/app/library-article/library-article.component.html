@@ -2,13 +2,13 @@
   <div class="container">
     <div class="section-i">
       <div class="section-content">
-        <div class="hero-content" [class.research-hero]="research">
-          @if (!research) { <picture class="m-right hero-section" [class.workshop-cover]="workshop">
-            <source media="(max-width: 766px)" [srcset]="mobileSrcset" [attr.sizes]="(compactCover || workshop) ? '100vw' : null">
-            <img [attr.srcset]="desktopSrcset" [attr.sizes]="(compactCover || workshop) ? '100vw' : null"
+        <div class="hero-content">
+          <picture class="m-right hero-section" [class.workshop-cover]="workshop" [class.research-cover]="research">
+            <source media="(max-width: 766px)" [srcset]="mobileSrcset" [attr.sizes]="(compactCover || workshop || research) ? '100vw' : null">
+            <img [attr.srcset]="desktopSrcset" [attr.sizes]="(compactCover || workshop || research) ? '100vw' : null"
                  [src]="cover" alt="" [attr.width]="workshop ? 1600 : 1672" [attr.height]="workshop ? 600 : 941" fetchpriority="high">
-          </picture> }
-          <div class="free-courses_main-container" [class.research-container]="research">
+          </picture>
+          <div class="free-courses_main-container">
             <main [attr.lang]="lang" [class.workshop-main]="workshop">
               <header><h1>{{ article[text.title] }}</h1></header>
               <ng-content />

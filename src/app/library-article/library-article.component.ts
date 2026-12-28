@@ -55,7 +55,7 @@ export class LibraryArticleComponent implements OnInit {
   readonly mobileCover = this.workshop ? this.cover : this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
   // Reuse the card sizes on narrow screens. Above the mobile breakpoint
   // the full-size image remains available to high-density screens.
-  readonly compactCover = this.article.imgUkr.endsWith('/crypto-pair-guide.webp');
+  readonly compactCover = this.article.imgUkr.endsWith('/crypto-pair-guide.webp') || /\/research-[a-z]+-cover\.webp$/.test(this.article.imgUkr);
   readonly mobileSrcset = this.workshop
     ? this.cover
     : this.compactCover

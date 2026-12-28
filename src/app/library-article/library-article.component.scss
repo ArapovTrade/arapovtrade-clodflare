@@ -74,6 +74,11 @@
   }
 }
 
-/* Indicator studies use a single native introductory chart after H1. */
-.hero-content.research-hero { padding-top: 12px !important; }
-.free-courses_main-container.research-container { margin-top: 22px !important; }
+/* Decorative research covers are shared across locales; data-driven charts remain in the article. */
+.hero-content > picture.hero-section.research-cover {
+  img { object-position: center; }
+  @media (max-width: 766px) {
+    height: auto;
+    aspect-ratio: 1672 / 941;
+  }
+}
