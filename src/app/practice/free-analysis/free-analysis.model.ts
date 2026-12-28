@@ -476,6 +476,12 @@ export function switchDemoCase(state:FreeState,cases:readonly ReplayCase[],caseI
  if(!epoch||epoch.length>120||demoBarrier(state)!==barrier||!cases.some(c=>c.id===caseId)||sourceId===caseId&&state.id===caseId)return state;
  return {...clearAccountTrades(state,cases,true),id:caseId,tradeBarrier:epoch};
 }
+// Starting a fresh journal series does not reset the account or its open positions.
+export function resetJournalSeries(state:FreeState,epoch:string,expectedSeries:string):FreeState{
+ const current=state.journalSeries??'initial';
+ if(!epoch||epoch.length>120||current!==expectedSeries||epoch===current)return state;
+ return {...state,journalSeries:epoch};
+}
 export function resetDemoAccount(state:FreeState,cases:readonly ReplayCase[],epoch:string,barrier:string):FreeState{
  if(!epoch||epoch.length>120||demoBarrier(state)!==barrier)return state;
  return {...clearAccountTrades(state,cases,false),tradeBarrier:epoch,journalSeries:epoch};

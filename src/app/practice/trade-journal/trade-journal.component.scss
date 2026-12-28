@@ -11,3 +11,7 @@ button,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--bord
 .journal .panel strong,.journal .panel b{font-style:normal!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important;font-variant-numeric:tabular-nums}
 .journal .panel strong.gain{color:var(--gain)!important}
 .journal .panel strong.loss{color:var(--loss)!important}
+
+.journal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.journal-reset-confirm{margin:0 0 12px}
+.journal-reset-confirm p{margin:0 0 9px!important}

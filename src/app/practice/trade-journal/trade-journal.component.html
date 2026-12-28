@@ -1,7 +1,8 @@
 <section class="journal" aria-labelledby="journal-title">
  <h2 id="journal-title">{{t.title}}</h2><p>{{t.intro}}</p>
  @if(initialized()){
- <div class="toolbar"><label>{{t.series}} <select [value]="activeSeries()" (change)="selectSeries($event)">@for(id of series();track id;let i=$index){<option [value]="id">{{i===0?t.current:t.archive+' '+i}}</option>}</select></label><button type="button" [disabled]="!rows().length" (click)="exportCsv()">{{t.export}}</button></div>
+ <div class="toolbar"><label>{{t.series}} <select [value]="activeSeries()" (change)="selectSeries($event)">@for(id of series();track id;let i=$index){<option [value]="id">{{i===0?t.current:t.archive+' '+i}}</option>}</select></label><div class="journal-actions"><button type="button" [disabled]="!rows().length" (click)="exportCsv()">{{t.export}}</button><button type="button" data-journal-reset [disabled]="!canReset() || resetting()" (click)="confirmReset.set(true);resetFailed.set(false)">{{t.newSeries}}</button></div></div>
+ @if(confirmReset()){<div class="panel journal-reset-confirm" role="group" [attr.aria-label]="t.newSeries"><p>{{t.confirmSeries}}</p><div class="journal-actions"><button type="button" data-journal-reset-confirm [disabled]="resetting()" (click)="newSeries()">{{t.confirm}}</button><button type="button" data-journal-reset-cancel [disabled]="resetting()" (click)="confirmReset.set(false)">{{t.cancel}}</button></div>@if(resetFailed()){<p role="alert">{{t.seriesFailed}}</p>}</div>}
  <div class="panel progress"><div><strong>{{t.progress}}</strong><b>{{rows().length}} / 40</b></div><div class="track" role="progressbar" [attr.aria-label]="t.progress" aria-valuemin="0" aria-valuemax="40" [attr.aria-valuenow]="rows().length<40?rows().length:40"><span [style.width.%]="rows().length<40?rows().length*2.5:100"></span></div></div>
  <div class="metrics">
   <div class="panel"><small>{{t.balance}}</small><strong>{{money(balance())}}</strong></div>

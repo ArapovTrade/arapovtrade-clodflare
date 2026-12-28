@@ -6,12 +6,12 @@ import type {TradeSide} from '../replay/replay-position';
 import {freeLabels} from './free-analysis.labels';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
-type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
+type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'journal-reset';series:string}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
 @Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
  @Input() lang:ReplayLanguage='ru';
@@ -156,6 +156,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const c=this.cases().find(c=>c.id===op.caseId);if(!c)return state;
   if(op.kind==='navigation')return switchDemoCase(state,this.cases(),op.caseId,op.id,op.barrier,op.sourceId);
   if(op.kind==='account-reset')return resetDemoAccount(state,this.cases(),op.id,op.barrier);
+  if(op.kind==='journal-reset')return resetJournalSeries(state,op.id,op.series);
   if(demoBarrier(state)!==op.barrier)return mergeObsoleteChartEdit(state,this.cases(),op.caseId,op.base,op.next,op.reset);
   // A tab must never open a position on a graph different from the canonical
   // account context. Chart-only edits can still be merged independently.
@@ -188,6 +189,7 @@ export class FreeAnalysisComponent implements OnDestroy {
      const barrier=typeof raw.barrier==='string'&&raw.barrier.length<=120?raw.barrier:'initial';
      if(raw.kind==='navigation'){ops.push({...raw,barrier,sourceId:typeof raw.sourceId==='string'?raw.sourceId:''});continue;}
      if(raw.kind==='account-reset'){ops.push({...raw,barrier});continue;}
+     if(raw.kind==='journal-reset'){if(typeof raw.series==='string'&&raw.series.length<=120)ops.push({...raw,barrier});continue;}
      if(raw.kind!=='attempt')continue;
      const decode=(a:unknown)=>restoreFreeState(JSON.stringify({id:raw.caseId,attempts:{[raw.caseId]:a}}),this.cases()).attempts[raw.caseId];
      const base=decode(raw.base),next=decode(raw.next);if(base&&next)ops.push({...raw,barrier,base,next,reset:raw.reset===true});
@@ -276,6 +278,14 @@ export class FreeAnalysisComponent implements OnDestroy {
   this.state.set(this.applyOperation(local,op));this.enqueueOperation(op);
  }
  selectCase(id:string){const local=this.state();if(local.id===id||!this.cases().some(c=>c.id===id))return;const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:id,sourceId:local.id,barrier:demoBarrier(local),kind:'navigation'};this.state.set(this.applyOperation(local,op));this.mode.set('analysis');this.tool.set('crosshair');this.first.set(null);this.cursor.set(null);this.error.set(null);this.resetAsk.set(false);this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.enqueueOperation(op);}
+ readonly startJournalSeries=async():Promise<boolean>=>{
+  await this.open();
+  if(!this.ready()||this.disposed)return false;
+  const local=this.state(),series=local.journalSeries??'initial';
+  if(!local.journal?.some(row=>row.series===series))return false;
+  const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'journal-reset',series};
+  this.state.set(this.applyOperation(local,op));this.enqueueOperation(op);return true;
+ };
  resetAccount(){const local=this.state();const op:StorageOperation={id:this.opId(),created:Date.now(),caseId:local.id,barrier:demoBarrier(local),kind:'account-reset'};this.state.set(this.applyOperation(local,op));this.accountResetAsk.set(false);this.sltpOpen.set(null);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.enqueueOperation(op);}
  randomSituation(){const id=randomCaseId(this.state(),this.cases());if(id)this.selectCase(id);}
  toggleFullscreen(){this.navigationAlignment?.abort();if(this.fullscreen()){this.exitFullscreen();return;}const w=this.doc.defaultView,body=this.doc.body,html=this.doc.documentElement;if(!w||!body||!html)return;

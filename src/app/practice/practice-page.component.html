@@ -101,7 +101,7 @@
       <p class="course-module-description">{{journalCopy.description}}</p>
       <span class="course-module-footer"><span>{{journalCopy.count}}</span></span>
     </summary>
-    <div class="course-module-body"><app-trade-journal [lang]="lang" [state]="freeAnalysis.state()" [ready]="freeAnalysis.ready()" (openTrainer)="goToPractice('practice-free-analysis',$event)"></app-trade-journal></div>
+    <div class="course-module-body"><app-trade-journal [lang]="lang" [state]="freeAnalysis.state()" [ready]="freeAnalysis.ready()" [startSeries]="freeAnalysis.startJournalSeries" (openTrainer)="goToPractice('practice-free-analysis',$event)"></app-trade-journal></div>
   </details>
   </div>
   </section>

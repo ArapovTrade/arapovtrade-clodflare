@@ -604,3 +604,17 @@ test('40 actual historical trades reconcile journal entries, account balance and
  assert.ok(Math.abs(m.journalStats(s.journal).end-m.demoAccount(s,cs).balance)<1e-8);
  assert.deepEqual(m.restoreFreeState(JSON.stringify(s),cs).journal,s.journal);
 });
+test('independent journal reset archives previous trades without touching balance, positions, drawings or trade barrier',()=>{
+ const c=cases[0],cs=cases;let s={id:c.id,attempts:{},tradeBarrier:'initial'};
+ const update=n=>{s=m.applyDemoAttempt(s,cs,c.id,s.attempts[c.id]??m.emptyAttempt(),n);};
+ update(m.openDemoTrade(m.emptyAttempt(),c,'long','old-series'));
+ let a=s.attempts[c.id];update(m.advanceAttempt(a,c,1));a=s.attempts[c.id];update({...a,closedAtDay:a.days});
+ update(m.openDemoTrade(s.attempts[c.id],c,'short','open-position'));const prior=s,account=m.demoAccount(s,cs);
+ const reset=m.resetJournalSeries(s,'series-2','initial');
+ assert.equal(reset.journalSeries,'series-2');assert.deepEqual(reset.journal,prior.journal);assert.deepEqual(reset.attempts,prior.attempts);assert.deepEqual(m.demoAccount(reset,cs),account);assert.equal(m.demoBarrier(reset),m.demoBarrier(prior));
+ assert.deepEqual(m.resetJournalSeries(reset,'stale','initial'),reset);
+ s=reset;a=s.attempts[c.id];update({...a,closedAtDay:a.days});
+ assert.equal(s.journal.length,2);assert.equal(s.journal[0].series,'initial');assert.equal(s.journal[1].series,'series-2');
+ assert.ok(Math.abs(s.journal[1].balanceAfter-m.demoAccount(s,cs).balance)<1e-8);
+ assert.deepEqual(m.restoreFreeState(JSON.stringify(s),cs).journal,s.journal);
+});
