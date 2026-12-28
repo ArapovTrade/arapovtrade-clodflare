@@ -25,6 +25,16 @@ describe('Library category URLs', () => {
     expect(findLibraryGroup('Trader`s Dictionary')?.slug).toBe('traders-dictionary');
     expect(findLibraryGroup('Об`ємний аналіз ринку')?.slug).toBe('market-volume-analysis');
     expect(findLibraryGroup("Trader's Dictionary")?.slug).toBe('traders-dictionary');
+    const renamed = findLibraryGroup('practice-and-strategies');
+    expect(renamed?.ru).toBe('Практика и стратегии');
+    expect(renamed?.uk).toBe('Практика та стратегії');
+    expect(renamed?.en).toBe('Practice and Strategies');
+    for (const old of ['trade-examples', 'Примеры сделок', 'Приклади угод', 'Trade Examples']) {
+      expect(findLibraryGroup(old)).toBe(renamed);
+      expect(libraryGroupFragment(old)).toBe('group-practice-and-strategies');
+    }
+    expect(libraryGroupFromFragment('group-trade-examples')).toBe(renamed);
+    expect(libraryGroupFromFragment('group-practice-and-strategies')).toBe(renamed);
     expect(findLibraryGroup('unknown')).toBeUndefined();
     expect(findLibraryGroup(null)).toBeUndefined();
   });

@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+const source='src/app/indicator-studies', inv=JSON.parse(readFileSync('tests/indicator-research-inventory.json','utf8'));
+const locales=['ru','uk','en'], slugs=Object.values(inv).map(v=>v.slug);
+const build='dist/project-arapov/browser';
+test('45 native articles contain complete, collapsed, historical research and valid chart assets',()=>{
+  for(const [id,m] of Object.entries(inv))for(const lang of locales){
+    const html=readFileSync(join(source,id+'.'+lang+'.html'),'utf8');
+    assert.equal((html.match(/class="article-fold-section"/g)||[]).length,6,id+lang);
+    assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
+    assert.equal((html.match(/data-trade-example="/g)||[]).length,4);
+    assert.equal((html.match(/data-signal="/g)||[]).length,2);
+    assert.equal((html.match(/data-practice-case="/g)||[]).length,3);
+    assert.equal((html.match(/data-reading-illustration="/g)||[]).length,1);
+    assert.equal((html.match(/data-backtest-limitation="/g)||[]).length,1);
+    assert.deepEqual([...html.matchAll(/data-answer-key="([^"]+)"/g)].map(m=>m[1]).sort(),['buy','none','sell']);
+    const divergence=['rsi','macd','stoch','cci','stochrsi','williams','ao'].includes(id);
+    assert.equal((html.match(/data-divergence-side="/g)||[]).length,divergence?2:0);
+    assert.equal(html.includes('id="divergence-backtest"'),divergence);
+    assert.ok(html.indexOf('data-signal="BUY"')<html.indexOf('class="rules"'),id+lang);
+
+    assert.equal((html.match(/data-panel="/g)||[]).length,6);
+    assert.equal((html.match(/data-window="/g)||[]).length,18);
+    assert.equal((html.match(/data-article-intro-image=""/g)||[]).length,1);
+    for(const [asset] of html.matchAll(/\/assets\/img\/indicator-research\/[\w.-]+\.(?:svg|webp)/g))
+      assert.ok(existsSync('public'+asset),asset);
+    assert.ok(html.includes('/'+lang+'/freestudying/'+m.theory));
+    const sitemap=readFileSync('public/sitemap.xml','utf8');
+    assert.ok(sitemap.includes('<loc>https://arapovtrade.com/'+lang+'/freestudying/'+m.slug+'</loc>'));
+    for(const other of locales)assert.ok(sitemap.includes('hreflang="'+other+'" href="https://arapovtrade.com/'+other+'/freestudying/'+m.slug+'"'));
+  }
+});
+test('all 45 prerendered pages have canonical, language alternatives, unique H1 and Article, plus three distinct contextual incoming pages',()=>{
+  if(!existsSync(join(build,'ru/freestudying',slugs[0],'index.html')))return;
+  for(const lang of locales){
+    const base=join(build,lang,'freestudying'),pages=readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory()&&existsSync(join(base,e.name,'index.html')));
+    const documents=Object.fromEntries(pages.map(p=>[p.name,readFileSync(join(base,p.name,'index.html'),'utf8')]));
+    for(const {slug,theory} of Object.values(inv)){
+      const doc=documents[slug],url='https://arapovtrade.com/'+lang+'/freestudying/'+slug;
+      assert.ok(doc,slug);assert.equal((doc.match(/<h1(?:\s|>)/g)||[]).length,1,slug);
+      assert.ok(doc.includes('rel="canonical" href="'+url+'"')||doc.includes('href="'+url+'" rel="canonical"'),url);
+      for(const other of [...locales,'x-default']){
+        const alt='https://arapovtrade.com/'+(other==='x-default'?'uk':other)+'/freestudying/'+slug;
+        assert.ok(doc.includes('hreflang="'+other+'" href="'+alt+'"'),alt);
+      }
+      assert.ok(doc.includes('"@type":"Article"')&&doc.includes('"@id":"'+url+'#article"'),url);
+      const href='/'+lang+'/freestudying/'+slug;
+      // Only contextual anchors, exclude generic previous/next or language navigation.
+      const inbound=Object.keys(documents).filter(k=>k!==slug&&[...documents[k].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)].some(m=>
+        (m[1]===href||m[1]===url)&&!m[0].includes('previous_page')&&!m[0].includes('next_page')&&!m[0].includes('rel="alternate"')));
+      assert.ok(inbound.length>=3,lang+'/'+slug+': '+inbound.join(', '));
+      assert.ok(inbound.includes(theory)&&inbound.includes('trading-strategies'),lang+'/'+slug+': '+inbound.join(', '));
+      console.log(lang+'/'+slug, inbound.length, inbound.join(', '));
+    }
+  }
+});

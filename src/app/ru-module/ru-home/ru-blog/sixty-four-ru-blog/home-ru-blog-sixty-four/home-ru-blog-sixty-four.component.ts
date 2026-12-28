@@ -275,7 +275,7 @@ export class HomeRuBlogSixtyFourComponent {
             width: 1600,
             height: 600,
           },
-          articleSection: 'Примеры сделок',
+          articleSection: 'Практика и стратегии',
           keywords: 'торговая стратегия',
           inLanguage: 'ru',
         },

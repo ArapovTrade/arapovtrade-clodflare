@@ -273,7 +273,7 @@ export class HomeUkBlogSixtyFourComponent {
             width: 1600,
             height: 600,
           },
-          articleSection: 'Приклади угод',
+          articleSection: 'Практика та стратегії',
           keywords: 'торгова стратегія',
           inLanguage: 'uk',
         },

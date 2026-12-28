@@ -7,6 +7,7 @@ import { HtmlParser } from '@angular/compiler';
 
 const app = fileURLToPath(new URL('../src/app/', import.meta.url));
 const navigation = new Set(['nav', 'aside', 'header', 'footer']);
+const researchSlugs = new Set(Object.values(JSON.parse(readFileSync(new URL('./indicator-research-inventory.json', import.meta.url), 'utf8'))).map(item=>item.slug));
 
 function* anchors(nodes, inArticle = false, inNavigation = false) {
   for (const node of nodes) {
@@ -58,7 +59,11 @@ test('only library and external links in article text open a new tab', () => {
       // a specific accordion section; ordinary reading/external links retain
       // their existing new-tab policy.
       const strategyEntry = attrs.class === 'linkrefinto' && /^\/(ru|uk|en)\/freestudying\/trading-strategies#strategy-section-[3-8]$/.test(attrs.href ?? '') && /(?:fifty-four|fifty-five|fourty-nine|seventy-two|two|twenty-four)-(?:ru|uk|en|eu)-blog\//.test(file);
-      if (!inText || coursePractice || strategyEntry || !isReadingLink(attrs.href)) {
+      // New research articles and their contextual links use the current
+      // site-wide linkDestination contract: same-tab internal links at source.
+      const internal = /^\/(ru|uk|en)\/freestudying(?:\/|#|$)/.test(attrs.href ?? '');
+      const researchLink = internal && (file.startsWith('indicator-studies/') || researchSlugs.has((attrs.href ?? '').split('/').at(-1)));
+      if (!inText || coursePractice || strategyEntry || researchLink || !isReadingLink(attrs.href)) {
         if (attrs.target && attrs.target !== '_self') issues.push(location);
         continue;
       }

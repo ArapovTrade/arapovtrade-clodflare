@@ -17,6 +17,8 @@ const pages = [...sitemap.matchAll(/<loc>https:\/\/arapovtrade\.com\/(ru|uk|en)\
 test('all ten guides cover every existing learning article and all 32 chapters', () => {
   assert.equal(routes.length,10);
   const excluded = new Set(['about','arapov-tradingview-ideas-6-years','freeeducation','library-knowledge-map','trading-practice','trading-strategies']);
+  // Applied indicator research supplements rather than replaces the 86 theory units.
+  for (const slug of ["sma-trading-strategy", "rsi-trading-strategy", "macd-trading-strategy", "bollinger-bands-trading-strategy", "donchian-channel-trading-strategy", "ema-trading-strategy", "stochastic-trading-strategy", "cci-trading-strategy", "dmi-adx-trading-strategy", "supertrend-trading-strategy", "parabolic-sar-trading-strategy", "ichimoku-trading-strategy", "stochastic-rsi-trading-strategy", "williams-r-trading-strategy", "awesome-oscillator-trading-strategy"]) excluded.add(slug);
   const unique = new Set(tokens.map(key));
   assert.equal(unique.size,118);
   assert.equal(slugs.size,86);

@@ -1,0 +1,62 @@
+{
+  "sma": {
+    "slug": "sma-trading-strategy",
+    "theory": "moving-averages"
+  },
+  "rsi": {
+    "slug": "rsi-trading-strategy",
+    "theory": "rsi-indicator"
+  },
+  "macd": {
+    "slug": "macd-trading-strategy",
+    "theory": "macd-indicator"
+  },
+  "bb": {
+    "slug": "bollinger-bands-trading-strategy",
+    "theory": "bollinger-bands"
+  },
+  "range": {
+    "slug": "donchian-channel-trading-strategy",
+    "theory": "breakout-strategy"
+  },
+  "ema": {
+    "slug": "ema-trading-strategy",
+    "theory": "moving-averages"
+  },
+  "stoch": {
+    "slug": "stochastic-trading-strategy",
+    "theory": "stochastic-oscillator"
+  },
+  "cci": {
+    "slug": "cci-trading-strategy",
+    "theory": "trading-indicators"
+  },
+  "dmi": {
+    "slug": "dmi-adx-trading-strategy",
+    "theory": "adx-indicator"
+  },
+  "supertrend": {
+    "slug": "supertrend-trading-strategy",
+    "theory": "atr-indicator"
+  },
+  "sar": {
+    "slug": "parabolic-sar-trading-strategy",
+    "theory": "trading-indicators"
+  },
+  "ichimoku": {
+    "slug": "ichimoku-trading-strategy",
+    "theory": "ichimoku-cloud"
+  },
+  "stochrsi": {
+    "slug": "stochastic-rsi-trading-strategy",
+    "theory": "stochastic-oscillator"
+  },
+  "williams": {
+    "slug": "williams-r-trading-strategy",
+    "theory": "trading-indicators"
+  },
+  "ao": {
+    "slug": "awesome-oscillator-trading-strategy",
+    "theory": "trading-indicators"
+  }
+}

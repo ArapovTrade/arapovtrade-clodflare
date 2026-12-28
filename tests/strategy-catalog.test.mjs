@@ -34,7 +34,7 @@ test('catalog metadata, sitemap, sidebar and precise links exist in all local SS
   for(const r of records){assert.ok(html.includes('id="strategy-'+r.id+'"'));assert.ok(html.includes('/'+lang+'/freestudying/trading-strategies?rule='+r.id+'#practice-signal-lab'));assert.ok(html.includes('/'+lang+'/freestudying/trading-strategies?rule='+r.id+'#practice-bot-backtest'));}
   for(const id of ['practice-signal-lab','practice-ai-trading','practice-bot-backtest','practice-averaging-backtest','research-study-heading'])assert.ok(html.includes('id="'+id+'"'),id);
   assert.ok(html.includes('13,97%')||html.includes('13.97%'));
-  assert.ok(html.includes('trading-strategies.webp'));assert.ok(html.includes('trade-examples'));
+  assert.ok(html.includes('trading-strategies.webp'));assert.ok(html.includes('practice-and-strategies'));
  }
 });
 test('three untested theory sections cite exact existing examples and use separate new practice scenarios',()=>{

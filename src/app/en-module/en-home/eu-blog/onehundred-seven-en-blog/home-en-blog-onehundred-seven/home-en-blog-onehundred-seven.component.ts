@@ -229,7 +229,7 @@ export class HomeEnBlogOnehundredSevenComponent implements OnInit {
           inLanguage: 'en',
           datePublished: '2026-02-21T00:00:00Z',
           dateModified: '2026-12-24T00:00:00Z',
-          articleSection: 'Trade Examples',
+          articleSection: 'Practice and Strategies',
           image: [`https://arapovtrade.com${tradingViewRecordImage}`],
           mainEntityOfPage: {
             '@type': 'WebPage',

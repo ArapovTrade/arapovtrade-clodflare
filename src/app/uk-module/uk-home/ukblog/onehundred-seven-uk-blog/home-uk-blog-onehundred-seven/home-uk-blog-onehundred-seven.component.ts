@@ -296,7 +296,7 @@ export class HomeUkBlogOnehundredSevenComponent implements OnInit {
         inLanguage: 'uk',
         datePublished: '2026-02-21T00:00:00Z',
         dateModified: '2026-12-20T00:00:00Z',
-          articleSection: 'Приклади угод',
+          articleSection: 'Практика та стратегії',
         image: [`https://arapovtrade.com${tradingViewRecordImage}`],
         mainEntityOfPage: {
           '@type': 'WebPage',

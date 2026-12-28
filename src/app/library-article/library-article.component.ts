@@ -45,6 +45,7 @@ export class LibraryArticleComponent implements OnInit {
   @Input({ required: true }) lang!: keyof typeof labels;
   @Input({ required: true }) published!: string;
   @Input() modified?: string;
+  @Input() research = false;
   private readonly document = inject(DOCUMENT);
   private readonly articles = inject(ArticlesService);
   private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
@@ -98,7 +99,7 @@ export class LibraryArticleComponent implements OnInit {
       dateModified: this.modified ?? this.published,
       articleSection: this.article[this.text.categories][0],
       inLanguage: this.lang,
-      image: site + this.article.imgUkr,
+      image: site + (this.research ? (this.lang === 'uk' ? this.article.imgUk ?? this.article.imgUkr : this.lang === 'en' ? this.article.imgEn ?? this.article.imgUkr : this.article.imgUkr) : this.article.imgUkr),
       author: { '@type': 'Person', '@id': site + '/#person', name: 'Igor Arapov', url: site + '/' + this.lang },
       publisher: { '@id': site + '/#organization' },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url, breadcrumb: { '@id': url + '#breadcrumb' } },

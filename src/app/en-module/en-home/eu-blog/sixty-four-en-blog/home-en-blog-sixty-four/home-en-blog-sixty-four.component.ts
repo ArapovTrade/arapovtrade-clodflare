@@ -236,7 +236,7 @@ export class HomeEnBlogSixtyFourComponent {
             width: 1600,
             height: 600,
           },
-          articleSection: 'Trade Examples',
+          articleSection: 'Practice and Strategies',
           keywords: 'trading strategy',
           inLanguage: 'en',
         },

@@ -399,7 +399,7 @@ export class AppComponent implements OnInit, OnDestroy {
         }
 
         const image =
-          book?.cover || article?.imgUkr ||
+          book?.cover || (article?.imgUkr?.startsWith('/assets/img/content/research-') ? (langCode === 'uk' ? article.imgUk ?? article.imgUkr : langCode === 'en' ? article.imgEn ?? article.imgUkr : article.imgUkr) : article?.imgUkr) ||
           (isTradingViewRecord ? tradingViewRecordImage : '/assets/redesignArapovTrade/img/author-page_main-block_img-light.png');
         const url = `https://arapovtrade.com/${urlPath}`;
 

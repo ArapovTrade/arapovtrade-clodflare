@@ -16,6 +16,8 @@ import {researchAi,researchBacktests,researchLab} from './research-tiles.data';
 import {STUDY} from '../practice/bot-backtest/bot-backtest.study';
 import {practiceToolIntent} from '../practice/practice-deep-link';
 type Lang='ru'|'uk'|'en';
+const INDICATOR_RESEARCH: Readonly<Record<string,Readonly<Record<Lang,string>>>> = {"sma": {"ru": "/ru/freestudying/sma-trading-strategy", "uk": "/uk/freestudying/sma-trading-strategy", "en": "/en/freestudying/sma-trading-strategy"}, "rsi": {"ru": "/ru/freestudying/rsi-trading-strategy", "uk": "/uk/freestudying/rsi-trading-strategy", "en": "/en/freestudying/rsi-trading-strategy"}, "macd": {"ru": "/ru/freestudying/macd-trading-strategy", "uk": "/uk/freestudying/macd-trading-strategy", "en": "/en/freestudying/macd-trading-strategy"}, "bb": {"ru": "/ru/freestudying/bollinger-bands-trading-strategy", "uk": "/uk/freestudying/bollinger-bands-trading-strategy", "en": "/en/freestudying/bollinger-bands-trading-strategy"}, "range": {"ru": "/ru/freestudying/donchian-channel-trading-strategy", "uk": "/uk/freestudying/donchian-channel-trading-strategy", "en": "/en/freestudying/donchian-channel-trading-strategy"}, "ema": {"ru": "/ru/freestudying/ema-trading-strategy", "uk": "/uk/freestudying/ema-trading-strategy", "en": "/en/freestudying/ema-trading-strategy"}, "stoch": {"ru": "/ru/freestudying/stochastic-trading-strategy", "uk": "/uk/freestudying/stochastic-trading-strategy", "en": "/en/freestudying/stochastic-trading-strategy"}, "cci": {"ru": "/ru/freestudying/cci-trading-strategy", "uk": "/uk/freestudying/cci-trading-strategy", "en": "/en/freestudying/cci-trading-strategy"}, "dmi": {"ru": "/ru/freestudying/dmi-adx-trading-strategy", "uk": "/uk/freestudying/dmi-adx-trading-strategy", "en": "/en/freestudying/dmi-adx-trading-strategy"}, "supertrend": {"ru": "/ru/freestudying/supertrend-trading-strategy", "uk": "/uk/freestudying/supertrend-trading-strategy", "en": "/en/freestudying/supertrend-trading-strategy"}, "sar": {"ru": "/ru/freestudying/parabolic-sar-trading-strategy", "uk": "/uk/freestudying/parabolic-sar-trading-strategy", "en": "/en/freestudying/parabolic-sar-trading-strategy"}, "ichimoku": {"ru": "/ru/freestudying/ichimoku-trading-strategy", "uk": "/uk/freestudying/ichimoku-trading-strategy", "en": "/en/freestudying/ichimoku-trading-strategy"}, "stochrsi": {"ru": "/ru/freestudying/stochastic-rsi-trading-strategy", "uk": "/uk/freestudying/stochastic-rsi-trading-strategy", "en": "/en/freestudying/stochastic-rsi-trading-strategy"}, "williams": {"ru": "/ru/freestudying/williams-r-trading-strategy", "uk": "/uk/freestudying/williams-r-trading-strategy", "en": "/en/freestudying/williams-r-trading-strategy"}, "ao": {"ru": "/ru/freestudying/awesome-oscillator-trading-strategy", "uk": "/uk/freestudying/awesome-oscillator-trading-strategy", "en": "/en/freestudying/awesome-oscillator-trading-strategy"}};
+
 const BACKTEST_IDS=['practice-bot-backtest','practice-averaging-backtest'] as const;
 @Component({
  selector:'app-strategy-catalog',standalone:true,imports:[LibraryArticleComponent,RouterLink],
@@ -107,6 +109,8 @@ export class StrategyCatalogComponent implements OnDestroy {
   if(target?.closest?.('button,summary,input'))win.requestAnimationFrame(()=>this.saveSection(win.scrollY));
  }
 
+ indicatorResearch(id:string){ return INDICATOR_RESEARCH[id]?.[this.lang]; }
+ get indicatorResearchLabel(){return {ru:"Практическая статья: три настройки и бэктест",uk:"Практична стаття: три налаштування та бектест",en:"Practical article: three settings and backtests"}[this.lang];}
  get researchLab(){return researchLab[this.lang];}
  get researchAi(){return researchAi[this.lang];}
  get researchBacktests(){return researchBacktests[this.lang];}
@@ -149,7 +153,7 @@ export class StrategyCatalogComponent implements OnDestroy {
  }
 
  readonly t=COPY[this.lang]; readonly exit=EXIT_COPY[this.lang];
- readonly categoryHref='/'+this.lang+'/freestudying#group-trade-examples';
+ readonly categoryHref='/'+this.lang+'/freestudying#group-practice-and-strategies';
  readonly section=signal(-1);readonly filter=signal<'all'|'single'|'combo'>('all');readonly query=signal('');
  // Only trusted, generated SVG from the checked-in artifact; never user text or URL input.
  readonly theoryLabels=THEORY_LABELS[this.lang];readonly otherTheory=OTHER_THEORY;

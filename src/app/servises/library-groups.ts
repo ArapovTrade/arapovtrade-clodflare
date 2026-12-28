@@ -8,11 +8,15 @@ export const libraryGroups = [
   { slug: 'technical-analysis', uk: 'Технічний аналіз', ru: 'Технический анализ', en: 'Technical Analysis' },
   { slug: 'fundamental-analysis', uk: 'Фундаментальний аналіз', ru: 'Фундаментальный анализ', en: 'Fundamental Analysis' },
   { slug: 'cryptocurrency', uk: 'Криптовалюта', ru: 'Криптовалюта', en: 'Cryptocurrency' },
-  { slug: 'trade-examples', uk: 'Приклади угод', ru: 'Примеры сделок', en: 'Trade Examples' },
+  { slug: 'practice-and-strategies', uk: 'Практика та стратегії', ru: 'Практика и стратегии', en: 'Practice and Strategies' },
 ];
 
 export function findLibraryGroup(value: string | null) {
   const label = value?.replace(/['`ʼ]/g, '’');
+  // The previous category name and key remain valid for existing bookmarks.
+  if (label && ['trade-examples', 'Примеры сделок', 'Приклади угод', 'Trade Examples', 'Trade examples'].includes(label)) {
+    return libraryGroups.find(group => group.slug === 'practice-and-strategies');
+  }
   return libraryGroups.find(group =>
     label === group.slug || label === group.uk || label === group.ru || label === group.en
   );
@@ -25,5 +29,6 @@ export function libraryGroupFragment(value: string | null): string | undefined {
 }
 
 export function libraryGroupFromFragment(fragment: string | null) {
+  if (fragment === 'group-trade-examples') return findLibraryGroup('trade-examples');
   return libraryGroups.find(group => fragment === `group-${group.slug}`);
 }
