@@ -440,11 +440,18 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
   const existing=map.get(baseTrade.tradeEpoch);
   if(existing&&sameValue(existing,baseTrade)&&latest.days===base.days&&isActiveOutcome(outcomeFor(positionAttempt(latest,existing),c),latest,c))map.set(newTrade.tradeEpoch,newTrade);
  }
+ const closed:{position:FreeTrade;outcome:Extract<FreeOutcome,{status:'filled'}>}[]=[];
  for(const [id,p] of before){const updated=map.get(id);if(!updated)continue;
   const old=outcomeFor(positionAttempt(latest,p),c),now=outcomeFor(positionAttempt(chart,updated),c);
-  if(isActiveOutcome(old,latest,c)&&now?.status==='filled'&&now.closed&&!now.entryBarUncertain&&!retired.has(id)){addJournal(state,journal,caseId,updated,now,realizedNet);realizedNet+=now.result.net;}
+  if(isActiveOutcome(old,latest,c)&&now?.status==='filled'&&now.closed&&!now.entryBarUncertain&&!retired.has(id))closed.push({position:updated,outcome:now});
   if(!isActiveOutcome(now,chart,c))retired.add(id);
  }
+ // One reveal may close several positions on different days. Settle only
+ // this batch in date order; never re-sort the existing learner's history.
+ // OHLC data does not establish same-day execution order; use a stable tie.
+ closed.sort((a,b)=>a.outcome.result.date.localeCompare(b.outcome.result.date)||
+  (a.position.tradeStartDay??0)-(b.position.tradeStartDay??0)||a.position.tradeEpoch.localeCompare(b.position.tradeEpoch));
+ for(const {position,outcome} of closed){addJournal(state,journal,caseId,position,outcome,realizedNet);realizedNet+=outcome.result.net;}
  const attempt=packPositions(chart,c,map,selected);
  return {...state,realizedNet,...(journal.length?{journal}:{}),retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
 }

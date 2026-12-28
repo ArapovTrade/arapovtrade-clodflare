@@ -618,3 +618,32 @@ test('independent journal reset archives previous trades without touching balanc
  assert.ok(Math.abs(s.journal[1].balanceAfter-m.demoAccount(s,cs).balance)<1e-8);
  assert.deepEqual(m.restoreFreeState(JSON.stringify(s),cs).journal,s.journal);
 });
+
+
+test('multi-day closes settle chronologically regardless of reveal size or selected position',()=>{
+ const c={id:'journal-chronology',cutoffIndex:0,revealIndex:2,candles:[row('2026-01-01',100,100,100,100),row('2026-01-02',100,126,99,120),row('2026-01-03',120,121,49,60)]},cs=[c];
+ const at=s=>s.attempts[c.id],apply=(s,n)=>m.applyDemoAttempt(s,cs,c.id,at(s),n),advance=(s,n)=>apply(s,m.advanceAttempt(at(s),c,n));
+ let s={id:c.id,attempts:{[c.id]:m.emptyAttempt()}};
+ s=apply(s,m.openDemoTrade(at(s),c,'long','A'));s=apply(s,m.withPrice(at(s),50,'stop',100));
+ s=apply(s,m.openDemoTrade(at(s),c,'long','B'));s=apply(s,m.withPrice(at(s),125,'target',100));
+ const daily=advance(advance(s,1),1),batch=advance(s,7),other=advance(apply(s,m.selectDemoPosition(at(s),c,'A')),7);
+ assert.deepEqual(daily.journal.map(r=>[r.id,r.exitDate,r.balanceBefore,r.balanceAfter]),[['B','2026-01-02',10000,10247.75],['A','2026-01-03',10247.75,9746.25]]);
+ assert.deepEqual(batch.journal,daily.journal);assert.deepEqual(other.journal,daily.journal);
+ assert.equal(m.demoAccount(batch,cs).balance,9746.25);
+ assert.ok(Math.abs(m.journalStats(batch.journal).drawdown-501.5/10247.75*100)<1e-10);
+ assert.deepEqual(m.restoreFreeState(JSON.stringify(batch),cs).journal,daily.journal);
+ assert.deepEqual(advance(batch,7).journal,batch.journal);
+});
+
+test('same-day closures use a stable tie and earlier learner history is never reordered',()=>{
+ const c={id:'journal-same-day',cutoffIndex:0,revealIndex:1,candles:[row('2026-01-01',100,100,100,100),row('2026-01-02',100,126,49,110)]},cs=[c];
+ const at=s=>s.attempts[c.id],apply=(s,n)=>m.applyDemoAttempt(s,cs,c.id,at(s),n);
+ const previous={id:'previous',series:'initial',caseId:'another-case',side:'long',entryDate:'2026-12-01',exitDate:'2026-12-02',entry:100,exit:110,net:100,fees:2,balanceBefore:10000,balanceAfter:10100,reason:'manual'};
+ let s={id:c.id,attempts:{[c.id]:m.emptyAttempt()},journal:[previous],realizedNet:100};
+ s=apply(s,m.openDemoTrade(at(s),c,'long','A'));s=apply(s,m.withPrice(at(s),50,'stop',100));
+ s=apply(s,m.openDemoTrade(at(s),c,'long','B'));s=apply(s,m.withPrice(at(s),125,'target',100));
+ const close=s=>apply(s,m.advanceAttempt(at(s),c,1));const one=close(s),two=close(apply(s,m.selectDemoPosition(at(s),c,'A')));
+ assert.deepEqual(one.journal,two.journal);assert.deepEqual(one.journal[0],previous);
+ assert.deepEqual(one.journal.slice(1).map(r=>r.id),['A','B']);
+ assert.equal(one.journal[1].balanceBefore,10100);assert.equal(one.journal[2].balanceBefore,one.journal[1].balanceAfter);
+});

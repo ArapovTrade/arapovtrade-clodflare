@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, Input, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ElementRef, Input, afterNextRender, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Area, ChartPoint, ExerciseId, ExerciseLang, chartExercises, matchedPointFlags, scorePoints, pointMatches } from './chart-exercise.data';
 
@@ -29,6 +29,13 @@ export class ChartExerciseComponent {
  @Input() dark=false;
 
  readonly opened=signal(false);
+ constructor(){
+  const host=inject<ElementRef<HTMLElement>>(ElementRef);
+  // A native summary click can precede hydration. Its toggle event has already fired.
+  afterNextRender(()=>{
+   if(host.nativeElement.querySelector('details.chart-exercise[open]'))this.opened.set(true);
+  });
+ }
  readonly selected=signal<ChartPoint[]>([]);
  readonly option=signal<number|null>(null);
  readonly checked=signal(false);
