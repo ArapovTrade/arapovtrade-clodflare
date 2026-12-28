@@ -172,3 +172,9 @@
  .practice-module-dashboard .course-module:not([open])>summary{padding:8px 20px 9px;gap:3px;min-height:205px}
  .practice-module-dashboard .course-module:not([open]) .course-module-footer{padding-top:2px}
 }
+
+.practice-roadmap{list-style:none;padding:0;margin:20px 0}
+.practice-roadmap li{padding:0 0 13px;margin:0 0 15px;border-bottom:1px solid var(--pp-border)}
+.practice-roadmap li:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.practice-roadmap h3{margin:0 0 7px!important;font:700 clamp(18px,1.75vw,22px)/1.3 Lato,Arial,sans-serif!important}
+.practice-roadmap p{margin:0!important;font:400 1.05rem/1.55 Lato,Arial,sans-serif;color:var(--pp-text)}

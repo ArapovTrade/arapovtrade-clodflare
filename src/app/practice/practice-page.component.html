@@ -107,7 +107,8 @@
   </section>
   <section class="practice-manual" aria-labelledby="practice-manual-heading">
     <h2 id="practice-manual-heading">{{manual.title}}</h2>
-    <ol>@for(step of manual.steps;track step.title){<li><a [href]="'/'+lang+'/freestudying/trading-practice#'+step.id" (click)="goToPractice(step.id,$event)">{{step.title}}</a> — {{step.text}}</li>}</ol>
+    <p>{{manual.intro}}</p>
+    <ol class="practice-roadmap">@for(step of manual.steps;track step.id;let i=$index){<li><h3><a [href]="'/'+lang+'/freestudying/trading-practice#'+step.id" (click)="goToPractice(step.id,$event)">{{i+1}}. {{step.title}}</a></h3><p>{{step.text}}</p></li>}</ol>
     <p>{{manual.note}}</p>
   </section>
   @for(card of researchLinks;track card.id){<p class="practice-legacy-research" [id]="card.id"><a [href]="'/'+lang+'/freestudying/trading-strategies'+researchQuery()+'#'+card.id">{{card.title}} →</a></p>}

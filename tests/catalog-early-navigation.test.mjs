@@ -15,21 +15,23 @@ test('the catalogue queues early pagination and releases it once on startup', ()
   }();
   runInNewContext(script, { document });
   let clicks = 0;
-  function press(isConnected) {
+  function press(isConnected, selector = '.custom-paginator button') {
     const button = { isConnected, closest: () => null, click: () => clicks++ };
     const click = new Event('click', { cancelable: true });
     Object.defineProperty(click, 'target', {
-      value: { closest: (selectors) => selectors.split(',').includes('.custom-paginator button') ? button : null },
+      value: { closest: (selectors) => selectors.split(',').includes(selector) ? button : null },
     });
     document.dispatchEvent(click);
     return click.defaultPrevented;
   }
   assert.ok(press(true));
   assert.ok(press(false));
+  assert.ok(press(true, '.catalog-module-summary'));
   assert.equal(clicks, 0);
   document.dispatchEvent(new Event('arapov:ready'));
-  assert.equal(clicks, 1);
+  assert.equal(clicks, 2);
   assert.equal(press(true), false);
+  assert.equal(press(true, '.catalog-module-summary'), false);
 });
 
 test('early workshop reload preserves old trainer bookmarks and does not reserve phantom replay space',()=>{
