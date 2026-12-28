@@ -35,12 +35,12 @@ test('catalog metadata, sitemap, sidebar and precise links exist in all local SS
   assert.ok(html.includes('trading-strategies.webp'));assert.ok(html.includes('trade-examples'));
  }
 });
-test('three untested theory sections cite exact existing examples and reuse original article practices',()=>{
+test('three untested theory sections cite exact existing examples and use separate new practice scenarios',()=>{
  const src=readFileSync(join(root,'src/app/strategy-catalog/strategy-theory.data.ts'),'utf8'),tpl=readFileSync(join(root,'src/app/strategy-catalog/strategy-catalog.component.html'),'utf8');
  assert.match(src,/slug:'liquidity-pools',fragment:'topic-06'/);
  assert.match(src,/slug:'price-action',fragment:'confirmation-and-failure'/);
  assert.match(src,/slug:'wyckoff-method',fragment:'topic-06'/);
- assert.match(tpl,/app-course-entry-practice/);assert.match(tpl,/app-article-visual-practice/);
+ assert.match(tpl,/class="info-card method-quiz"/);assert.doesNotMatch(tpl,/app-course-entry-practice|app-article-visual-practice|theoryLabels\.openPractice/);
  for(const lang of ['ru','uk','en'])for(const [slug,fragment] of [['liquidity-pools','topic-06'],['price-action','confirmation-and-failure'],['wyckoff-method','topic-06'],['simple-trading-strategies-for-beginners','topic-01'],['simple-trading-strategies-for-beginners','topic-02'],['simple-trading-strategies-for-beginners','topic-03'],['breakout-strategy','topic-04'],['trading-system','topic-03'],['smart-money-guide','topic-08']]){
   const f=join(root,'dist/project-arapov/browser',lang,'freestudying',slug,'index.html');if(existsSync(f))assert.ok(readFileSync(f,'utf8').includes('id="'+fragment+'"'),f+'#'+fragment);
  }
@@ -53,4 +53,11 @@ test('passive method illustrations use actual candle bodies and wicks with sourc
   for(const c of candles){const [,x,h,l,bx,by,bh]=c.map(Number);assert.ok(h<=by+0.02&&by+Number(bh)<=l+1.6&&Math.abs(x-bx-3.6)<0.02);}
   for(const level of id==='smc'?['110','100','98','100.50']:id==='price'?['103.50','102.50','103','100','98',...(side==='exit'?['97.80']:[])]:['110','100','98',...(side==='entry'?['101']:[])])assert.ok(svg.includes('>'+level+'</text>'));
  }
+});
+
+test('three new independent educational practices have two deterministic stages, valid candle geometry, and localized feedback',async()=>{
+ const b=await build({entryPoints:[join(root,'src/app/strategy-catalog/strategy-theory.data.ts')],bundle:true,platform:'node',format:'cjs',write:false,logLevel:'silent'});
+ const {PRACTICE,practiceDiagram}=new Function('module','exports',b.outputFiles[0].text+';return module.exports;')({exports:{}},{});
+ assert.deepEqual(Object.keys(PRACTICE),['smc','price','wyckoff']);
+ for(const [id,steps] of Object.entries(PRACTICE)){assert.equal(steps.length,2);assert.notEqual(steps[0].correct,steps[1].correct);for(const q of steps){assert.equal(q.choices.length,2);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.choices.length);for(const lang of ['ru','uk','en']){assert.ok(q.prompt[lang].length>30);assert.ok(q.explanation[lang].length>30);assert.ok(q.choices.every(c=>c[lang].length>7));}for(const [o,h,l,c] of q.candles)assert.ok(q.range[0]<=l&&l<=Math.min(o,c)&&h>=Math.max(o,c)&&h<=q.range[1]);if(q.volumes)assert.equal(q.volumes.length,q.candles.length);assert.match(practiceDiagram(q),/viewBox="0 0 160 160"/);}assert.ok(steps[1].candles.length>steps[0].candles.length);}
 });

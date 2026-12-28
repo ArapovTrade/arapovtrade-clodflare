@@ -7,13 +7,11 @@ import { ThemeservService } from '../servises/themeserv.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { COPY, EXIT_COPY, DESCRIPTIONS, FULL_SELL, SECTION_ICONS, scheme } from './strategy-catalog.copy';
 import { STRATEGIES } from './strategy-catalog.data';
-import { THEORY, THEORY_LABELS, OTHER_THEORY, theoryDiagram } from './strategy-theory.data';
-import { ArticleVisualPracticeComponent } from '../article-visual-practice/article-visual-practice.component';
-import { EntryPracticeComponent } from '../course-entry-practice/entry-practice.component';
+import { THEORY, THEORY_LABELS, OTHER_THEORY, theoryDiagram, PRACTICE, QUIZ_LABELS, practiceDiagram } from './strategy-theory.data';
 
 type Lang='ru'|'uk'|'en';
 @Component({
- selector:'app-strategy-catalog',standalone:true,imports:[LibraryArticleComponent,RouterLink,ArticleVisualPracticeComponent,EntryPracticeComponent],
+ selector:'app-strategy-catalog',standalone:true,imports:[LibraryArticleComponent,RouterLink],
  templateUrl:'./strategy-catalog.component.html',styleUrl:'./strategy-catalog.component.scss'
 })
 export class StrategyCatalogComponent {
@@ -31,6 +29,14 @@ export class StrategyCatalogComponent {
  // Only trusted, generated SVG from the checked-in artifact; never user text or URL input.
  readonly theoryLabels=THEORY_LABELS[this.lang];readonly otherTheory=OTHER_THEORY;
  readonly theory=THEORY.map(x=>({...x,entrySvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'entry')),exitSvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'exit'))}));
+ readonly quizLabels=QUIZ_LABELS[this.lang];
+ readonly quizzes=Object.fromEntries(Object.entries(PRACTICE).map(([id,questions])=>[id,questions.map(q=>({...q,chart:this.sanitizer.bypassSecurityTrustHtml(practiceDiagram(q))}))]));
+ readonly quizState=signal<Record<string,{step:number;choice:number|null}>>({});
+ quiz(id:string){return this.quizState()[id]??{step:0,choice:null};}
+ question(id:string){return this.quizzes[id][this.quiz(id).step];}
+ choose(id:string,choice:number){if(choice<0||choice>=this.question(id).choices.length)return;this.quizState.update(s=>({...s,[id]:{...this.quiz(id),choice}}));}
+ nextQuiz(id:string){const state=this.quiz(id);if(state.step===0&&state.choice===this.question(id).correct)this.quizState.update(s=>({...s,[id]:{step:1,choice:null}}));}
+ resetQuiz(id:string){this.quizState.update(s=>({...s,[id]:{step:0,choice:null}}));}
  readonly tabNames=[...this.t.tabs,...this.theory.map(x=>x.title[this.lang])];
  readonly tabSubtitles=[...this.t.sub,...this.theory.map(x=>x.subtitle[this.lang])];
  readonly icons=SECTION_ICONS.map(x=>this.sanitizer.bypassSecurityTrustHtml(x));

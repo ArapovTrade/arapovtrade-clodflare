@@ -68,15 +68,16 @@
      <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="example.entrySvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{theoryLabels.entry}}</strong><p>{{example.entry[lang]}}</p></div></div>
      <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="example.exitSvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{example.id==='price'?theoryLabels.risk:theoryLabels.exit}}</strong><p>{{example.exit[lang]}}</p></div></div>
     </div><p><a [href]="theoryHref(example.slug,example.fragment)">{{theoryLabels.details}}: {{example.linkTitle[lang]}} →</a></p></article>
-    <h3>{{theoryLabels.practice}}</h3>
-    @if(example.id==='price'){<p class="muted">{{theoryLabels.transfer}}</p>}
-    <!-- The original, independently verified article exercise is lazy-loaded only when the learner opens its method. -->
-    @defer (when section()===$index+3) {
-      @if(example.id==='price'){<app-course-entry-practice [lang]="lang" [dark]="dark()" id="strategy-price-practice"></app-course-entry-practice>}
-      @else{<app-article-visual-practice [lang]="lang" [dark]="dark()" [kind]="example.id==='smc'?'liquidity-pools':'wyckoff-method'" [id]="'strategy-'+example.id+'-practice'"></app-article-visual-practice>}
-    } @placeholder {<p class="muted"><a [href]="theoryHref(example.practiceSlug,'article-topic-practice')">{{theoryLabels.openPractice}}</a></p>}
-      @loading {<p class="muted" role="status">{{theoryLabels.loading}}</p>}
-      @error {<p><a [href]="theoryHref(example.practiceSlug,'article-topic-practice')">{{theoryLabels.openPractice}}</a></p>}
+    <article class="info-card method-quiz">
+      <h3>{{quizLabels.title}}</h3><p class="muted">{{quizLabels.note}} · {{quizLabels.step}} {{quiz(example.id).step+1}} / 2</p>
+      @if(question(example.id);as q){
+      <div class="quiz-layout"><div class="chart-wrap" [innerHTML]="q.chart"></div><div class="quiz-controls"><p>{{q.prompt[lang]}}</p>
+        <div class="quiz-choices" role="group" [attr.aria-label]="q.prompt[lang]">@for(choice of q.choices;track $index){<button type="button" [attr.aria-pressed]="quiz(example.id).choice===$index" [class.correct-choice]="quiz(example.id).choice===$index&&$index===q.correct" [class.wrong-choice]="quiz(example.id).choice===$index&&$index!==q.correct" (click)="choose(example.id,$index)">{{choice[lang]}}</button>}</div>
+      </div></div>
+      @if(quiz(example.id).choice!==null){<div class="quiz-feedback" role="status" [class.good]="quiz(example.id).choice===q.correct"><strong>{{quiz(example.id).choice===q.correct?quizLabels.correct:quizLabels.wrong}}</strong><p>{{q.explanation[lang]}}</p></div>}
+      <div class="quiz-actions"><button type="button" (click)="resetQuiz(example.id)">{{quizLabels.reset}}</button>@if(quiz(example.id).choice===q.correct){@if(quiz(example.id).step===0){<button type="button" class="primary" (click)="nextQuiz(example.id)">{{quizLabels.next}}</button>}@else{<strong class="quiz-done" role="status">{{quizLabels.done}}</strong>}}</div>
+      }
+    </article>
    </section>
   }
   <section class="other-theory"><h2>{{theoryLabels.other}}</h2><ul>@for(item of otherTheory;track item.slug+item.fragment){<li><a [href]="theoryHref(item.slug,item.fragment)">{{item.title[lang]}} →</a></li>}</ul></section>
