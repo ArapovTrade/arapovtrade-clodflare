@@ -28,16 +28,28 @@ export class StrategyCatalogComponent implements OnDestroy {
  private readonly doc=inject(DOCUMENT);
  private cleanupNavigation?:()=>void;
  private handledHash='';
+ private savedEntry?:object;
  readonly openDetails=signal<ReadonlySet<string>>(new Set(['strategy-sma']));
  detailOpened(id:string){return this.openDetails().has(id);}
  constructor(){afterNextRender(()=>{
   const win=this.doc.defaultView;if(!win)return;
   const restore=()=>{this.handledHash=win.location.hash;if(!this.restoreNavigation())this.openAnchor();};restore();
   const hashChanged=()=>restore();
-  const save=()=>this.saveSection(win.scrollY);
+  // WebKit can expose the destination history entry before the outgoing
+  // document receives pagehide. Only update the exact snapshot we own.
+  const save=()=>{
+   if(this.savedEntry&&win.history.state?.strategyCatalog===this.savedEntry)this.saveSection(win.scrollY);
+  };
   // Native disclosure toggles (mouse, touch and keyboard) and page reloads
   // save only this catalog's history entry, never shared learning storage.
-  const toggled=(event:Event)=>{const node=event.target as HTMLDetailsElement|null;if(!node?.matches?.('.strategy-page details'))return;if(node.matches('.rule[id],.method-practice[id]')&&node.open!==this.detailOpened(node.id)){this.openDetails.update(ids=>{const next=new Set(ids);if(node.open)next.add(node.id);else next.delete(node.id);return next;});}this.saveSection(win.scrollY);};
+  const toggled=(event:Event)=>{
+   const node=event.target as HTMLDetailsElement|null;
+   // Bound [open] values also emit toggle during restoration, before the
+   // saved viewport is in place. Only a native change needs syncing here.
+   if(!node?.matches?.('.strategy-page details.rule[id],.strategy-page details.method-practice[id]')||node.open===this.detailOpened(node.id))return;
+   this.openDetails.update(ids=>{const next=new Set(ids);if(node.open)next.add(node.id);else next.delete(node.id);return next;});
+   this.saveSection(win.scrollY);
+  };
   win.addEventListener('hashchange',hashChanged);win.addEventListener('pagehide',save);
   this.doc.addEventListener('toggle',toggled,true);
   this.cleanupNavigation=()=>{win.removeEventListener('hashchange',hashChanged);win.removeEventListener('pagehide',save);this.doc.removeEventListener('toggle',toggled,true);};
@@ -47,6 +59,7 @@ export class StrategyCatalogComponent implements OnDestroy {
  private restoreNavigation():boolean{
   const win=this.doc.defaultView;if(!win)return false;const old=win.history.state?.strategyCatalog;
   if(old?.path!==win.location.pathname||(old.hash??'')!==win.location.hash||!Number.isInteger(old.section)||old.section< -1||old.section>=this.tabNames.length+4)return false;
+  this.savedEntry=old;
   this.section.set(old.section);this.mountResearch(old.section,true);
   if(['all','single','combo'].includes(old.filter))this.filter.set(old.filter);
   if(typeof old.query==='string')this.query.set(old.query);
@@ -69,7 +82,9 @@ export class StrategyCatalogComponent implements OnDestroy {
   // A route change can briefly leave the old component alive; never write
   // its state to another article, or to an invalid/mismatched hash entry.
   if(!win.location.pathname.endsWith('/freestudying/trading-strategies')||win.location.hash!==this.handledHash)return;
-  try{win.history.replaceState({...win.history.state,strategyCatalog:{path:win.location.pathname,hash:win.location.hash,section:this.section(),scrollY,openDetails:[...this.openDetails()],filter:this.filter(),query:this.query(),quiz:this.quizState(),answers:this.patternAnswers()}},'');}catch{/* navigation remains available if history is restricted */}
+  try{win.history.replaceState({...win.history.state,strategyCatalog:{path:win.location.pathname,hash:win.location.hash,section:this.section(),scrollY,openDetails:[...this.openDetails()],filter:this.filter(),query:this.query(),quiz:this.quizState(),answers:this.patternAnswers()}},'');
+   this.savedEntry=win.history.state?.strategyCatalog;
+  }catch{/* navigation remains available if history is restricted */}
  }
  toggleSection(index:number,event:MouseEvent){event.preventDefault();if(this.section()===index){this.section.set(-1);this.saveSection();return;}this.setSection(index);}
  setSection(index:number){
