@@ -4,6 +4,7 @@
   <nav class="practice-crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a><span aria-hidden="true"> / </span><a [href]="returnHref(selectedRoute())">{{t.routes}}</a><span aria-hidden="true"> / </span><span>{{t.title}}</span></nav>
   <div class="practice-intro">
     @for(paragraph of t.intro;track $index){<p [class.practice-catalog-intro]="$first">{{paragraph}}</p>}
+    <p>{{strategyLink.prefix}}<a class="linkrefinto" [href]="'/'+lang+'/freestudying/trading-strategies#strategy-section-0'">{{strategyLink.title}}</a>.</p>
   </div>
   <section class="course-dashboard practice-module-dashboard" [attr.aria-label]="t.title">
   <div class="course-module-grid">

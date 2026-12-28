@@ -54,7 +54,11 @@ test('only library and external links in article text open a new tab', () => {
       }
       // The practice simulator is a course action rather than a reading link.
       const coursePractice = /home-(ru|uk|en)-fourty-five\.component\.html$/.test(file) && /^\/(ru|uk|en)\/freestudying\/trading-practice#practice-free-analysis$/.test(attrs.href ?? '');
-      if (!inText || coursePractice || !isReadingLink(attrs.href)) {
+      // Contextual strategy exercises are deliberate same-tab navigation to
+      // a specific accordion section; ordinary reading/external links retain
+      // their existing new-tab policy.
+      const strategyEntry = attrs.class === 'linkrefinto' && /^\/(ru|uk|en)\/freestudying\/trading-strategies#strategy-section-[3-8]$/.test(attrs.href ?? '') && /(?:fifty-four|fifty-five|fourty-nine|seventy-two|two|twenty-four)-(?:ru|uk|en|eu)-blog\//.test(file);
+      if (!inText || coursePractice || strategyEntry || !isReadingLink(attrs.href)) {
         if (attrs.target && attrs.target !== '_self') issues.push(location);
         continue;
       }

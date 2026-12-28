@@ -116,6 +116,7 @@ function selfCheckSource(task: SelfCheck): string {
     selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
+  get strategyLink(){return {ru:{prefix:'Правила входа и выхода собраны в разделе ',title:'«Торговые стратегии в трейдинге»'},uk:{prefix:'Правила входу й виходу зібрані в розділі ',title:'«Торгові стратегії в трейдингу»'},en:{prefix:'Explore the entry and exit rules in ',title:'Trading strategies'}}[this.lang];}
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;
  readonly materialGroups = materialPracticeGroups;
