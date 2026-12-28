@@ -15,7 +15,7 @@ test('generated catalog uses exactly 24 tested rules, with honest real and zero-
   for(const [side,c] of [['buy',r.buy],['sell',r.sell]]){assert.match(c.svg,/viewBox="0 0 160 160"/);
    if(r.id==='rsi-dmi'){assert.equal(c.date,null);assert.match(c.svg,/schematic/);assert.equal(r.signals.total,0);assert.equal(r.backtest.deals,0);}else{assert.match(c.date,/^2026-\d\d-\d\d$|^2025-12-\d\d$/);assert.match(c.svg,new RegExp(side.toUpperCase()));}
   }
-  assert.ok(r.backtest.wins+r.backtest.losses<=r.backtest.deals);assert.equal(r.signals.positive+r.signals.negative+r.signals.flat,r.signals.evaluated);
+  assert.ok(r.legend.price.length+r.legend.panels.length>0);for(const l of [...r.legend.price,...r.legend.panels.flatMap(p=>p.lines)])assert.match(l.color,/^#[0-9a-f]{6}$/i);assert.ok(r.backtest.wins+r.backtest.losses<=r.backtest.deals);assert.equal(r.signals.positive+r.signals.negative+r.signals.flat,r.signals.evaluated);
  }
 });
 test('catalog artifact precisely regenerates from existing CoinLore archive and actual model',async()=>{
@@ -51,6 +51,6 @@ test('passive method illustrations use actual candle bodies and wicks with sourc
  for(const id of ['smc','price','wyckoff'])for(const side of ['entry','exit']){
   const svg=theoryDiagram(id,side);assert.match(svg,/viewBox="0 0 160 160"/);const candles=[...svg.matchAll(/<g class="theory-candle"><path d="M([\d.]+) ([\d.]+)V([\d.]+)"[^>]*\/><rect x="([\d.]+)" y="([\d.]+)" width="7.2" height="([\d.]+)"/g)];assert.ok(candles.length>=6&&candles.length<=11);
   for(const c of candles){const [,x,h,l,bx,by,bh]=c.map(Number);assert.ok(h<=by+0.02&&by+Number(bh)<=l+1.6&&Math.abs(x-bx-3.6)<0.02);}
-  for(const level of id==='smc'?['110','100','98','100.50']:id==='price'?['103.50','102.50','103','100','98',...(side==='exit'?['97.80']:[])]:['110','100','98','101'])assert.ok(svg.includes('>'+level+'</text>'));
+  for(const level of id==='smc'?['110','100','98','100.50']:id==='price'?['103.50','102.50','103','100','98',...(side==='exit'?['97.80']:[])]:['110','100','98',...(side==='entry'?['101']:[])])assert.ok(svg.includes('>'+level+'</text>'));
  }
 });

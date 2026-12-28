@@ -194,3 +194,14 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .account-header-actions .account-reset{background:transparent;color:var(--fa-blue);border:0;box-shadow:none;min-height:44px;font-size:.78rem;padding:4px 6px;white-space:nowrap;text-decoration:underline}
 .account-reset-confirm{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid var(--fa-border);border-radius:7px;padding:8px}.account-reset-confirm p{grid-column:1/-1;font-size:.8rem;line-height:1.35;margin:0}.account-reset-confirm button{min-height:44px;font-size:.85rem}
 @media(max-width:650px){.account-header-actions{gap:3px 8px}.account-header-actions .account-reset{padding:4px;font-size:.74rem}}
+
+
+// Compact entry clusters avoid obscuring recent candles. The corresponding
+// numbered controls select the existing account positions; SL/TP stays there.
+.execution-marker.compact-execution.mixed{color:#496879}
+.execution-marker.compact-execution text{font-size:9px;dominant-baseline:auto}
+.marker-positions{display:flex;gap:3px;flex-wrap:wrap;padding:3px 4px;background:#edf5f9;border-top:1px solid var(--fa-border)}
+.marker-positions button{flex:1 1 40px;min-width:0;min-height:34px;padding:3px 4px;font-size:.72rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;background:#fff;border:1px solid currentColor;color:#277a52;border-radius:4px}
+.marker-positions button.sell{color:#b3463e}
+.marker-positions button[aria-pressed=true]{background:#e2eff7;border-width:2px;font-weight:700}
+@media(max-width:650px){.marker-positions button{min-height:44px;padding:3px 2px}}

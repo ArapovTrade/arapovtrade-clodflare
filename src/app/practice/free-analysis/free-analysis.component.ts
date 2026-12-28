@@ -84,11 +84,21 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly otherTradeLines=computed(()=>this.plottedPositions().filter(p=>p.position.tradeEpoch!==this.attempt().tradeEpoch).map(p=>({id:p.position.tradeEpoch,side:p.position.side,price:p.outcome.fill})));
  readonly executionMarkers=computed(()=>{
   const c=this.current();if(!c)return [];
-  const positions=this.plottedPositions();const list=positions.map((v,i)=>({id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,text:(positions.length>1?'#'+(i+1)+' ':'')+(v.position.side==='long'?'Buy':'Sell')}));
+  const positions=this.plottedPositions(),active=this.casePositions();
+  const list=positions.map(v=>{const number=active.findIndex(p=>p.position.tradeEpoch===v.position.tradeEpoch)+1;return {id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,number,text:(active.length>1?'#'+number+' ':'')+(v.position.side==='long'?'Buy':'Sell')};});
   const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
   markers.sort((a,b)=>a.ly-b.ly);let bottom=-4;for(const m of markers){m.ly=Math.max(m.ly,bottom+17);bottom=m.ly;}if(bottom>this.plotBottom-14){let ceiling=this.plotBottom-14;for(const m of [...markers].reverse()){m.ly=Math.min(m.ly,ceiling);ceiling=m.ly-17;}}
   return markers;
  });
+ // Preserve exact execution coordinates; consolidate only coincident open
+ // entries. Detailed numbered positions remain available in the account.
+ readonly compactExecutionMarkers=computed(()=>{
+  const markers=this.executionMarkers();if(markers.length<2)return [];
+  const groups=new Map<string,typeof markers>();
+  for(const marker of markers){const key=marker.date+':'+marker.price;const group=groups.get(key);if(group)group.push(marker);else groups.set(key,[marker]);}
+  return [...groups].map(([key,group])=>({key,markers:group,x:group[0].x,y:group[0].y,kind:group.every(m=>m.kind===group[0].kind)?group[0].kind:'mixed',label:group.map(m=>m.label).join(' · ')}));
+ });
+ readonly compactPositionChoices=computed(()=>this.compactExecutionMarkers().length?[...this.executionMarkers()].sort((a,b)=>a.number-b.number):[]);
  get t(){return freeLabels[this.lang];}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
  get svgWidth(){return Math.max(205,this.width()-57);}

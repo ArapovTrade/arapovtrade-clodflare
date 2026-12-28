@@ -67,19 +67,34 @@
 <rect class="label-bg" x="23" [attr.y]="label.y-7" [attr.width]="labelWidth(label.text)" height="14" rx="3"/>
 <text class="line-label" x="27" [attr.y]="label.y+3.5" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'">{{label.text}}</text>
 }
+@if(compactExecutionMarkers().length){
+ @for(group of compactExecutionMarkers();track group.key){
+ <g class="execution-marker compact-execution" [class.buy]="group.kind==='buy'" [class.sell]="group.kind==='sell'" [class.mixed]="group.kind==='mixed'" [attr.data-position-markers]="group.markers.length">
+  <title>{{group.label}}</title>
+  <circle [attr.cx]="group.x" [attr.cy]="group.y" [attr.r]="group.markers.length>1?7:3.5"/>
+  @if(group.markers.length>1){<text [attr.x]="group.x" [attr.y]="group.y+3" text-anchor="middle">{{group.markers.length}}</text>}
+ </g>}
+}@else{
 @for(m of executionMarkers();track m.id+m.kind){
 <g class="execution-marker" [attr.data-position-marker]="m.id" [class.buy]="m.kind==='buy'" [class.sell]="m.kind==='sell'" [class.exit-marker]="m.kind==='exit'">
 <line [attr.x1]="m.x" [attr.y1]="m.y" [attr.x2]="m.lx+m.w/2" [attr.y2]="m.ly+13"/>
 <circle [attr.cx]="m.x" [attr.cy]="m.y" r="3.5"/>
 <rect [attr.x]="m.lx" [attr.y]="m.ly" [attr.width]="m.w" height="15" rx="3"/>
 <text [attr.x]="m.lx+m.w/2" [attr.y]="m.ly+10.8" text-anchor="middle">{{m.label}}</text>
-</g>}
+</g>}}
 @if(brushDraft().length>1){<path class="brush-stroke brush-draft" [attr.d]="brushPath(brushDraft())" clip-path="url(#free-analysis-brush-plot)"/>}
 @if(first();as p){
 @if(cursor();as end){@if(tool()==='zone'){<rect class="zone-mark zone-preview" [attr.x]="zoneRect(p,end).x" [attr.y]="zoneRect(p,end).y" [attr.width]="zoneRect(p,end).width" [attr.height]="zoneRect(p,end).height" clip-path="url(#free-analysis-brush-plot)"/>}@else{<line class="trend-preview" [attr.x1]="xIndex(p.index)" [attr.y1]="y(p.price)" [attr.x2]="xIndex(end.index)" [attr.y2]="y(end.price)"/>}}
 <circle class="point" [attr.cx]="xIndex(p.index)" [attr.cy]="y(p.price)" r="5"/>}
 @if(cursor();as p){@if(crosshairActive){<line class="crosshair-line" [attr.x1]="xIndex(p.index)" [attr.x2]="xIndex(p.index)" y1="12" [attr.y2]="volumeBase"/><line class="crosshair-line" x1="12" [attr.x2]="plotRight" [attr.y1]="y(p.price)" [attr.y2]="y(p.price)"/>}@else{<circle class="cursor" [attr.cx]="xIndex(p.index)" [attr.cy]="y(p.price)" r="6"/>}}
 </svg>
+@if(compactPositionChoices().length){
+ <div class="marker-positions" role="group" [attr.aria-label]="t.accountPositions">
+  @for(m of compactPositionChoices();track m.id){
+   <button type="button" [attr.data-position-marker]="m.id" [class.buy]="m.kind==='buy'" [class.sell]="m.kind==='sell'" [attr.aria-label]="m.label+' · '+m.date" [attr.title]="m.label+' · '+m.date" [attr.aria-pressed]="attempt().tradeEpoch===m.id" (click)="selectPosition(state().id,m.id)">#{{m.number}} {{m.kind==='buy'?'Buy':'Sell'}}</button>
+  }
+ </div>
+}
 <div class="chart-price"><span>{{t.price}}: <strong>{{fmt(cursor()?.price??rows()[rows().length-1][4])}}</strong></span><span>{{crosshairActive&&crosshairDate()?crosshairDate():t.volume}}</span></div>
 </div></div>
 <div class="reveal">

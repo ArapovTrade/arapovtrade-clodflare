@@ -1,9 +1,9 @@
 <app-library-article [lang]="lang" published="2026-12-28">
- <article class="strategy-page" [class.dark]="dark()">
+ <article class="strategy-page" [class.dark]="dark()" (click)="rememberNavigation($event)">
   <nav class="crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a> / <a [href]="categoryHref">{{t.category}}</a> / <span>{{t.title}}</span></nav>
   <p>{{t.intro}}</p><p>{{t.intro2}}</p>
   <nav class="sections" [attr.aria-label]="t.title">
-    @for(name of tabNames;track $index){<button type="button" class="section-tab" [attr.aria-pressed]="section()===$index" [attr.aria-controls]="'strategy-section-'+$index" (click)="section.set($index)"><span class="section-icon">@if($index<3){<span [innerHTML]="icons[$index]"></span>}@else{<img [src]="methodIcons[$index-3]" width="48" height="45" alt="" decoding="async">}</span><strong>{{name}}</strong><small>{{tabSubtitles[$index]}}</small></button>}
+    @for(name of tabNames;track $index){<button type="button" class="section-tab" [attr.aria-pressed]="section()===$index" [attr.aria-controls]="'strategy-section-'+$index" (click)="setSection($index)"><span class="section-icon">@if($index<3){<span [innerHTML]="icons[$index]"></span>}@else{<img [src]="methodIcons[$index-3]" width="48" height="45" alt="" decoding="async">}</span><strong>{{name}}</strong><small>{{tabSubtitles[$index]}}</small></button>}
   </nav>
   <section id="strategy-section-0" [hidden]="section()!==0">
     <h2>{{t.tabs[0]}}</h2><p class="muted">{{sampleNote}}</p>
@@ -28,6 +28,10 @@
           <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="r.buySvg"></div><p class="caption">{{r.buy.date?date(r.buy.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Buy</strong><p>{{r.rule[2]}}</p></div></div>
           <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="r.sellSvg"></div><p class="caption">{{r.sell.date?date(r.sell.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Sell</strong><p>{{r.rule[3]}}</p></div></div>
          </div>
+         <div class="chart-legend" [attr.aria-label]="r.rule[0]">
+          @if(r.legend.price.length){<div><b>{{legendLabels.price}}:</b> @for(l of r.legend.price;track $index){<span><i [style.backgroundColor]="l.color"></i>{{legendText(l.id)}}</span>}</div>}
+          @for(panel of r.legend.panels;track $index){<div><b>{{legendText(panel.name)}}:</b> @for(l of panel.lines;track $index){<span><i [style.backgroundColor]="l.color"></i>{{legendText(l.id)}}</span>} @if(panel.levels.length){<span>{{legendLabels.levels}} {{(r.id==='rsi-dmi'&&panel.name==='rsi'?[30,70]:panel.levels).join(' / ')}}</span>}</div>}
+         </div>
          @if(r.rule[4]){<p class="muted rule-note">{{r.rule[4]}}</p>}
          <div class="results">
           <div class="result">{{t.signal}}<b>{{r.signals.evaluated?ratio(r.signals.positive,r.signals.evaluated):t.nodata}}</b>@if(r.signals.evaluated){<span>{{r.signals.positive}} / {{r.signals.evaluated}} {{t.accurate}}</span><br>}<a [href]="work('practice-signal-lab',{key:'rule',value:r.id})">{{t.openLab}} →</a></div>
@@ -47,8 +51,8 @@
       <p class="muted">{{t.funds}}</p><a class="result-link primary" [href]="work('practice-averaging-backtest',{key:'view',value:'grid-limited'})">{{t.show}} →</a>
     </article>
     <article class="info-card"><div class="info-row"><div class="chart-wrap" [innerHTML]="schemes['martin']"></div><div><h3>{{t.martin}}</h3><p>{{t.martinDesc}}</p></div></div>
-      <div class="mode-grid"><a [href]="work('practice-averaging-backtest',{key:'view',value:'martin-limited'})">{{t.capped}}<strong>{{t.martinLabel}}</strong></a><a [href]="work('practice-averaging-backtest',{key:'view',value:'martin-unlimited'})">{{t.uncapped}}<strong>{{t.martinUnlimited}}</strong></a></div>
-      <p class="muted">{{t.funds}}</p><a class="result-link primary" [href]="work('practice-averaging-backtest',{key:'view',value:'martin-limited'})">{{t.show}} →</a>
+      <div class="mode-grid"><a [href]="work('practice-averaging-backtest',{key:'view',value:'martin-limited'})">{{t.capped}}<strong>{{t.martinLabel}}</strong><small>{{martinExample}}</small></a><a [href]="work('practice-averaging-backtest',{key:'view',value:'martin-unlimited'})">{{t.uncapped}}<strong>{{t.martinUnlimited}}</strong><small>{{martinExample}}</small></a></div>
+      <p class="muted">{{martinRisk}} {{t.funds}}</p><a class="result-link primary" [href]="work('practice-averaging-backtest',{key:'view',value:'martin-limited'})">{{martinExample}} →</a>
     </article>
   </section>
   <section id="strategy-section-2" [hidden]="section()!==2">
@@ -61,10 +65,11 @@
     <h2>{{example.title[lang]}}: {{example.subtitle[lang]}}</h2>
     <p class="theory-label">{{theoryLabels.label}}</p><p>{{example.intro[lang]}}</p>
     <article class="info-card theory-card"><div class="signals">
-     <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="example.entrySvg"></div><p class="caption">{{theoryLabels.label}}</p></div><div class="signal-text"><strong>{{theoryLabels.entry}}</strong><p>{{example.entry[lang]}}</p></div></div>
-     <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="example.exitSvg"></div><p class="caption">{{theoryLabels.label}}</p></div><div class="signal-text"><strong>{{theoryLabels.exit}}</strong><p>{{example.exit[lang]}}</p></div></div>
+     <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="example.entrySvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{theoryLabels.entry}}</strong><p>{{example.entry[lang]}}</p></div></div>
+     <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="example.exitSvg"></div><p class="caption">{{theoryLabels.label}} @if(example.id==='wyckoff'){<span>· {{theoryLabels.volume}}</span>}</p></div><div class="signal-text"><strong>{{example.id==='price'?theoryLabels.risk:theoryLabels.exit}}</strong><p>{{example.exit[lang]}}</p></div></div>
     </div><p><a [href]="theoryHref(example.slug,example.fragment)">{{theoryLabels.details}}: {{example.linkTitle[lang]}} →</a></p></article>
     <h3>{{theoryLabels.practice}}</h3>
+    @if(example.id==='price'){<p class="muted">{{theoryLabels.transfer}}</p>}
     <!-- The original, independently verified article exercise is lazy-loaded only when the learner opens its method. -->
     @defer (when section()===$index+3) {
       @if(example.id==='price'){<app-course-entry-practice [lang]="lang" [dark]="dark()" id="strategy-price-practice"></app-course-entry-practice>}

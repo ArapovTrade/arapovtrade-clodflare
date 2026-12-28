@@ -1,5 +1,6 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, afterNextRender } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DOCUMENT } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 import { ThemeservService } from '../servises/themeserv.service';
@@ -19,6 +20,11 @@ export class StrategyCatalogComponent {
  readonly lang=inject(ActivatedRoute).snapshot.data['strategyLang'] as Lang;
  readonly dark=toSignal(inject(ThemeservService).getTheme(),{initialValue:false});
  private readonly sanitizer=inject(DomSanitizer);
+ private readonly doc=inject(DOCUMENT);
+ constructor(){afterNextRender(()=>{const win=this.doc.defaultView;if(!win)return;const old=win.history.state?.strategyCatalog; if(old?.path!==win.location.pathname||!Number.isInteger(old.section)||old.section<0||old.section>5)return;this.section.set(old.section);if(Number.isFinite(old.scrollY)&&old.scrollY>=0)win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>win.scrollTo(0,old.scrollY)));});}
+ private saveSection(scrollY?:number){const win=this.doc.defaultView;if(!win)return;try{win.history.replaceState({...win.history.state,strategyCatalog:{path:win.location.pathname,section:this.section(),scrollY}},'');}catch{/* navigation remains available if history is restricted */}}
+ setSection(index:number){if(index<0||index>5)return;this.section.set(index);this.saveSection();}
+ rememberNavigation(event:MouseEvent){const target=event.target as Element|null;const anchor=target?.closest?.('a[href]') as HTMLAnchorElement|null;if(!anchor||anchor.target==='_blank'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const win=this.doc.defaultView;if(win&&anchor.href&&new URL(anchor.href).origin===win.location.origin)this.saveSection(win.scrollY);}
  readonly t=COPY[this.lang]; readonly exit=EXIT_COPY[this.lang];
  readonly categoryHref='/'+this.lang+'/freestudying#group-trade-examples';
  readonly section=signal(0);readonly filter=signal<'all'|'single'|'combo'>('all');readonly query=signal('');
@@ -46,6 +52,10 @@ export class StrategyCatalogComponent {
  date(date:string|null){if(!date)return this.t.scheme;const [y,m,d]=date.split('-');return this.lang==='en'?date:d+'.'+m+'.'+y;}
  work(tile:string,param?:{key:'rule'|'view';value:string}){return '/'+this.lang+'/freestudying/trading-practice'+(param?'?'+param.key+'='+encodeURIComponent(param.value):'')+'#'+tile;}
  theoryHref(slug:string,fragment:string){return '/'+this.lang+'/freestudying/'+slug+'#'+fragment;}
- get sampleNote(){return this.lang==='ru'?'Условия определяются на закрытой свече. Мини-графики показывают первые реальные Buy и Sell по каждому правилу, а не лучшие сделки.':this.lang==='uk'?'Умови визначаються на закритій свічці. Мініграфіки показують перші реальні Buy і Sell за кожним правилом, а не найкращі угоди.':'Conditions are evaluated on the completed candle. Mini charts show the first actual Buy and Sell for each rule, not the best trades.';}
+ legendText(id:string){const names:Record<string,Record<Lang,string>>={upper:{ru:'Верхняя граница',uk:'Верхня межа',en:'Upper band'},lower:{ru:'Нижняя граница',uk:'Нижня межа',en:'Lower band'},high20:{ru:'Макс. 20 дней',uk:'Макс. 20 днів',en:'20-day high'},low20:{ru:'Мин. 20 дней',uk:'Мін. 20 днів',en:'20-day low'},Signal:{ru:'Сигнальная',uk:'Сигнальна',en:'Signal'},Histogram:{ru:'Гистограмма',uk:'Гістограма',en:'Histogram'},rsi:{ru:'RSI',uk:'RSI',en:'RSI'},macd:{ru:'MACD',uk:'MACD',en:'MACD'},stoch:{ru:'Stochastic',uk:'Stochastic',en:'Stochastic'},stochrsi:{ru:'Stochastic RSI',uk:'Stochastic RSI',en:'Stochastic RSI'},cci:{ru:'CCI',uk:'CCI',en:'CCI'},dmi:{ru:'DMI / ADX',uk:'DMI / ADX',en:'DMI / ADX'},williams:{ru:'Williams %R',uk:'Williams %R',en:'Williams %R'},ao:{ru:'AO',uk:'AO',en:'AO'}};return names[id]?.[this.lang]??id;}
+ get legendLabels(){return {ru:{price:'На цене',levels:'Пунктир — уровни'},uk:{price:'На ціні',levels:'Пунктир — рівні'},en:{price:'On price',levels:'Dashed — levels'}}[this.lang];}
+ get martinExample(){return {ru:'Открыть пример SMA Long-only (+1,21%)',uk:'Відкрити приклад SMA Long-only (+1,21%)',en:'Open SMA Long-only example (+1.21%)'}[this.lang];}
+ get martinRisk(){return {ru:'Среднее рассчитано по 24 отдельным счетам, не по одному бэктесту. В Long/Short без лимита худший результат −40,60%, в 2 из 24 прогонов не хватило капитала.',uk:'Середнє розраховано за 24 окремими рахунками, не за одним бектестом. У Long/Short без ліміту найгірший результат −40,60%, у 2 із 24 прогонів не вистачило капіталу.',en:'The mean is across 24 separate accounts, not one backtest. In Long/Short without a step limit the worst return was −40.60%; 2 of 24 runs could not fund the next entry.'}[this.lang];}
+ get sampleNote(){return this.lang==='ru'?'Условия определяются на закрытой свече. Мини-графики показывают первые архивные Buy и Sell, если сигналы были, а не лучшие сделки. Треугольник на свече сигнала; сделка исполняется на следующем открытии.':this.lang==='uk'?'Умови визначаються на закритій свічці. Мініграфіки показують перші архівні Buy і Sell, якщо сигнали були, а не найкращі угоди. Трикутник на свічці сигналу; угода виконується на наступному відкритті.':'Conditions are evaluated on the completed candle. Mini charts show the first archival Buy and Sell, when signals occurred, not the best trades. A triangle marks the signal candle; trade execution is at the next open.';}
  get faqTitle(){return {ru:'Часто задаваемые вопросы',uk:'Поширені запитання',en:'Frequently asked questions'}[this.lang];}
 }

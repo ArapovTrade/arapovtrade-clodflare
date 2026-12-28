@@ -5,9 +5,9 @@ interface LearningExample {
  slug:string;fragment:string;linkTitle:Local;practiceSlug:string;
 }
 export const THEORY_LABELS={
- ru:{label:'Учебные схемы · не бэктест',entry:'Вход',exit:'Выход / отмена',details:'Подробнее',other:'Другие стратегии и правила в библиотеке',practice:'Интерактивная практика из статьи',loading:'Загрузка задания…',openPractice:'Открыть исходное задание'},
- uk:{label:'Навчальні схеми · не бектест',entry:'Вхід',exit:'Вихід / скасування',details:'Докладніше',other:'Інші стратегії та правила в бібліотеці',practice:'Інтерактивна практика зі статті',loading:'Завантаження завдання…',openPractice:'Відкрити вихідне завдання'},
- en:{label:'Illustrative diagrams · not a backtest',entry:'Entry',exit:'Exit / invalidation',details:'Read more',other:'Other strategies and rules in the library',practice:'Interactive practice from the article',loading:'Loading exercise…',openPractice:'Open the original exercise'}
+ ru:{label:'Учебные схемы · не бэктест',entry:'Вход',exit:'Выход / отмена',risk:'Риск после входа',volume:'Нижние столбики — условный объём',transfer:'Теперь другой план: для шорта дождитесь теста 100 снизу и подтверждения закрытием.',details:'Подробнее',other:'Другие стратегии и правила в библиотеке',practice:'Интерактивная практика из статьи',loading:'Загрузка задания…',openPractice:'Открыть исходное задание'},
+ uk:{label:'Навчальні схеми · не бектест',entry:'Вхід',exit:'Вихід / скасування',risk:'Ризик після входу',volume:'Нижні стовпчики — умовний обсяг',transfer:'Тепер інший план: для шорту дочекайтеся тесту 100 знизу й підтвердження закриттям.',details:'Докладніше',other:'Інші стратегії та правила в бібліотеці',practice:'Інтерактивна практика зі статті',loading:'Завантаження завдання…',openPractice:'Відкрити вихідне завдання'},
+ en:{label:'Illustrative diagrams · not a backtest',entry:'Entry',exit:'Exit / invalidation',risk:'Risk after entry',volume:'Lower bars show illustrative volume',transfer:'Now a different plan: for a short, wait for a retest of 100 from below and confirmation on a close.',details:'Read more',other:'Other strategies and rules in the library',practice:'Interactive practice from the article',loading:'Loading exercise…',openPractice:'Open the original exercise'}
 } as const;
 
 /** Each example is sourced to an existing localized article's explicit
@@ -53,7 +53,7 @@ type Candle=readonly [open:number,high:number,low:number,close:number];
 export function theoryDiagram(id:LearningExample['id'],side:'entry'|'exit'):string{
  const price=id==='price',entry=side==='entry';
  const top=price?105:115,bottom=price?96.5:95;
- const y=(v:number)=>+(12+136*(top-v)/(top-bottom)).toFixed(2);
+ const y=(v:number)=>+(12+(id==='wyckoff'?106:136)*(top-v)/(top-bottom)).toFixed(2);
  const level=(v:number,n:string,color=line,left=false,offset=0)=>'<path d="M8 '+y(v)+'H150" stroke="'+color+'" stroke-dasharray="4 3"/><text x="'+(left?8:153)+'" y="'+(y(v)-3+offset)+'" text-anchor="'+(left?'start':'end')+'" font-size="10" paint-order="stroke" stroke="#f2f6f9" stroke-width="2" fill="#345b70">'+n+'</text>';
  const draw=(candles:readonly Candle[])=>candles.map(([o,h,l,c],i)=>{
   const x=12+i*13.1,col=c>=o?green:red,by=Math.min(y(o),y(c)),height=Math.max(1.5,Math.abs(y(o)-y(c)));
@@ -62,15 +62,18 @@ export function theoryDiagram(id:LearningExample['id'],side:'entry'|'exit'):stri
  let art='',candles:readonly Candle[];
  if(id==='smc'){
   candles=[[103,105,100,104],[104,110,103,108],[108,108,100,101],[101,102,98,100.8],[100.8,104,100,103],[103,103.5,100.5,101.5],[101.5,106,101,105],...(entry?[[105,108,104,107] as Candle]:[[105,106,99,100] as Candle,[100,101,97,97.8] as Candle])];
-  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(100.5,'100.50',green,true,-1);
+  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(100.5,'100.50',line,true,-1);
  }else if(price){
   // Exact source pin bar O101/H102.5/L98/C102, then close 103.5.
   candles=[[104,104.6,103,103.1],[103.1,103.5,100.8,101.1],[101,102.5,98,102],[102,104,101.8,103.5],[103.5,103.7,103,103.2],...(entry?[[103.2,104.5,103.1,104.2] as Candle]:[[103.2,103.4,100,100.5] as Candle,[100.5,101,97.5,97.7] as Candle])];
   art=level(102.5,'102.50')+level(100,'100')+level(98,'98',red)+draw(candles)+level(103.5,'103.50')+level(103,'103',green,true,1);
   if(!entry)art+=level(97.8,'97.80',red,true,10);
  }else{
-  candles=[[101,106,100,105],[105,110,104,109],[109,110,100,101],[101,102,98,100.8],[100.8,105,100,104],[104,104.8,101,102],[102,108,101.5,107],[107,113,106,112],[112,112.5,110,111],...(entry?[[111,114,110.5,113] as Candle]:[[111,112,99,100] as Candle,[100,100.5,97,98] as Candle])];
-  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(101,'101',green,true,-2);
+  const spring:readonly Candle[]=[[101,106,100,105],[105,110,104,109],[109,110,100,101],[101,102,98,100.8]];
+  candles=entry?[...spring,[100.8,105,100,104],[104,104.8,101,102],[102,108,101.5,107],[107,113,106,112],[112,112.5,110,111],[111,114,110.5,113]]:[...spring,[100.8,102,99,99.5],[99.5,100.3,97,97.5]];
+  const volumes=entry?[3,4,5,9,5,3,5,8,4,5]:[3,4,5,9,5,7];
+  const bars='<path d="M8 124H151" stroke="#b9cdd8"/>'+volumes.map((v,i)=>'<rect class="theory-volume" x="'+(12+i*13.1-3.6).toFixed(1)+'" y="'+(152-v*2.6)+'" width="7.2" height="'+v*2.6+'" fill="#7fa9bf"/>').join('');
+  art=level(110,'110')+level(100,'100')+level(98,'98',red,true)+draw(candles)+bars;if(entry)art+=level(101,'101',line,true,-2);
  }
  return start+art+'</svg>';
 }

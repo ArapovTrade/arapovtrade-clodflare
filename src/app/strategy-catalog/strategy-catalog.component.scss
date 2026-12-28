@@ -76,3 +76,10 @@
 
 .theory-label{display:inline-block;background:var(--tile);border:1px solid var(--line);border-radius:7px;padding:4px 9px;color:var(--muted);font:600 13px Lato,sans-serif}.theory-card .signal{align-items:center}.other-theory ul{padding-left:22px}.other-theory li{margin:6px 0}.other-theory a{display:inline-flex;align-items:center;min-height:36px}
 .section-icon>span,.section-icon>img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Scoped contrast over the site-wide important dark link rule. */
+.strategy-page a.result-link.primary,.strategy-page a.result-link.primary:hover,.strategy-page a.result-link.primary:focus-visible{color:#fff!important;background:#006e9d;border-color:#006e9d}
+.strategy-page.dark a.result-link.primary,.strategy-page.dark a.result-link.primary:hover,.strategy-page.dark a.result-link.primary:focus-visible{color:#142b37!important;background:#ffcd29;border-color:#ffcd29}
+.mode-grid small{display:block;font-size:12px;margin-top:5px;color:var(--muted)}
+
+.chart-legend{font:400 12px/1.4 Lato,sans-serif;color:var(--muted);display:grid;gap:4px;margin:9px 0 2px}.chart-legend>div{display:flex;gap:4px 9px;align-items:center;flex-wrap:wrap}.chart-legend span{display:inline-flex;gap:5px;align-items:center;white-space:normal}.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid rgba(0,0,0,.14);flex:none}.chart-legend b{color:var(--text)}

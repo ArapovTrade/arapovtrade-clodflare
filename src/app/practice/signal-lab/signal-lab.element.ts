@@ -91,6 +91,11 @@ class SignalLabElement extends HTMLElement{
  private key=(event:Event)=>{const e=event as KeyboardEvent,el=(e.target as Element)?.closest('[data-signal]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.pick(Number(el.getAttribute('data-signal')));}};
  private handleClick=(event:Event)=>{
   const e=event as MouseEvent,target=e.target as Element;if(!target.closest)return;
+  // Transparent marker hit circles overlap in dense views. Pointer intent must
+  // follow the nearest actual marker, not the last overlapping SVG element.
+  if(target.closest('.plot')&&(e.detail!==0||e.clientX!==0||e.clientY!==0)){
+   const marker=this.nearestMarker(e);if(marker!==null)this.pick(marker);else this.quote(e);return;
+  }
   const el=target.closest<HTMLElement>('[data-mode],[data-kind],[data-h],[data-f],[data-w],[data-signal],[data-rowbutton],[data-row],[data-compare-button],[data-control]');
   if(el){
    const d=el.dataset;
@@ -116,6 +121,17 @@ class SignalLabElement extends HTMLElement{
   const H=W<480?260:compact?(short?(panels>=3?195:panels>=2?225:260):(panels>=3?250:280)):345;
   const L=14,R=W<480?56:64,T=compact?15:18,B=compact?24:28,PW=W-L-R,PH=H-T-B,space=PW/(this.s.window+Math.max(3,Math.round(this.s.window*.06)));
   return {W,H,L,T,PW,PH,space,x:(i:number)=>L+(i-this.start+.5)*space,cw:Math.max(.8,Math.min(11,space*.64))};
+ }
+ private nearestMarker(e:MouseEvent):number|null{
+  const svg=this.root.querySelector<SVGSVGElement>('.plot'),ctm=svg?.getScreenCTM();if(!svg||!ctm)return null;
+  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const v=p.matrixTransform(ctm.inverse());
+  let nearest:number|null=null,distance=Infinity;
+  for(const marker of svg.querySelectorAll<SVGGElement>('g.signal[data-signal]')){
+   const c=marker.querySelector('circle');if(!c)continue;
+   const dx=v.x-c.cx.baseVal.value,dy=v.y-c.cy.baseVal.value,d=dx*dx+dy*dy;
+   if(d<=c.r.baseVal.value**2&&d<distance){nearest=Number(marker.dataset['signal']);distance=d;}
+  }
+  return nearest;
  }
  private quote(e:MouseEvent){
   const svg=this.root.querySelector<SVGSVGElement>('.plot'),ctm=svg?.getScreenCTM();if(!svg||!ctm)return;
@@ -179,13 +195,13 @@ class SignalLabElement extends HTMLElement{
   const controls='<div class="controls"><div class="group horizons" role="group" aria-label="'+escape(t.horizon)+'" aria-describedby="lab-horizon-hint"><span class="control-question">'+escape(t.horizon)+'</span>'+HORIZONS.map((h,i)=>b(t.days[i],'data-h="'+h+'"',s.horizon===h)).join('')+'</div><div class="group filters"><span>'+escape(t.filter)+'</span>'+FILTERS.map(f=>b(f==='all'?t.all:this.direction(f),'data-f="'+f+'"',s.filter===f)).join('')+'</div></div>';
   html+='<section class="direction-guide" aria-label="'+escape(t.evaluationTitle)+'"><div class="direction-flow"><div class="flow-card"><b>'+escape(t.flowSignal)+'</b></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-card"><b>'+escape(t.flowBase)+'</b><small>'+escape(t.flowBaseNote)+'</small></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-card"><b>'+escape(t.flowEnd)+'</b><small>'+escape(t.flowAfter)+' '+escape(t.days[HORIZONS.indexOf(s.horizon)])+' · '+escape(t.flowEndNote)+'</small></div></div><p id="lab-horizon-hint" class="control-hint">'+escape(t.horizonHint)+'</p><div class="direction-examples"><div class="direction-example"><b class="badge">Buy</b><span class="green">↑ '+escape(t.buyCorrect)+'</span><span class="red">↓ '+escape(t.buyWrong)+'</span></div><div class="direction-example"><b class="badge sell">Sell</b><span class="green">↓ '+escape(t.sellCorrect)+'</span><span class="red">↑ '+escape(t.sellWrong)+'</span></div></div><p class="control-hint">'+escape(t.flowFlat)+'</p><p class="control-hint">'+escape(t.flowIndependent)+'</p></section>';
   html+=controls;
-  html+='<figure class="chart"><figcaption class="chart-head"><div class="chart-symbol"><b>BTC/USD · '+t.chartDay+'</b><span>'+this.date(this.start)+' – '+this.date(this.end-1)+'</span></div><div class="group windows" role="group" aria-label="'+escape(t.windowTitle)+'" aria-describedby="lab-window-hint"><span class="control-question">'+escape(t.windowTitle)+'</span>'+b('‹','data-control="before"',false,this.start===0,t.before)+WINDOWS.map((w,i)=>b(t.windowDays[i],'data-w="'+w+'"',s.window===w)).join('')+b('›','data-control="after"',false,this.end===N,t.after)+'<p id="lab-window-hint" class="control-hint">'+escape(t.windowHint)+'</p></div></figcaption><div class="plots">'+this.draw(signals)+'</div><div class="chart-foot"><span class="quote">'+escape(this.quoteText())+'</span><span>'+escape(t.click)+'</span></div></figure>';
+  html+='<figure class="chart"><figcaption class="chart-head"><div class="chart-symbol"><b>BTC/USD · '+t.chartDay+'</b><span>'+this.date(this.start)+' – '+this.date(this.end-1)+'</span></div><div class="group windows" role="group" aria-label="'+escape(t.windowTitle)+'" aria-describedby="lab-window-hint"><span class="control-question">'+escape(t.windowTitle)+'</span>'+b('‹','data-control="before"',false,this.start===0,t.before)+WINDOWS.map((w,i)=>b(t.windowDays[i],'data-w="'+w+'"',s.window===w)).join('')+b('›','data-control="after"',false,this.end===N,t.after)+'<p id="lab-window-hint" class="control-hint">'+escape(t.windowHint)+'</p></div></figcaption><div class="plots">'+this.draw(signals)+'</div><div class="chart-foot"><span class="quote">'+escape(this.quoteText())+'</span><span>'+escape(signals.length===0?(this.combined?t.zero:t.empty):signals.some(v=>v.i>=this.start&&v.i<this.end)?t.click:t.noVisibleSignals)+'</span></div></figure>';
   html+='<div class="legend"><span style="--c:#187b54">Buy</span><span style="--c:#b3483d">Sell</span>'+this.legend.map(l=>'<span style="--c:'+l.color+'">'+escape(this.label(l.id))+'</span>').join('')+'</div>';
   html+=title(t.statistics,t.independent)+'<div class="stats">'+metric(t.total,stats.total,t.evaluated+' '+stats.evaluated+' · '+t.pending+' '+stats.pending)+metric(t.positive,this.share(stats.positive,stats.evaluated),t.alignedPositive+': '+stats.positive+' '+t.of+' '+stats.evaluated,'up')+metric(t.negative,this.share(stats.negative,stats.evaluated),stats.negative+' '+t.of+' '+stats.evaluated+' · '+t.flat+' '+stats.flat,'down')+metric(t.average,this.percent(stats.average),t.aligned+' · '+t.days[HORIZONS.indexOf(s.horizon)],stats.average!==null&&stats.average>0?'up':stats.average!==null&&stats.average<0?'down':'')+'</div>';
-  html+=title(t.details,sel?this.date(sel.i)+' · '+this.direction(sel.dir):t.choose)+'<div class="detail" aria-live="polite">';
+  html+=title(t.details,sel?this.date(sel.i)+' · '+this.direction(sel.dir):signals.length?t.choose:t.empty)+'<div class="detail" aria-live="polite">';
   if(sel){html+='<h4>'+escape(sel.dir===1?t.rise:t.fall)+'</h4><p class="signal-values">'+this.legend.flatMap(l=>{const v=l.values[sel.i],prev=l.values[sel.i-1];return v===null?[]:['<span>'+escape(this.label(l.id))+': '+this.format(v)+(prev!==null?' ('+escape(t.previous)+' '+this.format(prev)+')':'')+'</span>'];}).join('')+'</p><p>'+escape(t.signal)+' '+this.date(sel.i)+' · '+escape(t.entry)+' '+this.date(sel.entry)+': '+this.price(sel.entryPrice)+'</p>';
    html+=sel.result!==null?'<p>'+escape(t.end)+' '+this.date(sel.end)+': '+this.price(sel.endPrice)+' · <b class="value '+color(sel.result)+'">'+this.percent(sel.result)+'</b></p>':'<p>'+escape(t.insufficient)+'</p>';
-  }else html+='<p>'+escape(this.combined&&signals.length===0?t.zero:t.noSelection)+'</p>';
+  }else html+='<p>'+escape(signals.length===0?(this.combined?t.zero:t.empty):t.noSelection)+'</p>';
   html+='</div>'+title(t.list,String(stats.total))+'<div class="table-box"><table class="signals-table"><thead><tr>'+t.heads.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>';
   html+=rows.length?rows.map(r=>'<tr data-row="'+r.i+'" class="'+(s.selected===r.i?'selected':'')+'"><td><button type="button" data-rowbutton="'+r.i+'">'+this.date(r.i)+'</button></td><td><span class="badge'+(r.dir===-1?' sell':'')+'">'+this.direction(r.dir)+'</span></td><td>'+this.price(r.entryPrice)+'</td><td>'+this.price(r.endPrice)+'</td><td class="'+color(r.result)+'">'+this.percent(r.result)+'</td><td>'+escape(this.status(r.result))+'</td></tr>').join(''):'<tr><td colspan="6">'+escape(this.combined?t.zero:t.empty)+'</td></tr>';
   html+='</tbody></table></div><div class="pagination">'+b(t.prev,'data-control="prevpage"',false,s.page===0)+'<span>'+(s.page+1)+' / '+pages+'</span>'+b(t.next,'data-control="nextpage"',false,s.page+1>=pages)+'</div>';
