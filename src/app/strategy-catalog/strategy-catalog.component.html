@@ -72,7 +72,6 @@
     } @placeholder {<p class="muted"><a [href]="theoryHref(example.practiceSlug,'article-topic-practice')">{{theoryLabels.openPractice}}</a></p>}
       @loading {<p class="muted" role="status">{{theoryLabels.loading}}</p>}
       @error {<p><a [href]="theoryHref(example.practiceSlug,'article-topic-practice')">{{theoryLabels.openPractice}}</a></p>}
-    <p><a [href]="theoryHref(example.practiceSlug,'article-topic-practice')">{{theoryLabels.openPractice}} →</a></p>
    </section>
   }
   <section class="other-theory"><h2>{{theoryLabels.other}}</h2><ul>@for(item of otherTheory;track item.slug+item.fragment){<li><a [href]="theoryHref(item.slug,item.fragment)">{{item.title[lang]}} →</a></li>}</ul></section>

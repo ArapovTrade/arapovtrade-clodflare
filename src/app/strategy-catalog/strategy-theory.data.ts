@@ -44,32 +44,33 @@ export const OTHER_THEORY=[
  {slug:'smart-money-guide',fragment:'topic-08',title:{ru:'Smart Money: вход после ложного пробоя',uk:'Smart Money: вхід після хибного пробою',en:'Smart Money: entry after a false breakout'}}
 ] as const;
 
-const green='#24866c',red='#ad5145',blue='#147ca4',line='#9cb4c4';
-const start='<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" class="theory-diagram"><rect width="160" height="160" fill="#f2f6f9"/><path d="M10 30H150M10 65H150M10 100H150M10 135H150" stroke="#d8e5ed" fill="none"/>';
-function level(y:number,n:string,color=line,left=false){return '<path d="M12 '+y+'H142" stroke="'+color+'" stroke-dasharray="4 3"/><text x="'+(left?12:148)+'" y="'+(y-3)+'" text-anchor="'+(left?'start':'end')+'" font-size="10" fill="#345b70">'+n+'</text>';}
-function dot(x:number,y:number,c:string){return '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'" stroke="white" stroke-width="1.2"/>';}
-function p(d:string,c=blue,dashed=false){return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"'+(dashed?' stroke-dasharray="4 3"':'')+'/>';}
-/** Diagrams use only the named source levels; connecting lines illustrate
- * qualitative movement, not an invented OHLC series or an execution claim. */
+const green='#24866c',red='#ad5145',line='#9cb4c4';
+const start='<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" class="theory-diagram"><rect width="160" height="160" fill="#f2f6f9"/><path d="M9 30H151M9 65H151M9 100H151M9 135H151" stroke="#d8e5ed" fill="none"/>';
+type Candle=readonly [open:number,high:number,low:number,close:number];
+/** Conditional, pedagogical OHLC shapes. Only levels and the exact Price
+ * Action pin bar supplied by the source are literal. Other candle bodies
+ * illustrate the article's qualitative sequence; they are not market data. */
 export function theoryDiagram(id:LearningExample['id'],side:'entry'|'exit'):string{
- let art='';
+ const price=id==='price',entry=side==='entry';
+ const top=price?105:115,bottom=price?96.5:95;
+ const y=(v:number)=>+(12+136*(top-v)/(top-bottom)).toFixed(2);
+ const level=(v:number,n:string,color=line,left=false,offset=0)=>'<path d="M8 '+y(v)+'H150" stroke="'+color+'" stroke-dasharray="4 3"/><text x="'+(left?8:153)+'" y="'+(y(v)-3+offset)+'" text-anchor="'+(left?'start':'end')+'" font-size="10" paint-order="stroke" stroke="#f2f6f9" stroke-width="2" fill="#345b70">'+n+'</text>';
+ const draw=(candles:readonly Candle[])=>candles.map(([o,h,l,c],i)=>{
+  const x=12+i*13.1,col=c>=o?green:red,by=Math.min(y(o),y(c)),height=Math.max(1.5,Math.abs(y(o)-y(c)));
+  return '<g class="theory-candle"><path d="M'+x.toFixed(1)+' '+y(h)+'V'+y(l)+'" stroke="'+col+'" stroke-width="1.5"/><rect x="'+(x-3.6).toFixed(1)+'" y="'+by+'" width="7.2" height="'+height.toFixed(2)+'" rx="0.5" fill="'+col+'"/></g>';
+ }).join('');
+ let art='',candles:readonly Candle[];
  if(id==='smc'){
-  art=level(25,'110')+level(99,'100')+level(124,'98',red)+p('M12 99L30 30L48 99L62 124L77 90L94 95L109 64')+dot(62,124,red);
-  if(side==='entry')art+=dot(94,95,green)+p('M109 64L139 47',green,true);
-  else art+=dot(109,64,green)+p('M109 64L128 103L145 139',red,true)+dot(145,139,red);
-  art+='<text x="93" y="89" text-anchor="middle" font-size="9" fill="#315b72">100.50</text>';
- }else if(id==='price'){
-  art=level(70,'102.50')+level(105,'100')+level(129,'98',red)+p('M12 20L29 48L45 85L54 95');
-  // Pin bar exact O101, H102.5, L98, C102. Only the next candle close 103.5 is given.
-  art+='<path d="M65 70V129" stroke="'+green+'" stroke-width="2"/><rect x="60" y="77" width="10" height="14" rx="1" fill="'+green+'"/>';
-  art+=p('M65 77L95 56')+dot(95,56,green)+'<text x="100" y="47" font-size="10" fill="#315b72">103.50</text>';
-  if(side==='entry')art+=level(62,'103',green,true)+p('M95 56L119 62',green,true)+dot(119,62,green);
-  else art+=level(135,'97.80',red,true)+dot(116,62,green)+p('M95 56L116 62L137 135',red,true)+dot(137,135,red);
+  candles=[[103,105,100,104],[104,110,103,108],[108,108,100,101],[101,102,98,100.8],[100.8,104,100,103],[103,103.5,100.5,101.5],[101.5,106,101,105],...(entry?[[105,108,104,107] as Candle]:[[105,106,99,100] as Candle,[100,101,97,97.8] as Candle])];
+  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(100.5,'100.50',green,true,-1);
+ }else if(price){
+  // Exact source pin bar O101/H102.5/L98/C102, then close 103.5.
+  candles=[[104,104.6,103,103.1],[103.1,103.5,100.8,101.1],[101,102.5,98,102],[102,104,101.8,103.5],[103.5,103.7,103,103.2],...(entry?[[103.2,104.5,103.1,104.2] as Candle]:[[103.2,103.4,100,100.5] as Candle,[100.5,101,97.5,97.7] as Candle])];
+  art=level(102.5,'102.50')+level(100,'100')+level(98,'98',red)+draw(candles)+level(103.5,'103.50')+level(103,'103',green,true,1);
+  if(!entry)art+=level(97.8,'97.80',red,true,10);
  }else{
-  art=level(35,'110')+level(100,'100')+level(124,'98',red)+p('M12 99L26 39L42 100L56 35L70 100L82 124L94 94L103 91L119 22L130 35')+dot(82,124,red);
-  art+='<text x="103" y="87" font-size="9" text-anchor="middle" fill="#315b72">101</text>';
-  if(side==='entry')art+=dot(130,35,green)+p('M130 35L146 13',green,true);
-  else art+=p('M130 35L139 100L147 138',red,true)+dot(147,138,red);
+  candles=[[101,106,100,105],[105,110,104,109],[109,110,100,101],[101,102,98,100.8],[100.8,105,100,104],[104,104.8,101,102],[102,108,101.5,107],[107,113,106,112],[112,112.5,110,111],...(entry?[[111,114,110.5,113] as Candle]:[[111,112,99,100] as Candle,[100,100.5,97,98] as Candle])];
+  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(101,'101',green,true,-2);
  }
  return start+art+'</svg>';
 }

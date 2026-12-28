@@ -45,3 +45,12 @@ test('three untested theory sections cite exact existing examples and reuse orig
   const f=join(root,'dist/project-arapov/browser',lang,'freestudying',slug,'index.html');if(existsSync(f))assert.ok(readFileSync(f,'utf8').includes('id="'+fragment+'"'),f+'#'+fragment);
  }
 });
+test('passive method illustrations use actual candle bodies and wicks with source levels, not connecting price lines',async()=>{
+ const b=await build({entryPoints:[join(root,'src/app/strategy-catalog/strategy-theory.data.ts')],bundle:true,platform:'node',format:'cjs',write:false,logLevel:'silent'});
+ const {theoryDiagram}=new Function('module','exports',b.outputFiles[0].text+';return module.exports;')({exports:{}},{});
+ for(const id of ['smc','price','wyckoff'])for(const side of ['entry','exit']){
+  const svg=theoryDiagram(id,side);assert.match(svg,/viewBox="0 0 160 160"/);const candles=[...svg.matchAll(/<g class="theory-candle"><path d="M([\d.]+) ([\d.]+)V([\d.]+)"[^>]*\/><rect x="([\d.]+)" y="([\d.]+)" width="7.2" height="([\d.]+)"/g)];assert.ok(candles.length>=6&&candles.length<=11);
+  for(const c of candles){const [,x,h,l,bx,by,bh]=c.map(Number);assert.ok(h<=by+0.02&&by+Number(bh)<=l+1.6&&Math.abs(x-bx-3.6)<0.02);}
+  for(const level of id==='smc'?['110','100','98','100.50']:id==='price'?['103.50','102.50','103','100','98',...(side==='exit'?['97.80']:[])]:['110','100','98','101'])assert.ok(svg.includes('>'+level+'</text>'));
+ }
+});
