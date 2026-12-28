@@ -1,4 +1,3 @@
-import { practiceToolIntent, type PracticeToolIntent } from './practice-deep-link';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, ViewChild, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
@@ -11,16 +10,38 @@ import { DealBuilderComponent } from '../deal-builder/deal-builder.component';
 import { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
 import { practiceVisuals } from './practice-visuals.data';
 import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracticeLink } from './material-practice-catalog.data';
-import {STUDY} from './bot-backtest/bot-backtest.study';
+import {TradeJournalComponent,JOURNAL_COPY} from './trade-journal/trade-journal.component';
+import {researchAi,researchBacktests,researchLab} from '../strategy-catalog/research-tiles.data';
 import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl, suppressPracticeReloadAnchor } from './practice-view-state';
 
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
 const labels = {
- ru:{title:'Практикум по трейдингу',intro:["Закрепляйте теорию в 100 тематических заданиях и тренажёрах из курса и статей, 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам.", "В торговом тренажёре анализируйте исторические графики биткоина, размечайте уровни и открывайте учебные сделки. В конструкторе сделки составьте собственный торговый план и проверьте его результат.", "В лаборатории сигналов исследуйте точность направления 15 индикаторов и 9 комбинаций, изучайте решения ИИ. Бэктесты торговых ботов, сделок ИИ, усреднения и мартингейла показывают, как стратегии отрабатывали на исторических данных BTC."],library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',retrySolved:'Повторить без потери зачёта',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
- uk:{title:'Практикум з трейдингу',intro:["Закріплюйте теорію у 100 тематичних завданнях і тренажерах із курсу та статей, 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами.", "У торговому тренажері аналізуйте історичні графіки біткоїна, позначайте рівні та відкривайте навчальні угоди. У конструкторі угоди складіть власний торговий план і перевірте його результат.", "У лабораторії сигналів досліджуйте точність напрямку 15 індикаторів і 9 комбінацій, вивчайте рішення ШІ. Бектести торгових ботів, угод ШІ, усереднення й мартингейлу показують, як стратегії спрацьовували на історичних даних BTC."],library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',retrySolved:'Повторити без втрати зарахування',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
- en:{title:'Trading Practice Workshop',intro:["Reinforce the theory with 100 topic-based exercises and trainers from the course and articles, 50 practical exercises, and 64 self-check questions across ten learning routes.", "In the trading simulator, analyse historical Bitcoin charts, mark levels and open practice trades. In the trade builder, create your own trading plan and check its outcome.", "In the signal laboratory, investigate the directional accuracy of 15 indicators and 9 combinations, and explore AI decisions. Backtests of trading bots, AI trades, averaging and Martingale show how strategies performed on historical BTC data."],library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',retrySolved:'Retry without losing credit',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
+ ru:{title:'Практикум по трейдингу',intro:["Закрепляйте теорию в 100 тематических заданиях и тренажёрах из курса и статей, 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам.", "В торговом тренажёре анализируйте исторические графики биткоина, размечайте уровни и открывайте учебные сделки. В конструкторе сделки составьте собственный торговый план и проверьте его результат."],library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',retrySolved:'Повторить без потери зачёта',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
+ uk:{title:'Практикум з трейдингу',intro:["Закріплюйте теорію у 100 тематичних завданнях і тренажерах із курсу та статей, 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами.", "У торговому тренажері аналізуйте історичні графіки біткоїна, позначайте рівні та відкривайте навчальні угоди. У конструкторі угоди складіть власний торговий план і перевірте його результат."],library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',retrySolved:'Повторити без втрати зарахування',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
+ en:{title:'Trading Practice Workshop',intro:["Reinforce the theory with 100 topic-based exercises and trainers from the course and articles, 50 practical exercises, and 64 self-check questions across ten learning routes.", "In the trading simulator, analyse historical Bitcoin charts, mark levels and open practice trades. In the trade builder, create your own trading plan and check its outcome."],library:'Library',routes:'Learning routes',progress:'My progress',solved:'Practical exercises',self:'Self-check',save:'Progress is saved automatically. No registration.',unavailable:'Saving is unavailable in this browser.',route:'Choose a topic',back:'Return to route',active:'Learning route',task:'Practical exercise',question:'Self-check question',choose:'Choose one answer',check:'Check answer',retry:'Try again',retrySolved:'Retry without losing credit',correct:'Correct!',wrong:'Needs review',answer:'Show answer and explanation',theory:'Review the theory',archive:'Historical analysis',original:'Original TradingView publication',frame:'Video frame',chart:'Chart from publication',illustration:'Additional example from the lesson. Its figures may differ from those in the exercise.',zoom:'Enlarge',video:'Related video',chapter:'Open the course chapter',know:'I know the answer',repeat:'Needs review',prev:'Previous',next:'Next',of:'of',example:'Learning scenario',source:'Historical source',done:'Completed',finish:'All exercises in this section are completed',empty:'Choose another topic.'}
 } as const;
+const MANUAL={
+ ru:{title:'Как пользоваться практикумом',note:'Все сделки учебные, без реальных денег. Прогресс и журнал сохраняются в этом браузере без регистрации.',steps:[
+  {id:'practice-material-catalog',title:'Практика из курса и статей',text:'выберите тему и сразу выполняйте задания.'},
+  {id:'practice-route-workshop',title:'Практика по маршрутам',text:'закрепляйте знания и проверяйте себя по выбранному направлению.'},
+  {id:'practice-deal-builder',title:'Конструктор сделки',text:'потренируйтесь составлять план, выбирать вход и рассчитывать риск.'},
+  {id:'practice-free-analysis',title:'Торговый тренажёр',text:'размечайте исторический график, открывайте сделки и проверяйте решения, раскрывая свечи.'},
+  {id:'practice-trade-journal',title:'Личный торговый журнал',text:'наберите серию из 40 закрытых сделок и анализируйте результаты и соблюдение плана.'}]},
+ uk:{title:'Як користуватися практикумом',note:'Усі угоди навчальні, без реальних грошей. Прогрес і журнал зберігаються в цьому браузері без реєстрації.',steps:[
+  {id:'practice-material-catalog',title:'Практика з курсу та статей',text:'оберіть тему й одразу виконуйте завдання.'},
+  {id:'practice-route-workshop',title:'Практика за маршрутами',text:'закріплюйте знання та перевіряйте себе за обраним напрямком.'},
+  {id:'practice-deal-builder',title:'Конструктор угоди',text:'потренуйтеся складати план, обирати вхід і розраховувати ризик.'},
+  {id:'practice-free-analysis',title:'Торговий тренажер',text:'розмічайте історичний графік, відкривайте угоди та перевіряйте рішення, відкриваючи свічки.'},
+  {id:'practice-trade-journal',title:'Особистий торговий журнал',text:'наберіть серію з 40 закритих угод та аналізуйте результати й дотримання плану.'}]},
+ en:{title:'How to use the workshop',note:'All trades are educational, without real money. Progress and the journal are saved in this browser without registration.',steps:[
+  {id:'practice-material-catalog',title:'Practice from the course and articles',text:'choose a topic and go straight to the exercises.'},
+  {id:'practice-route-workshop',title:'Practice by learning route',text:'reinforce your knowledge and check your understanding of a chosen topic.'},
+  {id:'practice-deal-builder',title:'Trade builder',text:'practise planning a trade, choosing an entry and calculating risk.'},
+  {id:'practice-free-analysis',title:'Trading simulator',text:'mark up historical charts, open trades and test decisions by revealing candles.'},
+  {id:'practice-trade-journal',title:'Personal trading journal',text:'complete a series of 40 closed trades and review outcomes and adherence to your plan.'}]}
+} as const;
+
 const catalogLabels = {
  ru:{title:'Практика из курса и статей',subtitle:'Интерактивные задания и тренажёры по темам обучения.',intro:'В разделе «Практика из курса и статей» собраны интерактивные задания и тренажёры по темам. Выберите интересующую тему и переходите непосредственно к практике.'},
  uk:{title:'Практика з курсу та статей',subtitle:'Інтерактивні завдання і тренажери за темами навчання.',intro:'У розділі «Практика з курсу та статей» зібрані інтерактивні завдання і тренажери за темами. Оберіть цікаву для вас тему й переходьте безпосередньо до практики.'},
@@ -28,17 +49,10 @@ const catalogLabels = {
 } as const;
 
 
-const backtestTiles={
- ru:[{mode:'bot',title:'Бэктест торговых ботов и сделок ИИ',description:'От сигналов индикаторов и решений ИИ до закрытия сделок на BTC.',count:'24 правила · 47 решений ИИ',icon:'arrows'},{mode:'averaging',title:'Бэктест усреднения и мартингейла',description:'Проверьте усреднение фиксированной суммой и увеличение позиции после убытка.',count:'2 модели · 365 свечей',icon:'sliders'}],
- uk:[{mode:'bot',title:'Бектест торгових ботів і угод ШІ',description:'Від сигналів індикаторів і рішень ШІ до закриття угод на BTC.',count:'24 правила · 47 рішень ШІ',icon:'arrows'},{mode:'averaging',title:'Бектест усереднення та мартингейлу',description:'Перевірте усереднення фіксованою сумою й збільшення позиції після збитку.',count:'2 моделі · 365 свічок',icon:'sliders'}],
- en:[{mode:'bot',title:'Backtest of trading bots and AI trades',description:'From indicator signals and AI decisions to closing trades on BTC.',count:'24 rules · 47 AI decisions',icon:'arrows'},{mode:'averaging',title:'Averaging and Martingale backtest',description:'Test fixed-amount averaging and increasing the next position after a loss.',count:'2 models · 365 candles',icon:'sliders'}]
-} as const;
-const BACKTEST_IDS=['practice-bot-backtest','practice-averaging-backtest'] as const;
-type BacktestMode='bot'|'averaging';
 const tileLabels = {
- ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',scenarios:'графиков',freeTitle:'Торговый тренажёр',freeDescription:'Исторические графики BTC, разметка графиков и сделки на учебном счёте.',dealTitle:'Конструктор сделки',dealDescription:'От анализа графика и выбора точки входа до расчёта риска и проверки результата.',dealScenarios:'учебных ситуаций',labTitle:'Лаборатория сигналов индикаторов',labDescription:'Историческая проверка отдельных и комбинированных сигналов на BTC/USD.',labCount:'15 индикаторов · 9 комбинаций',aiTitle:'Трейдинг с ИИ',aiDescription:'Проверьте точность направления, выбранного ИИ, на исторических графиках BTC/USD.',aiCount:'47 реальных решений ИИ'},
- uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',scenarios:'графіків',freeTitle:'Торговий тренажер',freeDescription:'Історичні графіки BTC, розмітка графіків та угоди на навчальному рахунку.',dealTitle:'Конструктор угоди',dealDescription:'Від аналізу графіка й вибору точки входу до розрахунку ризику та перевірки результату.',dealScenarios:'навчальних ситуацій',labTitle:'Лабораторія сигналів індикаторів',labDescription:'Історична перевірка окремих і комбінованих сигналів на BTC/USD.',labCount:'15 індикаторів · 9 комбінацій',aiTitle:'Трейдинг зі ШІ',aiDescription:'Перевірте точність напрямку, обраного ШІ, на історичних графіках BTC/USD.',aiCount:'47 реальних рішень ШІ'},
- en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',scenarios:'charts',freeTitle:'Trading simulator',freeDescription:'Historical BTC charts, chart markup and trades in a practice account.',dealTitle:'Trade builder',dealDescription:'From chart analysis and choosing an entry point to calculating risk and checking the result.',dealScenarios:'practice scenarios',labTitle:'Indicator signal lab',labDescription:'Historical evaluation of individual and combined signals on BTC/USD.',labCount:'15 indicators · 9 combinations',aiTitle:'AI Trading',aiDescription:'Check the accuracy of AI-selected directions on historical BTC/USD charts.',aiCount:'47 actual AI decisions'}
+ ru:{materials:'заданий и тренажёров',routesTitle:'Практика по учебным маршрутам',routesDescription:'Задания и самопроверка по десяти направлениям',exercises:'заданий',questions:'вопроса',scenarios:'графиков',freeTitle:'Торговый тренажёр',freeDescription:'Исторические графики BTC, разметка графиков и сделки на учебном счёте.',dealTitle:'Конструктор сделки',dealDescription:'От анализа графика и выбора точки входа до расчёта риска и проверки результата.',dealScenarios:'учебных ситуаций'},
+ uk:{materials:'завдань і тренажерів',routesTitle:'Практика за навчальними маршрутами',routesDescription:'Завдання й самоперевірка за десятьма напрямками',exercises:'завдань',questions:'запитання',scenarios:'графіків',freeTitle:'Торговий тренажер',freeDescription:'Історичні графіки BTC, розмітка графіків та угоди на навчальному рахунку.',dealTitle:'Конструктор угоди',dealDescription:'Від аналізу графіка й вибору точки входу до розрахунку ризику та перевірки результату.',dealScenarios:'навчальних ситуацій'},
+ en:{materials:'exercises and trainers',routesTitle:'Practice by learning route',routesDescription:'Exercises and self-check across ten topics',exercises:'exercises',questions:'questions',scenarios:'charts',freeTitle:'Trading simulator',freeDescription:'Historical BTC charts, chart markup and trades in a practice account.',dealTitle:'Trade builder',dealDescription:'From chart analysis and choosing an entry point to calculating risk and checking the result.',dealScenarios:'practice scenarios'}
 } as const;
 
 const workshopFaq = {
@@ -113,10 +127,10 @@ function selfCheckSource(task: SelfCheck): string {
 }
 
 @Component({
-    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent, TradeJournalComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
-  get strategyLink(){return {ru:{prefix:'Правила входа и выхода собраны в разделе ',title:'«Торговые стратегии в трейдинге»'},uk:{prefix:'Правила входу й виходу зібрані в розділі ',title:'«Торгові стратегії в трейдингу»'},en:{prefix:'Explore the entry and exit rules in ',title:'Trading strategies'}}[this.lang];}
+  get strategyLink(){return {ru:{prefix:'Правила входа и выхода разных торговых систем собраны в разделе ',title:'«Торговые стратегии в трейдинге»'},uk:{prefix:'Правила входу й виходу різних торгових систем зібрані в розділі ',title:'«Торгові стратегії в трейдингу»'},en:{prefix:'Entry and exit rules for different trading systems are collected in ',title:'Trading strategies'}}[this.lang];}
  readonly lang: LearningLanguage;
  readonly routes = learningRoutes;
  readonly materialGroups = materialPracticeGroups;
@@ -143,7 +157,6 @@ export class PracticePageComponent implements OnDestroy {
  private storageListener?:(event:StorageEvent)=>void;
  private stopViewState?:()=>void;
  private trainerAlignment?:AbortController;
- private catalogueIntent:PracticeToolIntent|null=null;
  @ViewChild('freeAnalysis') private freeAnalysis?:FreeAnalysisComponent;
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
    this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
@@ -167,19 +180,12 @@ export class PracticePageComponent implements OnDestroy {
    const w=this.document.defaultView;if(!w)return;
    const doc=this.document,abort=new AbortController(),signal=abort.signal;
    const snapshot=practiceReloadState(doc);
-   const labKey='arapov-practice-lab-view-v1:'+w.location.pathname+w.location.search;
-   const aiKey='arapov-practice-ai-view-v1:'+w.location.pathname+w.location.search;
-   const labTile=doc.getElementById('practice-signal-lab') as HTMLDetailsElement|null;
-   const aiTile=doc.getElementById('practice-ai-trading') as HTMLDetailsElement|null;
-   const backtestTiles=BACKTEST_IDS.map(id=>({id,key:'arapov-practice-'+id+'-view-v1:'+w.location.pathname+w.location.search,tile:doc.getElementById(id) as HTMLDetailsElement|null}));
-   const savedTool=(key:string)=>{try{const v=JSON.parse(w.sessionStorage.getItem(key)??'null');return v?.hash===w.location.hash&&typeof v.open==='boolean'?v.open:null;}catch{return null;}};
    let restoring=!!snapshot,frame=0;
    const save=()=>{
      if(restoring||signal.aborted)return;
      const tile=PRACTICE_TILE_IDS.find(id=>(doc.getElementById(id) as HTMLDetailsElement|null)?.open)??null;
      const group=tile==='practice-material-catalog'?doc.querySelector<HTMLElement>('.practice-material-group[open]')?.dataset['catalogGroup']??null:null;
      savePracticeView(doc,{hash:w.location.hash,y:practiceScrollY(doc),tile,group,route:this.selectedRoute(),mode:this.mode(),index:this.currentIndex()});
-     try{w.sessionStorage.setItem(labKey,JSON.stringify({hash:w.location.hash,open:!!labTile?.open}));w.sessionStorage.setItem(aiKey,JSON.stringify({hash:w.location.hash,open:!!aiTile?.open}));for(const b of backtestTiles)w.sessionStorage.setItem(b.key,JSON.stringify({hash:w.location.hash,open:!!b.tile?.open}));}catch{}
    };
    const scheduleSave=()=>{if(restoring||frame||signal.aborted)return;frame=w.requestAnimationFrame(()=>{frame=0;save();});};
    let resize:ResizeObserver|undefined;
@@ -200,9 +206,6 @@ export class PracticePageComponent implements OnDestroy {
      // Persisted explicit closure overrides the stale URL fragment, and restore
      // the route's exact mode/index before measuring its rendered height.
      for(const id of PRACTICE_TILE_IDS){const tile=doc.getElementById(id) as HTMLDetailsElement|null;if(tile)tile.open=id===snapshot.tile;}
-     if(labTile){labTile.open=snapshot.tile===null&&(savedTool(labKey)??w.location.hash==='#practice-signal-lab');if(labTile.open)this.mountSignalLab();}
-     if(aiTile){aiTile.open=snapshot.tile===null&&(savedTool(aiKey)??w.location.hash==='#practice-ai-trading');if(aiTile.open)this.mountAiTrading();}
-     for(const b of backtestTiles){if(b.tile){b.tile.open=snapshot.tile===null&&(savedTool(b.key)??w.location.hash==='#'+b.id);if(b.tile.open)this.mountBacktest(b.id);}}
      if(snapshot.tile==='practice-material-catalog'&&snapshot.group){
        const group=doc.getElementById(this.materialGroupFragment(snapshot.group)) as HTMLDetailsElement|null;if(group)group.open=true;
      }
@@ -234,49 +237,20 @@ export class PracticePageComponent implements OnDestroy {
  get catalog(){return catalogLabels[this.lang];}
  get tiles(){return tileLabels[this.lang];}
  get faq(){return workshopFaq[this.lang];}
- get backtests(){return backtestTiles[this.lang];}
- get study(){return STUDY[this.lang];}
+ get researchLinks(){return [{id:'practice-signal-lab',title:researchLab[this.lang].title},{id:'practice-ai-trading',title:researchAi[this.lang].title},...researchBacktests[this.lang].map(c=>({id:'practice-'+c.mode+'-backtest',title:c.title}))];}
+ researchQuery(){return this.document.defaultView?.location.search??'';}
+ get manual(){return MANUAL[this.lang];}
+ get journalCopy(){return JOURNAL_COPY[this.lang];}
+ goToPractice(id:string,event:MouseEvent){
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const view=this.document.defaultView;if(!view)return;
+   event.preventDefault();
+   if(view.location.hash!=='#'+id)view.history.pushState(view.history.state,'',view.location.pathname+view.location.search+'#'+id);
+   this.syncHash();
+   if(id==='practice-material-catalog'||id==='practice-route-workshop')view.requestAnimationFrame(()=>this.document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));
+ }
  openFreeAnalysisTile(event:Event,analysis:FreeAnalysisComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open)analysis.open();}
- openSignalLab(event:Event){if((event.currentTarget as HTMLDetailsElement|null)?.open)this.mountSignalLab();}
- private mountSignalLab(){
-   const host=this.document.getElementById('signal-lab-host');if(!host||!this.document.defaultView)return;
-   let lab=host.querySelector('app-signal-lab');const fresh=!lab;if(!lab)lab=this.document.createElement('app-signal-lab');
-   if(lab.getAttribute('lang')!==this.lang)lab.setAttribute('lang',this.lang);
-   this.applyCatalogueIntent(lab,'practice-signal-lab');if(fresh)host.appendChild(lab);
-   if(!this.document.getElementById('signal-lab-module')){
-     const script=this.document.createElement('script');script.id='signal-lab-module';script.type='module';script.src='/assets/signal-lab/lab.js';
-     script.onerror=()=>script.remove();this.document.head.appendChild(script);
-   }
- }
- openAiTrading(event:Event){if((event.currentTarget as HTMLDetailsElement|null)?.open)this.mountAiTrading();}
- private mountAiTrading(){
-   const host=this.document.getElementById('ai-trading-host');if(!host||!this.document.defaultView)return;
-   let lab=host.querySelector('app-ai-trading');if(!lab){lab=this.document.createElement('app-ai-trading');host.appendChild(lab);}
-   lab.setAttribute('lang',this.lang);
-   if(!this.document.getElementById('ai-trading-module')){
-     const script=this.document.createElement('script');script.id='ai-trading-module';script.type='module';script.src='/assets/ai-trading/lab.js';
-     script.onerror=()=>script.remove();this.document.head.appendChild(script);
-   }
- }
- openBacktest(event:Event,mode:BacktestMode){if((event.currentTarget as HTMLDetailsElement|null)?.open)this.mountBacktest('practice-'+mode+'-backtest');}
- private mountBacktest(id:string){
-   const mode=BACKTEST_IDS.includes(id as typeof BACKTEST_IDS[number])?id.split('-')[1]:'';
-   if(!mode)return;
-   const host=this.document.getElementById(mode+'-backtest-host');if(!host||!this.document.defaultView)return;
-   let lab=host.querySelector('app-bot-backtest');const fresh=!lab;if(!lab){lab=this.document.createElement('app-bot-backtest');lab.setAttribute('lang',this.lang);lab.setAttribute('mode',mode);}
-   this.applyCatalogueIntent(lab,id);if(fresh)host.appendChild(lab);
-   if(!this.document.getElementById('bot-backtest-module')){
-     const script=this.document.createElement('script');script.id='bot-backtest-module';script.type='module';script.src='/assets/bot-backtest/lab.js';
-     script.onerror=()=>script.remove();this.document.head.appendChild(script);
-   }
- }
- private applyCatalogueIntent(element:Element,tile:string){
-   const intent=this.catalogueIntent;if(!intent||intent.tile!==tile)return;
-   this.catalogueIntent=null; // only explicit navigation, not reopen or restore
-   element.removeAttribute(intent.attr==='data-rule'?'data-view':'data-rule');
-   element.setAttribute(intent.attr,intent.value);
- }
- private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el){el.open=true;if(id==='practice-signal-lab')this.mountSignalLab();if(id==='practice-ai-trading')this.mountAiTrading();if(BACKTEST_IDS.includes(id as typeof BACKTEST_IDS[number]))this.mountBacktest(id);}}
+ private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}
  rememberMaterialGroup(group:MaterialPracticeGroup,event:MouseEvent){
@@ -298,9 +272,6 @@ export class PracticePageComponent implements OnDestroy {
  private save(choices:Record<string,number>,known:string[],solved=this.state().solved){this.state.set({choices,known,solved});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify({...this.state(),optionsVersion}));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private syncHash(initial=false){
    const view=this.document.defaultView;const hash=view?.location.hash??'';
-   // A browser reload restores its saved open/closed view first. Fresh
-   // catalogue navigation applies an allowlisted rule/view once.
-   this.catalogueIntent=initial&&practiceReloadState(this.document)?null:practiceToolIntent(view?.location.search??'',hash);
    // These anchors reveal a catalogue or the simulator rather than choosing
    // another route. A same-page visit must keep the current exercise and mode.
    const group=this.materialGroups.find(item=>hash==='#'+this.materialGroupFragment(item.id));
@@ -314,18 +285,19 @@ export class PracticePageComponent implements OnDestroy {
      if(!initial)return;
    }
    const trainer=hash==='#practice-free-analysis'||hash==='#practice-replay-workshop'||hash==='#historical-replay'||this.routes.some(r=>hash==='#replay-route-'+r.id);
-   const builder=hash==='#practice-deal-builder',lab=hash==='#practice-signal-lab',ai=hash==='#practice-ai-trading',bt=BACKTEST_IDS.find(id=>hash==='#'+id);
-   if(trainer||builder||lab||ai||bt){
-     const tile=bt??(ai?'practice-ai-trading':lab?'practice-signal-lab':builder?'practice-deal-builder':'practice-free-analysis');
+   if(this.researchLinks.some(item=>'#'+item.id===hash)&&/\/trading-practice\/?$/.test(view?.location.pathname??'')&&view){view.location.replace('/'+this.lang+'/freestudying/trading-strategies'+view.location.search+hash);return;}
+   const builder=hash==='#practice-deal-builder',journal=hash==='#practice-trade-journal';
+   if(trainer||builder||journal){
+     const tile=journal?'practice-trade-journal':builder?'practice-deal-builder':'practice-free-analysis';
      // On an actual reload, let the saved view restore either an explicitly
      // closed lazy tool or its open state before requesting the module.
-     if(!((lab||ai||bt)&&initial&&practiceReloadState(this.document)))this.expandTile(tile);
+     this.expandTile(tile);
      if(!suppressPracticeReloadAnchor(this.document,hash.slice(1)))this.alignTrainer(hash,tile);
      if(!initial)return;
    }
    else{this.trainerAlignment?.abort();if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');}
    // Legacy route-specific replay bookmarks now open the same unrestricted demo.
-   const id=trainer||builder||lab||ai||bt?'':hash.replace(/^#practice-(?:route|topic)-/,'');
+   const id=trainer||builder||journal?'':hash.replace(/^#practice-(?:route|topic)-/,'');
    const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
    this.select(route.id,false);
  }

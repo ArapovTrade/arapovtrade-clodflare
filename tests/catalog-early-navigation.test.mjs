@@ -52,4 +52,9 @@ test('early workshop reload preserves old trainer bookmarks and does not reserve
  }
 });
 
-test('new lab fragment is owned by the workshop and its local reload state',()=>{const source=readFileSync(new URL('../src/app/practice/practice-page.component.ts',import.meta.url),'utf8');assert.ok(source.includes("hash==='#practice-signal-lab'"));assert.ok(source.includes('arapov-practice-lab-view-v1:'));});
+test('old laboratory fragment redirects to strategies which owns the lazy research module',()=>{
+ const practice=readFileSync(new URL('../src/app/practice/practice-page.component.ts',import.meta.url),'utf8');
+ const strategy=readFileSync(new URL('../src/app/strategy-catalog/strategy-catalog.component.ts',import.meta.url),'utf8');
+ assert.ok(practice.includes("id:'practice-signal-lab'"));assert.ok(practice.includes("view.location.replace('/'+this.lang+'/freestudying/trading-strategies'"));
+ assert.ok(!practice.includes('arapov-practice-lab-view-v1:'));assert.ok(strategy.includes('private mountSignalLab'));assert.ok(strategy.includes("'#practice-signal-lab'"));
+});

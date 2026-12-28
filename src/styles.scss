@@ -4879,17 +4879,14 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   pointer-events: none !important;
 }
 
-// Keep every sidebar link reachable on ordinary-height desktop displays.
-// A shorter sidebar stays sticky without an inner scroll; tall content scrolls
-// inside the available viewport. The tablet/mobile layout remains unchanged.
+// The sidebar follows ordinary document scrolling: no nested desktop scrollbar.
+// All categories and popular links remain reachable by scrolling the page.
 @media (min-width: 1201px) {
   .main-container_side-bar_groups {
-    max-height: calc(100vh - 40px);
-    max-height: calc(100dvh - 40px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    scroll-padding-block: 8px;
+    position: relative !important;
+    top: auto !important;
+    max-height: none;
+    overflow: visible;
   }
 }
 

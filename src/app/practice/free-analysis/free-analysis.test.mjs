@@ -567,3 +567,40 @@ test('the last candle allows settlement but never a new entry, across all 30 his
   assert.equal(m.canOpenDemoTrade(settled,cs),false);
  }
 });
+
+test('journal records each settled trade with exact existing balance, fees, actual entry and exit dates',()=>{
+ const c=cases[0],d=cases[1],cs=cases;let s={id:c.id,attempts:{},realizedNet:37,tradeBarrier:'initial'};
+ const update=n=>{s=m.applyDemoAttempt(s,cs,c.id,s.attempts[c.id]??m.emptyAttempt(),n);};
+ const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,[a,b]);
+ let a=m.emptyAttempt();update(m.openDemoTrade(a,c,'long','A'));a=s.attempts[c.id];update(m.openDemoTrade(a,c,'short','B'));
+ a=s.attempts[c.id];update(m.advanceAttempt(a,c,3));a=s.attempts[c.id];const before=m.demoAccount(s,cs);
+ const b=before.positions.find(p=>p.position.tradeEpoch==='B').outcome;
+ update({...a,closedAtDay:a.days});assert.equal(s.journal.length,1);
+ const record=s.journal[0];assert.equal(record.id,'B');assert.equal(record.reason,'manual');assert.equal(record.entry,b.fill);assert.equal(record.exit,b.result.exit);assert.equal(record.entryDate,b.date);assert.equal(record.exitDate,b.result.date);approx(record.fees,b.result.fees);approx(record.net,b.result.net);approx(record.balanceBefore,10037);approx(record.balanceAfter,m.demoAccount(s,cs).balance);
+ const retry=m.applyDemoAttempt(s,cs,c.id,a,{...a,closedAtDay:a.days});assert.deepEqual(retry.journal,s.journal);
+ const switched=m.switchDemoCase(s,cs,d.id,'switch','initial',c.id);assert.equal(switched.journal.length,2);assert.equal(switched.journal[1].reason,'forced');approx(switched.journal[1].balanceAfter,before.equity);
+ const restored=m.restoreFreeState(JSON.stringify(switched),cs);assert.deepEqual(restored.journal,switched.journal);
+ const reset=m.resetDemoAccount(restored,cs,'reset','switch');assert.deepEqual(reset.journal,restored.journal);assert.equal(reset.journalSeries,'reset');assert.equal(m.demoAccount(reset,cs).balance,10000);
+ const discarded=m.openDemoTrade(reset.attempts[d.id]??m.emptyAttempt(),d,'long','discarded');const opened=m.applyDemoAttempt(reset,cs,d.id,reset.attempts[d.id]??m.emptyAttempt(),discarded);const rere=m.resetDemoAccount(opened,cs,'reset-2','reset');assert.deepEqual(rere.journal,reset.journal);
+ assert.equal(m.parseJournal([...switched.journal,record,{...record,id:'bad',net:Infinity}]).length,2);
+});
+test('journal 40-trade series calculates exact realized statistics, zero trades excluded from gain/loss averages',()=>{
+ const series=Array.from({length:40},(_,i)=>i%4===0?100:i%4===1?-50:0);let balance=10000;
+ const rows=series.map(net=>{const before=balance;balance+=net;return {net,balanceBefore:before,balanceAfter:balance};});
+ const stats=m.journalStats(rows);assert.equal(stats.start,10000);assert.equal(stats.end,10500);assert.equal(stats.net,500);assert.equal(stats.win,10);assert.equal(stats.loss,10);assert.equal(stats.flat,20);assert.equal(stats.winRate,25);assert.equal(stats.avgWin,100);assert.equal(stats.avgLoss,-50);assert.ok(Math.abs(stats.drawdown-50/10100*100)<1e-12);
+ assert.equal(m.journalStats([]).winRate,null);
+});
+test('40 actual historical trades reconcile journal entries, account balance and closed-balance drawdown',()=>{
+ let s={id:cases[0].id,attempts:{},tradeBarrier:'initial'};const cs=cases;
+ for(let i=0;i<40;i++){
+  const c=cs[Math.floor(i/5)];
+  if(s.id!==c.id)s=m.switchDemoCase(s,cs,c.id,'nav-'+i,m.demoBarrier(s),s.id);
+  const base=s.attempts[c.id]??m.emptyAttempt();s=m.applyDemoAttempt(s,cs,c.id,base,m.openDemoTrade(base,c,i%2?'short':'long','journal-'+i));
+  const a=s.attempts[c.id];s=m.applyDemoAttempt(s,cs,c.id,a,m.advanceAttempt(a,c,1));
+  const advanced=s.attempts[c.id];s=m.applyDemoAttempt(s,cs,c.id,advanced,{...advanced,closedAtDay:advanced.days});
+ }
+ assert.equal(s.journal.length,40);assert.equal(new Set(s.journal.map(r=>r.id)).size,40);
+ const total=s.journal.reduce((acc,r)=>acc+r.net,0);assert.ok(Math.abs(total-s.realizedNet)<1e-8);
+ assert.ok(Math.abs(m.journalStats(s.journal).end-m.demoAccount(s,cs).balance)<1e-8);
+ assert.deepEqual(m.restoreFreeState(JSON.stringify(s),cs).journal,s.journal);
+});

@@ -31,7 +31,9 @@ test('catalog metadata, sitemap, sidebar and precise links exist in all local SS
   assert.ok(sitemap.includes('<loc>'+url+'</loc>'));
   const f=join(root,'dist/project-arapov/browser',lang,'freestudying/trading-strategies/index.html');if(!existsSync(f))continue;
   const html=readFileSync(f,'utf8');assert.match(html,/<h1[^>]*>[^<]+<\/h1>/);assert.ok(html.includes('rel="canonical" href="'+url+'"')||html.includes('href="'+url+'" rel="canonical"'));
-  for(const r of records){assert.ok(html.includes('id="strategy-'+r.id+'"'));assert.ok(html.includes('?rule='+r.id+'#practice-signal-lab'));assert.ok(html.includes('?rule='+r.id+'#practice-bot-backtest'));}
+  for(const r of records){assert.ok(html.includes('id="strategy-'+r.id+'"'));assert.ok(html.includes('/'+lang+'/freestudying/trading-strategies?rule='+r.id+'#practice-signal-lab'));assert.ok(html.includes('/'+lang+'/freestudying/trading-strategies?rule='+r.id+'#practice-bot-backtest'));}
+  for(const id of ['practice-signal-lab','practice-ai-trading','practice-bot-backtest','practice-averaging-backtest','research-study-heading'])assert.ok(html.includes('id="'+id+'"'),id);
+  assert.ok(html.includes('13,97%')||html.includes('13.97%'));
   assert.ok(html.includes('trading-strategies.webp'));assert.ok(html.includes('trade-examples'));
  }
 });

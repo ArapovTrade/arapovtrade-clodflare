@@ -12,7 +12,11 @@ import { PATTERNS,PATTERN_LABELS,patternDiagram } from './strategy-patterns.data
 import { CANDLESTICKS,CANDLE_LABELS,candlestickDiagram } from './strategy-candlestick.data';
 import { FIBONACCI,FIB_LABELS,fibonacciDiagram } from './strategy-fibonacci.data';
 
+import {researchAi,researchBacktests,researchLab} from './research-tiles.data';
+import {STUDY} from '../practice/bot-backtest/bot-backtest.study';
+import {practiceToolIntent} from '../practice/practice-deep-link';
 type Lang='ru'|'uk'|'en';
+const BACKTEST_IDS=['practice-bot-backtest','practice-averaging-backtest'] as const;
 @Component({
  selector:'app-strategy-catalog',standalone:true,imports:[LibraryArticleComponent,RouterLink],
  templateUrl:'./strategy-catalog.component.html',styleUrl:'./strategy-catalog.component.scss'
@@ -42,8 +46,8 @@ export class StrategyCatalogComponent implements OnDestroy {
  private detailNodes():HTMLDetailsElement[]{return Array.from(this.doc.querySelectorAll<HTMLDetailsElement>('.strategy-page details.rule[id],.strategy-page details.method-practice[id]'));}
  private restoreNavigation():boolean{
   const win=this.doc.defaultView;if(!win)return false;const old=win.history.state?.strategyCatalog;
-  if(old?.path!==win.location.pathname||(old.hash??'')!==win.location.hash||!Number.isInteger(old.section)||old.section< -1||old.section>=this.tabNames.length)return false;
-  this.section.set(old.section);
+  if(old?.path!==win.location.pathname||(old.hash??'')!==win.location.hash||!Number.isInteger(old.section)||old.section< -1||old.section>=this.tabNames.length+4)return false;
+  this.section.set(old.section);this.mountResearch(old.section,true);
   if(['all','single','combo'].includes(old.filter))this.filter.set(old.filter);
   if(typeof old.query==='string')this.query.set(old.query);
   if(old.quiz&&typeof old.quiz==='object'){const values:Record<string,{step:number;choice:number|null}>={};for(const id of Object.keys(this.quizzes)){const q=old.quiz[id];if(q&&(q.step===0||q.step===1)&&(q.choice===null||q.choice===0||q.choice===1))values[id]={step:q.step,choice:q.choice};}this.quizState.set(values);}
@@ -55,8 +59,8 @@ export class StrategyCatalogComponent implements OnDestroy {
  private openAnchor(){
   const win=this.doc.defaultView;if(!win)return;const anchor=win.location.hash.slice(1);if(!anchor)return;
   const target=this.doc.getElementById(anchor);const panel=target?.closest<HTMLElement>('.catalog-module');const index=panel?Number(panel.id.slice('catalog-module-'.length)):-1;
-  if(!Number.isInteger(index)||index<0||index>=this.tabNames.length||!target)return;
-  this.section.set(index);if(index===0&&target.closest('.rule[id]')){this.filter.set('all');this.query.set('');}
+  if(!Number.isInteger(index)||index<0||index>=this.tabNames.length+4||!target)return;
+  this.section.set(index);this.mountResearch(index,true);if(index===0&&target.closest('.rule[id]')){this.filter.set('all');this.query.set('');}
   const open=new Set(this.openDetails());for(let node:HTMLElement|null=target;node&&node!==panel;node=node.parentElement){if(node.tagName==='DETAILS'&&node.id)open.add(node.id);}this.openDetails.set(open);
   win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});this.saveSection(win.scrollY);}));
  }
@@ -69,14 +73,14 @@ export class StrategyCatalogComponent implements OnDestroy {
  }
  toggleSection(index:number,event:MouseEvent){event.preventDefault();if(this.section()===index){this.section.set(-1);this.saveSection();return;}this.setSection(index);}
  setSection(index:number){
-  if(!Number.isInteger(index)||index<0||index>=this.tabNames.length)return;
-  this.section.set(index);this.saveSection();
+  if(!Number.isInteger(index)||index<0||index>=this.tabNames.length+4)return;
+  this.section.set(index);this.mountResearch(index);this.saveSection();
   const view=this.doc.defaultView;if(!view)return;
   // Only deliberate tile activation scrolls. History restoration sets the
   // signal directly, so Back/reload retains the recorded position.
   view.requestAnimationFrame(()=>view.requestAnimationFrame(()=>{
    if(this.section()!==index)return;
-   const heading=this.doc.getElementById('strategy-section-'+index)?.querySelector<HTMLElement>('h2');
+   const heading=(index<9?this.doc.getElementById('strategy-section-'+index):this.doc.getElementById('catalog-module-'+index))?.querySelector<HTMLElement>('h2');
    if(!heading||!heading.getClientRects().length)return;
    const topBar=Math.max(0,...Array.from(this.doc.querySelectorAll<HTMLElement>('.header,.b-top')).filter(e=>view.getComputedStyle(e).position==='fixed'&&e.getClientRects().length).map(e=>e.getBoundingClientRect().bottom));
    const margin=Math.max(80,topBar+16);
@@ -86,6 +90,47 @@ export class StrategyCatalogComponent implements OnDestroy {
  rememberNavigation(event:MouseEvent){const target=event.target as Element|null;const anchor=target?.closest?.('a[href]') as HTMLAnchorElement|null;const win=this.doc.defaultView;if(!win||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   if(anchor){if(anchor.target!=='_blank'&&anchor.href&&new URL(anchor.href).origin===win.location.origin)this.saveSection(win.scrollY);return;}
   if(target?.closest?.('button,summary,input'))win.requestAnimationFrame(()=>this.saveSection(win.scrollY));
+ }
+
+ get researchLab(){return researchLab[this.lang];}
+ get researchAi(){return researchAi[this.lang];}
+ get researchBacktests(){return researchBacktests[this.lang];}
+ get study(){return STUDY[this.lang];}
+ get researchTitle(){return {ru:'Исследования на исторических данных',uk:'Дослідження на історичних даних',en:'Historical data research'}[this.lang];}
+ private mountResearch(index:number,explicit=false){
+  if(index===9)this.mountSignalLab(explicit);
+  if(index===10)this.mountAiTrading();
+  if(index===11||index===12)this.mountBacktest(BACKTEST_IDS[index-11],explicit);
+ }
+ private mountSignalLab(explicit=false){
+   const host=this.doc.getElementById('signal-lab-host');if(!host||!this.doc.defaultView)return;
+   let lab=host.querySelector('app-signal-lab');const fresh=!lab;if(!lab)lab=this.doc.createElement('app-signal-lab');
+   if(lab.getAttribute('lang')!==this.lang)lab.setAttribute('lang',this.lang);
+   if(explicit){const intent=practiceToolIntent(this.doc.defaultView?.location.search??'','#practice-signal-lab');if(intent?.tile==='practice-signal-lab')lab.setAttribute(intent.attr,intent.value);}if(fresh)host.appendChild(lab);
+   if(!this.doc.getElementById('signal-lab-module')){
+     const script=this.doc.createElement('script');script.id='signal-lab-module';script.type='module';script.src='/assets/signal-lab/lab.js';
+     script.onerror=()=>script.remove();this.doc.head.appendChild(script);
+   }
+ }
+ private mountAiTrading(){
+   const host=this.doc.getElementById('ai-trading-host');if(!host||!this.doc.defaultView)return;
+   let lab=host.querySelector('app-ai-trading');if(!lab){lab=this.doc.createElement('app-ai-trading');host.appendChild(lab);}
+   lab.setAttribute('lang',this.lang);
+   if(!this.doc.getElementById('ai-trading-module')){
+     const script=this.doc.createElement('script');script.id='ai-trading-module';script.type='module';script.src='/assets/ai-trading/lab.js';
+     script.onerror=()=>script.remove();this.doc.head.appendChild(script);
+   }
+ }
+ private mountBacktest(id:string,explicit=false){
+   const mode=BACKTEST_IDS.includes(id as typeof BACKTEST_IDS[number])?id.split('-')[1]:'';
+   if(!mode)return;
+   const host=this.doc.getElementById(mode+'-backtest-host');if(!host||!this.doc.defaultView)return;
+   let lab=host.querySelector('app-bot-backtest');const fresh=!lab;if(!lab){lab=this.doc.createElement('app-bot-backtest');lab.setAttribute('lang',this.lang);lab.setAttribute('mode',mode);}
+   if(explicit){const intent=practiceToolIntent(this.doc.defaultView?.location.search??'','#'+id);if(intent?.tile===id){lab.removeAttribute(intent.attr==='data-rule'?'data-view':'data-rule');lab.setAttribute(intent.attr,intent.value);}}if(fresh)host.appendChild(lab);
+   if(!this.doc.getElementById('bot-backtest-module')){
+     const script=this.doc.createElement('script');script.id='bot-backtest-module';script.type='module';script.src='/assets/bot-backtest/lab.js';
+     script.onerror=()=>script.remove();this.doc.head.appendChild(script);
+   }
  }
 
  readonly t=COPY[this.lang]; readonly exit=EXIT_COPY[this.lang];
@@ -129,7 +174,7 @@ export class StrategyCatalogComponent implements OnDestroy {
  percentage(n:number|null,signed=false){return n===null?'—':(signed&&n>0?'+':'')+n.toLocaleString(this.lang==='en'?'en-US':this.lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
  ratio(n:number,total:number){return total?this.percentage(n/total*100):'—';}
  date(date:string|null){if(!date)return this.t.scheme;const [y,m,d]=date.split('-');return this.lang==='en'?date:d+'.'+m+'.'+y;}
- work(tile:string,param?:{key:'rule'|'view';value:string}){return '/'+this.lang+'/freestudying/trading-practice'+(param?'?'+param.key+'='+encodeURIComponent(param.value):'')+'#'+tile;}
+ work(tile:string,param?:{key:'rule'|'view';value:string}){return '/'+this.lang+'/freestudying/trading-strategies'+(param?'?'+param.key+'='+encodeURIComponent(param.value):'')+'#'+tile;}
  theoryHref(slug:string,fragment:string){return '/'+this.lang+'/freestudying/'+slug+(fragment?'#'+fragment:'');}
  legendText(id:string){const names:Record<string,Record<Lang,string>>={upper:{ru:'Верхняя граница',uk:'Верхня межа',en:'Upper band'},lower:{ru:'Нижняя граница',uk:'Нижня межа',en:'Lower band'},high20:{ru:'Макс. 20 дней',uk:'Макс. 20 днів',en:'20-day high'},low20:{ru:'Мин. 20 дней',uk:'Мін. 20 днів',en:'20-day low'},Signal:{ru:'Сигнальная',uk:'Сигнальна',en:'Signal'},Histogram:{ru:'Гистограмма',uk:'Гістограма',en:'Histogram'},rsi:{ru:'RSI',uk:'RSI',en:'RSI'},macd:{ru:'MACD',uk:'MACD',en:'MACD'},stoch:{ru:'Stochastic',uk:'Stochastic',en:'Stochastic'},stochrsi:{ru:'Stochastic RSI',uk:'Stochastic RSI',en:'Stochastic RSI'},cci:{ru:'CCI',uk:'CCI',en:'CCI'},dmi:{ru:'DMI / ADX',uk:'DMI / ADX',en:'DMI / ADX'},williams:{ru:'Williams %R',uk:'Williams %R',en:'Williams %R'},ao:{ru:'AO',uk:'AO',en:'AO'}};return names[id]?.[this.lang]??id;}
  get legendLabels(){return {ru:{price:'На цене',levels:'Пунктир — уровни'},uk:{price:'На ціні',levels:'Пунктир — рівні'},en:{price:'On price',levels:'Dashed — levels'}}[this.lang];}

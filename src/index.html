@@ -42,7 +42,7 @@
             const path = location.pathname + location.search, hash = location.hash;
             const nav = performance.getEntriesByType('navigation')[0];
             const s = JSON.parse(sessionStorage.getItem('arapov-practice-view-v1:' + path) || 'null');
-            const tiles = ['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder'];
+            const tiles = ['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-trade-journal'];
             const savedTile = s?.tile === 'practice-replay-workshop' ? 'practice-free-analysis' : s?.tile;
             if (nav?.type === 'reload' && s && s.hash === hash && Number.isFinite(s.y) && s.y >= 0 && s.y <= 1000000 &&
                 (savedTile === null || tiles.includes(savedTile)) && (s.group === null || /^[a-z-]+$/.test(s.group)) &&

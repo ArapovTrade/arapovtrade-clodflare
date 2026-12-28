@@ -22,7 +22,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
 // A burst of closely spaced content releases exceeded the old 512 MiB
 // budget while remaining below the static file cap. Keep all 30-day assets.
-const MAX_RETAINED_BYTES = 768 * 1024 * 1024;
+const MAX_RETAINED_BYTES = 800 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
 const LIVE = 'https://arapovtrade.com';
 

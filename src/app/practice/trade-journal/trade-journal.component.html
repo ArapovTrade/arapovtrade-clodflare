@@ -1,0 +1,27 @@
+<section class="journal" aria-labelledby="journal-title">
+ <h2 id="journal-title">{{t.title}}</h2><p>{{t.intro}}</p>
+ @if(initialized()){
+ <div class="toolbar"><label>{{t.series}} <select [value]="activeSeries()" (change)="selectSeries($event)">@for(id of series();track id;let i=$index){<option [value]="id">{{i===0?t.current:t.archive+' '+i}}</option>}</select></label><button type="button" [disabled]="!rows().length" (click)="exportCsv()">{{t.export}}</button></div>
+ <div class="panel progress"><div><strong>{{t.progress}}</strong><b>{{rows().length}} / 40</b></div><div class="track" role="progressbar" [attr.aria-label]="t.progress" aria-valuemin="0" aria-valuemax="40" [attr.aria-valuenow]="rows().length<40?rows().length:40"><span [style.width.%]="rows().length<40?rows().length*2.5:100"></span></div></div>
+ <div class="metrics">
+  <div class="panel"><small>{{t.balance}}</small><strong>{{money(balance())}}</strong></div>
+  <div class="panel"><small>{{t.net}}</small><strong [class.gain]="statistics().net>0" [class.loss]="statistics().net<0">{{rows().length?money(statistics().net,true):'—'}}</strong></div>
+  <div class="panel"><small>{{t.win}}</small><strong>{{percent(statistics().winRate)}}</strong></div>
+  <div class="panel"><small>{{t.avgWin}}</small><strong class="gain">{{money(statistics().avgWin,true)}}</strong></div>
+  <div class="panel"><small>{{t.avgLoss}}</small><strong class="loss">{{money(statistics().avgLoss,true)}}</strong></div>
+  <div class="panel"><small>{{t.dd}}</small><strong>{{percent(statistics().drawdown)}}</strong></div>
+ </div>
+ @if(chart();as c){<div class="panel chart"><h3>{{t.chart}}</h3><div class="chart-label"><span>{{money(c.max)}}</span><span>{{money(c.min)}}</span></div><svg viewBox="0 0 600 128" role="img" [attr.aria-label]="t.chart"><path d="M12 12H588 M12 64H588 M12 116H588" stroke="currentColor" stroke-opacity=".15" fill="none"/><polyline [attr.points]="c.points" stroke="#289dd0" stroke-width="2.6" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>}
+ <div class="metrics review-count"><div class="panel"><small>{{t.followed}}</small><strong class="gain">{{breakdown().followed}}</strong></div><div class="panel"><small>{{t.violation}}</small><strong class="loss">{{breakdown().violation}}</strong></div><div class="panel"><small>{{t.unreviewed}}</small><strong>{{breakdown().unreviewed}}</strong></div></div>
+ <div class="toolbar"><h3>{{t.history}}</h3><label><select [attr.aria-label]="t.history" [value]="filter()" (change)="selectFilter($event)"><option value="all">{{t.all}}</option><option value="win">{{t.profitable}}</option><option value="loss">{{t.losing}}</option><option value="flat">{{t.flat}}</option></select></label></div>
+ @if(!rows().length){<div class="panel empty"><p>{{t.empty}}</p><a [href]="'/'+lang()+'/freestudying/trading-practice#practice-free-analysis'" (click)="openTrainer.emit($event)">{{t.start}} →</a></div>}
+ @for(row of shown();track key(row)){
+  <article class="panel trade"><div class="trade-head"><div><b>{{row.side==='long'?'Buy':'Sell'}} · BTC/USD</b><small>{{row.exitDate}} · {{t.reasons[row.reason]}}</small></div><strong [class.gain]="row.net>0" [class.loss]="row.net<0">{{money(row.net,true)}}</strong></div>
+  <div class="trade-values"><span>{{t.entry}} <b>{{money(row.entry)}}</b></span><span>{{t.exit}} <b>{{money(row.exit)}}</b></span><span>{{t.fee}} <b>{{money(row.fees)}}</b></span></div>
+  <div class="toolbar"><small>{{t[reviews()[key(row)]?.status??'unreviewed']}}</small><button type="button" (click)="beginReview(row)" [attr.aria-expanded]="reviewing()===key(row)">{{t.review}}</button></div>
+  @if(reviewing()===key(row)){<div class="review"><label>{{t.review}}<select [value]="status()" (change)="reviewStatus($event)"><option value="unreviewed">{{t.unreviewed}}</option><option value="followed">{{t.followed}}</option><option value="violation">{{t.violation}}</option></select></label><label>{{t.note}}<textarea [value]="note()" maxlength="1000" rows="3" (input)="reviewNote($event)"></textarea></label><button type="button" (click)="saveReview(row)">{{t.save}}</button>@if(saved()){<small role="status">{{t.saved}}</small>}</div>}
+  </article>
+ }
+ <p class="note">{{t.info}} {{t.local}}</p>@if(unavailable()){<p role="status">{{t.unavailable}}</p>}
+ }@else{<p>{{t.local}}</p>}
+</section>

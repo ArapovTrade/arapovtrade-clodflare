@@ -110,6 +110,45 @@
     </details>}
    </div>
   </section>
+  <section class="course-dashboard catalog-dashboard research-dashboard" [class.course-theme-dark]="dark()" [attr.aria-label]="researchTitle">
+    <h2>{{researchTitle}}</h2>
+    <div class="course-module-grid">
+  <details class="course-module catalog-module" id="catalog-module-9" name="catalog-module" [open]="section()===9">
+    <summary class="catalog-module-summary" (click)="toggleSection(9,$event)">
+      <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-chart.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">10</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{researchLab.title}}</h3>
+      <p class="course-module-description">{{researchLab.description}}</p>
+      <span class="course-module-footer"><span>{{researchLab.count}}</span></span>
+    </summary>
+    <div class="course-module-body"><section id="practice-signal-lab"><h2>{{researchLab.title}}</h2><div id="signal-lab-host"></div></section></div>
+  </details>
+  <details class="course-module catalog-module" id="catalog-module-10" name="catalog-module" [open]="section()===10">
+    <summary class="catalog-module-summary" (click)="toggleSection(10,$event)">
+      <span class="course-module-top"><span class="course-module-icon"><svg class="practice-robot-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 82" width="100" height="82" aria-hidden="true"><defs><linearGradient id="practiceRobotBlue" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#b7edff"/><stop offset=".34" stop-color="#54c7ff"/><stop offset=".72" stop-color="#1496eb"/><stop offset="1" stop-color="#086ebf"/></linearGradient><linearGradient id="practiceRobotGlass" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#e5f5ff"/><stop offset="1" stop-color="#bddffc"/></linearGradient><radialGradient id="practiceRobotShadow"><stop stop-color="#0878c7" stop-opacity=".24"/><stop offset="1" stop-color="#0878c7" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="73" rx="44" ry="9" fill="url(#practiceRobotShadow)"/><path d="M50 24V11" stroke="#168ace" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="url(#practiceRobotBlue)"/><circle cx="48.5" cy="6.5" r="2" fill="#e3f8ff"/><rect x="10" y="35" width="15" height="23" rx="6" fill="#086dbb"/><rect x="75" y="35" width="15" height="23" rx="6" fill="#086dbb"/><rect x="9" y="32" width="15" height="23" rx="6" fill="url(#practiceRobotBlue)"/><rect x="76" y="32" width="15" height="23" rx="6" fill="url(#practiceRobotBlue)"/><rect x="20" y="22" width="65" height="49" rx="14" fill="#086dbb"/><rect x="16" y="18" width="66" height="49" rx="14" fill="url(#practiceRobotBlue)" stroke="#368ed3" stroke-width=".9"/><rect x="22" y="24" width="54" height="37" rx="10" fill="url(#practiceRobotGlass)" stroke="#73bce9" stroke-width=".8"/><rect x="30" y="33" width="13" height="14" rx="4" fill="url(#practiceRobotBlue)"/><rect x="55" y="33" width="13" height="14" rx="4" fill="url(#practiceRobotBlue)"/><path d="M42 52h14" stroke="#168ace" stroke-width="3.5" stroke-linecap="round"/><path d="M28 26h39" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></svg></span><span class="course-module-index">11</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{researchAi.title}}</h3>
+      <p class="course-module-description">{{researchAi.description}}</p>
+      <span class="course-module-footer"><span>{{researchAi.count}}</span></span>
+    </summary>
+    <div class="course-module-body"><section id="practice-ai-trading"><h2>{{researchAi.title}}</h2><div id="ai-trading-host"></div></section></div>
+  </details>
+  @for(card of researchBacktests;track card.mode;let i=$index){
+  <details class="course-module catalog-module" [id]="'catalog-module-'+(i+11)" name="catalog-module" [open]="section()===i+11">
+    <summary class="catalog-module-summary" (click)="toggleSection(i+11,$event)">
+      <span class="course-module-top"><span class="course-module-icon"><img [src]="'/assets/img/content/course-module-'+card.icon+'.svg'" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">{{i+12}}</span><span class="course-module-chevron" aria-hidden="true"></span></span>
+      <h3 class="course-module-title">{{card.title}}</h3>
+      <p class="course-module-description">{{card.description}}</p>
+      <span class="course-module-footer"><span>{{card.count}}</span></span>
+    </summary>
+    <div class="course-module-body"><section [id]="'practice-'+card.mode+'-backtest'"><h2>{{card.title}}</h2><div [id]="card.mode+'-backtest-host'"></div></section></div>
+  </details>
+  }
+    </div>
+  </section>
+  <section class="research-study" aria-labelledby="research-study-heading">
+    <h2 id="research-study-heading">{{study.title}}</h2>
+    @for(paragraph of study.paragraphs;track $index){<p>{{paragraph}}</p>}
+    <p>{{study.limits}} {{study.source}}: <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore ↗</a>.</p>
+  </section>
   <section class="other-theory"><h2>{{theoryLabels.other}}</h2><ul>@for(item of otherTheory;track item.slug+item.fragment){<li><a [href]="theoryHref(item.slug,item.fragment)">{{item.title[lang]}} →</a></li>}</ul></section>
   <p class="muted source-note" [hidden]="section()>2">{{t.source}} <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore ↗</a>.</p>
   <section class="faq"><h2>{{faqTitle}}</h2><div class="faq-box">@for(q of t.faq;track $index){<details><summary>{{q}}</summary><p>{{t.answers[$index]}}</p></details>}</div></section>

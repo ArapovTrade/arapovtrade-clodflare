@@ -13,7 +13,33 @@ export interface BoundarySnapshot {day:number;stop:number|null;target:number|nul
 export interface FreePlan {side:TradeSide;entry:number;stop:number|null;target:number|null;tradeStartDay?:number;boundaryChanges?:BoundarySnapshot[];kind:'market'|'limit'|'stop';}
 export interface FreeTrade {tradeEpoch:string;side:TradeSide;entry:number;stop:number|null;target:number|null;closedAtDay:number|null;tradeStartDay:number|null;boundaryChanges?:BoundarySnapshot[];}
 export interface FreeAttempt {days:number;marks:Mark[];side:TradeSide|null;entry:number|null;stop:number|null;target:number|null;compared:boolean;closedAtDay:number|null;tradeStartDay:number|null;decisionChecked:boolean;completed:boolean;viewWindow:ChartWindow|'auto';boundaryChanges?:BoundarySnapshot[];resetEpoch?:string;tradeEpoch?:string;otherPositions?:FreeTrade[];}
-export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];tradeBarrier?:string;}
+export interface FreeState {id:string;attempts:Record<string,FreeAttempt>;appliedOps?:string[];revision?:number;realizedNet?:number;retiredTradeIds?:string[];tradeBarrier?:string;journal?:JournalTrade[];journalSeries?:string;}
+export interface JournalTrade {
+ id:string;series:string;caseId:string;side:TradeSide;entryDate:string;exitDate:string;
+ entry:number;exit:number;net:number;fees:number;balanceBefore:number;balanceAfter:number;
+ reason:'stop'|'target'|'ambiguous'|'manual'|'forced'|'end';
+}
+export function parseJournal(data:unknown):JournalTrade[]{
+ if(!Array.isArray(data))return [];
+ const seen=new Set<string>();const rows:JournalTrade[]=[];
+ for(const row of data){
+  if(!row||!['id','series','caseId'].every(k=>typeof row[k]==='string'&&row[k].length>0&&row[k].length<=120)||!['long','short'].includes(row.side)||!['stop','target','ambiguous','manual','forced','end'].includes(row.reason)||!['entryDate','exitDate'].every(k=>typeof row[k]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(row[k]))||!['entry','exit','net','fees','balanceBefore','balanceAfter'].every(k=>typeof row[k]==='number'&&Number.isFinite(row[k]))||row.entry<=0||row.exit<=0||row.fees<0||Math.abs(row.balanceBefore+row.net-row.balanceAfter)>1e-6)continue;
+  const key=row.series+':'+row.id;if(seen.has(key))continue;seen.add(key);
+  rows.push({id:row.id,series:row.series,caseId:row.caseId,side:row.side,entryDate:row.entryDate,exitDate:row.exitDate,entry:row.entry,exit:row.exit,net:row.net,fees:row.fees,balanceBefore:row.balanceBefore,balanceAfter:row.balanceAfter,reason:row.reason});
+ }
+ return rows;
+}
+export function journalStats(rows:readonly JournalTrade[]){
+ const start=rows[0]?.balanceBefore??FREE_EQUITY, end=rows.at(-1)?.balanceAfter??start;
+ let peak=start,drawdown=0,win=0,loss=0,gains=0,losses=0;
+ for(const row of rows){peak=Math.max(peak,row.balanceAfter);if(peak>0)drawdown=Math.max(drawdown,(peak-row.balanceAfter)/peak*100);if(row.net>0){win++;gains+=row.net;}else if(row.net<0){loss++;losses+=row.net;}}
+ return {start,end,net:end-start,win,loss,flat:rows.length-win-loss,winRate:rows.length?100*win/rows.length:null,avgWin:win?gains/win:null,avgLoss:loss?losses/loss:null,drawdown:rows.length?drawdown:null};
+}
+function addJournal(state:FreeState,rows:JournalTrade[],caseId:string,p:FreeTrade,o:Extract<FreeOutcome,{status:'filled'}>,realizedBefore:number,forced=false){
+ const series=state.journalSeries??'initial';if(rows.some(r=>r.series===series&&r.id===p.tradeEpoch))return;
+ const balanceBefore=FREE_EQUITY+realizedBefore;
+ rows.push({id:p.tradeEpoch,series,caseId,side:p.side,entryDate:o.date,exitDate:o.result.date,entry:o.fill,exit:o.result.exit,net:o.result.net,fees:o.result.fees,balanceBefore,balanceAfter:balanceBefore+o.result.net,reason:forced?'forced':o.manual?'manual':o.result.reason==='marked'?'end':o.result.reason});
+}
 export function emptyAttempt():FreeAttempt{return {days:0,marks:[],side:null,entry:null,stop:null,target:null,compared:false,closedAtDay:null,tradeStartDay:null,decisionChecked:false,completed:false,viewWindow:'auto',boundaryChanges:[]};}
 /** Free analysis can continue through the already available market archive,
  * while author-scenario cases and their original metadata remain untouched. */
@@ -210,8 +236,9 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
  const realizedNet=typeof data.realizedNet==='number'&&Number.isFinite(data.realizedNet)?data.realizedNet:0;
  const retiredTradeIds=Array.isArray(data.retiredTradeIds)?[...new Set<string>(data.retiredTradeIds.filter((v:unknown):v is string=>typeof v==='string'&&v.length>0&&v.length<=120))]:[];
  const tradeBarrier=typeof data.tradeBarrier==='string'&&data.tradeBarrier.length>0&&data.tradeBarrier.length<=120?data.tradeBarrier:undefined;
+ const journal=parseJournal(data.journal),journalSeries=typeof data.journalSeries==='string'&&data.journalSeries.length>0&&data.journalSeries.length<=120?data.journalSeries:undefined;
  const revision=Number.isInteger(data.revision)&&data.revision>=0?data.revision:0;
- return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(tradeBarrier?{tradeBarrier}:{}),...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
+ return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(journal.length?{journal}:{}),...(journalSeries?{journalSeries}:{}),...(tradeBarrier?{tradeBarrier}:{}),...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
  }catch{return fallback;}
 }
 function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
@@ -393,11 +420,11 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
  const c=cases.find(c=>c.id===caseId);if(!c)return state;
  const latest=state.attempts[caseId]??emptyAttempt(),before=positionMap(latest,c),baseMap=positionMap(base,c);
  if((base.resetEpoch??'')!==(latest.resetEpoch??''))return state;
- let realizedNet=state.realizedNet??0;const retired=new Set(state.retiredTradeIds??[]);
+ let realizedNet=state.realizedNet??0;const retired=new Set(state.retiredTradeIds??[]),journal=[...(state.journal??[])];
  if(reset){
   if(base.days!==latest.days||!sameValue([...baseMap].sort(),[...before].sort()))return state;
-  for(const p of before.values()){const o=outcomeFor(positionAttempt(latest,p),c);if(o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch))realizedNet+=o.result.net;retired.add(p.tradeEpoch);}
-  return {...state,realizedNet,retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:next}};
+  for(const p of before.values()){const o=outcomeFor(positionAttempt(latest,p),c);if(o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch)){addJournal(state,journal,caseId,p,o,realizedNet,true);realizedNet+=o.result.net;}retired.add(p.tradeEpoch);}
+  return {...state,realizedNet,...(journal.length?{journal}:{}),retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:next}};
  }
  const latestTrade=tradeSnapshot(latest,c.id),baseTrade=tradeSnapshot(base,c.id),newTrade=tradeSnapshot(next,c.id);
  const preserve=(a:FreeAttempt)=>({...a,...(latestTrade??{side:null,entry:null,stop:null,target:null,tradeStartDay:null,closedAtDay:null,boundaryChanges:[],tradeEpoch:undefined}),otherPositions:latest.otherPositions});
@@ -415,29 +442,29 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
  }
  for(const [id,p] of before){const updated=map.get(id);if(!updated)continue;
   const old=outcomeFor(positionAttempt(latest,p),c),now=outcomeFor(positionAttempt(chart,updated),c);
-  if(isActiveOutcome(old,latest,c)&&now?.status==='filled'&&now.closed&&!now.entryBarUncertain&&!retired.has(id))realizedNet+=now.result.net;
+  if(isActiveOutcome(old,latest,c)&&now?.status==='filled'&&now.closed&&!now.entryBarUncertain&&!retired.has(id)){addJournal(state,journal,caseId,updated,now,realizedNet);realizedNet+=now.result.net;}
   if(!isActiveOutcome(now,chart,c))retired.add(id);
  }
  const attempt=packPositions(chart,c,map,selected);
- return {...state,realizedNet,retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
+ return {...state,realizedNet,...(journal.length?{journal}:{}),retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
 }
 
 /** The account generation rotates whenever the chart context changes or the
  * account is reset. The barrier is persisted alongside account and attempts. */
 export function demoBarrier(state:FreeState){return state.tradeBarrier??'initial';}
 function clearAccountTrades(state:FreeState,cases:readonly ReplayCase[],settle:boolean,keepCase?:string):FreeState{
- let realizedNet=settle?(state.realizedNet??0):0;const retired=new Set<string>(settle?state.retiredTradeIds??[]:[]),attempts={...state.attempts};
+ let realizedNet=settle?(state.realizedNet??0):0;const retired=new Set<string>(settle?state.retiredTradeIds??[]:[]),attempts={...state.attempts},journal=[...(state.journal??[])];
  for(const c of cases){const a=attempts[c.id];if(!a||c.id===keepCase)continue;
   for(const p of positionMap(a,c).values()){
    const o=outcomeFor(positionAttempt(a,p),c);
    // Previously closed results are never credited again. Unknown intraday or
    // unfilled legacy positions are canceled, not assigned a made-up execution.
-   if(settle&&o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch))realizedNet+=o.result.net;
+   if(settle&&o?.status==='filled'&&!o.closed&&!o.entryBarUncertain&&!retired.has(p.tradeEpoch)){addJournal(state,journal,c.id,p,o,realizedNet,true);realizedNet+=o.result.net;}
    if(settle)retired.add(p.tradeEpoch);
   }
   attempts[c.id]={...noTrade(a),tradeEpoch:undefined,otherPositions:undefined};
  }
- return {...state,realizedNet,retiredTradeIds:[...retired],attempts};
+ return {...state,realizedNet,...(journal.length?{journal}:{}),retiredTradeIds:[...retired],attempts};
 }
 /** Migrate previously allowed cross-graph positions without dropping their P/L.
  * The saved graph retains its open positions on initial activation/reload. */
@@ -451,7 +478,7 @@ export function switchDemoCase(state:FreeState,cases:readonly ReplayCase[],caseI
 }
 export function resetDemoAccount(state:FreeState,cases:readonly ReplayCase[],epoch:string,barrier:string):FreeState{
  if(!epoch||epoch.length>120||demoBarrier(state)!==barrier)return state;
- return {...clearAccountTrades(state,cases,false),tradeBarrier:epoch};
+ return {...clearAccountTrades(state,cases,false),tradeBarrier:epoch,journalSeries:epoch};
 }
 /** Retain independent drawing, progress and zoom edits queued by another tab,
  * but never apply an older account generation's trade action to a new position. */

@@ -149,8 +149,8 @@ test('large release bursts fit the approved bounded Workers Paid budget', () => 
   assert.doesNotThrow(() => validateRetentionCapacity(500, 11500, 100, 10499));
   assert.throws(() => validateRetentionCapacity(501, 11500, 100, 10499), /Retention file limit/);
   assert.throws(() => validateRetentionCapacity(500, 11500, 100, 10500), /safe Cloudflare limit/);
-  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 768 * 1024 * 1024, 9397));
-  assert.throws(() => validateRetentionCapacity(374, 2904, 768 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 800 * 1024 * 1024, 9397));
+  assert.throws(() => validateRetentionCapacity(374, 2904, 800 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 19096), /safe Cloudflare limit/);
 });
 
