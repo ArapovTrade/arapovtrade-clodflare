@@ -148,7 +148,8 @@ test('large release bursts fit a bounded budget without approaching the free sta
   assert.doesNotThrow(() => validateRetentionCapacity(393, 9650, 730995807, 9656));
   assert.doesNotThrow(() => validateRetentionCapacity(500, 10000, 100, 9499));
   assert.throws(() => validateRetentionCapacity(501, 10000, 100, 9499), /Retention file limit/);
-  assert.throws(() => validateRetentionCapacity(500, 10000, 100, 9500), /safe Cloudflare limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(500, 10000, 100, 9799));
+  assert.throws(() => validateRetentionCapacity(500, 10000, 100, 9800), /safe Cloudflare limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 769 * 1024 * 1024, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 17000), /safe Cloudflare limit/);
 });

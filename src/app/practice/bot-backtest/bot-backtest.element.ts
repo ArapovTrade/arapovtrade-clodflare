@@ -34,10 +34,21 @@ class BotBacktestElement extends HTMLElement{
  private fmt(v:number,d=2){return v.toLocaleString(this.locale,{minimumFractionDigits:d,maximumFractionDigits:d});}
  private usd(v:number){return this.fmt(v)+' $';}
  private date(i:number){return data[i][0].split('-').reverse().join('.');}
- static get observedAttributes(){return ['lang','mode'];}
- connectedCallback(){if(!this.initialized){if(this.isAveraging)this.settings.mode='long';this.initialized=true;}this.mount();}
+ static get observedAttributes(){return ['lang','mode','data-rule','data-view'];}
+ private applyCatalogueIntent(name:string,value:string|null){
+  if(!value)return;
+  if(name==='data-rule'&&!this.isAveraging&&([...INDICATORS,...COMBINATIONS] as readonly string[]).includes(value)){
+   this.source='indicators';this.rule=value as LabKind;this.settings={...DEFAULTS,mode:'reverse'};
+  }else if(name==='data-view'&&!this.isAveraging&&(value==='ai'||value==='indicators')){
+   this.source=value;this.settings={...DEFAULTS,mode:'reverse'};
+  }else if(name==='data-view'&&this.isAveraging&&['grid-limited','grid-unlimited','martin-limited','martin-unlimited'].includes(value)){
+   this.averageMode=value.startsWith('martin')?'martin':'grid';this.limitMode[this.averageMode]=value.endsWith('-limited')&&!value.endsWith('-unlimited');this.settings={...DEFAULTS,mode:'long'};
+  }else return;
+  this.selected=null;this.selectedAI=null;this.page=0;
+ }
+ connectedCallback(){if(!this.initialized){if(this.isAveraging)this.settings.mode='long';this.applyCatalogueIntent('data-rule',this.getAttribute('data-rule'));this.applyCatalogueIntent('data-view',this.getAttribute('data-view'));this.initialized=true;}this.mount();}
  disconnectedCallback(){this.observer?.disconnect();cancelAnimationFrame(this.frame);}
- attributeChangedCallback(){if(this.isConnected)this.mount();}
+ attributeChangedCallback(name:string,_old:string|null,value:string|null){if(this.isConnected){this.applyCatalogueIntent(name,value);this.mount();}}
  private mount(){
   this.observer?.disconnect();cancelAnimationFrame(this.frame);
   const c=this.copy,t=c.table,g=c.chart,ai=AI_TAB_COPY[this.locale],av=AVERAGING_COPY[this.locale];

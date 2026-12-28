@@ -96,13 +96,13 @@ export class ArticlesService {
     const thumbnails: Record<string, string> = {
       'trading-faq': 'trading-faq.webp',
       'library-knowledge-map': 'library-learning-routes-v1.webp',
-      'volume-analysis': 'volmarketanalisys.webp',
+      'trading-strategies': 'trading-strategies.webp',
       'trading-practice': 'trading-practice.webp',
     };
     // Only sidebar cards use these copies.
     return this.ukrArtickles
       .filter(article => Object.hasOwn(thumbnails, article.linkUkr))
-      .sort((a,b)=>Number(b.linkUkr==='trading-practice')-Number(a.linkUkr==='trading-practice'))
+      .sort((a,b)=>['trading-practice','trading-strategies','trading-faq','library-knowledge-map'].indexOf(a.linkUkr)-['trading-practice','trading-strategies','trading-faq','library-knowledge-map'].indexOf(b.linkUkr))
       .map(article => {
         const file = thumbnails[article.linkUkr];
         // Reuse the workshop's existing cover variants rather than introducing
@@ -1973,6 +1973,17 @@ export class ArticlesService {
       imgUkr: '/assets/img/content/trading-practice.webp',
       groupsRus: ['Примеры сделок'], groupsUkr: ['Приклади угод'], groupsEng: ['Trade Examples'],
       id: 104,
+    },
+    {
+      linkUkr: 'trading-strategies',
+      titleRus: 'Торговые стратегии в трейдинге', titleUkr: 'Торгові стратегії в трейдингу', titleEn: 'Trading strategies',
+      descrRus: '24 проверенные индикаторные стратегии: правила входа и выхода, реальные графики BTC/USD, годовые результаты сигналов и сделок. Сетки, мартингейл, торговые боты и ИИ.',
+      descrUkr: '24 перевірені індикаторні стратегії: правила входу й виходу, реальні графіки BTC/USD, річні результати сигналів та угод. Сітки, мартингейл, торгові боти та ШІ.',
+      descrEn: '24 tested indicator strategies: entry and exit rules, real BTC/USD charts, and annual signal and trade results. Trading grids, Martingale, bots and AI.',
+      realTitleRus: 'Торговые стратегии в трейдинге — ArapovTrade', realTitleUkr: 'Торгові стратегії в трейдингу — ArapovTrade', realTitleEn: 'Trading strategies — ArapovTrade',
+      imgUkr: '/assets/img/content/trading-strategies.webp',
+      groupsRus: ['Примеры сделок'], groupsUkr: ['Приклади угод'], groupsEng: ['Trade Examples'],
+      id: 105,
     },
 
  

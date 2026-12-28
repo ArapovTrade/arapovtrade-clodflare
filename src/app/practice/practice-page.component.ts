@@ -1,3 +1,4 @@
+import { practiceToolIntent, type PracticeToolIntent } from './practice-deep-link';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, ViewChild, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
@@ -141,6 +142,7 @@ export class PracticePageComponent implements OnDestroy {
  private storageListener?:(event:StorageEvent)=>void;
  private stopViewState?:()=>void;
  private trainerAlignment?:AbortController;
+ private catalogueIntent:PracticeToolIntent|null=null;
  @ViewChild('freeAnalysis') private freeAnalysis?:FreeAnalysisComponent;
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
    this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
@@ -237,8 +239,9 @@ export class PracticePageComponent implements OnDestroy {
  openSignalLab(event:Event){if((event.currentTarget as HTMLDetailsElement|null)?.open)this.mountSignalLab();}
  private mountSignalLab(){
    const host=this.document.getElementById('signal-lab-host');if(!host||!this.document.defaultView)return;
-   let lab=host.querySelector('app-signal-lab');if(!lab){lab=this.document.createElement('app-signal-lab');host.appendChild(lab);}
-   lab.setAttribute('lang',this.lang);
+   let lab=host.querySelector('app-signal-lab');const fresh=!lab;if(!lab)lab=this.document.createElement('app-signal-lab');
+   if(lab.getAttribute('lang')!==this.lang)lab.setAttribute('lang',this.lang);
+   this.applyCatalogueIntent(lab,'practice-signal-lab');if(fresh)host.appendChild(lab);
    if(!this.document.getElementById('signal-lab-module')){
      const script=this.document.createElement('script');script.id='signal-lab-module';script.type='module';script.src='/assets/signal-lab/lab.js';
      script.onerror=()=>script.remove();this.document.head.appendChild(script);
@@ -259,11 +262,18 @@ export class PracticePageComponent implements OnDestroy {
    const mode=BACKTEST_IDS.includes(id as typeof BACKTEST_IDS[number])?id.split('-')[1]:'';
    if(!mode)return;
    const host=this.document.getElementById(mode+'-backtest-host');if(!host||!this.document.defaultView)return;
-   let lab=host.querySelector('app-bot-backtest');if(!lab){lab=this.document.createElement('app-bot-backtest');lab.setAttribute('lang',this.lang);lab.setAttribute('mode',mode);host.appendChild(lab);}
+   let lab=host.querySelector('app-bot-backtest');const fresh=!lab;if(!lab){lab=this.document.createElement('app-bot-backtest');lab.setAttribute('lang',this.lang);lab.setAttribute('mode',mode);}
+   this.applyCatalogueIntent(lab,id);if(fresh)host.appendChild(lab);
    if(!this.document.getElementById('bot-backtest-module')){
      const script=this.document.createElement('script');script.id='bot-backtest-module';script.type='module';script.src='/assets/bot-backtest/lab.js';
      script.onerror=()=>script.remove();this.document.head.appendChild(script);
    }
+ }
+ private applyCatalogueIntent(element:Element,tile:string){
+   const intent=this.catalogueIntent;if(!intent||intent.tile!==tile)return;
+   this.catalogueIntent=null; // only explicit navigation, not reopen or restore
+   element.removeAttribute(intent.attr==='data-rule'?'data-view':'data-rule');
+   element.setAttribute(intent.attr,intent.value);
  }
  private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el){el.open=true;if(id==='practice-signal-lab')this.mountSignalLab();if(id==='practice-ai-trading')this.mountAiTrading();if(BACKTEST_IDS.includes(id as typeof BACKTEST_IDS[number]))this.mountBacktest(id);}}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
@@ -286,7 +296,10 @@ export class PracticePageComponent implements OnDestroy {
  private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
  private save(choices:Record<string,number>,known:string[],solved=this.state().solved){this.state.set({choices,known,solved});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify({...this.state(),optionsVersion}));this.persistent.set(true);}catch{this.persistent.set(false);}}
  private syncHash(initial=false){
-   const hash=this.document.defaultView?.location.hash??'';
+   const view=this.document.defaultView;const hash=view?.location.hash??'';
+   // A browser reload restores its saved open/closed view first. Fresh
+   // catalogue navigation applies an allowlisted rule/view once.
+   this.catalogueIntent=initial&&practiceReloadState(this.document)?null:practiceToolIntent(view?.location.search??'',hash);
    // These anchors reveal a catalogue or the simulator rather than choosing
    // another route. A same-page visit must keep the current exercise and mode.
    const group=this.materialGroups.find(item=>hash==='#'+this.materialGroupFragment(item.id));

@@ -1049,6 +1049,11 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'trading-strategies',
+        data: { strategyLang: 'uk' },
+        loadComponent: () => import('../../../strategy-catalog/strategy-catalog.component').then(m => m.StrategyCatalogComponent),
+      },
+      {
         path: 'trading-practice',
         data: { practiceLang: 'uk' },
         loadComponent: () => import('../../../practice/practice-page.component').then(m => m.PracticePageComponent),

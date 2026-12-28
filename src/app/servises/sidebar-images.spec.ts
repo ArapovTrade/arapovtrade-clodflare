@@ -8,7 +8,7 @@ describe('Sidebar thumbnails', () => {
 
     expect(service.getRandomUkArticlesFive()).toEqual(sidebar);
     expect(sidebar.length).toBe(4);
-    expect(sidebar.map(card=>card.linkUkr)).toEqual(['trading-practice','volume-analysis','trading-faq','library-knowledge-map']);
+    expect(sidebar.map(card=>card.linkUkr)).toEqual(['trading-practice','trading-strategies','trading-faq','library-knowledge-map']);
     expect(new Set(sidebar.map(card => card.imgUkr)).size).toBe(4);
     for (const card of sidebar) {
       const source = originals.find(article => article.linkUkr === card.linkUkr);

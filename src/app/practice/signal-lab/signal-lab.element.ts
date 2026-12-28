@@ -33,7 +33,7 @@ function makeButton(label:string,data:string,active=false,disabled=false,cls='bt
  return '<button type="button" class="'+cls+(active?' active':'')+'" '+data+(active?' aria-pressed="true"':' aria-pressed="false"')+(disabled?' disabled':'')+(title?' title="'+escape(title)+'" aria-label="'+escape(title)+'"':'')+'>'+escape(label)+'</button>';
 }
 class SignalLabElement extends HTMLElement{
- static observedAttributes=['lang'];
+ static observedAttributes=['lang','data-rule'];
  private root=this.attachShadow({mode:'open'});
  private s:State=initial(90);
  private W=760;
@@ -66,6 +66,7 @@ class SignalLabElement extends HTMLElement{
   if(!this.initialized){
    const defaultWindow:WindowSize=innerWidth<650?90:365;
    try{const raw=localStorage.getItem(STORAGE);this.s=raw?restore(JSON.parse(raw),defaultWindow):initial(defaultWindow);}catch{this.s=initial(defaultWindow);}
+   this.applyCatalogueRule(this.getAttribute('data-rule'));
    this.W=Math.max(220,Math.round(this.getBoundingClientRect().width||760)-28);
    this.root.addEventListener('click',this.handleClick);
    this.root.addEventListener('change',this.change);
@@ -83,7 +84,8 @@ class SignalLabElement extends HTMLElement{
  }
  disconnectedCallback(){window.removeEventListener('resize',this.scheduleDraw);this.observer?.disconnect();if(this.drawFrame)cancelAnimationFrame(this.drawFrame);this.drawFrame=0;this.loaded=false;}
  private scheduleDraw=()=>{if(this.drawFrame)cancelAnimationFrame(this.drawFrame);this.drawFrame=requestAnimationFrame(()=>{this.drawFrame=0;if(this.loaded)this.drawOnly();});};
- attributeChangedCallback(){if(this.loaded)this.render();}
+ private applyCatalogueRule(value:string|null){if(value&&KINDS.includes(value as LabKind)){this.s={...this.s,kind:value as LabKind,horizon:5,filter:'all',selected:null,page:0};this.quoteIndex=null;}}
+ attributeChangedCallback(name:string,_old:string|null,value:string|null){if(this.loaded){if(name==='data-rule')this.applyCatalogueRule(value);this.render();}}
  private change=(event:Event)=>{const el=event.target as HTMLSelectElement;if(el.dataset['control']==='indicator'&&KINDS.includes(el.value as LabKind))this.choose(el.value as LabKind);};
  private toggle=(event:Event)=>{const el=event.target;if(el instanceof HTMLDetailsElement&&el.classList.contains('method'))this.activeMethod=el.open;};
  private key=(event:Event)=>{const e=event as KeyboardEvent,el=(e.target as Element)?.closest('[data-signal]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.pick(Number(el.getAttribute('data-signal')));}};
