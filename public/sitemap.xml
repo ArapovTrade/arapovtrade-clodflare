@@ -3016,7 +3016,7 @@
   <!-- Trading Q&A: publish these URLs together with the FAQ pages. -->
   <url>
     <loc>https://arapovtrade.com/uk/freestudying/trading-faq</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-faq"/>
@@ -3026,7 +3026,7 @@
   </url>
   <url>
     <loc>https://arapovtrade.com/ru/freestudying/trading-faq</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-faq"/>
@@ -3036,7 +3036,7 @@
   </url>
   <url>
     <loc>https://arapovtrade.com/en/freestudying/trading-faq</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://arapovtrade.com/uk/freestudying/trading-faq"/>

@@ -1,0 +1,35 @@
+@mixin faq-hub {
+// FAQ is a navigation entry, not a reading-only article. Keep the cover compact.
+.hero-section{height:155px!important;width:calc(100% - 24px)!important;max-width:1170px;margin:12px auto 0;border-radius:17px;background-image:url('/assets/img/covers/896/trading-faq.jpg.webp')!important;background-size:cover!important;background-position:center 42%!important}
+.free-courses_main-container{margin-top:24px!important}
+.free-courses_main-container main header h1{font-size:clamp(27px,3.1vw,44px)!important;line-height:1.17!important;margin:0 0 16px!important;text-align:left!important}
+.faq-topics-title{font-size:clamp(24px,3vw,30px)!important;margin:0 0 14px!important;text-align:left!important}
+.faq-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin:0 0 28px;align-items:start}
+.faq-topic-grid .faq-card{--fc-ink:#102c40;--fc-muted:#4c606e;--fc-blue:#0073b3;--fc-top:#fff;--fc-tint:#fff;--fc-edge:#d0d9de;position:relative;display:flex;flex-direction:column;align-items:stretch;min-width:0;margin:0!important;padding:16px!important;box-sizing:border-box!important;border:1px solid var(--fc-edge);border-radius:17px;background:transparent;box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.09),0 3px 7px rgba(25,50,65,.085);scroll-margin-top:95px}
+.faq-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.faq-card-top img{width:44px!important;height:40px!important;object-fit:contain;max-width:none!important;margin:0!important}
+.faq-number{font:700 13px/1.4 Lato,Arial,sans-serif;color:var(--fc-muted);padding:5px 10px;border-radius:999px;border:1px solid var(--fc-edge);background:rgba(255,255,255,.48);white-space:nowrap}
+.faq-topic-grid .faq-card h2{font:700 24px/1.2 'Advent Pro',Lato,sans-serif!important;background:none!important;color:var(--fc-ink)!important;-webkit-text-fill-color:var(--fc-ink)!important;padding:0!important;margin:12px 0 8px!important;text-align:left!important;align-self:stretch}
+.faq-topic-grid .faq-card p{font:400 15px/1.45 Lato,Arial,sans-serif!important;color:var(--fc-ink)!important;margin:5px 0!important;text-align:left!important}
+.faq-card .faq-keywords{font-size:13px!important;color:var(--fc-muted)!important}
+.faq-topic-grid .faq-card ul{list-style:none;padding:0!important;margin:4px 0 14px!important}
+.faq-topic-grid .faq-card li{font:400 14px/1.45 Lato,Arial,sans-serif!important;margin:0!important;padding:7px 0!important;border-bottom:1px solid var(--fc-edge)}
+ .faq-preview{margin:9px 0 5px;border-top:1px solid var(--fc-edge);padding-top:9px}
+.faq-preview summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--fc-blue);font:700 14px/1.4 Lato,Arial,sans-serif;min-height:38px}
+.faq-preview summary::-webkit-details-marker{display:none}
+.faq-preview summary::after{content:"+";font-size:19px}
+.faq-preview[open] summary::after{content:"−"}
+.faq-preview summary:focus-visible{outline:2px solid var(--fc-blue);outline-offset:2px}
+.faq-preview[open]{margin-bottom:8px}
+.faq-card a{color:var(--fc-blue)!important;overflow-wrap:anywhere;text-underline-offset:3px}
+.faq-topic-grid .faq-card .faq-card-cta{margin-top:auto!important;padding-top:10px}
+.faq-card .faq-card-cta a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:1px solid var(--fc-edge);border-radius:10px;background:transparent;box-shadow:inset 1px 1px 2px rgba(255,255,255,.9),0 2px 5px rgba(25,50,65,.08);font-size:14px;text-decoration:none!important;font-weight:700;min-height:42px;box-sizing:border-box}
+.faq-card .faq-card-cta a::after{content:"→";font-size:18px}
+@media(hover:hover){.faq-card .faq-card-cta a:hover{border-color:var(--fc-blue)}}
+.faq-card a:focus-visible{outline:2px solid var(--fc-blue);outline-offset:3px}
+:host-context(.dark-theme-main-cont) .faq-topic-grid .faq-card{--fc-ink:#edf5fa;--fc-muted:#c4d3dc;--fc-blue:#ffcf46;--fc-top:#29323b;--fc-tint:#353d44;--fc-edge:#56616a;background:radial-gradient(ellipse at 12% -12%,rgba(255,255,255,.12),transparent 66%),linear-gradient(145deg,var(--fc-top),var(--fc-tint));box-shadow:inset 0 2px 3px rgba(255,255,255,.08),0 5px 14px rgba(0,0,0,.22)}
+:host-context(.dark-theme-main-cont) .faq-card .faq-number,:host-context(.dark-theme-main-cont) .faq-card .faq-card-cta a{background:rgba(255,255,255,.05)}
+@media(max-width:900px){.hero-section{height:130px!important;margin:8px auto 0}.free-courses_main-container{margin-top:18px!important}}
+@media(max-width:650px){.hero-section{height:96px!important;background-image:url('/assets/img/covers/544/trading-faq.jpg.webp')!important;border-radius:12px}.faq-topic-grid{grid-template-columns:minmax(0,1fr);gap:12px}.faq-topic-grid .faq-card{padding:14px!important}}
+
+}

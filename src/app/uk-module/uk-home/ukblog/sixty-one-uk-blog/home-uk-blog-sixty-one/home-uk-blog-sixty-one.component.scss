@@ -1,3 +1,4 @@
+@use "../../../../../faq-explorer/faq-hub" as hub;
 .hero-section {
     background: url(/assets/img/content/trading-faq.jpg) no-repeat bottom right;
     @media (max-width: 766px) {
@@ -789,3 +790,5 @@ letter-spacing: 0px;
   line-height: 40px;
 }
 }
+
+@include hub.faq-hub;

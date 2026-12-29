@@ -16,7 +16,11 @@
                   Що таке трейдинг? З чого почати навчання? Як читати графік,
                   обрати брокера й обмежувати збитки? Тут зібрані прості
                   відповіді за <a class="linkrefinto" href="/uk/freestudying/library-knowledge-map" target="_blank" rel="noopener">вісьмома напрямами бібліотеки ArapovTrade</a>.
-                  Попередні знання не потрібні. Оберіть тему, прочитайте коротке
+                  Попередні знання не потрібні.
+                </p>
+                <app-faq-explorer #faqExplorer lang="uk" [dark]="isDark"></app-faq-explorer>
+                <p>
+                  Оберіть тему, прочитайте коротке
                   пояснення й переходьте до докладної статті, коли захочете
                   дізнатися більше. Усі матеріали доступні безкоштовно.
                 </p>
@@ -1203,259 +1207,178 @@
                   </div>
                 </section> -->
                 <!-- ArapovTrade FAQ topic map: end -->
-                <nav aria-label="Оберіть тему">
-                  <h2>Оберіть тему</h2>
-                  <ol>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#getting-started"
-                        (click)="
-                          scrollToFragment('getting-started', $event)
-                        "
-                        >Початок торгівлі та торгова система</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#risk-psychology"
-                        (click)="
-                          scrollToFragment('risk-psychology', $event)
-                        "
-                        >Ризик і психологія трейдингу</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#chart-analysis"
-                        (click)="
-                          scrollToFragment('chart-analysis', $event)
-                        "
-                        >Графіки та технічний аналіз</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#indicators"
-                        (click)="
-                          scrollToFragment('indicators', $event)
-                        "
-                        >Індикатори та волатильність</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#financial-markets"
-                        (click)="
-                          scrollToFragment('financial-markets', $event)
-                        "
-                        >Як влаштовані фінансові ринки</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#volume-wyckoff-smc"
-                        (click)="
-                          scrollToFragment('volume-wyckoff-smc', $event)
-                        "
-                        >Обʼємний аналіз, Вайкофф і Smart Money</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#crypto-mechanics"
-                        (click)="
-                          scrollToFragment('crypto-mechanics', $event)
-                        "
-                        >Криптовалюти: устрій і безпека</a
-                      >
-                    </li>
-                    <li>
-                      <a
-                        class="linkrefinto"
-                        [ngStyle]="{ cursor: 'pointer' }"
-                        href="/uk/freestudying/trading-faq#bitcoin-altcoins"
-                        (click)="
-                          scrollToFragment('bitcoin-altcoins', $event)
-                        "
-                        >Bitcoin, альткоїни та ринкові цикли</a
-                      >
-                    </li>
-                  </ol>
-                </nav>
-                <section id="getting-started">
+
+                <h2 class="faq-topics-title">Оберіть тему</h2>
+                <div class="faq-topic-grid">
+                <section id="getting-started" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-target.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('getting-started')}}</span></div>
                   <h2>Початок торгівлі та торгова система</h2>
                   <p>
                     З чого почати навчання, як обрати брокера й платформу,
                     спробувати перші угоди та скласти торговий план.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-getting-started#question-p001-s06" target="_blank" rel="noopener">Як навчитися трейдингу з нуля?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-getting-started#question-p001-s09" target="_blank" rel="noopener">Чим деморахунок відрізняється від реального?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-getting-started#question-p006-s01" target="_blank" rel="noopener">Що таке торгова система?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'getting-started')"
                       href="/uk/freestudying/trading-faq-getting-started" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="risk-psychology">
+                <section id="risk-psychology" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-shield.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('risk-psychology')}}</span></div>
                   <h2>Ризик і психологія трейдингу</h2>
                   <p>
                     Як заздалегідь обмежити можливий збиток, визначити розмір
                     угоди й не торгувати під впливом страху або жадібності.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-risk-psychology#question-p004-s04" target="_blank" rel="noopener">Якою часткою рахунку можна ризикувати в одній угоді?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-risk-psychology#question-p004-s05" target="_blank" rel="noopener">Як розрахувати розмір позиції?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-risk-psychology#question-p058-s01" target="_blank" rel="noopener">Чому емоції заважають дотримуватися торгового плану?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'risk-psychology')"
                       href="/uk/freestudying/trading-faq-risk-psychology" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="chart-analysis">
+                <section id="chart-analysis" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-chart.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('chart-analysis')}}</span></div>
                   <h2>Графіки та технічний аналіз</h2>
                   <p>
                     Як читати свічки, помічати тренд і знаходити рівні, біля
                     яких ціна може зупинитися або розвернутися.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-chart-analysis#question-p014-s01" target="_blank" rel="noopener">Що показує японська свічка?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-chart-analysis#question-p009-s06" target="_blank" rel="noopener">Чим тренд відрізняється від флету?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-chart-analysis#question-p013-s02" target="_blank" rel="noopener">Як відрізнити справжній пробій від хибного?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'chart-analysis')"
                       href="/uk/freestudying/trading-faq-chart-analysis" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="indicators">
+                <section id="indicators" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-sliders.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('indicators')}}</span></div>
                   <h2>Індикатори та волатильність</h2>
                   <p>
                     Що показують індикатори, як читати їхні сигнали й чому
                     одного сигналу недостатньо для угоди.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-indicators#question-p016-s01" target="_blank" rel="noopener">Що показує ATR?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-indicators#question-p012-s01" target="_blank" rel="noopener">Чому індикатори запізнюються?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-indicators#question-p012-s02" target="_blank" rel="noopener">Чи достатньо сигналу індикатора для входу в угоду?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'indicators')"
                       href="/uk/freestudying/trading-faq-indicators" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="financial-markets">
+                <section id="financial-markets" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-arrows.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('financial-markets')}}</span></div>
                   <h2>Як влаштовані фінансові ринки</h2>
                   <p>
                     Як працюють біржа й брокер, як виконуються заявки та чим
                     відрізняються акції, валюти, облігації й торгові контракти.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-financial-markets#question-p043-s01" target="_blank" rel="noopener">Чим біржа відрізняється від брокера?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-financial-markets#question-p045-s02" target="_blank" rel="noopener">Чому ціна виконання угоди може відрізнятися від очікуваної?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-financial-markets#question-p047-s03" target="_blank" rel="noopener">Чим спотова торгівля відрізняється від ф’ючерсної?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'financial-markets')"
                       href="/uk/freestudying/trading-faq-financial-markets" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="volume-wyckoff-smc">
+                <section id="volume-wyckoff-smc" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-volume.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('volume-wyckoff-smc')}}</span></div>
                   <h2>Обʼємний аналіз, Вайкофф і Smart Money</h2>
                   <p>
                     Що показує обсяг, як великі учасники набирають позиції та
                     чому ціна може пробити рівень і повернутися.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-volume-wyckoff-smc#question-p056-s01" target="_blank" rel="noopener">Що показує торговий обсяг?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-volume-wyckoff-smc#question-p057-s01" target="_blank" rel="noopener">На чому ґрунтується метод Вайкоффа?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-volume-wyckoff-smc#question-p052-s02" target="_blank" rel="noopener">Що таке зняття ліквідності?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'volume-wyckoff-smc')"
                       href="/uk/freestudying/trading-faq-volume-wyckoff-smc" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="crypto-mechanics">
+                <section id="crypto-mechanics" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-book.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('crypto-mechanics')}}</span></div>
                   <h2>Криптовалюти: устрій і безпека</h2>
                   <p>
                     Як працюють криптовалюти, де зберігати монети та як
                     розпізнавати ризики й шахрайські схеми.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-crypto-mechanics#question-p026-s01" target="_blank" rel="noopener">Що таке криптовалюта простими словами?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-crypto-mechanics#question-p030-s01" target="_blank" rel="noopener">Чим гарячий гаманець відрізняється від холодного?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-crypto-mechanics#question-f046" target="_blank" rel="noopener">Що перевірити перед переказом криптовалюти?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'crypto-mechanics')"
                       href="/uk/freestudying/trading-faq-crypto-mechanics" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
-                <section id="bitcoin-altcoins">
+                <section id="bitcoin-altcoins" class="faq-card"><div class="faq-card-top"><img src="/assets/img/content/course-module-list.svg" width="44" height="40" alt="" loading="lazy" decoding="async"><span class="faq-number">{{faqCountLabel('bitcoin-altcoins')}}</span></div>
                   <h2>Bitcoin, альткоїни та ринкові цикли</h2>
                   <p>
                     Чим відрізняються Bitcoin, Ethereum, Solana й XRP, що таке
                     халвінг і як розуміти зміни крипторинку.
                   </p>
-                  <p><strong>Приклади питань:</strong></p>
+                  <details class="faq-preview"><summary>Приклади питань</summary>
                   <ul>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-bitcoin-altcoins#question-p031-s01" target="_blank" rel="noopener">Що таке біткоїн?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-bitcoin-altcoins#question-p042-s01" target="_blank" rel="noopener">Як халвінг змінює випуск біткоїна?</a></li>
                     <li><a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/trading-faq-bitcoin-altcoins#question-p037-s01" target="_blank" rel="noopener">Що показує домінація біткоїна?</a></li>
                   </ul>
-                  <p>
+                  </details>
+                  <p class="faq-card-cta">
                     <a
-                      class="linkrefinto"
+                      class="linkrefinto" (click)="faqExplorer.openTopic($event, 'bitcoin-altcoins')"
                       href="/uk/freestudying/trading-faq-bitcoin-altcoins" target="_blank" rel="noopener"
                       >Усі запитання розділу</a
                     >
                   </p>
                 </section>
+                </div>
                 <section>
                   <h2>Як користуватися розділом</h2>
                   <ol>

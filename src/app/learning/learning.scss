@@ -99,25 +99,35 @@
 @media(max-width:650px){.learning-panel .learning-resume .learning-button{width:100%}}
 
 .learning-panel .learning-route-card{position:relative;box-shadow:0 3px 9px rgba(13,55,80,.055)}
-// Match the neutral, easy-to-distinguish route cards in the practice workshop.
-// Keep the surrounding learning controls and every other page unchanged.
+// A unified glass material for the ten route controls, with a separate selected surface.
 #learning-routes:not(.learning-dark) {
-  background:#f6f8fa;border-color:#dce2e7;
+  background:#fff;border-color:#dce2e7;
   box-shadow:0 4px 14px rgba(25,44,55,.045);
 }
-#learning-routes:not(.learning-dark) .learning-panel-head .learning-kicker{color:#607383}
 #learning-routes .learning-route-grid{gap:12px}
-#learning-routes:not(.learning-dark) .learning-route-card{
-  background:#fff;border-color:#c4d1d7;border-left-width:4px;
-  box-shadow:0 2px 7px rgba(25,44,55,.055);
+#learning-routes .learning-route-card {
+  --route-accent:#607383;--route-edge:#c9d3d9;--route-dark-edge:#50697a;
+  border:1px solid var(--route-edge);border-radius:17px;
+  background:transparent;
+  box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11);
+  transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease;
 }
-#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-select-symbol,
-#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{color:#647583}
-#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{font-weight:600}
-#learning-routes:not(.learning-dark) .learning-route-card.learning-active{
-  background:#edf7fd;border-color:var(--lp-link);box-shadow:none;
+@media(hover:hover){#learning-routes .learning-route-card:hover{transform:translateY(-1px);box-shadow:inset 1px 2px 2px rgba(255,255,255,.98),inset -1px -2px 2px rgba(40,64,78,.12),0 5px 10px rgba(25,50,65,.15)}}
+@media(prefers-reduced-motion:reduce){#learning-routes .learning-route-card{transition:none}
 }
-#learning-routes:not(.learning-dark) .learning-route-card .learning-mini-progress{background:#e2e6e9}
+#learning-routes .learning-route-card .learning-select-symbol{color:var(--route-accent)}
+#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{color:#456575;font-weight:600}
+#learning-routes .learning-route-card.learning-active{border-color:var(--lp-link);background:transparent;box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11)}
+#learning-routes .learning-route-card.learning-active .learning-select-symbol,#learning-routes .learning-route-card.learning-active .learning-card-count{color:var(--lp-link)}
+#learning-routes .learning-route-card:focus-visible{outline:2px solid var(--lp-link);outline-offset:3px}
+#learning-routes .learning-route-card .learning-mini-progress{background:rgba(90,100,105,.16);box-shadow:inset 0 1px 2px rgba(31,52,65,.10)}
+#learning-routes .learning-route-card .learning-mini-progress span{background:var(--lp-link)}
+#learning-routes.learning-dark .learning-route-card{background:transparent;border-color:var(--route-dark-edge);box-shadow:inset 0 2px 3px rgba(255,255,255,.13),inset 0 -2px 4px rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.23)}
+#learning-routes.learning-dark .learning-route-card .learning-select-symbol{color:#b7c9d7}
+#learning-routes.learning-dark .learning-route-card .learning-mini-progress{background:var(--route-dark-edge)}
+#learning-routes.learning-dark .learning-route-card .learning-mini-progress span{background:var(--lp-link)}
+#learning-routes.learning-dark .learning-route-card.learning-active{border-color:var(--lp-link)}
+#learning-routes.learning-dark .learning-route-card.learning-active .learning-select-symbol{color:var(--lp-link)}
 @media(max-width:650px){#learning-routes .learning-route-grid{gap:10px}}
 .learning-fragment-alias{position:absolute;top:0;left:0;width:0;height:0;scroll-margin-top:24px}
 

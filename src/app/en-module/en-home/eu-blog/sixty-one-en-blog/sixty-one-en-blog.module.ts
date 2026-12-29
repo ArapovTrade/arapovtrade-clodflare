@@ -1,3 +1,4 @@
+import { FaqExplorerComponent } from '../../../../faq-explorer/faq-explorer.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeEnBlogSixtyOneComponent } from './home-en-blog-sixty-one/home-en-blog-sixty-one.component';
@@ -7,6 +8,6 @@ const routes: Routes = [{ path: '', component: HomeEnBlogSixtyOneComponent }];
 
 @NgModule({
   declarations: [HomeEnBlogSixtyOneComponent],
-   imports: [CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+   imports: [FaqExplorerComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class SixtyOneEnBlogModule {}

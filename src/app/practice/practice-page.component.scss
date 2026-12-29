@@ -126,13 +126,21 @@
 .practice-route-module .practice-selector-panel .practice-section-title {margin:0 0 14px!important;}
 .practice-route-module .practice-selector-panel .practice-grid {gap:12px;}
 .practice-route-module .practice-selector-panel .practice-grid .practice-card {
-  background:var(--pp-card);border:1px solid var(--route-card-border);border-left-width:4px;
-  border-radius:11px;box-shadow:0 2px 4px rgba(12,38,58,.055);padding:13px 15px;gap:6px;
+  --glass-edge:#c9d3d9;
+  position:relative;border:1px solid var(--glass-edge);border-radius:17px;padding:13px 15px;gap:6px;
+  background:transparent;
+  box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11);
+  transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease;
 }
 .practice-route-module .practice-selector-panel .practice-grid .practice-card.active {
-  background:var(--route-active-bg);border-color:var(--pp-link);border-left-width:4px;
-  box-shadow:none;
+  border-color:var(--pp-link);background:transparent;
+  box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11);
 }
+@media(hover:hover){.practice-route-module .practice-selector-panel .practice-grid .practice-card:hover{transform:translateY(-1px);box-shadow:inset 1px 2px 2px rgba(255,255,255,.98),inset -1px -2px 2px rgba(40,64,78,.12),0 5px 10px rgba(25,50,65,.15)}}
+.practice-route-module .practice-selector-panel .practice-grid .practice-card:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(31,60,78,.12),0 2px 6px rgba(30,61,80,.07)}
+:host-context(.dark-theme-main-cont) .practice-route-module .practice-selector-panel .practice-grid .practice-card{--glass-edge:#50697a;background:transparent;border-color:var(--glass-edge);box-shadow:inset 0 2px 3px rgba(255,255,255,.13),inset 0 -2px 4px rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.23)}
+:host-context(.dark-theme-main-cont) .practice-route-module .practice-selector-panel .practice-grid .practice-card.active{border-color:var(--pp-link)}
+@media(prefers-reduced-motion:reduce){.practice-route-module .practice-selector-panel .practice-grid .practice-card{transition:none;transform:none!important}}
 .practice-route-module .practice-selector-panel .practice-bar,
 .practice-route-module .practice-selector-panel .practice-card-mini {background:var(--route-progress-track);}
 @media(max-width:650px){

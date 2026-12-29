@@ -1,3 +1,5 @@
+import { FAQ_CATALOG } from '../../../../../faq-explorer/faq-catalog';
+import { formatFaqCount } from '../../../../../faq-explorer/faq-search.model';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectTargetScroll } from '../../../../../servises/target-scroll';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
@@ -26,6 +28,7 @@ import { ArticlesService } from '../../../../../servises/articles.service';
 })
 export class HomeRuBlogSixtyOneComponent {
   readonly navigation = injectArticleNavigation();
+  faqCountLabel(id:string) { return formatFaqCount('ru', FAQ_CATALOG.ru.find(c=>c.id===id)?.count??0); }
 
   constructor(
     private meta: Meta,
@@ -70,6 +73,7 @@ export class HomeRuBlogSixtyOneComponent {
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2026-10-04' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-30' });
     this.meta.updateTag({
       property: 'og:image',
       content: 'https://arapovtrade.com/assets/img/content/trading-faq.jpg',

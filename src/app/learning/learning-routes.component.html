@@ -22,7 +22,7 @@
   <p class="learning-muted" [hidden]="!progress.ready()" aria-live="polite">{{researchProgressLabel}}: <strong>{{progress.appliedDone()}} / {{researchTotal}}</strong></p>
   <nav class="learning-route-grid" [attr.aria-label]="labels.heading">
     @for (route of routes; track route.id) {
-      <a class="learning-route-card" [class.learning-active]="progress.ready() && progress.active() === route.id"
+      <a class="learning-route-card" [attr.data-route]="route.id" [class.learning-active]="progress.ready() && progress.active() === route.id"
          [attr.aria-current]="progress.ready() && progress.active() === route.id ? 'true' : null"
          [attr.href]="routeHref(route.id)" (click)="choose(route, $event)">
         @for (alias of legacyAliases(route.id); track alias) { <span class="learning-fragment-alias" [attr.id]="alias" aria-hidden="true"></span> }
