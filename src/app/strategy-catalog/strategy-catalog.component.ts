@@ -201,7 +201,7 @@ export class StrategyCatalogComponent implements OnDestroy {
  readonly groups=[{id:'single',name:this.t.single,rows:this.singles},{id:'combo',name:this.t.combo,rows:this.combinations}] as const;
  matches(r:typeof this.rows[number]){return (this.filter()==='all'||this.filter()===r.group)&&(!this.query().trim()||[r.id,...r.rule,r.description].join(' ').toLocaleLowerCase().includes(this.query().trim().toLocaleLowerCase()));}
  count(group:typeof this.groups[number]){return group.rows.filter(r=>this.matches(r)).length;}
- setQuery(event:Event){this.query.set((event.target as HTMLInputElement).value);}
+ setQuery(event:Event){this.query.set((event.target as HTMLInputElement).value);this.saveSection(this.doc.defaultView?.scrollY);}
  percentage(n:number|null,signed=false){return n===null?'—':(signed&&n>0?'+':'')+n.toLocaleString(this.lang==='en'?'en-US':this.lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
  ratio(n:number,total:number){return total?this.percentage(n/total*100):'—';}
  date(date:string|null){if(!date)return this.t.scheme;const [y,m,d]=date.split('-');return this.lang==='en'?date:d+'.'+m+'.'+y;}

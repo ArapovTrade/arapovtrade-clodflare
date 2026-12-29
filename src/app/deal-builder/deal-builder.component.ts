@@ -1,9 +1,9 @@
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,ViewChild,afterNextRender,computed,inject,signal} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {DEAL_COPY} from './deal-builder.copy';
-import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,entryKind,entryCompatible,entryFill,plannedEntry,evaluate,initialPlan,initialProgress,restoreProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
+import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,entryKind,entryCompatible,entryFill,plannedEntry,evaluate,initialPlan,initialProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
 
-const STORAGE_KEY='arapovtrade.deal-builder.v1';
+import {DEAL_SCENE_PREFIX,DEAL_STORAGE_KEY,mergeDealProgress,readDealProgress,writeDealProgress} from './deal-builder.storage';
 type Lang='ru'|'uk'|'en';
 type PriceField='level'|'stop'|'target'|'capital'|'risk';
 
@@ -21,6 +21,9 @@ export class DealBuilderComponent implements OnDestroy{
  private doc=inject(DOCUMENT);
  private observer?:ResizeObserver;
  private loaded=false;
+ private dirtyScenes=new Set<number>();
+ private dirtyIndex=false;
+ private storageListener?:(event:StorageEvent)=>void;
  readonly progress=signal<Progress>(initialProgress());
  readonly storageAvailable=signal(true);
  readonly width=signal(760);
@@ -45,9 +48,13 @@ export class DealBuilderComponent implements OnDestroy{
   afterNextRender(()=>{
    const w=this.doc.defaultView;
    if(!w)return;
-   let raw:string|null=null;
-   try{raw=w.localStorage.getItem(STORAGE_KEY);}catch{this.storageAvailable.set(false);}
-   if(raw)try{this.progress.set(restoreProgress(JSON.parse(raw)));}catch{/* invalid saved progress: use defaults */}
+   try{this.progress.set(readDealProgress(w.localStorage));}catch{this.storageAvailable.set(false);}
+   this.storageListener=e=>{
+    if(e.key===null||e.key===DEAL_STORAGE_KEY||e.key.startsWith(DEAL_SCENE_PREFIX)){
+     try{this.mergeExternal(w.localStorage,true);}catch{/* a failed read must not replace the local plan */}
+    }
+   };
+   w.addEventListener('storage',this.storageListener);
    this.loaded=true;this.syncTool();
    const el=this.plot?.nativeElement;
    if(el&&typeof ResizeObserver!=='undefined'){
@@ -58,21 +65,29 @@ export class DealBuilderComponent implements OnDestroy{
    }
   });
  }
- ngOnDestroy(){this.observer?.disconnect();}
+ ngOnDestroy(){this.observer?.disconnect();if(this.storageListener)this.doc.defaultView?.removeEventListener('storage',this.storageListener);}
  get t(){return DEAL_COPY[this.language]??DEAL_COPY.ru;}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
  format(v:number,digits=2){return new Intl.NumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(v)<.5*10**(-digits)?0:v);}
  formatPrice(v:number){return new Intl.NumberFormat(this.locale,{maximumFractionDigits:2}).format(v);}
  signed(v:number){return (v>0?'+':'')+this.format(v);}
+ private mergeExternal(storage:Storage,preserveActive:boolean){
+  const remote=readDealProgress(storage);
+  this.progress.update(local=>mergeDealProgress(local,remote,this.dirtyScenes,preserveActive));
+ }
  private save(){
   if(!this.loaded)return;
   try{
    const storage=this.doc.defaultView?.localStorage;if(!storage){this.storageAvailable.set(false);return;}
-   const value=JSON.stringify(this.progress());storage.setItem(STORAGE_KEY,value);
-   this.storageAvailable.set(storage.getItem(STORAGE_KEY)===value);
+   this.mergeExternal(storage,true);
+   const merged=writeDealProgress(storage,this.progress(),this.dirtyScenes,this.dirtyIndex);
+   this.dirtyScenes.clear();this.dirtyIndex=false;
+   this.progress.update(local=>mergeDealProgress(local,merged,this.dirtyScenes,true));
+   this.storageAvailable.set(true);
   }catch{this.storageAvailable.set(false);}
  }
  private update(p:Plan){
+  this.dirtyScenes.add(this.progress().index);this.dirtyIndex=true;
   this.progress.update(v=>({...v,plans:v.plans.map((x,i)=>i===v.index?p:x)}));this.save();
  }
  private syncTool(){this.tool.set(this.p().step===2?'level':this.p().step===4?'stop':null);}
@@ -80,7 +95,13 @@ export class DealBuilderComponent implements OnDestroy{
   const index=Number((event.target as HTMLSelectElement).value);
   if(Number.isInteger(index)&&index>=0&&index<SCENES.length)this.go(index);
  }
- private go(index:number){this.progress.update(v=>({...v,index}));this.syncTool();this.save();}
+ private go(index:number){
+  if(index===this.progress().index){this.dirtyIndex=true;this.syncTool();this.save();return;}
+  // Explicit navigation may refresh the scene being opened, but a remote
+  // storage event must never replace this tab's currently edited form.
+  try{const storage=this.doc.defaultView?.localStorage;if(storage)this.mergeExternal(storage,false);}catch{}
+  this.progress.update(v=>({...v,index}));this.dirtyIndex=true;this.syncTool();this.save();
+ }
  chooseDirection(side:Direction){
   if(this.p().step!==1)return;
   const e=this.marketPrice();

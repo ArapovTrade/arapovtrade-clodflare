@@ -68,6 +68,19 @@ describe('Localized links', () => {
     }
   });
 
+  it('uses the actual chapter or module after the course changes its fragment natively', () => {
+    for (const lang of ['ru', 'uk', 'en']) {
+      const path = '/' + lang + '/freestudying/freeeducation';
+      for (const fragment of ['pcl', 'course-module-technical', 'course-practice-priority']) {
+        expect(currentLibraryFragment({ pathname:path, hash:'#'+fragment }, 'terminal')).toBe(fragment);
+        expect(currentLibraryFragment({ pathname:path+'/', hash:'#'+fragment }, null)).toBe(fragment);
+        expect(translatedFragment(fragment, lang, lang==='en'?'ru':'en', path)).toBe(fragment);
+      }
+      expect(currentLibraryFragment({ pathname:path, hash:'' }, 'terminal')).toBeNull();
+      expect(currentLibraryFragment({ pathname:path, hash:'#invalid/fragment' }, 'terminal')).toBeNull();
+    }
+  });
+
   it('does not override Angular fragments on FAQ or unrelated articles', () => {
     const location = { pathname: '/ru/freestudying/trading-faq-getting-started', hash: '#question-f004' };
     const fragment = currentLibraryFragment(location, 'question-p001-s06');

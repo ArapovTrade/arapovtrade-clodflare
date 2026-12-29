@@ -17,6 +17,12 @@ import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeVi
 
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
+// Separate mutable answers, permanent credit and self-check marks so two
+// tabs cannot overwrite each other's independent entries.
+export const PRACTICE_FIELD_PREFIX=PRACTICE_KEY+':field:';
+const choiceField=(id:string)=>PRACTICE_FIELD_PREFIX+'choice-v'+optionsVersion+':'+id;
+const solvedField=(id:string)=>PRACTICE_FIELD_PREFIX+'solved:'+id;
+const knownField=(id:string)=>PRACTICE_FIELD_PREFIX+'known:'+id;
 const labels = {
  ru:{title:'Практикум по трейдингу',intro:["Закрепляйте теорию в 100 тематических заданиях и тренажёрах из курса и статей, 50 практических заданиях и 64 вопросах самопроверки по десяти учебным маршрутам.", "В торговом тренажёре анализируйте исторические графики биткоина, размечайте уровни и открывайте учебные сделки. В конструкторе сделки составьте собственный торговый план и проверьте его результат."],library:'Библиотека',routes:'Маршруты обучения',progress:'Мой прогресс',solved:'Практические задания',self:'Самопроверка',save:'Прогресс сохраняется автоматически. Без регистрации.',unavailable:'Сохранение в этом браузере недоступно.',route:'Выберите направление',back:'Вернуться к маршруту',active:'Учебный маршрут',task:'Практическое задание',question:'Вопрос самопроверки',choose:'Выберите один ответ',check:'Проверить ответ',retry:'Попробовать ещё раз',retrySolved:'Повторить без потери зачёта',correct:'Верно!',wrong:'Нужно повторить',answer:'Показать ответ и объяснение',theory:'Повторить теорию',archive:'Исторический разбор',original:'Оригинальная публикация на TradingView',frame:'Кадр из видео',chart:'График из публикации',illustration:'Дополнительный пример из теории. Числа могут отличаться от условия задания.',zoom:'Увеличить',video:'Видео по теме',chapter:'Открыть исходную главу курса',know:'Я знаю ответ',repeat:'Нужно повторить',prev:'Предыдущее',next:'Следующее',of:'из',example:'Учебная ситуация',source:'Исторический источник',done:'Изучено',finish:'Все задания раздела выполнены',empty:'Выберите другое направление.'},
  uk:{title:'Практикум з трейдингу',intro:["Закріплюйте теорію у 100 тематичних завданнях і тренажерах із курсу та статей, 50 практичних завданнях і 64 запитаннях для самоперевірки за десятьма навчальними маршрутами.", "У торговому тренажері аналізуйте історичні графіки біткоїна, позначайте рівні та відкривайте навчальні угоди. У конструкторі угоди складіть власний торговий план і перевірте його результат."],library:'Бібліотека',routes:'Маршрути навчання',progress:'Мій прогрес',solved:'Практичні завдання',self:'Самоперевірка',save:'Прогрес зберігається автоматично. Без реєстрації.',unavailable:'Збереження в цьому браузері недоступне.',route:'Оберіть напрямок',back:'Повернутися до маршруту',active:'Навчальний маршрут',task:'Практичне завдання',question:'Запитання самоперевірки',choose:'Оберіть одну відповідь',check:'Перевірити відповідь',retry:'Спробувати ще раз',retrySolved:'Повторити без втрати зарахування',correct:'Правильно!',wrong:'Потрібно повторити',answer:'Показати відповідь і пояснення',theory:'Повторити теорію',archive:'Історичний розбір',original:'Оригінальна публікація на TradingView',frame:'Кадр із відео',chart:'Графік із публікації',illustration:'Додатковий приклад із теорії. Числа можуть відрізнятися від умови завдання.',zoom:'Збільшити',video:'Відео за темою',chapter:'Відкрити розділ курсу',know:'Я знаю відповідь',repeat:'Потрібно повторити',prev:'Попереднє',next:'Наступне',of:'з',example:'Навчальна ситуація',source:'Історичне джерело',done:'Вивчено',finish:'Усі завдання розділу виконано',empty:'Оберіть інший напрямок.'},
@@ -109,6 +115,19 @@ export function parsePracticeState(raw: string|null): PracticeState {
   } catch { return {choices:{},known:[],solved:[]}; }
 }
 
+export function readPracticeStorage(store:Pick<Storage,'getItem'>,pending:ReadonlyMap<string,string>=new Map()):PracticeState{
+ const base=parsePracticeState(store.getItem(PRACTICE_KEY)),choices={...base.choices},solved=new Set(base.solved),known=new Set(base.known);
+ const field=(key:string)=>pending.get(key)??store.getItem(key);
+ for(const [id,task] of validPractice){
+  const value=field(choiceField(id));
+  if(value==='none')delete choices[id];
+  else if(value!==null&&/^\d+$/.test(value)&&Number(value)<task.options.length)choices[id]=Number(value);
+  if(field(solvedField(id))==='1'||choices[id]===task.correct)solved.add(id);
+ }
+ for(const id of validSelf){const value=field(knownField(id));if(value==='1')known.add(id);else if(value==='0')known.delete(id);}
+ return {choices:Object.fromEntries(Object.entries(choices).sort(([a],[b])=>a.localeCompare(b))),known:[...known].sort(),solved:[...solved].sort()};
+}
+
 // Order both tabs by the required lessons. A fragment locates the example
 // within an article, while each course chapter is a separate learning unit.
 function inRouteOrder<T>(route: LearningRoute, items: readonly T[], source: (item:T) => string): T[] {
@@ -156,6 +175,7 @@ export class PracticePageComponent implements OnDestroy {
  ]));
  private hashListener?:()=>void;
  private storageListener?:(event:StorageEvent)=>void;
+ private readonly pendingFields=new Map<string,string>();
  private stopViewState?:()=>void;
  private trainerAlignment?:AbortController;
  @ViewChild('freeAnalysis') private freeAnalysis?:FreeAnalysisComponent;
@@ -166,7 +186,14 @@ export class PracticePageComponent implements OnDestroy {
      this.learning.init();
      this.load();
      this.hashListener=()=>this.zone.run(()=>this.syncHash());
-     this.storageListener=event=>{if(event.key===PRACTICE_KEY||event.key===null)this.zone.run(()=>this.load());};
+     this.storageListener=event=>{
+       if(event.key!==PRACTICE_KEY&&event.key!==null&&!event.key.startsWith(PRACTICE_FIELD_PREFIX))return;
+       this.zone.run(()=>{
+         if(event.key===null)this.pendingFields.clear();
+         this.load();
+         if(event.key!==null&&(event.key!==PRACTICE_KEY||event.newValue!==null))this.mirror();
+       });
+     };
      view.addEventListener('hashchange',this.hashListener);
      view.addEventListener('storage',this.storageListener);
      restorePracticeReloadUrl(this.document);
@@ -282,8 +309,16 @@ export class PracticePageComponent implements OnDestroy {
  get active(){return this.routes.find(r=>r.id===this.selectedRoute())??this.routes[0];}
  practiceDone(id:string){return this.tasks[id].filter(t=>this.state().solved.includes(t.id)).length;}
  selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
- private load(){try{this.state.set(parsePracticeState(this.document.defaultView?.localStorage.getItem(PRACTICE_KEY)??null));}catch{this.persistent.set(false);}}
- private save(choices:Record<string,number>,known:string[],solved=this.state().solved){this.state.set({choices,known,solved});try{this.document.defaultView?.localStorage.setItem(PRACTICE_KEY,JSON.stringify({...this.state(),optionsVersion}));this.persistent.set(true);}catch{this.persistent.set(false);}}
+ private load(){try{const store=this.document.defaultView?.localStorage;if(store)this.state.set(readPracticeStorage(store,this.pendingFields));}catch{this.persistent.set(false);}}
+ private mirror(){try{const store=this.document.defaultView?.localStorage;if(!store)return;const raw=JSON.stringify({...this.state(),optionsVersion});if(store.getItem(PRACTICE_KEY)!==raw)store.setItem(PRACTICE_KEY,raw);}catch{this.persistent.set(false);}}
+ private saveFields(fields:Record<string,string>,state:PracticeState){
+   this.state.set(state);for(const [key,value]of Object.entries(fields))this.pendingFields.set(key,value);
+   try{
+     const store=this.document.defaultView?.localStorage;if(!store)throw new Error('Storage unavailable');
+     for(const [key,value]of this.pendingFields){store.setItem(key,value);this.pendingFields.delete(key);}
+     this.state.set(readPracticeStorage(store));this.persistent.set(true);this.mirror();
+   }catch{this.persistent.set(false);}
+ }
  private syncHash(initial=false){
    const view=this.document.defaultView;const hash=view?.location.hash??'';
    // These anchors reveal a catalogue or the simulator rather than choosing
@@ -344,9 +379,22 @@ export class PracticePageComponent implements OnDestroy {
  selected(task:PracticeTask){return this.answer(task)??this.draft()[task.id];}
  chooseOption(task:PracticeTask,i:number){if(this.answer(task)===undefined)this.draft.update(d=>({...d,[task.id]:i}));}
  hasCredit(task:PracticeTask){return this.state().solved.includes(task.id);}
- check(task:PracticeTask){const i=this.draft()[task.id];if(i===undefined||this.answer(task)!==undefined)return;const solved=new Set(this.state().solved);if(i===task.correct)solved.add(task.id);this.save({...this.state().choices,[task.id]:i},this.state().known,[...solved]);}
- retry(task:PracticeTask){const choices={...this.state().choices};delete choices[task.id];this.draft.update(d=>{const next={...d};delete next[task.id];return next});this.save(choices,this.state().known);}
- markSelf(task:SelfCheck,known:boolean){const next=new Set(this.state().known);if(known)next.add(task.id);else next.delete(task.id);this.save(this.state().choices,[...next]);}
+ check(task:PracticeTask){
+   const i=this.draft()[task.id];if(i===undefined||this.answer(task)!==undefined)return;
+   const solved=new Set(this.state().solved);if(i===task.correct)solved.add(task.id);
+   const fields:Record<string,string>={};if(solved.has(task.id))fields[solvedField(task.id)]='1';fields[choiceField(task.id)]=String(i);
+   this.saveFields(fields,{choices:{...this.state().choices,[task.id]:i},known:this.state().known,solved:[...solved]});
+ }
+ retry(task:PracticeTask){
+   const choices={...this.state().choices};delete choices[task.id];
+   this.draft.update(d=>{const next={...d};delete next[task.id];return next});
+   const fields:Record<string,string>={};if(this.hasCredit(task))fields[solvedField(task.id)]='1';fields[choiceField(task.id)]='none';
+   this.saveFields(fields,{...this.state(),choices});
+ }
+ markSelf(task:SelfCheck,known:boolean){
+   const next=new Set(this.state().known);if(known)next.add(task.id);else next.delete(task.id);
+   this.saveFields({[knownField(task.id)]:known?'1':'0'},{...this.state(),known:[...next]});
+ }
  theoryHref(task: PracticeTask | SelfCheck) {
    return '/' + this.lang + '/freestudying/' + ('source' in task ? task.source : selfCheckSource(task));
  }

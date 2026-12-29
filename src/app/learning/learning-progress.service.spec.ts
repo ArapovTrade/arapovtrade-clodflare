@@ -1,6 +1,6 @@
 import { NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LearningProgressService, LEARNING_STORAGE_KEY, APPLIED_STUDY_STORAGE_PREFIX, appliedStudyStorageKey, parseLearningState } from './learning-progress.service';
+import { LearningProgressService, LEARNING_STORAGE_KEY, LEARNING_FIELD_PREFIX, readLearningStorage, APPLIED_STUDY_STORAGE_PREFIX, appliedStudyStorageKey, parseLearningState } from './learning-progress.service';
 import { researchLearningTopics, researchTopicSlugs } from './research-learning.data';
 import { courseChapterIds, learningRoutes } from './learning-routes.data';
 import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref } from './learning-controls';
@@ -8,10 +8,50 @@ import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, lea
 describe('Learning progress', () => {
   const clear = () => {
     localStorage.removeItem(LEARNING_STORAGE_KEY);
+    for(const key of Object.keys(localStorage))if(key.startsWith(LEARNING_FIELD_PREFIX))localStorage.removeItem(key);
     for (const slug of researchTopicSlugs) localStorage.removeItem(appliedStudyStorageKey(slug));
   };
   beforeEach(clear);
   afterEach(clear);
+
+  it('merges independent theory fields despite an older aggregate snapshot',()=>{
+    localStorage.setItem(LEARNING_STORAGE_KEY,JSON.stringify({completed:['article:chart-reading','article:solana-guide'],active:'beginner'}));
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:chart-reading','0');
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:risk-management','1');
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'active','price');
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:unknown','1');
+    expect(readLearningStorage(localStorage)).toEqual({completed:['article:risk-management','article:solana-guide'],active:'price'});
+    localStorage.setItem(LEARNING_STORAGE_KEY,JSON.stringify({completed:['article:chart-reading','article:solana-guide'],active:'beginner'}));
+    expect(readLearningStorage(localStorage)).toEqual({completed:['article:risk-management','article:solana-guide'],active:'price'});
+  });
+
+  it('keeps a theory mark locally and retries the unsaved field when storage recovers',()=>{
+    const service=TestBed.inject(LearningProgressService);service.init();
+    const write=spyOn(Storage.prototype,'setItem').and.throwError('blocked');
+    service.toggle('article:chart-reading');
+    expect(service.completed().has('article:chart-reading')).toBeTrue();expect(service.persistent()).toBeFalse();
+    write.and.callThrough();
+    service.toggle('article:risk-management');
+    expect(readLearningStorage(localStorage).completed).toEqual(['article:chart-reading','article:risk-management']);
+    expect(service.persistent()).toBeTrue();service.destroy();
+  });
+
+  it('keeps simultaneous subjects, course marks and applied study marks in their own stores',()=>{
+    const [first,second]=researchLearningTopics;
+    const zone=TestBed.inject(NgZone),a=new LearningProgressService(document,zone),b=new LearningProgressService(document,zone);
+    a.init();b.init();
+    a.toggle('course:start');b.toggle('article:chart-reading');
+    a.toggle('article:'+first.slug);b.toggle('article:'+second.slug);
+    expect(readLearningStorage(localStorage).completed).toEqual(['article:chart-reading','course:start']);
+    expect(localStorage.getItem(appliedStudyStorageKey(first.slug))).toBe('1');
+    expect(localStorage.getItem(appliedStudyStorageKey(second.slug))).toBe('1');
+    window.dispatchEvent(new StorageEvent('storage',{key:LEARNING_FIELD_PREFIX+'unit:article:chart-reading',newValue:'1'}));
+    window.dispatchEvent(new StorageEvent('storage',{key:appliedStudyStorageKey(second.slug),newValue:'1'}));
+    expect(a.totalDone()).toBe(2);expect(b.totalDone()).toBe(2);
+    expect(a.appliedDone()).toBe(2);expect(b.appliedDone()).toBe(2);
+    expect(courseChapterIds.size).toBe(32);expect(researchTopicSlugs.size).toBe(37);
+    a.destroy();b.destroy();
+  });
 
   it('discards unknown and duplicate keys and malformed data', () => {
     expect(parseLearningState('{')).toEqual({completed: [],active:'beginner'});

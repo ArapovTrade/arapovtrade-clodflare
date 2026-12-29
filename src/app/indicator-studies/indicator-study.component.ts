@@ -17,66 +17,92 @@ export class IndicatorStudyComponent implements OnDestroy {
   private mode = 'reverse';
   private scale = '85';
   private cleanup?: () => void;
+  private remember?: () => void;
   constructor(){
     afterNextRender(() => {
       const win = this.host.nativeElement.ownerDocument.defaultView;
       if (!win) return;
       this.scale = win.matchMedia('(max-width:600px)').matches ? '45' : '85';
       this.render();
-      const anchor = () => {
-        const hash = win.location.hash.slice(1);
-        if (!hash) return;
-        const article = this.host.nativeElement.querySelector('article.new-practical');
-        const target = Array.from(article?.querySelectorAll<HTMLElement>('[id]') ?? []).find(n=>n.id===hash);
-        if (!target) return;
-        const detail = target.closest<HTMLDetailsElement>('details');
-        if (detail) detail.open = true;
-        win.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
-      };
       const host=this.host.nativeElement;
       const doc=host.ownerDocument;
       const details=Array.from(host.querySelectorAll<HTMLDetailsElement>('article.new-practical details'));
       const cases=Array.from(host.querySelectorAll<HTMLElement>('[data-practice-case]'));
-      const saved=win.history.state?.indicatorStudy;
-      let entry:unknown;
-      if(saved?.url===win.location.href && Array.isArray(saved.open) && Array.isArray(saved.answers)){
+      const article=host.querySelector('article.new-practical');
+      const base=win.location.pathname+win.location.search;
+      let url=win.location.href, navId=win.history.state?.navigationId;
+      let disposed=false, timer:number|undefined;
+      const anchor = () => {
+        let hash='';try{hash=decodeURIComponent(win.location.hash.slice(1));}catch{return;}
+        if (!hash) return;
+        const target = Array.from(article?.querySelectorAll<HTMLElement>('[id]') ?? []).find(n=>n.id===hash);
+        if (!target) return;
+        const detail = target.closest<HTMLDetailsElement>('details');
+        if (detail) detail.open = true;
+        const expected=url;
+        win.requestAnimationFrame(()=>{if(!disposed&&win.location.href===expected)target.scrollIntoView({block:'start'});});
+      };
+      const restore=()=>{
+        const saved=win.history.state?.indicatorStudy;
+        if(saved?.url!==url||!Array.isArray(saved.open)||!Array.isArray(saved.answers))return false;
         if(['0','1','2'].includes(saved.setting))this.setting=saved.setting;
         if(['long','reverse'].includes(saved.mode))this.mode=saved.mode;
         if(['45','85','365'].includes(saved.scale))this.scale=saved.scale;
         this.render();
         details.forEach((d,i)=>d.open=saved.open[i]===true);
         cases.forEach((card,i)=>{
-          const choice=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]'))
-            .find(b=>b.dataset['decision']===saved.answers[i]);
+          const choices=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]'));
+          const choice=choices.find(b=>b.dataset['decision']===saved.answers[i]);
           if(choice)this.answer(choice);
+          else {
+            choices.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+            const feedback=card.querySelector<HTMLElement>('[data-decision-feedback]');if(feedback)feedback.hidden=true;
+          }
         });
-        entry=saved;
+        const expected=url;
         if(Number.isFinite(saved.y))win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
-          if(win.location.href===saved.url)win.scrollTo({top:saved.y,behavior:'instant'});
+          if(!disposed&&win.location.href===expected)win.scrollTo({top:saved.y,behavior:'instant'});
         }));
-      }else anchor();
-      // Keep state with this history entry. WebKit may expose the destination at pagehide.
-      const remember=()=>{
-        const indicatorStudy={url:win.location.href,setting:this.setting,mode:this.mode,scale:this.scale,
-          open:details.map(d=>d.open),answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']),
+        return true;
+      };
+      if(!restore())anchor();
+      // A fresh history entry needs its own snapshot immediately; only save
+      // while this component still owns the location and navigation entry.
+      this.remember=()=>{
+        if(disposed||win.location.href!==url||win.history.state?.navigationId!==navId)return;
+        const indicatorStudy={url,setting:this.setting,mode:this.mode,scale:this.scale,
+          open:details.map(d=>d.open),answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']??null),
           y:win.scrollY};
-        try{
-          win.history.replaceState({...win.history.state,indicatorStudy},'');
-          entry=win.history.state.indicatorStudy;
-        }catch{/* A restricted history must not prevent navigation. */}
+        try{win.history.replaceState({...win.history.state,indicatorStudy},'');}catch{/* restricted history must not prevent navigation */}
+      };
+      const changed=()=>{if(timer!==undefined)win.clearTimeout(timer);timer=win.setTimeout(()=>this.remember?.(),175);};
+      const hashChanged=()=>{
+        if(disposed||win.location.pathname+win.location.search!==base)return;
+        url=win.location.href;navId=win.history.state?.navigationId;
+        // A native fragment navigation creates a new entry. Back to a
+        // previously visited fragment restores that entry rather than the last controls.
+        if(!restore())anchor();
+        const expected=url;
+        win.requestAnimationFrame(()=>{
+          if(!disposed&&win.location.href===expected){navId=win.history.state?.navigationId;changed();}
+        });
       };
       const leaving=(e:MouseEvent)=>{
         const a=(e.target as Element|null)?.closest<HTMLAnchorElement>('a[href]');
-        if(a && a.target!=='_blank' && a.origin===win.location.origin && !e.ctrlKey && !e.metaKey && !e.shiftKey)remember();
+        if(a&&a.target!=='_blank'&&a.origin===win.location.origin&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)this.remember?.();
       };
-      const hide=()=>{if(entry && entry===win.history.state?.indicatorStudy)remember();};
+      const hide=()=>this.remember?.();
+      const first=win.setTimeout(()=>this.remember?.(),350);
       doc.addEventListener('click',leaving,true);
+      win.addEventListener('scroll',changed,{passive:true});
       win.addEventListener('pagehide',hide);
-      win.addEventListener('hashchange',anchor);
+      win.addEventListener('hashchange',hashChanged);
+      article?.addEventListener('toggle',changed,true);
       this.cleanup=()=>{
-        win.removeEventListener('hashchange',anchor);
-        win.removeEventListener('pagehide',hide);
-        doc.removeEventListener('click',leaving,true);
+        disposed=true;win.clearTimeout(first);if(timer!==undefined)win.clearTimeout(timer);
+        win.removeEventListener('scroll',changed);win.removeEventListener('hashchange',hashChanged);
+        win.removeEventListener('pagehide',hide);doc.removeEventListener('click',leaving,true);
+        article?.removeEventListener('toggle',changed,true);this.remember=undefined;
       };
     });
   }
@@ -86,6 +112,7 @@ export class IndicatorStudyComponent implements OnDestroy {
     const decision=target?.closest<HTMLButtonElement>('button[data-decision]');
     if(decision && this.host.nativeElement.contains(decision)){
       this.answer(decision);
+      this.remember?.();
       return;
     }
     const button=target?.closest<HTMLButtonElement>('button.tab');
@@ -95,6 +122,7 @@ export class IndicatorStudyComponent implements OnDestroy {
     if(mode && ['long','reverse'].includes(mode))this.mode=mode;
     if(scale && ['45','85','365'].includes(scale))this.scale=scale;
     this.render();
+    this.remember?.();
   }
   private answer(decision:HTMLButtonElement){
     const card=decision.closest<HTMLElement>('[data-practice-case]');

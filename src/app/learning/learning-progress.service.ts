@@ -4,6 +4,12 @@ import { researchTopicSlugs } from './research-learning.data';
 import { learningRoutes, learningUnitIds, LearningRoute, routeTokens, unitKey } from './learning-routes.data';
 
 export const LEARNING_STORAGE_KEY = 'arapov-learning-v1';
+// Independent durable fields preserve concurrent theory/course marks.
+// The earlier aggregate remains a compatibility mirror; applied studies
+// keep their own existing per-slug keys and never enter this aggregate.
+export const LEARNING_FIELD_PREFIX = LEARNING_STORAGE_KEY + ':field:';
+const ACTIVE_FIELD = LEARNING_FIELD_PREFIX + 'active';
+const unitField = (id:string) => LEARNING_FIELD_PREFIX + 'unit:' + id;
 // Independent article keys intentionally avoid read/modify/write on a shared
 // JSON array when two tabs mark different practical articles at the same time.
 export const APPLIED_STUDY_STORAGE_PREFIX = 'arapov-applied-study-v1:';
@@ -26,6 +32,18 @@ export function parseLearningState(value: string | null): LearningState {
   } catch { return {completed: [], active: learningRoutes[0].id}; }
 }
 
+export function readLearningStorage(store: Pick<Storage,'getItem'>, pending: ReadonlyMap<string,string> = new Map()): LearningState {
+  const base = parseLearningState(store.getItem(LEARNING_STORAGE_KEY));
+  const completed = new Set(base.completed);
+  const field = (key:string) => pending.get(key) ?? store.getItem(key);
+  for (const id of learningUnitIds) {
+    const value=field(unitField(id));
+    if(value==='1') completed.add(id); else if(value==='0') completed.delete(id);
+  }
+  const active=field(ACTIVE_FIELD);
+  return {completed:[...completed].sort(),active:active && routeIds.has(active) ? active : base.active};
+}
+
 @Injectable({providedIn: 'root'})
 export class LearningProgressService {
   private readonly state = signal<LearningState>(parseLearningState(null));
@@ -38,6 +56,7 @@ export class LearningProgressService {
   readonly persistent = signal(true);
   private listeners = new Set<() => void>();
   private storageListener?: (event: StorageEvent) => void;
+  private readonly pending = new Map<string,string>();
 
   constructor(@Inject(DOCUMENT) private readonly document: Document, private readonly zone: NgZone) {}
 
@@ -48,9 +67,13 @@ export class LearningProgressService {
     this.applied.set(this.readApplied());
     this.storageListener = event => {
       if (event.key !== LEARNING_STORAGE_KEY && event.key !== null &&
-          !event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) return;
+          !event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX) && !event.key.startsWith(LEARNING_FIELD_PREFIX)) return;
       this.zone.run(() => {
-        if (event.key === LEARNING_STORAGE_KEY || event.key === null) this.state.set(this.read());
+        if(event.key===null)this.pending.clear();
+        if (event.key === LEARNING_STORAGE_KEY || event.key === null || event.key.startsWith(LEARNING_FIELD_PREFIX)) {
+          const next=this.read();this.state.set(next);
+          if(event.key!==null && (event.key!==LEARNING_STORAGE_KEY || event.newValue!==null))this.mirror(next);
+        }
         if (event.key === null || event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) this.applied.set(this.readApplied());
         this.notify();
       });
@@ -66,7 +89,8 @@ export class LearningProgressService {
 
   private read(): LearningState {
     try {
-      return parseLearningState(this.document.defaultView?.localStorage.getItem(LEARNING_STORAGE_KEY) ?? null);
+      const store=this.document.defaultView?.localStorage;
+      return store ? readLearningStorage(store,this.pending) : this.state();
     } catch {
       this.persistent.set(false);
       return this.state();
@@ -106,30 +130,44 @@ export class LearningProgressService {
     this.notify();
   }
 
-  private update(change: (previous: LearningState) => LearningState): void {
-    if (!this.ready()) this.init();
-    const previous = this.persistent() ? this.read() : this.state();
-    const next = change(previous);
-    this.state.set(next);
+  private mirror(state:LearningState):void {
     try {
-      this.document.defaultView?.localStorage.setItem(LEARNING_STORAGE_KEY, JSON.stringify(next));
-      this.persistent.set(true);
-    } catch { this.persistent.set(false); }
+      const store=this.document.defaultView?.localStorage;if(!store)return;
+      const raw=JSON.stringify(state);
+      if(store.getItem(LEARNING_STORAGE_KEY)!==raw)store.setItem(LEARNING_STORAGE_KEY,raw);
+    }catch{this.persistent.set(false);}
+  }
+
+  private update(key:string,value:string,change:(previous:LearningState)=>LearningState):void {
+    if (!this.ready()) this.init();
+    const previous=this.persistent()?this.read():this.state();
+    this.state.set(change(previous));
+    this.pending.set(key,value);
+    try {
+      const store=this.document.defaultView?.localStorage;
+      if(!store)throw new Error('Storage unavailable');
+      for(const [field,desired] of this.pending){store.setItem(field,desired);this.pending.delete(field);}
+      const next=readLearningStorage(store);this.state.set(next);
+      this.persistent.set(true);this.mirror(next);
+    }catch{this.persistent.set(false);}
     this.notify();
   }
 
   choose(id: string): void {
-    if (routeIds.has(id) && id !== this.active()) this.update(previous => ({...previous, active: id}));
+    if (routeIds.has(id) && id !== this.active()) this.update(ACTIVE_FIELD,id,previous=>({...previous,active:id}));
   }
 
   toggle(id: string): void {
     const slug = appliedStudySlug(id);
     if (slug) { this.zone.run(() => this.toggleApplied(slug)); return; }
     if (!learningUnitIds.has(id)) return;
-    this.zone.run(() => this.update(previous => {
-      const completed = new Set(previous.completed);
-      if (completed.has(id)) completed.delete(id); else completed.add(id);
-      return {...previous, completed: [...completed]};
+    // Reflect the button the learner actually pressed, not a newer choice
+    // in a tab whose storage notification has not yet been received.
+    const complete=!this.completed().has(id);
+    this.zone.run(()=>this.update(unitField(id),complete?'1':'0',previous=>{
+      const completed=new Set(previous.completed);
+      if(complete)completed.add(id);else completed.delete(id);
+      return {...previous,completed:[...completed].sort()};
     }));
   }
 

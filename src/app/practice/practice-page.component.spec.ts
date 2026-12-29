@@ -1,16 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { learningReturnHref } from '../learning/learning-controls';
-import { LearningProgressService, LEARNING_STORAGE_KEY } from '../learning/learning-progress.service';
+import { LearningProgressService, LEARNING_STORAGE_KEY, LEARNING_FIELD_PREFIX } from '../learning/learning-progress.service';
 import { practiceTasks } from './practice.data';
 import { selfChecks } from './selfcheck.data';
 import { materialPracticeGroups } from './material-practice-catalog.data';
-import { PRACTICE_KEY, PracticePageComponent, parsePracticeState } from './practice-page.component';
+import { PRACTICE_KEY, PRACTICE_FIELD_PREFIX, PracticePageComponent, parsePracticeState, readPracticeStorage } from './practice-page.component';
 
 describe('Workshop progress and navigation', () => {
   const clear = () => {
     localStorage.removeItem(LEARNING_STORAGE_KEY);
     localStorage.removeItem(PRACTICE_KEY);
+    for(const key of Object.keys(localStorage))if(key.startsWith(PRACTICE_FIELD_PREFIX)||key.startsWith(LEARNING_FIELD_PREFIX))localStorage.removeItem(key);
   };
   beforeEach(() => {
     clear();
@@ -121,6 +122,31 @@ describe('Workshop progress and navigation', () => {
     }
   });
 
+  it('merges independent fields even when a stale tab overwrites the compatibility mirror',()=>{
+    const a=practiceTasks.find(t=>t.id==='begin-broker')!,b=practiceTasks.find(t=>t.id==='market-spread')!;
+    const q=selfChecks[0].id;
+    localStorage.setItem(PRACTICE_KEY,JSON.stringify({choices:{[a.id]:a.correct},known:[q],optionsVersion:2}));
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'solved:'+a.id,'1');
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'choice-v2:'+a.id,'none');
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'solved:'+b.id,'1');
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'choice-v2:'+b.id,String(b.correct));
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'known:'+q,'0');
+    localStorage.setItem(PRACTICE_FIELD_PREFIX+'choice-v1:'+a.id,String(a.correct));
+    expect(readPracticeStorage(localStorage)).toEqual({choices:{[b.id]:b.correct},known:[],solved:[a.id,b.id].sort()});
+    localStorage.setItem(PRACTICE_KEY,JSON.stringify({choices:{[a.id]:a.correct},known:[q],optionsVersion:2}));
+    expect(readPracticeStorage(localStorage)).toEqual({choices:{[b.id]:b.correct},known:[],solved:[a.id,b.id].sort()});
+  });
+
+  it('retains a local correct attempt when storage is blocked, and saves it when writes recover',()=>{
+    const fixture=TestBed.createComponent(PracticePageComponent);fixture.detectChanges();const page=fixture.componentInstance;
+    const a=practiceTasks.find(t=>t.id==='begin-broker')!,b=practiceTasks.find(t=>t.id==='market-spread')!;
+    const write=spyOn(Storage.prototype,'setItem').and.throwError('blocked');
+    page.chooseOption(a,a.correct);page.check(a);expect(page.hasCredit(a)).toBeTrue();expect(page.persistent()).toBeFalse();
+    write.and.callThrough();
+    page.chooseOption(b,b.correct);page.check(b);
+    expect(readPracticeStorage(localStorage).solved).toEqual([a.id,b.id].sort());expect(page.persistent()).toBeTrue();
+  });
+
   it('keeps old achievements by ID but gives no credit for replacements', () => {
     const saved = parsePracticeState(JSON.stringify({
       choices: {'ind-sma':1, 'vol-gold-initiative':2, 'price-channel':0, 'risk-correlated':1, 'begin-limit':99},
@@ -222,4 +248,25 @@ describe('Workshop progress and navigation', () => {
     page.markSelf(gap,false);
     expect(page.selfDone('markets')).toBe(0);
   });
+  it('retains both stale tabs’ independent achievements and does not resurrect a retried answer', () => {
+    const first = TestBed.createComponent(PracticePageComponent);
+    const second = TestBed.createComponent(PracticePageComponent);
+    first.detectChanges();second.detectChanges();
+    const a=first.componentInstance,b=second.componentInstance;
+    const one=practiceTasks[0],two=practiceTasks[1],q=selfChecks[0],r=selfChecks[1];
+    a.chooseOption(one,one.correct);a.check(one);
+    b.chooseOption(two,two.correct);b.check(two);
+    a.markSelf(q,true);b.markSelf(r,true);
+    const saved=readPracticeStorage(localStorage);
+    expect(saved.solved).toEqual(jasmine.arrayContaining([one.id,two.id]));
+    expect(saved.known).toEqual(jasmine.arrayContaining([q.id,r.id]));
+    a.retry(one);b.markSelf(q,false);
+    const after=readPracticeStorage(localStorage);
+    expect(after.choices[one.id]).toBeUndefined();
+    expect(after.solved).toContain(one.id);
+    expect(after.known).not.toContain(q.id);
+    expect(after.known).toContain(r.id);
+    first.destroy();second.destroy();
+  });
+
 });

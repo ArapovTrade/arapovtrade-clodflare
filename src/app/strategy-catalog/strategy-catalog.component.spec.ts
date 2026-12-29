@@ -76,4 +76,14 @@ describe('Strategy catalogue history', () => {
     expect(history.state.navigationId).toBe(7);
     fixture.destroy();
   });
+  it('saves keyboard search input immediately without requiring another click or pagehide', () => {
+    const fixture = render();
+    const input = document.createElement('input');
+    input.value = 'MACD';
+    fixture.componentInstance.setQuery({target: input} as unknown as Event);
+    expect(history.state.strategyCatalog.query).toBe('MACD');
+    expect(history.state.strategyCatalog.scrollY).toBe(3904);
+    expect(history.state.navigationId).toBe(7);
+    fixture.destroy();
+  });
 });
