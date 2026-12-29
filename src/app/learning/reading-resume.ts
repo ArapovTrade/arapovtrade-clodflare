@@ -1,7 +1,10 @@
 import { NavigationEnd, Router } from '@angular/router';
 import { articleUnitSlugs, courseChapterIds, LearningLanguage } from './learning-routes.data';
+import { researchTopicSlugs } from './research-learning.data';
 
 export const READING_RESUME_KEY = 'arapov-reading-resume-v1';
+export const READING_RESUME_LOCALE_PREFIX = READING_RESUME_KEY + ':locale:';
+const knownReadingSlug = (slug:string) => articleUnitSlugs.has(slug) || researchTopicSlugs.has(slug) || slug === 'freeeducation';
 export interface ReadingSpot { slug: string; fragment: string; title: string; section: string; }
 type ReadingState = Partial<Record<LearningLanguage, ReadingSpot>>;
 const languages: LearningLanguage[] = ['ru','uk','en'];
@@ -26,7 +29,7 @@ export function parseReadingState(raw: string | null): ReadingState {
     const parsed = raw ? JSON.parse(raw) : {};
     for (const lang of languages) {
       const spot = parsed?.[lang];
-      if (!spot || typeof spot.slug !== 'string' || !(articleUnitSlugs.has(spot.slug) || spot.slug === 'freeeducation')) continue;
+      if (!spot || typeof spot.slug !== 'string' || !knownReadingSlug(spot.slug)) continue;
       if (typeof spot.title !== 'string' || !spot.title.trim() || spot.title.length > 300) continue;
       if (typeof spot.section !== 'string' || spot.section.length > 300 || typeof spot.fragment !== 'string') continue;
       if (spot.fragment && !safeFragment.test(spot.fragment)) continue;
@@ -35,6 +38,21 @@ export function parseReadingState(raw: string | null): ReadingState {
     }
   } catch { /* Storage may be unavailable, disabled, or malformed. */ }
   return result;
+}
+
+// Each language has its own durable key, so concurrent reading in two tabs
+// cannot erase a different language's last position. Preserve legacy data
+// for languages that have not yet written the new key.
+export function readReadingStorage(store: Pick<Storage,'getItem'>): ReadingState {
+  const state = parseReadingState(store.getItem(READING_RESUME_KEY));
+  for(const lang of languages) {
+    const raw=store.getItem(READING_RESUME_LOCALE_PREFIX+lang);
+    if(raw!==null) {
+      const spot=parseReadingState(raw)[lang];
+      if(spot)state[lang]=spot;
+    }
+  }
+  return state;
 }
 
 export function readingHref(lang: LearningLanguage, spot: ReadingSpot): string {
@@ -51,7 +69,7 @@ export function installReadingResume(document: Document, router: Router): () => 
   let toolbar: HTMLElement | undefined, card: HTMLAnchorElement | undefined;
   let toolbarCleanup: (()=>void) | undefined;
   const read = (): ReadingState => {
-    try { return parseReadingState(view.localStorage.getItem(READING_RESUME_KEY)); } catch { return {}; }
+    try { return readReadingStorage(view.localStorage); } catch { return {}; }
   };
   function save(active: ReadingPage, heading?: HTMLElement|null) {
     if (page !== active || view!.location.pathname.replace(/\/$/,'') !== active.path) return;
@@ -64,7 +82,13 @@ export function installReadingResume(document: Document, router: Router): () => 
     const state = read(), previous = state[active.lang];
     if (previous?.slug === spot.slug && !spot.fragment && previous.fragment) return;
     if (previous && previous.slug === spot.slug && previous.fragment === spot.fragment && previous.title === spot.title && previous.section === spot.section) return;
-    try { view!.localStorage.setItem(READING_RESUME_KEY, JSON.stringify({...state,[active.lang]:spot})); } catch { /* No card when browser storage is unavailable. */ }
+    try {
+      const store=view!.localStorage;
+      store.setItem(READING_RESUME_LOCALE_PREFIX+active.lang,JSON.stringify({[active.lang]:spot}));
+      // Mirror for pages still running an older bundle; the per-language
+      // fields remain authoritative even if a parallel legacy write races.
+      store.setItem(READING_RESUME_KEY,JSON.stringify(readReadingStorage(store)));
+    } catch { /* No card when browser storage is unavailable. */ }
   }
   function removeUI() {
     toolbarCleanup?.();toolbarCleanup=undefined;toolbar?.remove();toolbar=undefined;card?.remove();card=undefined;
@@ -106,7 +130,7 @@ export function installReadingResume(document: Document, router: Router): () => 
     const library=/^\/(ru|uk|en)\/freestudying$/.exec(path);
     if (library) {renderCard(library[1] as LearningLanguage);return;}
     const match=/^\/(ru|uk|en)\/freestudying\/([a-z0-9-]+)$/.exec(path);
-    if (!match || !(articleUnitSlugs.has(match[2]) || match[2]==='freeeducation')) return;
+    if (!match || !knownReadingSlug(match[2])) return;
     const lang=match[1] as LearningLanguage,slug=match[2];
     const article=document.querySelector<HTMLElement>('main[lang="'+lang+'"] article');
     const h1=article?.closest('main')?.querySelector<HTMLElement>('h1') ?? article?.querySelector<HTMLElement>('h1');
@@ -153,7 +177,7 @@ export function installReadingResume(document: Document, router: Router): () => 
       }
     },180);
   }
-  const storageChanged=(event:StorageEvent)=>{if(event.key===READING_RESUME_KEY||event.key===null)schedule();};
+  const storageChanged=(event:StorageEvent)=>{if(event.key===READING_RESUME_KEY||event.key===null||event.key.startsWith(READING_RESUME_LOCALE_PREFIX))schedule();};
   const navigation=router.events.subscribe(e=>{if(e instanceof NavigationEnd)schedule();});
   document.addEventListener('click',onClick,true);
   for(const type of ['wheel','touchstart','pointerdown','keydown'])view.addEventListener(type,noteIntent,{passive:true});

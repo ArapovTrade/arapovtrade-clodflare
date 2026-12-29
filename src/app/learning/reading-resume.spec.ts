@@ -1,4 +1,4 @@
-import { parseReadingState, readingHref, sectionCount } from './reading-resume';
+import { parseReadingState, readReadingStorage, readingHref, sectionCount, READING_RESUME_KEY, READING_RESUME_LOCALE_PREFIX } from './reading-resume';
 
 describe('Reading continuation', () => {
   const article={slug:'imbalance-fvg',fragment:'topic-03',title:'FVG',section:'Boundaries'};
@@ -7,6 +7,20 @@ describe('Reading continuation', () => {
     expect(parseReadingState(JSON.stringify({ru:article,en:course}))).toEqual({ru:article,en:course});
     expect(readingHref('ru',article)).toBe('/ru/freestudying/imbalance-fvg#topic-03');
     expect(readingHref('en',course)).toBe('/en/freestudying/freeeducation#terminal');
+  });
+  it('includes optional practical article reading positions without changing progress counts',()=>{
+    const applied={slug:'how-to-use-ai-in-trading',fragment:'topic-01',title:'AI in trading',section:'Chart analysis'};
+    expect(parseReadingState(JSON.stringify({en:applied}))).toEqual({en:applied});
+    expect(readingHref('en',applied)).toBe('/en/freestudying/how-to-use-ai-in-trading#topic-01');
+  });
+  it('retains disjoint language updates even if the legacy aggregate is stale',()=>{
+    const uk={...article,title:'FVG українською'}, en={...article,title:'FVG in English'};
+    const store=new Map<string,string>([[READING_RESUME_KEY,JSON.stringify({ru:article})],
+      [READING_RESUME_LOCALE_PREFIX+'uk',JSON.stringify({uk})],
+      [READING_RESUME_LOCALE_PREFIX+'en',JSON.stringify({en})]]);
+    expect(readReadingStorage({getItem:key=>store.get(key)??null})).toEqual({ru:article,uk,en});
+    store.set(READING_RESUME_KEY,JSON.stringify({en}));
+    expect(readReadingStorage({getItem:key=>store.get(key)??null})).toEqual({uk,en});
   });
   it('rejects malformed data, unknown material IDs and arbitrary URLs/fragments',()=>{
     expect(parseReadingState(null)).toEqual({});
