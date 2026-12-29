@@ -80,9 +80,9 @@ The main Q&A page leads to eight topic pages. Questions have short answers and l
 
 - [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with live chart examples.
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
-- [Trading Learning Routes](https://arapovtrade.com/en/freestudying/library-knowledge-map): Ten guided learning routes connect all 86 thematic articles with the 32 chapters of the main course.
-- [Trading Practice Workshop](https://arapovtrade.com/en/freestudying/trading-practice): Practical exercises based on historical charts and illustrative scenarios, self-checks from the course, and links to explanations and sources. Available in all three languages.
-- [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): Books, course materials and publication records.
+- [Trading Learning Routes](https://arapovtrade.com/en/freestudying/library-knowledge-map): Ten guided learning routes connect the 32 chapters of the main course with 86 thematic articles and 45 practical articles featuring historical backtests and 135 exercises.
+- [Trading Practice Workshop](https://arapovtrade.com/en/freestudying/trading-practice): 100 topic-based exercises and trainers, 50 route exercises, 64 self-check questions, 45 practical articles with 135 exercises, and a simulator with 30 historical Bitcoin charts. Available in all three languages.
+- [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): The educational library, 45 historical-data research articles, books, course materials and publication records.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
 - [How Long Does It Take to Learn to Trade from Scratch?](https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading): Estimate how long 100 demo trades will take and use a trading journal to check your progress.
 - [How to Make Money Trading and Become a Trader](https://arapovtrade.com/en/freestudying/how-to-make-money-trading): Follow a stock trade on a chart, compare returns across account sizes and practise with a free chart exercise.

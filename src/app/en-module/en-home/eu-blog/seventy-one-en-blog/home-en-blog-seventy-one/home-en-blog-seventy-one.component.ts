@@ -59,7 +59,7 @@ export class HomeEnBlogSeventyOneComponent {
     this.meta.updateTag({
       name: 'description',
       content:
-        'Ten trading learning routes connect the 32 chapters of the free course with 86 thematic articles. Choose a goal, study the theory and move on to practice.',
+        '10 learning routes connect the 32 free course chapters with 86 thematic and 45 practical articles featuring backtests. Study the theory and apply it to charts.',
     });
     this.meta.updateTag({ name: 'author', content: 'Igor Arapov' });
    this.meta.updateTag({ name: 'datePublished', content: '2026-10-05' });

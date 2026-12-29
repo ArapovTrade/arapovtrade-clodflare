@@ -1966,9 +1966,9 @@ export class ArticlesService {
     {
       linkUkr: 'trading-practice',
       titleRus: 'Практикум по трейдингу', titleUkr: 'Практикум з трейдингу', titleEn: 'Trading Practice Workshop',
-      descrRus: '50 практических заданий, 64 вопроса самопроверки и торговый тренажёр с 30 историческими графиками биткоина, разметкой и учебным счётом.',
-      descrUkr: '50 практичних завдань, 64 запитання для самоперевірки й торговий тренажер із 30 історичними графіками біткоїна, розміткою та навчальним рахунком.',
-      descrEn: '50 practical exercises, 64 self-check questions, and a trading simulator with 30 historical Bitcoin charts, drawing tools, and a practice account.',
+      descrRus: '100 тематических заданий и тренажёров, 50 заданий и 64 вопроса маршрутов, 45 практических статей и торговый тренажёр на исторических графиках.',
+      descrUkr: '100 тематичних завдань і тренажерів, 50 завдань і 64 запитання маршрутів, 45 практичних статей і торговий тренажер на історичних графіках.',
+      descrEn: '100 topic-based exercises and trainers, 50 route exercises, 64 self-check questions, 45 practical articles and a historical-chart trading simulator.',
       realTitleRus: 'Практикум по трейдингу — ArapovTrade', realTitleUkr: 'Практикум з трейдингу — ArapovTrade', realTitleEn: 'Trading Practice Workshop — ArapovTrade',
       imgUkr: '/assets/img/content/trading-practice.webp',
       groupsRus: ['Практика и стратегии'], groupsUkr: ['Практика та стратегії'], groupsEng: ['Practice and Strategies'],
@@ -2263,13 +2263,13 @@ export class ArticlesService {
   titleUkr: 'Маршрути навчання трейдингу',
   linkUkr: 'library-knowledge-map',
   descrEn:
-    'Ten trading learning routes connect the 32 chapters of the free course with 86 thematic articles. Choose a goal, study the theory and move on to practice.',
+    '10 learning routes connect the 32 free course chapters with 86 thematic and 45 practical articles featuring backtests. Study the theory and apply it to charts.',
   titleRus: 'Маршруты обучения трейдингу',
   titleEn: 'Trading Learning Routes',
   descrUkr:
-    'Десять маршрутів навчання трейдингу поєднують 32 розділи безкоштовного курсу та 86 тематичних статей. Оберіть мету, вивчайте теорію та переходьте до практики.',
+    '10 навчальних маршрутів: 32 розділи безкоштовного курсу, 86 тематичних і 45 практичних статей із бектестами. Вивчайте теорію та застосовуйте її на графіках.',
   descrRus:
-    'Десять маршрутов обучения трейдингу объединяют 32 раздела бесплатного курса и 86 тематических статей. Выберите цель, изучайте теорию и переходите к практике.',
+    '10 учебных маршрутов: 32 раздела бесплатного курса, 86 тематических и 45 практических статей с бэктестами. Изучайте теорию и применяйте её на графиках.',
   realTitleRus:
     'Маршруты обучения трейдингу на ArapovTrade',
   realTitleUkr:
