@@ -162,11 +162,13 @@ test('large release bursts fit the approved bounded Workers Paid budget', () => 
   assert.doesNotThrow(() => validateRetentionCapacity(533, 14230, 1089737986, 15690));
   // Astra corrections, with approved 31,000 static-file safety cap.
   assert.doesNotThrow(() => validateRetentionCapacity(533, 14317, 1095506995, 15710));
+  // Full semantic audit: 30,104 static files with all unexpired bundles.
+  assert.doesNotThrow(() => validateRetentionCapacity(533, 14393, 1102313746, 15710));
   assert.doesNotThrow(() => validateRetentionCapacity(500, 13500, 100, 17499));
-  assert.throws(() => validateRetentionCapacity(1401, 13500, 100, 10499), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(1431, 13500, 100, 10499), /Retention file limit/);
   assert.throws(() => validateRetentionCapacity(500, 13500, 100, 17500), /safe Cloudflare limit/);
-  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 1050 * 1024 * 1024, 9397));
-  assert.throws(() => validateRetentionCapacity(374, 2904, 1050 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 1052 * 1024 * 1024, 9397));
+  assert.throws(() => validateRetentionCapacity(374, 2904, 1052 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 28096), /safe Cloudflare limit/);
 });
 
