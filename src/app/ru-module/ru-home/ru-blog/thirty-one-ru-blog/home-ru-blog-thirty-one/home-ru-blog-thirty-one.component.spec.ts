@@ -1,3 +1,4 @@
+import { ForexSessionsComponent } from '../../../../../article-trainers/forex-sessions/forex-sessions.component';
 import { MarketPracticeComponent } from '../../../../../course-market-practice/market-practice.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -10,7 +11,7 @@ describe('HomeRuBlogThirtyOneComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeRuBlogThirtyOneComponent],
-      imports: [MarketPracticeComponent]
+      imports: [MarketPracticeComponent, ForexSessionsComponent]
     })
     .compileComponents();
 

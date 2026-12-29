@@ -49,6 +49,11 @@ test('only library and external links in article text open a new tab', () => {
         if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);
         continue;
       }
+      // The session reference table is embedded in the Forex article.
+      if (file === 'article-trainers/forex-sessions/forex-sessions.component.html' && attrs.href === 'https://www.babypips.com/tools/forex-market-hours') {
+        if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);
+        continue;
+      }
       // The simulator's required data attribution is an external source link.
       if (file === 'practice/free-analysis/free-analysis.component.html' && attrs.href === 'https://www.coinlore.com') {
         if (attrs.target !== '_blank' || !attrs.rel?.split(/\s+/).includes('noopener')) issues.push(location);

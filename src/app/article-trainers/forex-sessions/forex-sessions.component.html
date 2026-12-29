@@ -1,0 +1,40 @@
+<div class="forex-sessions" [class.dark]="dark()">
+  <h3>{{ copy().title }}</h3>
+  <div class="session-table">
+    <table>
+      <thead><tr>
+        <th scope="col">{{ copy().session }}</th><th scope="col">{{ copy().local }}</th>
+        <th scope="col">{{ copy().standard }}</th><th scope="col">{{ copy().summer }}</th>
+      </tr></thead>
+      <tbody>
+        @for (s of sessions; track s.id) {
+          <tr><th scope="row">{{ copy()[s.id] }}</th><td>{{ s.local }}</td><td>{{ s.standard }}</td><td>{{ s.summer }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="session-note">{{ copy().note }} <a href="https://www.babypips.com/tools/forex-market-hours" target="_blank" rel="noopener noreferrer">{{ copy().source }}</a>.</p>
+  @if (ready()) {
+    <div class="session-converter">
+      <h3>{{ copy().convert }}</h3>
+      <div class="session-controls">
+        <label>{{ copy().date }} <input type="date" min="2000-01-01" max="2100-12-31" [value]="date()" (change)="chooseDate($any($event.target).value)"></label>
+        <label>{{ copy().zone }}
+          <select [value]="zone()" (change)="chooseZone($any($event.target).value)">
+            @for (z of zones(); track z) { <option [value]="z">{{ z === browserZone() ? copy().localZone + ' (' + z + ')' : z }}</option> }
+          </select>
+        </label>
+      </div>
+      @if (result(); as r) {
+        <div class="session-result" aria-live="polite">
+          <dl>
+            @for (row of r.rows; track row.id) { <div><dt>{{ copy()[row.id] }}</dt><dd>{{ row.text }}</dd></div> }
+            <div class="overlap"><dt>{{ copy().overlap }}</dt><dd>{{ r.overlap.text }}</dd></div>
+          </dl>
+          @if (!r.weekday) { <p class="session-note">{{ copy().weekend }}</p> }
+        </div>
+      } @else { <p class="session-note" role="status">{{ copy().invalidDate }}</p> }
+      <p class="session-note">{{ copy().dateNote }}</p>
+    </div>
+  }
+</div>
