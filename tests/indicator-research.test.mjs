@@ -21,7 +21,7 @@ test('45 native articles contain complete, collapsed, historical research and va
     const explainedCharts=[...html.matchAll(/<section class="(?:indicator-reading|signal-card divergence-example|decision-case)"[^>]*>[\s\S]*?<div class="terminal">[\s\S]*?<\/picture>/g)];
     assert.equal(explainedCharts.length,divergence?6:4,id+lang);
     for(const [chart] of explainedCharts){
-      assert.match(chart,/<div class="terminal-legend" data-study-chart-legend="">[\s\S]*?<i class="line-swatch"[^>]*>[\s\S]*?<\/div><picture/,id+lang);
+      assert.match(chart,/<div class="terminal-legend" data-study-chart-legend="">[\s\S]*?<i class="line-swatch"[^>]*>[\s\S]*?<\/div>(?:<div class="signal-zoom-graphic"[^>]*>)?<picture/,id+lang);
       const desktop=chart.match(/<img[^>]*src="([^"]+\.svg)"/)?.[1];
       assert.ok(desktop,id+lang);
       const svg=readFileSync('public'+desktop,'utf8');
