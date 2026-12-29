@@ -1,20 +1,18 @@
 <app-library-article lang="ru" published="2026-12-16" modified="2026-12-27">
-<article>
+<article class="article-folded">
 <section>
 <p>Вы запустили торгового бота на криптобирже. Он завершил десять сделок, все десять с прибылью. Вы открываете счёт и видите, что из 1 000 долларов осталось 965. Куда делись 35 долларов?</p>
 <figure style="margin:24px auto;max-width:800px;"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/intro-bot-balance-ru.webp.webp" /><img class="pictureImg" src="/assets/img/content/intro-bot-balance-ru.webp" alt="Закрытые сделки бота после комиссий принесли 15 долларов. Монеты на счёте подешевели на 50. Общий результат — минус 35 долларов." width="2280" height="1280" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:0 auto;" data-article-intro-image></picture></figure>
 <p>Чтобы ответить, заглянем в отчёт бота. Сначала посчитаем, сколько он заработал на покупках и продажах. Затем посмотрим, сколько стоят монеты, которые остались у вас на счёте.</p>
 </section>
-<section>
-<h2 id="topic-01">Как торговый бот зарабатывает на колебаниях цены</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">Как торговый бот зарабатывает на колебаниях цены</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Бот отправляет заявки на биржу по заданным правилам. В нашем примере он покупает одну монету по 100 долларов и продаёт по 102. Затем ждёт нового снижения до 100. Для этого программе <a href="/ru/freestudying/ai-in-trading#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>не нужен искусственный интеллект</strong></a>.</p>
 <p>Допустим, в день запуска у вас было 500 долларов и пять монет по 100 долларов. Общая сумма на счёте составляла 1 000 долларов. На свободные деньги бот покупал по одной дополнительной монете и продавал её после роста цены.</p>
 <figure style="width:100%;max-width:565px;margin:18px auto;"><picture style="display:contents"><source media="(max-width: 766px)" type="image/webp" srcset="/assets/img/reading/896/lesson-bot-cycle-ru.webp.webp"><img class="pictureImg" src="/assets/img/content/lesson-bot-cycle-ru.webp" alt="Бот купил одну дополнительную монету за $100 и продал за $102. За этот цикл он получил $2 до комиссий." width="2304" height="1296" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;"></picture></figure>
 <p>Цена десять раз прошла от 100 до 102 долларов, и бот каждый раз успевал купить и продать одну монету. Он заработал 20 долларов, из которых 5 ушло на комиссии. Мы разрешили боту провести за день не больше десяти таких сделок. На счёте осталось 515 долларов и пять монет.</p>
 <p>Какую долю прибыли съедает комиссия, если бот ловит всё более мелкие движения? В <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=2304s" target="_blank" rel="noopener noreferrer">примере с двумя сделками (38:24)</a> расходы одинаковы. Из девяти пунктов остаётся семь, а из четырёх всего два.</p>
-</section>
-<section>
-<h2 id="topic-02">Почему бот в плюсе, а на счёте убыток</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">Почему бот в плюсе, а на счёте убыток</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>К вечеру монета подешевела до 90 долларов. Теперь ваши пять монет стоят 450 долларов. Прибавим к ним 515 долларов и получим 965. Падение цены обошлось вам в 50 долларов. Прибыль бота покрыла 15 из них.</p>
 <p>Сколько должна стоить одна монета, чтобы на счёте снова было 1 000 долларов? На счёте уже есть 515 долларов. На пять монет остаётся 485 долларов. Разделим 485 на пять и получим 97 долларов за монету. Посмотрим, как меняется итог при разных ценах.</p>
 <table aria-labelledby="topic-02">
@@ -26,15 +24,14 @@
 </tbody>
 </table>
 <p>В каждом случае на счёте остаются монеты. Если вы хотите узнать, сколько денег получите при продаже, проверьте, <a href="/ru/freestudying/market-microstructure#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>по какой цене их готовы купить</strong></a> и в каком количестве. Из суммы продажи нужно ещё вычесть комиссию.</p>
-</section>
-<section>
-<h2 id="topic-03">Сколько у вас осталось бы без бота</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">Сколько у вас осталось бы без бота</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Вернёмся к цене 90 долларов. Если бы вы просто <a href="/ru/freestudying/how-to-make-money-with-crypto#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>хранили монеты</strong></a> и сохранили 500 долларов, вечером у вас было бы 950 долларов. Бот улучшил результат на 15 долларов. При этом общая сумма за день уменьшилась на 35 долларов.</p>
 <p>Когда будете смотреть отчёт бота, задайте себе два вопроса. Сколько я заработал или потерял с момента запуска? Сколько у меня было бы сейчас, если бы я оставил те же деньги и монеты без движения? Даже если счёт вырос, сравнение с обычным хранением поможет <a href="/ru/freestudying/trading-system#topic-08" target="_blank" rel="noopener" class="linkrefinto"><strong>оценить пользу самой стратегии</strong></a>.</p>
-</section>
+</div></details>
 
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="ru" kind="can-you-make-money-with-a-trading-bot"></app-article-visual-practice>
-<section>
+<section class="faq-section">
 <h2 id="topic-04">Часто задаваемые вопросы</h2>
 <div class="library-faq">
   <details class="highlight-box owl_link-box" name="article-faq">

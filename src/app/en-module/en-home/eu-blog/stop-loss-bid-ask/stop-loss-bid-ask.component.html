@@ -1,19 +1,17 @@
 <app-library-article lang="en" published="2026-12-17" modified="2026-12-27">
-<article>
+<article class="article-folded">
 <section>
 <p>Your chart may show only the price you can sell at. Suppose you sold euros for US dollars. To close that short position, you have to buy the euros back. The price you pay can be higher than the one you see on the chart.</p>
 <p><strong>In MetaTrader 5, the Ask price triggers the stop on a short forex position.</strong> The candles on your chart may show only the Bid price. Here’s how to check what happened.</p>
 <figure style="margin:24px auto;max-width:800px;"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/intro-ask-trigger-en.webp.webp" /><img class="pictureImg" src="/assets/img/content/intro-ask-trigger-en.webp" alt="In this EUR/USD example, Ask reached the short stop at 1.1050 while Bid on the chart was 1.1048. The spread was 0.0002." width="2280" height="1280" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:0 auto;" data-article-intro-image></picture></figure>
 </section>
-<section>
-<h2 id="topic-01">Why does a currency pair have two prices?</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">Why does a currency pair have two prices?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Both prices for EUR/USD tell you how many US dollars one euro is worth. If you sell euros and immediately buy them back, you’ll pay more than you received even if neither price has changed.</p>
 <div class="quotes"><div><small>Bid · Sell euros</small><b>1.1048</b></div><div><small>Ask · Buy euros</small><b>1.1050</b></div></div>
 <p>You can sell euros at the <strong>Bid</strong> and buy them at the <strong>Ask</strong>. The difference is called the spread. With a Bid of 1.1048 and an Ask of 1.1050, the spread is 0.0002. For EUR/USD, <a href="/en/freestudying/forex-guide#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>one pip</strong></a> is 0.0001, so the spread is two pips. If your broker quotes EUR/USD to five decimal places, MT5 shows that same spread as 20 points.</p>
 <p>Which price you see on a chart depends on what you’re trading. For example, charts for stocks traded on an exchange may use <a href="/en/freestudying/market-microstructure#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>the prices of completed trades</strong></a>. In this EUR/USD example, MetaTrader 5 uses the Bid to draw each candle.</p>
-</section>
-<section>
-<h2 id="topic-02">Why did the stop trigger at 10:15?</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">Why did the stop trigger at 10:15?</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>You sold euros at 1.1030 and set a stop at 1.1050 to buy them back. The stop triggers when the Ask reaches or exceeds 1.1050. The Bid can still be below that level.</p>
 <p>This example shows prices sampled every five seconds for 40 seconds. The blue line shows the Bid. Use the button below the chart to add the Ask in green. The dashed red line marks your stop.</p>
 <figure class="tick"><figcaption>EUR/USD <span>First 40 seconds</span></figcaption>
@@ -29,22 +27,20 @@
 </figure>
 <p>At 10:15:20, the Ask reached 1.1050 and triggered the stop. The Bid at that moment was 1.1048, two pips lower. That was the spread. The chart shows only one quote every five seconds, so it can miss price changes between samples.</p>
 <p>In <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=2105s" target="_blank" rel="noopener noreferrer">the spread example (35:05)</a> I explain how a wider spread during a news release can trigger a stop. Cover the green Ask line on this chart. What would you have concluded from the blue line alone?</p>
-</section>
-<section>
-<h2 id="topic-03">How to check your trade</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">How to check your trade</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>In the desktop version of MT5, open History in the Toolbox. Find the deal that closed your position and note its ticket number, symbol, date, time and price. Check which price your broker uses to trigger stops for that symbol.</p>
 <p>Right-click in Market Watch, choose Symbols and open the Ticks tab. Select the exact symbol you traded. Set a time range around the close using your broker’s server time, then click Request.</p>
 <p>For a short forex position, look for the first Ask at or above your stop while it was active. Compare the time and price of that quote with the actual execution time and price in History. If you can’t find the quotes, ask your broker for the Bid and Ask around that time. The spread can change, so you can’t use today’s spread to work out what the Ask was then.</p>
 <p>Suppose the report shows you bought the euros back at 1.1051. The stop triggered when the Ask reached 1.1050. Why might you have paid one pip more?</p>
 <div class="choices"><details><summary>Check your answer</summary><p>The stop triggered a market order to buy the euros at 10:15:20. It didn’t guarantee a price of 1.1050. The Ask could have risen to 1.1051 by the time the order went through and fallen again before the next sample at 10:15:25. That extra pip is called <a href="/en/freestudying/market-microstructure#topic-04" target="_blank" rel="noopener" class="linkrefinto"><strong>slippage</strong></a>.</p></details></div>
-</section>
-<section>
-<h2 id="topic-04">What to ask your broker if the prices don’t match</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04">What to ask your broker if the prices don’t match</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>If you can’t confirm that the Ask reached your stop, ask your broker to review the trade. Include the ticket number, date, time and time zone. Attach your report and a screenshot of the chart.</p>
 <blockquote>I set my stop at 1.1050 on a short EUR/USD position. My chart shows a Bid of 1.1048 at 10:15:20. Could you please confirm the exact time the stop triggered, the Bid and Ask at that moment and the time and price of the purchase that closed the trade?</blockquote>
 <p>The quotes help you check <a href="/en/freestudying/order-types#topic-04" target="_blank" rel="noopener" class="linkrefinto"><strong>when the stop triggered</strong></a>. The report shows what you actually paid. In this example, the gap between the Bid of 1.1048 and the Ask of 1.1050 was a spread of two pips. The difference between 1.1050 and 1.1051 was one pip of slippage.</p>
-</section>
-<section>
+</div></details>
+<section class="faq-section">
 <h2 id="topic-05">Frequently asked questions</h2>
 <div class="library-faq">
   <details class="highlight-box owl_link-box" name="article-faq">

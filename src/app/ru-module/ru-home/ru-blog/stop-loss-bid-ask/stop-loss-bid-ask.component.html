@@ -1,19 +1,17 @@
 <app-library-article lang="ru" published="2026-12-17" modified="2026-12-27">
-<article>
+<article class="article-folded">
 <section>
 <p>Вы продали евро за доллары и поставили стоп на 1,1050. На графике цена дошла только до 1,1048. Почему брокер закрыл сделку?</p>
 <p><strong>На графике вы видите цену продажи Bid. Чтобы закрыть сделку, нужно купить евро обратно по цене Ask.</strong> В нашем примере с EUR/USD в MetaTrader 5 стоп сработал, когда Ask достигла 1,1050. В тот же момент Bid была на 0,0002 ниже.</p>
 <figure style="margin:24px auto;max-width:800px;"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/intro-ask-trigger-ru.webp.webp" /><img class="pictureImg" src="/assets/img/content/intro-ask-trigger-ru.webp" alt="В примере EUR/USD цена Ask достигла стопа короткой позиции на 1,1050. На графике Bid видна цена 1,1048. Разница — 0,0002." width="2280" height="1280" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:0 auto;" data-article-intro-image></picture></figure>
 </section>
-<section>
-<h2 id="topic-01">Какие две цены есть у валютной пары</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">Какие две цены есть у валютной пары</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>В паре EUR/USD обе цены показывают, сколько долларов стоит один евро. Если продать евро и сразу купить его обратно, при неизменных котировках покупка обойдётся дороже продажи.</p>
 <div class="quotes"><div><small>Bid · Продать евро</small><b>1,1048</b></div><div><small>Ask · Купить евро</small><b>1,1050</b></div></div>
 <p>По цене <strong>Bid</strong> вы можете продать евро, а по цене <strong>Ask</strong> купить. Разницу называют спредом. При Bid 1,1048 и Ask 1,1050 спред составляет 0,0002. Для EUR/USD один <a href="/ru/freestudying/forex-guide#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>пипс</strong></a> равен 0,0001. Здесь спред равен двум пипсам. Если брокер показывает пять знаков после запятой, это 20 пунктов в MT5.</p>
 <p>Вид цены на графике зависит от инструмента. Например, биржевые свечи могут строиться по <a href="/ru/freestudying/market-microstructure#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>ценам последних сделок</strong></a>. В примере с EUR/USD в MetaTrader 5 свечи строятся по Bid.</p>
-</section>
-<section>
-<h2 id="topic-02">Почему стоп сработал в 10:15</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">Почему стоп сработал в 10:15</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Вы продали евро по курсу 1,1030 и поставили стоп на 1,1050. Если цена Ask поднимется до этого уровня или выше, стоп сработает. При этом цена Bid может оставаться ниже.</p>
 <p>На учебном графике показаны котировки через каждые пять секунд. Синяя линия показывает Bid, по которой строится свеча. Пунктиром отмечен стоп. Нажмите кнопку под графиком, чтобы увидеть, как менялась цена Ask за те же 40 секунд.</p>
 <figure class="tick"><figcaption>EUR/USD <span>Первые 40 секунд</span></figcaption>
@@ -29,23 +27,21 @@
 </figure>
 <p>В 10:15:20 зелёная линия Ask коснулась уровня стопа 1,1050. В этот момент синяя линия Bid была на отметке 1,1048. Разница в два пипса объясняет, почему на графике Bid вы не видите касания стопа.</p>
 <p>В <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=2105s" target="_blank" rel="noopener noreferrer">примере с расширением спреда (35:05)</a> я разбираю, как стоп может сработать во время выхода новости. На нашем графике закройте зелёную линию Ask. Какой вывод о сделке вы бы сделали по одной синей линии?</p>
-</section>
-<section>
-<h2 id="topic-03">Как проверить свою сделку</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">Как проверить свою сделку</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Откройте вкладку «История» в MetaTrader 5. Найдите сделку, которой брокер закрыл позицию. Запишите её номер, название инструмента, дату, время и цену исполнения.</p>
 <p>На компьютере нажмите правой кнопкой мыши в окне «Обзор рынка». Выберите «Символы» и откройте вкладку «Тики». Выберите ту же валютную пару. Укажите промежуток времени до и после закрытия сделки по часам сервера брокера. Нажмите «Запрос».</p>
 <p>В нашем примере нужно найти первый момент, когда при действующем стопе цена Ask достигла 1,1050 или поднялась выше. Сравните эту котировку со временем и ценой исполнения в «Истории».</p>
 <p>Если в истории доступна только цена Bid, запросите у брокера обе котировки за несколько секунд до и после срабатывания стопа. Спред меняется, поэтому восстановить прошлую цену Ask по сегодняшнему спреду нельзя.</p>
 <p>Допустим, в отчёте цена обратной покупки составила 1,1051. Стоп сработал при Ask 1,1050. Откуда взялся ещё один пипс, если на графике нет такой цены?</p>
 <div class="choices"><details><summary>Проверить ответ</summary><p>В 10:15:20 стоп сработал. К моменту исполнения заявки цена Ask могла вырасти до 1,1051 и снова снизиться до следующей отметки на графике в 10:15:25. В этом примере вы заплатили на один пипс больше, чем ожидали. Такую разницу называют <a href="/ru/freestudying/market-microstructure#topic-04" target="_blank" rel="noopener" class="linkrefinto"><strong>проскальзыванием</strong></a>.</p></details></div>
-</section>
-<section>
-<h2 id="topic-04">Что написать брокеру, если цены не совпали</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">04</span><h2 id="topic-04">Что написать брокеру, если цены не совпали</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Если цена так и не дошла до стопа по вашим данным, попросите брокера проверить сделку. Укажите её номер, дату, время и часовой пояс. Приложите отчёт и снимок графика.</p>
 <blockquote>По моей сделке на продажу EUR/USD стоп стоял на 1,1050. В 10:15:20 на графике Bid я вижу 1,1048. Пришлите, пожалуйста, значения Bid и Ask в момент срабатывания стопа, точное время и цену обратной покупки.</blockquote>
 <p>Котировки помогут установить, <a href="/ru/freestudying/order-types#topic-04" target="_blank" rel="noopener" class="linkrefinto"><strong>когда сработал стоп</strong></a>. Отчёт покажет, по какой цене прошла покупка. В нашем примере разница между 1,1048 и 1,1050 объясняется спредом. Разница между 1,1050 и 1,1051 возникла при исполнении заявки.</p>
-</section>
-<section>
+</div></details>
+<section class="faq-section">
 <h2 id="topic-05">Часто задаваемые вопросы</h2>
 <div class="library-faq">
   <details class="highlight-box owl_link-box" name="article-faq">

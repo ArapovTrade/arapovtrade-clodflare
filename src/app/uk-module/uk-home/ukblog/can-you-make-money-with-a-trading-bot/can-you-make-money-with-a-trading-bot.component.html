@@ -1,20 +1,18 @@
 <app-library-article lang="uk" published="2026-12-16" modified="2026-12-27">
-<article>
+<article class="article-folded">
 <section>
 <p>Ви запустили торгового бота на криптобіржі. Він закрив десять угод, усі десять із прибутком. Ви перевіряєте рахунок і бачите, що з 1 000 доларів залишилося 965. Куди поділися 35 доларів?</p>
 <figure style="margin:24px auto;max-width:800px;"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/intro-bot-balance-uk.webp.webp" /><img class="pictureImg" src="/assets/img/content/intro-bot-balance-uk.webp" alt="Закриті угоди бота після комісій принесли 15 доларів. Монети на рахунку подешевшали на 50. Загальний результат — мінус 35 доларів." width="2280" height="1280" loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:800px;height:auto;max-height:none;object-fit:contain;margin:0 auto;" data-article-intro-image></picture></figure>
 <p>Щоб відповісти, зазирнімо у звіт бота. Спочатку порахуємо, скільки він заробив на купівлі й продажу монет. Потім подивимося, скільки коштують монети, що залишилися на рахунку.</p>
 </section>
-<section>
-<h2 id="topic-01">Як торговий бот заробляє на коливаннях ціни</h2>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">01</span><h2 id="topic-01">Як торговий бот заробляє на коливаннях ціни</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Бот надсилає заявки на біржу за заданими правилами. У нашому прикладі він купує одну монету за 100 доларів і продає за 102. Потім чекає, поки ціна знову знизиться до 100 доларів. Для цього програмі <a href="/uk/freestudying/ai-in-trading#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>не потрібен штучний інтелект</strong></a>.</p>
 <p>Припустімо, на момент запуску у вас було 500 доларів і п’ять монет по 100 доларів. Загалом на рахунку було 1 000 доларів. За вільні кошти бот купував щоразу одну додаткову монету й продавав її, коли ціна зростала.</p>
 <figure style="width:100%;max-width:565px;margin:18px auto;"><picture style="display:contents"><source media="(max-width: 766px)" type="image/webp" srcset="/assets/img/reading/896/lesson-bot-cycle-uk.webp.webp"><img class="pictureImg" src="/assets/img/content/lesson-bot-cycle-uk.webp" alt="Бот купив одну додаткову монету за $100 і продав за $102. За цей цикл отримав $2 до комісій." width="2304" height="1296" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;"></picture></figure>
 <p>За день ціна десять разів піднімалася зі 100 до 102 доларів. Бот щоразу встигав купити й продати одну монету. Він заробив 20 доларів, із яких 5 пішло на комісії. Ми дозволили боту провести за день щонайбільше десять таких угод. На рахунку залишилося 515 доларів і п’ять монет.</p>
 <p>Яку частку прибутку забирає комісія, коли бот ловить дедалі менші рухи ціни? У <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=2304s" target="_blank" rel="noopener noreferrer">прикладі з двома угодами (38:24)</a> витрати однакові. З дев’яти пунктів залишається сім, а з чотирьох лише два.</p>
-</section>
-<section>
-<h2 id="topic-02">Чому бот показує прибуток, а на рахунку збиток</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">02</span><h2 id="topic-02">Чому бот показує прибуток, а на рахунку збиток</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Надвечір монета подешевшала до 90 доларів. Тепер ваші п’ять монет коштують 450 доларів. Додамо до них 515 доларів і отримаємо 965. Через падіння ціни ви втратили 50 доларів. Прибуток бота покрив 15 із них.</p>
 <p>Скільки має коштувати одна монета, щоб на рахунку знову було 1 000 доларів? На рахунку вже є 515 доларів. Отже, п’ять монет разом мають коштувати 485 доларів. Поділимо 485 на п’ять і отримаємо 97 доларів за монету. Погляньмо, як змінюється результат за різних цін.</p>
 <table aria-labelledby="topic-02">
@@ -26,15 +24,14 @@
 </tbody>
 </table>
 <p>У кожному з цих випадків на рахунку залишаються монети. Щоб дізнатися, скільки грошей ви отримаєте від продажу, перевірте, <a href="/uk/freestudying/market-microstructure#topic-01" target="_blank" rel="noopener" class="linkrefinto"><strong>за якою ціною їх готові купити</strong></a> та в якій кількості. Із суми продажу потрібно ще відняти комісію.</p>
-</section>
-<section>
-<h2 id="topic-03">Скільки у вас залишилося б без бота</h2>
+</div></details>
+<details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">Скільки у вас залишилося б без бота</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>Повернімося до ціни 90 доларів за монету. Якби ви просто <a href="/uk/freestudying/how-to-make-money-with-crypto#topic-02" target="_blank" rel="noopener" class="linkrefinto"><strong>зберігали монети</strong></a> й не витрачали 500 доларів, увечері у вас було б 950 доларів. Бот поліпшив результат на 15 доларів. Попри це, загальна сума на рахунку за день зменшилася на 35 доларів.</p>
 <p>Коли переглядатимете звіт бота, поставте собі два запитання. Скільки я заробив чи втратив від моменту запуску? Скільки я мав би зараз, якби просто залишив ті самі гроші й монети на рахунку? Навіть якщо сума на рахунку зросла, порівняння зі звичайним зберіганням допоможе <a href="/uk/freestudying/trading-system#topic-08" target="_blank" rel="noopener" class="linkrefinto"><strong>оцінити користь самої стратегії</strong></a>.</p>
-</section>
+</div></details>
 
 <app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" kind="can-you-make-money-with-a-trading-bot"></app-article-visual-practice>
-<section>
+<section class="faq-section">
 <h2 id="topic-04">Часті запитання</h2>
 <div class="library-faq">
   <details class="highlight-box owl_link-box" name="article-faq">
