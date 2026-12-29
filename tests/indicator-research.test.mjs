@@ -15,6 +15,16 @@ test('45 native articles contain complete, collapsed, historical research and va
     assert.equal((html.match(/data-signal="/g)||[]).length,2);
     assert.equal((html.match(/data-practice-case="/g)||[]).length,3);
     assert.equal((html.match(/data-reading-illustration="/g)||[]).length,1);
+    // Reading, divergence and decision charts must have visible HTML legends for both breakpoints.
+    const explainedCharts=[...html.matchAll(/<section class="(?:indicator-reading|signal-card divergence-example|decision-case)"[^>]*>[\s\S]*?<div class="terminal">[\s\S]*?<\/picture>/g)];
+    assert.equal(explainedCharts.length,divergence?6:4,id+lang);
+    for(const [chart] of explainedCharts){
+      assert.match(chart,/<div class="terminal-legend" data-study-chart-legend="">[\s\S]*?<i class="line-swatch"[^>]*>[\s\S]*?<\/div><picture/,id+lang);
+      const desktop=chart.match(/<img[^>]*src="([^"]+\.svg)"/)?.[1];
+      assert.ok(desktop,id+lang);
+      const svg=readFileSync('public'+desktop,'utf8');
+      assert.ok(![...svg.matchAll(/<text\b[^>]*>[^<]*<\/text>/g)].some(([x])=>x.includes('font-weight="bold"')&&!x.includes('fill="#fff"')),id+lang+' legend must not overlap chart marks');
+    }
     assert.equal((html.match(/data-backtest-limitation="/g)||[]).length,1);
     assert.deepEqual([...html.matchAll(/data-answer-key="([^"]+)"/g)].map(m=>m[1]).sort(),['buy','none','sell']);
     assert.equal((html.match(/data-divergence-side="/g)||[]).length,divergence?2:0);

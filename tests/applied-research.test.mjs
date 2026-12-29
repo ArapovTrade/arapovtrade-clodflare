@@ -16,6 +16,8 @@ test('45 applied chart studies have six sections, three exercises, localized his
   for(const [asset] of html.matchAll(/\/assets\/(?:img\/applied-research|tv)\/[\w./-]+\.(?:svg|webp)/g))
     assert.ok(existsSync('public'+asset),asset);
   assert.doesNotMatch(html,/src="skin\//,id+lang);
+  // One responsive request per chart, rather than two hidden/eager image elements.
+  assert.doesNotMatch(html,/<div class="(?:desktop-plot|mobile-plot)">/,id+lang);
   assert.ok(html.includes('/'+lang+'/freestudying/'+m.theory));
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice'));
   assert.ok(sitemap.includes('<loc>https://arapovtrade.com/'+lang+'/freestudying/'+m.slug+'</loc>'));

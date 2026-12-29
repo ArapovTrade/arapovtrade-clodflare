@@ -28,7 +28,7 @@ app-applied-study {
 .new-practical :is(.table-wrap,.research-table,.research-table-wrap){max-width:100%;overflow-x:auto}
 .new-practical [data-study-panel]{min-width:0;max-width:100%}
 .new-practical .article-fold-body {min-width:0}
-@media(max-width:600px){.new-practical :is(.lab-head,.equity-select) label{width:100%}}
+@media(max-width:600px){.new-practical :is(.lab-head,.equity-select) label{width:100%}.new-practical :is(.lab-head,.equity-select) select{width:100%;min-width:0;box-sizing:border-box}}
 }
 
 app-applied-study {
