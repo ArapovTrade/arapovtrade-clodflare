@@ -71,7 +71,7 @@ class BotBacktestElement extends HTMLElement{
   this.el<HTMLButtonElement>('right').onclick=()=>{this.start=Math.min(N-this.range,this.start+Math.floor(this.range/2));this.draw();};
   this.el<HTMLButtonElement>('prevpage').onclick=()=>{--this.page;this.render();};
   this.el<HTMLButtonElement>('nextpage').onclick=()=>{++this.page;this.render();};
-  this.root.querySelectorAll<HTMLButtonElement>('[data-range]').forEach(b=>b.onclick=()=>{this.range=Number(b.dataset['range']);this.start=Math.max(0,Math.min(N-this.range,this.selected===null?N-this.range:this.output.deals[this.selected]?.start-15));this.draw();});
+  this.root.querySelectorAll<HTMLButtonElement>('[data-range]').forEach(b=>b.onclick=()=>{this.range=Number(b.dataset['range']);this.start=Math.max(0,Math.min(N-this.range,this.selectedAI!==null?AI_DECISIONS[this.selectedAI][0]-15:this.selected===null?N-this.range:this.output.deals[this.selected].start-15));this.draw();});
   this.render();
   this.observer=new ResizeObserver(()=>{cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(()=>this.draw());});
   this.observer.observe(this.el('price').parentElement!);

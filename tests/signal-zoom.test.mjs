@@ -24,7 +24,8 @@ test('native signal zooms retain one responsive chart and accessible non-network
   }
   primary+=(s.match(/data-signal="(?:BUY|SELL)"/g)||[]).length;
  }
- assert.equal(owned,480);
- assert.equal(inline,948);
+ // 480 previous + 135 explicitly reviewed signal placements.
+ assert.equal(owned,615);
+ assert.equal(inline,1218);
  assert.equal(primary,132);
 });
