@@ -26,6 +26,8 @@ test('30 applied chart studies have six sections, three exercises, localized his
    assert.ok(html.includes('data-study-panel="0-reverse"'),id+lang);
   }
   if(id==='chart-patterns'){assert.equal((html.match(/class="tv-chart-attribution"/g)||[]).length,5,id+lang);assert.equal((html.match(/src="\/assets\/tv\/tradingview.svg"/g)||[]).length,5,id+lang);}
+  else assert.doesNotMatch(html,/src="\/assets\/tv\/tradingview.svg"/,id+lang);
+  assert.doesNotMatch(html,/class="tv-logo-mark"/,id+lang);
  }
 });
 test('30 applied pages have unique H1, self canonical, reciprocal hreflang and >=3 contextual sources',()=>{
