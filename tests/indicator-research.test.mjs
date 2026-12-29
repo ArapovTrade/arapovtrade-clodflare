@@ -11,10 +11,12 @@ test('45 native articles contain complete, collapsed, historical research and va
     const divergence=['rsi','macd','stoch','cci','stochrsi','williams','ao'].includes(id);
     assert.equal((html.match(/class="article-fold-section"/g)||[]).length,divergence?7:6,id+lang);
     assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
+    for(const [img] of html.slice(html.indexOf("<details")).matchAll(/<img\b[^>]*>/g))assert.match(img,/loading="lazy"/,id+lang+" hidden illustrations must not load eagerly");
     assert.equal((html.match(/data-trade-example="/g)||[]).length,4);
     assert.equal((html.match(/data-signal="/g)||[]).length,2);
     assert.equal((html.match(/data-practice-case="/g)||[]).length,3);
     assert.equal((html.match(/data-reading-illustration="/g)||[]).length,1);
+    assert.equal((html.match(/[▲◯]/g)||[]).length,(html.match(/class="chart-marker-glyph"/g)||[]).length,id+lang+" rare markers use system fonts");
     // Reading, divergence and decision charts must have visible HTML legends for both breakpoints.
     const explainedCharts=[...html.matchAll(/<section class="(?:indicator-reading|signal-card divergence-example|decision-case)"[^>]*>[\s\S]*?<div class="terminal">[\s\S]*?<\/picture>/g)];
     assert.equal(explainedCharts.length,divergence?6:4,id+lang);

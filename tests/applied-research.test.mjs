@@ -11,11 +11,13 @@ test('45 applied chart studies have six sections, three exercises, localized his
   assert.equal((html.match(/<app-applied-study\b/g)||[]).length,1,id+lang);
   assert.equal((html.match(/class="article-fold-section"/g)||[]).length,6,id+lang);
   assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
+    for(const [img] of html.slice(html.indexOf("<details")).matchAll(/<img\b[^>]*>/g))assert.match(img,/loading="lazy"/,id+lang+" hidden illustrations must not load eagerly");
   assert.equal((html.match(/data-practice-case(?:=|\s|>)/g)||[]).length,3,id+lang);
   assert.match(html,{ru:/Результаты тестирования на исторических данных не гарантируют аналогичных результатов в будущем/,uk:/не гарантують/,en:/do not guarantee/}[lang]);
   for(const [asset] of html.matchAll(/\/assets\/(?:img\/applied-research|tv)\/[\w./-]+\.(?:svg|webp)/g))
     assert.ok(existsSync('public'+asset),asset);
   assert.doesNotMatch(html,/src="skin\//,id+lang);
+  assert.doesNotMatch(html,/[₀₁₂]/,id+lang+" semantic subscripts avoid the full font");
   // One responsive request per chart, rather than two hidden/eager image elements.
   assert.doesNotMatch(html,/<div class="(?:desktop-plot|mobile-plot)">/,id+lang);
   assert.ok(html.includes('/'+lang+'/freestudying/'+m.theory));

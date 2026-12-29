@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):[join(dir,e.name)]);}
 test('decorative sidebar art uses intrinsic dimensions, lazy loading and empty alt',()=>{
@@ -49,4 +50,17 @@ test('desktop sidebar has ordinary document scrolling and no independent scroll 
  assert.match(block[1],/max-height:\s*none/);
  assert.match(block[1],/overflow:\s*visible/);
  assert.doesNotMatch(block[1],/overflow-y:\s*auto|scrollbar-width/);
+});
+
+
+test('research SVG browser cache applies only to content-addressed chart assets',()=>{
+  const headers=readFileSync('public/_headers','utf8');
+  assert.match(headers,/\/assets\/img\/indicator-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
+  assert.match(headers,/\/assets\/img\/applied-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
+  assert.equal((headers.match(/Cache-Control: public, max-age=2592000, immutable/g)||[]).length,2);
+  for(const dir of ['indicator-research','applied-research'])for(const file of readdirSync(join('public/assets/img',dir)).filter(x=>x.endsWith('.svg'))){
+    const match=file.match(/([a-f0-9]{16,20})\.svg$/);
+    assert.ok(match,dir+'/'+file+' must be content-addressed before immutable caching');
+    assert.ok(createHash('sha256').update(readFileSync(join('public/assets/img',dir,file))).digest('hex').startsWith(match[1]),dir+'/'+file+' must match its immutable hash');
+  }
 });

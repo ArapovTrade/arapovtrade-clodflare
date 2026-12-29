@@ -7,3 +7,11 @@
 
 /assets/build-retention.json
   X-Robots-Tag: noindex
+
+# These SVGs are named by their SHA-256 content hash and never overwritten.
+# Cache only research SVGs, not mutable article HTML, WebP covers or manifests.
+/assets/img/indicator-research/*.svg
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/img/applied-research/*.svg
+  Cache-Control: public, max-age=2592000, immutable
