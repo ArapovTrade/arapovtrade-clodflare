@@ -33,9 +33,51 @@ export class IndicatorStudyComponent implements OnDestroy {
         if (detail) detail.open = true;
         win.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
       };
-      anchor();
+      const host=this.host.nativeElement;
+      const doc=host.ownerDocument;
+      const details=Array.from(host.querySelectorAll<HTMLDetailsElement>('article.new-practical details'));
+      const cases=Array.from(host.querySelectorAll<HTMLElement>('[data-practice-case]'));
+      const saved=win.history.state?.indicatorStudy;
+      let entry:unknown;
+      if(saved?.url===win.location.href && Array.isArray(saved.open) && Array.isArray(saved.answers)){
+        if(['0','1','2'].includes(saved.setting))this.setting=saved.setting;
+        if(['long','reverse'].includes(saved.mode))this.mode=saved.mode;
+        if(['45','85','365'].includes(saved.scale))this.scale=saved.scale;
+        this.render();
+        details.forEach((d,i)=>d.open=saved.open[i]===true);
+        cases.forEach((card,i)=>{
+          const choice=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]'))
+            .find(b=>b.dataset['decision']===saved.answers[i]);
+          if(choice)this.answer(choice);
+        });
+        entry=saved;
+        if(Number.isFinite(saved.y))win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
+          if(win.location.href===saved.url)win.scrollTo({top:saved.y,behavior:'instant'});
+        }));
+      }else anchor();
+      // Keep state with this history entry. WebKit may expose the destination at pagehide.
+      const remember=()=>{
+        const indicatorStudy={url:win.location.href,setting:this.setting,mode:this.mode,scale:this.scale,
+          open:details.map(d=>d.open),answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']),
+          y:win.scrollY};
+        try{
+          win.history.replaceState({...win.history.state,indicatorStudy},'');
+          entry=win.history.state.indicatorStudy;
+        }catch{/* A restricted history must not prevent navigation. */}
+      };
+      const leaving=(e:MouseEvent)=>{
+        const a=(e.target as Element|null)?.closest<HTMLAnchorElement>('a[href]');
+        if(a && a.target!=='_blank' && a.origin===win.location.origin && !e.ctrlKey && !e.metaKey && !e.shiftKey)remember();
+      };
+      const hide=()=>{if(entry && entry===win.history.state?.indicatorStudy)remember();};
+      doc.addEventListener('click',leaving,true);
+      win.addEventListener('pagehide',hide);
       win.addEventListener('hashchange',anchor);
-      this.cleanup=()=>win.removeEventListener('hashchange',anchor);
+      this.cleanup=()=>{
+        win.removeEventListener('hashchange',anchor);
+        win.removeEventListener('pagehide',hide);
+        doc.removeEventListener('click',leaving,true);
+      };
     });
   }
   ngOnDestroy(){this.cleanup?.();}
@@ -43,17 +85,7 @@ export class IndicatorStudyComponent implements OnDestroy {
     const target=event.target as Element|null;
     const decision=target?.closest<HTMLButtonElement>('button[data-decision]');
     if(decision && this.host.nativeElement.contains(decision)){
-      const card=decision.closest<HTMLElement>('[data-practice-case]');
-      const feedback=card?.querySelector<HTMLElement>('[data-decision-feedback]');
-      const status=feedback?.querySelector<HTMLElement>('[data-feedback-status]');
-      if(!card||!feedback||!status)return;
-      for(const b of card.querySelectorAll<HTMLButtonElement>('button[data-decision]')){
-        b.classList.toggle('active',b===decision);
-        b.setAttribute('aria-pressed',String(b===decision));
-      }
-      const correct=decision.dataset['decision']===card.dataset['answerKey'];
-      status.textContent=correct?{ru:'Верно',uk:'Правильно',en:'Correct'}[this.lang]:{ru:'Проверьте условие сигнала',uk:'Перевірте умову сигналу',en:'Check the signal condition'}[this.lang];
-      feedback.hidden=false;
+      this.answer(decision);
       return;
     }
     const button=target?.closest<HTMLButtonElement>('button.tab');
@@ -63,6 +95,19 @@ export class IndicatorStudyComponent implements OnDestroy {
     if(mode && ['long','reverse'].includes(mode))this.mode=mode;
     if(scale && ['45','85','365'].includes(scale))this.scale=scale;
     this.render();
+  }
+  private answer(decision:HTMLButtonElement){
+    const card=decision.closest<HTMLElement>('[data-practice-case]');
+    const feedback=card?.querySelector<HTMLElement>('[data-decision-feedback]');
+    const status=feedback?.querySelector<HTMLElement>('[data-feedback-status]');
+    if(!card||!feedback||!status)return;
+    for(const b of card.querySelectorAll<HTMLButtonElement>('button[data-decision]')){
+      b.classList.toggle('active',b===decision);
+      b.setAttribute('aria-pressed',String(b===decision));
+    }
+    const correct=decision.dataset['decision']===card.dataset['answerKey'];
+    status.textContent=correct?{ru:'Верно',uk:'Правильно',en:'Correct'}[this.lang]:{ru:'Проверьте условие сигнала',uk:'Перевірте умову сигналу',en:'Check the signal condition'}[this.lang];
+    feedback.hidden=false;
   }
   private render(){
     const article=this.host.nativeElement.querySelector('article.new-practical');
