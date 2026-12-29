@@ -8,6 +8,7 @@ import { HtmlParser } from '@angular/compiler';
 const app = fileURLToPath(new URL('../src/app/', import.meta.url));
 const navigation = new Set(['nav', 'aside', 'header', 'footer']);
 const researchSlugs = new Set(Object.values(JSON.parse(readFileSync(new URL('./indicator-research-inventory.json', import.meta.url), 'utf8'))).map(item=>item.slug));
+for (const item of Object.values(JSON.parse(readFileSync(new URL('./applied-research-inventory.json', import.meta.url), 'utf8')))) researchSlugs.add(item.slug);
 
 function* anchors(nodes, inArticle = false, inNavigation = false) {
   for (const node of nodes) {
@@ -62,7 +63,7 @@ test('only library and external links in article text open a new tab', () => {
       // New research articles and their contextual links use the current
       // site-wide linkDestination contract: same-tab internal links at source.
       const internal = /^\/(ru|uk|en)\/freestudying(?:\/|#|$)/.test(attrs.href ?? '');
-      const researchLink = internal && (file.startsWith('indicator-studies/') || researchSlugs.has((attrs.href ?? '').split('/').at(-1)));
+      const researchLink = internal && (file.startsWith('indicator-studies/') || file.startsWith('applied-studies/') || researchSlugs.has((attrs.href ?? '').split('/').at(-1)));
       if (!inText || coursePractice || strategyEntry || researchLink || !isReadingLink(attrs.href)) {
         if (attrs.target && attrs.target !== '_self') issues.push(location);
         continue;

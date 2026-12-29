@@ -1,0 +1,77 @@
+import { Component, Input, ElementRef, inject, afterNextRender, OnDestroy, ViewEncapsulation } from '@angular/core';
+import { LibraryArticleComponent } from '../library-article/library-article.component';
+
+type Locale = 'ru'|'uk'|'en';
+type SavedStudy = { url:string; model:string; mode:string; open:boolean[]; answers:(string|null)[]; y:number };
+@Component({
+  selector:'app-applied-study',standalone:true,imports:[LibraryArticleComponent],
+  encapsulation:ViewEncapsulation.None,
+  template:'<app-library-article [lang]="lang" [research]="true" published="2026-12-29"><ng-content /></app-library-article>',
+  styleUrl:'./applied-study.component.scss',
+  host:{'(click)':'onClick($event)','(change)':'onChange()'}
+})
+export class AppliedStudyComponent implements OnDestroy {
+  @Input({required:true}) lang!:Locale;
+  private readonly host:ElementRef<HTMLElement> = inject(ElementRef);
+  private dispose?:()=>void;
+  private remember?:()=>void;
+  private get article(){return this.host.nativeElement.querySelector<HTMLElement>('article.new-practical');}
+  private get model(){return this.article?.querySelector<HTMLSelectElement>('[data-study-model]');}
+  private get mode(){return this.article?.querySelector<HTMLSelectElement>('[data-study-mode]');}
+  constructor(){
+    afterNextRender(()=>{
+      const article=this.article,win=article?.ownerDocument.defaultView;if(!article||!win)return;
+      const document=article.ownerDocument;
+      const details=Array.from(article.querySelectorAll<HTMLDetailsElement>('details'));
+      const cases=Array.from(article.querySelectorAll<HTMLElement>('[data-practice-case]'));
+      const url=win.location.href;
+      const navId=win.history.state?.navigationId;
+      const saved=win.history.state?.appliedStudy as SavedStudy|undefined;
+      const valid=(select:HTMLSelectElement|null|undefined,value:string)=>!!select&&Array.from(select.options).some(o=>o.value===value);
+      let restoreY:number|undefined;
+      if(saved&&saved.url===url&&Array.isArray(saved.open)&&Array.isArray(saved.answers)){
+        if(valid(this.model,saved.model))this.model!.value=saved.model;
+        if(valid(this.mode,saved.mode))this.mode!.value=saved.mode;
+        details.forEach((d,i)=>d.open=saved.open[i]===true);
+        cases.forEach((c,i)=>{const chosen=Array.from(c.querySelectorAll<HTMLButtonElement>('[data-decision]')).find(b=>b.dataset['decision']===saved.answers[i]);if(chosen)this.answer(chosen);});
+        if(Number.isFinite(saved.y))restoreY=saved.y;
+      }else if(valid(this.mode,'reverse'))this.mode!.value='reverse';
+      this.render();
+      const anchor=()=>{let hash='';try{hash=decodeURIComponent(win.location.hash.slice(1));}catch{return}if(!hash)return;
+        const target=Array.from(article.querySelectorAll<HTMLElement>('[id]')).find(e=>e.id===hash);if(!target)return;
+        const d=target.closest<HTMLDetailsElement>('details');if(d)d.open=true;win.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));};
+      if(restoreY!==undefined){const y=restoreY;win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{if(win.location.href===url)win.scrollTo({top:y,behavior:'instant'});}));}else anchor();
+      // Persist only this history entry, never the destination of an Angular route change.
+      this.remember=()=>{
+        if(win.location.href!==url||win.history.state?.navigationId!==navId)return;
+        const appliedStudy:SavedStudy={url,model:this.model?.value??'',mode:this.mode?.value??'reverse',open:details.map(d=>d.open),
+          answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']??null),y:win.scrollY};
+        try{win.history.replaceState({...win.history.state,appliedStudy},'');}catch{/* restricted history must not prevent learning */}
+      };
+      let timer:number|undefined;
+      const changed=()=>{if(timer!==undefined)win.clearTimeout(timer);timer=win.setTimeout(()=>this.remember?.(),175);};
+      const leaving=(e:MouseEvent)=>{const a=(e.target as Element|null)?.closest<HTMLAnchorElement>('a[href]');if(a&&a.origin===win.location.origin&&a.target!=='_blank'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)this.remember?.();};
+      const hide=()=>this.remember?.();
+      const first=win.setTimeout(()=>this.remember?.(),350);
+      win.addEventListener('scroll',changed,{passive:true});win.addEventListener('pagehide',hide);win.addEventListener('hashchange',anchor);
+      document.addEventListener('click',leaving,true);article.addEventListener('toggle',changed,true);
+      this.dispose=()=>{win.clearTimeout(first);if(timer!==undefined)win.clearTimeout(timer);win.removeEventListener('scroll',changed);win.removeEventListener('pagehide',hide);win.removeEventListener('hashchange',anchor);document.removeEventListener('click',leaving,true);article.removeEventListener('toggle',changed,true);};
+    });
+  }
+  ngOnDestroy(){this.dispose?.();}
+  onClick(event:MouseEvent){
+    const button=(event.target as Element|null)?.closest<HTMLButtonElement>('button[data-decision]');if(button&&this.article?.contains(button)){this.answer(button);this.remember?.();}
+  }
+  onChange(){this.render();this.remember?.();}
+  private render(){
+    const key=(this.model?.value??'0')+'-'+(this.mode?.value??'reverse');
+    for(const panel of this.article?.querySelectorAll<HTMLElement>('[data-study-panel]')??[])panel.hidden=panel.dataset['studyPanel']!==key;
+  }
+  private answer(button:HTMLButtonElement){
+    const card=button.closest<HTMLElement>('[data-practice-case]');const feedback=card?.querySelector<HTMLElement>('[data-decision-feedback]');const status=feedback?.querySelector<HTMLElement>('[data-feedback-status]');if(!card||!feedback||!status)return;
+    const correct=button.dataset['decision']===card.dataset['answerKey'];
+    for(const choice of card.querySelectorAll<HTMLButtonElement>('[data-decision]')){choice.classList.toggle('active',choice===button);choice.setAttribute('aria-pressed',String(choice===button));}
+    status.textContent=correct?{ru:'Верно',uk:'Правильно',en:'Correct'}[this.lang]:{ru:'Проверьте условие сигнала',uk:'Перевірте умову сигналу',en:'Check the signal condition'}[this.lang];
+    feedback.hidden=false;
+  }
+}

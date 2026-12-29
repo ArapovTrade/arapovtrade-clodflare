@@ -1,0 +1,32 @@
+@use '../indicator-studies/indicator-study.component.scss';
+
+app-applied-study {
+.research-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:8px 0 18px}.research-legend span{display:flex;gap:6px;align-items:center}.research-legend i{width:14px;height:3px;display:inline-block}.research-table{overflow-x:auto;max-width:100%;margin:12px 0}.research-table table{width:100%;font-size:13px;table-layout:fixed}.research-table td,.research-table th{overflow-wrap:anywhere;padding:7px 4px}.research-table td:first-child,.research-table th:first-child{width:35%}.research-table small{display:block;font-size:10px}.research-intro{max-width:800px;margin:25px auto!important}.practice-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.decision-button{border:1px solid #b3cee2;border-radius:8px;padding:10px 15px;background:#f5faff;color:#123e55;cursor:pointer;font:inherit}.decision-button.active{border-color:#087ca7;background:#d3e8f5}.practice-feedback{background:#edf5f9;padding:12px;border-radius:8px}.practice-feedback[hidden]{display:none}.practice-feedback p{font-size:15px}.terminal svg{display:block;width:100%;height:auto}.desktop-plot{display:block}.mobile-plot{display:none}@media(max-width:600px){.desktop-plot{display:none}.mobile-plot{display:block}.research-table table{font-size:11px}.research-table th,.research-table td{padding:6px 3px}.signal-card{padding:10px!important}}
+}
+
+app-applied-study {
+.tv-source-link .tv-logo-mark{display:inline-flex;vertical-align:middle;padding:3px 6px;background:#fff;border-radius:4px}.tv-logo-mark img{display:block;width:124px;height:auto;max-width:100%}
+}
+
+app-applied-study {
+.new-practical .table-wrap{overflow-x:auto;max-width:100%;margin:15px 0}.new-practical .table-wrap table{width:100%;border-collapse:collapse;font:14px Lato,Arial,sans-serif}.new-practical .table-wrap th,.new-practical .table-wrap td{border-bottom:1px solid #dce7eb;padding:9px;text-align:left;white-space:nowrap}.new-practical .lab select{max-width:100%;padding:8px;border-radius:6px;border:1px solid #b2cddd;background:white;font:14px Lato,Arial,sans-serif}.new-practical .lab label{min-width:0;max-width:100%;display:grid;gap:5px}.new-practical .decision-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.new-practical [hidden]{display:none!important}.new-practical .signal-card{margin:12px 0;min-width:0;overflow:hidden}.new-practical .terminal-picture{display:block}.new-practical .terminal-picture img{height:auto;max-width:100%}.new-practical .metric strong{font-size:18px;white-space:normal}.new-practical .terminal-top span{font-size:12px}.new-practical .article-fold-body{min-width:0}
+}
+
+app-applied-study {
+.author-tv-chart{margin:0 0 12px}.tv-chart-attribution{display:flex;align-items:center;justify-content:flex-start;background:#fff;padding:6px 12px;border:1px solid #e2e8ec;border-top:0;border-radius:0 0 8px 8px;min-height:38px}.tv-chart-attribution img{display:block;width:148px;height:auto;max-width:100%}.tv-chart-attribution a{display:inline-flex;align-items:center;text-decoration:none;border:0}.author-tv-chart .chart{display:block;margin:0;width:100%;height:auto}
+}
+
+app-applied-study {
+.anchor-list{margin:8px 0!important;list-style:none!important;padding:0 6px!important;font-size:13px;line-height:1.5}.anchor-list li{margin:3px 0!important}.research-table-wrap{overflow:auto;max-width:100%;margin:12px 0}.research-table-wrap table{min-width:450px}.pattern-rule{padding:16px 0;border-top:1px solid #d9e3e8}.equity-select{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.equity-select label{display:grid;gap:4px}.equity-select select{font:inherit;max-width:100%;padding:6px;border:1px solid #b4cfdd;border-radius:6px;background:#fff;color:#0c263a}.terminal-picture{display:block}.terminal-picture img{width:100%;height:auto!important}.new-practical .signal-card{margin:12px 0}.new-practical [hidden]{display:none!important}@media(max-width:600px){.research-table-wrap table{font-size:12px}.terminal-top{flex-wrap:wrap}.anchor-list{font-size:12px}.new-practical .terminal{min-width:0}.equity-select label{max-width:100%}.new-practical .decision-buttons{display:flex;flex-wrap:wrap}}
+}
+
+app-applied-study {
+.new-practical [data-study-panel][hidden],.new-practical [data-decision-feedback][hidden]{display:none!important}
+.new-practical :is(.lab-head,.equity-select){display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.new-practical :is(.lab-head,.equity-select) label{display:flex;flex-direction:column;gap:6px;max-width:100%;min-width:0}
+.new-practical :is(.lab-head,.equity-select) select{font:inherit;max-width:100%;min-height:40px;border:1px solid #b4cede;border-radius:7px;background:#fff;color:#0c263a;padding:8px 10px}
+.new-practical :is(.table-wrap,.research-table,.research-table-wrap){max-width:100%;overflow-x:auto}
+.new-practical [data-study-panel]{min-width:0;max-width:100%}
+.new-practical .article-fold-body {min-width:0}
+@media(max-width:600px){.new-practical :is(.lab-head,.equity-select) label{width:100%}}
+}
