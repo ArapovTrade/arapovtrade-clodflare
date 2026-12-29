@@ -667,8 +667,28 @@ export const researchLearningTopics: readonly ResearchLearningTopic[] = [
   }
 ] as const;
 export const researchTopicSlugs: ReadonlySet<string> = new Set(researchLearningTopics.map(topic => topic.slug));
+// A pedagogical order for these routes only; course links and shared progress IDs stay unchanged.
+const researchRouteOrder: Readonly<Record<string, readonly string[]>> = {
+  volume: [
+    'how-to-use-trading-volume', 'how-to-use-effort-and-result', 'how-to-trade-spring-upthrust',
+    'how-to-use-liquidity-in-trading', 'how-to-trade-liquidity-sweep', 'how-to-use-bos-choch',
+    'how-to-use-order-block', 'how-to-trade-fair-value-gap'
+  ],
+  risk: [
+    'how-to-place-stop-loss', 'how-to-calculate-position-size-and-risk', 'how-to-choose-take-profit',
+    'how-to-manage-a-trade', 'how-leverage-affects-trading-results',
+    'how-averaging-affects-trading-results', 'how-to-reenter-after-stop-loss', 'how-losing-streak-affects-trading-capital'
+  ]
+};
 export function researchForRoute(id: string): readonly ResearchLearningTopic[] {
-  return researchLearningTopics.filter(topic => topic.routes.includes(id));
+  const topics = researchLearningTopics.filter(topic => topic.routes.includes(id));
+  const order = researchRouteOrder[id];
+  if (!order) return topics;
+  const rank = (slug: string) => {
+    const index = order.indexOf(slug);
+    return index === -1 ? order.length : index;
+  };
+  return topics.sort((a, b) => rank(a.slug) - rank(b.slug));
 }
 export function researchForChapter(fragment: string): readonly ResearchLearningTopic[] {
   return researchLearningTopics.filter(topic => topic.chapters.includes(fragment));

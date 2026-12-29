@@ -62,6 +62,21 @@ describe('optional practical research catalogue', () => {
     expect(researchLearningTopics.filter(topic => topic.chapters.length === 0).map(topic => topic.slug)).toEqual(Object.keys(expected));
   });
 
+  it('orders volume and risk research by learning prerequisites without changing membership', () => {
+    const volume = researchForRoute('volume').map(topic => topic.slug);
+    expect(volume).toEqual([
+      'how-to-use-trading-volume', 'how-to-use-effort-and-result', 'how-to-trade-spring-upthrust',
+      'how-to-use-liquidity-in-trading', 'how-to-trade-liquidity-sweep', 'how-to-use-bos-choch',
+      'how-to-use-order-block', 'how-to-trade-fair-value-gap'
+    ]);
+    const risk = researchForRoute('risk').map(topic => topic.slug);
+    expect(risk.slice(0, 4)).toEqual([
+      'how-to-place-stop-loss', 'how-to-calculate-position-size-and-risk',
+      'how-to-choose-take-profit', 'how-to-manage-a-trade'
+    ]);
+    expect(risk.length).toBe(8);
+  });
+
   it('preserves the original inventories', () => {
     expect(courseChapterIds.size).toBe(32);
     expect(practiceTasks.length).toBe(50);
