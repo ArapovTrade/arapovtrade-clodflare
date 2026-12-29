@@ -558,6 +558,112 @@ export const researchLearningTopics: readonly ResearchLearningTopic[] = [
       "size",
       "system"
     ]
+  },
+  {
+    "slug": "how-to-filter-false-trading-signals",
+    "title": {
+      "ru": "Как фильтровать ложные сигналы по направлению тренда",
+      "uk": "Як фільтрувати хибні сигнали за напрямком тренду",
+      "en": "How to Filter False Trading Signals by Trend Direction"
+    },
+    "routes": [
+      "system",
+      "price",
+      "indicators"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-to-trade-trend-pullbacks",
+    "title": {
+      "ru": "Как торговать откаты по тренду",
+      "uk": "Як торгувати відкати за трендом",
+      "en": "How to Trade Trend Pullbacks"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-to-trade-sideways-market",
+    "title": {
+      "ru": "Как торговать в боковом диапазоне",
+      "uk": "Як торгувати в боковому діапазоні",
+      "en": "How to Trade a Sideways Market"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-to-combine-indicators-in-trading-system",
+    "title": {
+      "ru": "Как объединять индикаторы в торговую систему",
+      "uk": "Як поєднувати індикатори в торгову систему",
+      "en": "How to Combine Indicators into a Trading System"
+    },
+    "routes": [
+      "indicators",
+      "system"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-leverage-affects-trading-results",
+    "title": {
+      "ru": "Как кредитное плечо влияет на доходность и просадку",
+      "uk": "Як кредитне плече впливає на дохідність і просідання",
+      "en": "How leverage affects returns and drawdown"
+    },
+    "routes": [
+      "risk",
+      "crypto"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-averaging-affects-trading-results",
+    "title": {
+      "ru": "Как усреднение влияет на торговый результат",
+      "uk": "Як усереднення впливає на результат торгівлі",
+      "en": "How averaging affects trading results"
+    },
+    "routes": [
+      "risk",
+      "system"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-to-reenter-after-stop-loss",
+    "title": {
+      "ru": "Как повторный вход после стоп-лосса влияет на результат",
+      "uk": "Як повторний вхід після стоп-лоса впливає на результат",
+      "en": "How Re-entry After a Stop-Loss Affects Trading Results"
+    },
+    "routes": [
+      "risk",
+      "psychology",
+      "system"
+    ],
+    "chapters": []
+  },
+  {
+    "slug": "how-losing-streak-affects-trading-capital",
+    "title": {
+      "ru": "Как серия убыточных сделок влияет на депозит",
+      "uk": "Як серія збиткових угод впливає на торговий капітал",
+      "en": "How a Losing Streak Affects Trading Capital"
+    },
+    "routes": [
+      "risk",
+      "psychology"
+    ],
+    "chapters": []
   }
 ] as const;
 export const researchTopicSlugs: ReadonlySet<string> = new Set(researchLearningTopics.map(topic => topic.slug));
