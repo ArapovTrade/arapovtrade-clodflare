@@ -1,0 +1,26 @@
+<section class="calculator" [class.dark]="dark()" aria-labelledby="deposit-recovery-title">
+  <h3 id="deposit-recovery-title">{{copy().title}}</h3>
+  <p class="intro">{{copy().intro}}</p>
+  <div class="fields">
+    <label>{{copy().balance}}
+      <input type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" [value]="inputValue(equity())" (input)="equity.set(number($any($event.target).value))">
+    </label>
+    <label>{{copy().loss}}
+      <input type="number" inputmode="decimal" min="0" max="100" step="0.01" [value]="inputValue(lossPercent())" (input)="lossPercent.set(number($any($event.target).value))">
+    </label>
+  </div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    @if (result(); as r) {
+      <dl>
+        <div><dt>{{copy().lost}}</dt><dd class="loss">{{money(r.loss)}}</dd></div>
+        <div><dt>{{copy().remaining}}</dt><dd>{{money(r.remaining)}}</dd></div>
+        <div class="emphasis"><dt>{{copy().recovery}}</dt><dd>{{r.recoveryPercent===null?copy().full:format(r.recoveryPercent)+'%'}}</dd></div>
+      </dl>
+    } @else {
+      <p class="note">{{copy().invalid}}</p>
+    }
+  </div>
+  <p class="note">{{copy().formula}}</p>
+  <p class="note">{{copy().example}}</p>
+  <p class="note">{{copy().note}}</p>
+</section>

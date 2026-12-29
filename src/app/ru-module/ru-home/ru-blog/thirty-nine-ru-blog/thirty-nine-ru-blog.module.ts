@@ -1,3 +1,4 @@
+import { DepositRecoveryComponent } from '../../../../article-trainers/deposit-recovery/deposit-recovery.component';
 import { ArticleTrainerComponent } from '../../../../article-trainers/article-trainer.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -8,6 +9,6 @@ const routes: Routes = [{ path: '', component: HomeRuBlogThirtyNineComponent }];
 
 @NgModule({
   declarations: [HomeRuBlogThirtyNineComponent],
-   imports: [ArticleTrainerComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+   imports: [ArticleTrainerComponent, DepositRecoveryComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class ThirtyNineRuBlogModule {}

@@ -1,3 +1,4 @@
+import { DepositRecoveryComponent } from '../../../../../article-trainers/deposit-recovery/deposit-recovery.component';
 import { ArticleTrainerComponent } from '../../../../../article-trainers/article-trainer.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -10,7 +11,7 @@ describe('HomeRuBlogThirtyNineComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeRuBlogThirtyNineComponent],
-      imports: [ArticleTrainerComponent]
+      imports: [DepositRecoveryComponent, ArticleTrainerComponent]
     })
     .compileComponents();
 
@@ -24,5 +25,9 @@ describe('HomeRuBlogThirtyNineComponent', () => {
     const trainer = fixture.nativeElement.querySelector('app-article-trainer#deposit-trainer');
     expect(trainer).toBeTruthy();
     expect(trainer.querySelector('.at-toggle').getAttribute('aria-expanded')).toBe('false');
+    const recovery = fixture.nativeElement.querySelector('app-deposit-recovery');
+    expect(recovery).toBeTruthy();
+    expect(recovery.querySelector('input').value).toBe('10000');
+    expect(recovery.querySelector('.emphasis dd').textContent).toContain('25%');
   });
 });
