@@ -33,7 +33,7 @@ describe('HomeRuFourtyFiveComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
-    expect(fixture.nativeElement.querySelectorAll('app-research-learning-list').length).toBe(12);
+    expect(fixture.nativeElement.querySelectorAll('app-research-learning-list').length).toBe(14);
     expect(fixture.nativeElement.querySelectorAll('app-course-chart-exercise').length).toBe(6);
     expect(fixture.nativeElement.querySelectorAll('app-chart-reading-trainer').length).toBe(5);
     expect(fixture.nativeElement.querySelectorAll('app-course-micro-practice').length).toBe(3);

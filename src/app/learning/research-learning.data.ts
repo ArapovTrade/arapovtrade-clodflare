@@ -2,7 +2,7 @@ import type { LocalizedText } from './learning-routes.data';
 
 /** Optional applied research: a single slug and one saved mark across all routes/languages.
  * First route is the default return route when opened directly.
- * Add future volume/Wyckoff research here; do not change the course or exercise inventories.
+ * Add future practical research here; do not change the course or exercise inventories.
  */
 export interface ResearchLearningTopic {
   readonly slug: string;
@@ -491,6 +491,72 @@ export const researchLearningTopics: readonly ResearchLearningTopic[] = [
     ],
     "chapters": [
       "wyckoff"
+    ]
+  },
+  {
+    "slug": "how-to-place-stop-loss",
+    "title": {
+      "ru": "Как устанавливать стоп-лосс в трейдинге",
+      "uk": "Як установлювати стоп-лос у трейдингу",
+      "en": "How to Place a Stop-Loss in Trading"
+    },
+    "routes": [
+      "risk",
+      "system"
+    ],
+    "chapters": [
+      "howToLeave",
+      "entry",
+      "system"
+    ]
+  },
+  {
+    "slug": "how-to-choose-take-profit",
+    "title": {
+      "ru": "Как выбирать тейк-профит в трейдинге",
+      "uk": "Як обирати тейк-профіт у трейдингу",
+      "en": "How to Choose a Take-Profit in Trading"
+    },
+    "routes": [
+      "risk",
+      "system"
+    ],
+    "chapters": [
+      "howToLeave",
+      "entry",
+      "system"
+    ]
+  },
+  {
+    "slug": "how-to-manage-a-trade",
+    "title": {
+      "ru": "Как сопровождать сделку в трейдинге",
+      "uk": "Як супроводжувати угоду в трейдингу",
+      "en": "How to Manage a Trade"
+    },
+    "routes": [
+      "risk",
+      "system"
+    ],
+    "chapters": [
+      "howToLeave",
+      "system"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-position-size-and-risk",
+    "title": {
+      "ru": "Как рассчитывать размер позиции и риск в трейдинге",
+      "uk": "Як розраховувати розмір позиції та ризик у трейдингу",
+      "en": "How to Calculate Position Size and Risk in Trading"
+    },
+    "routes": [
+      "risk",
+      "system"
+    ],
+    "chapters": [
+      "size",
+      "system"
     ]
   }
 ] as const;

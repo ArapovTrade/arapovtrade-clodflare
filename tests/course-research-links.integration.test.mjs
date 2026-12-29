@@ -6,7 +6,7 @@ import { HtmlParser } from '@angular/compiler';
 const attr=(node,key)=>node.attrs?.find(item=>item.name===key)?.value;
 const cls=(node,name)=>(attr(node,'class')||'').split(/\s+/).includes(name);
 function* all(nodes){for(const node of nodes){yield node;if(node.children)yield* all(node.children);}}
-const parts=['ta','phases','pcl','reversals','strength','volume','working-with-levels','wyckoff','effort','entry','indicatorsInTrading','system'];
+const parts=['ta','phases','pcl','reversals','strength','volume','working-with-levels','wyckoff','effort','entry','size','indicatorsInTrading','system','howToLeave'];
 test('optional research precedes each existing practice/self-check without altering course structure',()=>{
  for(const lang of ['ru','uk','en']){
   const file='src/app/'+lang+'-module/'+lang+'-home/'+lang+'-trading/fourty-five-'+lang+'-artickle/home-'+lang+'-fourty-five/home-'+lang+'-fourty-five.component.html';

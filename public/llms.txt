@@ -279,3 +279,12 @@ Three practical studies examine trading volume, effort versus result, and Spring
 - [How to Use Trading Volume in Trading](https://arapovtrade.com/en/freestudying/how-to-use-trading-volume) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-trading-volume), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-trading-volume))
 - [How to Apply Wyckoff’s Effort Versus Result Principle](https://arapovtrade.com/en/freestudying/how-to-use-effort-and-result) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-effort-and-result), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-effort-and-result))
 - [How to trade Spring and Upthrust with the Wyckoff method](https://arapovtrade.com/en/freestudying/how-to-trade-spring-upthrust) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-trade-spring-upthrust), [Русский](https://arapovtrade.com/ru/freestudying/how-to-trade-spring-upthrust))
+
+## Applied risk management studies
+
+Four practical studies examine stop-loss, take-profit, managing trades and position sizing using 365 daily BTC/USD candles from CoinLore, 24 backtests, annotated historical charts and independent practice.
+
+- [How to Place a Stop-Loss in Trading](https://arapovtrade.com/en/freestudying/how-to-place-stop-loss) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-place-stop-loss), [Русский](https://arapovtrade.com/ru/freestudying/how-to-place-stop-loss))
+- [How to Choose a Take-Profit in Trading](https://arapovtrade.com/en/freestudying/how-to-choose-take-profit) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-choose-take-profit), [Русский](https://arapovtrade.com/ru/freestudying/how-to-choose-take-profit))
+- [How to Manage a Trade](https://arapovtrade.com/en/freestudying/how-to-manage-a-trade) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-manage-a-trade), [Русский](https://arapovtrade.com/ru/freestudying/how-to-manage-a-trade))
+- [How to Calculate Position Size and Risk in Trading](https://arapovtrade.com/en/freestudying/how-to-calculate-position-size-and-risk) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-calculate-position-size-and-risk), [Русский](https://arapovtrade.com/ru/freestudying/how-to-calculate-position-size-and-risk))

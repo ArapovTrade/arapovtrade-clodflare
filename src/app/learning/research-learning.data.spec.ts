@@ -30,6 +30,20 @@ describe('optional practical research catalogue', () => {
     }
   });
 
+  it('adds four risk studies as optional shared marks in both relevant routes and course chapters', () => {
+    const expected: Record<string, string[]> = {"how-to-place-stop-loss": ["howToLeave", "entry", "system"], "how-to-choose-take-profit": ["howToLeave", "entry", "system"], "how-to-manage-a-trade": ["howToLeave", "system"], "how-to-calculate-position-size-and-risk": ["size", "system"]};
+    for (const [slug, chapters] of Object.entries(expected)) {
+      const topic = researchLearningTopics.find(item => item.slug === slug);
+      expect(topic).toBeDefined();
+      expect(topic!.routes).toEqual(['risk', 'system']);
+      expect(topic!.chapters).toEqual(chapters);
+      expect(researchForRoute('risk')).toContain(topic!);
+      expect(researchForRoute('system')).toContain(topic!);
+      expect(learningUnitIds.has(unitKey(slug))).toBeFalse();
+      for (const chapter of chapters) expect(researchForChapter(chapter)).toContain(topic!);
+    }
+  });
+
   it('preserves the original inventories', () => {
     expect(courseChapterIds.size).toBe(32);
     expect(practiceTasks.length).toBe(50);

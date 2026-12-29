@@ -1081,6 +1081,10 @@ const routes: Routes = [
       { path: 'how-to-use-trading-volume', loadComponent: () => import('../../../applied-studies/volume.uk.component').then(m => m.AppliedVolumeUkComponent) },
       { path: 'how-to-use-effort-and-result', loadComponent: () => import('../../../applied-studies/effort.uk.component').then(m => m.AppliedEffortUkComponent) },
       { path: 'how-to-trade-spring-upthrust', loadComponent: () => import('../../../applied-studies/spring-upthrust.uk.component').then(m => m.AppliedSpringUpthrustUkComponent) },
+      { path: 'how-to-place-stop-loss', loadComponent: () => import('../../../applied-studies/stop-loss.uk.component').then(m => m.AppliedStopLossUkComponent) },
+      { path: 'how-to-choose-take-profit', loadComponent: () => import('../../../applied-studies/take-profit.uk.component').then(m => m.AppliedTakeProfitUkComponent) },
+      { path: 'how-to-manage-a-trade', loadComponent: () => import('../../../applied-studies/management.uk.component').then(m => m.AppliedManagementUkComponent) },
+      { path: 'how-to-calculate-position-size-and-risk', loadComponent: () => import('../../../applied-studies/position-risk.uk.component').then(m => m.AppliedPositionRiskUkComponent) },
       {
         path: 'trading-strategies',
         data: { strategyLang: 'uk' },

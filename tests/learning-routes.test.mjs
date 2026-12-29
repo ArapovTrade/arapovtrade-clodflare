@@ -25,6 +25,8 @@ test('all ten guides cover every existing learning article and all 32 chapters',
   for (const slug of ["how-to-use-liquidity-in-trading", "how-to-trade-liquidity-sweep", "how-to-use-order-block", "how-to-trade-fair-value-gap", "how-to-use-bos-choch"]) excluded.add(slug);
   // New applied studies supplement the existing theoretical inventory.
   for (const slug of ["how-to-use-support-resistance-levels", "how-to-trade-with-trend", "how-to-trade-breakout", "how-to-trade-false-breakout", "how-to-use-level-retest", "how-to-use-chart-patterns", "how-to-use-fibonacci-levels", "how-to-use-elliott-waves", "how-to-use-candlestick-patterns", "how-to-use-price-action"]) excluded.add(slug);
+  // Risk management research is optional and does not expand the required learning inventory.
+  for (const slug of ["how-to-place-stop-loss", "how-to-choose-take-profit", "how-to-manage-a-trade", "how-to-calculate-position-size-and-risk"]) excluded.add(slug);
   const unique = new Set(tokens.map(key));
   assert.equal(unique.size,118);
   assert.equal(slugs.size,86);
