@@ -1073,6 +1073,11 @@ const routes: Routes = [
       { path: 'how-to-use-elliott-waves', loadComponent: () => import('../../../applied-studies/elliott-waves.uk.component').then(m => m.AppliedElliottWavesUkComponent) },
       { path: 'how-to-use-candlestick-patterns', loadComponent: () => import('../../../applied-studies/candlestick.uk.component').then(m => m.AppliedCandlestickUkComponent) },
       { path: 'how-to-use-price-action', loadComponent: () => import('../../../applied-studies/price-action.uk.component').then(m => m.AppliedPriceActionUkComponent) },
+      { path: 'how-to-use-liquidity-in-trading', loadComponent: () => import('../../../applied-studies/liquidity.uk.component').then(m => m.AppliedLiquidityUkComponent) },
+      { path: 'how-to-trade-liquidity-sweep', loadComponent: () => import('../../../applied-studies/liquidity-sweep.uk.component').then(m => m.AppliedLiquiditySweepUkComponent) },
+      { path: 'how-to-use-order-block', loadComponent: () => import('../../../applied-studies/order-block.uk.component').then(m => m.AppliedOrderBlockUkComponent) },
+      { path: 'how-to-trade-fair-value-gap', loadComponent: () => import('../../../applied-studies/fvg.uk.component').then(m => m.AppliedFvgUkComponent) },
+      { path: 'how-to-use-bos-choch', loadComponent: () => import('../../../applied-studies/bos-choch.uk.component').then(m => m.AppliedBosChochUkComponent) },
       {
         path: 'trading-strategies',
         data: { strategyLang: 'uk' },

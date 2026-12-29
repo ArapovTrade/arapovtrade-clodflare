@@ -261,3 +261,13 @@ Ten practical studies compare rules on 365 daily BTC/USD candles from CoinLore. 
 - [How to Apply Elliott Waves in Trading](https://arapovtrade.com/en/freestudying/how-to-use-elliott-waves) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-elliott-waves), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-elliott-waves))
 - [How to use candlestick patterns](https://arapovtrade.com/en/freestudying/how-to-use-candlestick-patterns) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-candlestick-patterns), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-candlestick-patterns))
 - [How to use Price Action](https://arapovtrade.com/en/freestudying/how-to-use-price-action) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-price-action), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-price-action))
+
+## Applied Smart Money studies
+
+Five practical studies compare liquidity, Liquidity Sweep, Order Block, Fair Value Gap and BOS/CHoCH using 365 daily BTC/USD candles from CoinLore, 36 backtests, annotated historical charts and independent practice.
+
+- [How to Identify and Use Liquidity in Trading](https://arapovtrade.com/en/freestudying/how-to-use-liquidity-in-trading) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-liquidity-in-trading), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-liquidity-in-trading))
+- [How to Trade Liquidity Sweeps](https://arapovtrade.com/en/freestudying/how-to-trade-liquidity-sweep) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-trade-liquidity-sweep), [Русский](https://arapovtrade.com/ru/freestudying/how-to-trade-liquidity-sweep))
+- [How to use Order Block](https://arapovtrade.com/en/freestudying/how-to-use-order-block) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-order-block), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-order-block))
+- [How to trade Fair Value Gap (FVG)](https://arapovtrade.com/en/freestudying/how-to-trade-fair-value-gap) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-trade-fair-value-gap), [Русский](https://arapovtrade.com/ru/freestudying/how-to-trade-fair-value-gap))
+- [How to Use BOS and CHoCH in Trading](https://arapovtrade.com/en/freestudying/how-to-use-bos-choch) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-bos-choch), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-bos-choch))

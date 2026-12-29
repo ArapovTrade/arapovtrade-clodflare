@@ -4,10 +4,11 @@ import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const inv=JSON.parse(readFileSync('tests/applied-research-inventory.json','utf8'));
 const locales=['ru','uk','en'],src='src/app/applied-studies',build='dist/project-arapov/browser';
-test('30 applied chart studies have six sections, three exercises, localized historical disclaimer, and real chart assets',()=>{
+test('45 applied chart studies have six sections, three exercises, localized historical disclaimer, and real chart assets',()=>{
  const reg=readFileSync('src/app/servises/articles.service.ts','utf8'),sitemap=readFileSync('public/sitemap.xml','utf8');
  for(const [id,m] of Object.entries(inv)) for(const lang of locales){
   const html=readFileSync(join(src,id+'.'+lang+'.html'),'utf8');
+  assert.equal((html.match(/<app-applied-study\b/g)||[]).length,1,id+lang);
   assert.equal((html.match(/class="article-fold-section"/g)||[]).length,6,id+lang);
   assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
   assert.equal((html.match(/data-practice-case(?:=|\s|>)/g)||[]).length,3,id+lang);
@@ -30,7 +31,7 @@ test('30 applied chart studies have six sections, three exercises, localized his
   assert.doesNotMatch(html,/class="tv-logo-mark"/,id+lang);
  }
 });
-test('30 applied pages have unique H1, self canonical, reciprocal hreflang and >=3 contextual sources',()=>{
+test('45 applied pages have unique H1, self canonical, reciprocal hreflang and >=3 contextual sources',()=>{
  const slugs=Object.values(inv).map(v=>v.slug);
  if(!existsSync(join(build,'ru/freestudying',slugs[0],'index.html')))return;
  for(const l of locales){
@@ -46,6 +47,25 @@ test('30 applied pages have unique H1, self canonical, reciprocal hreflang and >
    assert.ok(inbound.length>=3,l+'/'+m.slug+': '+inbound.join(', '));
    assert.ok(inbound.includes(m.theory)&&inbound.includes('trading-strategies'));
    console.log(l+'/'+m.slug,inbound.length,inbound.join(', '));
+  }
+ }
+});
+
+test('all five Smart Money introductory charts mark the named model in both responsive sizes',()=>{
+ const markers={
+  liquidity:[/BSL/,/>A<\/text>/,/>B<\/text>/],
+  'liquidity-sweep':[/SSL/,/(Прокол|Wick breach)/,/(Возврат|Повернення|Return)/],
+  'order-block':[/Order Block/,/>1<\/text>/,/>2<\/text>/],
+  fvg:[/FVG/,/>1<\/text>/,/>2<\/text>/,/>3<\/text>/],
+  'bos-choch':[/BOS/,/CHoCH/],
+ };
+ for(const [id,labels] of Object.entries(markers)) for(const lang of locales){
+  const page=readFileSync(join(src,id+'.'+lang+'.html'),'utf8').split('<details')[0];
+  const files=[...page.matchAll(/\/assets\/img\/applied-research\/[\w.-]+\.svg/g)].map(m=>m[0]);
+  assert.equal(files.length,2,id+lang);
+  for(const f of files){
+   const svg=readFileSync('public'+f,'utf8');
+   for(const label of labels) assert.match(svg,label,id+lang+f);
   }
  }
 });

@@ -30,3 +30,9 @@ app-applied-study {
 .new-practical .article-fold-body {min-width:0}
 @media(max-width:600px){.new-practical :is(.lab-head,.equity-select) label{width:100%}}
 }
+
+app-applied-study {
+.new-practical figure.ru-learning-figure {max-width:800px;margin:28px auto}
+.new-practical .terminal figcaption {padding:8px 12px;font-size:15px;line-height:1.5;color:inherit!important}
+.new-practical .terminal-footer {flex-wrap:wrap}
+}
