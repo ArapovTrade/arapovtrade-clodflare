@@ -1,13 +1,27 @@
 import { Router, NavigationEnd } from '@angular/router';
-import { LearningProgressService } from './learning-progress.service';
+import { appliedStudySlug, LearningProgressService } from './learning-progress.service';
 import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, unitKey } from './learning-routes.data';
 import { learningLabels } from './learning-labels';
+import { researchLearningTopics, researchTopicSlugs } from './research-learning.data';
 
 export function courseProgramHref(lang: LearningLanguage): string {
   return '/' + lang + '/freestudying/freeeducation#course-contents';
 }
 
-export function learningReturnHref(lang: LearningLanguage, key: string, active: string): string {
+export function learningReturnHref(lang: LearningLanguage, key: string, active: string, origin?: string | null, from?: string | null): string {
+  const slug = appliedStudySlug(key);
+  if (slug) {
+    const topic = researchLearningTopics.find(item => item.slug === slug);
+    // A known originating route is preferred even if another tab changed
+    // the globally selected route while this article was open.
+    const routeIds = topic?.routes ?? [];
+    const belongs = (id: string | null | undefined): id is string =>
+      !!id && routeIds.includes(id) && learningRoutes.some(route => route.id === id);
+    const destination = belongs(origin) ? origin : belongs(active) ? active : routeIds.find(belongs);
+    if (from === 'practice' && belongs(origin)) return '/' + lang + '/freestudying/trading-practice#practice-route-' + origin;
+    return '/' + lang + '/freestudying/library-knowledge-map#' +
+      (destination ? 'learning-route-' + destination : 'learning-routes');
+  }
   const route = learningRoutes.find(item => item.id === active);
   const fragment = route && allRouteTokens(route).some(token => unitKey(token) === key)
     ? 'learning-route-' + route.id : 'learning-routes';
@@ -41,20 +55,22 @@ export function installLearningControls(document: Document, router: Router, prog
   if (!view) return () => {};
   let frame = 0;
   let current = '';
-  const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; total: HTMLElement; map: HTMLAnchorElement}> = [];
+  const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; note?: HTMLElement}> = [];
   const refresh = () => {
-    for (const {button,key,lang,chapter,total,map} of controls) {
+    for (const {button,key,lang,chapter,applied,total,map,note} of controls) {
       const done = progress.completed().has(key);
       const labels = learningLabels[lang];
-      button.textContent = done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : labels.markArticle;
+      button.textContent = done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle;
       button.setAttribute('aria-pressed', String(done));
       button.title = done ? labels.undo : '';
       button.classList.toggle('learning-button-done', done);
-      total.textContent = chapter ? [...courseChapterIds].filter(id => progress.completed().has('course:' + id)).length + ' / ' + courseChapterIds.size : progress.totalDone() + ' / ' + learningUnitIds.size;
+      total.textContent = chapter ? [...courseChapterIds].filter(id => progress.completed().has('course:' + id)).length + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size;
       if (chapter) {
         button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
       }
-      const href = learningReturnHref(lang, key, progress.active());
+      const params = new URLSearchParams(view!.location.search);
+      const href = learningReturnHref(lang, key, progress.active(), applied ? params.get('learningRoute') : undefined, applied ? params.get('learningFrom') : undefined);
+      if (applied && note) { note.hidden = progress.persistent(); note.textContent = labels.unavailable; }
       map.href = href;
       map.textContent = '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute);
     }
@@ -79,26 +95,31 @@ export function installLearningControls(document: Document, router: Router, prog
       whole.hidden=false;
     }
   };
-  function makeControl(lang: LearningLanguage, key: string, chapter: boolean, courseRouteLink?: HTMLAnchorElement) {
+  function makeControl(lang: LearningLanguage, key: string, chapter: boolean, courseRouteLink?: HTMLAnchorElement, applied = false) {
     const l = learningLabels[lang];
     const block = document.createElement('div');
-    block.className = chapter ? 'learning-mark learning-mark-chapter' : 'learning-mark';
-    block.setAttribute('data-learning-control', key);
+    block.className = chapter ? 'learning-mark learning-mark-chapter' : applied ? 'learning-mark learning-mark-applied' : 'learning-mark';
+    const wrapper = applied ? document.createElement('div') : block;
+    if (applied) { wrapper.className = 'learning-research-completion'; wrapper.append(block); }
+    wrapper.setAttribute('data-learning-control', key);
     const header = document.createElement('div');
     header.className = 'learning-mark-heading';
     const text = document.createElement('span');
     text.className = 'learning-mark-label';
-    text.textContent = chapter ? l.courseProgress : l.articleTitle;
+    text.textContent = chapter ? l.courseProgress : applied ? l.appliedTitle : l.articleTitle;
     const total = document.createElement('span');
     total.className = 'learning-mark-total';
     total.setAttribute('aria-live','polite');
     header.append(text,total);
     block.append(header);
+    let note: HTMLElement | undefined;
     if (!chapter) {
       const sub = document.createElement('p');
       sub.className = 'learning-muted';
-      sub.textContent = l.articleSub;
+      sub.textContent = applied ? l.unavailable : l.articleSub;
+      if (applied) sub.hidden = true;
       block.append(sub);
+      note = sub;
     }
     const actions = document.createElement('div');
     actions.className = 'learning-mark-actions';
@@ -115,9 +136,22 @@ export function installLearningControls(document: Document, router: Router, prog
     // The selected route and progress are already saved locally.
     map.href = learningReturnHref(lang, key, progress.active());
     block.append(actions);
-    controls.push({button,key,lang,chapter,total,map});
-    if (!chapter || !courseRouteLink) actions.append(map);
-    return block;
+    controls.push({button,key,lang,chapter,applied,total,map,note});
+    if (applied) {
+      // Same layout and style as existing completion controls. Separate
+      // primary mark from ordinary native links back to course and route.
+      const nav = document.createElement('nav');
+      nav.className = 'learning-study-return-nav';
+      nav.setAttribute('aria-label', l.appliedNav);
+      const course = document.createElement('a');
+      course.className = 'course-return-link';
+      map.className = 'course-return-link learning-map-link';
+      course.href = courseProgramHref(lang);
+      course.textContent = '← ' + l.courseReturn;
+      nav.append(course,map);
+      wrapper.append(nav);
+    } else if (!chapter || !courseRouteLink) actions.append(map);
+    return wrapper;
   }
   function render() {
     frame = 0;
@@ -131,7 +165,13 @@ export function installLearningControls(document: Document, router: Router, prog
     const lang = match[1] as LearningLanguage, slug = match[2];
     const article = document.querySelector<HTMLElement>('main[lang="' + lang + '"] article');
     if (!article) return;
-    if (articleUnitSlugs.has(slug)) {
+    if (researchTopicSlugs.has(slug)) {
+      const marker = makeControl(lang, 'article:' + slug, false, undefined, true);
+      // The research article has six folded sections and may include author
+      // links after practice; keep all of that content intact and put the
+      // completion card immediately before the existing article navigation.
+      article.after(marker);
+    } else if (articleUnitSlugs.has(slug)) {
       const marker = makeControl(lang, 'article:' + slug, false);
       placeArticleCompletion(article, marker);
     } else if (slug === 'freeeducation') {

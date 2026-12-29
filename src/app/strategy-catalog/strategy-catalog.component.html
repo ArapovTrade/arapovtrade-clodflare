@@ -155,5 +155,6 @@
   <section class="faq"><h2>{{faqTitle}}</h2><div class="faq-box">@for(q of t.faq;track $index){<details><summary>{{q}}</summary><p>{{t.answers[$index]}}</p></details>}</div></section>
  <section class="contextual-indicator-research" [attr.aria-label]="appliedTitle"><h2>{{appliedTitle}}</h2><ul>@for(a of appliedArticles;track a.href){<li><a class="result-link" [href]="a.href">{{a.title}}</a></li>}</ul></section>
 <section class="contextual-indicator-research" [attr.aria-label]="smartMoneyTitle"><h2>{{smartMoneyTitle}}</h2><ul>@for(a of smartMoneyArticles;track a.href){<li><a class="result-link" [href]="a.href">{{a.title}}</a></li>}</ul></section>
+<section class="contextual-indicator-research" [attr.aria-label]="volumeTitle"><h2>{{volumeTitle}}</h2><ul>@for(a of volumeArticles;track a.href){<li><a class="result-link" [href]="a.href">{{a.title}}</a></li>}</ul></section>
 </article>
 </app-library-article>

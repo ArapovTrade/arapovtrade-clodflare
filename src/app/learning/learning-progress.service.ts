@@ -1,8 +1,19 @@
 
 import { Injectable, Inject, signal, computed, NgZone, DOCUMENT } from '@angular/core';
+import { researchTopicSlugs } from './research-learning.data';
 import { learningRoutes, learningUnitIds, LearningRoute, routeTokens, unitKey } from './learning-routes.data';
 
 export const LEARNING_STORAGE_KEY = 'arapov-learning-v1';
+// Independent article keys intentionally avoid read/modify/write on a shared
+// JSON array when two tabs mark different practical articles at the same time.
+export const APPLIED_STUDY_STORAGE_PREFIX = 'arapov-applied-study-v1:';
+export function appliedStudySlug(key: string): string | null {
+  const slug = key.startsWith('article:') ? key.slice(8) : '';
+  return researchTopicSlugs.has(slug) ? slug : null;
+}
+export function appliedStudyStorageKey(slug: string): string {
+  return APPLIED_STUDY_STORAGE_PREFIX + slug;
+}
 interface LearningState { completed: string[]; active: string; }
 const routeIds = new Set(learningRoutes.map(route => route.id));
 export function parseLearningState(value: string | null): LearningState {
@@ -18,7 +29,9 @@ export function parseLearningState(value: string | null): LearningState {
 @Injectable({providedIn: 'root'})
 export class LearningProgressService {
   private readonly state = signal<LearningState>(parseLearningState(null));
-  readonly completed = computed(() => new Set(this.state().completed));
+  private readonly applied = signal<ReadonlySet<string>>(new Set());
+  readonly appliedDone = computed(() => this.applied().size);
+  readonly completed = computed(() => new Set([...this.state().completed, ...[...this.applied()].map(slug => 'article:' + slug)]));
   readonly active = computed(() => this.state().active);
   readonly totalDone = computed(() => this.state().completed.length);
   readonly ready = signal(false);
@@ -32,9 +45,15 @@ export class LearningProgressService {
     const view = this.document.defaultView;
     if (!view || this.ready()) return;
     this.state.set(this.read());
+    this.applied.set(this.readApplied());
     this.storageListener = event => {
-      if (event.key !== LEARNING_STORAGE_KEY && event.key !== null) return;
-      this.zone.run(() => { this.state.set(this.read()); this.notify(); });
+      if (event.key !== LEARNING_STORAGE_KEY && event.key !== null &&
+          !event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) return;
+      this.zone.run(() => {
+        if (event.key === LEARNING_STORAGE_KEY || event.key === null) this.state.set(this.read());
+        if (event.key === null || event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) this.applied.set(this.readApplied());
+        this.notify();
+      });
     };
     view.addEventListener('storage', this.storageListener);
     this.ready.set(true);
@@ -54,6 +73,39 @@ export class LearningProgressService {
     }
   }
 
+  private readApplied(): ReadonlySet<string> {
+    try {
+      const storage = this.document.defaultView?.localStorage;
+      if (!storage) return this.applied();
+      return new Set([...researchTopicSlugs].filter(slug => storage.getItem(appliedStudyStorageKey(slug)) === '1'));
+    } catch {
+      this.persistent.set(false);
+      return this.applied();
+    }
+  }
+
+  private toggleApplied(slug: string): void {
+    if (!this.ready()) this.init();
+    let marked = this.applied().has(slug);
+    try {
+      const storage = this.document.defaultView?.localStorage;
+      if (!storage) throw new Error('Storage unavailable');
+      const key = appliedStudyStorageKey(slug);
+      // Use the current value from this key, not a stale tab snapshot.
+      marked = storage.getItem(key) === '1';
+      if (marked) storage.removeItem(key); else storage.setItem(key, '1');
+      this.applied.set(this.readApplied());
+      this.persistent.set(true);
+    } catch {
+      // In blocked-storage contexts the current tab still works.
+      const local = new Set(this.applied());
+      if (marked) local.delete(slug); else local.add(slug);
+      this.applied.set(local);
+      this.persistent.set(false);
+    }
+    this.notify();
+  }
+
   private update(change: (previous: LearningState) => LearningState): void {
     if (!this.ready()) this.init();
     const previous = this.persistent() ? this.read() : this.state();
@@ -71,6 +123,8 @@ export class LearningProgressService {
   }
 
   toggle(id: string): void {
+    const slug = appliedStudySlug(id);
+    if (slug) { this.zone.run(() => this.toggleApplied(slug)); return; }
     if (!learningUnitIds.has(id)) return;
     this.zone.run(() => this.update(previous => {
       const completed = new Set(previous.completed);

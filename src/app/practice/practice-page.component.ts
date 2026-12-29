@@ -1,3 +1,4 @@
+import { ResearchLearningListComponent } from '../learning/research-learning-list.component';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, NgZone, OnDestroy, ViewChild, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
@@ -127,7 +128,7 @@ function selfCheckSource(task: SelfCheck): string {
 }
 
 @Component({
-    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent, TradeJournalComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent, TradeJournalComponent, ResearchLearningListComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
   get strategyLink(){return {ru:{prefix:'Правила входа и выхода разных торговых систем собраны в разделе ',title:'«Торговые стратегии в трейдинге»'},uk:{prefix:'Правила входу й виходу різних торгових систем зібрані в розділі ',title:'«Торгові стратегії в трейдингу»'},en:{prefix:'Entry and exit rules for different trading systems are collected in ',title:'Trading strategies'}}[this.lang];}

@@ -271,3 +271,11 @@ Five practical studies compare liquidity, Liquidity Sweep, Order Block, Fair Val
 - [How to use Order Block](https://arapovtrade.com/en/freestudying/how-to-use-order-block) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-order-block), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-order-block))
 - [How to trade Fair Value Gap (FVG)](https://arapovtrade.com/en/freestudying/how-to-trade-fair-value-gap) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-trade-fair-value-gap), [Русский](https://arapovtrade.com/ru/freestudying/how-to-trade-fair-value-gap))
 - [How to Use BOS and CHoCH in Trading](https://arapovtrade.com/en/freestudying/how-to-use-bos-choch) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-bos-choch), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-bos-choch))
+
+## Applied volume and Wyckoff studies
+
+Three practical studies examine trading volume, effort versus result, and Spring/Upthrust using 365 daily BTC/USD candles from CoinLore, 18 backtests, annotated historical charts and independent practice.
+
+- [How to Use Trading Volume in Trading](https://arapovtrade.com/en/freestudying/how-to-use-trading-volume) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-trading-volume), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-trading-volume))
+- [How to Apply Wyckoff’s Effort Versus Result Principle](https://arapovtrade.com/en/freestudying/how-to-use-effort-and-result) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-use-effort-and-result), [Русский](https://arapovtrade.com/ru/freestudying/how-to-use-effort-and-result))
+- [How to trade Spring and Upthrust with the Wyckoff method](https://arapovtrade.com/en/freestudying/how-to-trade-spring-upthrust) ([Українська](https://arapovtrade.com/uk/freestudying/how-to-trade-spring-upthrust), [Русский](https://arapovtrade.com/ru/freestudying/how-to-trade-spring-upthrust))

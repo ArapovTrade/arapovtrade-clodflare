@@ -1,3 +1,5 @@
+import { researchLearningTopics } from './research-learning.data';
+import { ResearchLearningListComponent } from './research-learning-list.component';
 import { CommonModule } from '@angular/common';
 import { Component, Input, Injector, NgZone, OnDestroy, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -8,7 +10,7 @@ import { courseChapterTitles, learningRoutes, learningUnitIds, legacyLearningDom
 
 @Component({
     selector: 'app-learning-routes',
-    imports: [CommonModule, RouterLink],
+    imports: [CommonModule, RouterLink, ResearchLearningListComponent],
     templateUrl: './learning-routes.component.html'
 })
 export class LearningRoutesComponent implements OnDestroy {
@@ -19,6 +21,8 @@ export class LearningRoutesComponent implements OnDestroy {
   @Input() dark = false;
   readonly routes = learningRoutes;
   readonly total = learningUnitIds.size;
+  readonly researchTotal = researchLearningTopics.length;
+  get researchProgressLabel() { return {ru:'Практические статьи и стратегии',uk:'Практичні статті та стратегії',en:'Practical articles and strategies'}[this.lang]; }
   readonly key = unitKey;
   readonly target = unitTarget;
   constructor(readonly progress: LearningProgressService, private readonly articles: ArticlesService, private readonly injector: Injector, private readonly zone: NgZone) {

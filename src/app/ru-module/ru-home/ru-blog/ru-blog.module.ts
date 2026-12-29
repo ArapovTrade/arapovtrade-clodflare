@@ -1081,6 +1081,9 @@ const routes: Routes = [
       { path: 'how-to-use-order-block', loadComponent: () => import('../../../applied-studies/order-block.ru.component').then(m => m.AppliedOrderBlockRuComponent) },
       { path: 'how-to-trade-fair-value-gap', loadComponent: () => import('../../../applied-studies/fvg.ru.component').then(m => m.AppliedFvgRuComponent) },
       { path: 'how-to-use-bos-choch', loadComponent: () => import('../../../applied-studies/bos-choch.ru.component').then(m => m.AppliedBosChochRuComponent) },
+      { path: 'how-to-use-trading-volume', loadComponent: () => import('../../../applied-studies/volume.ru.component').then(m => m.AppliedVolumeRuComponent) },
+      { path: 'how-to-use-effort-and-result', loadComponent: () => import('../../../applied-studies/effort.ru.component').then(m => m.AppliedEffortRuComponent) },
+      { path: 'how-to-trade-spring-upthrust', loadComponent: () => import('../../../applied-studies/spring-upthrust.ru.component').then(m => m.AppliedSpringUpthrustRuComponent) },
       {
         path: 'trading-strategies',
         data: { strategyLang: 'ru' },

@@ -90,3 +90,12 @@ test('each of the ten chart-analysis studies has an annotated introductory chart
   for(const f of files){const svg=readFileSync('public'+f,'utf8');for(const label of labels)assert.match(svg,label,id+lang+' '+f)}
  }
 });
+
+test('the three volume and Wyckoff studies show the subject explicitly in both introductory charts',()=>{
+ const markers={volume:[/(Объём|Обсяг|Volume)/,/(пробоя|пробою|breakout)/],effort:[/(Усилие|Зусилля|Effort)/,/(результат|result)/], 'spring-upthrust':[/Spring/,/(Поддержка|Підтримка|Support)/,/(Сопротивление|Опір|Resistance)/]};
+ for(const [id,labels] of Object.entries(markers))for(const lang of locales){
+  const page=readFileSync(join(src,id+'.'+lang+'.html'),'utf8').split('<details')[0];
+  const files=[...page.matchAll(/\/assets\/img\/applied-research\/[\w.-]+\.svg/g)].map(m=>m[0]);assert.equal(files.length,2,id+lang);
+  for(const f of files){const svg=readFileSync('public'+f,'utf8');for(const label of labels)assert.match(svg,label,id+lang+' '+f)}
+ }
+});

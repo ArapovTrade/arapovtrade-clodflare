@@ -1,3 +1,4 @@
+import { ResearchLearningListComponent } from '../../../../../learning/research-learning-list.component';
 import { PendingPracticeComponent } from '../../../../../course-pending-practice/pending-practice.component';
 import { JournalPracticeComponent } from '../../../../../course-journal-practice/journal-practice.component';
 import { DemoPracticeComponent } from '../../../../../course-demo-practice/demo-practice.component';
@@ -21,7 +22,7 @@ describe('HomeRuFourtyFiveComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [HomeRuFourtyFiveComponent],
-      imports: [PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
+      imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
     })
     .compileComponents();
 
@@ -32,6 +33,7 @@ describe('HomeRuFourtyFiveComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('app-research-learning-list').length).toBe(12);
     expect(fixture.nativeElement.querySelectorAll('app-course-chart-exercise').length).toBe(6);
     expect(fixture.nativeElement.querySelectorAll('app-chart-reading-trainer').length).toBe(5);
     expect(fixture.nativeElement.querySelectorAll('app-course-micro-practice').length).toBe(3);

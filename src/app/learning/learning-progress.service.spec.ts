@@ -1,11 +1,17 @@
+import { NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LearningProgressService, LEARNING_STORAGE_KEY, parseLearningState } from './learning-progress.service';
-import { learningRoutes } from './learning-routes.data';
+import { LearningProgressService, LEARNING_STORAGE_KEY, APPLIED_STUDY_STORAGE_PREFIX, appliedStudyStorageKey, parseLearningState } from './learning-progress.service';
+import { researchLearningTopics, researchTopicSlugs } from './research-learning.data';
+import { courseChapterIds, learningRoutes } from './learning-routes.data';
 import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref } from './learning-controls';
 
 describe('Learning progress', () => {
-  beforeEach(() => localStorage.removeItem(LEARNING_STORAGE_KEY));
-  afterEach(() => localStorage.removeItem(LEARNING_STORAGE_KEY));
+  const clear = () => {
+    localStorage.removeItem(LEARNING_STORAGE_KEY);
+    for (const slug of researchTopicSlugs) localStorage.removeItem(appliedStudyStorageKey(slug));
+  };
+  beforeEach(clear);
+  afterEach(clear);
 
   it('discards unknown and duplicate keys and malformed data', () => {
     expect(parseLearningState('{')).toEqual({completed: [],active:'beginner'});
@@ -83,5 +89,71 @@ describe('Learning progress', () => {
     service.toggle('article:chart-reading');
     expect(service.totalDone()).toBe(0);
     service.destroy();
+  });
+
+  it('keeps practical article completion outside the old theory and 32-chapter count', () => {
+    const legacy = JSON.stringify({completed:['course:start','article:chart-reading'],active:'price'});
+    localStorage.setItem(LEARNING_STORAGE_KEY,legacy);
+    const service=TestBed.inject(LearningProgressService);
+    service.init();
+    const slug=researchLearningTopics[0].slug;
+    service.toggle('article:'+slug);
+    expect(service.completed().has('article:'+slug)).toBeTrue();
+    expect(service.appliedDone()).toBe(1);
+    expect(service.totalDone()).toBe(2);
+    expect(courseChapterIds.size).toBe(32);
+    expect(localStorage.getItem(LEARNING_STORAGE_KEY)).toBe(legacy);
+    expect(localStorage.getItem(appliedStudyStorageKey(slug))).toBe('1');
+    service.toggle('article:'+slug);
+    expect(service.appliedDone()).toBe(0);
+    expect(localStorage.getItem(appliedStudyStorageKey(slug))).toBeNull();
+    service.destroy();
+  });
+
+  it('merges independent article marks from two stale tabs without overwriting the old record', () => {
+    const [first,second]=researchLearningTopics;
+    const zone=TestBed.inject(NgZone);
+    const a=new LearningProgressService(document,zone);
+    const b=new LearningProgressService(document,zone);
+    a.init();b.init();
+    a.toggle('article:'+first.slug);
+    b.toggle('article:'+second.slug);
+    expect(localStorage.getItem(appliedStudyStorageKey(first.slug))).toBe('1');
+    expect(localStorage.getItem(appliedStudyStorageKey(second.slug))).toBe('1');
+    window.dispatchEvent(new StorageEvent('storage',{key:appliedStudyStorageKey(second.slug),newValue:'1'}));
+    expect(a.appliedDone()).toBe(2);expect(b.appliedDone()).toBe(2);
+    a.toggle('article:'+first.slug);
+    expect(localStorage.getItem(appliedStudyStorageKey(first.slug))).toBeNull();
+    expect(localStorage.getItem(appliedStudyStorageKey(second.slug))).toBe('1');
+    expect(b.totalDone()).toBe(0);
+    expect(localStorage.getItem(LEARNING_STORAGE_KEY)).toBeNull();
+    a.destroy();b.destroy();
+  });
+
+  it('ignores forged article keys and restores legitimate practical marks on reload', () => {
+    const slug=researchLearningTopics[0].slug;
+    localStorage.setItem(appliedStudyStorageKey(slug),'1');
+    const invalid=APPLIED_STUDY_STORAGE_PREFIX+'unknown-article';
+    localStorage.setItem(invalid,'1');
+    try {
+      const service=TestBed.inject(LearningProgressService);service.init();
+      expect(service.appliedDone()).toBe(1);
+      expect(service.completed().has('article:unknown-article')).toBeFalse();
+      service.toggle('article:unknown-article');
+      expect(service.appliedDone()).toBe(1);
+      service.destroy();
+    } finally {localStorage.removeItem(invalid);}
+  });
+
+  it('returns a practical article to its validated originating route or relevant default across locales', () => {
+    const topic=researchLearningTopics.find(item=>item.routes.length>1)!;
+    const key='article:'+topic.slug;
+    const [first,second]=topic.routes;
+    for (const lang of ['ru','uk','en'] as const) {
+      expect(learningReturnHref(lang,key,first,second)).toBe('/'+lang+'/freestudying/library-knowledge-map#learning-route-'+second);
+      expect(learningReturnHref(lang,key,first,second,'practice')).toBe('/'+lang+'/freestudying/trading-practice#practice-route-'+second);
+      expect(learningReturnHref(lang,key,'invalid','https://example.com','practice')).toBe('/'+lang+'/freestudying/library-knowledge-map#learning-route-'+first);
+      expect(courseProgramHref(lang)).toBe('/'+lang+'/freestudying/freeeducation#course-contents');
+    }
   });
 });

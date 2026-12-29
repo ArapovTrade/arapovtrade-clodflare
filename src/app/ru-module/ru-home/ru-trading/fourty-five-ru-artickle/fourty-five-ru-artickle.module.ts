@@ -1,3 +1,4 @@
+import { ResearchLearningListComponent } from '../../../../learning/research-learning-list.component';
 import { PendingPracticeComponent } from '../../../../course-pending-practice/pending-practice.component';
 import { JournalPracticeComponent } from '../../../../course-journal-practice/journal-practice.component';
 import { DemoPracticeComponent } from '../../../../course-demo-practice/demo-practice.component';
@@ -21,6 +22,6 @@ const routes: Routes = [{ path: '', component: HomeRuFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeRuFourtyFiveComponent],
-  imports: [PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveRuArtickleModule {}

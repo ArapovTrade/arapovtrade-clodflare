@@ -19,6 +19,7 @@
     </div>
   }
   <p class="learning-save-note" [hidden]="!progress.ready()" [attr.title]="labels.browserNote">{{ progress.persistent() ? labels.save : labels.unavailable }}</p>
+  <p class="learning-muted" [hidden]="!progress.ready()" aria-live="polite">{{researchProgressLabel}}: <strong>{{progress.appliedDone()}} / {{researchTotal}}</strong></p>
   <nav class="learning-route-grid" [attr.aria-label]="labels.heading">
     @for (route of routes; track route.id) {
       <a class="learning-route-card" [class.learning-active]="progress.ready() && progress.active() === route.id"
@@ -76,6 +77,7 @@
             </li>
           }
         </ol>
+        <app-research-learning-list [lang]="lang" [routeId]="route.id" context="route"></app-research-learning-list>
         <div class="learning-actions learning-practice-actions">
           <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
           <a class="learning-button learning-replay-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-free-analysis'">{{ labels.replay }} →</a>

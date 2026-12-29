@@ -1,0 +1,503 @@
+import type { LocalizedText } from './learning-routes.data';
+
+/** Optional applied research: a single slug and one saved mark across all routes/languages.
+ * First route is the default return route when opened directly.
+ * Add future volume/Wyckoff research here; do not change the course or exercise inventories.
+ */
+export interface ResearchLearningTopic {
+  readonly slug: string;
+  readonly title: LocalizedText;
+  readonly routes: readonly string[];
+  readonly chapters: readonly string[];
+}
+export const researchLearningTopics: readonly ResearchLearningTopic[] = [
+  {
+    "slug": "sma-trading-strategy",
+    "title": {
+      "ru": "Как использовать скользящие средние SMA в трейдинге",
+      "uk": "Як використовувати ковзні середні SMA у трейдингу",
+      "en": "How to Use SMA Moving Averages in Trading"
+    },
+    "routes": [
+      "indicators",
+      "system"
+    ],
+    "chapters": [
+      "indicatorsInTrading",
+      "system"
+    ]
+  },
+  {
+    "slug": "ema-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор EMA в трейдинге",
+      "uk": "Як використовувати індикатор EMA у трейдингу",
+      "en": "How to Use EMA in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "rsi-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор RSI в трейдинге",
+      "uk": "Як використовувати індикатор RSI у трейдингу",
+      "en": "How to Use RSI in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "macd-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор MACD в трейдинге",
+      "uk": "Як використовувати індикатор MACD у трейдингу",
+      "en": "How to Use MACD in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "bollinger-bands-trading-strategy",
+    "title": {
+      "ru": "Как использовать полосы Боллинджера в трейдинге",
+      "uk": "Як використовувати смуги Боллінджера у трейдингу",
+      "en": "How to Use Bollinger Bands in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "donchian-channel-trading-strategy",
+    "title": {
+      "ru": "Как использовать канал Дончиана в трейдинге",
+      "uk": "Як використовувати канал Дончіана у трейдингу",
+      "en": "How to Use Donchian Channel in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "stochastic-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Stochastic в трейдинге",
+      "uk": "Як використовувати індикатор Stochastic у трейдингу",
+      "en": "How to Use Stochastic in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "cci-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор CCI в трейдинге",
+      "uk": "Як використовувати індикатор CCI у трейдингу",
+      "en": "How to Use CCI in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "dmi-adx-trading-strategy",
+    "title": {
+      "ru": "Как использовать DMI и ADX в трейдинге",
+      "uk": "Як використовувати DMI та ADX у трейдингу",
+      "en": "How to Use DMI and ADX in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading",
+      "strength"
+    ]
+  },
+  {
+    "slug": "supertrend-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Supertrend в трейдинге",
+      "uk": "Як використовувати індикатор Supertrend у трейдингу",
+      "en": "How to Use Supertrend in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "parabolic-sar-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Parabolic SAR в трейдинге",
+      "uk": "Як використовувати індикатор Parabolic SAR у трейдингу",
+      "en": "How to Use Parabolic SAR in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "ichimoku-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Ишимоку в трейдинге",
+      "uk": "Як використовувати індикатор Ішимоку у трейдингу",
+      "en": "How to Use Ichimoku in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "stochastic-rsi-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Stochastic RSI в трейдинге",
+      "uk": "Як використовувати індикатор Stochastic RSI у трейдингу",
+      "en": "How to Use Stochastic RSI in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "williams-r-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Williams %R в трейдинге",
+      "uk": "Як використовувати індикатор Williams %R у трейдингу",
+      "en": "How to Use Williams %R in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "awesome-oscillator-trading-strategy",
+    "title": {
+      "ru": "Как использовать индикатор Awesome Oscillator в трейдинге",
+      "uk": "Як використовувати індикатор Awesome Oscillator у трейдингу",
+      "en": "How to Use Awesome Oscillator in Trading"
+    },
+    "routes": [
+      "indicators"
+    ],
+    "chapters": [
+      "indicatorsInTrading"
+    ]
+  },
+  {
+    "slug": "how-to-use-support-resistance-levels",
+    "title": {
+      "ru": "Как использовать уровни поддержки и сопротивления",
+      "uk": "Як використовувати рівні підтримки й опору",
+      "en": "How to Use Support and Resistance Levels"
+    },
+    "routes": [
+      "price",
+      "beginner"
+    ],
+    "chapters": [
+      "pcl",
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-trade-with-trend",
+    "title": {
+      "ru": "Как торговать по тренду",
+      "uk": "Як торгувати за трендом",
+      "en": "How to Trade with the Trend"
+    },
+    "routes": [
+      "price",
+      "beginner",
+      "system"
+    ],
+    "chapters": [
+      "phases",
+      "strength"
+    ]
+  },
+  {
+    "slug": "how-to-trade-breakout",
+    "title": {
+      "ru": "Как торговать пробой уровня",
+      "uk": "Як торгувати пробій рівня",
+      "en": "How to Trade Level Breakouts"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": [
+      "working-with-levels",
+      "entry"
+    ]
+  },
+  {
+    "slug": "how-to-trade-false-breakout",
+    "title": {
+      "ru": "Как торговать ложный пробой",
+      "uk": "Як торгувати хибні пробої",
+      "en": "How to Trade False Breakouts"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": [
+      "reversals",
+      "entry"
+    ]
+  },
+  {
+    "slug": "how-to-use-level-retest",
+    "title": {
+      "ru": "Как использовать ретест уровня",
+      "uk": "Як використовувати ретест рівня",
+      "en": "How to Use Level Retests"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": [
+      "pcl",
+      "entry"
+    ]
+  },
+  {
+    "slug": "how-to-use-candlestick-patterns",
+    "title": {
+      "ru": "Как использовать свечные паттерны",
+      "en": "How to use candlestick patterns",
+      "uk": "Як використовувати свічкові патерни"
+    },
+    "routes": [
+      "price",
+      "beginner"
+    ],
+    "chapters": [
+      "reversals"
+    ]
+  },
+  {
+    "slug": "how-to-use-price-action",
+    "title": {
+      "ru": "Как использовать Price Action",
+      "en": "How to use Price Action",
+      "uk": "Як використовувати Price Action"
+    },
+    "routes": [
+      "price",
+      "system"
+    ],
+    "chapters": [
+      "ta",
+      "entry"
+    ]
+  },
+  {
+    "slug": "how-to-use-chart-patterns",
+    "title": {
+      "ru": "Как использовать графические фигуры в трейдинге",
+      "uk": "Як використовувати графічні фігури в трейдингу",
+      "en": "How to Use Chart Patterns in Trading"
+    },
+    "routes": [
+      "price"
+    ],
+    "chapters": [
+      "reversals"
+    ]
+  },
+  {
+    "slug": "how-to-use-fibonacci-levels",
+    "title": {
+      "ru": "Как использовать уровни Фибоначчи в трейдинге",
+      "uk": "Як використовувати рівні Фібоначчі в трейдингу",
+      "en": "How to Use Fibonacci Levels in Trading"
+    },
+    "routes": [
+      "price"
+    ],
+    "chapters": [
+      "ta"
+    ]
+  },
+  {
+    "slug": "how-to-use-elliott-waves",
+    "title": {
+      "ru": "Как применять волны Эллиотта в трейдинге",
+      "uk": "Як застосовувати хвилі Елліотта в трейдингу",
+      "en": "How to Apply Elliott Waves in Trading"
+    },
+    "routes": [
+      "price"
+    ],
+    "chapters": [
+      "ta"
+    ]
+  },
+  {
+    "slug": "how-to-use-liquidity-in-trading",
+    "title": {
+      "ru": "Как определить и использовать ликвидность в трейдинге",
+      "uk": "Як визначати й використовувати ліквідність у трейдингу",
+      "en": "How to Identify and Use Liquidity in Trading"
+    },
+    "routes": [
+      "volume",
+      "markets"
+    ],
+    "chapters": [
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-trade-liquidity-sweep",
+    "title": {
+      "ru": "Как торговать снятие ликвидности (Liquidity Sweep)",
+      "uk": "Як торгувати зняття ліквідності (Liquidity Sweep)",
+      "en": "How to Trade Liquidity Sweeps"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-use-order-block",
+    "title": {
+      "ru": "Как использовать Order Block",
+      "uk": "Як використовувати Order Block",
+      "en": "How to use Order Block"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-trade-fair-value-gap",
+    "title": {
+      "ru": "Как торговать Fair Value Gap (FVG)",
+      "uk": "Як торгувати Fair Value Gap (FVG)",
+      "en": "How to trade Fair Value Gap (FVG)"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-use-bos-choch",
+    "title": {
+      "ru": "Как использовать BOS и CHoCH в трейдинге",
+      "uk": "Як використовувати BOS і CHoCH у трейдингу",
+      "en": "How to Use BOS and CHoCH in Trading"
+    },
+    "routes": [
+      "volume",
+      "price"
+    ],
+    "chapters": [
+      "phases",
+      "working-with-levels"
+    ]
+  },
+  {
+    "slug": "how-to-use-trading-volume",
+    "title": {
+      "ru": "Как использовать торговый объём в трейдинге",
+      "uk": "Як використовувати торговий обсяг у трейдингу",
+      "en": "How to Use Trading Volume in Trading"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "volume"
+    ]
+  },
+  {
+    "slug": "how-to-use-effort-and-result",
+    "title": {
+      "ru": "Как применять принцип Вайкоффа «усилие и результат»",
+      "uk": "Як застосовувати принцип Вайкоффа «зусилля та результат»",
+      "en": "How to Apply Wyckoff’s Effort Versus Result Principle"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "effort"
+    ]
+  },
+  {
+    "slug": "how-to-trade-spring-upthrust",
+    "title": {
+      "ru": "Как торговать Spring и Upthrust по методу Вайкоффа",
+      "uk": "Як торгувати Spring і Upthrust за методом Вайкоффа",
+      "en": "How to trade Spring and Upthrust with the Wyckoff method"
+    },
+    "routes": [
+      "volume"
+    ],
+    "chapters": [
+      "wyckoff"
+    ]
+  }
+] as const;
+export const researchTopicSlugs: ReadonlySet<string> = new Set(researchLearningTopics.map(topic => topic.slug));
+export function researchForRoute(id: string): readonly ResearchLearningTopic[] {
+  return researchLearningTopics.filter(topic => topic.routes.includes(id));
+}
+export function researchForChapter(fragment: string): readonly ResearchLearningTopic[] {
+  return researchLearningTopics.filter(topic => topic.chapters.includes(fragment));
+}
