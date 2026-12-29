@@ -49,7 +49,14 @@ export class IndicatorStudyComponent implements OnDestroy {
         if(['long','reverse'].includes(saved.mode))this.mode=saved.mode;
         if(['45','85','365'].includes(saved.scale))this.scale=saved.scale;
         this.render();
-        details.forEach((d,i)=>d.open=saved.open[i]===true);
+        // Divergence studies gained a separate sixth accordion before practice.
+        // Keep existing saved reading state aligned after the content release.
+        const divergenceIndex = details.findIndex(d=>!!d.querySelector('summary #divergence-backtest'));
+        const migrateDivergence = divergenceIndex>=0 && details.length===saved.open.length+1;
+        details.forEach((d,i)=>{
+          if (migrateDivergence && i===divergenceIndex) d.open=win.location.hash==='#divergence-backtest';
+          else d.open=saved.open[migrateDivergence && i>divergenceIndex?i-1:i]===true;
+        });
         cases.forEach((card,i)=>{
           const choices=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]'));
           const choice=choices.find(b=>b.dataset['decision']===saved.answers[i]);
@@ -60,7 +67,8 @@ export class IndicatorStudyComponent implements OnDestroy {
           }
         });
         const expected=url;
-        if(Number.isFinite(saved.y))win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
+        if(migrateDivergence && win.location.hash==='#divergence-backtest')anchor();
+        else if(Number.isFinite(saved.y))win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
           if(!disposed&&win.location.href===expected)win.scrollTo({top:saved.y,behavior:'instant'});
         }));
         return true;

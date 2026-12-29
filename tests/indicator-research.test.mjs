@@ -8,7 +8,8 @@ const build='dist/project-arapov/browser';
 test('45 native articles contain complete, collapsed, historical research and valid chart assets',()=>{
   for(const [id,m] of Object.entries(inv))for(const lang of locales){
     const html=readFileSync(join(source,id+'.'+lang+'.html'),'utf8');
-    assert.equal((html.match(/class="article-fold-section"/g)||[]).length,6,id+lang);
+    const divergence=['rsi','macd','stoch','cci','stochrsi','williams','ao'].includes(id);
+    assert.equal((html.match(/class="article-fold-section"/g)||[]).length,divergence?7:6,id+lang);
     assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
     assert.equal((html.match(/data-trade-example="/g)||[]).length,4);
     assert.equal((html.match(/data-signal="/g)||[]).length,2);
@@ -16,9 +17,20 @@ test('45 native articles contain complete, collapsed, historical research and va
     assert.equal((html.match(/data-reading-illustration="/g)||[]).length,1);
     assert.equal((html.match(/data-backtest-limitation="/g)||[]).length,1);
     assert.deepEqual([...html.matchAll(/data-answer-key="([^"]+)"/g)].map(m=>m[1]).sort(),['buy','none','sell']);
-    const divergence=['rsi','macd','stoch','cci','stochrsi','williams','ao'].includes(id);
     assert.equal((html.match(/data-divergence-side="/g)||[]).length,divergence?2:0);
     assert.equal(html.includes('id="divergence-backtest"'),divergence);
+    if(divergence){
+      const fold=html.match(/<h2 id="divergence-backtest">[^<]+<\/h2>[\s\S]*?<\/details>/)?.[0];
+      assert.ok(fold,id+lang+' own H2 accordion');
+      assert.ok(fold.indexOf('data-divergence-side="1"')>0 && fold.indexOf('data-divergence-side="-1"')>0);
+      assert.ok(fold.indexOf('data-divergence-side="-1"')<fold.indexOf('divergence-table'),id+lang+' charts before results');
+      assert.equal((fold.match(/class="divergence-table"/g)||[]).length,2);
+      for(const [asset] of fold.matchAll(/\/assets\/img\/indicator-research\/[\w.-]+\.svg/g)){
+        const chart=readFileSync('public'+asset,'utf8');
+        assert.ok((chart.match(/<line\b/g)||[]).length>=2 && (chart.match(/<circle\b/g)||[]).length>=4,id+lang+' '+asset+' marked pivots');
+      }
+      assert.ok(html.indexOf('id="divergence-backtest"')<html.indexOf('id="practice"'));
+    }
     assert.ok(html.indexOf('data-signal="BUY"')<html.indexOf('class="rules"'),id+lang);
 
     assert.equal((html.match(/data-panel="/g)||[]).length,6);
