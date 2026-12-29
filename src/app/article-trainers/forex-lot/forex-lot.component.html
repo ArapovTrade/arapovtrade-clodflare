@@ -1,0 +1,33 @@
+<section class="calculator" [class.dark]="dark()" aria-labelledby="forex-lot-title">
+ <h3 id="forex-lot-title">{{copy().title}}</h3>
+ <div class="modes" role="group" [attr.aria-label]="copy().title">
+  <button type="button" [attr.aria-pressed]="mode()==='value'" (click)="mode.set('value')">{{copy().value}}</button>
+  <button type="button" [attr.aria-pressed]="mode()==='size'" (click)="mode.set('size')">{{copy().size}}</button>
+ </div>
+ <div class="fields">
+  <label>{{copy().pair}}<select [value]="pair()" (change)="choosePair($any($event.target).value)">@for (p of pairs;track p){<option [value]="p">{{p}}</option>}</select></label>
+  <label>{{copy().account}}<select [value]="account()" (change)="chooseAccount($any($event.target).value)">@for (a of accounts;track a){<option [value]="a">{{a}}</option>}</select></label>
+  @if(kind()!=='none'){
+   <label class="wide">{{copy().rate}}: {{rateLabel()}}<input type="number" inputmode="decimal" min="0" step="any" [value]="rate()||''" (input)="rate.set(number($any($event.target).value))" aria-describedby="forex-rate-note"></label>
+   <p class="note wide" id="forex-rate-note">{{copy().rateNote}}</p>
+  }
+  @if(mode()==='value'){
+   <label class="wide">{{copy().lots}}<input type="number" inputmode="decimal" min="0.01" step="any" [value]="lots()||''" (input)="lots.set(number($any($event.target).value))"></label>
+  } @else {
+   <label>{{copy().balance}} ({{account()}})<input type="number" inputmode="decimal" min="0" step="any" [value]="balance()||''" (input)="balance.set(number($any($event.target).value))"></label>
+   <label>{{copy().risk}}<input type="number" inputmode="decimal" min="0" max="100" step="any" [value]="risk()||''" (input)="risk.set(number($any($event.target).value))"></label>
+   <label class="wide">{{copy().stop}}<input type="number" inputmode="decimal" min="0" step="any" [value]="stop()||''" (input)="stop.set(number($any($event.target).value))"></label>
+  }
+ </div>
+ <div class="result" aria-live="polite">
+  @if(pipResult();as r){
+   <dl><div><dt>{{copy().pipStep}}</dt><dd>{{format(step(),4)}}</dd></div><div><dt>{{copy().unit}}</dt><dd>{{format(r.units,4)}} {{pair().split('/')[0]}}</dd></div><div class="emphasis"><dt>{{copy().perPip}}</dt><dd>{{money(r.value)}}</dd></div></dl>
+  } @else if(lotResult();as r){
+   <dl><div><dt>{{copy().pipStep}}</dt><dd>{{format(step(),4)}}</dd></div><div><dt>{{copy().budget}}</dt><dd>{{money(r.budget)}}</dd></div><div class="emphasis"><dt>{{copy().lotResult}}</dt><dd>{{format(r.lots)}}</dd></div><div><dt>{{copy().unit}}</dt><dd>{{format(r.units,0)}} {{pair().split('/')[0]}}</dd></div><div><dt>{{copy().perPip}}</dt><dd>{{money(r.value)}}</dd></div><div><dt>{{copy().loss}}</dt><dd>{{money(r.plannedLoss)}}</dd></div></dl>
+   @if(r.lots===0){<p class="note">{{copy().tooSmall}}</p>}
+  } @else {<p class="note">{{copy().invalid}}</p>}
+ </div>
+ <p class="note">{{copy().rule}}</p>
+ <p class="note">{{copy().example}}</p>
+ <p class="note">{{copy().note}}</p>
+</section>

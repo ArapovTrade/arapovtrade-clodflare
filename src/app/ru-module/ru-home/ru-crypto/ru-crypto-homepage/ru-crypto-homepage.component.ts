@@ -63,7 +63,7 @@ export class RuCryptoHomepageComponent
     });
 
     this.meta.updateTag({ name: 'datePublished', content: '2025-06-07' });
-    this.meta.updateTag({ name: 'dateModified', content: '2026-12-27' });
+    this.meta.updateTag({ name: 'dateModified', content: '2026-12-30' });
 
 
 

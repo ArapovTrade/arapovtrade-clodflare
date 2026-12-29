@@ -1,3 +1,4 @@
+import { ForexLotComponent } from '../../../../article-trainers/forex-lot/forex-lot.component';
 import { ForexSessionsComponent } from '../../../../article-trainers/forex-sessions/forex-sessions.component';
 import { MarketPracticeComponent } from '../../../../course-market-practice/market-practice.component';
 import { NgModule } from '@angular/core';
@@ -9,6 +10,6 @@ const routes: Routes = [{ path: '', component: HomeEuBlogThirtyOneComponent }];
 
 @NgModule({
   declarations: [HomeEuBlogThirtyOneComponent],
- imports: [ForexSessionsComponent, MarketPracticeComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+ imports: [ForexLotComponent, ForexSessionsComponent, MarketPracticeComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
 })
 export class ThirtyOneEuBlogModule {}
