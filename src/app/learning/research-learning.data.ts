@@ -664,6 +664,19 @@ export const researchLearningTopics: readonly ResearchLearningTopic[] = [
       "psychology"
     ],
     "chapters": []
+  },
+  {
+    "slug": "how-to-use-ai-in-trading",
+    "title": {
+      "ru": "Как использовать ИИ в трейдинге",
+      "uk": "Як використовувати ШІ в трейдингу",
+      "en": "How to Use AI in Trading"
+    },
+    "routes": [
+      "system",
+      "risk"
+    ],
+    "chapters": []
   }
 ] as const;
 export const researchTopicSlugs: ReadonlySet<string> = new Set(researchLearningTopics.map(topic => topic.slug));

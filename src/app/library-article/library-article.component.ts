@@ -52,6 +52,7 @@ export class LibraryArticleComponent implements OnInit {
   readonly article = this.articles.getArticleByLink(this.slug)!;
   readonly workshop = this.slug === 'trading-practice';
   readonly cover = this.workshop ? '/assets/img/content/trading-practice.svg' : this.article.imgUkr;
+  get coverAlt() { return this.slug === 'how-to-use-ai-in-trading' ? { ru:'Голова робота на мягком пастельном фоне, иллюстрация использования ИИ в трейдинге', uk:'Голова робота на м’якому пастельному тлі, ілюстрація використання ШІ в трейдингу', en:'Robot head on a soft pastel background, illustrating AI in trading' }[this.lang] : ''; }
   readonly mobileCover = this.workshop ? this.cover : this.article.imgUkr.replace('/content/', '/covers/896/') + '.webp';
   // Reuse the card sizes on narrow screens. Above the mobile breakpoint
   // the full-size image remains available to high-density screens.

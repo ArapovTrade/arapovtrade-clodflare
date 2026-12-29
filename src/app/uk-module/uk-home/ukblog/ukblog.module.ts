@@ -1093,6 +1093,7 @@ const routes: Routes = [
       { path: 'how-averaging-affects-trading-results', loadComponent: () => import('../../../applied-studies/averaging.uk.component').then(m => m.AppliedAveragingUkComponent) },
       { path: 'how-to-reenter-after-stop-loss', loadComponent: () => import('../../../applied-studies/reentry.uk.component').then(m => m.AppliedReentryUkComponent) },
       { path: 'how-losing-streak-affects-trading-capital', loadComponent: () => import('../../../applied-studies/streak.uk.component').then(m => m.AppliedStreakUkComponent) },
+      { path: 'how-to-use-ai-in-trading', loadComponent: () => import('../../../applied-studies/ai-practical.uk.component').then(m => m.AppliedAiPracticalUkComponent) },
       {
         path: 'trading-strategies',
         data: { strategyLang: 'uk' },

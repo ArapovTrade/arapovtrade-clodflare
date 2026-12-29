@@ -44,7 +44,7 @@ describe('optional practical research catalogue', () => {
   });
 
   it('adds the eight final studies only to learning routes and route practice, never the course', () => {
-    const expected: Record<string, string[]> = {"how-to-filter-false-trading-signals": ["system", "price", "indicators"], "how-to-trade-trend-pullbacks": ["price", "system"], "how-to-trade-sideways-market": ["price", "system"], "how-to-combine-indicators-in-trading-system": ["indicators", "system"], "how-leverage-affects-trading-results": ["risk", "crypto"], "how-averaging-affects-trading-results": ["risk", "system"], "how-to-reenter-after-stop-loss": ["risk", "psychology", "system"], "how-losing-streak-affects-trading-capital": ["risk", "psychology"]};
+    const expected: Record<string, string[]> = {"how-to-filter-false-trading-signals": ["system", "price", "indicators"], "how-to-trade-trend-pullbacks": ["price", "system"], "how-to-trade-sideways-market": ["price", "system"], "how-to-combine-indicators-in-trading-system": ["indicators", "system"], "how-leverage-affects-trading-results": ["risk", "crypto"], "how-averaging-affects-trading-results": ["risk", "system"], "how-to-reenter-after-stop-loss": ["risk", "psychology", "system"], "how-losing-streak-affects-trading-capital": ["risk", "psychology"], "how-to-use-ai-in-trading": ["system", "risk"]};
     for (const [slug, routes] of Object.entries(expected)) {
       const topic = researchLearningTopics.find(item => item.slug === slug);
       expect(topic).toBeDefined();
@@ -58,7 +58,7 @@ describe('optional practical research catalogue', () => {
       }
       expect(learningUnitIds.has(unitKey(slug))).toBeFalse();
     }
-    expect(researchLearningTopics.length).toBe(45);
+    expect(researchLearningTopics.length).toBe(46);
     expect(researchLearningTopics.filter(topic => topic.chapters.length === 0).map(topic => topic.slug)).toEqual(Object.keys(expected));
   });
 
@@ -74,7 +74,7 @@ describe('optional practical research catalogue', () => {
       'how-to-place-stop-loss', 'how-to-calculate-position-size-and-risk',
       'how-to-choose-take-profit', 'how-to-manage-a-trade'
     ]);
-    expect(risk.length).toBe(8);
+    expect(risk.length).toBe(9);
   });
 
   it('preserves the original inventories', () => {

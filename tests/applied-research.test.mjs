@@ -9,7 +9,7 @@ test('45 applied chart studies have six sections, three exercises, localized his
  for(const [id,m] of Object.entries(inv)) for(const lang of locales){
   const html=readFileSync(join(src,id+'.'+lang+'.html'),'utf8');
   assert.equal((html.match(/<app-applied-study\b/g)||[]).length,1,id+lang);
-  assert.equal((html.match(/class="article-fold-section"/g)||[]).length,6,id+lang);
+  assert.equal((html.match(/class="article-fold-section"/g)||[]).length,id==='ai-practical'?7:6,id+lang);
   assert.doesNotMatch(html,/<details class="article-fold-section"[^>]*\bopen(?:=|\s|>)/);
     for(const [img] of html.slice(html.indexOf("<details")).matchAll(/<img\b[^>]*>/g))assert.match(img,/loading="lazy"/,id+lang+" hidden illustrations must not load eagerly");
   assert.equal((html.match(/data-practice-case(?:=|\s|>)/g)||[]).length,3,id+lang);

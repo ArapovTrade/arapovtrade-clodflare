@@ -49,7 +49,7 @@ describe('Learning progress', () => {
     window.dispatchEvent(new StorageEvent('storage',{key:appliedStudyStorageKey(second.slug),newValue:'1'}));
     expect(a.totalDone()).toBe(2);expect(b.totalDone()).toBe(2);
     expect(a.appliedDone()).toBe(2);expect(b.appliedDone()).toBe(2);
-    expect(courseChapterIds.size).toBe(32);expect(researchTopicSlugs.size).toBe(45);
+    expect(courseChapterIds.size).toBe(32);expect(researchTopicSlugs.size).toBe(46);
     a.destroy();b.destroy();
   });
 
