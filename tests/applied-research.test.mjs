@@ -69,3 +69,24 @@ test('all five Smart Money introductory charts mark the named model in both resp
   }
  }
 });
+
+test('each of the ten chart-analysis studies has an annotated introductory chart on desktop and mobile',()=>{
+ const expected={
+ levels:[/(Поддержка|Підтримка|Support)/,/(Сопротивление|Опір|Resistance)/],
+ trend:[/H1/,/H2/,/L1/,/L2/],
+ breakout:[/(Пробой|Пробій|Breakout)/],
+ 'false-breakout':[/(Возврат|Повернення|Return)/],
+ retest:[/(Ретест|Retest)/],
+ 'chart-patterns':[/1-2-3/],
+ 'fibonacci-levels':[/38[,.]2%/,/50%/,/61[,.]8%/],
+ 'elliott-waves':[/0.{0,6}4/],
+ candlestick:[/(Молот|Молот|Hammer)/],
+ 'price-action':[/(Импульс|Імпульс|Impulse)/,/(Откат|Відкат|Корекція|Pullback)/],
+ };
+ for(const [id,labels] of Object.entries(expected))for(const lang of locales){
+  const page=readFileSync(join(src,id+'.'+lang+'.html'),'utf8').split('<details')[0];
+  const files=[...page.matchAll(/\/assets\/img\/applied-research\/[\w.-]+\.svg/g)].map(m=>m[0]);
+  assert.equal(files.length,2,id+lang);
+  for(const f of files){const svg=readFileSync('public'+f,'utf8');for(const label of labels)assert.match(svg,label,id+lang+' '+f)}
+ }
+});
