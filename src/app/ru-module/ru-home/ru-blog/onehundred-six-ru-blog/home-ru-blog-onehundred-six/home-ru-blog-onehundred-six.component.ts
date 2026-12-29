@@ -17,7 +17,8 @@ import { ArticlesService } from '../../../../../servises/articles.service';
 import { ThemeservService } from '../../../../../servises/themeserv.service';
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { injectTargetScroll } from '../../../../../servises/target-scroll';
 
 @Component({
     selector: 'app-home-ru-blog-onehundred-six',
@@ -27,6 +28,8 @@ import { Router } from '@angular/router';
 })
 export class HomeRuBlogOnehundredSixComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
+  readonly scrollToFragment = injectTargetScroll(50);
+  private fragmentSubscription?: Subscription;
 
   constructor(
     private meta: Meta,
@@ -34,6 +37,7 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
     private artickleServ: ArticlesService,
     private cdr: ChangeDetectorRef,
     private router: Router,
+    private route: ActivatedRoute,
     private themeService: ThemeservService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
@@ -104,6 +108,9 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
   readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
+    this.fragmentSubscription = this.route.fragment.subscribe(fragment => {
+      if (fragment) this.scrollToFragment(fragment);
+    });
     this.removeSelectedSchemas();
     this.setArticleSchema();
 
@@ -140,6 +147,7 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
   pageSize = 10;
 
   ngOnDestroy() {
+    this.fragmentSubscription?.unsubscribe();
     // Отписка от подписок
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();

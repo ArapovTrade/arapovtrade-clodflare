@@ -1067,3 +1067,167 @@ letter-spacing: 0px;
     margin: 0;
     padding: 0;
 }
+// A compact platform overview and native content accordions: no extra scripts,
+// background artwork, blur filters or decorative animation.
+.about-overview {
+  margin: 24px 0 26px;
+}
+.about-overview h2 {
+  margin: 0 0 12px !important;
+  text-align: left;
+}
+.about-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.about-feature,
+.about-accordion > summary {
+  border: 1px solid #c9d7df;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 8px rgba(12,38,58,.09);
+  color: inherit;
+  text-decoration: none;
+}
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 12px 14px;
+}
+.about-feature img {
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+.about-feature-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+  min-width: 0;
+}
+.about-feature-copy strong {
+  font-size: 24px;
+  font-weight: 700;
+}
+.about-feature-copy > span {
+  font-size: 15px;
+}
+.about-feature-arrow {
+  font-size: 25px;
+  line-height: 1;
+  opacity: .65;
+}
+.about-feature:hover,
+.about-feature:focus-visible,
+.about-accordion > summary:hover,
+.about-accordion > summary:focus-visible {
+  border-color: #0082cc;
+}
+.about-feature:active,
+.about-accordion > summary:active {
+  box-shadow: inset 0 2px 5px rgba(12,38,58,.12);
+}
+.about-accordion {
+  margin: 12px 0;
+}
+.about-accordion > summary {
+  min-height: 58px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.about-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+.about-accordion > summary h2 {
+  margin: 0 !important;
+  font-size: 22px !important;
+  line-height: 1.3;
+  text-align: left;
+}
+.about-chevron {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: 3px;
+}
+.about-accordion[open] > summary {
+  border-color: #0082cc;
+}
+.about-accordion[open] > summary .about-chevron {
+  transform: rotate(225deg);
+}
+.about-accordion-body {
+  padding: 12px 4px 4px;
+  overflow-wrap: anywhere;
+}
+.about-accordion-body > :first-child {
+  margin-top: 4px;
+}
+.about-accordion-body .source-catalog > details {
+  border-radius: 10px;
+  margin: 8px 0;
+}
+:host-context(.dark-theme-main-cont) .about-feature,
+:host-context(.dark-theme-main-cont) .about-accordion > summary {
+  border-color: #527086;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 3px 8px rgba(0,0,0,.18);
+}
+:host-context(.dark-theme-main-cont) .about-feature:hover,
+:host-context(.dark-theme-main-cont) .about-feature:focus-visible,
+:host-context(.dark-theme-main-cont) .about-accordion[open] > summary,
+:host-context(.dark-theme-main-cont) .about-accordion > summary:focus-visible {
+  border-color: #ffcd29;
+}
+@media (max-width: 520px) {
+  .about-feature-grid { gap: 8px; }
+  .about-feature { min-height: 86px; padding: 10px; gap: 7px; }
+  .about-feature img { flex-basis: 26px; width: 26px; height: 26px; }
+  .about-feature-copy strong { font-size: 22px; }
+  .about-feature-copy > span { font-size: 13px; }
+  .about-feature-arrow { display: none; }
+  .about-accordion > summary { padding: 12px; }
+  .about-accordion > summary h2 { font-size: 19px !important; }
+}
+
+// Override the long-read skin for these compact platform sections only.
+main article .article-fold-section.about-accordion {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+main article .article-fold-section.about-accordion > summary {
+  display: flex;
+  border-radius: 14px;
+  background: transparent;
+}
+main article .article-fold-section.about-accordion[open] > summary {
+  border: 1px solid #0082cc;
+  border-radius: 14px;
+  background: transparent;
+}
+:host-context(.dark-theme-main-cont) main article .article-fold-section.about-accordion {
+  --fold-ink: #eef5fa;
+}
+:host-context(.dark-theme-main-cont) main article .article-fold-section.about-accordion[open] > summary {
+  border-color: #ffcd29;
+}
+
+// These links are complete button surfaces, not inline article hyperlinks.
+main article a.about-feature {
+  text-decoration: none !important;
+}
+main article a.about-feature .about-feature-copy strong {
+  font-style: normal !important;
+}
