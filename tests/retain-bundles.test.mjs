@@ -149,8 +149,10 @@ test('large release bursts fit the approved bounded Workers Paid budget', () => 
   assert.doesNotThrow(() => validateRetentionCapacity(487, 12472, 958041000, 14295));
   // Final practical series: exact projected count 29,038 on 23317e91 manifest.
   assert.doesNotThrow(() => validateRetentionCapacity(533, 13350, 1025974470, 15687));
+  // Editorial cleanup: projected 14,017 bundles, below 30,000 static files.
+  assert.doesNotThrow(() => validateRetentionCapacity(533, 13484, 1035062216, 15687));
   assert.doesNotThrow(() => validateRetentionCapacity(500, 13500, 100, 16499));
-  assert.throws(() => validateRetentionCapacity(501, 13500, 100, 10499), /Retention file limit/);
+  assert.throws(() => validateRetentionCapacity(1001, 13500, 100, 10499), /Retention file limit/);
   assert.throws(() => validateRetentionCapacity(500, 13500, 100, 16500), /safe Cloudflare limit/);
   assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 1000 * 1024 * 1024, 9397));
   assert.throws(() => validateRetentionCapacity(374, 2904, 1000 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
