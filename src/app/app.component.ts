@@ -488,7 +488,7 @@ export class AppComponent implements OnInit, OnDestroy {
       link.setAttribute('type', 'font/woff2');
       link.setAttribute('crossorigin', 'anonymous');
       link.setAttribute('href', path);
-      const fontSheet = head.querySelector('link[href*="google-webfonts/webfonts.css"]');
+      const fontSheet = head.querySelector('link[href*="google-webfonts/webfonts"]');
       head.insertBefore(link, fontSheet ?? null);
     }
   }

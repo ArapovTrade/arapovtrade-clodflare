@@ -34,3 +34,23 @@
 
 /styles-*.css
   Cache-Control: public, max-age=2592000, immutable
+
+# Versioned Google WOFF2 files are SHA-256 pinned in the provenance inventory.
+# The stylesheet alias is content-addressed; the old mutable path stays revalidated.
+/assets/fonts/google-webfonts/webfonts-*.css
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/google-webfonts/adventpro/v33/*.woff2
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/google-webfonts/bigshouldersdisplay/v24/*.woff2
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/google-webfonts/geist/v5/*.woff2
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/google-webfonts/opensans/v44/*.woff2
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/fonts/google-webfonts/sora/v17/*.woff2
+  Cache-Control: public, max-age=2592000, immutable
