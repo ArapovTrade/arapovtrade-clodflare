@@ -4658,8 +4658,8 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   align-items:center;
   justify-content:center;
   flex:0 0 auto;
-  width:38px;
-  height:38px;
+  width:28px;
+  height:28px;
   border-radius:50%;
   background:#edf6fc;
   border:1px solid #bfdaed;
@@ -4667,6 +4667,11 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   box-sizing:border-box;
   text-decoration:none;
 }
-.library-search-link svg { width:23px; height:23px; display:block; }
+.library-search-link svg { width:19px; height:19px; display:block; }
 .library-search-link:hover { background:#dceef8; }
 .library-search-link:focus-visible { outline:2px solid #006399; outline-offset:2px; }
+
+@media (max-width:766px) {
+  .library-search-link { width:34px; height:34px; }
+  .library-search-link svg { width:21px; height:21px; }
+}
