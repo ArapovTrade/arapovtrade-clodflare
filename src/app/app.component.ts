@@ -1,6 +1,4 @@
-import { LearningProgressService } from './learning/learning-progress.service';
-import { installLearningControls } from './learning/learning-controls';
-import { installReadingResume } from './learning/reading-resume';
+import { installLibraryScope } from './learning/library-scope';
 import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
@@ -81,13 +79,11 @@ export class AppComponent implements OnInit, OnDestroy {
     private readonly contactDialog: ContactDialogService,
     private readonly injector: Injector,
     private readonly zone: NgZone,
-    private readonly learningProgress: LearningProgressService,
     private readonly applicationRef: ApplicationRef,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
     afterNextRender(() => this.zone.runOutsideAngular(() => this.trackReadingProgress()));
     afterNextRender(() => {
-      this.learningProgress.init();
       // The first root render can precede lazy-route hydration. Inserting
       // progress controls into the SSR article before hydration completes
       // changes Angular's expected DOM sequence and can break the template.
@@ -98,8 +94,7 @@ export class AppComponent implements OnInit, OnDestroy {
           if (!view) return;
           this.learningFrame = view.requestAnimationFrame(() => {
             this.learningFrame = undefined;
-            this.stopLearning = installLearningControls(this.document, this.router, this.learningProgress);
-            this.stopReadingResume = installReadingResume(this.document, this.router);
+            this.stopLearning = installLibraryScope(this.document, this.router, this.injector, this.zone);
             this.stopLinkTargets = installLinkTargets(this.document);
           });
         });
@@ -624,9 +619,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.stopTracking?.();
     if (this.learningFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.learningFrame);
     this.stopLearning?.();
-    this.stopReadingResume?.();
     this.stopLinkTargets?.();
-    this.learningProgress.destroy();
     clearTimeout(this.sendingTimeout);
     this.requestId++;
     this.destroy$.next();
@@ -835,7 +828,6 @@ this.renderer.appendChild(this.document.head, defaultLink);
   private stopTracking?: () => void;
   private learningFrame?: number;
   private stopLearning?: () => void;
-  private stopReadingResume?: () => void;
   private stopLinkTargets?: () => void;
 
   private trackReadingProgress() {

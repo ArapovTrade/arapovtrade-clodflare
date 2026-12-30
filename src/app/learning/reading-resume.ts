@@ -185,5 +185,5 @@ export function installReadingResume(document: Document, router: Router): () => 
   view.addEventListener('storage',storageChanged);
   view.addEventListener('pageshow',schedule);
   schedule();
-  return ()=>{navigation.unsubscribe();removeUI();document.removeEventListener('click',onClick,true);for(const type of ['wheel','touchstart','pointerdown','keydown'])view.removeEventListener(type,noteIntent);view.removeEventListener('scroll',onScroll);view.removeEventListener('storage',storageChanged);view.removeEventListener('pageshow',schedule);if(frame)view.cancelAnimationFrame(frame);if(pendingScroll)view.clearTimeout(pendingScroll);};
+  return ()=>{navigation.unsubscribe();page=undefined;removeUI();document.removeEventListener('click',onClick,true);for(const type of ['wheel','touchstart','pointerdown','keydown'])view.removeEventListener(type,noteIntent);view.removeEventListener('scroll',onScroll);view.removeEventListener('storage',storageChanged);view.removeEventListener('pageshow',schedule);if(frame)view.cancelAnimationFrame(frame);if(pendingScroll)view.clearTimeout(pendingScroll);};
 }

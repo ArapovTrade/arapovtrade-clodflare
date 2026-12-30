@@ -14,6 +14,22 @@ describe('Learning progress', () => {
   beforeEach(clear);
   afterEach(clear);
 
+  it('suspends storage observation outside the library and reloads current progress when returning', () => {
+    const service = TestBed.inject(LearningProgressService);
+    service.init();
+    service.toggle('article:chart-reading');
+    service.suspend();
+    expect(service.ready()).toBeFalse();
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:risk-management','1');
+    window.dispatchEvent(new StorageEvent('storage',{key:LEARNING_FIELD_PREFIX+'unit:article:risk-management',newValue:'1'}));
+    expect(service.completed().has('article:risk-management')).toBeFalse();
+    service.init();
+    expect(service.ready()).toBeTrue();
+    expect(service.completed().has('article:chart-reading')).toBeTrue();
+    expect(service.completed().has('article:risk-management')).toBeTrue();
+    service.destroy();
+  });
+
   it('merges independent theory fields despite an older aggregate snapshot',()=>{
     localStorage.setItem(LEARNING_STORAGE_KEY,JSON.stringify({completed:['article:chart-reading','article:solana-guide'],active:'beginner'}));
     localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:chart-reading','0');

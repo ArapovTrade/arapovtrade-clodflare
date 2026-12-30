@@ -89,12 +89,18 @@ test('all 87 library and course pages per language use the compact author label'
 test('browser DOM enhancements wait for initial application stability and a render frame', () => {
   const component = readFileSync(root+'src/app/app.component.ts','utf8');
   const constructor = component.slice(component.indexOf('  constructor('), component.indexOf('  langFAQ'));
-  const init = constructor.indexOf('this.learningProgress.init()');
   const stable = constructor.indexOf('this.applicationRef.isStable.pipe(filter(Boolean), take(1), takeUntil(this.destroy$))');
   const frame = constructor.indexOf('view.requestAnimationFrame(');
-  const learning = constructor.indexOf('this.stopLearning = installLearningControls(');
+  const learning = constructor.indexOf('this.stopLearning = installLibraryScope(');
   const links = constructor.indexOf('this.stopLinkTargets = installLinkTargets(');
-  assert.ok(0 <= init && init < stable && stable < frame && frame < learning && learning < links);
+  assert.ok(0 <= stable && stable < frame && frame < learning && learning < links);
+  assert.doesNotMatch(component, /import .*LearningProgressService|import .*installLearningControls|import .*installReadingResume/);
+  const scope = readFileSync(root+'src/app/learning/library-scope.ts','utf8');
+  assert.match(scope, /if \(disposed \|\| !inLibrary\(\)\)/);
+  assert.match(scope, /import\('.\/library-runtime'\)/);
+  const runtime = readFileSync(root+'src/app/learning/library-runtime.ts','utf8');
+  assert.ok(runtime.indexOf('progress.init()') < runtime.indexOf('const stopControls = installLearningControls('));
+  assert.match(runtime, /progress\.suspend\(\)/);
   assert.match(component, /if \(this\.learningFrame !== undefined\) this\.document\.defaultView\?\.cancelAnimationFrame\(this\.learningFrame\)/);
 });
 

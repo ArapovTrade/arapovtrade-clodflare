@@ -82,8 +82,14 @@ export class LearningProgressService {
     this.ready.set(true);
   }
 
-  destroy(): void {
+  suspend(): void {
     if (this.storageListener) this.document.defaultView?.removeEventListener('storage', this.storageListener);
+    this.storageListener = undefined;
+    this.ready.set(false);
+  }
+
+  destroy(): void {
+    this.suspend();
     this.listeners.clear();
   }
 
