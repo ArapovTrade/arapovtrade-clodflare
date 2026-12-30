@@ -17,11 +17,11 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{
 .search-results{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
 .results-head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:14px;font-weight:700;flex-wrap:wrap}
 .clear{background:none;color:var(--blue);font-size:14px;min-height:38px;padding:6px 10px}
-.faq-result{background:linear-gradient(150deg,var(--glass-top),var(--glass-end));border:1px solid var(--glass-edge);border-radius:13px;margin:10px 0;overflow:hidden;box-shadow:var(--glass-shadow)}
-.faq-result summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;min-height:44px;color:var(--ink);touch-action:manipulation}
+.faq-result{background:linear-gradient(150deg,var(--glass-top),var(--glass-end));border:1px solid var(--glass-edge);border-radius:11px;margin:5px 0;overflow:hidden;box-shadow:var(--glass-shadow)}
+.faq-result summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 15px;cursor:pointer;min-height:48px;box-sizing:border-box;color:var(--ink);touch-action:manipulation}
 .faq-result summary::-webkit-details-marker{display:none}
-.faq-result small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:4px}
-.faq-result strong{display:block;font-size:16px;line-height:1.4;color:var(--ink)!important;font-style:normal!important}
+.faq-result .answer-category{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:6px}
+.faq-result strong{display:block;font-size:16px;line-height:1.4;font-weight:500;color:var(--ink)!important;font-style:normal!important;overflow-wrap:anywhere;min-width:0}
 .chevron{font-size:24px;color:var(--blue);line-height:1;flex:none}.faq-result[open] .chevron{transform:rotate(180deg)}
 .faq-result[open] summary{border-bottom:1px solid var(--glass-edge)}
 .answer{padding:13px 15px 15px;background:var(--card)}.answer p{white-space:pre-line;line-height:1.55;font-size:16px;margin:0 0 12px;color:var(--ink)}

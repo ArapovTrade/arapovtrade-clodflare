@@ -37,8 +37,8 @@
     @if(!results().length){<p class="hint">{{copy().empty}}</p>}
     @for(entry of visible();track entry.category+'#'+entry.id){
      <details class="faq-result" [open]="requested()===entry.id" [attr.id]="entry.id">
-      <summary><span><small>{{categoryTitle(entry.category)}}</small><strong>{{entry.question}}</strong></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-      <div class="answer"><p>{{entry.answer}}</p>@for(link of entry.links;track link.href){<a [href]="link.href">{{link.text}} →</a>}</div>
+      <summary><strong>{{entry.question}}</strong><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <div class="answer"><small class="answer-category">{{categoryTitle(entry.category)}}</small><p>{{entry.answer}}</p>@for(link of entry.links;track link.href){<a [href]="link.href">{{link.text}} →</a>}</div>
      </details>
     }
     @if(visible().length<results().length){<button class="more" type="button" (click)="showMore()">{{copy().next}}</button>}
