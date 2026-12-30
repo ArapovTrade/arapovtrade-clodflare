@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { getBootstrapScripts } from '../tools/optimize-inline-bootstrap.mjs';
 
 const id = 'G-NSN8GDFD5F';
 const html = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
-const source = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-  .find(([, code]) => code.includes(id))[1];
+const { scripts, compact } = getBootstrapScripts(html);
+const source = process.env.ARAPOV_TEST_MINIFIED ? compact[2] : scripts[2];
 
 function setup({ hostname = 'arapovtrade.com', navigator = {}, idle = true } = {}) {
   const window = new EventTarget();

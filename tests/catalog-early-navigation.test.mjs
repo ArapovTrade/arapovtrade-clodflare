@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
+import { getBootstrapScripts } from '../tools/optimize-inline-bootstrap.mjs';
 
 test('the catalogue queues early pagination and releases it once on startup', () => {
   const html = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
-  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-    .find(([, source]) => source.includes('arapov:ready'))[1];
+  const { scripts, compact } = getBootstrapScripts(html);
+  const script = (process.env.ARAPOV_TEST_MINIFIED ? compact : scripts)[1];
   // Node's EventTarget has no DOM tree. Normalize the capture flag for removal.
   const document = new class extends EventTarget {
     removeEventListener(name, handler, capture) {
@@ -37,7 +38,8 @@ test('the catalogue queues early pagination and releases it once on startup', ()
 test('early workshop reload preserves old trainer bookmarks and does not reserve phantom replay space',()=>{
  const html=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
  assert.ok(!html.includes('replay-direct-load'));
- const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([,source])=>source.includes('arapov-practice-view-v1'))[1];
+ const { scripts, compact } = getBootstrapScripts(html);
+ const script=(process.env.ARAPOV_TEST_MINIFIED ? compact : scripts)[0];
  function check(pathname,hash,type,tile){
   const location={pathname,search:'',hash},window={},history={scrollRestoration:'auto',state:null,replaceState(_s,_t,url){location.hash=url.slice(pathname.length);}};
   const snapshot={hash,y:1200,tile,group:null,route:'risk',mode:'self',index:2};
