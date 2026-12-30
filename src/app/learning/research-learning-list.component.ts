@@ -56,7 +56,7 @@ export class ResearchLearningListComponent {
     const active=this.progress.active();
     const candidate=this.routeId??active;
     const route=topic.routes.includes(candidate)?candidate:topic.routes[0];
-    const query='?learningRoute='+encodeURIComponent(route)+(this.context==='practice'?'&learningFrom=practice':'');
+    const query='?learningRoute='+encodeURIComponent(route)+(this.context==='practice'?'&learningFrom=practice':this.context==='route'?'&learningFrom=route-research':'');
     return '/'+this.lang+'/freestudying/'+topic.slug+query;
   }
 }

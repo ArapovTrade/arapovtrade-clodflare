@@ -2,8 +2,8 @@ import { NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LearningProgressService, LEARNING_STORAGE_KEY, LEARNING_FIELD_PREFIX, readLearningStorage, APPLIED_STUDY_STORAGE_PREFIX, appliedStudyStorageKey, parseLearningState } from './learning-progress.service';
 import { researchLearningTopics, researchTopicSlugs } from './research-learning.data';
-import { courseChapterIds, learningRoutes } from './learning-routes.data';
-import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref } from './learning-controls';
+import { courseChapterIds, learningRoutes, routeTokens, unitKey, unitTarget } from './learning-routes.data';
+import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref, learningContinueLink } from './learning-controls';
 
 describe('Learning progress', () => {
   const clear = () => {
@@ -195,5 +195,39 @@ describe('Learning progress', () => {
       expect(learningReturnHref(lang,key,'invalid','https://example.com','practice')).toBe('/'+lang+'/freestudying/library-knowledge-map#learning-route-'+first);
       expect(courseProgramHref(lang)).toBe('/'+lang+'/freestudying/freeeducation#course-contents');
     }
+  });
+});
+
+
+describe('Explicit learning route continuation', () => {
+  it('follows every required material in all ten routes, preserves origin and does not force optional modules', () => {
+    for (const lang of ['ru','uk','en'] as const) {
+      for (const route of learningRoutes) {
+        const sequence = routeTokens(route);
+        for (let i=0;i<sequence.length;i++) {
+          const current=unitKey(sequence[i]);
+          const result=learningContinueLink(lang,current,route.id,'route');
+          expect(result).not.toBeNull();
+          if(i===sequence.length-1) {
+            expect(result).toEqual({href:'/'+lang+'/freestudying/library-knowledge-map#learning-route-'+route.id,last:true});
+          } else {
+            const target=unitTarget(sequence[i+1]);
+            const url=new URL(result!.href,'https://arapovtrade.com');
+            expect(url.pathname).toBe('/'+lang+'/freestudying/'+target.slug);
+            expect(url.searchParams.get('learningRoute')).toBe(route.id);
+            expect(url.searchParams.get('learningFrom')).toBe('route');
+            expect(decodeURIComponent(url.hash.slice(1))).toBe(target.fragment??'');
+            expect(result!.last).toBeFalse();
+          }
+        }
+      }
+    }
+  });
+  it('does not show a forced next chapter for a normal course visit or foreign route context', () => {
+    expect(learningContinueLink('ru','course:start',null,null)).toBeNull();
+    expect(learningContinueLink('ru','course:start','beginner','practice')).toBeNull();
+    expect(learningContinueLink('ru','course:start','crypto','route')).toBeNull();
+    expect(learningContinueLink('ru','course:start','https://example.com','route')).toBeNull();
+    expect(learningReturnHref('ru','article:chart-reading','beginner','price')).toBe('/ru/freestudying/library-knowledge-map#learning-route-price');
   });
 });

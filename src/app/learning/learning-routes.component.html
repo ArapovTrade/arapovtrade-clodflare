@@ -15,7 +15,7 @@
       <span><small>{{ labels.current }}</small><strong>{{ activeRoute.title[lang] }}</strong></span>
       <a class="learning-button"
          [routerLink]="['/',lang,'freestudying',target(firstIncomplete(activeRoute)).slug]"
-         [fragment]="target(firstIncomplete(activeRoute)).fragment">{{ done(activeRoute) === count(activeRoute) ? labels.review : labels.continue }} →</a>
+         [queryParams]="{learningRoute:activeRoute.id, learningFrom:'route'}" [fragment]="target(firstIncomplete(activeRoute)).fragment">{{ done(activeRoute) === count(activeRoute) ? labels.review : labels.continue }} →</a>
     </div>
   }
   <p class="learning-save-note" [hidden]="!progress.ready()" [attr.title]="labels.browserNote">{{ progress.persistent() ? labels.save : labels.unavailable }}</p>
@@ -52,7 +52,7 @@
         <div class="learning-actions">
           <a class="learning-button"
             [routerLink]="['/',lang,'freestudying',target(firstIncomplete(route)).slug]"
-            [fragment]="target(firstIncomplete(route)).fragment">{{ done(route) === count(route) ? labels.review : done(route) ? labels.continue : labels.start }} →</a>
+            [queryParams]="progress.ready() ? {learningRoute:route.id, learningFrom:'route'} : null" [fragment]="target(firstIncomplete(route)).fragment">{{ done(route) === count(route) ? labels.review : done(route) ? labels.continue : labels.start }} →</a>
           <a class="learning-button learning-outline-button learning-back-to-routes" [attr.href]="'/'+lang+'/freestudying/library-knowledge-map#learning-routes'">{{ labels.chooseOther }} ↑</a>
           <span class="learning-completed" [hidden]="done(route) !== count(route)">{{ labels.completed }}</span>
         </div>
@@ -66,7 +66,7 @@
                   @for (token of module.tokens; track token) {
                     <li>
                       <a class="learning-unit" [class.learning-unit-done]="progress.completed().has(key(token))"
-                         [routerLink]="['/',lang,'freestudying',target(token).slug]" [fragment]="target(token).fragment">
+                         [routerLink]="['/',lang,'freestudying',target(token).slug]" [queryParams]="progress.ready() ? {learningRoute:route.id, learningFrom:'route'} : null" [fragment]="target(token).fragment">
                         <span class="learning-unit-symbol" aria-hidden="true" [hidden]="!progress.ready()">{{ progress.completed().has(key(token)) ? '✓' : '○' }}</span>
                         <span><span class="learning-unit-title">{{ title(token) }}</span><small>{{ token.startsWith('#') ? labels.course : labels.article }}</small></span>
                       </a>
