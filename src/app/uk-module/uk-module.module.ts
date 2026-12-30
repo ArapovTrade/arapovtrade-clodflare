@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { resolveArticleMetadata, articleMetadataChanged } from '../servises/article-route-metadata';
 
 const routes: Routes = [
   {
@@ -35,6 +36,8 @@ const routes: Routes = [
   },
   {
     path: 'freestudying',
+    resolve: { articleMetadata: resolveArticleMetadata },
+    runGuardsAndResolvers: articleMetadataChanged,
     loadChildren: () =>
       import('./uk-home/ukblog/ukblog.module').then((m) => m.UkblogModule),
   },

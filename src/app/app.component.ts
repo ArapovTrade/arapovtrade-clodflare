@@ -27,9 +27,8 @@ import {
 import { NavigationEnd, NavigationSkipped, NavigationSkippedCode, Router } from '@angular/router';
 import { take, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
-import { ArticlesService } from './servises/articles.service';
+import { resolvedArticleMetadata } from './servises/article-route-metadata';
 import { LangService } from './servises/lang.service';
-import { SearchServiceService } from './servises/search-service.service';
 import emailjs from 'emailjs-com';
 import { FormGroup } from '@angular/forms';
 import { FormControl, Validators } from '@angular/forms';
@@ -67,9 +66,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
   constructor(
     private router: Router,
-    private artickle: ArticlesService,
     private lan: LangService,
-    private searchSer: SearchServiceService,
+
     private languageService: ServLangueageService,
     private rendererFactory: RendererFactory2,
     private meta: Meta,
@@ -102,7 +100,7 @@ export class AppComponent implements OnInit, OnDestroy {
     });
   }
   langFAQ = '';
-  changeLanguage(lang: string) {
+  async changeLanguage(lang: string) {
     // Получение текущего пути и параметров маршрута
     const currentPath = this.router.url;
     const pathSegments = currentPath.split('/');
@@ -121,7 +119,8 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // Построение нового пути
     const newPath = pathSegments.join('/');
-    this.artickle.selectedGroups = [];
+    const { ArticlesService } = await import('./servises/articles.service');
+    this.injector.get(ArticlesService).selectedGroups = [];
     // Перенаправление на новый путь
     this.router.navigateByUrl(newPath).then(() => {
       // После перехода выполнить прокрутку страницы в самый верх
@@ -194,7 +193,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.metaTegServ.addOrganizationSchema();
     this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
       this.checkLang = code;
-      this.searchSer.setLange(this.checkLang);
+
     });
     this.registForm = new FormGroup({
       userName: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
@@ -225,7 +224,7 @@ export class AppComponent implements OnInit, OnDestroy {
         const urlPath = path.replace(/^\/|\/$/g, ''); // Отримуємо чистий шлях
         const segments = urlPath.split('/'); // Розбиваємо на сегменти
         const link = segments[segments.length - 1] || '';
-        const article = this.artickle.getArticleByLink(link) || null;
+        const article = resolvedArticleMetadata(this.router.routerState.snapshot.root);
         const book = bookMetadata[urlPath];
         const pageMetadata = book ?? legalMetadata[urlPath];
         const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === tradingViewRecordSlug;
@@ -612,7 +611,7 @@ export class AppComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((value) => {
         this.checkLang = value;
-        this.searchSer.setLange(this.checkLang);
+
       });
   }
   ngOnDestroy() {

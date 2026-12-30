@@ -4,7 +4,6 @@ import { ContactDialogService } from '../../../../servises/contact-dialog.servic
 import { ChangeDetectorRef, Component, Renderer2, RendererFactory2, Inject, OnDestroy, OnInit, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LangService } from '../../../../servises/lang.service';
-import { SearchServiceService } from '../../../../servises/search-service.service';
 import { ServLangueageService } from '../../../../servises/serv-langueage.service';
 import { Subject } from 'rxjs';
 
@@ -38,7 +37,7 @@ dropdownOpen = false;
       private route: ActivatedRoute,
       private lan: LangService,
       private cdr: ChangeDetectorRef,
-      private searchSer: SearchServiceService,
+
       private languageService: ServLangueageService,
       private rendererFactory: RendererFactory2,
       @Inject(DOCUMENT) private document: Document,
@@ -121,7 +120,7 @@ dropdownOpen = false;
        this.metaTegServ.addOrganizationSchema();
       this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
         this.checkLang = code;
-        this.searchSer.setLange(this.checkLang);
+
       });
     this.route.fragment.pipe(takeUntil(this.destroy$)).subscribe((fragment) => {
       if (fragment && libraryPageIndex(fragment) === undefined && !isReplayFragment(fragment)) {
@@ -139,7 +138,7 @@ dropdownOpen = false;
         .pipe(takeUntil(this.destroy$))
         .subscribe((value) => {
           this.checkLang = value;
-          this.searchSer.setLange(this.checkLang);
+
         });
     }
     ngOnDestroy() {
