@@ -54,10 +54,3 @@ article table {
     th, td { padding: 0.7em 0.28em; }
   }
 }
-
-:host-context(.dark-theme-main-cont) article table {
-  color: #fff;
-  thead, &.with-total tbody tr:last-child {
-    background: rgba(255, 218, 88, 0.09);
-  }
-}

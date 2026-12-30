@@ -10,7 +10,7 @@ import { Candle, ENTRY, Interval, LevelKind, Side, aggregate, intervals, minuteC
 export class MicroPracticeComponent implements OnDestroy {
  @Input() mode:Mode='timeframes';
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  @ViewChild('plot',{static:true}) plot?:ElementRef<SVGSVGElement>;
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);

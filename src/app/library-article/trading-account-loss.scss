@@ -16,13 +16,6 @@ article .ledger {
   small { display: block; font-size: 14px; }
 }
 
-:host-context(.dark-theme-main-cont) article .ledger {
-  color: white;
-  .pos { color: #74e5bb; }
-  .neg { color: #ff9fa7; }
-  .tint { background: rgba(35, 170, 132, .14); }
-}
-
 @media (max-width: 680px) {
   article .ledger {
     font-size: 16px;

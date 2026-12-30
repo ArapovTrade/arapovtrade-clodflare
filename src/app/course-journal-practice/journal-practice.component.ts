@@ -9,7 +9,7 @@ import {FILTERS,Filter,trades,filterTrades,netCents,summarize} from './journal-p
 })
 export class JournalPracticeComponent implements OnDestroy{
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

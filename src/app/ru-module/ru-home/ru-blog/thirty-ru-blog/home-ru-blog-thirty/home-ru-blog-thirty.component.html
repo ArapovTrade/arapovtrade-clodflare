@@ -69,7 +69,7 @@
 
 
 </div></details></section>
-<app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="ru" kind="derivatives-futures-spot" [dark]="isDark"></app-article-visual-practice>
+<app-article-visual-practice data-article-completion-practice="" id="article-topic-practice" lang="ru" kind="derivatives-futures-spot" ></app-article-visual-practice>
 <section><h2 id="topic-07" style="margin: 32px 0 24px;">Часто задаваемые вопросы</h2><div class="library-faq"><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Что такое фьючерс и когда он истекает?</span></summary><div class="library-faq-answer"><p style="margin: 0 0 24px;">Фьючерс — биржевой контракт с заранее установленными условиями и сроком. Дату окончания и способ завершения, денежный расчёт или поставку, указывают в спецификации. Позицию можно закрыть раньше встречной сделкой.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Чем спот отличается от фьючерсов?</span></summary><div class="library-faq-answer"><p style="margin: 0 0 24px;">При полностью оплаченной спотовой покупке приобретают актив. Фьючерс создаёт обязательства и требует обеспечения. Спот с заимствованием тоже может иметь маржинальные требования, поэтому условия нужно проверять.</p></div></details><details class="highlight-box owl_link-box" name="article-faq"><summary><span>Почему маленький залог не означает маленький риск?</span></summary><div class="library-faq-answer"><p style="margin: 0 0 24px;">Результат зависит от всей позиции, а не только от обеспечения. Движение цены против позиции может дать убыток, существенный по сравнению с залогом. Внесённая маржа не является гарантированным пределом потери.</p></div></details></div></section><section><p class="article-author-compact" id="topic-08"><em>Автор:</em>&nbsp;<a href="https://arapovtrade.com/ru">Игорь Арапов</a></p></section>
 </article>
 
@@ -79,29 +79,12 @@
                [ngClass]="{
                  'next-page-block': true,
                }"
-               [ngStyle]="{
-                 background: isDark
-                   ? 'rgba(255, 255, 255, 0.05)'
-                   : 'rgba(255, 255, 255, 0.05)',
-                 border: isDark
-                   ? 'rgba(46, 46, 46, 1)'
-                   : 'rgba(0, 130, 204, 0.15)',
-               }"
+               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{
-                   previous_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <svg
                    class="previous_page_svg"
@@ -127,18 +110,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{
-                   next_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <span class="previous_page_text-block">
                    СЛЕДУЮЩАЯ <span class="page_none_block">СТАТЬЯ</span>
@@ -167,27 +140,16 @@
                <!-- //Groups -->
                <div class="groups_phone">
                  <div
-                   [ngClass]="{
-                     'side-bar_groups-wrapper': true,
-
-
-                     'shadow-box-dark': isDark,
-                     'shadow-box-light': !isDark,
-                   }"
-                   [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                   [ngStyle]="{ background: '#ffffff' }"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                     [ngStyle]="{ color: '#0C263A' }"
                    >
                      Фильтр по категориям
                      <hr
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #FFCD29'
-                           : '1px solid #0082CC',
-                         width: '100%',
-                       }"
+                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                      />
                    </div>
 
@@ -197,21 +159,15 @@
 
 
                      <label
-                       [ngStyle]="{
-                         color: checkedGroup.includes(group)
-                           ? isDark
+                       [ngStyle]="{ color: checkedGroup.includes(group)
+                           ? false
                              ? '#FFCD29'
                              : '#0082CC'
-                           : isDark
+                           : false
                              ? '#ffffff'
-                             : '#0C263A',
-                       }"
-                       [ngClass]="{
-                         'side-bar_groups-item': true,
-                         'side-bar_groups-item_dark': isDark,
-                         'side-bar_groups-item_light': !isDark,
-                       }"
-                       [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                             : '#0C263A' }"
+                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                       [ngStyle]="{ color: '#0C263A' }"
                      >
                        <input
                          type="checkbox"
@@ -234,26 +190,16 @@
 
                <!-- Random pages -->
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   'random-pages_container': true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                 [ngStyle]="{ background: '#ffffff' }"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                   [ngStyle]="{ color: '#0C263A' }"
                  >
                    Популярное
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -276,10 +222,7 @@
                        />
                        <span
                          class="article-title"
-                         [ngClass]="{
-                           'article-title_dark': isDark,
-                           'article-title_light': !isDark,
-                         }"
+                         [ngClass]="{ 'article-title_light': true }"
                        >
                          {{ article.titleRus }}
                        </span>
@@ -293,30 +236,13 @@
 
 
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   our_projects_container: true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ color: '#ffffff' }"
                >
-                 <!-- [ngStyle]="{
-        background: isDark
-      ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-      : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-
-
-       }" -->
                  <div class="banner">
                    <img
-                     [src]="
-                       isDark
-                         ? '/assets/redesignArapovTrade/img/banner.png'
-                         : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                     "
+                     [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                      alt="" loading="lazy" decoding="async" width="328" height="512"
                    />
                  </div>
@@ -327,12 +253,7 @@
                  >
                    Наши проекты доступны каждому желающему
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -353,18 +274,9 @@
                        *ngFor="let item of projects; let i = index"
                        (mouseenter)="hoveredIndex = i"
                        (mouseleave)="hoveredIndex = null"
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #6E4D00'
-                           : '1px solid #015F95',
-                         background: isDark
-                           ? hoveredIndex === i
-                             ? 'rgba(110, 77, 0, 1)'
-                             : 'rgba(255, 205, 41, 0.20)'
-                           : hoveredIndex === i
+                       [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                              ? 'rgba(1, 95, 149, 1)'
-                             : 'rgba(0, 130, 204, 0.20)',
-                       }"
+                             : 'rgba(0, 130, 204, 0.20)' }"
                      >
                        <a [href]="item.link">{{
                          item.title

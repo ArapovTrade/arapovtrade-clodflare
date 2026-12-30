@@ -1,8 +1,8 @@
 <app-library-article [lang]="lang" published="2026-12-28">
- <article class="strategy-page" [class.dark]="dark()" [class.course-theme-dark]="dark()" (click)="rememberNavigation($event)">
+ <article class="strategy-page"   (click)="rememberNavigation($event)">
   <nav class="crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a> / <a [href]="categoryHref">{{t.category}}</a> / <span>{{t.title}}</span></nav>
   <p class="library-intro-lead">{{t.introLead}}</p><details class="library-intro-more"><summary>{{t.introMore}}</summary><div class="library-intro-body"><p>{{t.intro}}</p><p>{{t.intro2}}</p></div></details>
-  <section class="course-dashboard catalog-dashboard" [class.course-theme-dark]="dark()" [attr.aria-label]="t.title">
+  <section class="course-dashboard catalog-dashboard"  [attr.aria-label]="t.title">
    <div class="course-module-grid">
     @for(name of tabNames;track $index;let tileIndex=$index){<details class="course-module catalog-module" name="catalog-module" [id]="'catalog-module-'+tileIndex" [open]="section()===tileIndex">
       <summary class="catalog-module-summary" (click)="toggleSection(tileIndex,$event)" [attr.aria-controls]="'strategy-section-'+tileIndex">
@@ -111,7 +111,7 @@
     </details>}
    </div>
   </section>
-  <section class="course-dashboard catalog-dashboard research-dashboard" [class.course-theme-dark]="dark()" [attr.aria-label]="researchTitle">
+  <section class="course-dashboard catalog-dashboard research-dashboard"  [attr.aria-label]="researchTitle">
     <h2>{{researchTitle}}</h2>
     <div class="course-module-grid">
   <details class="course-module catalog-module" id="catalog-module-9" name="catalog-module" [open]="section()===9">

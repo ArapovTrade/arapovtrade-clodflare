@@ -158,7 +158,7 @@
                     margin: 32px auto;
                   "
                 /></picture>
-                <app-forex-lot lang="uk" [dark]="isDark"></app-forex-lot>
+                <app-forex-lot lang="uk" ></app-forex-lot>
 </div></details>
 <details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top: 40px; margin-bottom: 16px">
                   Купівля та продаж валютної пари
@@ -416,7 +416,7 @@
                 </p>
 <p>Чому я виділяю саме <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=431s" target="_blank" rel="noopener noreferrer">час, коли європейська й американська сесії перетинаються (07:11)</a>? Банки в цей час активно виконують заявки клієнтів. На графіку я насамперед дивлюся, як у ці години змінюється обсяг торгів.</p>
 <figure style="width:100%;max-width:565px;margin:18px auto;"><picture style="display:contents"><source media="(max-width: 766px)" type="image/webp" srcset="/assets/img/reading/896/lesson-session-overlap-uk.webp.webp"><img class="pictureImg" src="/assets/img/content/lesson-session-overlap-uk.webp" alt="Лондонська й нью-йоркська сесії частково збігаються. Схема без шкали часу. Звірте часовий пояс і дати переходу на літній час." width="2304" height="1296" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;"></picture></figure>
-<app-forex-sessions lang="uk" [dark]="isDark"></app-forex-sessions>
+<app-forex-sessions lang="uk" ></app-forex-sessions>
                 <p>
                   У вибірці за квітень–вересень 2013 року <a href="https://www.fsb.org/uploads/r_140715.pdf" target="_blank" rel="noopener">середній хвилинний обсяг торгів EUR/USD на платформі EBS</a> був найбільшим у години, коли Лондон і Нью-Йорк працювали одночасно.
                   Це не гарантія сильного руху в одному напрямку. Для єни чи
@@ -504,7 +504,7 @@
                   джерело обсягу. Далі розгляньте, як відбуваються <a class="linkrefinto" href="https://arapovtrade.com/uk/freestudying/how-exchange-works#topic-07" target="_blank" rel="noopener">кліринг і розрахунки</a>.
                 </p>
                 </div></details>
-<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" mode="spread" [dark]="isDark"></app-course-market-practice>
+<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="uk" mode="spread" ></app-course-market-practice>
                 <h2 id="topic-10" style="margin-top: 40px; margin-bottom: 16px">
                   Часті запитання
                 </h2>
@@ -533,28 +533,12 @@
                 [ngClass]="{
                   'next-page-block': true,
                 }"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'rgba(255, 255, 255, 0.05)'
-                    : 'rgba(255, 255, 255, 0.05)',
-                  border: isDark
-                    ? 'rgba(46, 46, 46, 1)'
-                    : 'rgba(0, 130, 204, 0.15)',
-                }"
+                [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
               >
                 <a
                   [routerLink]="navigation.previous" rel="prev"
-                  [ngClass]="{
-                    previous_page: true,
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <svg
                     class="previous_page_svg"
@@ -579,17 +563,8 @@
                 </a>
                 <a
                   [routerLink]="navigation.next" rel="next"
-                  [ngClass]="{
-                    next_page: true,
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <span class="previous_page_text-block">
                     НАСТУПНА <span class="page_none_block">СТАТТЯ</span>
@@ -618,26 +593,16 @@
                 <!-- //Groups -->
                 <div class="groups_phone">
                   <div
-                    [ngClass]="{
-                      'side-bar_groups-wrapper': true,
-
-                      'shadow-box-dark': isDark,
-                      'shadow-box-light': !isDark,
-                    }"
-                    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                    [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                    [ngStyle]="{ background: '#ffffff' }"
                   >
                     <div
                       class="side-bar_groups-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       Фільтр за категоріями
                       <hr
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #FFCD29'
-                            : '1px solid #0082CC',
-                          width: '100%',
-                        }"
+                        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                       />
                     </div>
 
@@ -645,21 +610,15 @@
                       <!-- class="inpFlex" -->
 
                       <label
-                        [ngStyle]="{
-                          color: checkedGroup.includes(group)
-                            ? isDark
+                        [ngStyle]="{ color: checkedGroup.includes(group)
+                            ? false
                               ? '#FFCD29'
                               : '#0082CC'
-                            : isDark
+                            : false
                               ? '#ffffff'
-                              : '#0C263A',
-                        }"
-                        [ngClass]="{
-                          'side-bar_groups-item': true,
-                          'side-bar_groups-item_dark': isDark,
-                          'side-bar_groups-item_light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                              : '#0C263A' }"
+                        [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         <input
                           type="checkbox"
@@ -681,26 +640,16 @@
 
                 <!-- Random pages -->
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    'random-pages_container': true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                  [ngStyle]="{ background: '#ffffff' }"
                 >
                   <div
                     class="side-bar_groups-title"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     Популярне
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -722,10 +671,7 @@
                         />
                         <span
                           class="article-title"
-                          [ngClass]="{
-                            'article-title_dark': isDark,
-                            'article-title_light': !isDark,
-                          }"
+                          [ngClass]="{ 'article-title_light': true }"
                         >
                           {{ article.titleUkr }}
                         </span>
@@ -737,30 +683,13 @@
                 <!-- Our projects  -->
 
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    our_projects_container: true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ color: '#ffffff' }"
                 >
-                  <!-- [ngStyle]="{
-        background: isDark
-      ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-      : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-
-
-       }" -->
                   <div class="banner">
                     <img
-                      [src]="
-                        isDark
-                          ? '/assets/redesignArapovTrade/img/banner.png'
-                          : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                      "
+                      [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                       alt="" loading="lazy" decoding="async" width="328" height="512"
                     />
                   </div>
@@ -771,12 +700,7 @@
                   >
                     Наші проєкти доступні кожному
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -794,18 +718,9 @@
                         *ngFor="let item of projects; let i = index"
                         (mouseenter)="hoveredIndex = i"
                         (mouseleave)="hoveredIndex = null"
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #6E4D00'
-                            : '1px solid #015F95',
-                          background: isDark
-                            ? hoveredIndex === i
-                              ? 'rgba(110, 77, 0, 1)'
-                              : 'rgba(255, 205, 41, 0.20)'
-                            : hoveredIndex === i
+                        [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                               ? 'rgba(1, 95, 149, 1)'
-                              : 'rgba(0, 130, 204, 0.20)',
-                        }"
+                              : 'rgba(0, 130, 204, 0.20)' }"
                       >
                         <a [href]="item.link">{{
                           item.title

@@ -10,7 +10,7 @@ import {
   DOCUMENT
 } from '@angular/core';
 
-import { ThemeservService } from '../../../../../servises/themeserv.service';
+
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
@@ -31,15 +31,14 @@ export class HomeRuBlogSixtyFourComponent {
     private titleService: Title,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private themeService: ThemeservService,
     private artickleServ: ArticlesService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
     private route: ActivatedRoute,
   ) {}
   private routerSubscription!: Subscription;
-  private themeSubscription!: Subscription;
-  isDark!: boolean;
+
+
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
@@ -50,10 +49,7 @@ export class HomeRuBlogSixtyFourComponent {
     this.removeSelectedSchemas();
     this.setArticleSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
@@ -113,15 +109,10 @@ export class HomeRuBlogSixtyFourComponent {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   navigateTo(path: string) {
     this.router.navigate([path]);

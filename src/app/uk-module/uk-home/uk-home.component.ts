@@ -9,13 +9,12 @@ import {
   RendererFactory2,
   DOCUMENT
 } from '@angular/core';
-import { Subscription } from 'rxjs';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { Router } from '@angular/router';
 declare var AOS: any;
 import { LangService } from '../../servises/lang.service';
-import { ThemeservService } from '../../servises/themeserv.service';
+
 
 const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
 
@@ -31,7 +30,6 @@ export class UkHomeComponent implements OnInit, OnDestroy {
     private meta: Meta,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private themeService: ThemeservService,
     private titleService: Title,
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
@@ -56,7 +54,7 @@ export class UkHomeComponent implements OnInit, OnDestroy {
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
@@ -210,10 +208,7 @@ this.meta.updateTag({
 
     this.lang.setNumber(1);
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   }
 
@@ -221,18 +216,13 @@ this.meta.updateTag({
     this.router.navigateByUrl('/uk/studying');
   }
 
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

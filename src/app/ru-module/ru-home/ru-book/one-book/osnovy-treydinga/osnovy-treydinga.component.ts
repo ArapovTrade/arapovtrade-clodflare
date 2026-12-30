@@ -10,8 +10,7 @@ import {
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { ThemeservService } from '../../../../../servises/themeserv.service';
-import { Subscription } from 'rxjs';
+
 declare var AOS: any;
 
 
@@ -29,11 +28,10 @@ export class OsnovyTreydingaComponent
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
-    private themeService: ThemeservService,
   ) {}
 
   ngAfterViewInit() {}
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
@@ -55,16 +53,10 @@ export class OsnovyTreydingaComponent
     this.injectSchema(this.webPageSchema());
     // this.injectSchema(this.faqSchema());
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   }
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;
@@ -83,10 +75,10 @@ export class OsnovyTreydingaComponent
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    this.themeSubscription?.unsubscribe();
+
   }
   hovered: string | null = null;
 

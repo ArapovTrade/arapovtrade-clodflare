@@ -31,18 +31,6 @@
     width: 100%;
     min-width: 0;
   }
-  :host-context(.dark-theme-main-cont) .faq-reading.faq-accordion-reading {
-    --faq-ink: #edf5fa;
-    --faq-muted: #c4d3dc;
-    --faq-accent: #ffcf46;
-    --faq-edge: #527086;
-    --faq-panel: #19384d;
-    --faq-glass: linear-gradient(150deg,#2c3e4c,#233441);
-    --faq-glass-edge: #526270;
-    --faq-glass-shadow: inset 0 1px 2px rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.20);
-    --faq-active: #213f53;
-    --faq-shadow: 0 3px 8px rgba(0,0,0,.2);
-  }
   .faq-accordion-reading .faq-category-intro {
     border: 1px solid var(--faq-edge);
     border-radius: 14px;
@@ -320,7 +308,6 @@
     .faq-accordion-reading .faq-topic-disclosure > summary h2 {font-size:19px !important}
     .faq-accordion-reading .faq-topic-count {font-size:12px;padding:3px 6px}
   }
-  :host-context(.dark-theme-main-cont) .faq-accordion-reading .faq-category-panel {box-shadow:var(--faq-shadow)}
   @media (max-width:650px) {
     .free-courses_main-container {margin:18px auto 30px !important}
     .faq-accordion-reading .faq-category-topic-grid {padding:9px;gap:9px}

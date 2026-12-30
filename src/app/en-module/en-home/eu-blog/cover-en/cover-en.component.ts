@@ -15,7 +15,7 @@ import { MetaservService } from '../../../../servises/metaserv.service';
  import { takeUntil } from 'rxjs/operators';
  import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 @Component({
     selector: 'app-cover-en',
     templateUrl: './cover-en.component.html',
@@ -41,8 +41,7 @@ dropdownOpen = false;
       private searchSer: SearchServiceService,
       private languageService: ServLangueageService,
       private rendererFactory: RendererFactory2,
-      private themeService:ThemeservService,
-     @Inject(DOCUMENT) private document: Document,
+      @Inject(DOCUMENT) private document: Document,
       private meta: Meta,
          private titleService: Title,
       private metaTegServ: MetaservService
@@ -61,11 +60,11 @@ dropdownOpen = false;
 
   menuOpen: boolean = false;
   isMenuOpen = false;
-isDark!:boolean  ;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'en';
    private routerSubscription!: Subscription;
-    private themeSubscription!: Subscription;
+
 
   openMenu() {
     this.isMenuOpen = true;
@@ -103,10 +102,7 @@ isDark!:boolean  ;
 
 
   ngOnInit(): void {
-this.themeSubscription =this.themeService.getTheme().subscribe(data=>{
-      this.isDark=data;
-        this.cdr.detectChanges();
-    })
+
 
 
     // this.routerSubscription = this.router.events.subscribe((event) => {
@@ -152,19 +148,10 @@ this.themeSubscription =this.themeService.getTheme().subscribe(data=>{
       if (this.routerSubscription) {
         this.routerSubscription.unsubscribe();
       }
-      if (this.themeSubscription) {
-        this.themeSubscription.unsubscribe();
-      }
+
     }
   
-toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark)
-     
-     this.refreshAOS();
 
-
-  }
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {

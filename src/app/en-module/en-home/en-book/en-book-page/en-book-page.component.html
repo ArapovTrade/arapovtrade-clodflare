@@ -1,47 +1,45 @@
 <div
   class="main-container"
-  [ngStyle]="{ 'background-color': isDark ? '#141500' : '#FFFFFF' }"
+  [ngStyle]="{ 'background-color': '#FFFFFF' }"
 >
   <div class="mask_drop-menu" *ngIf="menuOpen" style="margin-top: 40px">
     <div
       class="menu-dropdown"
-      [ngStyle]="{
-        background: isDark ? 'rgba(1, 1, 1, 1)' : 'rgba(255, 255, 255, 1)',
-      }"
+      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
     >
       <ul>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/main"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Main
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/freestudying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Free Education
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             About the author
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/studying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Trading Courses
           </a>
@@ -55,15 +53,11 @@
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{
-            background: isDark
-              ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-              : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-          }"
+          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
           >ArapovTrade</span
         >
       </div>
@@ -71,7 +65,7 @@
       <nav aria-label="Main navigation" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
+          [ngClass]="{ 'menu-item-light': true }"
         >
           <li>
             <a
@@ -110,33 +104,25 @@
           <button aria-label="Language" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_icon.png"
-                alt="lang_icon"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_icon-light.png"
                 alt="lang_icon"
               />
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+              [ngStyle]="{ color: '#0C263A' }"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_arrow.png"
-                alt="arrow"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_arrow-light.png"
                 alt="arrow"
               />
@@ -146,9 +132,9 @@
           <ul
             class="dropdown"
             *ngIf="dropdownOpen"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/uk/books"
                 (click)="selectLang('ua'); closeNavigation()"
@@ -156,7 +142,7 @@
                 UA
               </a>
             </li>
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/ru/books"
                 (click)="selectLang('ru'); closeNavigation()"
@@ -164,7 +150,7 @@
                 RU
               </a>
             </li>
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/en/books"
                 (click)="selectLang('en'); closeNavigation()"
@@ -174,80 +160,27 @@
             </li>
           </ul>
         </div>
-        <div
-          class="wrapper"
-          [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
-          [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
-        >
-          <button aria-label="Switch theme" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
-            <div>
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_dark.png"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_light.png"
-                alt="dark"
-              />
-            </div>
-          </button>
-          <button aria-label="Switch theme" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
-            <div
-              style="
-                background-color: #fcdb35;
-                width: 25px;
-                height: 25px;
-                display: flex;
-                border-radius: 14px;
-                align-items: center;
-                justify-content: space-around;
-              "
-            >
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_light.png"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_dark.png"
-                alt="dark"
-              />
-            </div>
-          </button>
-        </div>
+        <a class="library-search-link" href="/en/freestudying/trading-faq#library-search" aria-label="Search the library" title="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l4 4"/></svg></a>
 
         <div class="menu-switcher" [class.open]="menuOpen">
           <button aria-label="Menu" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex" *ngIf="!menuOpen">
+
               <img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/menu-button.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/menu-button-light.svg"
                 alt="menu_icon"
               />
             </span>
 
             <span class="icon flex cross" *ngIf="menuOpen">
+
               <img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/menu-button-cross.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/menu-button-cross-light.svg"
                 alt="menu_icon"
               />
@@ -261,31 +194,24 @@
         <div class="author-page_main-block_title-block">
           <h1
             class=" "
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-            [ngClass]="{
-              'gradient-orange': isDark,
-              'gradient-blue_author-page': !isDark,
-            }"
+            [ngStyle]="{ color: '#0C263A' }"
+            [ngClass]="{ 'gradient-blue_author-page': true }"
           >
             Trading book list
           </h1>
           <p
             class="book_page-text"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             "<a
               style="text-decoration: underline !important"
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
+              [ngStyle]="{ color: '#0074e6' }"
               href="https://en.wikibooks.org/wiki/Fundamentals_of_Trading"
               >Trading Fundamentals</a
             >" is a book series by
             <a
               style="text-decoration: underline !important"
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
+              [ngStyle]="{ color: '#0074e6' }"
               href="https://scholar.google.com/citations?user=N440tWQAAAAJ&hl"
             >Igor Arapov</a>, presenting a comprehensive trader preparation system that spans
             topics from mathematical foundations and market mechanics to
@@ -297,9 +223,7 @@
 
             <a
               style="text-decoration: underline !important"
-              [ngStyle]="{
-                color: isDark ? '#fdff8b' : '#0074e6',
-              }"
+              [ngStyle]="{ color: '#0074e6' }"
               href="https://irbis-nbuv.gov.ua/cgi-bin/irbis64r_81/cgiirbis_64.exe?Z21ID=&I21DBN=VFEIR&P21DBN=VFEIR&S21STN=1&S21REF=10&S21FMT=fullw&C21COM=S&S21CNR=20&S21P01=3&S21P02=0&S21P03=A=&S21COLORTERMS=0&S21STR=Arapov%2C%20Igor"
               >books</a
             >
@@ -309,15 +233,9 @@
           <div class="free-courses_main-container_artickle-block">
             <div class="item-flex">
               <div
-                class="artickle-block_item shadow-box-dark"
-                [ngClass]="{
-                  'artickle-block_item': true,
-                  'shadow-box-dark': isDark,
-                  'shadow-box-light': !isDark,
-                }"
-                [ngStyle]="{
-                  background: isDark ? '#060400' : '#ffffff',
-                }"
+                class="artickle-block_item shadow-box-featured"
+                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
+                [ngStyle]="{ background: '#ffffff' }"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -347,7 +265,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       <span itemprop="headline"
                         >Trading Fundamentals. Market Basics
@@ -359,7 +277,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: isDark ? '#A6A6A6' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     <a
                       [routerLink]="'osnovy-treydinga'"
@@ -368,21 +286,13 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{
-                          'read_more-text': true,
-                          'read_more-text-dark': isDark,
-                          'read_more-text-light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         Book details
+
                         <img
-                          *ngIf="isDark"
-                          src="/assets/redesignArapovTrade/img/read-more_icon.png"
-                          alt="more"
-                        />
-                        <img
-                          *ngIf="!isDark"
+
                           src="/assets/redesignArapovTrade/img/read-more_icon-light.png"
                           alt="more"
                         />
@@ -393,15 +303,9 @@
               </div>
 
               <div
-                class="artickle-block_item shadow-box-dark"
-                [ngClass]="{
-                  'artickle-block_item': true,
-                  'shadow-box-dark': isDark,
-                  'shadow-box-light': !isDark,
-                }"
-                [ngStyle]="{
-                  background: isDark ? '#060400' : '#ffffff',
-                }"
+                class="artickle-block_item shadow-box-featured"
+                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
+                [ngStyle]="{ background: '#ffffff' }"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -430,7 +334,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       <span itemprop="headline"
                         >Trading Fundamentals. Volume 2: Practice
@@ -442,7 +346,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: isDark ? '#A6A6A6' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     <a
                       [routerLink]="'osnovy-treydinga-tom-two'"
@@ -451,21 +355,13 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{
-                          'read_more-text': true,
-                          'read_more-text-dark': isDark,
-                          'read_more-text-light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         Book details
+
                         <img
-                          *ngIf="isDark"
-                          src="/assets/redesignArapovTrade/img/read-more_icon.png"
-                          alt="more"
-                        />
-                        <img
-                          *ngIf="!isDark"
+
                           src="/assets/redesignArapovTrade/img/read-more_icon-light.png"
                           alt="more"
                         />
@@ -478,15 +374,9 @@
               <!-- third book -->
 
               <div
-                class="artickle-block_item shadow-box-dark"
-                [ngClass]="{
-                  'artickle-block_item': true,
-                  'shadow-box-dark': isDark,
-                  'shadow-box-light': !isDark,
-                }"
-                [ngStyle]="{
-                  background: isDark ? '#060400' : '#ffffff',
-                }"
+                class="artickle-block_item shadow-box-featured"
+                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
+                [ngStyle]="{ background: '#ffffff' }"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -515,7 +405,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       <span itemprop="headline"
                         >Trading Psychology. How to Master Your Emotions and
@@ -526,7 +416,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: isDark ? '#A6A6A6' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     <a
                       [routerLink]="'psihologiya-treydinga'"
@@ -535,21 +425,13 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{
-                          'read_more-text': true,
-                          'read_more-text-dark': isDark,
-                          'read_more-text-light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         Book details
+
                         <img
-                          *ngIf="isDark"
-                          src="/assets/redesignArapovTrade/img/read-more_icon.png"
-                          alt="more"
-                        />
-                        <img
-                          *ngIf="!isDark"
+
                           src="/assets/redesignArapovTrade/img/read-more_icon-light.png"
                           alt="more"
                         />
@@ -567,19 +449,11 @@
     <div class="coins"></div>
     <div
       class="author-page_main-block_bg"
-      [ngStyle]="{
-        background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg.webp)  no-repeat center'
-          : 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-light.webp) no-repeat center',
-      }"
+      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-light.webp) no-repeat center' }"
     ></div>
     <div
       class="author-page_main-block_bg-image"
-      [ngStyle]="{
-        background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image.webp) no-repeat'
-          : 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image-light.webp) no-repeat',
-      }"
+      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image-light.webp) no-repeat' }"
     ></div>
   </div>
 
@@ -592,11 +466,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-                    : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-                }"
+                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -707,11 +577,7 @@
       </div>
     </div>
     <div
-      [ngClass]="{
-        'bg-shapes-footer': true,
-        'bg-shapes-footer-dark': isDark,
-        'bg-shapes-footer-light': !isDark,
-      }"
+      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
     ></div>
   </footer>
 </div>

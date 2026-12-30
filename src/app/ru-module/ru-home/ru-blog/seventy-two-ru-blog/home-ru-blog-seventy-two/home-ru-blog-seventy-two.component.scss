@@ -127,12 +127,6 @@ width: 100%;
     transition: all 0.3s ease, color 0.3s ease;
     cursor: pointer;
 }
-.side-bar_groups-item_dark:hover{
-    
-    color: #FFCD29 !important;
-    cursor: pointer;
-
-}
 
 .side-bar_groups-item_light:hover{
   color: #0082CC !important; 
@@ -163,15 +157,6 @@ width: 100%;
   padding: 20px;
   gap: 15px ;
 }
-
-  /* 🌙 Тёмная тема */
-  .article-title_dark {
-    color: #ffffff;
-  }
-
-  .article-title_dark:hover {
-    color: #ffcd29 !important;
-  }
 
   /* ☀️ Светлая тема */
   .article-title_light {
@@ -230,15 +215,6 @@ width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.3;
-  }
-
-  /* 🌙 Тёмная тема */
-  .article-title_dark {
-    color: #ffffff;
-  }
-
-  .article-title_dark:hover {
-    color: #ffcd29 !important;
   }
 
   /* ☀️ Светлая тема */
@@ -306,29 +282,16 @@ width: 86%;
     align-items: center;
     justify-content: center;
 }
-.three-block_social-links_item-dark:hover{
-   background-color: #FFCD29 !important ; 
-   transform: scale(1.1);
-     
-}
 .three-block_social-links_item-light:hover{
    background-color: #0082CC !important  ;
     transform: scale(1.1);
      
 
 }
-.three-block_social-links_item-dark:hover .svg-link-dark{
-    fill:#0C263A;  
-      
-   }
    .three-block_social-links_item-light:hover .svg-link-light{
     fill: #ffffff;
      
    }
-.svg-link-dark{
-  fill:#FFCD29;
-   
-}
 .svg-link-light{
   fill:#0082CC;
   
@@ -338,8 +301,8 @@ width: 86%;
   text-decoration: none; /* убирает подчёркивание */
   color: inherit;
 }
-.three-block_social-links_item-dark,
-.three-block_social-links_item-light{
+
+.three-block_social-links_item-light {
    transition: 
     transform 0.6s ease-in-out, 
     background-color 0.4s ease-in-out;
@@ -429,23 +392,6 @@ font-family: Lato;
 
      
   }
-  .shadow-box-dark{
-box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 205, 41, 0.15);
-border: 2px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.shadow-box-dark:hover{
-  border-color: rgba(255, 205, 41, 0.5);
-  box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 20px 0px rgba(255, 218, 8, 0.5);
-
-  .previous_page_text-block{
-  color: rgba(255, 205, 41, 1);
- }
- .previous_page_svg path{
-  stroke: rgba(255, 205, 41, 1);
- }
-}
 
 .shadow-box-light{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 48px 0px rgba(6, 35, 63, 0.15);

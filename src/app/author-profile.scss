@@ -8,15 +8,6 @@
   --profile-tick: rgba(0, 130, 204, .16);
   --profile-rule: #bdd8e9;
   --profile-emphasis: #043f61;
-
-  &.author-dark {
-    --profile-ink: #fff;
-    --profile-link: #fdff8b;
-    --profile-accent: #ffcd29;
-    --profile-tick: rgba(255, 255, 255, .16);
-    --profile-rule: rgba(230, 237, 251, .24);
-    --profile-emphasis: #fdff8b;
-  }
 }
 
 .author-page_section-one {
@@ -285,18 +276,10 @@
     .#{$selector} {
       @include author-mobile-background("#{$name}-light");
     }
-
-    .author-dark .#{$selector} {
-      @include author-mobile-background($name);
-    }
   }
 
   .section-two_image-block_shape-one {
     @include author-mobile-background("section-two_image-block_shape-one");
-  }
-
-  .author-dark .section-two_image-block_shape-one {
-    @include author-mobile-background("section-two_image-block_shape-one-dark");
   }
 
   .author-page_section-one > .coins {
@@ -413,11 +396,5 @@
       path[fill]:not([fill="none"]) { fill: currentColor; }
       path[stroke] { stroke: currentColor; }
     }
-  }
-
-  .author-dark .follow-us-block .fb a {
-    color: #ffda60;
-    background: #292812;
-    border-color: #595329;
   }
 }

@@ -1,8 +1,6 @@
 :host{display:block;min-width:0;margin:20px 0}
 .chart-exercise{--bg:#f0f8fd;--card:#fff;--ink:#0c263a;--muted:#466677;--line:#c0ddec;--accent:#0079b8;--on:#fff;--good:#187760;--bad:#b04435;--edge:#b9dcf0;display:block;box-sizing:border-box;min-width:0;border:1px solid #8fcaf2;border-radius:13px;background:var(--card);box-shadow:0 3px 0 var(--edge),0 6px 16px rgba(16,83,133,.08);overflow:hidden;}
-.chart-exercise-dark{--bg:#19384d;--card:#122c40;--ink:#eef5fa;--muted:#b7c9d7;--line:#426278;--accent:#ffcd29;--on:#0c263a;--good:#85d9bb;--bad:#ffad9a;--edge:#0d2639;border-color:#5983a1}
 .chart-exercise-header{display:grid;grid-template-columns:46px minmax(0,1fr) 16px;gap:11px;align-items:center;padding:11px 15px;list-style:none;cursor:pointer;min-height:56px;box-sizing:border-box;background:linear-gradient(155deg,#fff,#d8effc);color:var(--ink);font:700 17px/1.3 Lato,Arial,sans-serif;touch-action:manipulation}
-.chart-exercise-dark .chart-exercise-header{background:linear-gradient(145deg,#2b526d,#1d384e)}
 .chart-exercise-header::-webkit-details-marker{display:none}.chart-exercise-header::marker{content:''}
 .chart-exercise-header img{display:block;width:46px;height:38px;object-fit:contain;margin:0}
 .chart-exercise-header i{display:block;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 2px 5px auto;box-sizing:border-box}

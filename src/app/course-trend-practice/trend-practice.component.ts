@@ -9,7 +9,7 @@ import { ExampleId, Point, examples, measure, strongerExample, TIME_MAX, PRICE_M
 })
 export class TrendPracticeComponent implements OnDestroy {
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

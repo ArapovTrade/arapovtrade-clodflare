@@ -12,7 +12,7 @@
               <article>
                 <p class="library-intro-lead">Выберите направление обучения: от первых шагов на демосчёте до анализа цены, объёма, управления риском и изучения криптовалют.</p>
                 <details class="library-intro-more"><summary>Что входит в маршруты</summary><div class="library-intro-body"><p>Маршруты объединяют 32 главы бесплатного курса, 86 тематических статей и 46 практических статей с бэктестами и 138 заданиями. Переходите от объяснения к применению на графике. Закрепляйте знания в практикуме, а в торговом тренажёре анализируйте исторические графики биткоина и проверяйте результаты учебных сделок.</p></div></details>
-                <app-learning-routes lang="ru" [dark]="isDark"></app-learning-routes>
+                <app-learning-routes lang="ru" ></app-learning-routes>
                 <nav class="learning-secondary-nav" aria-label="Все материалы">
                   <a routerLink="/ru/freestudying">Все материалы</a>
                   <a routerLink="/ru/freestudying/trading-faq">Вопросы и ответы</a>
@@ -25,26 +25,16 @@
                 <!-- //Groups -->
                 <div class="groups_phone">
                   <div
-                    [ngClass]="{
-                      'side-bar_groups-wrapper': true,
-
-                      'shadow-box-dark': isDark,
-                      'shadow-box-light': !isDark,
-                    }"
-                    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                    [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                    [ngStyle]="{ background: '#ffffff' }"
                   >
                     <div
                       class="side-bar_groups-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       Фильтр по категориям
                       <hr
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #FFCD29'
-                            : '1px solid #0082CC',
-                          width: '100%',
-                        }"
+                        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                       />
                     </div>
 
@@ -52,21 +42,15 @@
                       <!-- class="inpFlex" -->
 
                       <label
-                        [ngStyle]="{
-                          color: checkedGroup.includes(group)
-                            ? isDark
+                        [ngStyle]="{ color: checkedGroup.includes(group)
+                            ? false
                               ? '#FFCD29'
                               : '#0082CC'
-                            : isDark
+                            : false
                               ? '#ffffff'
-                              : '#0C263A',
-                        }"
-                        [ngClass]="{
-                          'side-bar_groups-item': true,
-                          'side-bar_groups-item_dark': isDark,
-                          'side-bar_groups-item_light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                              : '#0C263A' }"
+                        [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         <input
                           type="checkbox"
@@ -88,26 +72,16 @@
 
                 <!-- Random pages -->
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    'random-pages_container': true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                  [ngStyle]="{ background: '#ffffff' }"
                 >
                   <div
                     class="side-bar_groups-title"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     Популярное
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -129,10 +103,7 @@
                         />
                         <span
                           class="article-title"
-                          [ngClass]="{
-                            'article-title_dark': isDark,
-                            'article-title_light': !isDark,
-                          }"
+                          [ngClass]="{ 'article-title_light': true }"
                         >
                           {{ article.titleRus }}
                         </span>
@@ -144,28 +115,13 @@
                 <!-- Our projects  -->
 
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    our_projects_container: true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ color: '#ffffff' }"
                 >
-                  <!-- [ngStyle]="{ 
-         background: isDark
-       ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-       : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-        }" -->
                   <div class="banner">
                     <img
-                      [src]="
-                        isDark
-                          ? '/assets/redesignArapovTrade/img/banner.png'
-                          : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                      "
+                      [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                       alt="" loading="lazy" decoding="async" width="328" height="512"
                     />
                   </div>
@@ -176,12 +132,7 @@
                   >
                     Наши проекты доступны каждому желающему
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -200,18 +151,9 @@
                         *ngFor="let item of projects; let i = index"
                         (mouseenter)="hoveredIndex = i"
                         (mouseleave)="hoveredIndex = null"
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #6E4D00'
-                            : '1px solid #015F95',
-                          background: isDark
-                            ? hoveredIndex === i
-                              ? 'rgba(110, 77, 0, 1)'
-                              : 'rgba(255, 205, 41, 0.20)'
-                            : hoveredIndex === i
+                        [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                               ? 'rgba(1, 95, 149, 1)'
-                              : 'rgba(0, 130, 204, 0.20)',
-                        }"
+                              : 'rgba(0, 130, 204, 0.20)' }"
                       >
                         <a [href]="item.link">{{
                           item.title

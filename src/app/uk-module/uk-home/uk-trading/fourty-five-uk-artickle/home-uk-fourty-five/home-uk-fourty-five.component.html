@@ -14,8 +14,8 @@
             <main lang="uk">
               
                  <article class="course-uk-style-001"
-                  [class.course-theme-dark]="isDark"
-                  [class.course-theme-light]="!isDark">
+
+                  [class.course-theme-light]="true">
                 <h1 class="course-uk-style-002">Безкоштовний курс трейдингу для початківців</h1>
 
 
@@ -205,8 +205,8 @@
                   > за період бара. Перевірте <a href="https://arapovtrade.com/uk/freestudying/crypto-basics#topic-05" target="_blank" rel="noopener">одиниці індикатора</a>. Біля напису «Обсяг» зазначено BTC. Отже, від початку дня до моменту знімка на Binance за цією парою проторгували приблизно 12 770 біткоїнів (12,77 K). На інших графіках обсяг можуть показувати у валюті котирування. Кількість окремих угод за цим показником визначити не можна. Далі порівняємо обсяг із рухом ціни.</p>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="uk" [topic]="0" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+                <app-chart-reading-trainer id="reading-practice-candles" lang="uk" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="uk"  data-course-practice-target=""></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які чотири ціни показує звичайний бар або японська свічка?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Відкриття, максимум, мінімум і закриття одного періоду.</p></details></div>
@@ -256,7 +256,7 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-demo-practice>
+<app-course-demo-practice id="demo-practice-account" lang="uk"  data-course-practice-target=""></app-course-demo-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які кошти використовують на деморахунку й для чого він потрібен?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>На деморахунку використовують віртуальні кошти. Він потрібен для відпрацювання подання заявок і застосування правил на доступних котируваннях без ризику втратити реальні кошти.</p></details></div>
@@ -319,8 +319,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="uk"  data-course-practice-target=""></app-course-micro-practice>
+<app-course-market-practice id="market-practice-spread" mode="spread" lang="uk"  data-course-practice-target=""></app-course-market-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Який спред між цінами купівлі 1,0850 і продажу 1,0848 у прикладі?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Різниця становить 0,0002, або 2 піпси, якщо стандартний піпс для цієї пари дорівнює 0,0001.</p></details></div>
@@ -426,7 +426,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-pending-practice>
+<app-course-pending-practice id="pending-practice-orders" lang="uk"  data-course-practice-target=""></app-course-pending-practice>
 <nav class="course-practice-cta" aria-label="Практика за темою"><a class="course-practice-cta-link" href="/uk/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика: тренажер виконання ордерів</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
@@ -508,7 +508,7 @@
 
 
 <app-research-learning-list lang="uk" chapter="ta" context="course"></app-research-learning-list>
-<app-chart-reading-trainer id="reading-practice-extrema" lang="uk" [topic]="2" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-chart-reading-trainer id="reading-practice-extrema" lang="uk" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 жовтня 2026</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Біткоїн не досяг 90 000. Де сформувався нижчий максимум?</a>
@@ -573,8 +573,8 @@
                 
 
 <app-research-learning-list lang="uk" chapter="phases" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="range" lang="uk" [dark]="isDark" id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="uk" [topic]="1" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="range" lang="uk"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-trend" lang="uk" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 вересня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">Як Nasdaq вийшов із боковика вниз і сформував нижчий максимум</a>
@@ -636,8 +636,8 @@
                 
 
 <app-research-learning-list lang="uk" chapter="pcl" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="priority" lang="uk" [dark]="isDark" id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="uk" [topic]="3" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="priority" lang="uk"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-levels" lang="uk" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 березня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Звідки почалося попереднє зростання біткоїна і за якої умови автор переглянув би сценарій зниження?</a>
@@ -695,7 +695,7 @@
                 
 
 <app-research-learning-list lang="uk" chapter="reversals" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="reversal" lang="uk" [dark]="isDark" id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="reversal" lang="uk"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 лютого 2024</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">Як на EUR/USD сформувався вищий мінімум біля підтримки</a>
@@ -730,7 +730,7 @@
 
                 
                 <app-research-learning-list lang="uk" chapter="strength" context="course"></app-research-learning-list>
-<app-course-trend-practice id="trend-practice-strength" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-trend-practice>
+<app-course-trend-practice id="trend-practice-strength" lang="uk"  data-course-practice-target=""></app-course-trend-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 березня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">Як слабшали відскоки біткоїна від 80 000</a>
@@ -780,7 +780,7 @@
 
                 
 <app-research-learning-list lang="uk" chapter="volume" context="course"></app-research-learning-list>
-<app-course-volume-practice id="volume-practice-reading" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-volume-practice>
+<app-course-volume-practice id="volume-practice-reading" lang="uk"  data-course-practice-target=""></app-course-volume-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 квітня 2025</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">Канадський долар на місячному графіку. Що показав обсяг біля підтримки?</a>
@@ -833,8 +833,8 @@
                 
 
 <app-research-learning-list lang="uk" chapter="working-with-levels" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="level-return" lang="uk" [dark]="isDark" id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="uk" [topic]="4" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="level-return" lang="uk"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-breakout" lang="uk" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 грудня 2021</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">Біткоїн повернувся в зону продажів. Що сталося з обсягом?</a>
@@ -875,7 +875,7 @@
                 
 
 <app-research-learning-list lang="uk" chapter="wyckoff" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="uk" [dark]="isDark" id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="uk"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 листопада 2021</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Чому на графіку ефіру можна було припустити розподіл</a>
@@ -930,8 +930,8 @@
                 
 
 <app-research-learning-list lang="uk" chapter="effort" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="effort-result" lang="uk" [dark]="isDark" id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+<app-course-chart-exercise exerciseId="effort-result" lang="uk"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-market-practice id="market-practice-effort" mode="effort" lang="uk"  data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 травня 2022</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Чому великі покупки не підняли ціну біткоїна вище 30 000</a>
@@ -1006,7 +1006,7 @@
 
                 
                 <app-research-learning-list lang="uk" chapter="entry" context="course"></app-research-learning-list>
-<app-course-entry-practice id="entry-practice-setup" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-entry-practice>
+<app-course-entry-practice id="entry-practice-setup" lang="uk"  data-course-practice-target=""></app-course-entry-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 жовтня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Корекція індексу долара. Навіщо чекати на реакцію ціни біля рівня?</a>
@@ -1085,7 +1085,7 @@
 
                 
                 <app-research-learning-list lang="uk" chapter="size" context="course"></app-research-learning-list>
-                <app-course-market-practice id="market-practice-size" mode="size" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+                <app-course-market-practice id="market-practice-size" mode="size" lang="uk"  data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 травня 2023</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Де планувався стоп відносно зони 28 200 на графіку біткоїна?</a>
@@ -1106,7 +1106,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-discipline-practice>
+<app-course-discipline-practice id="discipline-practice-stop" lang="uk"  data-course-practice-target=""></app-course-discipline-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Які дії в розділі пов’язують зі страхом і жадібністю?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Через страх пропустити рух трейдер входить без запланованого відкату. Через страх визнати збиток скасовує стоп. Через жадібність може збільшити позицію понад план.</p></details></div>
@@ -1216,7 +1216,7 @@
 
                 
 <app-research-learning-list lang="uk" chapter="indicatorsInTrading" context="course"></app-research-learning-list>
-<app-course-sma-practice id="sma-practice-average" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-sma-practice>
+<app-course-sma-practice id="sma-practice-average" lang="uk"  data-course-practice-target=""></app-course-sma-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Що відображає торговий індикатор?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Розрахунок за вибраними даними. Для його використання потрібно розуміти формулу, період і умови сигналу.</p></details></div>
@@ -1398,7 +1398,7 @@
 
                 
                 <app-research-learning-list lang="uk" chapter="howToLeave" context="course"></app-research-learning-list>
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="uk"  data-course-practice-target=""></app-course-micro-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 лютого 2024</time></span>
                   <a href="/uk/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">За якої ціни закриття довелося б переглянути сценарій зростання золота?</a>
@@ -1655,7 +1655,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="uk" [dark]="isDark" data-course-practice-target=""></app-course-journal-practice>
+<app-course-journal-practice id="journal-practice-review" lang="uk"  data-course-practice-target=""></app-course-journal-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Перевір себе</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Що потрібно записувати про кожну угоду в журнал?</p><details class="course-selfcheck-answer"><summary>Показати відповідь</summary><p>Запишіть дату й час, інструмент, напрямок, обсяг, причину входу, стоп і ціль. Зазначте фактичні ціни входу й виходу, витрати та результат до й після них. Окремо можна зазначити свій стан.</p></details></div>
@@ -1719,29 +1719,12 @@
                 [ngClass]="{
                   'next-page-block': true,
                 }"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'rgba(255, 255, 255, 0.05)'
-                    : 'rgba(255, 255, 255, 0.05)',
-                  border: isDark
-                    ? 'rgba(46, 46, 46, 1)'
-                    : 'rgba(0, 130, 204, 0.15)',
-                }"
+                [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
               >
                 <a
                   [routerLink]="navigation.previous" rel="prev"
-                  [ngClass]="{
-                    previous_page: true,
-
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <svg
                     class="previous_page_svg"
@@ -1767,18 +1750,8 @@
                 </a>
                 <a
                   [routerLink]="navigation.next" rel="next"
-                  [ngClass]="{
-                    next_page: true,
-
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <span class="previous_page_text-block">
                     НАСТУПНА <span class="page_none_block">СТАТТЯ</span>
@@ -1806,48 +1779,31 @@
               <div class="main-container_side-bar_groups">
                 <div class="groups_phone">
                   <div
-                    [ngClass]="{
-                      'side-bar_groups-wrapper': true,
-
-
-                      'shadow-box-dark': isDark,
-                      'shadow-box-light': !isDark,
-                    }"
-                    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                    [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                    [ngStyle]="{ background: '#ffffff' }"
                   >
                     <div
                       class="side-bar_groups-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       Фільтр за категоріями
                       <hr
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #FFCD29'
-                            : '1px solid #0082CC',
-                          width: '100%',
-                        }"
+                        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                       />
                     </div>
 
 
                     <div *ngFor="let group of ukrGroups">
                       <label
-                        [ngStyle]="{
-                          color: checkedGroup.includes(group)
-                            ? isDark
+                        [ngStyle]="{ color: checkedGroup.includes(group)
+                            ? false
                               ? '#FFCD29'
                               : '#0082CC'
-                            : isDark
+                            : false
                               ? '#ffffff'
-                              : '#0C263A',
-                        }"
-                        [ngClass]="{
-                          'side-bar_groups-item': true,
-                          'side-bar_groups-item_dark': isDark,
-                          'side-bar_groups-item_light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                              : '#0C263A' }"
+                        [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         <input
                           type="checkbox"
@@ -1870,26 +1826,16 @@
 
                 <!-- Random pages -->
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    'random-pages_container': true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                  [ngStyle]="{ background: '#ffffff' }"
                 >
                   <div
                     class="side-bar_groups-title"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     Популярне
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -1912,10 +1858,7 @@
                         />
                         <span
                           class="article-title"
-                          [ngClass]="{
-                            'article-title_dark': isDark,
-                            'article-title_light': !isDark,
-                          }"
+                          [ngClass]="{ 'article-title_light': true }"
                         >
                           {{ article.titleUkr }}
                         </span>
@@ -1929,28 +1872,13 @@
 
 
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    our_projects_container: true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ color: '#ffffff' }"
                 >
-                  <!-- [ngStyle]="{  
-          background: isDark
-        ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-        : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-         }" -->
                   <div class="banner">
                     <img
-                      [src]="
-                        isDark
-                          ? '/assets/redesignArapovTrade/img/banner.png'
-                          : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                      "
+                      [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                       alt="" loading="lazy" decoding="async" width="328" height="512"
                     />
                   </div>
@@ -1961,12 +1889,7 @@
                   >
                     Наші проєкти доступні всім
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -1986,18 +1909,9 @@
                         *ngFor="let item of projects; let i = index"
                         (mouseenter)="hoveredIndex = i"
                         (mouseleave)="hoveredIndex = null"
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #6E4D00'
-                            : '1px solid #015F95',
-                          background: isDark
-                            ? hoveredIndex === i
-                              ? 'rgba(110, 77, 0, 1)'
-                              : 'rgba(255, 205, 41, 0.20)'
-                            : hoveredIndex === i
+                        [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                               ? 'rgba(1, 95, 149, 1)'
-                              : 'rgba(0, 130, 204, 0.20)',
-                        }"
+                              : 'rgba(0, 130, 204, 0.20)' }"
                       >
                         <a [href]="item.link">{{
                           item.title
@@ -2008,13 +1922,13 @@
                 </div>
 
 
-                <div class="mentor-card" [class.shadow-box-dark]="isDark" [class.shadow-box-light]="!isDark">
-                  <span class="mentor-title" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">
+                <div class="mentor-card"  [class.shadow-box-light]="true">
+                  <span class="mentor-title"  [class.gradient-blue]="true">
                     Хочете навчатися з наставником?
                   </span>
                   <p>На графіку розберемо, де відкрити угоду, як обмежити ризик і коли зафіксувати прибуток.</p>
                   <a class="mentor-link" routerLink="/uk/studying"
-                     [class.gradient-block-orange]="isDark" [class.gradient-block-blue]="!isDark">
+                      [class.gradient-block-blue]="true">
                     Переглянути програму курсу
                   </a>
                 </div>

@@ -6,9 +6,8 @@ import {
   OnInit,
   DOCUMENT
 } from '@angular/core';
-import { Subscription } from 'rxjs';
 
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { LangService } from '../../../../servises/lang.service';
@@ -26,7 +25,6 @@ export class UkStudyingHomeComponent
     private router: Router,
     private meta: Meta,
     private cdr: ChangeDetectorRef,
-    private themeService: ThemeservService,
     @Inject(DOCUMENT) private document: Document,
     private titleService: Title,
     private lang: LangService,
@@ -38,7 +36,7 @@ export class UkStudyingHomeComponent
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
@@ -170,23 +168,15 @@ this.meta.updateTag({
   content: ogImageAlt,
 });
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

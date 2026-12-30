@@ -13,9 +13,8 @@ import { ActivatedRoute } from '@angular/router';
 
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
-import { Subscription } from 'rxjs';
 declare var AOS: any;
 
 @Component({
@@ -34,12 +33,11 @@ export class RuCryptoHomepageComponent
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
-    private themeService: ThemeservService,
     private route: ActivatedRoute,
   ) {}
 
   ngAfterViewInit() {}
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
@@ -168,10 +166,7 @@ export class RuCryptoHomepageComponent
 
     this.addWebSiteSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
 
     this.route.fragment.subscribe((fragment) => {
@@ -182,10 +177,7 @@ export class RuCryptoHomepageComponent
   }
 
   readonly scrollToFragment = injectTargetScroll(50);
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;
@@ -219,12 +211,10 @@ export class RuCryptoHomepageComponent
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
 

@@ -1,12 +1,8 @@
-// Native light/dark design. Only the route page and browser-added progress controls use these rules.
+// Native light design. Only the route page and browser-added progress controls use these rules.
 .learning-panel,.learning-mark {
   --lp-text:#0c263a;--lp-muted:#456575;--lp-link:#0073b3;--lp-line:#dce9f1;--lp-border:#afd9f4;
   --lp-panel:#f4faff;--lp-card:#fff;--lp-select:#e9f5fd;--lp-button-text:#fff;
   box-sizing:border-box;color:var(--lp-text);font-family:Lato,Arial,sans-serif;font-size:15px;line-height:1.5;
-}
-.learning-dark,.dark-theme-main-cont .learning-mark {
-  --lp-text:#eef5fa;--lp-muted:#b7c9d7;--lp-link:#ffcd29;--lp-line:#345164;--lp-border:#3e637a;
-  --lp-panel:#122c40;--lp-card:#19384d;--lp-select:#244658;--lp-button-text:#0c263a;
 }
 // Keep the viewport stable when the selected route changes the document height.
 // Scoped to the interactive routes page; other pages retain browser anchoring.
@@ -99,14 +95,13 @@
 @media(max-width:650px){.learning-panel .learning-resume .learning-button{width:100%}}
 
 .learning-panel .learning-route-card{position:relative;box-shadow:0 3px 9px rgba(13,55,80,.055)}
-// A unified glass material for the ten route controls, with a separate selected surface.
-#learning-routes:not(.learning-dark) {
+#learning-routes {
   background:#fff;border-color:#dce2e7;
   box-shadow:0 4px 14px rgba(25,44,55,.045);
 }
 #learning-routes .learning-route-grid{gap:12px}
 #learning-routes .learning-route-card {
-  --route-accent:#607383;--route-edge:#c9d3d9;--route-dark-edge:#50697a;
+  --route-accent:#607383;--route-edge:#c9d3d9;
   border:1px solid var(--route-edge);border-radius:17px;
   background:transparent;
   box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11);
@@ -116,18 +111,12 @@
 @media(prefers-reduced-motion:reduce){#learning-routes .learning-route-card{transition:none}
 }
 #learning-routes .learning-route-card .learning-select-symbol{color:var(--route-accent)}
-#learning-routes:not(.learning-dark) .learning-route-card:not(.learning-active) .learning-card-count{color:#456575;font-weight:600}
+#learning-routes .learning-route-card:not(.learning-active) .learning-card-count {color:#456575;font-weight:600}
 #learning-routes .learning-route-card.learning-active{border-color:var(--lp-link);background:transparent;box-shadow:inset 1px 2px 2px rgba(255,255,255,.95),inset -1px -2px 2px rgba(40,64,78,.10),0 3px 7px rgba(25,50,65,.11)}
 #learning-routes .learning-route-card.learning-active .learning-select-symbol,#learning-routes .learning-route-card.learning-active .learning-card-count{color:var(--lp-link)}
 #learning-routes .learning-route-card:focus-visible{outline:2px solid var(--lp-link);outline-offset:3px}
 #learning-routes .learning-route-card .learning-mini-progress{background:rgba(90,100,105,.16);box-shadow:inset 0 1px 2px rgba(31,52,65,.10)}
 #learning-routes .learning-route-card .learning-mini-progress span{background:var(--lp-link)}
-#learning-routes.learning-dark .learning-route-card{background:transparent;border-color:var(--route-dark-edge);box-shadow:inset 0 2px 3px rgba(255,255,255,.13),inset 0 -2px 4px rgba(0,0,0,.22),0 6px 16px rgba(0,0,0,.23)}
-#learning-routes.learning-dark .learning-route-card .learning-select-symbol{color:#b7c9d7}
-#learning-routes.learning-dark .learning-route-card .learning-mini-progress{background:var(--route-dark-edge)}
-#learning-routes.learning-dark .learning-route-card .learning-mini-progress span{background:var(--lp-link)}
-#learning-routes.learning-dark .learning-route-card.learning-active{border-color:var(--lp-link)}
-#learning-routes.learning-dark .learning-route-card.learning-active .learning-select-symbol{color:var(--lp-link)}
 @media(max-width:650px){#learning-routes .learning-route-grid{gap:10px}}
 .learning-fragment-alias{position:absolute;top:0;left:0;width:0;height:0;scroll-margin-top:24px}
 
@@ -161,9 +150,6 @@
 .course-dashboard .learning-mark-chapter button.learning-button-done{
   color:#187760!important;-webkit-text-fill-color:#187760!important;border-color:#82c7b3;background:#eef9f4!important
 }
-.dark-theme-main-cont .course-dashboard .learning-mark-chapter button.learning-button-done{
-  color:#a7efd8!important;-webkit-text-fill-color:#a7efd8!important;border-color:#6cbba4;background:#183e38!important
-}
 .course-dashboard .learning-mark-chapter a.learning-map-link.learning-button{
   display:inline-flex;min-height:44px;width:auto;max-width:100%;border:1px solid transparent;
   background:none!important;box-shadow:none!important;color:var(--lp-link)!important;
@@ -186,11 +172,8 @@
   padding:8px 12px;font:400 14px/1.35 Lato,Arial,sans-serif!important;
   color:#006ca5!important;-webkit-text-fill-color:#006ca5!important;text-decoration:none!important;text-align:center;touch-action:manipulation
 }
-.free-courses_main-container main article.course-theme-dark .course-dashboard .course-return-nav a.course-return-link{
-  background:#19384d!important;border-color:#537991;color:#b5def6!important;-webkit-text-fill-color:#b5def6!important
-}
 .course-return-nav a.course-return-link:focus-visible{outline:2px solid #007db5;outline-offset:3px}
-@media(hover:hover) and (pointer:fine){.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link:hover{border-color:#007db5;background:#f0f8fd!important}.free-courses_main-container main article.course-theme-dark .course-dashboard .course-return-nav a.course-return-link:hover{background:#244658!important}}
+@media(hover:hover) and (pointer:fine){.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link:hover{border-color:#007db5;background:#f0f8fd!important}}
 @media(max-width:600px){.course-dashboard .course-return-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 13px!important}.free-courses_main-container main article .course-dashboard .course-return-nav a.course-return-link{font-size:13px!important;padding:8px 7px;min-height:44px;width:100%;white-space:normal}}
 
 /* Practical articles use the existing course completion card and two separate native return links. */
@@ -208,9 +191,6 @@
 .learning-research-completion .learning-mark-applied button.learning-button-done{
   color:#187760!important;-webkit-text-fill-color:#187760!important;border-color:#82c7b3;background:#eef9f4!important
 }
-.dark-theme-main-cont .learning-research-completion .learning-mark-applied button.learning-button-done{
-  color:#a7efd8!important;-webkit-text-fill-color:#a7efd8!important;border-color:#6cbba4;background:#183e38!important
-}
 .learning-study-return-nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:10px 0 13px}
 .learning-study-return-nav a.course-return-link{
   display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;box-sizing:border-box;
@@ -218,11 +198,8 @@
   padding:8px 12px;font:400 14px/1.35 Lato,Arial,sans-serif!important;
   color:#006ca5!important;-webkit-text-fill-color:#006ca5!important;text-decoration:none!important;text-align:center;touch-action:manipulation
 }
-.dark-theme-main-cont .learning-study-return-nav a.course-return-link{
-  background:#19384d!important;border-color:#537991;color:#b5def6!important;-webkit-text-fill-color:#b5def6!important
-}
 .learning-study-return-nav a.course-return-link:focus-visible{outline:2px solid #007db5;outline-offset:3px}
-@media(hover:hover) and (pointer:fine){.learning-study-return-nav a.course-return-link:hover{border-color:#007db5;background:#f0f8fd!important}.dark-theme-main-cont .learning-study-return-nav a.course-return-link:hover{background:#244658!important}}
+@media(hover:hover) and (pointer:fine){.learning-study-return-nav a.course-return-link:hover{border-color:#007db5;background:#f0f8fd!important}}
 @media(max-width:600px){
   .learning-research-completion .learning-mark-applied{padding:12px}
   .learning-study-return-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 13px}
@@ -256,9 +233,6 @@
 }
 .free-courses_main-container main article .course-dashboard .course-return-nav a.learning-route-next,
 .learning-study-return-nav a.learning-route-next{background:#0073b3!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#0073b3}
-.dark-theme-main-cont .learning-route-next{background:#ffcd29!important;color:#10283b!important;-webkit-text-fill-color:#10283b!important;border-color:#ffcd29!important}
-.free-courses_main-container main article.course-theme-dark .course-dashboard .course-return-nav a.learning-route-next,
-.dark-theme-main-cont .learning-study-return-nav a.learning-route-next{background:#ffcd29!important;color:#10283b!important;-webkit-text-fill-color:#10283b!important;border-color:#ffcd29!important}
 @media(max-width:600px){
   .course-dashboard .course-return-nav .learning-route-next,
   .learning-study-return-nav .learning-route-next{grid-column:1/-1;width:100%;margin-left:0}

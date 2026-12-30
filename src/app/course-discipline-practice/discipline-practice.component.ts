@@ -6,7 +6,7 @@ import { entry, originalStop, widenedStop, target, quantity, choices, scenarios,
 @Component({selector:'app-course-discipline-practice',standalone:true,templateUrl:'./discipline-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./discipline-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
 export class DisciplinePracticeComponent implements OnDestroy {
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

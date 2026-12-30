@@ -46,7 +46,7 @@ const ZONES = [
 })
 export class ForexSessionsComponent {
   readonly lang = input.required<'ru' | 'uk' | 'en'>();
-  readonly dark = input(false);
+
   readonly copy = computed(() => COPY[this.lang()]);
   readonly sessions = SESSIONS;
   readonly date = signal('');

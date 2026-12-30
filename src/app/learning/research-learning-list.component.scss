@@ -10,15 +10,6 @@
   background: var(--research-panel); border: 1px solid var(--research-border); border-radius: 9px;
   font: 400 15px/1.45 Lato, Arial, sans-serif; color:var(--research-text);
 }
-:host-context(.dark-theme-main-cont) .research-learning-list,
-:host-context(.learning-dark) .research-learning-list {
-  --research-text: var(--lp-text,#e3f0fa);
-  --research-link: var(--lp-link,#a9dfff);
-  --research-border: var(--lp-line,#385263);
-  --research-panel: var(--lp-panel,#173141);
-  --research-muted: var(--lp-muted,#bbd0df);
-  --research-done:#58c394;
-}
 .research-learning-list > summary {
   display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none; min-height:30px;
 }

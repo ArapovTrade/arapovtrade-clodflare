@@ -1,5 +1,4 @@
 :host{display:block;min-width:0;--replay-text:var(--pp-text,#0c263a);--replay-muted:var(--pp-muted,#456575);--replay-link:var(--pp-link,#0073b3);--replay-border:var(--pp-border,#afd9f4);--replay-line:var(--pp-line,#dce9f1);--replay-panel:var(--pp-panel,#f2f8fc);--replay-card:var(--pp-card,#fff);--replay-selected:var(--pp-selected,#e9f5fd);--replay-button:var(--pp-button,#fff);--replay-chart-bg:#f8fbfd;--replay-grid:#d9e5ed;--replay-axis:#587486;--replay-up:#27896b;--replay-down:#cc654f;--replay-profit-text:#18775e;--replay-loss-text:#b64b3c;--replay-support:#147d89;--replay-resistance:#a66512}
-:host-context(.dark-theme-main-cont){--replay-chart-bg:#122b3d;--replay-grid:#345164;--replay-axis:#b7c9d7;--replay-up:#80d2b3;--replay-down:#eca78e;--replay-profit-text:#80d2b3;--replay-loss-text:#eca78e;--replay-support:#007d89;--replay-resistance:#8a4e00}
 .replay-section{position:relative;min-width:0;color:var(--replay-text);font:400 16px/1.5 Lato,Arial,sans-serif;scroll-margin-top:80px;margin:48px 0 8px;padding:0;border:1px solid var(--replay-border);border-radius:15px;background:var(--replay-card);box-shadow:0 5px 17px rgba(0,61,100,.07);}
 .replay-entry-anchor{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:80px}
 .replay-section *, .replay-section *::before,.replay-section *::after{box-sizing:border-box}
@@ -69,9 +68,7 @@
 
 /* User-reviewed source annotations, distinct from the learner's stop and target. */
 :host{--replay-author:#005ca8;--replay-author-red:#ba3a35;--replay-author-red-bg:rgba(186,58,53,.09);--replay-focus:#005fa6;--replay-focus-bg:rgba(0,126,200,.075);--replay-author-bg:rgba(0,126,200,.075)}
-:host-context(.dark-theme-main-cont){--replay-author:#8ad0ff;--replay-author-red:#ff9790;--replay-author-red-bg:rgba(255,151,144,.13);--replay-focus:#acdfff;--replay-focus-bg:rgba(90,175,235,.13);--replay-author-bg:rgba(90,175,235,.13)}
 .replay-chart-compact{--replay-focus:#66558c;--replay-focus-bg:rgba(102,85,140,.07)}
-:host-context(.dark-theme-main-cont) .replay-chart-compact{--replay-focus:#d4c4f1;--replay-focus-bg:rgba(174,151,218,.13)}
 .replay-author-level{stroke:var(--replay-author);stroke-width:1.85;stroke-dasharray:7 4;opacity:1;pointer-events:none}
 .replay-author-zone{fill:var(--replay-author-bg);pointer-events:none}
 .replay-author-level.replay-author-bearish{stroke:var(--replay-author-red)}

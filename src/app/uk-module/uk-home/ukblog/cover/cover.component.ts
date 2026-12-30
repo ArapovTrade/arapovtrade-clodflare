@@ -24,7 +24,7 @@ import { MetaservService } from '../../../../servises/metaserv.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 
 @Component({
     selector: 'app-cover',
@@ -48,7 +48,6 @@ export class CoverComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private searchSer: SearchServiceService,
     private languageService: ServLangueageService,
-    private themeService: ThemeservService,
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
     private meta: Meta,
@@ -68,11 +67,11 @@ export class CoverComponent implements OnInit, OnDestroy {
   }
   menuOpen: boolean = false;
   isMenuOpen = false;
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   private routerSubscription!: Subscription;
-  private themeSubscription!: Subscription;
+
   openMenu() {
     this.isMenuOpen = true;
   }
@@ -108,10 +107,7 @@ export class CoverComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     // this.routerSubscription = this.router.events.subscribe((event) => {
     //   if (event instanceof NavigationEnd) {
@@ -150,16 +146,9 @@ export class CoverComponent implements OnInit, OnDestroy {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
-  }
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
 
-    this.refreshAOS();
   }
+
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {

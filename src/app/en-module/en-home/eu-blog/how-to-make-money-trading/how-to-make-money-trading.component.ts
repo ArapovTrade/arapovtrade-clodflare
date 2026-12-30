@@ -1,10 +1,9 @@
 import { libraryProjects } from '../../../../servises/library-projects';
 
 import { Component, inject, OnInit, DOCUMENT } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { injectArticleNavigation } from '../../../../servises/article-navigation';
 import { ArticlesService } from '../../../../servises/articles.service';
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 
 @Component({
     selector: 'app-en-how-to-make-money-trading',
@@ -15,7 +14,7 @@ import { ThemeservService } from '../../../../servises/themeserv.service';
 export class HowToMakeMoneyTradingEnComponent implements OnInit {
   private readonly document = inject(DOCUMENT);
   private readonly articles = inject(ArticlesService);
-  private readonly dark = toSignal(inject(ThemeservService).getTheme(), { initialValue: false });
+
   readonly navigation = injectArticleNavigation();
   readonly groups = this.articles.getEnglishGroups();
   readonly checkedGroup = this.articles.selectedGroups;
@@ -24,9 +23,7 @@ export class HowToMakeMoneyTradingEnComponent implements OnInit {
   readonly projects = libraryProjects('en');
   hoveredIndex: number | null = null;
 
-  get isDark(): boolean {
-    return this.dark();
-  }
+
 
   ngOnInit(): void {
     for (const item of this.articles.ukrArtickles) {

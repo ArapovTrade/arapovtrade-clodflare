@@ -1,4 +1,4 @@
-<section class="calculator" [class.dark]="dark()" aria-labelledby="forex-lot-title">
+<section class="calculator"  aria-labelledby="forex-lot-title">
  <h3 id="forex-lot-title">{{copy().title}}</h3>
  <div class="modes" role="group" [attr.aria-label]="copy().title">
   <button type="button" [attr.aria-pressed]="mode()==='value'" (click)="mode.set('value')">{{copy().value}}</button>

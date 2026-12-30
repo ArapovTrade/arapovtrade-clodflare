@@ -30,7 +30,7 @@
 
 <!-- RU educational illustration: forex111-ru.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/forex111-ru.webp.webp" /><img src="/assets/img/content/forex111-ru.webp" width="2800" height="1576" alt="EUR является базовой валютой, USD валютой котировки: 1 EUR равен 1,10 USD; пип EUR/USD обычно 0,0001, при 100000 EUR его стоимость 10 USD до расходов" class="pictureImg" loading="lazy" style="display: block; width: 100%; max-width: 800px; height: auto; max-height: none; object-fit: contain; margin: 28px auto;"></picture></div>
-<app-forex-lot lang="ru" [dark]="isDark"></app-forex-lot>
+<app-forex-lot lang="ru" ></app-forex-lot>
 </div></details>
 <details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03" style="margin-top: 32px; margin-bottom: 24px;">Лонг и шорт: покупка и продажа валютной пары</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Лонг</span></dfn> по EUR/USD рассчитывает на рост евро относительно доллара. <dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">Шорт</span></dfn> рассчитывает на его снижение. При продаже пары первая валюта продаётся относительно второй; экономический смысл противоположен покупке. В маржинальном контракте порядок открытия и расчёта результата определяется договором: не обязательно происходит заём наличных евро, как при классическом шорте акций.</p>
@@ -82,7 +82,7 @@
 
 <!-- RU educational illustration: forex222-ru.webp -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/forex222-ru.webp.webp" /><img src="/assets/img/content/forex222-ru.webp" width="1536" height="1024" alt="Торговые сессии в разных часовых поясах. Лондон и Нью-Йорк часть дня работают одновременно. Для конкретной пары важны новости и часы торговли у посредника." class="pictureImg" loading="lazy" style="display: block; width: 100%; max-width: 800px; height: auto; max-height: none; object-fit: contain; margin: 28px auto;"></picture></div>
-<app-forex-sessions lang="ru" [dark]="isDark"></app-forex-sessions>
+<app-forex-sessions lang="ru" ></app-forex-sessions>
 <p>В разделе <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=412s" target="_blank" rel="noopener">«Торговые сессии»</a> я объясняю, зачем начинающему отделять активные часы от постоянного наблюдения за экраном. Выберите рабочее окно и заранее проверьте новости. Само движение цены в любое время дня ещё не даёт основания для сделки.</p>
 <p>Сверяйте расписание с часовым поясом терминала и переходом на летнее время: разные страны переводят часы в разные даты. Перед новостями и после выходных возможны расширение спреда и исполнение по менее выгодной цене. Активная сессия не отменяет эти условия.</p>
 </div></details>
@@ -101,7 +101,7 @@
 <p>До реальной сделки запишите основание входа, денежный риск и условие выхода. Общая последовательность обучения изложена в <a href="https://arapovtrade.com/ru/freestudying/trading-for-beginners#topic-04" target="_blank" rel="noopener">руководстве для начинающего трейдера</a>. Если выбран валютный фьючерс, изучите его отдельную спецификацию и биржевую механику в материале о <a href="https://arapovtrade.com/ru/freestudying/how-exchange-works#topic-08" target="_blank" rel="noopener">работе биржи</a>. OTC-котировка, биржевой контракт и объём конкретной площадки не являются одним и тем же инструментом.</p>
 
 </div></details>
-<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="ru" mode="spread" [dark]="isDark"></app-course-market-practice>
+<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="ru" mode="spread" ></app-course-market-practice>
 <h2 id="topic-10" style="margin-top: 32px; margin-bottom: 24px;">Часто задаваемые вопросы</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Что такое Форекс?</span></summary><div class="library-faq-answer"><p>Это международный рынок обмена валют. Цена пары показывает стоимость первой валюты во второй. Большая часть валютных операций проходит вне одной биржи; продукт розничного клиента нужно уточнить в договоре.</p></div></details>
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>Что такое своп за перенос позиции?</span></summary><div class="library-faq-answer"><p>Это списание или начисление при удержании через расчётную границу посредника. Оно зависит от направления, рыночных ставок переноса, комиссий и календаря. Тройное начисление в среду характерно не для каждого случая.</p></div></details>
@@ -116,29 +116,12 @@
                [ngClass]="{
                  'next-page-block': true,
                }"
-               [ngStyle]="{
-                 background: isDark
-                   ? 'rgba(255, 255, 255, 0.05)'
-                   : 'rgba(255, 255, 255, 0.05)',
-                 border: isDark
-                   ? 'rgba(46, 46, 46, 1)'
-                   : 'rgba(0, 130, 204, 0.15)',
-               }"
+               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{
-                   previous_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <svg
                    class="previous_page_svg"
@@ -164,18 +147,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{
-                   next_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <span class="previous_page_text-block">
                    СЛЕДУЮЩАЯ <span class="page_none_block">СТАТЬЯ</span>
@@ -204,27 +177,16 @@
                <!-- //Groups -->
                <div class="groups_phone">
                  <div
-                   [ngClass]="{
-                     'side-bar_groups-wrapper': true,
-
-
-                     'shadow-box-dark': isDark,
-                     'shadow-box-light': !isDark,
-                   }"
-                   [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                   [ngStyle]="{ background: '#ffffff' }"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                     [ngStyle]="{ color: '#0C263A' }"
                    >
                      Фильтр по категориям
                      <hr
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #FFCD29'
-                           : '1px solid #0082CC',
-                         width: '100%',
-                       }"
+                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                      />
                    </div>
 
@@ -234,21 +196,15 @@
 
 
                      <label
-                       [ngStyle]="{
-                         color: checkedGroup.includes(group)
-                           ? isDark
+                       [ngStyle]="{ color: checkedGroup.includes(group)
+                           ? false
                              ? '#FFCD29'
                              : '#0082CC'
-                           : isDark
+                           : false
                              ? '#ffffff'
-                             : '#0C263A',
-                       }"
-                       [ngClass]="{
-                         'side-bar_groups-item': true,
-                         'side-bar_groups-item_dark': isDark,
-                         'side-bar_groups-item_light': !isDark,
-                       }"
-                       [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                             : '#0C263A' }"
+                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                       [ngStyle]="{ color: '#0C263A' }"
                      >
                        <input
                          type="checkbox"
@@ -271,26 +227,16 @@
 
                <!-- Random pages -->
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   'random-pages_container': true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                 [ngStyle]="{ background: '#ffffff' }"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                   [ngStyle]="{ color: '#0C263A' }"
                  >
                    Популярное
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -313,10 +259,7 @@
                        />
                        <span
                          class="article-title"
-                         [ngClass]="{
-                           'article-title_dark': isDark,
-                           'article-title_light': !isDark,
-                         }"
+                         [ngClass]="{ 'article-title_light': true }"
                        >
                          {{ article.titleRus }}
                        </span>
@@ -330,30 +273,13 @@
 
 
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   our_projects_container: true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ color: '#ffffff' }"
                >
-                 <!-- [ngStyle]="{
-        background: isDark
-      ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-      : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-
-
-       }" -->
                  <div class="banner">
                    <img
-                     [src]="
-                       isDark
-                         ? '/assets/redesignArapovTrade/img/banner.png'
-                         : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                     "
+                     [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                      alt="" loading="lazy" decoding="async" width="328" height="512"
                    />
                  </div>
@@ -364,12 +290,7 @@
                  >
                    Наши проекты доступны каждому желающему
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -390,18 +311,9 @@
                        *ngFor="let item of projects; let i = index"
                        (mouseenter)="hoveredIndex = i"
                        (mouseleave)="hoveredIndex = null"
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #6E4D00'
-                           : '1px solid #015F95',
-                         background: isDark
-                           ? hoveredIndex === i
-                             ? 'rgba(110, 77, 0, 1)'
-                             : 'rgba(255, 205, 41, 0.20)'
-                           : hoveredIndex === i
+                       [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                              ? 'rgba(1, 95, 149, 1)'
-                             : 'rgba(0, 130, 204, 0.20)',
-                       }"
+                             : 'rgba(0, 130, 204, 0.20)' }"
                      >
                        <a [href]="item.link">{{
                          item.title

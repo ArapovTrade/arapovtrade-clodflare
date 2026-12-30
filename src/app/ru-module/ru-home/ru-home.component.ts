@@ -10,9 +10,8 @@ import {
   DOCUMENT
 } from '@angular/core';
 
-import { Subscription } from 'rxjs';
 declare var AOS: any;
-import { ThemeservService } from '../../servises/themeserv.service';
+
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { FormGroup } from '@angular/forms';
@@ -36,8 +35,6 @@ export class RuHomeComponent implements OnInit, AfterViewInit, OnDestroy {
     private titleService: Title,
     private lang: LangService,
     private cdr: ChangeDetectorRef,
-    private themeService: ThemeservService,
-
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
   ) {
@@ -63,7 +60,7 @@ export class RuHomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
@@ -225,10 +222,7 @@ this.meta.updateTag({
 
 
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   }
 
@@ -236,20 +230,13 @@ this.meta.updateTag({
     this.router.navigateByUrl('/ru/studying');
   }
 
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
 
-    this.refreshAOS();
-  }
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {

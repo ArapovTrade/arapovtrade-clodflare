@@ -10,7 +10,7 @@ import { closes, periods, firstBar, startBar, graph, ticks, xAt, yAt, smaAt, clo
 })
 export class SmaPracticeComponent implements OnDestroy {
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

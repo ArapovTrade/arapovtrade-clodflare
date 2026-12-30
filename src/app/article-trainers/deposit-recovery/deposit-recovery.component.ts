@@ -39,7 +39,7 @@ const COPY = {
 })
 export class DepositRecoveryComponent {
   readonly lang=input.required<'ru'|'uk'|'en'>();
-  readonly dark=input(false);
+
   readonly copy=computed(()=>COPY[this.lang()]);
   readonly equity=signal(10000);
   readonly lossPercent=signal(20);

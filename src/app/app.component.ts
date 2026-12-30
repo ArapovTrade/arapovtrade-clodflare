@@ -40,7 +40,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
 import { MetaservService } from './servises/metaserv.service';
 
-import { ThemeservService } from './servises/themeserv.service';
+
 import { Subscription } from 'rxjs';
 @Component({
     selector: 'app-root',
@@ -51,8 +51,8 @@ import { Subscription } from 'rxjs';
 export class AppComponent implements OnInit, OnDestroy {
   private lastPagePath?: string;
   private routerSubscription!: Subscription;
-  private themeSubscription!: Subscription;
-  isDark!: boolean;
+
+
 
   dropdownOpen = false;
   checkLang!: number;
@@ -78,7 +78,6 @@ export class AppComponent implements OnInit, OnDestroy {
     private titleService: Title,
     private metaTegServ: MetaservService,
     @Inject(DOCUMENT) private document: Document,
-    private themeServ: ThemeservService,
     private readonly contactDialog: ContactDialogService,
     private readonly injector: Injector,
     private readonly zone: NgZone,
@@ -168,9 +167,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.contactDialog.openRequests.pipe(takeUntil(this.destroy$)).subscribe(() => this.openContact(true));
-    this.themeSubscription = this.themeServ.getTheme().subscribe((data) => {
-      this.isDark = data;
-    });
+
     this.routerSubscription = this.router.events.subscribe((event) => {
       if (typeof window === 'undefined') return;
       // Following a footer link to the current page does not emit NavigationEnd.
@@ -635,9 +632,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
 
   //popup

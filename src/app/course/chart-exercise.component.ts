@@ -26,7 +26,7 @@ const ui = {
 export class ChartExerciseComponent {
  @Input({required:true}) exerciseId!:ExerciseId;
  @Input() lang:ExerciseLang='ru';
- @Input() dark=false;
+
 
  readonly opened=signal(false);
  constructor(){

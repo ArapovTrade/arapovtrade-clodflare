@@ -18,7 +18,7 @@ export class LearningRoutesComponent implements OnDestroy {
   private scrollCancel?: AbortController;
   private hashChange?: () => void;
   @Input({required: true}) lang!: LearningLanguage;
-  @Input() dark = false;
+
   readonly routes = learningRoutes;
   readonly total = learningUnitIds.size;
   readonly researchTotal = researchLearningTopics.length;

@@ -24,11 +24,6 @@ button {
   &:focus-visible { outline: 3px solid #1894ce; outline-offset: 3px; }
 }
 output { display: block; border-top: 1px solid #c6deee; padding-top: 14px; }
-:host-context(.dark-theme-main-cont) {
-  details { border-color: #686448; }
-  button { background: #141410; border-color: #d3b650; color: white; }
-  button[aria-pressed=true] { background: #ffcd29; color: #191919; }
-}
 @media (max-width: 680px) {
   .options { gap: 5px; }
   button { flex: 1; font-size: 15px; padding: 7px 4px; white-space: nowrap; }

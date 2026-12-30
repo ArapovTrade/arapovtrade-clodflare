@@ -29,12 +29,6 @@
 .new-practical .related-indicator-studies h2{font-size:21px;margin:14px 0}
 .new-practical .related-indicator-studies li{margin:7px 0}
 .new-practical .related-indicator-studies a{color:#005e99;text-decoration:underline}
-.dark-theme-main-cont .new-practical .related-indicator-studies a{color:#ffcd29}
-.dark-theme-main-cont .new-practical :is(.rule,.signal-card,.example,.lab,.terminal,.setting){color:#0c263a;background:#f6f9fa}
-.dark-theme-main-cont .new-practical :is(.rule,.signal-card,.example,.lab,.terminal,.setting) p,
-.dark-theme-main-cont .new-practical :is(.rule,.signal-card,.example,.lab,.terminal,.setting) h3,
-.dark-theme-main-cont .new-practical :is(.rule,.signal-card,.example,.lab,.terminal,.setting) summary{color:#0c263a!important}
-.dark-theme-main-cont .new-practical .note{color:#0c263a}
 .new-practical button.tab:focus-visible{outline:2px solid #007db5;outline-offset:2px}
 @media(max-width:600px){.new-practical .article-fold-body{padding:14px 8px}.new-practical .lab button.tab{min-height:40px}}
 .new-practical .terminal-picture{display:block;margin:0}
@@ -56,7 +50,4 @@
 .new-practical .decision-feedback[hidden]{display:none!important}
 .new-practical .decision-feedback p{margin:7px 0;line-height:1.5}
 .new-practical .decision-feedback p:last-child{margin-bottom:0}
-.dark-theme-main-cont .new-practical .research-subheading{color:#eaf5fa}
-.dark-theme-main-cont .new-practical .decision-case,.dark-theme-main-cont .new-practical .decision-feedback{color:#0c263a}
-.dark-theme-main-cont .new-practical .decision-case :is(p,h3,td,th), .dark-theme-main-cont .new-practical .decision-feedback p{color:#0c263a!important}
 @media(max-width:600px){.new-practical .research-subheading,.new-practical .decision-case h3{font-size:17px!important}.new-practical .practice-values,.new-practical .divergence-table table{font-size:11px}.new-practical .practice-values :is(th,td),.new-practical .divergence-table :is(th,td){padding:7px 3px}.new-practical .decision-case{padding:10px}.new-practical .decision-buttons button{font-size:12px;padding:8px 4px}.new-practical .decision-feedback{padding:9px}}

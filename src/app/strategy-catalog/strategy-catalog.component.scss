@@ -1,7 +1,6 @@
 @use '../styles/course-chapters';
 :host{display:block}
 .strategy-page{--text:#122f42;--muted:#496b7e;--blue:#006e9d;--heading:#075276;--line:#b6d9ec;--panel:#f2f9fe;--card:white;--tile:#e4f2fb;--gain:#258367;--loss:#a84b3f;color:var(--text);font:400 16px/1.47 Lato,sans-serif;min-width:0}
-.strategy-page.dark{--text:#f4f8fa;--muted:#bbd0db;--blue:#ffcd29;--heading:#ffcd29;--line:#6b7890;--panel:#182f3e;--card:#102534;--tile:#203c4b;--gain:#71d3b0;--loss:#ff9a8a}
 .strategy-page *{box-sizing:border-box}
 .strategy-page [hidden]{display:none!important}
 .crumb{color:var(--muted);font-size:13px;margin:0 0 16px;overflow-wrap:anywhere}
@@ -15,7 +14,6 @@
 .filters button,.rule-tools input{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:7px;padding:8px 11px;min-height:44px;font:600 14px/1.25 Lato,sans-serif}
 .filters button{cursor:pointer}
 .filters button[aria-pressed=true],.result-link.primary{background:var(--blue);color:white;border-color:var(--blue)}
-.dark .filters button[aria-pressed=true],.dark .result-link.primary{color:#142b37}
 .rule-tools input{width:min(100%,240px);font-weight:400;color:var(--text)}
 .group-title{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;margin:22px 0 9px}
 .group-title small{color:var(--muted);font-size:13px}
@@ -72,7 +70,6 @@
 
 /* Scoped contrast over the site-wide important dark link rule. */
 .strategy-page a.result-link.primary,.strategy-page a.result-link.primary:hover,.strategy-page a.result-link.primary:focus-visible{color:#fff!important;background:#006e9d;border-color:#006e9d}
-.strategy-page.dark a.result-link.primary,.strategy-page.dark a.result-link.primary:hover,.strategy-page.dark a.result-link.primary:focus-visible{color:#142b37!important;background:#ffcd29;border-color:#ffcd29}
 .mode-grid small{display:block;font-size:12px;margin-top:5px;color:var(--muted)}
 
 .chart-legend{font:400 12px/1.4 Lato,sans-serif;color:var(--muted);display:grid;gap:4px;margin:9px 0 2px}.chart-legend>div{display:flex;gap:4px 9px;align-items:center;flex-wrap:wrap}.chart-legend span{display:inline-flex;gap:5px;align-items:center;white-space:normal}.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid rgba(0,0,0,.14);flex:none}.chart-legend b{color:var(--text)}

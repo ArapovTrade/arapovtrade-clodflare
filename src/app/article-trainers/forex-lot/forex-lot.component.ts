@@ -13,7 +13,7 @@ const COPY = {
 })
 export class ForexLotComponent {
  readonly lang=input.required<'ru'|'uk'|'en'>();
- readonly dark=input(false);
+
  readonly copy=computed(()=>COPY[this.lang()]);
  readonly pairs=PAIRS;readonly accounts=ACCOUNTS;
  readonly pair=signal<Pair>('EUR/USD');readonly account=signal<Account>('USD');

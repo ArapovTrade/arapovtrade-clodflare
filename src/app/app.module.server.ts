@@ -7,7 +7,7 @@ import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
 import { normalizeLinkTargets } from './servises/link-targets';
 
-// Reuse the rendered mobile source so the preload matches the theme and breakpoint.
+// Reuse the rendered mobile source so the preload matches the breakpoint.
 function preloadMobileImage(doc: Document) {
   return () => {
     const image = doc.querySelector('img[fetchpriority="high"]');

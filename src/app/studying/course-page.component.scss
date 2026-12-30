@@ -10,16 +10,6 @@
   --band: #e6f3fa;
 }
 
-:host(.dark) {
-  --primary: #fff;
-  --accent: #ffcd29;
-  --secondary: #e3debc;
-  --link: #ffda59;
-  --rule: #676339;
-  --button: #03314b;
-  --band: #23240f;
-}
-
 .author-page_section-one {
   display: flex;
   flex-direction: column;
@@ -31,12 +21,6 @@
   background:
     url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) 0 0 / 100% 100% no-repeat,
     url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) center no-repeat;
-}
-
-:host(.dark) .author-page_section-one {
-  background-image:
-    url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image.png),
-    url(/assets/redesignArapovTrade/img/author-page_main-block_bg.png);
 }
 
 .coins {

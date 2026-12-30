@@ -5,7 +5,7 @@ import { pendingCopy } from './pending-practice.copy';
 import { orders, scenarios, limitPrice, trigger, cap, pendingState, chart, ticks, xAt, yAt, quotePath, type PendingOrder } from './pending-practice.model';
 @Component({selector:'app-course-pending-practice',standalone:true,templateUrl:'./pending-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./pending-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
 export class PendingPracticeComponent implements OnDestroy {
- @Input() lang:Lang='ru';@Input() dark=false;
+ @Input() lang:Lang='ru';
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

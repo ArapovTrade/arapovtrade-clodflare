@@ -3,21 +3,18 @@
   <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
     <div class="author-page_main-block_text-block">
       <h1 class="author-page_main-block_title-block">
-        <span class=" " [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+        <span class=" " [ngStyle]="{ color: '#0C263A' }"
           >Обучение трейдингу </span
         ><span
           class=" "
-          [ngClass]="{
-            'gradient-orange': isDark,
-            'gradient-blue_author-page': !isDark,
-          }"
+          [ngClass]="{ 'gradient-blue_author-page': true }"
           >бесплатно</span
         >
       </h1>
       <div class="author-page_main-block_description">
         <span
           class="author-page_main-block_description-text"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
           >Вся теория трейдинга бесплатно и без ограничений: пошаговый курс из
           32 разделов от основ рынка до практики на демосчёте, статьи с
           реальными примерами и видеоуроки. Учитесь в своём темпе, без дедлайнов
@@ -30,18 +27,14 @@
 
       <div class="authot_button_block">
         <div
-          [ngClass]="{
-            'btn-section-one': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
+          [ngClass]="{ 'btn-section-one': true, 'gradient-block-blue': true }"
         >
           <a
             routerLink="/ru/freestudying/freeeducation"
             (click)="closeNavigation()"
             ><span
               class="author-page_main-block_btn-text"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
+              [ngStyle]="{ color: '#ffffff' }"
               >Начать обучение</span
             ></a
           >
@@ -49,10 +42,7 @@
 
         <div
           class="podrobnee phone"
-          [ngClass]="{
-            'podrobnee-dark': isDark,
-            'podrobnee-light': !isDark,
-          }"
+          [ngClass]="{ 'podrobnee-light': true }"
         >
           <span class="text-p"
             ><a
@@ -63,10 +53,10 @@
           </span>
         </div>
       </div>
-      <div class="follow-us-block" [ngClass]="{ 'follow-pad': !isDark }">
+      <div class="follow-us-block" [ngClass]="{ 'follow-pad': true }">
         <span
           class="follow-us"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#03314b' }"
+          [ngStyle]="{ color: '#03314b' }"
           >Подписывайтесь:</span
         >
         <div>
@@ -74,10 +64,7 @@
             <!-- facebook -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark': isDark,
-                'links-light': !isDark,
-              }"
+              [ngClass]="{ 'links-light': true }"
             >
               <a aria-label="Facebook"
                 rel="me nofollow"
@@ -92,7 +79,7 @@
                 >
                   <path
                     d="M11.66 4.59339H14.1667V0.353394C12.953 0.22719 11.7335 0.164881 10.5133 0.166727C6.88666 0.166727 4.40666 2.38006 4.40666 6.43339V9.92673H0.313324V14.6734H4.40666V26.8334H9.31332V14.6734H13.3933L14.0067 9.92673H9.31332V6.90006C9.31332 5.50006 9.68666 4.59339 11.66 4.59339Z"
-                    [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.fill]="'rgba(0,130,204,0.7)'"
                   />
                 </svg>
               </a>
@@ -100,10 +87,7 @@
             <!-- linkedin -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark': isDark,
-                'links-light': !isDark,
-              }"
+              [ngClass]="{ 'links-light': true }"
             >
               <a aria-label="LinkedIn"
                 rel="me nofollow"
@@ -118,7 +102,7 @@
                 >
                   <path
                     d="M0.499969 3.46655C0.499969 2.70335 0.770247 2.07372 1.31078 1.57766C1.85131 1.08158 2.55403 0.833557 3.41889 0.833557C4.26832 0.833557 4.95556 1.07776 5.48066 1.56622C6.0212 2.06992 6.29147 2.72624 6.29147 3.53524C6.29147 4.26789 6.02893 4.87843 5.50383 5.36688C4.9633 5.87059 4.25286 6.12244 3.37256 6.12244H3.34939C2.49996 6.12244 1.81272 5.87059 1.28761 5.36688C0.76251 4.86318 0.499969 4.22973 0.499969 3.46655ZM0.801128 23.5002V8.20594H5.94398V23.5002H0.801128ZM8.79341 23.5002H13.9363V14.9601C13.9363 14.4259 13.998 14.0138 14.1216 13.7238C14.3378 13.2048 14.666 12.766 15.1061 12.4073C15.5463 12.0486 16.0984 11.8692 16.7625 11.8692C18.4923 11.8692 19.3571 13.0216 19.3571 15.3265V23.5002H24.5V14.7312C24.5 12.4721 23.9594 10.7588 22.8783 9.59112C21.7973 8.42344 20.3687 7.83961 18.5926 7.83961C16.6004 7.83961 15.0482 8.68674 13.9363 10.381V10.4268H13.9131L13.9363 10.381V8.20594H8.79341C8.82429 8.69437 8.83974 10.2131 8.83974 12.7622C8.83974 15.3112 8.82429 18.8905 8.79341 23.5002Z"
-                    [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.fill]="'rgba(0,130,204,0.7)'"
                   />
                 </svg>
               </a>
@@ -126,10 +110,7 @@
             <!-- twitter -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark': isDark,
-                'links-light': !isDark,
-              }"
+              [ngClass]="{ 'links-light': true }"
             >
               <a aria-label="TradingView"
                 rel="me nofollow"
@@ -144,7 +125,7 @@
                 >
                   <path
                     d="M16.365 2.77903C16.365 3.42934 16.1067 4.05301 15.6468 4.51285C15.187 4.97269 14.5633 5.23103 13.913 5.23103C13.2627 5.23103 12.639 4.97269 12.1792 4.51285C11.7193 4.05301 11.461 3.42934 11.461 2.77903C11.461 2.12872 11.7193 1.50504 12.1792 1.0452C12.639 0.585361 13.2627 0.327026 13.913 0.327026C14.5633 0.327026 15.187 0.585361 15.6468 1.0452C16.1067 1.50504 16.365 2.12872 16.365 2.77903ZM10.25 0.500026H0.5V5.40403H5.346V12.673H10.25V0.500026ZM18.846 0.500026H24.5L19.394 12.673H13.74L18.846 0.500026Z"
-                    [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.fill]="'rgba(0,130,204,0.7)'"
                   />
                 </svg>
               </a>
@@ -153,10 +134,7 @@
             <!-- youtube -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark-special': isDark,
-                'links-light-special': !isDark,
-              }"
+              [ngClass]="{ 'links-light-special': true }"
             >
               <a aria-label="YouTube" rel="me nofollow" href="https://www.youtube.com/@ArapovTrade">
                 <svg
@@ -168,11 +146,11 @@
                 >
                   <path
                     d="M10 8.5L16 12L10 15.5V8.5Z"
-                    [attr.fill]="isDark ? '#ffffff' : '#0082CC'"
+                    [attr.fill]="'#0082CC'"
                   />
                   <path
                     d="M12 5C21 5 21 5 21 12C21 19 21 19 12 19C3 19 3 19 3 12C3 5 3 5 12 5Z"
-                    [attr.stroke]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.stroke]="'rgba(0,130,204,0.7)'"
                     stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -184,11 +162,7 @@
             <!-- tg -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark-special': isDark,
-
-                'links-light-special': !isDark,
-              }"
+              [ngClass]="{ 'links-light-special': true }"
             >
               <a aria-label="Telegram" rel="nofollow" href="https://telegram.me/+380506308200">
                 <svg
@@ -200,7 +174,7 @@
                 >
                   <path
                     d="M11.985 15.408L15.227 19.094C16.427 20.459 17.028 21.142 17.657 20.975C18.285 20.809 18.501 19.911 18.932 18.114L21.322 8.14604C21.987 5.37804 22.319 3.99504 21.581 3.31204C20.843 2.62904 19.564 3.13704 17.006 4.15204L5.13998 8.86504C3.09398 9.67804 2.07099 10.084 2.00599 10.782C1.99833 10.8532 1.99833 10.9249 2.00599 10.996C2.06899 11.695 3.08998 12.104 5.13398 12.923C6.05898 13.294 6.52199 13.48 6.85399 13.835C6.89132 13.875 6.92732 13.9164 6.96199 13.959C7.26799 14.339 7.39799 14.839 7.65899 15.835L8.14798 17.702C8.40098 18.672 8.52799 19.158 8.86099 19.224C9.19399 19.29 9.48299 18.888 10.062 18.083L11.985 15.408ZM11.985 15.408L11.668 15.078C11.306 14.7 11.125 14.512 11.125 14.278C11.125 14.044 11.305 13.855 11.668 13.478L15.241 9.75404"
-                    [attr.stroke]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.stroke]="'rgba(0,130,204,0.7)'"
                     stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
@@ -212,10 +186,7 @@
             <!-- insta -->
             <div
               class="fb"
-              [ngClass]="{
-                'links-dark': isDark,
-                'links-light': !isDark,
-              }"
+              [ngClass]="{ 'links-light': true }"
             >
               <a aria-label="Instagram"
                 rel="me nofollow"
@@ -230,7 +201,7 @@
                 >
                   <path
                     d="M6.3 0.5H14.7C17.9 0.5 20.5 3.1 20.5 6.3V14.7C20.5 16.2383 19.8889 17.7135 18.8012 18.8012C17.7135 19.8889 16.2383 20.5 14.7 20.5H6.3C3.1 20.5 0.5 17.9 0.5 14.7V6.3C0.5 4.76174 1.11107 3.28649 2.19878 2.19878C3.28649 1.11107 4.76174 0.5 6.3 0.5ZM6.1 2.5C5.14522 2.5 4.22955 2.87928 3.55442 3.55442C2.87928 4.22955 2.5 5.14522 2.5 6.1V14.9C2.5 16.89 4.11 18.5 6.1 18.5H14.9C15.8548 18.5 16.7705 18.1207 17.4456 17.4456C18.1207 16.7705 18.5 15.8548 18.5 14.9V6.1C18.5 4.11 16.89 2.5 14.9 2.5H6.1ZM15.75 4C16.0815 4 16.3995 4.1317 16.6339 4.36612C16.8683 4.60054 17 4.91848 17 5.25C17 5.58152 16.8683 5.89946 16.6339 6.13388C16.3995 6.3683 16.0815 6.5 15.75 6.5C15.4185 6.5 15.1005 6.3683 14.8661 6.13388C14.6317 5.89946 14.5 5.58152 14.5 5.25C14.5 4.91848 14.6317 4.60054 14.8661 4.36612C15.1005 4.1317 15.4185 4 15.75 4ZM10.5 5.5C11.8261 5.5 13.0979 6.02678 14.0355 6.96447C14.9732 7.90215 15.5 9.17392 15.5 10.5C15.5 11.8261 14.9732 13.0979 14.0355 14.0355C13.0979 14.9732 11.8261 15.5 10.5 15.5C9.17392 15.5 7.90215 14.9732 6.96447 14.0355C6.02678 13.0979 5.5 11.8261 5.5 10.5C5.5 9.17392 6.02678 7.90215 6.96447 6.96447C7.90215 6.02678 9.17392 5.5 10.5 5.5ZM10.5 7.5C9.70435 7.5 8.94129 7.81607 8.37868 8.37868C7.81607 8.94129 7.5 9.70435 7.5 10.5C7.5 11.2956 7.81607 12.0587 8.37868 12.6213C8.94129 13.1839 9.70435 13.5 10.5 13.5C11.2956 13.5 12.0587 13.1839 12.6213 12.6213C13.1839 12.0587 13.5 11.2956 13.5 10.5C13.5 9.70435 13.1839 8.94129 12.6213 8.37868C12.0587 7.81607 11.2956 7.5 10.5 7.5Z"
-                    [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                    [attr.fill]="'rgba(0,130,204,0.7)'"
                   />
                 </svg>
               </a>
@@ -256,67 +227,46 @@
   <div class="cube"></div>
   <div
     class="author-page_main-block_bg"
-    [class.library-bg-dark]="isDark"
+
   ></div>
   <div
     class="author-page_main-block_bg-image"
-    [class.library-bg-dark]="isDark"
+
   ></div>
-  <div [ngClass]="{ image_table_block: isDark }"></div>
+  <div [ngClass]="{  }"></div>
   <div
     class="mask_archive_main"
-    [ngStyle]="{ background: isDark ? '#000000' : '#ffffff' }"
+    [ngStyle]="{ background: '#ffffff' }"
   ></div>
 </div>
 
 <div class="up-block">
   <div
-    [ngClass]="{
-      'arrow-11': true,
-      'arrow-11-dark': isDark,
-      'arrow-11-light': !isDark,
-    }"
+    [ngClass]="{ 'arrow-11': true, 'arrow-11-light': true }"
   ></div>
   <div
     class="trading-definition"
-    [ngStyle]="{
-      background: isDark
-        ? 'rgba(255, 255, 255, 0.08)'
-        : 'rgba(0, 131, 205, 0.08)',
-      border: isDark
-        ? '2px solid rgba(230, 237, 251, 0.16)'
-        : '2px solid #E6EDFB',
-    }"
+    [ngStyle]="{ background: 'rgba(0, 131, 205, 0.08)', border: '2px solid #E6EDFB' }"
   >
     <div class="flex-row-12">
       <div class="info-icon">
         <div
-          [ngClass]="{
-            'group-13': true,
-            'group-13-dark': isDark,
-            'group-13-light': !isDark,
-          }"
+          [ngClass]="{ 'group-13': true, 'group-13-light': true }"
         ></div>
       </div>
       <h2
         id="newTrader"
-        [ngClass]="{
-          'trading-definition-title': true,
-          'gradient-orange': isDark,
-          'gradient-blue': !isDark,
-        }"
+        [ngClass]="{ 'trading-definition-title': true, 'gradient-blue': true }"
       >
         Как устроена библиотека
       </h2>
     </div>
     <p
       class="trading-definition-text"
-      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+      [ngStyle]="{ color: '#0C263A' }"
     >
       <span
-        [ngStyle]="{
-          color: isDark ? '#fdff8b' : '#005eac',
-        }"
+        [ngStyle]="{ color: '#005eac' }"
         class="linkrefinto"
         >Библиотека</span
       >
@@ -327,9 +277,7 @@
       чтение графика, паттерны и индикаторы. В разделе <a class="linkrefinto" href="/ru/freestudying#group-practice-and-strategies">«Практика и стратегии»</a> размещены 46 статей о применении теории с бэктестами на исторических котировках и 138 самостоятельными заданиями.
 
       <span
-        [ngStyle]="{
-          color: isDark ? '#fdff8b' : '#005eac',
-        }"
+        [ngStyle]="{ color: '#005eac' }"
         class="linkrefinto"
       >
         «Трейдинг для начинающих»</span
@@ -345,37 +293,23 @@
 <div class="mobile_menu">
   <!-- search -->
   <div
-    [ngClass]="{
-      'side-bar_groups-wrapper': true,
-      'search-container': true,
-
-      'shadow-box-dark': isDark,
-      'shadow-box-light': !isDark,
-    }"
-    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+    [ngClass]="{ 'side-bar_groups-wrapper': true, 'search-container': true, 'shadow-box-light': true }"
+    [ngStyle]="{ background: '#ffffff' }"
   >
     <div
       class="side-bar_groups-title"
-      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+      [ngStyle]="{ color: '#0C263A' }"
     >
       Поиск
       <hr
-        [ngStyle]="{
-          border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-          width: '100%',
-        }"
+        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
       />
     </div>
 
     <div (click)="$event.stopPropagation()" (focusout)="onSearchFocusOut($event)" (keydown.escape)="dismissSearch($event)">
       <!-- Инпут с лупой -->
       <div
-        [ngClass]="{
-          'search-input-wrapper': true,
-          'search-input-wrapper-dark': isDark,
-          'search-input-wrapper-light': !isDark,
-          focused: isFocused,
-        }"
+        [ngClass]="{ 'search-input-wrapper': true, 'search-input-wrapper-light': true, focused: isFocused }"
       >
         <input
           type="text"
@@ -387,11 +321,7 @@
         />
         <span class="search-icon"
           ><img
-            [src]="
-              isDark
-                ? '/assets/redesignArapovTrade/img/search-icon-light.png'
-                : '/assets/redesignArapovTrade/img/search-icon-dark.png'
-            "
+            [src]="'/assets/redesignArapovTrade/img/search-icon-neutral.png'"
             width="32" height="32"
             alt="ico"
         /></span>
@@ -403,25 +333,13 @@
           'search-results': true,
         }"
         *ngIf="isFocused"
-        [ngStyle]="{
-          background: isDark ? '#1A1A1A' : '#ffffff',
-          border: isDark
-            ? '1px solid rgba(255, 205, 41, 0.5)'
-            : '1px solid rgba(0, 130, 204, 0.5)',
-          boxShadow: isDark
-            ? '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 218, 8, 0.5)'
-            : '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(0, 130, 204, 0.5)',
-        }"
+        [ngStyle]="{ background: '#ffffff', border: '1px solid rgba(0, 130, 204, 0.5)', boxShadow: '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(0, 130, 204, 0.5)' }"
       >
-        <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="isDark ? '#fff' : '#0C263A'">Ничего не найдено</div>
+        <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="'#0C263A'">Ничего не найдено</div>
         <div
           *ngFor="let article of displayedArticles"
           class="search-result-item"
-          [style.border-bottom]="
-            isDark
-              ? '1px solid rgba(255, 205, 41, 0.2)'
-              : '1px solid rgba(0, 130, 204, 0.2)'
-          "
+          [style.border-bottom]="'1px solid rgba(0, 130, 204, 0.2)'"
         >
           <a [routerLink]="['/ru/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
             <img
@@ -432,11 +350,7 @@
             />
             <div class="title-wrapper">
               <span
-                [ngClass]="{
-                  title: true,
-                  'article-title_dark': isDark,
-                  'article-title_light': !isDark,
-                }"
+                [ngClass]="{ title: true, 'article-title_light': true }"
                 >{{ article.titleRus }}</span
               >
             </div>
@@ -447,28 +361,19 @@
   </div>
 
   <div
-    [ngClass]="{
-      'side-bar_groups-wrapper': true,
-      groups_menu: true,
-
-      'shadow-box-dark': isDark,
-      'shadow-box-light': !isDark,
-    }"
+    [ngClass]="{ 'side-bar_groups-wrapper': true, groups_menu: true, 'shadow-box-light': true }"
     [class.open]="groupsMenuOpen"
     (keydown.escape)="closeGroupsMenu(groupToggle)"
     (focusout)="onGroupsFocusOut($event)"
-    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+    [ngStyle]="{ background: '#ffffff' }"
   >
     <div
       class="side-bar_groups-title"
-      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+      [ngStyle]="{ color: '#0C263A' }"
     >
       Фильтр по категориям
       <hr
-        [ngStyle]="{
-          border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-          width: '100%',
-        }"
+        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
       />
     </div>
 
@@ -479,28 +384,17 @@
         aria-controls="library-categories"
         [attr.aria-expanded]="groupsMenuOpen"
         (click)="groupToggle.focus({ preventScroll: true }); groupsMenuOpen = !groupsMenuOpen"
-        [ngClass]="{
-          'search-input-wrapper': true,
-          'group-input-wrapper': true,
-
-          'search-input-wrapper-dark_group': isDark,
-          'search-input-wrapper-light_group': !isDark,
-          focused: isFocused,
-        }"
+        [ngClass]="{ 'search-input-wrapper': true, 'group-input-wrapper': true, 'search-input-wrapper-light_group': true, focused: isFocused }"
       >
-        <span [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+        <span [ngStyle]="{ color: '#0C263A' }"
           >{{ grr?.[0] || 'Выбрать категорию' }}</span>
         <span class="search-icon"
           ><img
             [ngStyle]="{
               transform: groupsMenuOpen ? 'rotate(90deg)' : 'rotate(0deg)',
             }"
-            [src]="
-              isDark
-                ? '/assets/redesignArapovTrade/img/fa7-solid_angle-down.png'
-                : '/assets/redesignArapovTrade/img/fa8-solid_angle-down.png'
-            "
-            width="12" [attr.height]="isDark ? 16 : 7"
+            [src]="'/assets/redesignArapovTrade/img/fa8-solid_angle-down.png'"
+            width="12" [attr.height]="7"
             alt=""
         /></span>
       </button>
@@ -510,23 +404,11 @@
       class="groups_menu-wrapper"
       id="library-categories"
       [attr.inert]="groupsMenuOpen ? null : ''"
-      [ngStyle]="{
-        background: isDark ? '#1A1A1A' : '#ffffff',
-        border: isDark
-          ? '1px solid rgba(255, 205, 41, 0.5)'
-          : '1px solid rgba(0, 130, 204, 0.5)',
-        boxShadow: isDark
-          ? '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 218, 8, 0.5)'
-          : '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(0, 130, 204, 0.5)',
-      }"
+      [ngStyle]="{ background: '#ffffff', border: '1px solid rgba(0, 130, 204, 0.5)', boxShadow: '0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(0, 130, 204, 0.5)' }"
     >
       <div *ngFor="let group of rusGroups">
         <label
-          [ngClass]="{
-            'groups_menu-item': true,
-            'groups_menu-item-dark': isDark,
-            'groups_menu-item-light': !isDark,
-          }"
+          [ngClass]="{ 'groups_menu-item': true, 'groups_menu-item-light': true }"
         >
           <input
             type="checkbox"
@@ -563,15 +445,9 @@
       >
         <div
           
-          class="artickle-block_item shadow-box-dark"
-          [ngClass]="{
-            'artickle-block_item': true,
-            'shadow-box-dark': isDark,
-            'shadow-box-light': !isDark,
-          }"
-          [ngStyle]="{
-            background: isDark ? '#060400' : '#ffffff',
-          }"
+          class="artickle-block_item shadow-box-featured"
+          [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
+          [ngStyle]="{ background: '#ffffff' }"
         >
           <div class="free-courses_item_container">
             <div class="free-courses_item_img">
@@ -597,12 +473,7 @@
             </div>
             <div
               class="free-courses_item_group"
-              [ngStyle]="{
-                background: isDark
-                  ? 'rgba(255, 205, 41, 1)'
-                  : '#006399',
-                color: isDark ? '#0C263A' : '#ffffff',
-              }"
+              [ngStyle]="{ background: '#006399', color: '#ffffff' }"
             >
               {{ article.groupsRus }}
             </div>
@@ -610,7 +481,7 @@
             <div class="free-courses_item-title_block">
               <span
                 class="free-courses_item-title"
-                [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                [ngStyle]="{ color: '#0C263A' }"
               >
                 <span itemprop="headline">{{ article.titleRus }}</span>
               </span>
@@ -618,7 +489,7 @@
 
             <div
               class="free-courses_item_descr"
-              [ngStyle]="{ color: isDark ? '#A6A6A6' : '#0C263A' }"
+              [ngStyle]="{ color: '#0C263A' }"
             >
               <a
                 [attr.aria-label]="'Читать дальше — ' + article.titleRus"
@@ -628,22 +499,13 @@
                 itemprop="url"
               >
                 <span
-                  [ngClass]="{
-                    'read_more-text': true,
-                    'read_more-text-dark': isDark,
-                    'read_more-text-light': !isDark,
-                  }"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   Читать дальше
+
                   <img
-                    *ngIf="isDark"
-                    src="/assets/redesignArapovTrade/img/read-more_icon.png"
-                    width="8" height="14"
-                    alt="more"
-                  />
-                  <img
-                    *ngIf="!isDark"
+
                     src="/assets/redesignArapovTrade/img/read-more_icon-light.png"
                     width="8" height="14"
                     alt="more"
@@ -665,11 +527,7 @@
       [length]="filteredArticles.length"
       aria-label="Выбор страницы"
       (page)="onPageChange($event); catalogResults.focus({ preventScroll: true })"
-      [ngClass]="{
-        'custom-paginator': true,
-        'custom-paginator-dark  ': isDark,
-        'custom-paginator-light  ': !isDark,
-      }"
+      [ngClass]="{ 'custom-paginator': true, 'custom-paginator-light  ': true }"
       >>
     </mat-paginator>
   </div>
@@ -679,37 +537,23 @@
       <!-- SEARCH -->
       <div class="menu_desktop">
         <div
-          [ngClass]="{
-            'side-bar_groups-wrapper': true,
-            'search-container': true,
-
-            'shadow-box-dark': isDark,
-            'shadow-box-light': !isDark,
-          }"
-          [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+          [ngClass]="{ 'side-bar_groups-wrapper': true, 'search-container': true, 'shadow-box-light': true }"
+          [ngStyle]="{ background: '#ffffff' }"
         >
           <div
             class="side-bar_groups-title"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Поиск
             <hr
-              [ngStyle]="{
-                border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-                width: '100%',
-              }"
+              [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
             />
           </div>
 
           <div (click)="$event.stopPropagation()" (focusout)="onSearchFocusOut($event)" (keydown.escape)="dismissSearch($event)">
             <!-- Инпут с лупой -->
             <div
-              [ngClass]="{
-                'search-input-wrapper': true,
-                'search-input-wrapper-dark': isDark,
-                'search-input-wrapper-light': !isDark,
-                focused: isFocused,
-              }"
+              [ngClass]="{ 'search-input-wrapper': true, 'search-input-wrapper-light': true, focused: isFocused }"
             >
               <input
                 type="text"
@@ -721,11 +565,7 @@
               />
               <span class="search-icon"
                 ><img
-                  [src]="
-                    isDark
-                      ? '/assets/redesignArapovTrade/img/search-icon-light.png'
-                      : '/assets/redesignArapovTrade/img/search-icon-dark.png'
-                  "
+                  [src]="'/assets/redesignArapovTrade/img/search-icon-neutral.png'"
                   width="32" height="32"
                   alt="ico"
               /></span>
@@ -733,26 +573,15 @@
 
             <!-- Блок с результатами -->
             <div
-              [ngClass]="{
-                'search-results': true,
-
-                'shadow-box-dark': isDark,
-                'shadow-box-light': !isDark,
-              }"
+              [ngClass]="{ 'search-results': true, 'shadow-box-light': true }"
               *ngIf="isFocused"
-              [ngStyle]="{
-                background: isDark ? '#1A1A1A' : '#ffffff',
-              }"
+              [ngStyle]="{ background: '#ffffff' }"
             >
-              <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="isDark ? '#fff' : '#0C263A'">Ничего не найдено</div>
+              <div *ngIf="!displayedArticles.length" class="search-result-item" role="status" [style.color]="'#0C263A'">Ничего не найдено</div>
               <div
                 *ngFor="let article of displayedArticles"
                 class="search-result-item"
-                [style.border-bottom]="
-                  isDark
-                    ? '1px solid rgba(255, 205, 41, 0.2)'
-                    : '1px solid rgba(0, 130, 204, 0.2)'
-                "
+                [style.border-bottom]="'1px solid rgba(0, 130, 204, 0.2)'"
               >
                 <a [routerLink]="['/ru/freestudying', article.linkUkr]" (mousedown)="$event.button === 0 ? $event.preventDefault() : null">
                   <img
@@ -763,11 +592,7 @@
                   />
                   <div class="title-wrapper">
                     <span
-                      [ngClass]="{
-                        title: true,
-                        'article-title_dark': isDark,
-                        'article-title_light': !isDark,
-                      }"
+                      [ngClass]="{ title: true, 'article-title_light': true }"
                       >{{ article.titleRus }}</span
                     >
                   </div>
@@ -781,24 +606,16 @@
       <!-- //Groups -->
       <div class="groups_phone">
         <div
-          [ngClass]="{
-            'side-bar_groups-wrapper': true,
-
-            'shadow-box-dark': isDark,
-            'shadow-box-light': !isDark,
-          }"
-          [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+          [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+          [ngStyle]="{ background: '#ffffff' }"
         >
           <div
             class="side-bar_groups-title"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Фильтр по категориям
             <hr
-              [ngStyle]="{
-                border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-                width: '100%',
-              }"
+              [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
             />
           </div>
 
@@ -806,20 +623,14 @@
             <!-- class="inpFlex" -->
 
             <label
-              [ngStyle]="{
-                color: checkedGroup.includes(group)
-                  ? isDark
+              [ngStyle]="{ color: checkedGroup.includes(group)
+                  ? false
                     ? '#FFCD29'
                     : '#0082CC'
-                  : isDark
+                  : false
                     ? '#ffffff'
-                    : '#0C263A',
-              }"
-              [ngClass]="{
-                'side-bar_groups-item': true,
-                'side-bar_groups-item_dark': isDark,
-                'side-bar_groups-item_light': !isDark,
-              }"
+                    : '#0C263A' }"
+              [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
             >
               <input
                 type="checkbox"
@@ -841,24 +652,16 @@
 
       <!-- Random pages -->
       <div
-        [ngClass]="{
-          'side-bar_groups-wrapper': true,
-          'random-pages_container': true,
-          'shadow-box-dark': isDark,
-          'shadow-box-light': !isDark,
-        }"
-        [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+        [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+        [ngStyle]="{ background: '#ffffff' }"
       >
         <div
           class="side-bar_groups-title"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
         >
           Популярное
           <hr
-            [ngStyle]="{
-              border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-              width: '100%',
-            }"
+            [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
           />
         </div>
 
@@ -878,10 +681,7 @@
               />
               <h3
                 class="article-title"
-                [ngClass]="{
-                  'article-title_dark': isDark,
-                  'article-title_light': !isDark,
-                }"
+                [ngClass]="{ 'article-title_light': true }"
               >
                 {{ article.titleRus }}
               </h3>
@@ -893,21 +693,12 @@
       <!-- Our projects  -->
 
       <div
-        [ngClass]="{
-          'side-bar_groups-wrapper': true,
-          our_projects_container: true,
-          'shadow-box-dark': isDark,
-          'shadow-box-light': !isDark,
-        }"
-        [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+        [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+        [ngStyle]="{ color: '#ffffff' }"
       >
         <div class="banner">
           <img
-            [src]="
-              isDark
-                ? '/assets/redesignArapovTrade/img/banner.png'
-                : '/assets/redesignArapovTrade/img/banner-light.jpg'
-            "
+            [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
             width="328" height="512" loading="lazy"
             alt="" decoding="async"
           />
@@ -916,10 +707,7 @@
         <div class="side-bar_groups-title" [ngStyle]="{ color: '#ffffff' }">
           Наши проекты доступны каждому желающему
           <hr
-            [ngStyle]="{
-              border: isDark ? '1px solid #FFCD29' : '1px solid #0082CC',
-              width: '100%',
-            }"
+            [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
           />
         </div>
 
@@ -934,16 +722,9 @@
               *ngFor="let item of projects; let i = index"
               (mouseenter)="hoveredIndex = i"
               (mouseleave)="hoveredIndex = null"
-              [ngStyle]="{
-                border: isDark ? '1px solid #6E4D00' : '1px solid #015F95',
-                background: isDark
-                  ? hoveredIndex === i
-                    ? 'rgba(110, 77, 0, 1)'
-                    : 'rgba(255, 205, 41, 0.20)'
-                  : hoveredIndex === i
+              [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                     ? 'rgba(1, 95, 149, 1)'
-                    : 'rgba(0, 130, 204, 0.20)',
-              }"
+                    : 'rgba(0, 130, 204, 0.20)' }"
             >
               <a [href]="item.link">{{ item.title }}</a>
             </div>

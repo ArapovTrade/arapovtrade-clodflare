@@ -70,7 +70,7 @@
 <p>Перед входом додайте втрату від початку дня до можливої додаткової втрати за відкритими та новою позиціями. Сума має вкладатися в денний ліміт. Якщо вона завелика, зменште нову позицію або відмовтеся від неї; коли ліміт уже досягнуто, нових угод не відкривайте. Наступна ілюстрація показує перевірку денного ліміту та різницю між відсотком просадки й потрібного відновлення. Якщо ви вже втратили депозит, почніть із <a class="linkrefinto" href="/uk/freestudying/what-to-do-if-you-blow-your-trading-account#topic-01" target="_blank" rel="noopener">перевірки стану рахунку</a>.</p>
 <!-- UK educational diagram -->
 <div class="flex"><picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/profitandlossratio1-uk.webp.webp" /><img loading="lazy" src="/assets/img/content/profitandlossratio1-uk.webp" width="1586" height="992" alt="Денний ліміт 250 USD: втрата 100, відкритий ризик 80 і новий ризик 50 разом дають 230; просадка 20% потребує зростання 25% для відновлення" class="pictureImg" style="width:100%;max-width:800px;height:auto;max-height:none;display:block;object-fit:contain;margin:32px auto;" /></picture></div>
-<app-deposit-recovery lang="uk" [dark]="isDark"></app-deposit-recovery>
+<app-deposit-recovery lang="uk" ></app-deposit-recovery>
 </div></details>
 <details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">05</span><h2 id="topic-05" style="margin-top:40px;margin-bottom:16px;">Як знайти помилку після закриття угоди</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p><a class="linkrefinto" href="/uk/freestudying/trading-system#topic-07" target="_blank" rel="noopener">Запишіть заплановані ціни входу й виходу</a>, обсяг, допустиму втрату, оцінені витрати та всі зміни позиції. Після закриття порівняйте фактичний збиток із планом. Без цих даних не вдасться відрізнити помилку власних дій від відхилення виконання.</p>
@@ -97,29 +97,12 @@
                [ngClass]="{
                  'next-page-block': true,
                }"
-               [ngStyle]="{
-                 background: isDark
-                   ? 'rgba(255, 255, 255, 0.05)'
-                   : 'rgba(255, 255, 255, 0.05)',
-                 border: isDark
-                   ? 'rgba(46, 46, 46, 1)'
-                   : 'rgba(0, 130, 204, 0.15)',
-               }"
+               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{
-                   previous_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <svg
                    class="previous_page_svg"
@@ -145,18 +128,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{
-                   next_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <span class="previous_page_text-block">
                    НАСТУПНА <span class="page_none_block">СТАТТЯ</span>
@@ -185,27 +158,16 @@
                <!-- //Groups -->
                <div class="groups_phone">
                  <div
-                   [ngClass]="{
-                     'side-bar_groups-wrapper': true,
-
-
-                     'shadow-box-dark': isDark,
-                     'shadow-box-light': !isDark,
-                   }"
-                   [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                   [ngStyle]="{ background: '#ffffff' }"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                     [ngStyle]="{ color: '#0C263A' }"
                    >
                      Фільтр за категоріями
                      <hr
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #FFCD29'
-                           : '1px solid #0082CC',
-                         width: '100%',
-                       }"
+                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                      />
                    </div>
 
@@ -215,21 +177,15 @@
 
 
                      <label
-                       [ngStyle]="{
-                         color: checkedGroup.includes(group)
-                           ? isDark
+                       [ngStyle]="{ color: checkedGroup.includes(group)
+                           ? false
                              ? '#FFCD29'
                              : '#0082CC'
-                           : isDark
+                           : false
                              ? '#ffffff'
-                             : '#0C263A',
-                       }"
-                       [ngClass]="{
-                         'side-bar_groups-item': true,
-                         'side-bar_groups-item_dark': isDark,
-                         'side-bar_groups-item_light': !isDark,
-                       }"
-                       [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                             : '#0C263A' }"
+                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                       [ngStyle]="{ color: '#0C263A' }"
                      >
                        <input
                          type="checkbox"
@@ -252,26 +208,16 @@
 
                <!-- Random pages -->
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   'random-pages_container': true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                 [ngStyle]="{ background: '#ffffff' }"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                   [ngStyle]="{ color: '#0C263A' }"
                  >
                    Популярне
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -294,10 +240,7 @@
                        />
                        <span
                          class="article-title"
-                         [ngClass]="{
-                           'article-title_dark': isDark,
-                           'article-title_light': !isDark,
-                         }"
+                         [ngClass]="{ 'article-title_light': true }"
                        >
                          {{ article.titleUkr }}
                        </span>
@@ -311,30 +254,13 @@
 
 
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   our_projects_container: true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ color: '#ffffff' }"
                >
-                 <!-- [ngStyle]="{
-        background: isDark
-      ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-      : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-
-
-       }" -->
                  <div class="banner">
                    <img
-                     [src]="
-                       isDark
-                         ? '/assets/redesignArapovTrade/img/banner.png'
-                         : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                     "
+                     [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                      alt="" loading="lazy" decoding="async" width="328" height="512"
                    />
                  </div>
@@ -345,12 +271,7 @@
                  >
                    Наші проєкти доступні кожному охочому
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -370,18 +291,9 @@
                        *ngFor="let item of projects; let i = index"
                        (mouseenter)="hoveredIndex = i"
                        (mouseleave)="hoveredIndex = null"
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #6E4D00'
-                           : '1px solid #015F95',
-                         background: isDark
-                           ? hoveredIndex === i
-                             ? 'rgba(110, 77, 0, 1)'
-                             : 'rgba(255, 205, 41, 0.20)'
-                           : hoveredIndex === i
+                       [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                              ? 'rgba(1, 95, 149, 1)'
-                             : 'rgba(0, 130, 204, 0.20)',
-                       }"
+                             : 'rgba(0, 130, 204, 0.20)' }"
                      >
                        <a [href]="item.link">{{
                          item.title

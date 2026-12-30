@@ -11,7 +11,7 @@ import { MAX_VOLUME, VolumeCandle, columnCenter, volumeCandles, volumeSelection 
 })
 export class VolumePracticeComponent implements OnDestroy{
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  @ViewChild('plot',{static:true}) plot?:ElementRef<SVGSVGElement>;
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);

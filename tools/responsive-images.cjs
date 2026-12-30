@@ -61,7 +61,7 @@ for (const file of fs.readdirSync('src/app', { recursive: true })) {
 }
 
 for (const dest of libraryArt) add(dest.replace(/\.webp$/, '.png'), dest);
-for (const theme of ['', '-light']) {
+for (const theme of ['-light']) {
   const name = design + '/free-courses-page_main-block_bg' + theme;
   add(name + '.webp', name + '-mobile.webp', 832, 83);
 }
@@ -92,13 +92,13 @@ function author(file, width, quality) {
 for (const width of [335, 612]) author('igor-arapov-portrait.png', width, 90);
 for (const width of [529, 672, 794, 1058, 1587]) author('igor-arapov-laptop.jpg', width, 87);
 for (const name of ['author-page_main-block_bg', 'author-page_main-block_bg-image', 'author-page_second-block_bg']) {
-  for (const theme of ['', '-light']) author(name + theme + '.png');
+  for (const theme of ['-light']) author(name + theme + '.png');
 }
-for (const theme of ['', '-dark']) author('section-two_image-block_shape-one' + theme + '.png', null, 93);
+author('section-two_image-block_shape-one.png', null, 93);
 
 // Both book and author pages anchor the artwork at the left edge. Keep its
 // intrinsic size for background-size: cover, but omit pixels outside the viewport.
-for (const theme of ['', '-light']) {
+for (const theme of ['-light']) {
   const name = 'author-page_main-block_bg-image' + theme;
   for (const [variant, visibleWidth] of [['phone', 540], ['mobile', 960]]) {
     add(design + '/' + name + '.png', design + '/author-webp/' + name + '-' + variant + '.webp',

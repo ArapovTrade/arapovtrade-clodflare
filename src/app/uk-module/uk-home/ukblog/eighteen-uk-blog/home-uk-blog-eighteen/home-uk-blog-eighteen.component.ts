@@ -13,7 +13,7 @@ import {
 
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticlesService } from '../../../../../servises/articles.service';
-import { ThemeservService } from '../../../../../servises/themeserv.service';
+
 import { artickle } from '../../../../../servises/articles.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
@@ -32,13 +32,12 @@ export class HomeUkBlogEighteenComponent implements OnInit {
     private artickleServ: ArticlesService,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private themeService: ThemeservService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
-  private themeSubscription!: Subscription;
-  isDark!: boolean;
+
+
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
@@ -49,10 +48,7 @@ export class HomeUkBlogEighteenComponent implements OnInit {
     this.removeSelectedSchemas();
     this.setArticleSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
@@ -91,15 +87,10 @@ export class HomeUkBlogEighteenComponent implements OnInit {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
 
   navigateTo(path: string) {
     this.router.navigate([path]);

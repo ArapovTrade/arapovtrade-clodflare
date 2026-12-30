@@ -9,7 +9,7 @@ import {ENTRY,PRICE_PRESETS,PricePreset,createAccount,openLong,movePrice,closePo
 })
 export class DemoPracticeComponent implements OnDestroy{
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

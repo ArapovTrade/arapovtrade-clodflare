@@ -1,57 +1,55 @@
 <div
   class="main-container"
-  [class.author-dark]="isDark"
-  [ngStyle]="{ 'background-color': isDark ? '#141500' : '#FFFFFF' }"
+
+  [ngStyle]="{ 'background-color': '#FFFFFF' }"
 >
   <div class="mask_drop-menu" *ngIf="menuOpen" style="margin-top: 40px">
     <div
       class="menu-dropdown"
-      [ngStyle]="{
-        background: isDark ? 'rgba(1, 1, 1, 1)' : 'rgba(255, 255, 255, 1)',
-      }"
+      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
     >
       <ul>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/main"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             MAIN
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/freestudying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             FREE EDUCATION
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             ABOUT THE AUTHOR
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/studying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             TRADING COURSES
           </a>
         </li>
-        <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+        <li [ngClass]="{ 'drop-light': true }">
           <a
             routerLink="/en/books"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             MY BOOKS
           </a>
@@ -66,15 +64,11 @@
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{
-            background: isDark
-              ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-              : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-          }"
+          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
           >ArapovTrade</span
         >
       </div>
@@ -82,7 +76,7 @@
       <nav aria-label="Main navigation" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
+          [ngClass]="{ 'menu-item-light': true }"
         >
           <li>
             <a
@@ -104,7 +98,7 @@
             <a
               routerLink="/en"
               (click)="closeNavigation()"
-              [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
+              [ngStyle]="{ color: '#006399' }"
             >
               About the Author
             </a>
@@ -125,33 +119,25 @@
           <button aria-label="Language" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_icon.png"
-                alt="lang_icon"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_icon-light.png"
                 alt="lang_icon"
               />
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+              [ngStyle]="{ color: '#0C263A' }"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_arrow.png"
-                alt="arrow"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_arrow-light.png"
                 alt="arrow"
               />
@@ -161,9 +147,9 @@
           <ul
             class="dropdown"
             *ngIf="dropdownOpen"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/uk"
                 (click)="selectLang('ua'); closeNavigation()"
@@ -171,7 +157,7 @@
                 UA
               </a>
             </li>
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/ru"
                 (click)="selectLang('ru'); closeNavigation()"
@@ -179,7 +165,7 @@
                 RU
               </a>
             </li>
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 routerLink="/en"
                 (click)="selectLang('en'); closeNavigation()"
@@ -189,80 +175,27 @@
             </li>
           </ul>
         </div>
-        <div
-          class="wrapper"
-          [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
-          [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
-        >
-          <button aria-label="Switch theme" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
-            <div>
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_dark.png"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_light.png"
-                alt="dark"
-              />
-            </div>
-          </button>
-          <button aria-label="Switch theme" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
-            <div
-              style="
-                background-color: #fcdb35;
-                width: 25px;
-                height: 25px;
-                display: flex;
-                border-radius: 14px;
-                align-items: center;
-                justify-content: space-around;
-              "
-            >
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_light.png"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_dark.png"
-                alt="dark"
-              />
-            </div>
-          </button>
-        </div>
+        <a class="library-search-link" href="/en/freestudying/trading-faq#library-search" aria-label="Search the library" title="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l4 4"/></svg></a>
 
         <div class="menu-switcher" [class.open]="menuOpen">
           <button aria-label="Menu" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex" *ngIf="!menuOpen">
+
               <img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/menu-button.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/menu-button-light.svg"
                 alt="menu_icon"
               />
             </span>
 
             <span class="icon flex cross" *ngIf="menuOpen">
+
               <img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/menu-button-cross.svg"
-                alt="menu_icon"
-              />
-              <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/menu-button-cross-light.svg"
                 alt="menu_icon"
               />
@@ -294,15 +227,12 @@
       </div>
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
-          <h1 class=" " [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }">
+          <h1 class=" " [ngStyle]="{ color: '#0C263A' }">
              Arapov Igor Vitaliyovych 
           </h1>
           <span
             class="author_descr_span"
-            [ngClass]="{
-              'gradient-orange': isDark,
-              'gradient-blue_author-page': !isDark,
-            }"
+            [ngClass]="{ 'gradient-blue_author-page': true }"
           >
            (30.09.1990)</span
           >
@@ -312,14 +242,12 @@
          <div class="author-page_main-block_description">
           <span
             class="author-page_main-block_description-text"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+            [ngStyle]="{ color: '#0C263A' }"
           >
             Financial markets specialist and independent researcher in the psychology of investment decisions and behavioral finance. Active financial market participant since 2013. Completed professional training at the Ukrainian Institute of Stock Market Development in capital markets regulation and institutional investor asset management. Candidate Master of Sports in chess.
             <span class="author-profiles">
               <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
+                [ngStyle]="{ color: '#0074e6' }"
                 class="linkrefinto"
                 style="text-decoration: underline"
                 rel="me"
@@ -327,9 +255,7 @@
                 >ORCID 0009-0003-0430-778X</a
               >
               <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
+                [ngStyle]="{ color: '#0074e6' }"
                 class="linkrefinto"
                 style="text-decoration: underline"
                 rel="me"
@@ -337,9 +263,7 @@
                 >Google Scholar</a
               >
               <a
-                [ngStyle]="{
-                  color: isDark ? '#fdff8b' : '#0074e6',
-                }"
+                [ngStyle]="{ color: '#0074e6' }"
                 class="linkrefinto"
                 style="text-decoration: underline"
                 href="https://www.wikidata.org/wiki/Q137454477"
@@ -352,26 +276,22 @@
             
               navigateTo('en/freestudying/freeeducation')
             "
-          [ngClass]="{
-            'author-page_main-block_btn': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
+          [ngClass]="{ 'author-page_main-block_btn': true, 'gradient-block-blue': true }"
         >
           <a
             routerLink="/en/freestudying/freeeducation"
             (click)="closeNavigation()"
             ><span
               class="author-page_main-block_btn-text"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
+              [ngStyle]="{ color: '#ffffff' }"
               >Start Learning</span
             ></a
           >
         </div>
-        <div class="follow-us-block" [ngClass]="{ 'follow-pad': !isDark }">
+        <div class="follow-us-block" [ngClass]="{ 'follow-pad': true }">
           <span
             class="follow-us"
-            [ngStyle]="{ color: isDark ? '#ffffff' : '#03314b' }"
+            [ngStyle]="{ color: '#03314b' }"
             >Subscribe:</span
           >
           <div>
@@ -379,10 +299,7 @@
               <!-- facebook -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark': isDark,
-                  'links-light': !isDark,
-                }"
+                [ngClass]="{ 'links-light': true }"
               >
                 <a aria-label="Facebook"
                   rel="me nofollow"
@@ -397,7 +314,7 @@
                   >
                     <path
                       d="M11.66 4.59339H14.1667V0.353394C12.953 0.22719 11.7335 0.164881 10.5133 0.166727C6.88666 0.166727 4.40666 2.38006 4.40666 6.43339V9.92673H0.313324V14.6734H4.40666V26.8334H9.31332V14.6734H13.3933L14.0067 9.92673H9.31332V6.90006C9.31332 5.50006 9.68666 4.59339 11.66 4.59339Z"
-                      [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.fill]="'rgba(0,130,204,0.7)'"
                     />
                   </svg>
                 </a>
@@ -405,10 +322,7 @@
               <!-- linkedin -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark': isDark,
-                  'links-light': !isDark,
-                }"
+                [ngClass]="{ 'links-light': true }"
               >
                 <a aria-label="LinkedIn"
                   rel="me nofollow"
@@ -423,7 +337,7 @@
                   >
                     <path
                       d="M0.499969 3.46655C0.499969 2.70335 0.770247 2.07372 1.31078 1.57766C1.85131 1.08158 2.55403 0.833557 3.41889 0.833557C4.26832 0.833557 4.95556 1.07776 5.48066 1.56622C6.0212 2.06992 6.29147 2.72624 6.29147 3.53524C6.29147 4.26789 6.02893 4.87843 5.50383 5.36688C4.9633 5.87059 4.25286 6.12244 3.37256 6.12244H3.34939C2.49996 6.12244 1.81272 5.87059 1.28761 5.36688C0.76251 4.86318 0.499969 4.22973 0.499969 3.46655ZM0.801128 23.5002V8.20594H5.94398V23.5002H0.801128ZM8.79341 23.5002H13.9363V14.9601C13.9363 14.4259 13.998 14.0138 14.1216 13.7238C14.3378 13.2048 14.666 12.766 15.1061 12.4073C15.5463 12.0486 16.0984 11.8692 16.7625 11.8692C18.4923 11.8692 19.3571 13.0216 19.3571 15.3265V23.5002H24.5V14.7312C24.5 12.4721 23.9594 10.7588 22.8783 9.59112C21.7973 8.42344 20.3687 7.83961 18.5926 7.83961C16.6004 7.83961 15.0482 8.68674 13.9363 10.381V10.4268H13.9131L13.9363 10.381V8.20594H8.79341C8.82429 8.69437 8.83974 10.2131 8.83974 12.7622C8.83974 15.3112 8.82429 18.8905 8.79341 23.5002Z"
-                      [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.fill]="'rgba(0,130,204,0.7)'"
                     />
                   </svg>
                 </a>
@@ -431,10 +345,7 @@
               <!-- twitter -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark': isDark,
-                  'links-light': !isDark,
-                }"
+                [ngClass]="{ 'links-light': true }"
               >
                 <a aria-label="TradingView"
                   rel="me nofollow"
@@ -449,7 +360,7 @@
                   >
                     <path
                       d="M16.365 2.77903C16.365 3.42934 16.1067 4.05301 15.6468 4.51285C15.187 4.97269 14.5633 5.23103 13.913 5.23103C13.2627 5.23103 12.639 4.97269 12.1792 4.51285C11.7193 4.05301 11.461 3.42934 11.461 2.77903C11.461 2.12872 11.7193 1.50504 12.1792 1.0452C12.639 0.585361 13.2627 0.327026 13.913 0.327026C14.5633 0.327026 15.187 0.585361 15.6468 1.0452C16.1067 1.50504 16.365 2.12872 16.365 2.77903ZM10.25 0.500026H0.5V5.40403H5.346V12.673H10.25V0.500026ZM18.846 0.500026H24.5L19.394 12.673H13.74L18.846 0.500026Z"
-                      [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.fill]="'rgba(0,130,204,0.7)'"
                     />
                   </svg>
                 </a>
@@ -458,10 +369,7 @@
               <!-- youtube -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark-special': isDark,
-                  'links-light-special': !isDark,
-                }"
+                [ngClass]="{ 'links-light-special': true }"
               >
                 <a aria-label="YouTube"
                   rel="me nofollow"
@@ -476,11 +384,11 @@
                   >
                     <path
                       d="M10 8.5L16 12L10 15.5V8.5Z"
-                      [attr.fill]="isDark ? '#ffffff' : '#0082CC'"
+                      [attr.fill]="'#0082CC'"
                     />
                     <path
                       d="M12 5C21 5 21 5 21 12C21 19 21 19 12 19C3 19 3 19 3 12C3 5 3 5 12 5Z"
-                      [attr.stroke]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.stroke]="'rgba(0,130,204,0.7)'"
                       stroke-width="2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -492,11 +400,7 @@
               <!-- tg -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark-special': isDark,
-
-                  'links-light-special': !isDark,
-                }"
+                [ngClass]="{ 'links-light-special': true }"
               >
                 <a aria-label="Telegram" rel="nofollow" href="https://telegram.me/+380506308200">
                   <svg
@@ -508,7 +412,7 @@
                   >
                     <path
                       d="M11.985 15.408L15.227 19.094C16.427 20.459 17.028 21.142 17.657 20.975C18.285 20.809 18.501 19.911 18.932 18.114L21.322 8.14604C21.987 5.37804 22.319 3.99504 21.581 3.31204C20.843 2.62904 19.564 3.13704 17.006 4.15204L5.13998 8.86504C3.09398 9.67804 2.07099 10.084 2.00599 10.782C1.99833 10.8532 1.99833 10.9249 2.00599 10.996C2.06899 11.695 3.08998 12.104 5.13398 12.923C6.05898 13.294 6.52199 13.48 6.85399 13.835C6.89132 13.875 6.92732 13.9164 6.96199 13.959C7.26799 14.339 7.39799 14.839 7.65899 15.835L8.14798 17.702C8.40098 18.672 8.52799 19.158 8.86099 19.224C9.19399 19.29 9.48299 18.888 10.062 18.083L11.985 15.408ZM11.985 15.408L11.668 15.078C11.306 14.7 11.125 14.512 11.125 14.278C11.125 14.044 11.305 13.855 11.668 13.478L15.241 9.75404"
-                      [attr.stroke]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.stroke]="'rgba(0,130,204,0.7)'"
                       stroke-width="1.5"
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -520,10 +424,7 @@
               <!-- insta -->
               <div
                 class="fb"
-                [ngClass]="{
-                  'links-dark': isDark,
-                  'links-light': !isDark,
-                }"
+                [ngClass]="{ 'links-light': true }"
               >
                 <a aria-label="Instagram"
                   rel="me nofollow"
@@ -538,7 +439,7 @@
                   >
                     <path
                       d="M6.3 0.5H14.7C17.9 0.5 20.5 3.1 20.5 6.3V14.7C20.5 16.2383 19.8889 17.7135 18.8012 18.8012C17.7135 19.8889 16.2383 20.5 14.7 20.5H6.3C3.1 20.5 0.5 17.9 0.5 14.7V6.3C0.5 4.76174 1.11107 3.28649 2.19878 2.19878C3.28649 1.11107 4.76174 0.5 6.3 0.5ZM6.1 2.5C5.14522 2.5 4.22955 2.87928 3.55442 3.55442C2.87928 4.22955 2.5 5.14522 2.5 6.1V14.9C2.5 16.89 4.11 18.5 6.1 18.5H14.9C15.8548 18.5 16.7705 18.1207 17.4456 17.4456C18.1207 16.7705 18.5 15.8548 18.5 14.9V6.1C18.5 4.11 16.89 2.5 14.9 2.5H6.1ZM15.75 4C16.0815 4 16.3995 4.1317 16.6339 4.36612C16.8683 4.60054 17 4.91848 17 5.25C17 5.58152 16.8683 5.89946 16.6339 6.13388C16.3995 6.3683 16.0815 6.5 15.75 6.5C15.4185 6.5 15.1005 6.3683 14.8661 6.13388C14.6317 5.89946 14.5 5.58152 14.5 5.25C14.5 4.91848 14.6317 4.60054 14.8661 4.36612C15.1005 4.1317 15.4185 4 15.75 4ZM10.5 5.5C11.8261 5.5 13.0979 6.02678 14.0355 6.96447C14.9732 7.90215 15.5 9.17392 15.5 10.5C15.5 11.8261 14.9732 13.0979 14.0355 14.0355C13.0979 14.9732 11.8261 15.5 10.5 15.5C9.17392 15.5 7.90215 14.9732 6.96447 14.0355C6.02678 13.0979 5.5 11.8261 5.5 10.5C5.5 9.17392 6.02678 7.90215 6.96447 6.96447C7.90215 6.02678 9.17392 5.5 10.5 5.5ZM10.5 7.5C9.70435 7.5 8.94129 7.81607 8.37868 8.37868C7.81607 8.94129 7.5 9.70435 7.5 10.5C7.5 11.2956 7.81607 12.0587 8.37868 12.6213C8.94129 13.1839 9.70435 13.5 10.5 13.5C11.2956 13.5 12.0587 13.1839 12.6213 12.6213C13.1839 12.0587 13.5 11.2956 13.5 10.5C13.5 9.70435 13.1839 8.94129 12.6213 8.37868C12.0587 7.81607 11.2956 7.5 10.5 7.5Z"
-                      [attr.fill]="isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'"
+                      [attr.fill]="'rgba(0,130,204,0.7)'"
                     />
                   </svg>
                 </a>
@@ -551,19 +452,11 @@
     <div class="coins"></div>
     <div
       class="author-page_main-block_bg"
-      [ngStyle]="{
-        background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg.png)  no-repeat center'
-          : 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) no-repeat center',
-      }"
+      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) no-repeat center' }"
     ></div>
     <div
       class="author-page_main-block_bg-image"
-      [ngStyle]="{
-        background: isDark
-          ? 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image.png) no-repeat'
-          : 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) no-repeat',
-      }"
+      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) no-repeat' }"
     ></div>
   </div>
 
@@ -579,9 +472,7 @@
           <summary>
             <span class="proc-block_tick" aria-hidden="true">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                [src]="'/assets/redesignArapovTrade/img/tick-light.png'"
                 alt=""
               />
             </span>
@@ -622,9 +513,7 @@
           <summary>
             <span class="proc-block_tick" aria-hidden="true">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                [src]="'/assets/redesignArapovTrade/img/tick-light.png'"
                 alt=""
               />
             </span>
@@ -646,9 +535,7 @@
           <summary>
             <span class="proc-block_tick" aria-hidden="true">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                [src]="'/assets/redesignArapovTrade/img/tick-light.png'"
                 alt=""
               />
             </span>
@@ -669,9 +556,7 @@
           <summary>
             <span class="proc-block_tick" aria-hidden="true">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                [src]="'/assets/redesignArapovTrade/img/tick-light.png'"
                 alt=""
               />
             </span>
@@ -692,9 +577,7 @@
           <summary>
             <span class="proc-block_tick" aria-hidden="true">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/tick-dark.png'
-                  : '/assets/redesignArapovTrade/img/tick-light.png'"
+                [src]="'/assets/redesignArapovTrade/img/tick-light.png'"
                 alt=""
               />
             </span>
@@ -737,19 +620,11 @@
       </picture>
       <div
         class="section-two_image-block_shape-one"
-        [ngStyle]="{
-          background: isDark
-            ? 'url(/assets/redesignArapovTrade/img/section-two_image-block_shape-one-dark.png) no-repeat center'
-            : 'url(/assets/redesignArapovTrade/img/section-two_image-block_shape-one.png) no-repeat center',
-        }"
+        [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/section-two_image-block_shape-one.png) no-repeat center' }"
       ></div>
       <div
         class="section-two-bg"
-        [ngStyle]="{
-          background: isDark
-            ? 'url(/assets/redesignArapovTrade/img/author-page_second-block_bg.png) no-repeat'
-            : 'url(/assets/redesignArapovTrade/img/author-page_second-block_bg-light.png) no-repeat',
-        }"
+        [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_second-block_bg-light.png) no-repeat' }"
       ></div>
     </div>
   </div>
@@ -757,40 +632,21 @@
 
  <div class="up-block">
    <div
-     [ngClass]="{
-       'arrow-11': true,
-       'arrow-11-dark': isDark,
-       'arrow-11-light': !isDark,
-     }"
+     [ngClass]="{ 'arrow-11': true, 'arrow-11-light': true }"
    ></div>
    <div
      class="trading-definition"
-     [ngStyle]="{
-       background: isDark
-         ? 'rgba(255, 255, 255, 0.08)'
-         : 'rgba(0, 131, 205, 0.08)',
-       border: isDark
-         ? '2px solid rgba(230, 237, 251, 0.16)'
-         : '2px solid #E6EDFB',
-     }"
+     [ngStyle]="{ background: 'rgba(0, 131, 205, 0.08)', border: '2px solid #E6EDFB' }"
    >
      <div class="flex-row-12">
        <div class="info-icon">
          <div
-           [ngClass]="{
-             'group-13': true,
-             'group-13-dark': isDark,
-             'group-13-light': !isDark,
-           }"
+           [ngClass]="{ 'group-13': true, 'group-13-light': true }"
          ></div>
        </div>
        <h2
          id="newTrader"
-         [ngClass]="{
-           'trading-definition-title': true,
-           'gradient-orange': isDark,
-           'gradient-blue': !isDark,
-         }"
+         [ngClass]="{ 'trading-definition-title': true, 'gradient-blue': true }"
        >
          Professional Training, Research and Academic Activity
        </h2>
@@ -804,7 +660,7 @@
       </p>
 
       <section id="research">
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">What Igor Arapov's Article Is About: Cognitive Biases of Retail Traders</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">What Igor Arapov's Article Is About: Cognitive Biases of Retail Traders</h3>
         <p class="trading-definition-text">
           Most retail traders enter the market without knowing the real scale of the problem: according
           to <a href="https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors">ESMA</a>, the European securities and markets regulator, between 74% and 89% of retail CFD
@@ -823,7 +679,7 @@
           cognitive biases affect retail market participants' decisions — that Igor Arapov examines in
           his work.
         </p>
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">What an Analysis of 10,000 Trading Accounts Revealed</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">What an Analysis of 10,000 Trading Accounts Revealed</h3>
         <p class="trading-definition-text">
           One of the notable studies in this field is the work of <a href="https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf">Terrance Odean</a>, who analyzed more than
           10,000 real brokerage accounts. The researcher looked at how investors handle winning and
@@ -836,7 +692,7 @@
           unlucky trades. This kind of behavior can systematically hurt trading results: a trader locks
           in a small win but keeps holding a position moving against them, hoping for a reversal.
         </p>
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">The Trader's Four Enemies</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">The Trader's Four Enemies</h3>
         <p class="trading-definition-text">
           Fear, greed, hope, and tilt — four states that can noticeably shape a trader's decisions. Fear
           can push someone to close a position at the first sign of an unfavorable move. Its opposite —
@@ -848,7 +704,7 @@
           self-control and leads to emotional decisions. Instead of sticking to a predefined system, the
           trader starts trying to win back the previous loss with the next trade.
         </p>
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">The Illusion of Control and Technical Analysis</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">The Illusion of Control and Technical Analysis</h3>
         <p class="trading-definition-text">
           A large number of tools on a chart doesn't always mean better analysis. On the contrary, a
           screen overloaded with indicators can create a sense of confidence and control, even when the
@@ -856,14 +712,14 @@
           drive to find as much confirmation as possible for one's own hypothesis sometimes only
           strengthens confidence in the forecast, without making the forecast itself any more accurate.
         </p>
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">The Gender Paradox</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">The Gender Paradox</h3>
         <p class="trading-definition-text">
           Research by <a href="https://faculty.haas.berkeley.edu/odean/Papers/gender/BoysWillBeBoys.pdf">Brad Barber and Terrance Odean</a> uncovered another interesting pattern. On average,
           men show greater confidence in their own decisions, trade more often, and take on more risk.
           Yet higher trading activity doesn't translate into higher returns. Every additional trade
           brings new costs and one more chance for a decision to be swayed by psychological factors.
         </p>
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">What to Do About It in Practice</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">What to Do About It in Practice</h3>
         <p class="trading-definition-text">
           The work looks not only at the problem, but also at ways to reduce the influence of cognitive
           biases. The first tool is a formalized trading system, where entry rules, exit rules, and loss
@@ -880,13 +736,13 @@
       </section>
 
       <section id="books">
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Books and Learning Materials</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">Books and Learning Materials</h3>
         <p class="trading-definition-text">
           The "Trading Fundamentals" series consists of three books that walk the reader step by step
           through how the market works, methods of analysis, and trader psychology — from the basic
           principles of exchange trading to practical analysis and managing your own behavior.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">"Trading Fundamentals"</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">"Trading Fundamentals"</h4>
         <p class="trading-definition-text">
           The first book is the starting point for getting to know the market. It covers exchange
           structure, the main trading instruments, and the categories of market participants. Separate
@@ -894,7 +750,7 @@
           resistance levels, price patterns, and horizontal and vertical volumes. The book closes with
           the practical basics of capital management and building a trading plan.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">"Analysis Methods"</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">"Analysis Methods"</h4>
         <p class="trading-definition-text">
           The second book is aimed at those already familiar with the basic principles and ready to move
           on to more applied analysis. It covers market movement phases, priority-shift levels and signs
@@ -903,7 +759,7 @@
           probabilistic model of a profitable trading system. The final part walks through real trade
           breakdowns on Bitcoin, Nasdaq, and EUR/USD.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">"Trading Psychology"</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">"Trading Psychology"</h4>
         <p class="trading-definition-text">
           The third book approaches the same subject from a practical angle: how these emotional states
           show up in real trading and what to do about them day to day, rather than why they arise. It
@@ -918,7 +774,7 @@
       </section>
 
       <section id="lecture">
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Guest Lecture at NUFT</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">Guest Lecture at NUFT</h3>
         <p class="trading-definition-text">
           As part of his academic activity, Igor Arapov gave a guest lecture to students of the "Digital
           Business" program at the National University of Food Technologies. The lecture focused not on
@@ -941,7 +797,7 @@
       </section>
 
       <section id="analytics">
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Analytical Activity</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">Analytical Activity</h3>
         <p class="trading-definition-text">
           In his first market review on <a href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#idea-4Y8tlM9m">24 October 2021</a>, Igor Arapov explained why he expected Bitcoin to fall. TradingView featured four of his posts in
           <a href="https://arapovtrade.com/en/freestudying/arapov-tradingview-ideas-6-years#edits">Editors’ Picks</a>.
@@ -955,7 +811,7 @@
       </section>
 
       <section id="training">
-        <h3 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Professional Training in Capital Markets and Asset Management</h3>
+        <h3 class="trading-definition-small"  [class.gradient-blue]="true">Professional Training in Capital Markets and Asset Management</h3>
         <p class="trading-definition-text">
           In 2026, Igor Arapov completed specialised professional training at the Ukrainian Institute of
           Stock Market Development (UIRFR) in capital markets and institutional investor asset
@@ -968,7 +824,7 @@
           professional market participants, particularly asset management companies (AMCs), collective
           investment institutions, and non-state pension funds.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Capital Markets Regulation and Professional Activities</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Capital Markets Regulation and Professional Activities</h4>
         <p class="trading-definition-text">
           The first stage of training focused on the organisation and state regulation of Ukraine's
           capital markets, financial instruments, the activities of professional market participants,
@@ -983,7 +839,7 @@
           III) of the qualification examinations administered by the National Securities and Stock
           Market Commission of Ukraine (NSSMC).
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Specialised Legislation and Institutional Investor Asset Management</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Specialised Legislation and Institutional Investor Asset Management</h4>
         <p class="trading-definition-text">
           The next stage of professional training focused on an in-depth study of the specialised
           legislation governing the activities of institutional investor asset management companies. The
@@ -996,7 +852,7 @@
           structure of financial markets, the legal foundations of professional asset management, and
           the specific features of investment institutions operating in Ukraine.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Investment Asset Analysis and Valuation</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Investment Asset Analysis and Valuation</h4>
         <p class="trading-definition-text">
           The practice-oriented stage of training focused on methods of asset analysis and valuation
           used in investment decision-making and institutional investor asset management. The programme
@@ -1018,7 +874,7 @@
           valuation, the factors affecting business value, and the application of valuation results in
           investment decision-making.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Financial Mathematics and Investment Models</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Financial Mathematics and Investment Models</h4>
         <p class="trading-definition-text">
           A separate training module focused on financial mathematics, the time value of money, and
           methods for determining investment returns. The programme covered the calculation of the
@@ -1039,7 +895,7 @@
           financial and investment analysis methods used to value assets, determine required returns,
           and support investment decisions.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Investment Risk Management and Portfolio Construction</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Investment Risk Management and Portfolio Construction</h4>
         <p class="trading-definition-text">
           A significant part of the professional training was devoted to risk management systems within
           institutional investor asset management. The programme covered qualitative risk analysis, risk
@@ -1058,7 +914,7 @@
           internal control, and compliance in non-bank financial institutions operating in capital
           markets.
         </p>
-        <h4 class="trading-definition-small" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">Application of Professional Training</h4>
+        <h4 class="trading-definition-small"  [class.gradient-blue]="true">Application of Professional Training</h4>
         <p class="trading-definition-text">
           For Igor Arapov, studying at the Ukrainian Institute of Stock Market Development complemented
           his many years of practical experience in financial markets and research in behavioral
@@ -1089,11 +945,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-                    : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-                }"
+                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -1389,11 +1241,7 @@
       </div>
     </div>
     <div
-      [ngClass]="{
-        'bg-shapes-footer': true,
-        'bg-shapes-footer-dark': isDark,
-        'bg-shapes-footer-light': !isDark,
-      }"
+      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
     ></div>
   </footer>
 </div>

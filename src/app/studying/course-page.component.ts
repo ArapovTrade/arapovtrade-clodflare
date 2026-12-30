@@ -18,11 +18,11 @@ import { courseCopy } from './course-copy';
     templateUrl: './course-page.component.html',
     styleUrl: './course-page.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    host: { '[class.dark]': 'dark', '[attr.lang]': 'locale' }
+    host: { '[attr.lang]': 'locale' }
 })
 export class CoursePageComponent {
   @Input({ required: true }) locale!: keyof typeof courseCopy;
-  @Input() dark = false;
+
   choice: 'early' | 'wait' | null = null;
 
   get copy() {

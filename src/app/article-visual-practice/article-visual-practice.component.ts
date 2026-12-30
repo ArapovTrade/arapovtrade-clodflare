@@ -11,7 +11,7 @@ import { articlePractices, practiceLabels, type ArticlePracticeKey, type Practic
 export class ArticleVisualPracticeComponent implements OnDestroy {
  @Input({required:true}) kind!:ArticlePracticeKey;
  @Input({required:true}) lang:PracticeLang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

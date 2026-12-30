@@ -25,13 +25,13 @@
 
 
 }
-.shadow-box-dark{
+.shadow-box-featured{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 205, 41, 0.15);
 border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.shadow-box-dark:hover{
+.shadow-box-featured:hover{
   border-color: rgba(255, 205, 41, 0.5);
   box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 20px 0px rgba(255, 218, 8, 0.5);
 
@@ -114,12 +114,6 @@ font-size: 20px;
     margin-top: 15px;
    
     gap: 15px;transition: padding-left 0.5s ease-out;
-}
-.read_more-text-dark:hover{
-    color: #FFCD29 !important;
-    cursor: pointer;  
-    padding-left: 15px;
-  
 }
 
 .read_more-text-light:hover{

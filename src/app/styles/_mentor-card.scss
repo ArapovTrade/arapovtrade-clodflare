@@ -13,11 +13,6 @@
   background: rgba(0, 131, 205, .08);
 
   &.shadow-box-light { border: 1px solid #c5e2f2; }
-  &.shadow-box-dark {
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid #46483a;
-    color: white;
-  }
 
   .mentor-title {
     font: 600 30px/1.2 Lato, sans-serif;
@@ -44,11 +39,6 @@
     font: 700 17px/1.4 Lato, sans-serif;
     text-wrap: balance;
     &:focus-visible { outline: 2px solid #006399; outline-offset: 4px; }
-  }
-
-  &.shadow-box-dark .mentor-link {
-    color: #03314b !important;
-    &:focus-visible { outline-color: #ffcd29; }
   }
 
   @media (max-width: 359px) {

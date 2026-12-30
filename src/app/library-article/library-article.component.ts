@@ -1,11 +1,10 @@
 import { projectLabels } from '../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, inject, DOCUMENT } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ArticlesService } from '../servises/articles.service';
 import { injectArticleNavigation } from '../servises/article-navigation';
-import { ThemeservService } from '../servises/themeserv.service';
+
 import { libraryGroups } from '../servises/library-groups';
 
 const labels = {
@@ -68,7 +67,7 @@ export class LibraryArticleComponent implements OnInit {
     ? `${this.mobileCover} 896w, ${this.article.imgUkr} 1672w`
     : null;
   readonly navigation = injectArticleNavigation();
-  readonly dark = toSignal(inject(ThemeservService).getTheme(), { initialValue: false });
+
   readonly popular = this.articles.getRandomUkArticles();
   readonly selected = this.articles.selectedGroups;
   readonly groups = libraryGroups;

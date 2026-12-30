@@ -3,8 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
-import { ThemeservService } from '../servises/themeserv.service';
-import { toSignal } from '@angular/core/rxjs-interop';
+
 import { COPY, EXIT_COPY, DESCRIPTIONS, FULL_SELL, SECTION_ICONS, scheme } from './strategy-catalog.copy';
 import { STRATEGIES } from './strategy-catalog.data';
 import { THEORY, THEORY_LABELS, OTHER_THEORY, theoryDiagram, PRACTICE, QUIZ_LABELS, practiceDiagram } from './strategy-theory.data';
@@ -30,7 +29,7 @@ const BACKTEST_IDS=['practice-bot-backtest','practice-averaging-backtest'] as co
 })
 export class StrategyCatalogComponent implements OnDestroy {
  readonly lang=inject(ActivatedRoute).snapshot.data['strategyLang'] as Lang;
- readonly dark=toSignal(inject(ThemeservService).getTheme(),{initialValue:false});
+
  private readonly sanitizer=inject(DomSanitizer);
  private readonly doc=inject(DOCUMENT);
  private cleanupNavigation?:()=>void;

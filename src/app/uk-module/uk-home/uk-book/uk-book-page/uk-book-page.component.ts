@@ -10,8 +10,7 @@ import {
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { ThemeservService } from '../../../../servises/themeserv.service';
-import { Subscription } from 'rxjs';
+
 declare var AOS: any;
 
 @Component({
@@ -26,11 +25,10 @@ export class UkBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
-    private themeService: ThemeservService,
   ) {}
 
   ngAfterViewInit() {}
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
@@ -49,18 +47,10 @@ export class UkBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
     this.addWebSiteSchema();
     this.addBookSchema();
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   }
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
 
-    this.refreshAOS();
-  }
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {
@@ -89,12 +79,10 @@ export class UkBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
 

@@ -1,6 +1,5 @@
 :host{display:block;min-width:0}
 .journal{--ink:#0c263a;--muted:#456575;--card:#f1f8fc;--border:#b9d6e7;--accent:#0073b3;--gain:#08764b;--loss:#b83d48;color:var(--ink);font:400 16px/1.45 Lato,Arial,sans-serif;min-width:0}
-:host-context(.dark-theme-main-cont) .journal{--ink:#eef5fa;--muted:#b7c9d7;--card:#19384d;--border:#3e637a;--accent:#83d3ff;--gain:#83d6bb;--loss:#f3a2a9}
 .journal h2,.journal h3{color:var(--ink);margin:8px 0!important}.journal p{margin:10px 0 16px!important;color:var(--muted)}
 .panel{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:13px;min-width:0;box-shadow:0 2px 4px #1234}.toolbar,.progress>div:first-child,.trade-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.toolbar{margin:13px 0}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.metrics small,.trade small{display:block;color:var(--muted);font-size:14px}.metrics strong{display:block;font-size:clamp(16px,2vw,20px);margin-top:6px;overflow-wrap:anywhere}.gain{color:var(--gain)}.loss{color:var(--loss)}

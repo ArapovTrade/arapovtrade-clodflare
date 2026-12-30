@@ -1,11 +1,11 @@
 import {ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, signal} from '@angular/core';
 import {FAQ_CATALOG} from './faq-catalog';
-import {FaqEntry, formatFaqCount, searchFaq} from './faq-search.model';
+import {FaqEntry, LibrarySearchEntry, formatFaqCount, searchFaq, searchLibrary} from './faq-search.model';
 
 const COPY={
- ru:{title:'Найдите ответ на свой вопрос',placeholder:'Например: стоп-лосс, RSI, демосчёт',all:'Все темы',examples:'Например',suggestions:['Демосчёт','Стоп-лосс','RSI','Forex','Smart Money'],results:'Найдено',empty:'Совпадений нет. Попробуйте другой термин или выберите тему.',loading:'Загрузка вопросов…',error:'Не удалось загрузить поиск. Попробуйте ещё раз.',retry:'Повторить',next:'Показать ещё',read:'Перейти к ответу и материалам',clear:'Очистить поиск',browse:'Показать все вопросы',select:'Тема вопросов',searchHint:'Начните вводить термин или выберите тему. Ответы взяты из библиотеки.',practice:'Перейти к практикуму',routes:'Учебные маршруты'},
- uk:{title:'Знайдіть відповідь на своє запитання',placeholder:'Наприклад: стоп-лос, RSI, деморахунок',all:'Усі теми',examples:'Наприклад',suggestions:['Деморахунок','Стоп-лос','RSI','Forex','Smart Money'],results:'Знайдено',empty:'Збігів немає. Спробуйте інший термін або оберіть тему.',loading:'Завантаження запитань…',error:'Не вдалося завантажити пошук. Спробуйте ще раз.',retry:'Повторити',next:'Показати ще',read:'Перейти до відповіді й матеріалів',clear:'Очистити пошук',browse:'Показати всі запитання',select:'Тема запитань',searchHint:'Почніть вводити термін або оберіть тему. Відповіді взято з бібліотеки.',practice:'Перейти до практикуму',routes:'Навчальні маршрути'},
- en:{title:'Find an answer to your question',placeholder:'For example: stop loss, RSI, demo account',all:'All topics',examples:'Try',suggestions:['Demo account','Stop loss','RSI','Forex','Smart Money'],results:'Found',empty:'No matches. Try a different term or choose a topic.',loading:'Loading questions…',error:'Search could not load. Please try again.',retry:'Retry',next:'Show more',read:'Open the answer and learning resources',clear:'Clear search',browse:'Show all questions',select:'Question topic',searchHint:'Enter a term or choose a topic. Answers come from the library.',practice:'Open practice',routes:'Learning routes'}
+ ru:{title:'Поиск по библиотеке',placeholder:'Введите вопрос или термин',all:'Все темы',examples:'Например',suggestions:['Демосчёт','Стоп-лосс','RSI','Forex','Smart Money'],results:'Найдено',empty:'Совпадений нет. Попробуйте другой термин или выберите тему.',loading:'Загрузка вопросов…',error:'Не удалось загрузить поиск. Попробуйте ещё раз.',retry:'Повторить',next:'Показать ещё',read:'Перейти к ответу и материалам',clear:'Очистить поиск',browse:'Показать все вопросы',select:'Тема вопросов',searchHint:'Найдите быстрые ответы, статьи и практические исследования по всей библиотеке.',articles:'Статьи и исследования',questions:'Вопросы и ответы',article:'Статья библиотеки',study:'Практическое исследование',moreArticles:'Показать ещё статьи',articleLoading:'Поиск по статьям…',articleError:'Не удалось загрузить поиск по статьям.',practice:'Перейти к практикуму',routes:'Учебные маршруты'},
+ uk:{title:'Пошук у бібліотеці',placeholder:'Введіть запитання або термін',all:'Усі теми',examples:'Наприклад',suggestions:['Деморахунок','Стоп-лос','RSI','Forex','Smart Money'],results:'Знайдено',empty:'Збігів немає. Спробуйте інший термін або оберіть тему.',loading:'Завантаження запитань…',error:'Не вдалося завантажити пошук. Спробуйте ще раз.',retry:'Повторити',next:'Показати ще',read:'Перейти до відповіді й матеріалів',clear:'Очистити пошук',browse:'Показати всі запитання',select:'Тема запитань',searchHint:'Знайдіть короткі відповіді, статті та практичні дослідження в усій бібліотеці.',articles:'Статті й дослідження',questions:'Запитання та відповіді',article:'Стаття бібліотеки',study:'Практичне дослідження',moreArticles:'Показати ще статті',articleLoading:'Пошук у статтях…',articleError:'Не вдалося завантажити пошук у статтях.',practice:'Перейти до практикуму',routes:'Навчальні маршрути'},
+ en:{title:'Search the library',placeholder:'Enter a question or term',all:'All topics',examples:'Try',suggestions:['Demo account','Stop loss','RSI','Forex','Smart Money'],results:'Found',empty:'No matches. Try a different term or choose a topic.',loading:'Loading questions…',error:'Search could not load. Please try again.',retry:'Retry',next:'Show more',read:'Open the answer and learning resources',clear:'Clear search',browse:'Show all questions',select:'Question topic',searchHint:'Find quick answers, articles and practical studies across the library.',articles:'Articles and studies',questions:'Questions and answers',article:'Library article',study:'Practical study',moreArticles:'Show more articles',articleLoading:'Searching articles…',articleError:'Article search could not load.',practice:'Open practice',routes:'Learning routes'}
 } as const;
 
 @Component({
@@ -14,27 +14,34 @@ const COPY={
 export class FaqExplorerComponent {
  private readonly host=inject(ElementRef<HTMLElement>);
  private pendingIndex?: Promise<void>;
+ private pendingArticles?: Promise<void>;
  readonly requested=signal('');
  readonly browsing=signal(false);
  readonly lang=input.required<'ru'|'uk'|'en'>();
- readonly dark=input(false);
  readonly copy=computed(()=>COPY[this.lang()]);
  readonly catalog=computed(()=>FAQ_CATALOG[this.lang()]);
  readonly total=computed(()=>this.catalog().reduce((n,c)=>n+c.count,0));
  readonly query=signal('');
  readonly category=signal('');
  readonly limit=signal(6);
+ readonly articleLimit=signal(3);
+ readonly articleIndex=signal<readonly LibrarySearchEntry[]|null>(null);
+ readonly articleLoading=signal(false);
+ readonly articleError=signal(false);
  readonly index=signal<readonly FaqEntry[]|null>(null);
  readonly loading=signal(false);
  readonly error=signal(false);
  readonly searching=computed(()=>this.query().trim().length>=2||this.category()!==''||this.browsing());
  readonly results=computed(()=>{const data=this.index();if(!this.searching()||!data)return [];const key=this.requested();if(key){const exact=data.filter(e=>(!this.category()||e.category===this.category())&&(e.id===key||e.topic===key));if(exact.length)return exact;}return this.browsing()&&!this.query().trim()&&!this.category()?data:searchFaq(data,this.query().trim().length>=2?this.query():'',this.category());});
  readonly visible=computed(()=>this.results().slice(0,this.limit()));
+ readonly articleSearchActive=computed(()=>!this.requested()&&(this.query().trim().length>=2||!!this.category()));
+ readonly articleResults=computed(()=>this.articleSearchActive()&&this.articleIndex()?searchLibrary(this.articleIndex()!,this.query().trim().length>=2?this.query():'',this.category()):[]);
+ readonly visibleArticles=computed(()=>this.articleResults().slice(0,this.articleLimit()));
  count(n:number){return formatFaqCount(this.lang(),n);}
  categoryTitle(id:string){return this.catalog().find(c=>c.id===id)?.title??id;}
- constructor(){afterNextRender(()=>{const view=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;const url=new URL(view.location.href);const category=url.searchParams.get('topic')||'';const key=url.hash.slice(1);if(category||key.startsWith('question-')||key.startsWith('topic-')){this.category.set(this.catalog().some(c=>c.id===category)?category:'');this.requested.set(key);this.browsing.set(true);void this.load();}});}
- chooseQuery(q:string){this.requested.set('');this.browsing.set(false);this.query.set(q.slice(0,160));this.limit.set(6);if(this.searching())void this.load();}
- chooseCategory(c:string){this.requested.set('');this.browsing.set(false);this.category.set(this.catalog().some(x=>x.id===c)?c:'');this.limit.set(6);if(this.searching())void this.load();}
+ constructor(){afterNextRender(()=>{const view=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;const url=new URL(view.location.href);const category=url.searchParams.get('topic')||'';const key=url.hash.slice(1);if(category||key.startsWith('question-')||key.startsWith('topic-')){this.category.set(this.catalog().some(c=>c.id===category)?category:'');this.requested.set(key);this.browsing.set(true);void this.load();if(category&&!key)void this.loadArticles();}});}
+ chooseQuery(q:string){this.requested.set('');this.browsing.set(false);this.query.set(q.slice(0,160));this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();}
+ chooseCategory(c:string){this.requested.set('');this.browsing.set(false);this.category.set(this.catalog().some(x=>x.id===c)?c:'');this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();}
  quick(q:string){this.category.set('');this.chooseQuery(q);}
  showMore(){
   const prior=this.limit(),host:HTMLElement=this.host.nativeElement,view=host.ownerDocument.defaultView;
@@ -48,8 +55,17 @@ export class FaqExplorerComponent {
    if(Math.abs(view.scrollY-top)>1)view.scrollTo({top,behavior:'instant'});
   });
  }
+ showMoreArticles(){const prior=this.articleLimit(),host:HTMLElement=this.host.nativeElement,view=host.ownerDocument.defaultView;const top=view?.scrollY??0;const active=host.ownerDocument.activeElement as HTMLElement|null;if(active?.classList.contains('more-articles'))active.blur();this.articleLimit.update(v=>v+3);view?.requestAnimationFrame(()=>{host.querySelectorAll<HTMLElement>('.library-search-result')[prior]?.focus({preventScroll:true});if(Math.abs(view.scrollY-top)>1)view.scrollTo({top,behavior:'instant'});});}
+ articleHref(entry:LibrarySearchEntry){return '/'+this.lang()+'/freestudying/'+entry.slug;}
  browseAll(){this.requested.set('');this.browsing.set(true);this.query.set('');this.category.set('');this.limit.set(6);void this.load();}
- clear(){this.requested.set('');this.browsing.set(false);this.query.set('');this.category.set('');this.limit.set(6);}
+ clear(){this.requested.set('');this.browsing.set(false);this.query.set('');this.category.set('');this.limit.set(6);this.articleLimit.set(3);}
+ loadArticles():Promise<void>{
+  if(this.articleIndex())return Promise.resolve();if(this.pendingArticles)return this.pendingArticles;
+  const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return Promise.resolve();
+  this.articleLoading.set(true);this.articleError.set(false);
+  const pending:Promise<void>=view.fetch('/assets/library-search/'+this.lang()+'.json',{cache:'no-cache'}).then(async res=>{if(!res.ok)throw Error('Library search');const data=await res.json() as {version:number;articles:LibrarySearchEntry[]};if(data.version!==1||!Array.isArray(data.articles))throw Error('Library index');this.articleIndex.set(data.articles);}).catch(()=>this.articleError.set(true)).finally(()=>{this.articleLoading.set(false);this.pendingArticles=undefined;});
+  this.pendingArticles=pending;return pending;
+ }
  load(): Promise<void>{
    if(this.index())return Promise.resolve();
    if(this.pendingIndex)return this.pendingIndex;

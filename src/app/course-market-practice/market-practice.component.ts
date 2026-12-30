@@ -13,7 +13,7 @@ import { capital, distances, efforts, limit, pointCost, sizeFor, spreadPips, spr
 export class MarketPracticeComponent implements OnDestroy {
  @Input() mode:MarketMode='spread';
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  private hashListener?:()=>void;

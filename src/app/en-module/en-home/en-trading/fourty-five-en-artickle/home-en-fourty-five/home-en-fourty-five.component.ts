@@ -12,7 +12,7 @@ import {
   DOCUMENT
 } from '@angular/core';
 
-import { ThemeservService } from '../../../../../servises/themeserv.service';
+
 import { artickle } from '../../../../../servises/articles.service';
 import { ActivatedRoute } from '@angular/router';
 
@@ -37,14 +37,13 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     private route: ActivatedRoute,
 
     private router: Router,
-    private themeService: ThemeservService,
     private artickleServ: ArticlesService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;
-  private themeSubscription!: Subscription;
-  isDark!: boolean;
+
+
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
@@ -80,10 +79,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     this.gerRandom();
 
     // Populate the server-rendered sidebar before requesting an OnPush refresh.
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.markForCheck();
-    });
+
 
     this.route.fragment.subscribe((fragment) => {
       if (fragment) {
@@ -134,15 +130,10 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     if (this.routerSubscription) {
       this.routerSubscription.unsubscribe();
     }
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
-  }
+
   // navigateTo(path: string) {
   //   this.router.navigate([path]);
   // }

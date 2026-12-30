@@ -15,3 +15,8 @@
 
 /assets/img/applied-research/*.svg
   Cache-Control: public, max-age=2592000, immutable
+
+# The internal, lazily loaded full-library search index is not a search landing page.
+/assets/library-search/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

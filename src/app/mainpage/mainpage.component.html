@@ -1,30 +1,22 @@
 <div
   class="main-container"
-  [ngStyle]="{ 'background-color': isDark ? '#141500' : '#FFFFFF' }"
+  [ngStyle]="{ 'background-color': '#FFFFFF' }"
 >
   <div>
     <main aria-labelledby="what-is-arapov-trade">
     <div
-      [ngClass]="{
-        'open-ecosystem': true,
-        'open-ecosystem-dark': isDark,
-        'open-ecosystem-light': !isDark,
-      }"
+      [ngClass]="{ 'open-ecosystem': true, 'open-ecosystem-light': true }"
     >
       <div>
         <header class="header-new_block">
           <div class="header-logo-block">
             <div
               class="header-logo"
-              [ngStyle]="{
-                background: isDark
-                  ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-                  : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-              }"
+              [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
             ></div>
             <span
               class="loog-text"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+              [ngStyle]="{ color: '#0C263A' }"
               >ArapovTrade</span
             >
           </div>
@@ -33,14 +25,11 @@
             <!-- Список для десктопа -->
             <ul
               class="nav-list desktop-nav"
-              [ngClass]="{
-                'menu-item-dark': isDark,
-                'menu-item-light': !isDark,
-              }"
+              [ngClass]="{ 'menu-item-light': true }"
             >
               <li>
                 <a
-                  [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
+                  [ngStyle]="{ color: '#006399' }"
                   routerLink="/"
                   (click)="closeNavigation()"
                 >
@@ -79,17 +68,12 @@
               <button aria-label="Мова" [attr.aria-expanded]="dropdownOpen"
                 class="lang-btn"
                 (click)="menuOpen = false; toggleDropdown()"
-                [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+                [ngStyle]="{ background: '#DBE2E7' }"
               >
                 <span class="icon flex"
-                  ><img
-                    *ngIf="isDark"
-                    src="/assets/redesignArapovTrade/img/lang_icon.png"
-                    width="16" height="16"
-                    alt="lang_icon"
-                  />
+                  >
                   <img
-                    *ngIf="!isDark"
+
                     src="/assets/redesignArapovTrade/img/lang_icon-light.png"
                     width="16" height="16"
                     alt="lang_icon"
@@ -97,18 +81,13 @@
                 </span>
                 <span
                   class="code"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                   >{{ currentLang.toUpperCase() }}</span
                 >
                 <span class="arrow flex"
-                  ><img
-                    *ngIf="isDark"
-                    src="/assets/redesignArapovTrade/img/lang_arrow.png"
-                    width="11" height="8"
-                    alt="arrow"
-                  />
+                  >
                   <img
-                    *ngIf="!isDark"
+
                     src="/assets/redesignArapovTrade/img/lang_arrow-light.png"
                     width="11" height="8"
                     alt="arrow"
@@ -119,11 +98,11 @@
               <ul
                 class="dropdown"
                 *ngIf="dropdownOpen"
-                [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+                [ngStyle]="{ background: '#DBE2E7' }"
               >
                 <li>
                   <a
-                    [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+                    [ngClass]="{ 'drop-light': true }"
                     routerLink="/"
                     (click)="selectLang('ua'); closeNavigation()"
                   >
@@ -132,7 +111,7 @@
                 </li>
                 <li>
                   <a
-                    [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+                    [ngClass]="{ 'drop-light': true }"
                     routerLink="/ru/main"
                     (click)="selectLang('ru'); closeNavigation()"
                   >
@@ -141,7 +120,7 @@
                 </li>
                 <li>
                   <a
-                    [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+                    [ngClass]="{ 'drop-light': true }"
                     routerLink="/en/main"
                     (click)="selectLang('en'); closeNavigation()"
                   >
@@ -150,83 +129,28 @@
                 </li>
               </ul>
             </div>
-            <div
-              class="wrapper"
-              [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
-              [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
-            >
-              <button aria-label="Змінити тему" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
-                <div>
-                  <img
-                    src="/assets/redesignArapovTrade/img/LightMode_dark.png"
-                    width="28" height="28"
-                    alt="light"
-                  />
-                </div>
-                <div>
-                  <img
-                    class="theme_icon_dark"
-                    src="/assets/redesignArapovTrade/img/darkmode_light.png"
-                    alt="dark"
-                  />
-                </div>
-              </button>
-              <button aria-label="Змінити тему" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
-                <div
-                  style="
-                    background-color: #fcdb35;
-                    width: 25px;
-                    height: 25px;
-                    display: flex;
-                    border-radius: 14px;
-                    align-items: center;
-                    justify-content: space-around;
-                  "
-                >
-                  <img
-                    src="/assets/redesignArapovTrade/img/LightMode_light.png"
-                    width="25" height="25"
-                    alt="light"
-                  />
-                </div>
-                <div>
-                  <img
-                    class="theme_icon_dark"
-                    src="/assets/redesignArapovTrade/img/darkmode_dark.png"
-                    alt="dark"
-                  />
-                </div>
-              </button>
-            </div>
+            <a class="library-search-link" href="/uk/freestudying/trading-faq#library-search" aria-label="Пошук у бібліотеці" title="Пошук у бібліотеці"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l4 4"/></svg></a>
 
             <!-- Иконка меню и выпадающее меню для планшетов -->
             <div class="menu-switcher" [class.open]="menuOpen">
               <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
                 class="menu-btn"
                 (click)="toggleMenu()"
-                [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+                [ngStyle]="{ background: '#DBE2E7' }"
               >
                 <span class="icon flex" *ngIf="!menuOpen">
+
                   <img
-                    *ngIf="isDark"
-                    src="/assets/redesignArapovTrade/img/menu-button.svg"
-                    alt="menu_icon"
-                  />
-                  <img
-                    *ngIf="!isDark"
+
                     src="/assets/redesignArapovTrade/img/menu-button-light.svg"
                     alt="menu_icon"
                   />
                 </span>
 
                 <span class="icon flex cross" *ngIf="menuOpen">
+
                   <img
-                    *ngIf="isDark"
-                    src="/assets/redesignArapovTrade/img/menu-button-cross.svg"
-                    alt="menu_icon"
-                  />
-                  <img
-                    *ngIf="!isDark"
+
                     src="/assets/redesignArapovTrade/img/menu-button-cross-light.svg"
                     alt="menu_icon"
                   />
@@ -239,61 +163,57 @@
         <div class="mask_drop-menu" *ngIf="menuOpen">
           <div
             class="menu-dropdown"
-            [ngStyle]="{
-              background: isDark
-                ? 'rgba(1, 1, 1, 1)'
-                : 'rgba(255, 255, 255, 1)',
-            }"
+            [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
           >
             <ul>
-              <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+              <li [ngClass]="{ 'drop-light': true }">
                 <a
                   routerLink="/"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   ГОЛОВНА
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+              <li [ngClass]="{ 'drop-light': true }">
                 <a
                   routerLink="/uk/freestudying"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   БЕЗКОШТОВНЕ НАВЧАННЯ
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+              <li [ngClass]="{ 'drop-light': true }">
                 <a
                   routerLink="/uk"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   ПРО АВТОРА
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+              <li [ngClass]="{ 'drop-light': true }">
                 <a
                   routerLink="/uk/studying"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   КУРСИ ТРЕЙДИНГУ
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+              <li [ngClass]="{ 'drop-light': true }">
                 <a
                   routerLink="/uk/books"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   МОЇ КНИГИ
                 </a>
               </li>
               <li
-                [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-                [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+                [ngStyle]="{ color: '#0C263A' }"
+                [ngClass]="{ 'drop-light': true }"
               >
                 <button type="button" class="library-help" (click)="menuOpen = false; contactDialog.open()">Допомога</button>
               </li>
@@ -304,26 +224,18 @@
       <div class="open-ecosystem_title-block">
         <div
           class="open-ecosystem_label"
-          [ngStyle]="{
-            color: isDark ? '#0C263A' : '#0C263A',
-            border: isDark ? '2px solid #ffcd29' : '2px solid #0C263A',
-            background: isDark ? '#ffcd29' : '#ffffff',
-          }"
+          [ngStyle]="{ color: '#0C263A', border: '2px solid #0C263A', background: '#ffffff' }"
         >
           Відкрита екосистема
         </div>
         <div
-          [ngClass]="{
-            'open-ecosystem_header': true,
-            'open-ecosystem_header-dark': isDark,
-            'open-ecosystem_header-light': !isDark,
-          }"
+          [ngClass]="{ 'open-ecosystem_header': true, 'open-ecosystem_header-light': true }"
         >
           Arapov <span>Trade</span>
         </div>
         <div
           class="open-ecosystem_text"
-          [ngStyle]="{ color: isDark ? '#94a3b8' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
         >
           Навчання трейдингу та основ фінансових ринків
         </div>
@@ -331,18 +243,14 @@
 
       <div class="open-ecosystem_btn">
         <div
-          [ngClass]="{
-            'btn-section-one': true,
-            'gradient-block-orange': isDark,
-            'gradient-block-blue': !isDark,
-          }"
+          [ngClass]="{ 'btn-section-one': true, 'gradient-block-blue': true }"
         >
           <a
             [ngStyle]="{ cursor: 'pointer' }"
             routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
             ><span
               class="pochaty-navchannya"
-              [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
+              [ngStyle]="{ color: '#ffffff' }"
               >Почати навчання
               <svg
                 style="margin-left: 10px"
@@ -354,7 +262,7 @@
               >
                 <path
                   d="M1 5.6672H10.3344M5.6672 10.3344L10.3344 5.6672L5.6672 1"
-                  [attr.stroke]="isDark ? '#03314B' : '#ffffff'"
+                  [attr.stroke]="'#ffffff'"
                   stroke-width="2"
                   stroke-linecap="round"
                 />
@@ -364,11 +272,7 @@
       </div>
       <div class="open-ecosystem_cards">
         <div
-          [ngClass]="{
-            'open-ecosystem_card': true,
-            'open-ecosystem_card-dark': isDark,
-            'open-ecosystem_card-light': !isDark,
-          }"
+          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -405,11 +309,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{
-            'open-ecosystem_card': true,
-            'open-ecosystem_card-dark': isDark,
-            'open-ecosystem_card-light': !isDark,
-          }"
+          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -445,11 +345,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{
-            'open-ecosystem_card': true,
-            'open-ecosystem_card-dark': isDark,
-            'open-ecosystem_card-light': !isDark,
-          }"
+          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -486,11 +382,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{
-            'open-ecosystem_card': true,
-            'open-ecosystem_card-dark': isDark,
-            'open-ecosystem_card-light': !isDark,
-          }"
+          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -530,294 +422,14 @@
       </div>
       <div
         class="bg-glow-blue-left"
-        [ngStyle]="{
-          background: isDark ? '#434d00' : 'rgba(15, 151, 255, 0.40)',
-          opacity: isDark ? '35%' : '15%',
-          top: isDark ? '52px' : '194px',
-          left: isDark ? '-275px' : '21px',
-        }"
+        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.40)', opacity: '15%', top: '194px', left: '21px' }"
       ></div>
       <div
         class="bg-glow-blue-right"
-        [ngStyle]="{
-          background: isDark ? '#434d00' : 'rgba(15, 151, 255, 0.40)',
-          opacity: isDark ? '35%' : '20%',
-          top: isDark ? '92px' : '209px',
-        }"
+        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.40)', opacity: '20%', top: '209px' }"
       ></div>
       <div class="rectangless_graff">
-        @if (isDark) {
-          <svg
-            width="1441"
-            height="535"
-            viewBox="0 0 1441 535"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g opacity="0.08">
-              <line
-                x1="181"
-                y1="200"
-                x2="181"
-                y2="280"
-                stroke="#314A12"
-                stroke-opacity="0.7"
-                stroke-width="2"
-              />
-              <line
-                x1="111"
-                y1="220"
-                x2="111"
-                y2="300"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <rect x="165" y="220" width="30" height="40" fill="#314A12" />
-              <rect x="95" y="240" width="30" height="40" fill="#F5D673" />
-              <line
-                x1="321"
-                y1="150"
-                x2="321"
-                y2="250"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="428"
-                y1="255"
-                x2="428"
-                y2="355"
-                stroke="#314A12"
-                stroke-width="2"
-              />
-              <rect x="305" y="180" width="30" height="50" fill="#F5D673" />
-              <rect x="412" y="285" width="30" height="50" fill="#314A12" />
-              <line
-                x1="501"
-                y1="300"
-                x2="501"
-                y2="420"
-                stroke="#314A12"
-                stroke-width="2"
-              />
-              <line
-                x1="574"
-                y1="255"
-                x2="574"
-                y2="375"
-                stroke="white"
-                stroke-width="2"
-              />
-              <line
-                x1="251"
-                y1="190"
-                x2="251"
-                y2="310"
-                stroke="white"
-                stroke-opacity="0.7"
-                stroke-width="2"
-              />
-              <rect x="485" y="320" width="30" height="70" fill="#314A12" />
-              <rect x="558" y="275" width="30" height="70" fill="white" />
-              <rect
-                x="631"
-                y="315"
-                width="30"
-                height="70"
-                fill="#F5D673"
-                fill-opacity="0.4"
-              />
-              <rect
-                x="235.5"
-                y="210.5"
-                width="29"
-                height="69"
-                fill="white"
-                stroke="white"
-              />
-              <line
-                x1="710"
-                y1="340"
-                x2="710"
-                y2="410"
-                stroke="#314A12"
-                stroke-width="2"
-              />
-              <line
-                x1="773"
-                y1="320"
-                x2="773"
-                y2="390"
-                stroke="#F5D673"
-                stroke-opacity="0.1"
-                stroke-width="2"
-              />
-              <line
-                x1="1026"
-                y1="205"
-                x2="1026"
-                y2="275"
-                stroke="white"
-                stroke-opacity="0.2"
-                stroke-width="2"
-              />
-              <line
-                x1="1169"
-                y1="285"
-                x2="1169"
-                y2="355"
-                stroke="white"
-                stroke-width="2"
-              />
-              <line
-                x1="1379"
-                y1="200"
-                x2="1379"
-                y2="270"
-                stroke="white"
-                stroke-width="2"
-              />
-              <line
-                x1="41"
-                y1="255"
-                x2="41"
-                y2="325"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="370"
-                y1="230"
-                x2="370"
-                y2="300"
-                stroke="white"
-                stroke-width="2"
-              />
-              <rect x="694" y="360" width="30" height="30" fill="#314A12" />
-              <rect
-                x="759"
-                y="340"
-                width="30"
-                height="30"
-                fill="#F5D673"
-                fill-opacity="0.3"
-              />
-              <rect
-                x="1010"
-                y="225"
-                width="30"
-                height="30"
-                fill="white"
-                fill-opacity="0.2"
-              />
-              <rect
-                x="1010.5"
-                y="225.5"
-                width="29"
-                height="29"
-                stroke="white"
-                stroke-opacity="0.2"
-              />
-              <rect x="1153" y="305" width="30" height="30" fill="white" />
-              <rect x="1363" y="220" width="30" height="30" fill="white" />
-              <rect x="25" y="275" width="30" height="30" fill="#F5D673" />
-              <rect x="354" y="250" width="30" height="30" fill="white" />
-              <line
-                x1="821"
-                y1="180"
-                x2="821"
-                y2="320"
-                stroke="#314A12"
-                stroke-width="2"
-              />
-              <line
-                x1="893"
-                y1="157"
-                x2="893"
-                y2="297"
-                stroke="#DFDFDF"
-                stroke-opacity="0.2"
-                stroke-width="2"
-              />
-              <line
-                x1="965"
-                y1="125"
-                x2="965"
-                y2="265"
-                stroke="#F5D673"
-                stroke-opacity="0.2"
-                stroke-width="2"
-              />
-              <rect
-                x="805"
-                y="210"
-                width="30"
-                height="90"
-                fill="#314A12"
-                fill-opacity="0.5"
-              />
-              <rect
-                x="877"
-                y="187"
-                width="30"
-                height="90"
-                fill="white"
-                fill-opacity="0.2"
-              />
-              <rect
-                x="877.5"
-                y="187.5"
-                width="29"
-                height="89"
-                stroke="#DFDFDF"
-                stroke-opacity="0.2"
-              />
-              <rect
-                x="949"
-                y="155"
-                width="30"
-                height="90"
-                fill="#F5D673"
-                fill-opacity="0.2"
-              />
-              <rect
-                x="949.5"
-                y="155.5"
-                width="29"
-                height="89"
-                stroke="#F5D673"
-                stroke-opacity="0.2"
-              />
-              <line
-                x1="1101"
-                y1="237"
-                x2="1101"
-                y2="327"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <rect x="1085" y="265" width="30" height="40" fill="#F5D673" />
-              <line
-                x1="1236"
-                y1="292"
-                x2="1236"
-                y2="412"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="1307"
-                y1="252"
-                x2="1307"
-                y2="372"
-                stroke="#314A12"
-                stroke-width="2"
-              />
-              <rect x="1220" y="312" width="30" height="70" fill="#F5D673" />
-              <rect x="1291" y="272" width="30" height="70" fill="#314A12" />
-            </g>
-          </svg>
-        } @else if (!isDark) {
+
           <svg
             width="1449"
             height="535"
@@ -1183,45 +795,33 @@
               />
             </g>
           </svg>
-        }
+
       </div>
       
 
       <div
         class="forex-widget"
-        [ngStyle]="{
-          background: isDark ? '#1a1a1a' : '#F9F9F9',
-        }"
+        [ngStyle]="{ background: '#F9F9F9' }"
       >
         <p
           class="forex-widget_text"
-          [ngStyle]="{
-            color: isDark ? '#cccccc' : '#485E9D',
-          }"
+          [ngStyle]="{ color: '#485E9D' }"
         >
           Forex Heat Map
         </p>
         <div class="forex-widget_svg">
-          @if (isDark) {
-            <img src="/assets/redesignArapovTrade/img/home-forex-dark.svg" width="225" height="168" alt="" loading="lazy" decoding="async" fetchpriority="low">
 
-          } @else if (!isDark) {
             <img src="/assets/redesignArapovTrade/img/home-forex-light.svg" width="225" height="168" alt="" loading="lazy" decoding="async" fetchpriority="low">
-          }
+
         </div>
       </div>
       <div
         class="spx-widget" aria-hidden="true"
-        [ngStyle]="{
-          border: isDark ? '1px solid #262626' : '1px solid #ffffff',
-          background: isDark ? '#1a1a1a' : '#ffffff',
-        }"
+        [ngStyle]="{ border: '1px solid #ffffff', background: '#ffffff' }"
       >
         <div class="spx-widget_title">
           <p
-            [ngStyle]="{
-              color: isDark ? '#cccccc' : '#485E9D',
-            }"
+            [ngStyle]="{ color: '#485E9D' }"
           >
             S&P 500 · Приклад
           </p>
@@ -1236,7 +836,7 @@
               <g clip-path="url(#clip0_6006_120)">
                 <path
                   d="M14.5175 7.58386L13.4678 4.24556L10.1287 5.29551M13.4678 4.24556L10.2245 10.4622L6.56716 8.55529L4.08698 13.3092"
-                  [attr.stroke]="isDark ? '#F5D673' : '#0F97FF'"
+                  [attr.stroke]="'#0F97FF'"
                   stroke-width="2"
                   stroke-linecap="round"
                 />
@@ -1257,9 +857,7 @@
         <div class="spx-widget_chart1">
           <p
             class="spx-widget_price1"
-            [ngStyle]="{
-              color: isDark ? '#F5D673' : '#0F97FF',
-            }"
+            [ngStyle]="{ color: '#0F97FF' }"
           >
             5,842.10
           </p>
@@ -1269,17 +867,13 @@
           <div class="spx-widget_chart2_item">
             <p
               class="spx-widget_chart2_item-label"
-              [ngStyle]="{
-                color: isDark ? '#666666' : '#485E9D',
-              }"
+              [ngStyle]="{ color: '#485E9D' }"
             >
               High
             </p>
             <p
               class="spx-widget_chart2_item-value"
-              [ngStyle]="{
-                color: isDark ? '#CCCCCC' : '#485E9D',
-              }"
+              [ngStyle]="{ color: '#485E9D' }"
             >
               5,871.40
             </p>
@@ -1287,17 +881,13 @@
           <div class="spx-widget_chart2_item">
             <p
               class="spx-widget_chart2_item-label"
-              [ngStyle]="{
-                color: isDark ? '#666666' : '#485E9D',
-              }"
+              [ngStyle]="{ color: '#485E9D' }"
             >
               Low
             </p>
             <p
               class="spx-widget_chart2_item-value"
-              [ngStyle]="{
-                color: isDark ? '#CCCCCC' : '#485E9D',
-              }"
+              [ngStyle]="{ color: '#485E9D' }"
             >
               5,810.20
             </p>
@@ -1306,70 +896,10 @@
       </div>
       <div
         class="bitcoin-widget" aria-hidden="true"
-        [ngStyle]="{
-          background: isDark ? '#1A1A1A' : '#ffffff',
-          border: isDark ? '1px solid #262626' : '1px solid #ffffff',
-        }"
+        [ngStyle]="{ background: '#ffffff', border: '1px solid #ffffff' }"
       >
         <div class="bitcoin0widget_svg">
-          @if (isDark) {
-            <svg
-              width="212"
-              height="72"
-              viewBox="0 0 212 72"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <line
-                x1="6.04769"
-                y1="29.3961"
-                x2="35.7579"
-                y2="25.2366"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="36.4778"
-                y1="25.1482"
-                x2="70.3885"
-                y2="46.3629"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="68.9809"
-                y1="46.486"
-                x2="96.5726"
-                y2="24.9524"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="98.3887"
-                y1="25.1318"
-                x2="117.901"
-                y2="71.1674"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="139.971"
-                y1="30.7788"
-                x2="184.91"
-                y2="28.4474"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-              <line
-                x1="185.15"
-                y1="29.4171"
-                x2="209.1"
-                y2="47.4842"
-                stroke="#F5D673"
-                stroke-width="2"
-              />
-            </svg>
-          } @else if (!isDark) {
+
             <svg
               width="212"
               height="72"
@@ -1426,60 +956,11 @@
                 stroke-width="2"
               />
             </svg>
-          }
+
         </div>
 
         <div class="bitcoin-widget_svg-phone">
-          @if (isDark) {
-            <svg
-              width="92"
-              height="32"
-              viewBox="0 0 92 32"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <line
-                x1="2.62781"
-                y1="12.7723"
-                x2="15.5366"
-                y2="10.965"
-                stroke="#F5D673"
-                stroke-width="0.868979"
-              />
-              <line
-                x1="15.8494"
-                y1="10.9266"
-                x2="30.5833"
-                y2="20.1441"
-                stroke="#F5D673"
-                stroke-width="0.868979"
-              />
-              <line
-                x1="29.9716"
-                y1="20.1976"
-                x2="41.9599"
-                y2="10.8415"
-                stroke="#F5D673"
-                stroke-width="0.868979"
-              />
-              <line
-                x1="42.749"
-                y1="10.9195"
-                x2="51.2269"
-                y2="30.9214"
-                stroke="#F5D673"
-                stroke-width="0.868979"
-              />
-              <line
-                x1="80.446"
-                y1="12.7814"
-                x2="90.8518"
-                y2="20.6313"
-                stroke="#F5D673"
-                stroke-width="0.868979"
-              />
-            </svg>
-          } @else if (!isDark) {
+
             <svg
               width="87"
               height="30"
@@ -1536,23 +1017,19 @@
                 stroke-width="0.822502"
               />
             </svg>
-          }
+
         </div>
 
         <p
           class="bitcoin0widget_svg-price"
-          [ngStyle]="{
-            color: isDark ? '#F5D673' : '#0F97FF',
-          }"
+          [ngStyle]="{ color: '#0F97FF' }"
         >
           $67,420.50
         </p>
         <div class="bitcoin0widget_svg-change">
           <p
             class="bitcoin0widget_svg-change-value"
-            [ngStyle]="{
-              color: isDark ? '#cccccc' : '#485E9D',
-            }"
+            [ngStyle]="{ color: '#485E9D' }"
           >
             BTC / USD · Приклад
           </p>
@@ -1562,26 +1039,17 @@
       <picture class="numbers-widget">
         <source
           media="(max-width: 766px)"
-          [attr.srcset]="isDark
-            ? '/assets/redesignArapovTrade/img/home-numbers-phone-dark.svg'
-            : '/assets/redesignArapovTrade/img/home-numbers-phone-light.svg'"
-          [attr.width]="isDark ? 75 : 86"
+          [attr.srcset]="'/assets/redesignArapovTrade/img/home-numbers-phone-light.svg'"
+          [attr.width]="86"
           height="590">
         <img
-          [src]="isDark
-            ? '/assets/redesignArapovTrade/img/home-numbers-dark.svg'
-            : '/assets/redesignArapovTrade/img/home-numbers-light.svg'"
+          [src]="'/assets/redesignArapovTrade/img/home-numbers-light.svg'"
           width="137" height="729" alt=""
           loading="eager" decoding="async" fetchpriority="high">
       </picture>
       <div
         class="uah-widget" aria-hidden="true"
-        [ngStyle]="{
-          background: isDark
-            ? 'rgba(15, 20, 28, 0.52)'
-            : 'rgba(15, 151, 255, 0.52)',
-          border: isDark ? '1px solid rgba(255, 255, 255, 0.0627)' : '',
-        }"
+        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.52)', border: '' }"
       >
         <div class="uah-widget_first">
           <p class="uah-widget_first-label">USD / UAH · Приклад</p>
@@ -1594,69 +1062,62 @@
     <div style="padding: 0 20px" class="what-is-arapov-trade">
       <div>
         <div class="hero-section-main">
-          <div class="flex-row-e" [class.chart-intro]="!isDark">
+          <div class="flex-row-e" [class.chart-intro]="true">
             <div class="flex-row-f">
               <div class="coins"></div>
               <div class="text-block_one-block">
                 <h1 class="zagolovok" id="what-is-arapov-trade">
                   <span
                     class="navchannya-treidzingu-z-nulya"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#03314B' }"
+                    [ngStyle]="{ color: '#03314B' }"
                   >
                     Що таке <span class="brand-underline">ArapovTrade</span>&ngsp;</span
                   ><br /><span
                     class="posibnik-dlya-pochatkivtsiv"
-                    [ngClass]="{
-                      'gradient-orange': isDark,
-                      'gradient-blue': !isDark,
-                    }"
+                    [ngClass]="{ 'gradient-blue': true }"
                     >та з чого почати</span
                   >
                 </h1>
 
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   ArapovTrade — безкоштовна освітня платформа з трейдингу та фінансових ринків.
                 </p>
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   Основний курс із 32 розділів дає змогу послідовно вивчити теорію трейдингу з нуля. Десять тематичних маршрутів допомагають обирати матеріали з урахуванням досвіду й мети навчання: від перших кроків на деморахунку до аналізу ринку, управління ризиками та розроблення торгової системи.
                 </p>
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   У 46 практичних статтях зібрано бектести торгових методів і 138 завдань для самостійної роботи.
               </p>
               <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
                   У практикумі доступні 100 тематичних завдань і тренажерів. Для десяти навчальних маршрутів підготовлено 50 практичних завдань і 64 запитання для самоперевірки.
               </p>
               <p
                   class="tekst-opisanye home-platform-description"
-                  [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                  [ngStyle]="{ color: '#0C263A' }"
                 >
-                  У <a href="/uk/freestudying/trading-practice#practice-free-analysis" [ngStyle]="{ color: isDark ? '#ffcd29' : '#0082cc' }">торговому тренажері</a> доступні 30 навчальних графіків біткоїна, інструменти розмітки й навчальний рахунок із торговим журналом для самостійних угод.
+                  У <a href="/uk/freestudying/trading-practice#practice-free-analysis" [ngStyle]="{ color: '#0082cc' }">торговому тренажері</a> доступні 30 навчальних графіків біткоїна, інструменти розмітки й навчальний рахунок із торговим журналом для самостійних угод.
                 </p>
 
                 <div class="authot_button_block" id="choseTheWay">
                   <a
-                    [ngClass]="{
-                      'btn-section-one': true,
-                      'gradient-block-orange': isDark,
-                      'gradient-block-blue': !isDark,
-                    }"
+                    [ngClass]="{ 'btn-section-one': true, 'gradient-block-blue': true }"
                     routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
                   >
                     <span
                         class="pochaty-navchannya"
-                        [ngStyle]="{ color: !isDark ? '#ffffff' : '#03314b' }"
+                        [ngStyle]="{ color: '#ffffff' }"
                         >Обрати напрямок</span>
                   </a>
 
@@ -1666,10 +1127,7 @@
                       navigateTo('uk/freestudying/trading-faq')
                     "
                     class="podrobnee phone"
-                    [ngClass]="{
-                      'podrobnee-dark': isDark,
-                      'podrobnee-light': !isDark,
-                    }"
+                    [ngClass]="{ 'podrobnee-light': true }"
                   >
                     <span class="text-p"
                       ><a href="https://arapovtrade.com/uk/freestudying/trading-faq"
@@ -1681,11 +1139,11 @@
 
                 <div
                   class="follow-us-block"
-                  [ngClass]="{ 'follow-pad': !isDark }"
+                  [ngClass]="{ 'follow-pad': true }"
                 >
                   <span
                     class="follow-us"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#03314b' }"
+                    [ngStyle]="{ color: '#03314b' }"
                     >Підписуйтесь:</span
                   >
                   <div>
@@ -1693,10 +1151,7 @@
                       <!-- facebook -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark': isDark,
-                          'links-light': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light': true }"
                       >
                         <a aria-label="Facebook"
                           rel="me nofollow"
@@ -1711,9 +1166,7 @@
                           >
                             <path
                               d="M11.66 4.59339H14.1667V0.353394C12.953 0.22719 11.7335 0.164881 10.5133 0.166727C6.88666 0.166727 4.40666 2.38006 4.40666 6.43339V9.92673H0.313324V14.6734H4.40666V26.8334H9.31332V14.6734H13.3933L14.0067 9.92673H9.31332V6.90006C9.31332 5.50006 9.68666 4.59339 11.66 4.59339Z"
-                              [attr.fill]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.fill]="'rgba(0,130,204,0.7)'"
                             />
                           </svg>
                         </a>
@@ -1721,10 +1174,7 @@
                       <!-- linkedin -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark': isDark,
-                          'links-light': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light': true }"
                       >
                         <a aria-label="LinkedIn"
                           rel="me nofollow"
@@ -1739,9 +1189,7 @@
                           >
                             <path
                               d="M0.499969 3.46655C0.499969 2.70335 0.770247 2.07372 1.31078 1.57766C1.85131 1.08158 2.55403 0.833557 3.41889 0.833557C4.26832 0.833557 4.95556 1.07776 5.48066 1.56622C6.0212 2.06992 6.29147 2.72624 6.29147 3.53524C6.29147 4.26789 6.02893 4.87843 5.50383 5.36688C4.9633 5.87059 4.25286 6.12244 3.37256 6.12244H3.34939C2.49996 6.12244 1.81272 5.87059 1.28761 5.36688C0.76251 4.86318 0.499969 4.22973 0.499969 3.46655ZM0.801128 23.5002V8.20594H5.94398V23.5002H0.801128ZM8.79341 23.5002H13.9363V14.9601C13.9363 14.4259 13.998 14.0138 14.1216 13.7238C14.3378 13.2048 14.666 12.766 15.1061 12.4073C15.5463 12.0486 16.0984 11.8692 16.7625 11.8692C18.4923 11.8692 19.3571 13.0216 19.3571 15.3265V23.5002H24.5V14.7312C24.5 12.4721 23.9594 10.7588 22.8783 9.59112C21.7973 8.42344 20.3687 7.83961 18.5926 7.83961C16.6004 7.83961 15.0482 8.68674 13.9363 10.381V10.4268H13.9131L13.9363 10.381V8.20594H8.79341C8.82429 8.69437 8.83974 10.2131 8.83974 12.7622C8.83974 15.3112 8.82429 18.8905 8.79341 23.5002Z"
-                              [attr.fill]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.fill]="'rgba(0,130,204,0.7)'"
                             />
                           </svg>
                         </a>
@@ -1749,10 +1197,7 @@
                       <!-- twitter -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark': isDark,
-                          'links-light': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light': true }"
                       >
                         <a aria-label="TradingView"
                           rel="me nofollow"
@@ -1767,9 +1212,7 @@
                           >
                             <path
                               d="M16.365 2.77903C16.365 3.42934 16.1067 4.05301 15.6468 4.51285C15.187 4.97269 14.5633 5.23103 13.913 5.23103C13.2627 5.23103 12.639 4.97269 12.1792 4.51285C11.7193 4.05301 11.461 3.42934 11.461 2.77903C11.461 2.12872 11.7193 1.50504 12.1792 1.0452C12.639 0.585361 13.2627 0.327026 13.913 0.327026C14.5633 0.327026 15.187 0.585361 15.6468 1.0452C16.1067 1.50504 16.365 2.12872 16.365 2.77903ZM10.25 0.500026H0.5V5.40403H5.346V12.673H10.25V0.500026ZM18.846 0.500026H24.5L19.394 12.673H13.74L18.846 0.500026Z"
-                              [attr.fill]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.fill]="'rgba(0,130,204,0.7)'"
                             />
                           </svg>
                         </a>
@@ -1778,10 +1221,7 @@
                       <!-- youtube -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark-special': isDark,
-                          'links-light-special': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light-special': true }"
                       >
                         <a aria-label="YouTube"
                           rel="me nofollow"
@@ -1796,13 +1236,11 @@
                           >
                             <path
                               d="M10 8.5L16 12L10 15.5V8.5Z"
-                              [attr.fill]="isDark ? '#ffffff' : '#0082CC'"
+                              [attr.fill]="'#0082CC'"
                             />
                             <path
                               d="M12 5C21 5 21 5 21 12C21 19 21 19 12 19C3 19 3 19 3 12C3 5 3 5 12 5Z"
-                              [attr.stroke]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.stroke]="'rgba(0,130,204,0.7)'"
                               stroke-width="2"
                               stroke-linecap="round"
                               stroke-linejoin="round"
@@ -1814,11 +1252,7 @@
                       <!-- tg -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark-special': isDark,
-
-                          'links-light-special': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light-special': true }"
                       >
                         <a aria-label="Telegram"
                           rel="nofollow"
@@ -1833,9 +1267,7 @@
                           >
                             <path
                               d="M11.985 15.408L15.227 19.094C16.427 20.459 17.028 21.142 17.657 20.975C18.285 20.809 18.501 19.911 18.932 18.114L21.322 8.14604C21.987 5.37804 22.319 3.99504 21.581 3.31204C20.843 2.62904 19.564 3.13704 17.006 4.15204L5.13998 8.86504C3.09398 9.67804 2.07099 10.084 2.00599 10.782C1.99833 10.8532 1.99833 10.9249 2.00599 10.996C2.06899 11.695 3.08998 12.104 5.13398 12.923C6.05898 13.294 6.52199 13.48 6.85399 13.835C6.89132 13.875 6.92732 13.9164 6.96199 13.959C7.26799 14.339 7.39799 14.839 7.65899 15.835L8.14798 17.702C8.40098 18.672 8.52799 19.158 8.86099 19.224C9.19399 19.29 9.48299 18.888 10.062 18.083L11.985 15.408ZM11.985 15.408L11.668 15.078C11.306 14.7 11.125 14.512 11.125 14.278C11.125 14.044 11.305 13.855 11.668 13.478L15.241 9.75404"
-                              [attr.stroke]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.stroke]="'rgba(0,130,204,0.7)'"
                               stroke-width="1.5"
                               stroke-linecap="round"
                               stroke-linejoin="round"
@@ -1847,10 +1279,7 @@
                       <!-- insta -->
                       <div
                         class="fb"
-                        [ngClass]="{
-                          'links-dark': isDark,
-                          'links-light': !isDark,
-                        }"
+                        [ngClass]="{ 'links-light': true }"
                       >
                         <a aria-label="Instagram"
                           rel="me nofollow"
@@ -1865,9 +1294,7 @@
                           >
                             <path
                               d="M6.3 0.5H14.7C17.9 0.5 20.5 3.1 20.5 6.3V14.7C20.5 16.2383 19.8889 17.7135 18.8012 18.8012C17.7135 19.8889 16.2383 20.5 14.7 20.5H6.3C3.1 20.5 0.5 17.9 0.5 14.7V6.3C0.5 4.76174 1.11107 3.28649 2.19878 2.19878C3.28649 1.11107 4.76174 0.5 6.3 0.5ZM6.1 2.5C5.14522 2.5 4.22955 2.87928 3.55442 3.55442C2.87928 4.22955 2.5 5.14522 2.5 6.1V14.9C2.5 16.89 4.11 18.5 6.1 18.5H14.9C15.8548 18.5 16.7705 18.1207 17.4456 17.4456C18.1207 16.7705 18.5 15.8548 18.5 14.9V6.1C18.5 4.11 16.89 2.5 14.9 2.5H6.1ZM15.75 4C16.0815 4 16.3995 4.1317 16.6339 4.36612C16.8683 4.60054 17 4.91848 17 5.25C17 5.58152 16.8683 5.89946 16.6339 6.13388C16.3995 6.3683 16.0815 6.5 15.75 6.5C15.4185 6.5 15.1005 6.3683 14.8661 6.13388C14.6317 5.89946 14.5 5.58152 14.5 5.25C14.5 4.91848 14.6317 4.60054 14.8661 4.36612C15.1005 4.1317 15.4185 4 15.75 4ZM10.5 5.5C11.8261 5.5 13.0979 6.02678 14.0355 6.96447C14.9732 7.90215 15.5 9.17392 15.5 10.5C15.5 11.8261 14.9732 13.0979 14.0355 14.0355C13.0979 14.9732 11.8261 15.5 10.5 15.5C9.17392 15.5 7.90215 14.9732 6.96447 14.0355C6.02678 13.0979 5.5 11.8261 5.5 10.5C5.5 9.17392 6.02678 7.90215 6.96447 6.96447C7.90215 6.02678 9.17392 5.5 10.5 5.5ZM10.5 7.5C9.70435 7.5 8.94129 7.81607 8.37868 8.37868C7.81607 8.94129 7.5 9.70435 7.5 10.5C7.5 11.2956 7.81607 12.0587 8.37868 12.6213C8.94129 13.1839 9.70435 13.5 10.5 13.5C11.2956 13.5 12.0587 13.1839 12.6213 12.6213C13.1839 12.0587 13.5 11.2956 13.5 10.5C13.5 9.70435 13.1839 8.94129 12.6213 8.37868C12.0587 7.81607 11.2956 7.5 10.5 7.5Z"
-                              [attr.fill]="
-                                isDark ? '#ffffff' : 'rgba(0,130,204,0.7)'
-                              "
+                              [attr.fill]="'rgba(0,130,204,0.7)'"
                             />
                           </svg>
                         </a>
@@ -1878,8 +1305,8 @@
               </div>
             </div>
 
-            <div *ngIf="isDark" class="image shadow-dark"></div>
-            <picture [hidden]="isDark" class="chart-photo-sources">
+
+            <picture [hidden]="false" class="chart-photo-sources">
               <source
                 media="(max-width: 766px)"
                 type="image/webp"
@@ -1907,9 +1334,9 @@
       </div>
 
       <!-- <div class="bg-shapes-34"></div> -->
-      <div class="intro-decoration" [class.intro-decoration--mask]="isDark" aria-hidden="true">
-        <div *ngIf="isDark" class="mask-gradient"></div>
-        <div *ngIf="!isDark" class="bg-shape-1"></div>
+      <div class="intro-decoration"  aria-hidden="true">
+
+        <div  class="bg-shape-1"></div>
       </div>
     </div>
 
@@ -1922,11 +1349,7 @@
               <div class="header-logo-block">
                 <div
                   class="header-logo hhd"
-                  [ngStyle]="{
-                    background: isDark
-                      ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-                      : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-                  }"
+                  [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
                 ></div>
                 <span class="loog-text hg">ArapovTrade</span>
               </div>
@@ -2076,11 +1499,7 @@
         </div>
       </div>
       <div
-        [ngClass]="{
-          'bg-shapes-footer': true,
-          'bg-shapes-footer-dark': isDark,
-          'bg-shapes-footer-light': !isDark,
-        }"
+        [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
       ></div>
     </footer>
   </div>

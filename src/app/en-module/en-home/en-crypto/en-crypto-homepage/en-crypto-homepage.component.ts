@@ -11,9 +11,8 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
-import { Subscription } from 'rxjs';
 declare var AOS: any;
 
 import { ActivatedRoute } from '@angular/router';
@@ -33,8 +32,7 @@ export class EnCryptoHomepageComponent
     private router: Router,
     private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
-    private themeService: ThemeservService,
-     private route: ActivatedRoute,
+    private route: ActivatedRoute,
   ) {}
 
   ngAfterViewInit() {
@@ -48,7 +46,7 @@ export class EnCryptoHomepageComponent
       }
     }, 500); // Задержка 0.5s
   }
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'en';
   dropdownOpen = false;
@@ -193,10 +191,7 @@ this.meta.updateTag({
 
     this.addWebSiteSchema();
 
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
   this.route.fragment.subscribe((fragment) => {
       if (fragment) {
@@ -206,12 +201,7 @@ this.meta.updateTag({
   }
 
   readonly scrollToFragment = injectTargetScroll(80);
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
 
-    this.refreshAOS();
-  }
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {
@@ -256,12 +246,10 @@ this.meta.updateTag({
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
 

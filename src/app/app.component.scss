@@ -145,34 +145,6 @@ font-family: 'Lato';
  
   user-select: none;
 }
-.popupSubmit_dark{
- background: linear-gradient(90deg, #D6B900 0%, #FDFF8B 100%);
-font-family: Lato;
-font-weight: 400;
-
-font-size: 18px;
- 
-letter-spacing: 0px;
-
-opacity: 1;
-border-radius: 5px;
-padding-top: 10px;
-padding-right: 30px;
-padding-bottom: 10px;
-padding-left: 30px;
-gap: 10px;
-
-}
-/* styles.css или component.scss */
- .border-focus_dark{
- 
- &:focus{
-   border: 1px solid rgba(255, 205, 41, 1) !important; /* Яркий синий бордер для фокуса */
-  outline: none; /* Убираем стандартный контур браузера */
-  
- }  
- 
-}
 .border-focus_light{
   &:focus{
     border: 2px solid rgba(0, 130, 204, 1) !important; /* Золотистый бордер для фокуса */
@@ -201,9 +173,6 @@ gap: 10px;
 // }
 
  
-// #userEmail:focus , #userName:focus, #userMessage:focus {
-//   border-color: v-bind('isDark ? "rgba(255, 205, 41, 1)" : "rgba(0, 130, 204, 1)');
-// }
 
 
 .popupSubmit_light{
@@ -503,29 +472,16 @@ gap: 10px;
     align-items: center;
     justify-content: center;
 }
-.three-block_social-links_item-dark:hover{
-   background-color: #FFCD29 !important ; 
-   transform: scale(1.1);
-     
-}
 .three-block_social-links_item-light:hover{
    background-color: #0082CC !important  ;
     transform: scale(1.1);
      
 
 }
-.three-block_social-links_item-dark:hover .svg-link-dark{
-    fill:#0C263A;  
-      
-   }
    .three-block_social-links_item-light:hover .svg-link-light{
     fill: #ffffff;
      
    }
-.svg-link-dark{
-  fill:#FFCD29;
-   
-}
 .svg-link-light{
   fill:#0082CC;
   
@@ -535,8 +491,8 @@ gap: 10px;
   text-decoration: none; /* убирает подчёркивание */
   color: inherit;
 }
-.three-block_social-links_item-dark,
-.three-block_social-links_item-light{
+
+.three-block_social-links_item-light {
    transition: 
     transform 0.6s ease-in-out, 
     background-color 0.4s ease-in-out;

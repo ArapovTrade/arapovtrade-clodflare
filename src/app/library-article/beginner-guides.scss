@@ -95,16 +95,6 @@ article {
   }
 }
 
-:host-context(.dark-theme-main-cont) article {
-  table { color: white; }
-  thead { background: rgba(255, 218, 88, .09); }
-  .choices {
-    details { border-color: #686448; }
-    summary { color: #ffcd29; }
-    summary span { background: #322d1c; }
-  }
-}
-
 @media (max-width: 680px) {
   article {
     table {

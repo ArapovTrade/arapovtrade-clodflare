@@ -15,8 +15,8 @@
             <main lang="en">
               
                  <article class="course-en-style-001"
-                  [class.course-theme-dark]="isDark"
-                  [class.course-theme-light]="!isDark">
+
+                  [class.course-theme-light]="true">
                 <h1 class="course-en-style-002">Free trading course for beginners</h1>
 
 
@@ -167,8 +167,8 @@
                 <p class="course-en-style-003">The lower panel shows <dfn itemscope itemtype="https://schema.org/DefinedTerm"><span itemprop="name">volume</span></dfn> for each bar. Here, “Volume · BTC” and “12,77 K” mean that about 12,770 BTC had changed hands on Binance so far that day. The number of trades is a separate measure. Check the <a href="https://arapovtrade.com/en/freestudying/crypto-basics#topic-05" target="_blank" rel="noopener">units for the cryptocurrency pair</a> you select, as some charts show turnover in the quote currency. Later, we’ll compare volume with price movement.</p>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+                <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en"  data-course-practice-target=""></app-course-micro-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which four prices does a standard bar or Japanese candlestick show?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The open, high, low and close of one period.</p></details></div>
@@ -207,7 +207,7 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-demo-practice>
+<app-course-demo-practice id="demo-practice-account" lang="en"  data-course-practice-target=""></app-course-demo-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What money does a demo account use, and what can you practice with it?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Virtual funds. You can practice placing orders and following your rules using the available price feed without risking real money.</p></details></div>
@@ -255,8 +255,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en"  data-course-practice-target=""></app-course-micro-practice>
+<app-course-market-practice id="market-practice-spread" mode="spread" lang="en"  data-course-practice-target=""></app-course-market-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What is the spread if you can buy at 1.0850 and sell at 1.0848?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair.</p></details></div>
@@ -338,7 +338,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-pending-practice>
+<app-course-pending-practice id="pending-practice-orders" lang="en"  data-course-practice-target=""></app-course-pending-practice>
 <nav class="course-practice-cta" aria-label="Practice for this topic"><a class="course-practice-cta-link" href="/en/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice: order execution simulator</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
@@ -403,7 +403,7 @@
 
 
 <app-research-learning-list lang="en" chapter="ta" context="course"></app-research-learning-list>
-<app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 October 2026</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Bitcoin fell short of 90,000. Where did the lower high form?</a>
@@ -456,8 +456,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="phases" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="range" lang="en" [dark]="isDark" id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="range" lang="en"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 September 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">How the Nasdaq broke down out of its range and formed a lower high</a>
@@ -514,8 +514,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="pcl" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="priority" lang="en" [dark]="isDark" id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="priority" lang="en"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Where did Bitcoin’s previous rally begin, and under what condition would the author reconsider the bearish scenario?</a>
@@ -572,7 +572,7 @@
                 
 
 <app-research-learning-list lang="en" chapter="reversals" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="reversal" lang="en" [dark]="isDark" id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="reversal" lang="en"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">How EUR/USD formed a higher low on a retest of support</a>
@@ -606,7 +606,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="strength" context="course"></app-research-learning-list>
-<app-course-trend-practice id="trend-practice-strength" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-trend-practice>
+<app-course-trend-practice id="trend-practice-strength" lang="en"  data-course-practice-target=""></app-course-trend-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">How Bitcoin’s rebounds from 80,000 lost strength</a>
@@ -649,7 +649,7 @@
 
                 
 <app-research-learning-list lang="en" chapter="volume" context="course"></app-research-learning-list>
-<app-course-volume-practice id="volume-practice-reading" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-volume-practice>
+<app-course-volume-practice id="volume-practice-reading" lang="en"  data-course-practice-target=""></app-course-volume-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 April 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">What volume at support revealed on the monthly Canadian dollar chart</a>
@@ -694,8 +694,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="working-with-levels" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="level-return" lang="en" [dark]="isDark" id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4" [dark]="isDark" data-course-practice-target=""></app-chart-reading-trainer>
+<app-course-chart-exercise exerciseId="level-return" lang="en"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
+<app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 December 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">What happened to volume when Bitcoin returned to the selling zone?</a>
@@ -729,7 +729,7 @@
                 
 
 <app-research-learning-list lang="en" chapter="wyckoff" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en" [dark]="isDark" id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 November 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Signs of possible distribution on the Ether chart</a>
@@ -781,8 +781,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="effort" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="effort-result" lang="en" [dark]="isDark" id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+<app-course-chart-exercise exerciseId="effort-result" lang="en"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
+<app-course-market-practice id="market-practice-effort" mode="effort" lang="en"  data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 May 2022</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Why heavy buying failed to push Bitcoin above 30,000</a>
@@ -856,7 +856,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="entry" context="course"></app-research-learning-list>
-<app-course-entry-practice id="entry-practice-setup" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-entry-practice>
+<app-course-entry-practice id="entry-practice-setup" lang="en"  data-course-practice-target=""></app-course-entry-practice>
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 October 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Why wait to see how the US Dollar Index reacts at a level during a pullback?</a>
@@ -933,7 +933,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="size" context="course"></app-research-learning-list>
-                <app-course-market-practice id="market-practice-size" mode="size" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-market-practice>
+                <app-course-market-practice id="market-practice-size" mode="size" lang="en"  data-course-practice-target=""></app-course-market-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 May 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Where was the planned stop relative to Bitcoin’s 28,200 zone?</a>
@@ -954,7 +954,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-discipline-practice>
+<app-course-discipline-practice id="discipline-practice-stop" lang="en"  data-course-practice-target=""></app-course-discipline-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which actions does this chapter associate with fear and greed?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Fear of missing out can prompt an entry before the planned pullback. Fear of realizing a loss can lead to canceling a stop. Greed can lead to taking a larger position than planned.</p></details></div>
@@ -1044,7 +1044,7 @@
 
                 
 <app-research-learning-list lang="en" chapter="indicatorsInTrading" context="course"></app-research-learning-list>
-<app-course-sma-practice id="sma-practice-average" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-sma-practice>
+<app-course-sma-practice id="sma-practice-average" lang="en"  data-course-practice-target=""></app-course-sma-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What does a trading indicator display?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>A calculation based on selected data. To use it, understand the formula, period and signal conditions.</p></details></div>
@@ -1188,7 +1188,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="howToLeave" context="course"></app-research-learning-list>
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-micro-practice>
+                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en"  data-course-practice-target=""></app-course-micro-practice>
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">What closing price would invalidate the bullish case for gold?</a>
@@ -1384,7 +1384,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="en" [dark]="isDark" data-course-practice-target=""></app-course-journal-practice>
+<app-course-journal-practice id="journal-practice-review" lang="en"  data-course-practice-target=""></app-course-journal-practice>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What should you record about every trade?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Record the date and time, instrument, direction, size, entry rationale, stop and target. Include actual entry and exit prices, costs and the result before and after costs. You can also note how you felt.</p></details></div>
@@ -1448,29 +1448,12 @@
                 [ngClass]="{
                   'next-page-block': true,
                 }"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'rgba(255, 255, 255, 0.05)'
-                    : 'rgba(255, 255, 255, 0.05)',
-                  border: isDark
-                    ? 'rgba(46, 46, 46, 1)'
-                    : 'rgba(0, 130, 204, 0.15)',
-                }"
+                [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
               >
                 <a
                   [routerLink]="navigation.previous" rel="prev"
-                  [ngClass]="{
-                    previous_page: true,
-
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <svg
                     class="previous_page_svg"
@@ -1496,18 +1479,8 @@
                 </a>
                 <a
                   [routerLink]="navigation.next" rel="next"
-                  [ngClass]="{
-                    next_page: true,
-
-
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{
-                    border: isDark
-                      ? '1px solid rgba(46, 46, 46, 1)'
-                      : '1px solid rgba(0, 130, 204, 0.15)',
-                  }"
+                  [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                 >
                   <span class="previous_page_text-block">
                     NEXT <span class="page_none_block">ARTICLE</span>
@@ -1535,48 +1508,31 @@
               <div class="main-container_side-bar_groups">
                 <div class="groups_phone">
                   <div
-                    [ngClass]="{
-                      'side-bar_groups-wrapper': true,
-
-
-                      'shadow-box-dark': isDark,
-                      'shadow-box-light': !isDark,
-                    }"
-                    [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                    [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                    [ngStyle]="{ background: '#ffffff' }"
                   >
                     <div
                       class="side-bar_groups-title"
-                      [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                      [ngStyle]="{ color: '#0C263A' }"
                     >
                       Browse categories
                       <hr
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #FFCD29'
-                            : '1px solid #0082CC',
-                          width: '100%',
-                        }"
+                        [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                       />
                     </div>
 
 
                     <div *ngFor="let group of ukrGroups">
                       <label
-                        [ngStyle]="{
-                          color: checkedGroup.includes(group)
-                            ? isDark
+                        [ngStyle]="{ color: checkedGroup.includes(group)
+                            ? false
                               ? '#FFCD29'
                               : '#0082CC'
-                            : isDark
+                            : false
                               ? '#ffffff'
-                              : '#0C263A',
-                        }"
-                        [ngClass]="{
-                          'side-bar_groups-item': true,
-                          'side-bar_groups-item_dark': isDark,
-                          'side-bar_groups-item_light': !isDark,
-                        }"
-                        [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                              : '#0C263A' }"
+                        [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                        [ngStyle]="{ color: '#0C263A' }"
                       >
                         <input
                           type="checkbox"
@@ -1599,26 +1555,16 @@
 
                 <!-- Random pages -->
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    'random-pages_container': true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                  [ngStyle]="{ background: '#ffffff' }"
                 >
                   <div
                     class="side-bar_groups-title"
-                    [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                    [ngStyle]="{ color: '#0C263A' }"
                   >
                     Popular
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -1641,10 +1587,7 @@
                         />
                         <span
                           class="article-title"
-                          [ngClass]="{
-                            'article-title_dark': isDark,
-                            'article-title_light': !isDark,
-                          }"
+                          [ngClass]="{ 'article-title_light': true }"
                         >
                           {{ article.titleEn }}
                         </span>
@@ -1658,28 +1601,13 @@
 
 
                 <div
-                  [ngClass]="{
-                    'side-bar_groups-wrapper': true,
-                    our_projects_container: true,
-                    'shadow-box-dark': isDark,
-                    'shadow-box-light': !isDark,
-                  }"
-                  [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                  [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                  [ngStyle]="{ color: '#ffffff' }"
                 >
-                  <!-- [ngStyle]="{  
-          background: isDark
-        ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-        : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-         }" -->
                   <div class="banner">
                     <img
-                      [src]="
-                        isDark
-                          ? '/assets/redesignArapovTrade/img/banner.png'
-                          : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                      "
+                      [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                       alt="" loading="lazy" decoding="async" width="328" height="512"
                     />
                   </div>
@@ -1690,12 +1618,7 @@
                   >
                     Our resources are open to everyone
                     <hr
-                      [ngStyle]="{
-                        border: isDark
-                          ? '1px solid #FFCD29'
-                          : '1px solid #0082CC',
-                        width: '100%',
-                      }"
+                      [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                     />
                   </div>
 
@@ -1715,18 +1638,9 @@
                         *ngFor="let item of projects; let i = index"
                         (mouseenter)="hoveredIndex = i"
                         (mouseleave)="hoveredIndex = null"
-                        [ngStyle]="{
-                          border: isDark
-                            ? '1px solid #6E4D00'
-                            : '1px solid #015F95',
-                          background: isDark
-                            ? hoveredIndex === i
-                              ? 'rgba(110, 77, 0, 1)'
-                              : 'rgba(255, 205, 41, 0.20)'
-                            : hoveredIndex === i
+                        [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                               ? 'rgba(1, 95, 149, 1)'
-                              : 'rgba(0, 130, 204, 0.20)',
-                        }"
+                              : 'rgba(0, 130, 204, 0.20)' }"
                       >
                         <a [href]="item.link">{{
                           item.title
@@ -1737,13 +1651,13 @@
                 </div>
 
 
-                <div class="mentor-card" [class.shadow-box-dark]="isDark" [class.shadow-box-light]="!isDark">
-                  <span class="mentor-title" [class.gradient-orange]="isDark" [class.gradient-blue]="!isDark">
+                <div class="mentor-card"  [class.shadow-box-light]="true">
+                  <span class="mentor-title"  [class.gradient-blue]="true">
                     Want to learn with a mentor?
                   </span>
                   <p>Use a chart to work through a trade with your mentor, from choosing an entry to managing risk and taking profit.</p>
                   <a class="mentor-link" routerLink="/en/studying"
-                     [class.gradient-block-orange]="isDark" [class.gradient-block-blue]="!isDark">
+                      [class.gradient-block-blue]="true">
                     View course syllabus
                   </a>
                 </div>

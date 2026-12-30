@@ -4,7 +4,6 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { Subscription } from 'rxjs';
 import { artickle, ArticlesService } from '../../../../servises/articles.service';
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
@@ -14,7 +13,7 @@ import { libraryPageIndex } from '../../../../servises/library-fragments';
 import { LibraryMetadataService } from '../../../../servises/library-metadata.service';
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
 import { injectTargetScroll } from '../../../../servises/target-scroll';
-import { ThemeservService } from '../../../../servises/themeserv.service';
+
 
 declare var AOS: any;
 
@@ -39,7 +38,6 @@ export class UkBlogHomepageComponent implements OnInit {
     private router: Router,
     private metadata: LibraryMetadataService,
     private cdr: ChangeDetectorRef,
-    private themeService: ThemeservService,
     private paginator: MatPaginatorIntl,
     private lang: LangService,
   ) {
@@ -62,7 +60,7 @@ export class UkBlogHomepageComponent implements OnInit {
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
     }
   }
-  isDark!: boolean;
+
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
@@ -71,10 +69,7 @@ export class UkBlogHomepageComponent implements OnInit {
   filteredArticles: artickle[] = [];
   ukrGroups: any = [];
   ngOnInit(): void {
-    this.themeSubscription = this.themeService.getTheme().subscribe((data) => {
-      this.isDark = data;
-      this.cdr.detectChanges();
-    });
+
 
     this.metadata.show('uk');
     this.paginator.itemsPerPageLabel = '';
@@ -140,21 +135,14 @@ export class UkBlogHomepageComponent implements OnInit {
   navigateToStudy() {
     this.router.navigateByUrl('/uk/studying');
   }
-  private themeSubscription!: Subscription;
+
   ngOnDestroy() {
     this.metadata.clear();
     // Отписка от подписок
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+
   }
   hovered: string | null = null;
-  toggleTheme() {
-    this.isDark = !this.isDark;
-    this.themeService.setTheme(this.isDark);
 
-    this.refreshAOS();
-  }
   refreshAOS() {
     if (typeof AOS !== 'undefined') {
       setTimeout(() => {

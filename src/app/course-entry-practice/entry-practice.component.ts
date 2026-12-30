@@ -9,7 +9,7 @@ import { Candle, Choice, Decision, LEVEL, before, decisionAt, scenarios, visible
 })
 export class EntryPracticeComponent implements OnDestroy{
  @Input() lang:Lang='ru';
- @Input() dark=false;
+
  @ViewChild('plot',{static:true}) plot?:ElementRef<SVGSVGElement>;
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);

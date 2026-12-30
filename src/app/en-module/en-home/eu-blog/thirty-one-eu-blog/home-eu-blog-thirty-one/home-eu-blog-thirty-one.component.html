@@ -26,7 +26,7 @@
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Pip" />pip</dfn> is a conventional unit of currency-price movement. It is usually <a class="linkrefinto" href="https://www.tradingview.com/pine-script-docs/faq/functions/#how-can-i-calculate-using-pips" target="_blank" rel="noopener noreferrer">0.0001 for most pairs and 0.01 when yen is the quote currency</a>. Platforms may display an extra decimal place, a tenth of a pip. The smallest displayed price step is therefore not necessarily one pip.</p>
 <p>A <strong>lot</strong> describes trade size. A standard forex lot normally means 100,000 units of the base currency; a mini lot is 10,000 units and a micro lot is 1,000 units of the base currency. Some platforms accept units directly rather than fixed lot fractions. Check the contract size and minimum increment instead of assuming every instrument uses the same lot.</p>
 <p>The cash value of a pip depends on position size, the pair and the account currency. For a USD-quoted pair, multiplying base-currency units by the pip size gives the value in dollars. If the quote currency differs from your account currency, the result must also be converted. A pip count alone cannot tell you the account's profit or loss.</p>
-<app-forex-lot lang="en" [dark]="isDark"></app-forex-lot>
+<app-forex-lot lang="en" ></app-forex-lot>
 </div></details></section>
 <section><details class="article-fold-section"><summary><span class="article-fold-index" aria-hidden="true">03</span><h2 id="topic-03">Buying and selling a currency pair</h2><span class="article-fold-chevron" aria-hidden="true"></span></summary><div class="article-fold-body">
 <p>A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Long" />long position</dfn> in EUR/USD benefits when the euro rises against the dollar. A <dfn itemscope itemtype="https://schema.org/DefinedTerm"><meta itemprop="name" content="Short" />short position</dfn> benefits when it falls. Buying the pair means buying the base currency relative to the quote currency; selling reverses that direction. Opening a short currency CFD gives you that exposure through the contract. It does not require you to borrow and deliver the base currency. In a traditional short sale of shares, the trader borrows the shares first.</p>
@@ -71,7 +71,7 @@
 <div class="flex"></div>
 <p><a class="linkrefinto" href="https://www.imf.org/external/np/pp/eng/2015/111315.pdf" target="_blank" rel="noopener noreferrer">The London-New York overlap can be active for major pairs</a>, but it does not guarantee a large one-way move. Events affecting yen or Australian-dollar pairs can matter during Asian hours. Select a working window for the actual pair and method rather than assuming every night session is useless.</p>
 <figure style="width:100%;max-width:565px;margin:18px auto;"><picture style="display:contents"><source media="(max-width: 766px)" type="image/webp" srcset="/assets/img/reading/896/lesson-session-overlap-en.webp.webp"><img class="pictureImg" src="/assets/img/content/lesson-session-overlap-en.webp" alt="London and New York sessions overlap. This schematic has no fixed times. Check the time zone and daylight saving dates." width="2304" height="1296" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;"></picture></figure>
-<app-forex-sessions lang="en" [dark]="isDark"></app-forex-sessions>
+<app-forex-sessions lang="en" ></app-forex-sessions>
 <p>In my lesson on forex sessions, I highlight the overlap in European and US trading activity. I suggest that beginners set trading hours and take time away from the screen. My optional video <a class="linkrefinto" href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=412s" target="_blank" rel="noopener">Forex trading sessions</a> goes into this in more detail. A session’s activity alone does not give you a reason to enter.</p>
 <p>Check the platform's time zone and daylight-saving changes: countries may change clocks on different dates. Before news or a reopening, quotes can widen or jump. Being inside an active session does not remove those execution risks.</p>
 </div></details></section>
@@ -90,7 +90,7 @@
 
 
 </div></details></section>
-<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="en" mode="spread" [dark]="isDark"></app-course-market-practice>
+<app-course-market-practice data-article-completion-practice="" id="article-topic-practice" lang="en" mode="spread" ></app-course-market-practice>
 <h2 id="topic-10">Frequently asked questions</h2><div class="library-faq">
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>What is forex trading?</span></summary><div class="library-faq-answer"><p>Forex is the market for exchanging currencies. A pair quotes the first currency in units of the second. Your retail account may trade a currency contract rather than receive actual currency; check the product terms.</p></div></details>
 <details class="highlight-box owl_link-box" name="article-faq"><summary><span>What does a pip mean?</span></summary><div class="library-faq-answer"><p>A pip is a conventional price-change unit, usually 0.0001 or 0.01 when yen is the quote currency. Its cash value depends on position size, the pair and the account currency. It is not always the smallest displayed price step.</p></div></details>
@@ -106,29 +106,12 @@
                [ngClass]="{
                  'next-page-block': true,
                }"
-               [ngStyle]="{
-                 background: isDark
-                   ? 'rgba(255, 255, 255, 0.05)'
-                   : 'rgba(255, 255, 255, 0.05)',
-                 border: isDark
-                   ? 'rgba(46, 46, 46, 1)'
-                   : 'rgba(0, 130, 204, 0.15)',
-               }"
+               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{
-                   previous_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <svg
                    class="previous_page_svg"
@@ -154,18 +137,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{
-                   next_page: true,
-
-
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{
-                   border: isDark
-                     ? '1px solid rgba(46, 46, 46, 1)'
-                     : '1px solid rgba(0, 130, 204, 0.15)',
-                 }"
+                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
                >
                  <span class="previous_page_text-block">
                    NEXT <span class="page_none_block">ARTICLE</span>
@@ -194,27 +167,16 @@
                <!-- //Groups -->
                <div class="groups_phone">
                  <div
-                   [ngClass]="{
-                     'side-bar_groups-wrapper': true,
-
-
-                     'shadow-box-dark': isDark,
-                     'shadow-box-light': !isDark,
-                   }"
-                   [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
+                   [ngStyle]="{ background: '#ffffff' }"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                     [ngStyle]="{ color: '#0C263A' }"
                    >
                      Filter by category
                      <hr
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #FFCD29'
-                           : '1px solid #0082CC',
-                         width: '100%',
-                       }"
+                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                      />
                    </div>
 
@@ -224,21 +186,15 @@
 
 
                      <label
-                       [ngStyle]="{
-                         color: checkedGroup.includes(group)
-                           ? isDark
+                       [ngStyle]="{ color: checkedGroup.includes(group)
+                           ? false
                              ? '#FFCD29'
                              : '#0082CC'
-                           : isDark
+                           : false
                              ? '#ffffff'
-                             : '#0C263A',
-                       }"
-                       [ngClass]="{
-                         'side-bar_groups-item': true,
-                         'side-bar_groups-item_dark': isDark,
-                         'side-bar_groups-item_light': !isDark,
-                       }"
-                       [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                             : '#0C263A' }"
+                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                       [ngStyle]="{ color: '#0C263A' }"
                      >
                        <input
                          type="checkbox"
@@ -261,26 +217,16 @@
 
                <!-- Random pages -->
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   'random-pages_container': true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ background: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
+                 [ngStyle]="{ background: '#ffffff' }"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+                   [ngStyle]="{ color: '#0C263A' }"
                  >
                    Popular
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -303,10 +249,7 @@
                        />
                        <span
                          class="article-title"
-                         [ngClass]="{
-                           'article-title_dark': isDark,
-                           'article-title_light': !isDark,
-                         }"
+                         [ngClass]="{ 'article-title_light': true }"
                        >
                          {{ article.titleEn }}
                        </span>
@@ -320,30 +263,13 @@
 
 
                <div
-                 [ngClass]="{
-                   'side-bar_groups-wrapper': true,
-                   our_projects_container: true,
-                   'shadow-box-dark': isDark,
-                   'shadow-box-light': !isDark,
-                 }"
-                 [ngStyle]="{ color: !isDark ? '#ffffff' : '#000000' }"
+                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
+                 [ngStyle]="{ color: '#ffffff' }"
                >
-                 <!-- [ngStyle]="{
-        background: isDark
-      ? 'url(/assets/redesignArapovTrade/img/banner.png) no-repeat'
-      : 'url(/assets/redesignArapovTrade/img/banner-light.png) no-repeat'
 
-
-
-
-       }" -->
                  <div class="banner">
                    <img
-                     [src]="
-                       isDark
-                         ? '/assets/redesignArapovTrade/img/banner.png'
-                         : '/assets/redesignArapovTrade/img/banner-light.jpg'
-                     "
+                     [src]="'/assets/redesignArapovTrade/img/banner-light.jpg'"
                      alt="" loading="lazy" decoding="async" width="328" height="512"
                    />
                  </div>
@@ -354,12 +280,7 @@
                  >
                    Our projects are available to everyone
                    <hr
-                     [ngStyle]="{
-                       border: isDark
-                         ? '1px solid #FFCD29'
-                         : '1px solid #0082CC',
-                       width: '100%',
-                     }"
+                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
                    />
                  </div>
 
@@ -379,18 +300,9 @@
                        *ngFor="let item of projects; let i = index"
                        (mouseenter)="hoveredIndex = i"
                        (mouseleave)="hoveredIndex = null"
-                       [ngStyle]="{
-                         border: isDark
-                           ? '1px solid #6E4D00'
-                           : '1px solid #015F95',
-                         background: isDark
-                           ? hoveredIndex === i
-                             ? 'rgba(110, 77, 0, 1)'
-                             : 'rgba(255, 205, 41, 0.20)'
-                           : hoveredIndex === i
+                       [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
                              ? 'rgba(1, 95, 149, 1)'
-                             : 'rgba(0, 130, 204, 0.20)',
-                       }"
+                             : 'rgba(0, 130, 204, 0.20)' }"
                      >
                        <a [href]="item.link">{{
                          item.title

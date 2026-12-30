@@ -16,9 +16,6 @@ main article .article-fold-body img{max-width:100%!important;height:auto}
 main article.article-folded .faq-section{padding-top:8px}
 @media(max-width:600px){main article.article-folded .faq-section{padding-top:6px}}
 
-.dark-theme-main-cont article.article-folded .article-fold-section{--fold-border:#3e637a;--fold-edge:#0d2639;--fold-ink:#eef5fa;--fold-accent:#ffcd29;--fold-body:#19384d;background:linear-gradient(160deg,#24445a,#192f44);box-shadow:0 2px 0 var(--fold-edge),0 5px 11px rgba(0,0,0,.12)}
-.dark-theme-main-cont article.article-folded .article-fold-index{background:linear-gradient(145deg,#28485d,#19384d);border-color:var(--fold-border);color:var(--fold-ink)}
-
 main article.article-folded [data-article-completion-practice]{margin-top:30px!important;}
 @media(max-width:600px){main article.article-folded [data-article-completion-practice]{margin-top:24px!important;}}
 

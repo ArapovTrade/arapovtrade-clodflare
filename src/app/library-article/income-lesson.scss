@@ -41,14 +41,6 @@ article {
     font: 400 18px/1.5 'Lato', 'Lato Article Fallback', Arial, sans-serif;
   }
 }
-:host-context(.dark-theme-main-cont) article {
-  table, .experiment { color: white; }
-  thead { background: rgba(255, 218, 88, .09); }
-  .experiment {
-    background: #27271e;
-    border-color: #686448;
-  }
-}
 @media (max-width: 680px) {
   article {
     table {

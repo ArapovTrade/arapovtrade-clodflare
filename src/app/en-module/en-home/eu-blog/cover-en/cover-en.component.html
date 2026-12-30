@@ -1,27 +1,18 @@
 <div
   class="main-container"
-  [ngStyle]="{
-    'background-color': isDark ? 'rgba(33,34,5,1)' : 'rgba(255,255,255,1)',
-  }"
-  [ngClass]="{
-    'dark-theme-main-cont': isDark,
-    'light-theme-main-cont': !isDark,
-  }"
+  [ngStyle]="{ 'background-color': 'rgba(255,255,255,1)' }"
+  [ngClass]="{ 'light-theme-main-cont': true }"
 >
   <div class="author-page_section-one">
     <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{
-            background: isDark
-              ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-              : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-          }"
+          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+          [ngStyle]="{ color: '#0C263A' }"
           >ArapovTrade</span
         >
       </div>
@@ -29,7 +20,7 @@
       <nav aria-label="Main navigation" class="nav-bar">
         <ul
           class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-dark': isDark, 'menu-item-light': !isDark }"
+          [ngClass]="{ 'menu-item-light': true }"
         >
           <li>
             <a
@@ -43,7 +34,7 @@
             <a
               routerLink="/en/freestudying"
               (click)="closeNavigation()"
-              [ngStyle]="{ color: isDark ? '#FFCD29' : '#006399' }"
+              [ngStyle]="{ color: '#006399' }"
             >
               Free Education
             </a>
@@ -69,17 +60,12 @@
           <button [attr.aria-label]="currentLang.toUpperCase() + ', change language'" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_icon.png"
-                width="16" height="16"
-                alt="lang_icon"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_icon-light.png"
                 width="16" height="16"
                 alt="lang_icon"
@@ -87,18 +73,13 @@
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
+              [ngStyle]="{ color: '#0C263A' }"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
-              ><img
-                *ngIf="isDark"
-                src="/assets/redesignArapovTrade/img/lang_arrow.png"
-                width="11" height="8"
-                alt="arrow"
-              />
+              >
               <img
-                *ngIf="!isDark"
+
                 src="/assets/redesignArapovTrade/img/lang_arrow-light.png"
                 width="11" height="8"
                 alt="arrow"
@@ -109,9 +90,9 @@
           <ul
             class="dropdown library-languages"
             [class.library-languages-closed]="!dropdownOpen"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 [routerLink]="languagePath('ru')"
                 queryParamsHandling="preserve"
@@ -123,7 +104,7 @@
                 >RU</a
               >
             </li>
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 [routerLink]="languagePath('uk')"
                 queryParamsHandling="preserve"
@@ -136,7 +117,7 @@
               >
             </li>
 
-            <li [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }">
+            <li [ngClass]="{ 'drop-light': true }">
               <a
                 [routerLink]="languagePath('en')"
                 queryParamsHandling="preserve"
@@ -150,68 +131,17 @@
             </li>
           </ul>
         </div>
-        <div
-          class="wrapper"
-          [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
-          [ngClass]="{ 'dark-theme': isDark, 'light-theme': !isDark }"
-        >
-          <button aria-label="Switch theme" *ngIf="isDark" class="icon-btn" (click)="toggleTheme()">
-            <div>
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_dark.png"
-                width="28" height="28"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_light.png"
-                width="25" height="25"
-                alt="dark"
-              />
-            </div>
-          </button>
-          <button aria-label="Switch theme" *ngIf="!isDark" class="icon-btn" (click)="toggleTheme()">
-            <div
-              style="
-                background-color: #fcdb35;
-                width: 25px;
-                height: 25px;
-                display: flex;
-                border-radius: 14px;
-                align-items: center;
-                justify-content: space-around;
-              "
-            >
-              <img
-                src="/assets/redesignArapovTrade/img/LightMode_light.png"
-                width="25" height="25"
-                alt="light"
-              />
-            </div>
-            <div>
-              <img
-                class="theme_icon_dark"
-                src="/assets/redesignArapovTrade/img/darkmode_dark.png"
-                width="25" height="25"
-                alt="dark"
-              />
-            </div>
-          </button>
-        </div>
+        <a class="library-search-link" href="/en/freestudying/trading-faq#library-search" aria-label="Search the library" title="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l4 4"/></svg></a>
 
         <div class="menu-switcher" [class.open]="menuOpen">
           <button aria-label="Menu" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: isDark ? '#2c2a06' : '#DBE2E7' }"
+            [ngStyle]="{ background: '#DBE2E7' }"
           >
             <span class="icon flex" *ngIf="!menuOpen">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/menu-button.svg'
-                  : '/assets/redesignArapovTrade/img/menu-button-light.svg'"
+                [src]="'/assets/redesignArapovTrade/img/menu-button-light.svg'"
                 width="24" height="24"
                 alt=""
               />
@@ -219,9 +149,7 @@
 
             <span class="icon flex cross" *ngIf="menuOpen">
               <img
-                [src]="isDark
-                  ? '/assets/redesignArapovTrade/img/menu-button-cross.svg'
-                  : '/assets/redesignArapovTrade/img/menu-button-cross-light.svg'"
+                [src]="'/assets/redesignArapovTrade/img/menu-button-cross-light.svg'"
                 width="33" height="33"
                 alt=""
               />
@@ -234,14 +162,12 @@
   <div class="mask_drop-menu" *ngIf="menuOpen">
     <div
       class="menu-dropdown"
-      [ngStyle]="{
-        background: isDark ? 'rgba(1, 1, 1, 1)' : 'rgba(255, 255, 255, 1)',
-      }"
+      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
     >
       <ul>
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <a
             routerLink="/en/main"
@@ -252,8 +178,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <a
             routerLink="/en/freestudying"
@@ -264,8 +190,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <a routerLink="/en" (click)="closeNavigation()">
             ABOUT THE AUTHOR
@@ -273,8 +199,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <a
             routerLink="/en/studying"
@@ -285,8 +211,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <a
             routerLink="/en/books"
@@ -296,8 +222,8 @@
           </a>
         </li>
         <li
-          [ngStyle]="{ color: isDark ? '#ffffff' : '#0C263A' }"
-          [ngClass]="{ 'drop-dark': isDark, 'drop-light': !isDark }"
+          [ngStyle]="{ color: '#0C263A' }"
+          [ngClass]="{ 'drop-light': true }"
         >
           <button type="button" class="library-help" (click)="menuOpen = false; contactDialog.open()">Help</button>
         </li>
@@ -323,11 +249,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{
-                  background: isDark
-                    ? 'url(assets/redesignArapovTrade/img/logo-new.png) no-repeat center'
-                    : 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center',
-                }"
+                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -447,11 +369,7 @@
        </div>
     </div>
     <div
-      [ngClass]="{
-        'bg-shapes-footer': true,
-        'bg-shapes-footer-dark': isDark,
-        'bg-shapes-footer-light': !isDark,
-      }"
+      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
     ></div>
   </footer>
 </div>

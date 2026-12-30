@@ -19,7 +19,7 @@ export class ChartReadingTrainerComponent implements OnDestroy {
  @Input() lang:TrainerLang='ru';
  /** A chapter uses its six questions; the library article uses all 30. */
  @Input() topic:number|null=null;
- @Input() dark=false;
+
  @ViewChild('plot',{static:true}) plot?:ElementRef<SVGSVGElement>;
  readonly opened=signal(false);
  readonly index=signal(0);

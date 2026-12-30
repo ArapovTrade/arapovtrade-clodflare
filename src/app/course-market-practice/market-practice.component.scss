@@ -25,15 +25,12 @@
 .market-effort-result b{font-size:18px;color:var(--ink);white-space:nowrap;flex:none}
 .market-answer button.answer-good{background:#e7f5ed;color:#17684d;border-color:#68ad8d;opacity:1}
 .market-answer button.answer-bad{background:#fceee8;color:#a23d30;border-color:#c57364;opacity:1}
-.market-dark .market-answer button.answer-good,.micro-dark .market-answer button.answer-good{background:#1c4c3a;color:#b4e9c9;border-color:#68ad8d}
-.micro-dark .market-answer button.answer-bad{background:#65382f;color:#ffd1c5;border-color:#bb7160}
 .market-distance-buttons{grid-template-columns:repeat(5,minmax(0,1fr))}
 .market-fixed{grid-template-columns:repeat(3,minmax(0,1fr))!important}.market-fixed b{font-size:17px!important}
 .market-size-results{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .market-size-range{stroke:#b95144;stroke-width:6;stroke-linecap:round;opacity:.83}
 .market-stop-label{fill:#b34b40;font-weight:700}
 .market-skip{border-color:#cb9d89!important}.market-skip b{color:#b84d40!important;-webkit-text-fill-color:#b84d40!important}
-.micro-dark .market-skip b{color:#ffad9c!important;-webkit-text-fill-color:#ffad9c!important}
 @media(max-width:600px){
  .market-quote{min-height:80px;padding:8px 5px;gap:4px}.market-quote b{font-size:21px!important}.market-quote span{font-size:12px}.market-quote small{font-size:11px}
  .market-effort-grid{grid-template-columns:minmax(0,1fr);gap:9px}.market-effort-chart{max-height:230px}
