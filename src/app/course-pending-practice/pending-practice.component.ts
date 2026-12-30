@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import type { Lang } from '../course-micro-practice/micro-practice.copy';
 import { pendingCopy } from './pending-practice.copy';
 import { orders, scenarios, limitPrice, trigger, cap, pendingState, chart, ticks, xAt, yAt, quotePath, type PendingOrder } from './pending-practice.model';
-@Component({selector:'app-course-pending-practice',standalone:true,templateUrl:'./pending-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./pending-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
+@Component({selector:'app-course-pending-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' },standalone:true,templateUrl:'./pending-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./pending-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
 export class PendingPracticeComponent implements OnDestroy {
  @Input() lang:Lang='ru';
  private readonly doc=inject(DOCUMENT);

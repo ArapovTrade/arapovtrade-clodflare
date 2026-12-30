@@ -23,7 +23,7 @@ class BotBacktestElement extends HTMLElement{
  private initialized=false;
  private selectedAI:number|null=null;
  private range=365; private start=0; private page=0; private selected:number|null=null;
- private output!:Result; private observer?:ResizeObserver;private frame=0;
+ private output!:Result; private resultKey?:string; private observer?:ResizeObserver;private frame=0;
  private get locale():Lang{const l=this.getAttribute('lang')??document.documentElement.lang;return l.startsWith('uk')?'uk':l.startsWith('en')?'en':'ru';}
  private get copy(){return COPY[this.locale];}
  private get isAveraging(){return this.getAttribute('mode')==='averaging';}
@@ -31,7 +31,8 @@ class BotBacktestElement extends HTMLElement{
  private get limited(){return !this.isAveraging||this.limitMode[this.averageMode];}
  private get index(){return this.mode==='bot'?0:this.mode==='grid'?1:2;}
  private el<T extends HTMLElement=HTMLElement>(id:string){return this.root.getElementById(id) as T;}
- private fmt(v:number,d=2){return v.toLocaleString(this.locale,{minimumFractionDigits:d,maximumFractionDigits:d});}
+ private formats=new Map<string,Intl.NumberFormat>();
+ private fmt(v:number,d=2){const lang=this.locale,key=lang+':'+d;let format=this.formats.get(key);if(!format){format=new Intl.NumberFormat(lang,{minimumFractionDigits:d,maximumFractionDigits:d});this.formats.set(key,format);}return format.format(v);}
  private usd(v:number){return this.fmt(v)+' $';}
  private date(i:number){return data[i][0].split('-').reverse().join('.');}
  static get observedAttributes(){return ['lang','mode','data-rule','data-view'];}
@@ -101,10 +102,20 @@ class BotBacktestElement extends HTMLElement{
   this.el('controls').innerHTML=html;this.el('controls').classList.toggle('ai-controls',this.source==='ai');
   this.root.querySelectorAll<HTMLSelectElement>('select').forEach(e=>e.onchange=()=>{const key=e.dataset['key'] as Key;if(key==='rule')this.rule=e.value as LabKind;else if(key==='mode')this.settings.mode=e.value==='reverse'?'reverse':'long';else this.settings[key]=Number(e.value);this.page=0;this.selected=null;this.selectedAI=null;this.render();});
  }
+ // Navigation and selection do not change the simulated portfolio. Retain only
+ // the last result and invalidate on every calculation input, not UI state.
+ private calculate(settings:Settings,isAI:boolean):Result{
+  const key=JSON.stringify([this.mode,isAI,this.rule,settings]);
+  if(this.resultKey!==key){
+   this.output=this.mode==='grid'?grid(data,settings):portfolio(data,isAI?AI_SIGNALS:getDefinitions()[this.rule].signals,settings,this.mode==='martin');
+   this.resultKey=key;
+  }
+  return this.output;
+ }
  private render(){
   const c=this.copy,t=c.table,s=c.stats,r=c.risk,settings={...this.settings,limitSteps:this.limited};
   const ai=AI_TAB_COPY[this.locale],av=AVERAGING_COPY[this.locale],isAI=!this.isAveraging&&this.source==='ai';
-  const a=this.output=this.mode==='grid'?grid(data,settings):portfolio(data,isAI?AI_SIGNALS:getDefinitions()[this.rule].signals,settings,this.mode==='martin');
+  const a=this.calculate(settings,isAI);
   this.root.querySelectorAll<HTMLButtonElement>('[data-limit]').forEach(b=>{const chosen=(b.dataset['limit']==='yes')===this.limited;b.classList.toggle('on',chosen);b.setAttribute('aria-pressed',String(chosen));});
   if(this.isAveraging)this.el('limit-note').textContent=this.limited?av.limitedNote:av.unlimitedNote;
   this.root.querySelectorAll<HTMLButtonElement>('[data-average]').forEach(b=>{const chosen=b.dataset['average']===this.averageMode;b.classList.toggle('on',chosen);b.setAttribute('aria-pressed',String(chosen));});

@@ -35,7 +35,6 @@ export class UkStudyingHomeComponent
     }
   }
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
   menuOpen: boolean = false;

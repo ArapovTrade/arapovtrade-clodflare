@@ -1,0 +1,47 @@
+import { TestBed } from '@angular/core/testing';
+import { ChartReadingTrainerComponent } from './chart-reading-trainer.component';
+
+describe('Chart reading trainer cached results and annotations', () => {
+  it('keeps counts, marks, and progress correct when answering, changing topic, navigating and resetting', () => {
+    const fixture = TestBed.createComponent(ChartReadingTrainerComponent);
+    fixture.detectChanges();
+    const c = fixture.componentInstance;
+    const initial = c.marks;
+    expect(c.marks).toBe(initial);
+    expect(c.answered).toBe(0);
+    expect(c.score).toBe(0);
+    c.choose(c.q.correct);
+    fixture.detectChanges();
+    expect(c.answered).toBe(1);
+    expect(c.score).toBe(1);
+    expect(c.marks).not.toBe(initial);
+    expect(c.marks).toEqual([...c.q.before.map(a => ({a, correct:false})), ...c.q.after.map(a => ({a, correct:true}))]);
+    c.next();
+    fixture.detectChanges();
+    expect(c.answer).toBeNull();
+    expect(c.marks).toEqual(c.q.before.map(a => ({a, correct:false})));
+    c.choose((c.q.correct + 1) % c.current.options.length);
+    expect(c.answered).toBe(2);
+    expect(c.score).toBe(1);
+    c.jump({target:{value:'1'}} as unknown as Event);
+    fixture.detectChanges();
+    expect(c.q.topic).toBe(1);
+    fixture.componentRef.setInput('topic', 1);
+    fixture.componentRef.setInput('lang', 'en');
+    c.index.set(0);
+    fixture.detectChanges();
+    expect(c.total).toBe(6);
+    expect(c.answered).toBe(0);
+    expect(c.score).toBe(0);
+    c.choose(c.q.correct);
+    expect(c.answered).toBe(1);
+    expect(c.score).toBe(1);
+    c.reset();
+    fixture.detectChanges();
+    expect(c.answered).toBe(0);
+    expect(c.score).toBe(0);
+    expect(c.progress).toBe(0);
+    expect(c.marks).toEqual(c.q.before.map(a=>({a,correct:false})));
+    fixture.destroy();
+  });
+});

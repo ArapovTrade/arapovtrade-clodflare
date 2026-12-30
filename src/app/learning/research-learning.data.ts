@@ -693,16 +693,27 @@ const researchRouteOrder: Readonly<Record<string, readonly string[]>> = {
     'how-averaging-affects-trading-results', 'how-to-reenter-after-stop-loss', 'how-losing-streak-affects-trading-capital'
   ]
 };
-export function researchForRoute(id: string): readonly ResearchLearningTopic[] {
-  const topics = researchLearningTopics.filter(topic => topic.routes.includes(id));
-  const order = researchRouteOrder[id];
-  if (!order) return topics;
-  const rank = (slug: string) => {
-    const index = order.indexOf(slug);
-    return index === -1 ? order.length : index;
-  };
-  return topics.sort((a, b) => rank(a.slug) - rank(b.slug));
+// These topics are static. Build the reverse indexes once rather than
+// filtering and sorting all research records for each rendered course chapter.
+const researchByRoute=new Map<string,ResearchLearningTopic[]>();
+const researchByChapter=new Map<string,ResearchLearningTopic[]>();
+function addToIndex(index:Map<string,ResearchLearningTopic[]>,key:string,topic:ResearchLearningTopic){
+  let list=index.get(key);if(!list){list=[];index.set(key,list);}list.push(topic);
 }
-export function researchForChapter(fragment: string): readonly ResearchLearningTopic[] {
-  return researchLearningTopics.filter(topic => topic.chapters.includes(fragment));
+for(const topic of researchLearningTopics){
+  for(const id of new Set(topic.routes))addToIndex(researchByRoute,id,topic);
+  for(const fragment of new Set(topic.chapters))addToIndex(researchByChapter,fragment,topic);
+}
+for(const [id,topics] of researchByRoute){
+  const order=researchRouteOrder[id];if(!order)continue;
+  const ranks=new Map<string,number>();
+  order.forEach((slug,index)=>{if(!ranks.has(slug))ranks.set(slug,index);});
+  topics.sort((a,b)=>(ranks.get(a.slug)??order.length)-(ranks.get(b.slug)??order.length));
+}
+const noResearchTopics:readonly ResearchLearningTopic[]=[];
+export function researchForRoute(id:string):readonly ResearchLearningTopic[]{
+  return researchByRoute.get(id)??noResearchTopics;
+}
+export function researchForChapter(fragment:string):readonly ResearchLearningTopic[]{
+  return researchByChapter.get(fragment)??noResearchTopics;
 }

@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import type { Lang } from '../course-micro-practice/micro-practice.copy';
 import { smaCopy } from './sma-practice.copy';
 import { closes, periods, firstBar, startBar, graph, ticks, xAt, yAt, smaAt, closePath, meanPath, type SmaPeriod } from './sma-practice.model';
 @Component({
- selector:'app-course-sma-practice',standalone:true,templateUrl:'./sma-practice.component.html',
+ selector:'app-course-sma-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' },standalone:true,templateUrl:'./sma-practice.component.html',
  styleUrls:['../course-micro-practice/micro-practice.component.scss','./sma-practice.component.scss'],
  changeDetection:ChangeDetectionStrategy.OnPush
 })

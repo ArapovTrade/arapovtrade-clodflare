@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 
 
-import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
@@ -29,7 +28,6 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private router: Router,
     private artickleServ: ArticleSidebarService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
@@ -39,7 +37,6 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -71,9 +68,6 @@ export class HomeEnBlogFourtyNineComponent implements OnInit {
   hoveredIndex: number | null = null;
   readonly projects = libraryProjects('en');
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('en');

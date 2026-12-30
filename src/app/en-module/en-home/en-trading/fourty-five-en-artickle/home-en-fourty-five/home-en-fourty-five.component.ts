@@ -9,7 +9,6 @@ import {
   OnInit,
   Inject,
   Renderer2,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
@@ -45,7 +44,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     this.removeSelectedSchemas();

@@ -1,3 +1,4 @@
+app-course-sma-practice.micro-practice-scope {
 .sma-chart{display:block;width:100%;height:auto;max-height:285px;margin:0!important;background:var(--canvas)}
 .sma-price,.sma-mean{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1}
 .sma-price{stroke:#316f91}.sma-mean{stroke:#bb6815;stroke-width:2.7}
@@ -11,3 +12,5 @@
 .sma-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin:0 0 12px;padding:9px 11px;border:1px solid var(--border);background:var(--panel);border-radius:9px;color:var(--muted);font-size:13px}
 .sma-formula strong{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums;white-space:normal}
 @media(max-width:600px){.sma-legend{font-size:11px;gap:6px 10px;padding:7px 8px}.sma-formula{font-size:12px}.sma-formula strong{font-size:15px}}
+
+}

@@ -1,6 +1,4 @@
 import { removeArticlePageSchemas } from '../../../../../servises/article-navigation';
-import { FAQ_CATALOG } from '../../../../../faq-explorer/faq-catalog';
-import { formatFaqCount } from '../../../../../faq-explorer/faq-search.model';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectTargetScroll } from '../../../../../servises/target-scroll';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
@@ -8,7 +6,6 @@ import {
   Component,
   OnInit,
   Inject,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
@@ -26,7 +23,6 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
 })
 export class HomeRuBlogSixtyOneComponent {
   readonly navigation = injectArticleNavigation();
-  faqCountLabel(id:string) { return formatFaqCount('ru', FAQ_CATALOG.ru.find(c=>c.id===id)?.count??0); }
 
   constructor(
     private meta: Meta,
@@ -42,7 +38,6 @@ export class HomeRuBlogSixtyOneComponent {
   grr!: any;
   checkedGroup!: any;
 
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -92,9 +87,6 @@ export class HomeRuBlogSixtyOneComponent {
 
 
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {

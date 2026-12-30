@@ -5,7 +5,6 @@ import {
   Title,
   Meta,
 } from '@angular/platform-browser';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
@@ -16,7 +15,7 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
     BrowserModule,
     AppRoutingModule,
   ],
-  providers: [provideClientHydration(), provideAnimationsAsync(), Title, Meta],
+  providers: [provideClientHydration(), Title, Meta],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

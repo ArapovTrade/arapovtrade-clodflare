@@ -7,7 +7,6 @@ import {
   OnInit,
   Inject,
   Renderer2,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
@@ -16,7 +15,7 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
 
 
 import { Subscription } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute} from '@angular/router';
 import { injectTargetScroll } from '../../../../../servises/target-scroll';
 
 @Component({
@@ -34,7 +33,6 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
     private meta: Meta,
     private titleService: Title,
     private artickleServ: ArticleSidebarService,
-    private router: Router,
     private route: ActivatedRoute,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
@@ -46,7 +44,6 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
   grr!: any;
   checkedGroup!: any;
 
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     this.fragmentSubscription = this.route.fragment.subscribe(fragment => {
@@ -87,9 +84,6 @@ export class HomeUkBlogOnehundredSixComponent implements OnInit {
   }
 
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {

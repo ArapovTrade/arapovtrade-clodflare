@@ -24,7 +24,6 @@ export class RuBookPageComponent implements OnInit, OnDestroy {
 
 
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -143,9 +142,6 @@ export class RuBookPageComponent implements OnInit, OnDestroy {
   }
 
 
-  openLink(url: string) {
-    window.open(url, '_blank');
-  }
 
   private addBookSchema() {
     const exists = Array.from(

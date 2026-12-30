@@ -34,15 +34,8 @@ export class UkHomeComponent implements OnInit, OnDestroy {
     this.renderer = rendererFactory.createRenderer(null, null);
   }
 
-  isMenuOpen = false;
 
-  openMenu() {
-    this.isMenuOpen = true;
-  }
 
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
@@ -51,7 +44,6 @@ export class UkHomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -208,9 +200,6 @@ this.meta.updateTag({
 
   }
 
-  navigateToStudy() {
-    this.router.navigateByUrl('/uk/studying');
-  }
 
 
   ngOnDestroy() {

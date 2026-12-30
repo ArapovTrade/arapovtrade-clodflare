@@ -36,7 +36,6 @@ export class RuStudyingHomeComponent
     }
   }
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
   menuOpen: boolean = false;

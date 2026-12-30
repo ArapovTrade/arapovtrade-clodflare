@@ -513,16 +513,16 @@
       </div>
     </div>
 
-    <!-- [pageSizeOptions]="[6, 10, 20, 50]" -->
-    <mat-paginator
+    <app-library-paginator
+      locale="uk"
       [pageIndex]="currentPage"
       [pageSize]="pageSize"
       [length]="filteredArticles.length"
       aria-label="Вибір сторінки"
       (page)="onPageChange($event); catalogResults.focus({ preventScroll: true })"
       class="custom-paginator custom-paginator-light"
-      >>
-    </mat-paginator>
+      >
+    </app-library-paginator>
   </div>
 
   <div class="free-courses_main-container_side-bar">

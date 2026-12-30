@@ -2,12 +2,12 @@ import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { LibraryPaginatorComponent, LibraryPageEvent } from '../../../../library-paginator/library-paginator.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CATALOGUE_DATA, LocalCatalogue, CatalogueEntry } from '../../../../servises/local-catalogue';
 import { catalogueData } from '../../../../servises/catalogue-ru.data';
 import { LangService } from '../../../../servises/lang.service';
-import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
+import { injectLibraryPosition } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
 import { libraryGroups, libraryGroupFromFragment } from '../../../../servises/library-groups';
 import { libraryPageIndex } from '../../../../servises/library-fragments';
@@ -17,8 +17,8 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 
 @Component({
-    imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
-    providers: [MatPaginatorIntl, LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
+    imports: [CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
+    providers: [LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-ru-blog-homepage',
     templateUrl: './ru-blog-homepage.component.html',
     styleUrl: './ru-blog-homepage.component.scss'
@@ -39,33 +39,16 @@ export class RuBlogHomepageComponent implements OnInit {
     private activateRout: ActivatedRoute,
     private lang: LangService,
     private artickleServ: LocalCatalogue,
-    private paginator: MatPaginatorIntl,
     private router: Router,
     private metadata: LibraryMetadataService,
   ) {
   }
 
 
-  isMenuOpen = false;
 
-  openMenu() {
-    this.isMenuOpen = true;
-  }
 
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
 
-  toggleMenu(): void {
-    this.menuOpen = !this.menuOpen;
-    if (this.menuOpen) {
-      this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
-    }
-  }
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
-  currentLang = 'ru';
-  dropdownOpen = false;
   menuOpen: boolean = false;
 
   filteredArticles: CatalogueEntry[] = [];
@@ -75,15 +58,6 @@ export class RuBlogHomepageComponent implements OnInit {
 
     this.metadata.show('ru',this.artickleServ.entries);
     this.lang.setNumber(2);
-    this.paginator.itemsPerPageLabel = '';
-    this.paginator.previousPageLabel = 'Предыдущая страница';
-    this.paginator.nextPageLabel = 'Следующая страница';
-    this.paginator.getRangeLabel = (page, size, total) => {
-      const start = page * size;
-      return total && size
-        ? `${start + 1} – ${Math.min(start + size, total)} из ${total}`
-        : `0 из ${total}`;
-    };
 
     this.rusGroups = this.artickleServ.categories;
     let previousGroup: string | undefined;
@@ -133,7 +107,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
   currentPage = 0;
   pageSize = 72;
-  onPageChange(event: PageEvent) {
+  onPageChange(event: LibraryPageEvent) {
     this.currentPage = event.pageIndex;
     this.pageSize = event.pageSize;
     void this.router.navigate([], {
@@ -145,9 +119,6 @@ export class RuBlogHomepageComponent implements OnInit {
     });
     this.scrollToTarget('scrollToTop');
   }
-  navigateToStudy() {
-    this.router.navigateByUrl('/ru/studying');
-  }
 
 
   ngOnDestroy() {
@@ -158,14 +129,6 @@ export class RuBlogHomepageComponent implements OnInit {
 
 
 
-  toggleDropdown() {
-    this.dropdownOpen = !this.dropdownOpen;
-  }
-  selectLang(lang: string) {
-    this.currentLang = lang;
-
-    this.dropdownOpen = false;
-  }
   closeNavigation(): void {
     this.menuOpen = false;
   }
@@ -206,11 +169,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
   onSearchChange() {
     this.isFocused = true;
-    const query = normalizeLibrarySearch(this.searchQuery);
-    const filtered = this.artickleServ.entries.filter((a) =>
-      normalizeLibrarySearch(a.title).includes(query),
-    );
-    this.displayedArticles = filtered.slice(0, this.maxResults);
+    this.displayedArticles = this.artickleServ.searchTitles(this.searchQuery,this.maxResults);
   }
 
   groupsMenuOpen = false;

@@ -22,11 +22,11 @@ const synonyms:readonly [RegExp,string][]=[
  [/\bforex\b|(?<![\p{L}\p{N}])форекс(?:а|е|і|ом)?(?![\p{L}\p{N}])/gu,'forex'],
  [/\bdemo account\b|(?<![\p{L}\p{N}])демо\s*(?:счет|рахунок)(?:а|у|ом|е|і)?(?![\p{L}\p{N}])/gu,'demo account']
 ];
-export function normalizeSearch(value:string){return synonyms.reduce((s,[pattern,word])=>s.replace(pattern,word),normalizeFaq(value));}
+function replaceSynonyms(normalized:string){return synonyms.reduce((s,[pattern,word])=>s.replace(pattern,word),normalized);}
+export function normalizeSearch(value:string){return replaceSynonyms(normalizeFaq(value));}
 const stop=new Set(['что','такое','как','чем','можно','ли','мне','для','могу','это','когда','почему','в','на','по','и','с','а','о','во','из','у','от','не','що','таке','як','чим','чи','який','яка','яке','де','коли','чому','у','з','та','від','до','про','цей','what','is','are','how','to','do','does','can','i','the','a','an','for','of','in','on','and','or','with','my','which','why','when','where']);
 function words(value:string){return value.split(' ').filter(t=>t.length>=2&&!stop.has(t));}
-export function searchTokens(value:string):string[]{return [...new Set([...words(normalizeFaq(value)),...words(normalizeSearch(value))])].sort();}
-function termsFor(query:string){return words(normalizeSearch(query));}
+export function searchTokens(value:string):string[]{const base=normalizeFaq(value);return [...new Set([...words(base),...words(replaceSynonyms(base))])].sort();}
 // All token lists use JavaScript's lexicographic string ordering. A prefix,
 // if present, begins at its lower bound; no full vocabulary scan is needed.
 function lowerBound(tokens:readonly string[],value:string){
@@ -50,7 +50,7 @@ function prepared(entries:readonly FaqEntry[]){
   return value;
 }
 export function searchFaq(entries:readonly FaqEntry[],query:string,category=''):FaqEntry[]{
-  const normalized=normalizeSearch(query), terms=termsFor(query);
+  const normalized=normalizeSearch(query), terms=words(normalized);
   const candidates=category?prepared(entries).filter(e=>e.entry.category===category):prepared(entries);
   if(!normalized)return category?candidates.map(e=>e.entry):[];
   if(!terms.length)return [];
@@ -58,10 +58,12 @@ export function searchFaq(entries:readonly FaqEntry[],query:string,category=''):
   for(const {entry,q,title,label,body,index} of candidates){
     let score=phrase(q,normalized)?30:0, matched=true;
     for(const term of terms){
-      const strength=quality(title,term), topic=quality(label,term), context=term.length>=3?quality(body,term):0;
-      if(strength)score+=14+strength*3;
-      else if(topic)score+=9+topic*2;
-      else if(context)score+=context;
+      const strength=quality(title,term);
+      if(strength){score+=14+strength*3;continue;}
+      const topic=quality(label,term);
+      if(topic){score+=9+topic*2;continue;}
+      const context=term.length>=3?quality(body,term):0;
+      if(context)score+=context;
       else {matched=false;break;}
     }
     if(matched)scored.push({entry,score,index});
@@ -102,19 +104,23 @@ function preparedArticles(entries:readonly LibrarySearchEntry[]){
   return value;
 }
 export function searchLibrary(entries:readonly LibrarySearchEntry[],query:string,category=''):LibrarySearchEntry[]{
-  const normalized=normalizeSearch(query),terms=termsFor(query);
-  const list=preparedArticles(entries).filter(x=>!category||x.entry.categories.includes(category));
+  const normalized=normalizeSearch(query),terms=words(normalized);
+  const prepared=preparedArticles(entries),list=category?prepared.filter(x=>x.entry.categories.includes(category)):prepared;
   if(!normalized)return category?list.map(x=>x.entry):[];
   if(!terms.length)return [];
   const result:{entry:LibrarySearchEntry;score:number;index:number}[]=[];
   for(const {entry,index,title,description,headings,body,phrase:headline} of list){
     let score=phrase(headline,normalized)?90:0,matched=true;
     for(const term of terms){
-      const t=quality(title,term),h=term.length>=3?quality(headings,term):0,d=term.length>=3?quality(description,term):0,b=term.length>=3?quality(body,term):0;
-      if(t)score+=28+t*4;
-      else if(h)score+=14+h*3;
-      else if(d)score+=8+d*2;
-      else if(b)score+=b;
+      const t=quality(title,term);
+      if(t){score+=28+t*4;continue;}
+      if(term.length<3){matched=false;break;}
+      const h=quality(headings,term);
+      if(h){score+=14+h*3;continue;}
+      const d=quality(description,term);
+      if(d){score+=8+d*2;continue;}
+      const b=quality(body,term);
+      if(b)score+=b;
       else {matched=false;break;}
     }
     if(matched)result.push({entry,score,index});

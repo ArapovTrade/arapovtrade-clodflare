@@ -84,7 +84,18 @@ class AiTradingElement extends HTMLElement{
    case 'nextpage':this.update({page:Math.min(Math.max(0,Math.ceil(filtered(this.s.filter).length/PAGE_SIZE)-1),this.s.page+1)});break;
   }
  };
+ // Only the selected marker, viewport width and locale affect the overview.
+ private overviewCache?:{key:string,html:string};
+ private detailCache?:{key:string,html:string};
  private draw(year:boolean){
+  const s=this.s,key=year?[this.language,this.W,s.chosen].join(':'):[this.language,this.W,innerHeight<=760,s.chosen,s.h,s.reveal,s.unit].join(':');
+  const cached=year?this.overviewCache:this.detailCache;
+  if(cached?.key===key)return cached.html;
+  const html=this.buildPlot(year);
+  if(year)this.overviewCache={key,html};else this.detailCache={key,html};
+  return html;
+ }
+ private buildPlot(year:boolean){
   const s=this.s,p=this.selected,t=this.t,W=this.W,mobile=W<480,short=!mobile&&innerHeight<=760,H=year?(mobile?225:230):(mobile?260:short?220:270),L=13,R=mobile?54:62,T=16,B=26,PW=W-L-R,PH=H-T-B;
   const {first,base,avgVolume}=normalization(DATA,p.i);
   const lo=year?0:first,hi=year?N-1:p.i+s.h,visible=year?hi:p.i+s.reveal,sp=PW/(hi-lo+1+(year?12:3)),x=(i:number)=>L+(i-lo+.5)*sp;

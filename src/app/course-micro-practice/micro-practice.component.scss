@@ -1,4 +1,5 @@
-:host{display:block;margin:22px 0;max-width:100%;scroll-margin-top:90px}
+.micro-practice-scope {
+&{display:block;margin:22px 0;max-width:100%;scroll-margin-top:90px}
 .micro-wrap{--canvas:#f8fbfd;--paper:#fff;--panel:#eef7fb;--header:linear-gradient(150deg,#fbfdff,#e3f2fb);--border:#b4d9ee;--secondary:#c7e2ef;--accent:#007cb7;--ink:#102b45;--muted:#496c80;--btn:#fff;--on:#fff;--grid:#d9e6ed;--up:#16865e;--down:#ba4b43;--shade:#d6e8f2;min-width:0;color:var(--ink);font:400 16px/1.5 Lato,Arial,sans-serif}
 .micro-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:0 3px 0 var(--shade);min-width:0}
 .micro-heading{display:grid;grid-template-columns:44px minmax(0,1fr) 15px;gap:10px;align-items:center;min-height:56px;list-style:none;cursor:pointer;margin:0;padding:11px 15px;background:var(--header);color:var(--ink)!important;font:700 18px/1.3 Lato,Arial,sans-serif!important;touch-action:manipulation}
@@ -37,4 +38,6 @@
 .micro-feedback{margin:0 0 10px;color:var(--ink);font-size:14px}.micro-feedback h4{font:700 18px/1.4 Lato,Arial,sans-serif!important;color:var(--ink)!important;margin:7px 0!important}.micro-feedback p{margin:8px 0 0!important}
 .micro-body .micro-sub,.micro-body .micro-note{font:400 12px/1.45 Lato,Arial,sans-serif!important;color:var(--muted)!important}.micro-body .micro-note{text-align:center;margin:0!important}
 .micro-heading:focus-visible,.micro-tabs button:focus-visible,.micro-picker button:focus-visible,.micro-levels select:focus-visible,.micro-primary:focus-visible,.micro-reset:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-@media(max-width:600px){:host{margin:16px 0}.micro-header,.micro-heading{grid-template-columns:36px minmax(0,1fr) 13px;padding:10px;font-size:16px!important;gap:8px}.micro-heading img{width:36px;height:30px}.micro-body{padding:11px}.micro-body p{font-size:14px!important}.micro-tabs button{font-size:12px;padding:6px 4px}.micro-strip,.micro-reference{font-size:12px}.micro-stats.micro-four{grid-template-columns:repeat(2,minmax(0,1fr))}.micro-stats b{font-size:17px!important}.micro-stats span{font-size:11px}.micro-primary{font-size:13px}.micro-reference{display:grid;gap:3px}.micro-body .micro-sub,.micro-body .micro-note{font-size:12px!important}}
+@media(max-width:600px){&{margin:16px 0}.micro-header,.micro-heading{grid-template-columns:36px minmax(0,1fr) 13px;padding:10px;font-size:16px!important;gap:8px}.micro-heading img{width:36px;height:30px}.micro-body{padding:11px}.micro-body p{font-size:14px!important}.micro-tabs button{font-size:12px;padding:6px 4px}.micro-strip,.micro-reference{font-size:12px}.micro-stats.micro-four{grid-template-columns:repeat(2,minmax(0,1fr))}.micro-stats b{font-size:17px!important}.micro-stats span{font-size:11px}.micro-primary{font-size:13px}.micro-reference{display:grid;gap:3px}.micro-body .micro-sub,.micro-body .micro-note{font-size:12px!important}}
+
+}

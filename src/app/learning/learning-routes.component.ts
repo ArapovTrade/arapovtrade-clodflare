@@ -1,3 +1,4 @@
+import {routeUnitKeys} from './learning-route-keys';
 import { researchLearningTopics } from './research-learning.data';
 import { ResearchLearningListComponent } from './research-learning-list.component';
 import { CommonModule } from '@angular/common';
@@ -41,7 +42,7 @@ export class LearningRoutesComponent implements OnDestroy {
   }
   get labels() { return learningLabels[this.lang]; }
   get activeRoute(): LearningRoute { return this.routes.find(route => route.id === this.progress.active()) ?? this.routes[0]; }
-  count(route: LearningRoute) { return new Set(routeTokens(route).map(unitKey)).size; }
+  count(route: LearningRoute) { return routeUnitKeys(route).length; }
   done(route: LearningRoute) { return this.progress.routeDone(route); }
   percent(route: LearningRoute) { return Math.round(100 * this.done(route) / this.count(route)); }
   title(token: string): string {

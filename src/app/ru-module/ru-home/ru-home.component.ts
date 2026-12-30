@@ -34,15 +34,8 @@ export class RuHomeComponent implements OnInit, OnDestroy {
   }
 
 
-  isMenuOpen = false;
 
-  openMenu() {
-    this.isMenuOpen = true;
-  }
 
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
@@ -51,7 +44,6 @@ export class RuHomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -210,9 +202,6 @@ this.meta.updateTag({
 
   }
 
-  navigateToStudy() {
-    this.router.navigateByUrl('/ru/studying');
-  }
 
 
   ngOnDestroy() {

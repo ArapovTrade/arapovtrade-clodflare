@@ -1,5 +1,6 @@
 import { Injectable, InjectionToken, inject } from '@angular/core';
 import { LibrarySelection } from './library-selection';
+import { createLibraryTitleSearch } from './library-catalog';
 
 export interface CatalogueEntry {
   linkUkr: string;
@@ -23,6 +24,7 @@ export class LocalCatalogue {
   private readonly selection=inject(LibrarySelection);
   private readonly data=inject(CATALOGUE_DATA);
   readonly entries=this.data.entries;
+  readonly searchTitles=createLibraryTitleSearch(this.entries);
   readonly popular=this.data.popular;
   readonly categories=this.data.categories;
   readonly covers=this.data.covers;

@@ -281,6 +281,14 @@ describe('Course control refresh', () => {
     expect(doc.querySelector('[data-course-overall]')?.textContent).toBe('7 / 32');
     expect([...doc.querySelectorAll('[data-module-progress]')].map(n=>n.textContent)).toEqual(['4 / 4','3 / 4','0 / 4','0 / 4','0 / 4','0 / 4','0 / 4','0 / 4']);
     expect([...doc.querySelectorAll('.learning-mark-total')].every(n=>n.textContent==='7 / 32')).toBeTrue();
+    const firstButtonText=doc.querySelector('.learning-button')?.firstChild;
+    const firstTotalText=doc.querySelector('.learning-mark-total')?.firstChild;
+    const firstLinkText=doc.querySelector('[data-course-route-return]')?.firstChild;
+    refresh();
+    // Unchanged state must not replace text nodes or repeatedly announce progress.
+    expect(doc.querySelector('.learning-button')?.firstChild).toBe(firstButtonText ?? null);
+    expect(doc.querySelector('.learning-mark-total')?.firstChild).toBe(firstTotalText ?? null);
+    expect(doc.querySelector('[data-course-route-return]')?.firstChild).toBe(firstLinkText ?? null);
     completed.add('course:'+ids[7]);has.calls.reset();snapshot.calls.reset();refresh();
     expect(doc.querySelector('[data-course-overall]')?.textContent).toBe('8 / 32');
     expect(doc.querySelectorAll('button[aria-pressed="true"]').length).toBe(8);

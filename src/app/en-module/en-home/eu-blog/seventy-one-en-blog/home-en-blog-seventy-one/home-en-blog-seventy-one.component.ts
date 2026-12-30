@@ -5,7 +5,6 @@ import {
   Component,
   OnInit,
   Inject,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
@@ -36,7 +35,6 @@ export class HomeEnBlogSeventyOneComponent {
   ukrGroups: any = [];
   grr!: any;
   checkedGroup!: any;
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
@@ -75,9 +73,6 @@ export class HomeEnBlogSeventyOneComponent {
   hoveredIndex: number | null = null;
   readonly projects = libraryProjects('en');
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('en');

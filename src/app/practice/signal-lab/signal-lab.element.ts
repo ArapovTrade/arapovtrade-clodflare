@@ -8,6 +8,7 @@ type WindowSize=45|90|365;
 const N=DATA.length,SINGLES=calculateIndicators(DATA),DEFS={...SINGLES,...calculateCombinations(DATA,SINGLES)};
 const KINDS:readonly LabKind[]=[...INDICATORS,...COMBINATIONS],FILTERS:readonly Filter[]=['all',1,-1],WINDOWS:readonly WindowSize[]=[45,90,365];
 const STORAGE='arapovtrade.signal-lab.v1',PAGE_SIZE=8;
+const localizedCopy={ru:{...LAB_COPY.ru,...COMBINATION_COPY.ru},uk:{...LAB_COPY.uk,...COMBINATION_COPY.uk},en:{...LAB_COPY.en,...COMBINATION_COPY.en}};
 type State={kind:LabKind;horizon:Horizon;filter:Filter;window:WindowSize;start:number;selected:number|null;page:number};
 const initial=(window:WindowSize):State=>({kind:'rsi',horizon:5,filter:'all',window,start:N-window,selected:DEFS.rsi.signals.at(-1)?.i??null,page:0});
 const clamp=(v:number,min:number,max:number)=>Math.max(min,Math.min(max,v));
@@ -46,7 +47,7 @@ class SignalLabElement extends HTMLElement{
  private activeMethod=false;
  private readonly evaluation=createSignalEvaluationCache(DATA,DEFS);
  get language():Lang{const v=this.getAttribute('lang');return v==='uk'||v==='en'?v:'ru';}
- get t(){return {...LAB_COPY[this.language],...COMBINATION_COPY[this.language]};}
+ get t(){return localizedCopy[this.language];}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
  get combined(){return !INDICATORS.includes(this.s.kind as Indicator);}
  get kinds():readonly LabKind[]{return this.combined?COMBINATIONS:INDICATORS;}
@@ -143,7 +144,17 @@ class SignalLabElement extends HTMLElement{
   if(i>=this.start&&i<this.end){this.quoteIndex=i;const el=this.root.querySelector('.quote');if(el)el.textContent=this.quoteText();}
  }
  private quoteText(){const c=DATA[this.quoteIndex??this.end-1];return this.quoteIndex===null?this.t.quote+': '+this.price(c[4]):this.date(this.quoteIndex)+' · O '+this.price(c[1])+' · H '+this.format(c[2])+' · L '+this.format(c[3])+' · C '+this.format(c[4]);}
+ // Page navigation and repeated controls need not generate identical SVG strings.
+ private plotCache?:{key:string,signals:readonly EvaluatedSignal[],html:string};
  private draw(signals:readonly EvaluatedSignal[]){
+  const compact=this.W>=480&&innerWidth>760,short=compact&&innerHeight<=760;
+  const key=[this.language,this.W,compact,short,this.s.kind,this.start,this.end,this.s.selected].join(':');
+  if(this.plotCache?.key===key&&this.plotCache.signals===signals)return this.plotCache.html;
+  const html=this.buildPlot(signals);
+  this.plotCache={key,signals,html};
+  return html;
+ }
+ private buildPlot(signals:readonly EvaluatedSignal[]){
   const g=this.geometry(),{W,H,L,T,PW,PH,x,cw}=g,start=this.start,end=this.end,rows=DATA.slice(start,end),def=this.def;
   const vals=rows.flatMap(c=>[c[2],c[3]]);for(const line of def.price)vals.push(...line.values.slice(start,end).flatMap(v=>v===null?[]:[v]));
   const [lo,hi]=bounded(vals,[0,100]),y=(v:number)=>scale(v,lo,hi,T,PH);

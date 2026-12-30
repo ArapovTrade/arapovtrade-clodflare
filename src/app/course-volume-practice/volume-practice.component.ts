@@ -1,11 +1,11 @@
 import {cachedNumberFormat} from '../servises/cached-number-format';
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { volumeCopy, Lang } from './volume-practice.copy';
 import { MAX_VOLUME, VolumeCandle, columnCenter, volumeCandles, volumeSelection } from './volume-practice.model';
 
 @Component({
- selector:'app-course-volume-practice',standalone:true,
+ selector:'app-course-volume-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' },standalone:true,
  templateUrl:'./volume-practice.component.html',
  styleUrls:['../course-micro-practice/micro-practice.component.scss','./volume-practice.component.scss'],
  changeDetection:ChangeDetectionStrategy.OnPush,

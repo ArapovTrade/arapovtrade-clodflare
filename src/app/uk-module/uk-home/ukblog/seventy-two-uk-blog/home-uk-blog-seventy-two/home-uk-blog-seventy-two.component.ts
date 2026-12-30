@@ -6,12 +6,10 @@ import {
   OnInit,
   Inject,
   Renderer2,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
 
-import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
@@ -27,7 +25,6 @@ export class HomeUkBlogSeventyTwoComponent {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private router: Router,
     private artickleServ: ArticleSidebarService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document
@@ -38,7 +35,6 @@ export class HomeUkBlogSeventyTwoComponent {
   grr!: any;
   checkedGroup!: any;
 
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
@@ -78,9 +74,6 @@ export class HomeUkBlogSeventyTwoComponent {
 
 
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {

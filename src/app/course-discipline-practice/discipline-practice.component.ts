@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import type { Lang } from '../course-micro-practice/micro-practice.copy';
 import { disciplineCopy } from './discipline-practice.copy';
 import { entry, originalStop, widenedStop, target, quantity, choices, scenarios, before, chart, xAt, yAt, pricePath, outcome, exitX, plannedRisk, type Choice } from './discipline-practice.model';
-@Component({selector:'app-course-discipline-practice',standalone:true,templateUrl:'./discipline-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./discipline-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
+@Component({selector:'app-course-discipline-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' },standalone:true,templateUrl:'./discipline-practice.component.html',styleUrls:['../course-micro-practice/micro-practice.component.scss','./discipline-practice.component.scss'],changeDetection:ChangeDetectionStrategy.OnPush})
 export class DisciplinePracticeComponent implements OnDestroy {
  @Input() lang:Lang='ru';
 

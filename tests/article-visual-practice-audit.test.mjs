@@ -27,7 +27,8 @@ test('both Elliott diagrams label wave endpoints and reveal only computed direct
  assert.match(template,/class="visual-wave-label"/);
 });
 test('axis layout and mobile contact-dock visibility use the exercise scope rather than fixed coordinates',()=>{
- assert.match(component,/get plotLeft\(\).*this\.ticks\.map/);
+ assert.match(component,/plotLeftValue=computed\(\(\)=>.*this\.ticks\.map/);
+ assert.match(component,/get plotLeft\(\)\{return this\.plotLeftValue\(\);\}/);
  assert.match(template,/attr.x\]="plotLeft-4"/);
  assert.match(template,/attr.width\]="plotWidth"/);
  assert.match(component,/data-article-practice-visible/);

@@ -25,5 +25,5 @@ test('every article has exactly its own canonical exercise data, with unchanged 
  for(const [k,langs] of seen)assert.equal(langs.size,3,k);
  const component=readFileSync(join(shared,'article-visual-practice.component.ts'),'utf8');
  assert.doesNotMatch(component,/\barticlePractices\b/);
- assert.match(component,/@Input\(\{required:true\}\) exercise!:ArticlePractice/);
+ assert.match(component,/@Input\(\{required:true\}\) set exercise\(value:ArticlePractice\)/);
 });

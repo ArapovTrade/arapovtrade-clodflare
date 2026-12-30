@@ -1,6 +1,7 @@
 
 import { Injectable, Inject, signal, computed, NgZone, DOCUMENT } from '@angular/core';
-import { learningRoutes, learningUnitIds, researchTopicSlugs, routeTokens, unitKey } from './learning-runtime-index.data';
+import { learningRoutes, learningUnitIds, researchTopicSlugs } from './learning-runtime-index.data';
+import {routeUnitKeys} from './learning-route-keys';
 import type {LearningRoute} from './learning-routes.data';
 
 export const LEARNING_STORAGE_KEY = 'arapov-learning-v1';
@@ -178,7 +179,7 @@ export class LearningProgressService {
   }
 
   routeDone(route: LearningRoute): number {
-    return [...new Set(routeTokens(route).map(unitKey))].filter(id => this.completed().has(id)).length;
+    const completed=this.completed();let count=0;for(const id of routeUnitKeys(route))if(completed.has(id))count++;return count;
   }
 
   subscribe(listener: () => void): () => void {

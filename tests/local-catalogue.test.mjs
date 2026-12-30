@@ -13,7 +13,7 @@ function load(name){
  const out={};cache.set(file,out);new Function('exports','require',code)(out,load);return out;
 }
 const service=new (load('./articles.service').ArticlesService)();
-const {normalizeLibrarySearch}=load('./library-catalog');
+const {normalizeLibrarySearch,createLibraryTitleSearch}=load('./library-catalog');
 for(const [lang,title,groups,image] of [['ru','titleRus','groupsRus','imgUkr'],['uk','titleUkr','groupsUkr','imgUk'],['en','titleEn','groupsEng','imgEn']]){
  const data=load('./catalogue-'+lang+'.data').catalogueData;
  test(lang+': exact catalogue data, card covers, category counts and popular cards',()=>{
@@ -28,9 +28,12 @@ for(const [lang,title,groups,image] of [['ru','titleRus','groupsRus','imgUkr'],[
  test(lang+': every category and title query returns the identical ordered slugs',()=>{
   for(const g of data.categories)assert.deepEqual(data.entries.filter(a=>a.groups.includes(g)).map(a=>a.linkUkr),service.ukrArtickles.filter(a=>a[groups].includes(g)).map(a=>a.linkUkr));
   const queries=new Set(['ATR','RSI','Smart Money','демосчет','стоп лосс','stop loss','forex','bitcoin','',...service.ukrArtickles.flatMap(a=>[a[title],a[title].toUpperCase(),...a[title].split(/\s+/).slice(0,3)])]);
+  const search=createLibraryTitleSearch(data.entries);
   for(const q of queries){
    const needle=normalizeLibrarySearch(q);
-   assert.deepEqual(data.entries.filter(a=>normalizeLibrarySearch(a.title).includes(needle)).slice(0,5).map(a=>a.linkUkr),service.ukrArtickles.filter(a=>normalizeLibrarySearch(a[title]).includes(needle)).slice(0,5).map(a=>a.linkUkr),q);
+   const expected=data.entries.filter(a=>normalizeLibrarySearch(a.title).includes(needle));
+   assert.deepEqual(expected.slice(0,5).map(a=>a.linkUkr),service.ukrArtickles.filter(a=>normalizeLibrarySearch(a[title]).includes(needle)).slice(0,5).map(a=>a.linkUkr),q);
+   for(const limit of [0,1,5,20,-1,2.5,Infinity])assert.deepEqual(search(q,limit),expected.slice(0,limit),q);
   }
   console.log(lang,'queries',queries.size);
  });

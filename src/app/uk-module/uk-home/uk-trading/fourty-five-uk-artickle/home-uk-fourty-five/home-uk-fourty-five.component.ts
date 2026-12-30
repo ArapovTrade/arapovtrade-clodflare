@@ -8,7 +8,6 @@ import {
   Component,
   OnInit,
   Inject,
-  signal,
   Renderer2,
   DOCUMENT
 } from '@angular/core';
@@ -28,7 +27,6 @@ export class HomeUkFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
   private readonly staticContent = injectCourseStatic('uk');
 
-  readonly panelOpenState = signal(false);
   constructor(
     private meta: Meta,
     private titleService: Title,

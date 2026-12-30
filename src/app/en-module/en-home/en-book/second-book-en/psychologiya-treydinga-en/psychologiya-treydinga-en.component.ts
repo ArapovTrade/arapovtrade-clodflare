@@ -26,7 +26,6 @@ export class PsychologiyaTreydingaEnComponent
 
 
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'en';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -73,9 +72,6 @@ export class PsychologiyaTreydingaEnComponent
 
   }
 
-  openLink(url: string) {
-    window.open(url, '_blank');
-  }
 
   private removeExistingSchema(): void {
     this.document

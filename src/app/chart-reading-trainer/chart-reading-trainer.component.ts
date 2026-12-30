@@ -58,8 +58,18 @@ export class ChartReadingTrainerComponent implements OnDestroy {
  get total(){return this.questions.length;}
  get title(){return this.topic===null?this.t.title:this.t.practice+': '+this.t.topics[this.topic];}
  get answer(){return this.answers()[this.q.id]??null;}
- get answered(){return this.questions.filter(q=>this.answers()[q.id]!==undefined).length;}
- get score(){return this.questions.filter(q=>this.answers()[q.id]===q.correct).length;}
+ private resultCache?:{answers:Readonly<Record<number,number>>,topic:number|null,answered:number,score:number};
+ private get result(){
+  const answers=this.answers(),topic=this.topic;
+  if(this.resultCache?.answers!==answers||this.resultCache.topic!==topic){
+   let answered=0,score=0;
+   for(const q of this.questions){if(answers[q.id]!==undefined)answered++;if(answers[q.id]===q.correct)score++;}
+   this.resultCache={answers,topic,answered,score};
+  }
+  return this.resultCache;
+ }
+ get answered(){return this.result.answered;}
+ get score(){return this.result.score;}
  get progress(){return this.answered/this.total*100;}
  get isCorrect(){return this.answer===this.q.correct;}
  get last(){return this.answered===this.total;}
@@ -90,9 +100,18 @@ export class ChartReadingTrainerComponent implements OnDestroy {
  candleBoxY(a:Annotation){if(a.kind==='candle')return this.Y(this.q.candles[a.index][1])-4;if(a.kind==='body')return this.bodyY(this.q.candles[a.index])-4;return 0;}
  candleBoxH(a:Annotation){if(a.kind==='candle')return this.Y(this.q.candles[a.index][2])-this.Y(this.q.candles[a.index][1])+8;if(a.kind==='body')return this.bodyH(this.q.candles[a.index])+8;return 0;}
  path(a:Annotation){return a.kind==='trend'?a.points.map((p,i)=>(i?'L':'M')+' '+this.X(p.index)+' '+this.Y(p.price)).join(' '):'';}
- get marks(){return [...this.q.before.map(a=>({a,correct:false})),...(this.answer===null?[]:this.q.after.map(a=>({a,correct:true})))];}
- get segments(){return this.marks.filter(x=>x.a.kind==='segment');}
- get foreground(){return this.marks.filter(x=>x.a.kind!=='segment');}
+ private markCache?:{question:ReadingQuestion,revealed:boolean,marks:{a:Annotation,correct:boolean}[],segments:{a:Annotation,correct:boolean}[],foreground:{a:Annotation,correct:boolean}[]};
+ private get markGroups(){
+  const question=this.q,revealed=this.answer!==null;
+  if(this.markCache?.question!==question||this.markCache.revealed!==revealed){
+   const marks=[...question.before.map(a=>({a,correct:false})),...(revealed?question.after.map(a=>({a,correct:true})):[])];
+   this.markCache={question,revealed,marks,segments:marks.filter(x=>x.a.kind==='segment'),foreground:marks.filter(x=>x.a.kind!=='segment')};
+  }
+  return this.markCache;
+ }
+ get marks(){return this.markGroups.marks;}
+ get segments(){return this.markGroups.segments;}
+ get foreground(){return this.markGroups.foreground;}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);}
  choose(option:number){
   if(this.answer!==null||option<0||option>=this.current.options.length)return;

@@ -47,6 +47,11 @@ export function cross(a:Values,b:Values,i:number):0|Side{
  if(i<1||a[i]===null||b[i]===null||a[i-1]===null||b[i-1]===null)return 0;
  return a[i]!>b[i]!&&a[i-1]!<=b[i-1]!?1:a[i]!<b[i]!&&a[i-1]!>=b[i-1]!?-1:0;
 }
+// A constant threshold does not need a new array for every candle.
+function crossLevel(a:Values,level:number,i:number):0|Side{
+ if(i<1||a[i]===null||a[i-1]===null)return 0;
+ return a[i]!>level&&a[i-1]!<=level?1:a[i]!<level&&a[i-1]!>=level?-1:0;
+}
 const difference=(a:Values,b:Values):Values=>a.map((v,i)=>v===null||b[i]===null?null:v-b[i]!);
 const add=(a:Values,b:Values):Values=>a.map((v,i)=>v===null||b[i]===null?null:v+b[i]!);
 const line=(id:string,values:Values,color:string,style?:Line['style']):Line=>({id,values,color,style});
@@ -117,7 +122,7 @@ export function ichimoku(h:Values,l:Values){
  return {tenkan,kijun,spanA,spanB,top,bottom};
 }
 export function calculateIndicators(c:readonly LabCandle[]):Record<Indicator,Definition>{
- const cl=c.map(x=>x[4]),hi=c.map(x=>x[2]),lo=c.map(x=>x[3]),fixed=(x:number)=>cl.map(()=>x);
+ const cl=c.map(x=>x[4]),hi=c.map(x=>x[2]),lo=c.map(x=>x[3]);
  const s20=sma(cl,20),s50=sma(cl,50),r14=rsi(cl,14);
  const mac=difference(ema(cl,12),ema(cl,26)),ms=ema(mac,9),hist=difference(mac,ms);
  const sd=cl.map((_,i)=>s20[i]===null?null:Math.sqrt(mean(cl.slice(i-19,i+1).map(v=>(v-s20[i]!)**2))));
@@ -129,7 +134,7 @@ export function calculateIndicators(c:readonly LabCandle[]):Record<Indicator,Def
  const dm=directionalMovement(c),st=supertrend(c),sar=parabolicSAR(c),cloud=ichimoku(hi,lo);
  const srRaw=oscillate(r14,windowExtreme(r14,14,'max'),windowExtreme(r14,14,'min')),srK=sma(srRaw,3),srD=sma(srK,3);
  const will=rawK.map(x=>x===null?null:x-100),median=hi.map((x,i)=>(x+lo[i])/2),ao=difference(sma(median,5),sma(median,34));
- const exit=(a:Values,lower:number,upper:number,i:number):0|Side=>cross(a,fixed(lower),i)===1?1:cross(a,fixed(upper),i)===-1?-1:0;
+ const exit=(a:Values,lower:number,upper:number,i:number):0|Side=>crossLevel(a,lower,i)===1?1:crossLevel(a,upper,i)===-1?-1:0;
  const flip=(a:readonly (Side|null)[],i:number):0|Side=>i>0&&a[i]!==null&&a[i-1]!==null&&a[i]!==a[i-1]?a[i]!:0;
  const def=(price:readonly Line[],oscillator:readonly Line[],levels:readonly number[],fn:(i:number)=>0|Side,bounds?:readonly [number,number],cld?:readonly [Values,Values]):Definition=>({price,oscillator,levels,bounds,cloud:cld,signals:cl.flatMap((_,i)=>{const dir=fn(i);return dir?[{i,dir}]:[];})});
  const stUp=st.value.map((v,i)=>st.dir[i]===1?v:null),stDn=st.value.map((v,i)=>st.dir[i]===-1?v:null);
@@ -148,7 +153,7 @@ export function calculateIndicators(c:readonly LabCandle[]):Record<Indicator,Def
   ichimoku:def([line('Tenkan',cloud.tenkan,blue),line('Kijun',cloud.kijun,gold),line('Span A',cloud.spanA,green),line('Span B',cloud.spanB,red)],[],[],i=>cross(cl,cloud.top,i)===1?1:cross(cl,cloud.bottom,i)===-1?-1:0,undefined,[cloud.spanA,cloud.spanB]),
   stochrsi:def([],[line('%K',srK,blue),line('%D',srD,gold)],[20,80],i=>exit(srK,20,80,i),[0,100]),
   williams:def([],[line('Williams %R',will,blue)],[-80,-20],i=>exit(will,-80,-20,i),[-100,0]),
-  ao:def([],[line('AO',ao,blue,'hist')],[0],i=>cross(ao,fixed(0),i)),
+  ao:def([],[line('AO',ao,blue,'hist')],[0],i=>crossLevel(ao,0,i)),
  };
 }
 export function calculateCombinations(c:readonly LabCandle[],defs=calculateIndicators(c)):Record<Combination,Definition>{

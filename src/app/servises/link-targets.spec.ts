@@ -6,6 +6,14 @@ describe('link target policy', () => {
     for (const href of ['https://arapov.education/ru/course', '//ru.tradingview.com/chart/x', 'https://arapovtrade.com.example.org/']) expect(linkDestination(href)).toBe('external');
     for (const href of ['mailto:a@example.org', 'tel:+123', 'javascript:void(0)', 'data:text/plain,x']) expect(linkDestination(href)).toBeNull();
   });
+  it('keeps ambiguous slash and control-character URLs on the standard URL path', () => {
+    for (const href of ['', '/', '/ru', '/?q=x', '#p', '?q=1', '//example.org', '/\\example.org', '/\t/example.org', '/\r/example.org', '/\n/example.org', '///example.org', ' https://example.org', 'javascript:alert(1)']) {
+      const url = new URL(href, 'https://arapovtrade.com/');
+      const expected = !['http:', 'https:'].includes(url.protocol) ? null :
+        ['arapovtrade.com', 'www.arapovtrade.com'].includes(url.hostname) ? 'internal' : 'external';
+      expect(linkDestination(href)).toBe(expected);
+    }
+  });
   it('preserves exact href and rel semantics while normalizing target', () => {
     const root = document.createElement('div');
     root.innerHTML = '<a href="/ru#topic-01" target="_blank" rel="nofollow">Inner</a><a href="https://example.org/a?x=1&amp;y=2" rel="me nofollow opener">Outer</a><a href="mailto:a@example.org">Email</a>';

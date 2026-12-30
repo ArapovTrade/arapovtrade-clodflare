@@ -3,8 +3,6 @@ import { currentLibraryFragment, libraryPageIndex, translatedFragment, isReplayF
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
   Component,
-  Renderer2,
-  RendererFactory2,
   Inject,
   OnDestroy,
   OnInit,
@@ -15,12 +13,9 @@ import { LangService } from '../../../../servises/lang.service';
 import { ServLangueageService } from '../../../../servises/serv-langueage.service';
 import { Subject } from 'rxjs';
 
-import { NavigationEnd } from '@angular/router';
-import { Meta, Title } from '@angular/platform-browser';
-import { filter } from 'rxjs/operators';
 import { MetaservService } from '../../../../servises/metaserv.service';
 import { takeUntil } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
+
 @Component({
     selector: 'app-cover',
     templateUrl: './cover.component.html',
@@ -30,25 +25,16 @@ import { Subscription } from 'rxjs';
 export class CoverComponent implements OnInit, OnDestroy {
   dropdownOpen = false;
   checkLang!: number;
-  private destroy$ = new Subject<void>();
-  private renderer: Renderer2;
-  breadcrumbs: any[] = []; // Массив для хлебных крошек
-
-  jsonLd: any; // Объект для JSON-LD
+  private destroy$ = new Subject<void>(); // Объект для JSON-LD
 
   constructor( readonly contactDialog: ContactDialogService,
     private router: Router,
     private route: ActivatedRoute,
     private lan: LangService,
     private languageService: ServLangueageService,
-    private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
-    private meta: Meta,
-    private titleService: Title,
     private metaTegServ: MetaservService,
-  ) {
-    this.renderer = rendererFactory.createRenderer(null, null);
-  }
+  ) {}
 
   languageFragment(lang: string): string | undefined {
     const fragment = currentLibraryFragment(this.document.location, this.route.snapshot.fragment);
@@ -59,21 +45,10 @@ export class CoverComponent implements OnInit, OnDestroy {
     return this.router.url.split(/[?#]/, 1)[0].replace(/^\/(uk|ru|en)\//, '/' + lang + '/');
   }
   menuOpen: boolean = false;
-  isMenuOpen = false;
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
-  private routerSubscription!: Subscription;
-
-  openMenu() {
-    this.isMenuOpen = true;
-  }
-
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
   toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) {
       this.dropdownOpen = false; // Закрываем меню языков, если открываем навигацию
@@ -89,21 +64,10 @@ export class CoverComponent implements OnInit, OnDestroy {
   setEnglish() {
     this.lan.setNumber(3);
   }
-  registForm: any;
 
 
   ngOnInit(): void {
-
-
-    // this.routerSubscription = this.router.events.subscribe((event) => {
-    //   if (event instanceof NavigationEnd) {
-    //     if (typeof window !== 'undefined') {
-    //       window.scrollTo(0, 0);
-    //     }
-    //   }
-    // });
-
-    this.metaTegServ.addOrganizationSchema();
+this.metaTegServ.addOrganizationSchema();
     this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
       this.checkLang = code;
 
@@ -115,54 +79,10 @@ export class CoverComponent implements OnInit, OnDestroy {
     });
   }
   readonly scrollToFragment = injectTargetScroll(80);
-
-   
-  getLang() {
-    this.lan
-      .getNumber()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((value) => {
-        this.checkLang = value;
-
-      });
-  }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
 
-  }
-
-
-  //delete description
-  // hreflang
-
-  // Метод для динамического обновления JSON-LD в DOMъъъ
-
-  private updateJsonLdScript() {
-    // Удаляем старый скрипт, если он есть
-    const existingScript = this.document.querySelector(
-      'script[type="application/ld+json"]',
-    );
-    if (existingScript) {
-      existingScript.remove();
-    }
-    // Создаем новый скрипт
-    const script = this.renderer.createElement('script');
-    this.renderer.setAttribute(script, 'type', 'application/ld+json');
-    this.renderer.setProperty(
-      script,
-      'textContent',
-      JSON.stringify(this.jsonLd),
-    );
-    // this.renderer.appendChild(this.document.head, script);
-    this.renderer.insertBefore(
-      this.document.head,
-      script,
-      this.document.head.firstChild,
-    );
   }
 
   closeNavigation(): void {

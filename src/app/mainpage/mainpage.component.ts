@@ -31,7 +31,6 @@ export class MainpageComponent implements OnInit, OnDestroy {
 
 
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -200,17 +199,6 @@ this.meta.updateTag({
     this.currentLang = lang;
 
     this.dropdownOpen = false;
-  }
-  navigateToFragment(fragment: string) {
-    this.router
-      .navigate([], {
-        fragment,
-        // Это заставляет Angular эмитить событие даже если fragment тот же
-        onSameUrlNavigation: 'reload',
-      })
-      // .then(() => {
-      //   this.scrollToFragment(fragment);
-      // });
   }
   closeNavigation(): void {
     this.menuOpen = false;

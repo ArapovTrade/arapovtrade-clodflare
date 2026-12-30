@@ -4,6 +4,32 @@ import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, le
 import type {LearningLanguage} from './learning-routes.data';
 import { learningLabels } from './learning-labels';
 
+// Canonical route data is immutable. Build the sequences once on first use,
+// not once for every chapter button on every progress change.
+const routesById = new Map(learningRoutes.map(route => [route.id, route]));
+const researchBySlug = new Map(researchLearningTopics.map(topic => [topic.slug, topic]));
+type RouteSequence = {keys: ReadonlyMap<string, number>; tokens: readonly string[]};
+function makeSequence(tokens: readonly string[]): RouteSequence {
+  const keys = new Map<string, number>();
+  const unique: string[] = [];
+  for (const token of tokens) {
+    const key = unitKey(token);
+    if (!keys.has(key)) { keys.set(key, unique.length); unique.push(token); }
+  }
+  return {keys, tokens: unique};
+}
+const routeSequences = new Map<string, {required: RouteSequence; all: RouteSequence; research: RouteSequence}>();
+function sequences(id: string) {
+  const existing = routeSequences.get(id);
+  if (existing) return existing;
+  const route = routesById.get(id);
+  if (!route) return undefined;
+  const value = {required: makeSequence(routeTokens(route)), all: makeSequence(allRouteTokens(route)),
+    research: makeSequence(researchForRoute(id).map(topic => topic.slug))};
+  routeSequences.set(id,value);
+  return value;
+}
+
 export function courseProgramHref(lang: LearningLanguage): string {
   return '/' + lang + '/freestudying/freeeducation#course-contents';
 }
@@ -11,44 +37,42 @@ export function courseProgramHref(lang: LearningLanguage): string {
 export function learningReturnHref(lang: LearningLanguage, key: string, active: string, origin?: string | null, from?: string | null): string {
   const slug = appliedStudySlug(key);
   if (slug) {
-    const topic = researchLearningTopics.find(item => item.slug === slug);
+    const topic = researchBySlug.get(slug);
     // A known originating route is preferred even if another tab changed
     // the globally selected route while this article was open.
     const routeIds = topic?.routes ?? [];
     const belongs = (id: string | null | undefined): id is string =>
-      !!id && routeIds.includes(id) && learningRoutes.some(route => route.id === id);
+      !!id && routeIds.includes(id) && routesById.has(id);
     const destination = belongs(origin) ? origin : belongs(active) ? active : routeIds.find(belongs);
     if (from === 'practice' && belongs(origin)) return '/' + lang + '/freestudying/trading-practice#practice-route-' + origin;
     return '/' + lang + '/freestudying/library-knowledge-map#' +
       (destination ? 'learning-route-' + destination : 'learning-routes');
   }
-  const belongs = (id: string | null | undefined) => learningRoutes.find(item =>
-    item.id === id && allRouteTokens(item).some(token => unitKey(token) === key));
-  const route = belongs(origin) ?? belongs(active);
-  const fragment = route ? 'learning-route-' + route.id : 'learning-routes';
+  const belongs = (id: string | null | undefined): id is string => !!id && !!sequences(id)?.all.keys.has(key);
+  const route = belongs(origin) ? origin : belongs(active) ? active : null;
+  const fragment = route ? 'learning-route-' + route : 'learning-routes';
   return '/' + lang + '/freestudying/library-knowledge-map#' + fragment;
 }
 
 /** Explicit route entry context travels with each link, not with a global
  * active-route default. A route from another tab cannot change this sequence. */
 export function learningContinueLink(lang: LearningLanguage, key: string, origin?: string | null, from?: string | null): {href:string; last:boolean} | null {
-  const route = learningRoutes.find(item => item.id === origin);
-  if (!route) return null;
+  if (!origin) return null;
+  const available = sequences(origin);
+  if (!available) return null;
   const course = '/'+lang+'/freestudying/';
-  let sequence: string[];
+  let sequence: RouteSequence;
   if (from === 'route-research') {
-    sequence = researchForRoute(route.id).map(topic => topic.slug);
+    sequence = available.research;
   } else if (from === 'route') {
-    const required = routeTokens(route);
     // Optional sections are never inserted into the normal required sequence.
-    sequence = required.some(token => unitKey(token) === key) ? required : allRouteTokens(route);
+    sequence = available.required.keys.has(key) ? available.required : available.all;
   } else return null;
-  sequence = sequence.filter((token,index,list) => list.findIndex(item => unitKey(item) === unitKey(token)) === index);
-  const index = sequence.findIndex(token => unitKey(token) === key);
-  if(index < 0) return null;
-  if(index === sequence.length-1) return {href:course+'library-knowledge-map#learning-route-'+route.id,last:true};
-  const target = unitTarget(sequence[index+1]);
-  const query = new URLSearchParams({learningRoute:route.id,learningFrom:from});
+  const index = sequence.keys.get(key);
+  if (index === undefined) return null;
+  if(index === sequence.tokens.length-1) return {href:course+'library-knowledge-map#learning-route-'+origin,last:true};
+  const target = unitTarget(sequence.tokens[index+1]);
+  const query = new URLSearchParams({learningRoute:origin,learningFrom:from});
   return {href:course+target.slug+'?'+query.toString()+(target.fragment?'#'+encodeURIComponent(target.fragment):''),last:false};
 }
 
@@ -80,6 +104,18 @@ export function installLearningControls(document: Document, router: Router, prog
   let frame = 0;
   let current = '';
   const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; next: HTMLAnchorElement; note?: HTMLElement}> = [];
+  const setText = (element: HTMLElement, text: string) => {
+    if (element.textContent !== text) element.textContent = text;
+  };
+  const setAttr = (element: HTMLElement, name: string, value: string) => {
+    if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+  };
+  const setHidden = (element: HTMLElement, value: boolean) => {
+    if (element.hidden !== value) element.hidden = value;
+  };
+  const setWidth = (element: HTMLElement, value: string) => {
+    if (element.style.width !== value) element.style.width = value;
+  };
   const refresh = () => {
     const completed = progress.completed();
     const whole = document.querySelector<HTMLElement>('[data-course-progress]');
@@ -91,24 +127,24 @@ export function installLearningControls(document: Document, router: Router, prog
     for (const {button,key,lang,chapter,applied,total,map,next,note} of controls) {
       const done = completed.has(key);
       const labels = learningLabels[lang];
-      button.textContent = done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle;
-      button.setAttribute('aria-pressed', String(done));
-      button.title = done ? labels.undo : '';
+      setText(button, done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle);
+      setAttr(button, 'aria-pressed', String(done));
+      setAttr(button, 'title', done ? labels.undo : '');
       button.classList.toggle('learning-button-done', done);
-      total.textContent = chapter ? courseDone + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size;
+      setText(total, chapter ? courseDone + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size);
       if (chapter) {
         button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
       }
       const href = learningReturnHref(lang, key, active, origin, from);
       const continuation = learningContinueLink(lang,key,origin,from);
-      next.hidden = !continuation;
+      setHidden(next, !continuation);
       if (continuation) {
-        next.href = continuation.href;
-        next.textContent = (continuation.last ? labels.routeOverview : labels.continueRoute) + ' →';
+        setAttr(next, 'href', continuation.href);
+        setText(next, (continuation.last ? labels.routeOverview : labels.continueRoute) + ' →');
       } else next.removeAttribute('href');
-      if (applied && note) { note.hidden = progress.persistent(); note.textContent = labels.unavailable; }
-      map.href = href;
-      map.textContent = '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute);
+      if (applied && note) { setHidden(note, progress.persistent()); setText(note, labels.unavailable); }
+      setAttr(map, 'href', href);
+      setText(map, '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute));
     }
     // Module summaries and overall course progress are read-only views of the same saved lesson IDs.
     document.querySelectorAll<HTMLElement>('[data-course-module]').forEach(module => {
@@ -117,17 +153,17 @@ export function installLearningControls(document: Document, router: Router, prog
       const count = module.querySelector<HTMLElement>('[data-module-progress]');
       const track = module.querySelector<HTMLElement>('[data-module-track]');
       const bar = module.querySelector<HTMLElement>('[data-module-bar]');
-      if (count) { count.textContent=done+' / '+lessons.length; count.hidden=false; }
-      if (track) track.hidden=false;
-      if (bar) bar.style.width=(lessons.length ? done/lessons.length*100 : 0)+'%';
+      if (count) { setText(count,done+' / '+lessons.length); setHidden(count,false); }
+      if (track) setHidden(track,false);
+      if (bar) setWidth(bar,(lessons.length ? done/lessons.length*100 : 0)+'%');
     });
     if (whole) {
       const done = courseDone;
       const count = whole.querySelector<HTMLElement>('[data-course-overall]');
       const bar = whole.querySelector<HTMLElement>('[data-course-overall-bar]');
-      if (count) count.textContent=done+' / '+courseChapterIds.size;
-      if (bar) bar.style.width=done/courseChapterIds.size*100+'%';
-      whole.hidden=false;
+      if (count) setText(count,done+' / '+courseChapterIds.size);
+      if (bar) setWidth(bar,done/courseChapterIds.size*100+'%');
+      setHidden(whole,false);
     }
   };
   function makeControl(lang: LearningLanguage, key: string, chapter: boolean, courseRouteLink?: HTMLAnchorElement, applied = false) {

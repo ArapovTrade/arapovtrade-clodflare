@@ -26,7 +26,6 @@ export class OsnovyTreydingaTomTwoComponent
 
 
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -74,9 +73,6 @@ export class OsnovyTreydingaTomTwoComponent
 
   }
 
-  openLink(url: string) {
-    window.open(url, '_blank');
-  }
 
   private removeExistingSchema(): void {
     this.document

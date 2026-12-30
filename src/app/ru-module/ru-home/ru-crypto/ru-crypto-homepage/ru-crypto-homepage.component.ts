@@ -33,7 +33,6 @@ export class RuCryptoHomepageComponent
 
 
 
-  languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';
   dropdownOpen = false;
   menuOpen: boolean = false;
@@ -189,16 +188,6 @@ export class RuCryptoHomepageComponent
   navigateTo(path: string) {
     this.menuOpen = false;
     this.router.navigate([path]);
-  }
-  navigateToFragment(fragment: string) {
-    this.router.navigate([], {
-      fragment,
-      // Это заставляет Angular эмитить событие даже если fragment тот же
-      onSameUrlNavigation: 'reload',
-    });
-    // .then(() => {
-    //   this.scrollToFragment(fragment);
-    // });
   }
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;

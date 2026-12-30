@@ -1,9 +1,6 @@
 import { provideZoneChangeDetection, NgModule } from "@angular/core";
 import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
-import { MatExpansionModule } from '@angular/material/expansion';
-import { MatPaginatorModule } from '@angular/material/paginator';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting,
@@ -32,9 +29,6 @@ beforeEach(() => {
     imports: [
       RouterModule,
       FormsModule,
-      MatExpansionModule,
-      MatPaginatorModule,
-      BrowserAnimationsModule,
     ],
     providers: [provideRouter([])],
   });

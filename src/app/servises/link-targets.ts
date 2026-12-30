@@ -3,6 +3,9 @@ const internalHosts = new Set(['arapovtrade.com', 'www.arapovtrade.com']);
 
 /** All HTTP links stay in the same tab on this site, other sites get a new tab. */
 export function linkDestination(href: string): 'internal' | 'external' | null {
+  // Ordinary site-relative links cannot change origin. Leave ambiguous forms
+  // (protocol-relative, backslashes and stripped control characters) to URL.
+  if (href === '' || href[0] === '#' || href[0] === '?' || /^\/(?![\/\\])[^\\\t\r\n]*$/.test(href)) return 'internal';
   try {
     const url = new URL(href, site);
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
@@ -40,12 +43,15 @@ export function installLinkTargets(doc: Document): () => void {
     for (const record of records) {
       if (record.type === 'attributes') {
         const node = record.target as Element;
-        if (node.matches('a[href]')) anchors.add(node);
+        if (node.localName === 'a' && node.hasAttribute('href')) anchors.add(node);
       } else for (const node of Array.from(record.addedNodes)) {
         if (node.nodeType !== 1) continue;
         const element = node as Element;
-        if (element.matches('a[href]')) anchors.add(element);
-        for (const anchor of Array.from(element.querySelectorAll('a[href]'))) anchors.add(anchor);
+        if (element.localName === 'a' && element.hasAttribute('href')) anchors.add(element);
+        // Candle/SVG redraws add many leaf nodes. A leaf cannot contain a link.
+        if (element.childElementCount) {
+          for (const anchor of Array.from(element.querySelectorAll('a[href]'))) anchors.add(anchor);
+        }
       }
     }
     for (const anchor of anchors) normalizeAnchorTarget(anchor);

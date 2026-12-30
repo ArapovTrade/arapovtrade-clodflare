@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import { Component, inject, signal, computed, afterNextRender, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
@@ -196,12 +197,14 @@ export class StrategyCatalogComponent implements OnDestroy {
   return {...r,index:index+1,rule,description:(this.localized.DESCRIPTIONS[this.lang] as Record<string,string>)[r.id],buySvg:this.sanitizer.bypassSecurityTrustHtml(r.buy.labels),sellSvg:this.sanitizer.bypassSecurityTrustHtml(r.sell.labels)};
  });
  readonly singles=this.rows.filter(r=>r.group==='single');readonly combinations=this.rows.filter(r=>r.group==='combo');
+ private readonly searchByRow=new Map(this.rows.map(r=>[r,[r.id,...r.rule,r.description].join(' ').toLocaleLowerCase()]));
+ private readonly normalizedQuery=computed(()=>this.query().trim().toLocaleLowerCase());
  readonly visibleTotal=computed(()=>this.rows.filter(r=>this.matches(r)).length);
  readonly groups=[{id:'single',name:this.t.single,rows:this.singles},{id:'combo',name:this.t.combo,rows:this.combinations}] as const;
- matches(r:typeof this.rows[number]){return (this.filter()==='all'||this.filter()===r.group)&&(!this.query().trim()||[r.id,...r.rule,r.description].join(' ').toLocaleLowerCase().includes(this.query().trim().toLocaleLowerCase()));}
+ matches(r:typeof this.rows[number]){const query=this.normalizedQuery();return (this.filter()==='all'||this.filter()===r.group)&&(!query||(this.searchByRow.get(r)??[r.id,...r.rule,r.description].join(' ').toLocaleLowerCase()).includes(query));}
  count(group:typeof this.groups[number]){return group.rows.filter(r=>this.matches(r)).length;}
  setQuery(event:Event){this.query.set((event.target as HTMLInputElement).value);this.saveSection(this.doc.defaultView?.scrollY);}
- percentage(n:number|null,signed=false){return n===null?'—':(signed&&n>0?'+':'')+n.toLocaleString(this.lang==='en'?'en-US':this.lang,{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+ percentage(n:number|null,signed=false){return n===null?'—':(signed&&n>0?'+':'')+cachedNumberFormat(this.lang==='en'?'en-US':this.lang,{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+'%';}
  ratio(n:number,total:number){return total?this.percentage(n/total*100):'—';}
  date(date:string|null){if(!date)return this.t.scheme;const [y,m,d]=date.split('-');return this.lang==='en'?date:d+'.'+m+'.'+y;}
  work(tile:string,param?:{key:'rule'|'view';value:string}){return '/'+this.lang+'/freestudying/trading-strategies'+(param?'?'+param.key+'='+encodeURIComponent(param.value):'')+'#'+tile;}

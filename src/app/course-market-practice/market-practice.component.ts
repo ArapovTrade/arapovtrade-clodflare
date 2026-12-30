@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import type { Lang } from '../course-micro-practice/micro-practice.copy';
 import type { Candle, Side } from '../course-micro-practice/micro-practice.model';
@@ -6,7 +6,7 @@ import { MarketMode, marketCopy } from './market-practice.copy';
 import { capital, distances, efforts, limit, pointCost, sizeFor, spreadPips, spreadQuote } from './market-practice.model';
 
 @Component({
- selector:'app-course-market-practice', standalone:true, templateUrl:'./market-practice.component.html',
+ selector:'app-course-market-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' }, standalone:true, templateUrl:'./market-practice.component.html',
  styleUrls:['../course-micro-practice/micro-practice.component.scss','./market-practice.component.scss'],
  changeDetection:ChangeDetectionStrategy.OnPush
 })

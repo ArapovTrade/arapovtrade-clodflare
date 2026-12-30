@@ -31,6 +31,19 @@ describe('UkBlogHomepageComponent', () => {
     fixture.detectChanges();
     expect(onPage()).toBe(Math.min(count - component.pageSize, component.pageSize));
     expect(fixture.nativeElement.querySelectorAll('.free-courses_item_img a[href]').length).toBe(count);
-    expect(fixture.nativeElement.querySelector('mat-paginator')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-library-paginator')).not.toBeNull();
+  });
+  it('uses the title index without changing search results or focus', () => {
+    component.searchQuery = 'RSI';
+    component.onSearchChange();
+    const result = component.displayedArticles.map(article => article.linkUkr);
+    expect(result.length).toBeGreaterThan(0);
+    component.searchQuery = '  rsi  ';
+    component.onSearchChange();
+    expect(component.displayedArticles.map(article => article.linkUkr)).toEqual(result);
+    expect(component.isFocused).toBeTrue();
+    component.searchQuery = '';
+    component.onSearchChange();
+    expect(component.displayedArticles.length).toBe(component.maxResults);
   });
 });

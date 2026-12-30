@@ -102,3 +102,14 @@ test('laboratory caches exact signal lists and comparison metrics only for the c
  cached('rsi',3,'all');
  assert.notEqual(cached('rsi',1,'all'),a);
 });
+
+test('constant-threshold signal crossings match the original full-array reference exactly',()=>{
+ const thresholds={rsi:[30,70],stoch:[20,80],cci:[-100,100],stochrsi:[20,80],williams:[-80,-20]};
+ for(const [kind,[lower,upper]] of Object.entries(thresholds)){
+  const values=defs[kind].oscillator[0].values,low=values.map(()=>lower),high=values.map(()=>upper);
+  const expected=values.flatMap((_,i)=>m.cross(values,low,i)===1?[{i,dir:1}]:m.cross(values,high,i)===-1?[{i,dir:-1}]:[]);
+  assert.deepEqual(defs[kind].signals,expected,kind);
+ }
+ const ao=defs.ao.oscillator[0].values,zero=ao.map(()=>0);
+ assert.deepEqual(defs.ao.signals,ao.flatMap((_,i)=>{const dir=m.cross(ao,zero,i);return dir?[{i,dir}]:[]}));
+});

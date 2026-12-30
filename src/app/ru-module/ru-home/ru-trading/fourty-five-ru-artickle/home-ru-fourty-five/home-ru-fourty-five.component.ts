@@ -8,7 +8,6 @@ import {
   Component,
   OnInit,
   Inject,
-  signal,
   ChangeDetectorRef,
   ChangeDetectionStrategy,
   AfterViewInit,
@@ -32,7 +31,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   readonly navigation = injectArticleNavigation();
   private readonly staticContent = injectCourseStatic('ru');
 
-  readonly panelOpenState = signal(false);
   constructor(
     private meta: Meta,
     private titleService: Title,

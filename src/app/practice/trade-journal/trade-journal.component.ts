@@ -14,6 +14,8 @@ export class TradeJournalComponent implements OnDestroy {
  readonly openTrainer=output<MouseEvent>();readonly startSeries=input.required<()=>Promise<boolean>>();readonly confirmReset=signal(false);readonly resetting=signal(false);readonly resetFailed=signal(false);readonly lang=input.required<Lang>();readonly state=input.required<FreeState>();readonly ready=input(false);
  private readonly doc=inject(DOCUMENT);
  readonly mirror=signal<{journal:JournalTrade[];journalSeries:string;realizedNet:number}>({journal:[],journalSeries:'initial',realizedNet:0});
+ private readonly moneyFormat=computed(()=>new Intl.NumberFormat(this.lang(),{minimumFractionDigits:2,maximumFractionDigits:2}));
+ private readonly percentFormat=computed(()=>new Intl.NumberFormat(this.lang(),{maximumFractionDigits:2}));
  readonly initialized=signal(false);readonly unavailable=signal(false);readonly saved=signal(false);
  readonly selected=signal<string|null>(null);readonly filter=signal<'all'|'win'|'loss'|'flat'>('all');
  readonly reviewing=signal<string|null>(null);readonly status=signal<Review['status']>('unreviewed');readonly note=signal('');
@@ -47,7 +49,7 @@ export class TradeJournalComponent implements OnDestroy {
  reviewStatus(event:Event){this.status.set((event.target as HTMLSelectElement).value as Review['status']);this.saved.set(false);}
  reviewNote(event:Event){this.note.set((event.target as HTMLTextAreaElement).value.slice(0,1000));this.saved.set(false);}
  saveReview(row:JournalTrade){const key=this.key(row),value={status:this.status(),note:this.note()};this.reviews.update(r=>({...r,[key]:value}));try{this.doc.defaultView?.localStorage.setItem(PREFIX+key,JSON.stringify(value));this.saved.set(true);}catch{this.unavailable.set(true);}}
- money(n:number|null,signed=false){if(n===null)return '—';return (signed&&n>0?'+':'')+n.toLocaleString(this.lang(),{minimumFractionDigits:2,maximumFractionDigits:2})+' USD';}
- percent(n:number|null){return n===null?'—':n.toLocaleString(this.lang(),{maximumFractionDigits:2})+'%';}
+ money(n:number|null,signed=false){if(n===null)return '—';return (signed&&n>0?'+':'')+this.moneyFormat().format(n)+' USD';}
+ percent(n:number|null){return n===null?'—':this.percentFormat().format(n)+'%';}
  exportCsv(){const view=this.doc.defaultView;if(!view)return;const esc=(v:unknown)=>{let str=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"';};const data=[['id','entry_date','exit_date','side','entry','exit','net_usd','fees_usd','balance_usd','reason','review','note'],...this.rows().map(r=>[r.id,r.entryDate,r.exitDate,r.side,r.entry,r.exit,r.net,r.fees,r.balanceAfter,r.reason,this.reviews()[this.key(r)]?.status??'unreviewed',this.reviews()[this.key(r)]?.note??''])].map(r=>r.map(esc).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));const a=this.doc.createElement('a');a.href=url;a.download='arapovtrade-journal.csv';a.click();view.setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }

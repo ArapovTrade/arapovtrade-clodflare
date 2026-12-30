@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, ViewEncapsulation, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Lang, Mode, microCopy } from './micro-practice.copy';
 import { Candle, ENTRY, Interval, LevelKind, Side, aggregate, intervals, minuteCandles, planMatches, result, scenarios, touch, validLevel } from './micro-practice.model';
 
 @Component({
- selector:'app-course-micro-practice', standalone:true, templateUrl:'./micro-practice.component.html',
+ selector:'app-course-micro-practice', encapsulation: ViewEncapsulation.None, host: { class: 'micro-practice-scope' }, standalone:true, templateUrl:'./micro-practice.component.html',
  styleUrl:'./micro-practice.component.scss', changeDetection:ChangeDetectionStrategy.OnPush
 })
 export class MicroPracticeComponent implements OnDestroy {

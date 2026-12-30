@@ -1,0 +1,11 @@
+<div class="library-paginator-container">
+  <div class="library-paginator-actions">
+    <div class="library-paginator-range" aria-atomic="true" aria-live="polite" role="status">{{ range }}</div>
+    <button type="button" class="library-paginator-previous" [attr.aria-label]="copy.previous" [attr.title]="previousDisabled ? null : copy.previous" [disabled]="previousDisabled" (click)="move(-1)">
+      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+    <button type="button" class="library-paginator-next" [attr.aria-label]="copy.next" [attr.title]="nextDisabled ? null : copy.next" [disabled]="nextDisabled" (click)="move(1)">
+      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+  </div>
+</div>

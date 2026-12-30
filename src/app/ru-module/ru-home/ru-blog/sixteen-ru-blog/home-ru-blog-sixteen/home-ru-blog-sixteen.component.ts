@@ -7,12 +7,10 @@ import {
   OnInit,
   Inject,
   Renderer2,
-  signal,
   DOCUMENT
 } from '@angular/core';
 
 
-import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
@@ -29,7 +27,6 @@ export class HomeRuBlogSixteenComponent implements OnInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private router: Router,
     private artickleServ: ArticleSidebarService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
@@ -40,7 +37,6 @@ export class HomeRuBlogSixteenComponent implements OnInit {
   grr!: any;
   checkedGroup!: any;
 
-  readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -77,9 +73,6 @@ export class HomeRuBlogSixteenComponent implements OnInit {
 
 
 
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {

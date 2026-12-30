@@ -7,6 +7,22 @@ export function normalizeLibrarySearch(value: string): string {
   return value.toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʼ`]/g, "'").replace(/[-‐‑‒–—−]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** Catalogue titles are static within a local route. Normalize them only on
+ * its first search, and retain the original order and result limit. */
+export function createLibraryTitleSearch<T extends {title:string}>(entries:readonly T[]) {
+  let normalized: string[] | undefined;
+  return (query:string, limit:number):T[] => {
+    const needle=normalizeLibrarySearch(query);
+    normalized??=entries.map(entry=>normalizeLibrarySearch(entry.title));
+    if(!Number.isInteger(limit)||limit<0) return entries.filter((_,i)=>normalized![i].includes(needle)).slice(0,limit);
+    const result:T[]=[];
+    for(let i=0;i<entries.length&&result.length<limit;i++){
+      if(normalized[i].includes(needle)) result.push(entries[i]);
+    }
+    return result;
+  };
+}
+
 export interface LibraryPosition {
   page: number;
   top: number;

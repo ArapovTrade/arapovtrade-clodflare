@@ -87,4 +87,19 @@ describe('Strategy catalogue history', () => {
     expect(history.state.navigationId).toBe(7);
     fixture.destroy();
   });
+  it('keeps the same filter and case-insensitive match against each displayed strategy', () => {
+    const fixture = render();
+    const c = fixture.componentInstance;
+    for (const query of ['', ' ', 'RSI', '  MaCd  ', 'средн', 'unknown']) {
+      c.query.set(query);
+      for (const filter of ['all', 'single', 'combo'] as const) {
+        c.filter.set(filter);
+        const expected = c.rows.filter(r => (filter === 'all' || filter === r.group) &&
+          (!query.trim() || [r.id, ...r.rule, r.description].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
+        expect(c.rows.filter(r => c.matches(r))).toEqual(expected);
+        expect(c.visibleTotal()).toBe(expected.length);
+      }
+    }
+    fixture.destroy();
+  });
 });

@@ -1,3 +1,4 @@
+app-course-volume-practice.micro-practice-scope {
 .volume-chart{touch-action:pan-y;cursor:pointer}
 .volume-hit{cursor:pointer;outline:none}
 .volume-hitbox{fill:transparent;pointer-events:all}
@@ -16,3 +17,5 @@
 .volume-comparison{margin-bottom:12px}
 .volume-feedback.volume-incorrect{border-color:var(--muted)}
 @media(max-width:600px){.volume-action{gap:4px}.volume-select{font-size:14px}.volume-comparison{grid-template-columns:1fr;gap:4px}.volume-index{font-size:10px}}
+
+}

@@ -1,43 +1,7 @@
 
-@use "@angular/material" as mat;
 @use "./app/learning/learning";
 @use "./app/styles/article-folds";
 @use "./app/styles/reading-resume";
-
-@include mat.elevation-classes();
-@include mat.app-background();
-
-
-$projectArapov-theme: mat.define-theme(
-  (
-    color: (
-      theme-type: light,
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    density: (
-      scale: 0,
-    ),
-  )
-);
-
-
-// Material is used by the library paginator. Its tooltip renders in the CDK
-// overlay, outside the catalogue. Keep these selectors global for SPA navigation.
-mat-paginator.custom-paginator,
-.cdk-overlay-container {
-  @include mat.elevation-classes();
-  @include mat.app-background();
-}
-
-.cdk-overlay-container {
-  @include mat.tooltip-theme($projectArapov-theme);
-}
-
-mat-paginator.custom-paginator {
-  @include mat.paginator-theme($projectArapov-theme);
-  @include mat.icon-button-theme($projectArapov-theme);
-}
 
 // English, Russian, Ukrainian, accented names and symbols used in lessons.
 // tools/subset-fonts.py builds all five UI faces from this same list.
@@ -1497,11 +1461,6 @@ body {
   text-decoration: underline;
 }
 
-.mat-mdc-tab-header-pagination-chevron {
-  border-color: #005db8 !important;
-  width: 12px !important;
-  height: 12px !important;
-}
 .flex-arrow {
   display: flex;
   justify-content: space-between;
@@ -1512,14 +1471,7 @@ body {
 }
 
 
-.mat-mdc-paginator-container {
-  justify-content: center !important;
-  background: #eeeeee;
-  font-family: "Lato";
-  font-weight: 600;
-  font-size: larger;
-  color: #005db8;
-}
+
 
 //------------------
 .hero-content {
@@ -2271,62 +2223,6 @@ border: 2.667px solid rgba(0, 130, 204, 0.08);
 }
 
 
-//PAGINATOR
- .mat-mdc-paginator-page-size {
-  display: none !important;
-}
-
- .custom-paginator {
-
-  min-height: 28px !important;
-  height: 48px !important;
-      width: 295px;
-    align-self: center;
-    margin-top: 25px;
-  border-radius: 10px;
-
-
-  line-height: 1;
-}
-
- .custom-paginator .mat-mdc-paginator-range-label {
-  font-size: 16px !important;
-  font-family: "Lato" !important;
-  // padding: 0 4px;
-}
-
- .custom-paginator .mat-mdc-icon-button {
-  // width: 22px !important;
-  // height: 22px !important;
-  padding: 0 !important;
-}
-
- .custom-paginator .mat-mdc-paginator-navigation-previous,
- .custom-paginator .mat-mdc-paginator-navigation-next {
-  transform: scale(0.8);
-}
-.mat-mdc-paginator-outer-container{
-  width: 100%;
-  height: 100%;
-
-}
-.mat-mdc-paginator-container{
-border-radius: 10px;
-
-}
-.custom-paginator-light .mat-mdc-paginator-container{
-  background: #ffffff;
-  color: #006399;
-    box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 48px 0px rgba(6, 35, 63, 0.15);
-  .mat-mdc-icon-button[disabled] .mat-mdc-paginator-icon {
-    fill: #44474e;
-  }
-  .mat-mdc-paginator-icon{
-     height: 35px;
-     width: 35px; 
-     fill:   #0082CC ;
-  }
-}
 .light-theme-main-cont .container .highlight-box{
   // color:#0082CC !important
   // background: linear-gradient(90deg, #03324c, #0183cd)  ;
