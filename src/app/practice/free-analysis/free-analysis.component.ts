@@ -4,7 +4,7 @@ import {DOCUMENT} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
 import type {TradeSide} from '../replay/replay-position';
-import {freeLabels} from './free-analysis.labels';
+import type {FreeAnalysisLabels} from '../practice-localized-content';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
 import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
@@ -16,6 +16,7 @@ type StorageOperation={id:string;created:number;caseId:string;barrier:string;kin
 @Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
  @Input() lang:ReplayLanguage='ru';
+ @Input({required:true}) labels!:FreeAnalysisLabels;
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  readonly cases=signal<readonly ReplayCase[]>([]);
@@ -30,7 +31,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly first=signal<Point|null>(null);
  readonly cursor=signal<Point|null>(null);
  readonly brushDraft=signal<Point[]>([]);private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
- readonly error=signal<keyof typeof freeLabels.ru|null>(null);
+ readonly error=signal<keyof FreeAnalysisLabels|null>(null);
  readonly resetAsk=signal(false);
  readonly accountResetAsk=signal(false);
  readonly sltpOpen=signal<string|null>(null);
@@ -100,7 +101,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   return [...groups].map(([key,group])=>({key,markers:group,x:group[0].x,y:group[0].y,kind:group.every(m=>m.kind===group[0].kind)?group[0].kind:'mixed',label:group.map(m=>m.label).join(' · ')}));
  });
  readonly compactPositionChoices=computed(()=>this.compactExecutionMarkers().length?[...this.executionMarkers()].sort((a,b)=>a.number-b.number):[]);
- get t(){return freeLabels[this.lang];}
+ get t(){return this.labels;}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
  get svgWidth(){return Math.max(205,this.width()-57);}
  get svgHeight(){if(!this.fullscreen())return 300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}

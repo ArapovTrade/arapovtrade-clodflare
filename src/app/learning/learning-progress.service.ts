@@ -1,7 +1,7 @@
 
 import { Injectable, Inject, signal, computed, NgZone, DOCUMENT } from '@angular/core';
-import { researchTopicSlugs } from './research-learning.data';
-import { learningRoutes, learningUnitIds, LearningRoute, routeTokens, unitKey } from './learning-routes.data';
+import { learningRoutes, learningUnitIds, researchTopicSlugs, routeTokens, unitKey } from './learning-runtime-index.data';
+import type {LearningRoute} from './learning-routes.data';
 
 export const LEARNING_STORAGE_KEY = 'arapov-learning-v1';
 // Independent durable fields preserve concurrent theory/course marks.

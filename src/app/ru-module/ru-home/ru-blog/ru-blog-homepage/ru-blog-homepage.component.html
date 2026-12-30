@@ -343,13 +343,13 @@
             <img
               width="544" height="204" sizes="150px"
               [attr.srcset]="covers[article.linkUkr].thumbnail"
-              [src]="article.imgUkr"
-              [alt]="article.titleRus"
+              [src]="article.image"
+              [alt]="article.title"
             />
             <div class="title-wrapper">
               <span
                 class="title article-title_light"
-                >{{ article.titleRus }}</span
+                >{{ article.title }}</span
               >
             </div>
           </a>
@@ -462,7 +462,7 @@
                     sizes="(max-width: 680px) calc(129vw - 56.76px), (max-width: 766px) 428px, (max-width: 1200px) 450px, 518px"
                     [attr.srcset]="covers[article.linkUkr].srcset"
                     [src]="covers[article.linkUkr].src"
-                    [alt]="article.titleRus"
+                    [alt]="article.title"
                     itemprop="image"
                     loading="lazy" decoding="async"
                   />
@@ -473,7 +473,7 @@
               class="free-courses_item_group"
               style="background: #006399; color: #ffffff;"
             >
-              {{ article.groupsRus }}
+              {{ article.groups }}
             </div>
 
             <div class="free-courses_item-title_block">
@@ -481,7 +481,7 @@
                 class="free-courses_item-title"
                 style="color: #0C263A;"
               >
-                <span itemprop="headline">{{ article.titleRus }}</span>
+                <span itemprop="headline">{{ article.title }}</span>
               </span>
             </div>
 
@@ -490,7 +490,7 @@
               style="color: #0C263A;"
             >
               <a
-                [attr.aria-label]="'Читать дальше — ' + article.titleRus"
+                [attr.aria-label]="'Читать дальше — ' + article.title"
                 [routerLink]="article.linkUkr"
                 [attr.href]="article.linkUkr"
                 hreflang="ru"
@@ -585,13 +585,13 @@
                   <img
                     width="544" height="204" sizes="150px"
                     [attr.srcset]="covers[article.linkUkr].thumbnail"
-                    [src]="article.imgUkr"
-                    [alt]="article.titleRus"
+                    [src]="article.image"
+                    [alt]="article.title"
                   />
                   <div class="title-wrapper">
                     <span
                       class="title article-title_light"
-                      >{{ article.titleRus }}</span
+                      >{{ article.title }}</span
                     >
                   </div>
                 </a>
@@ -665,8 +665,8 @@
             >
               <img
                 [attr.srcset]="article.sidebarSrcset"
-                [src]="article.imgUkr"
-                [alt]="article.titleRus"
+                [src]="article.image"
+                [alt]="article.title"
                 loading="lazy"
                 width="70" height="70"
                 class="article-img"
@@ -675,7 +675,7 @@
                 class="article-title article-title_light"
 
               >
-                {{ article.titleRus }}
+                {{ article.title }}
               </h3>
             </a>
           </div>

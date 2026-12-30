@@ -4,7 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { artickle, ArticlesService } from '../../../../servises/articles.service';
+import { CATALOGUE_DATA, LocalCatalogue, CatalogueEntry } from '../../../../servises/local-catalogue';
+import { catalogueData } from '../../../../servises/catalogue-ru.data';
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
@@ -17,7 +18,7 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 @Component({
     imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
-    providers: [MatPaginatorIntl],
+    providers: [MatPaginatorIntl, LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-ru-blog-homepage',
     templateUrl: './ru-blog-homepage.component.html',
     styleUrl: './ru-blog-homepage.component.scss'
@@ -28,12 +29,12 @@ export class RuBlogHomepageComponent implements OnInit {
   readonly onGroupChange = this.libraryFilter.onGroupChange;
   readonly categoryAnchors = libraryGroups;
   private readonly scrollToTarget = injectTargetScroll();
-  protected readonly covers = this.artickleServ.libraryCovers('ru');
+  protected readonly covers = this.artickleServ.covers;
 
   constructor(
     private activateRout: ActivatedRoute,
     private lang: LangService,
-    private artickleServ: ArticlesService,
+    private artickleServ: LocalCatalogue,
     private paginator: MatPaginatorIntl,
     private router: Router,
     private metadata: LibraryMetadataService,
@@ -63,12 +64,12 @@ export class RuBlogHomepageComponent implements OnInit {
   dropdownOpen = false;
   menuOpen: boolean = false;
 
-  filteredArticles: artickle[] = [];
+  filteredArticles: CatalogueEntry[] = [];
   rusGroups: any = [];
   ngOnInit(): void {
 
 
-    this.metadata.show('ru');
+    this.metadata.show('ru',this.artickleServ.entries);
     this.lang.setNumber(2);
     this.paginator.itemsPerPageLabel = '';
     this.paginator.previousPageLabel = 'Предыдущая страница';
@@ -80,7 +81,7 @@ export class RuBlogHomepageComponent implements OnInit {
         : `0 из ${total}`;
     };
 
-    this.rusGroups = this.artickleServ.getRussianGroups();
+    this.rusGroups = this.artickleServ.categories;
     let previousGroup: string | undefined;
     this.libraryFilter.selection$.subscribe(([group, fragment]) => {
       const page = group ? undefined : libraryPageIndex(fragment);
@@ -98,7 +99,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
   randomArticleRus: any = [];
   gerRandom() {
-    this.randomArticleRus = this.artickleServ.getRandomUkArticlesFive();
+    this.randomArticleRus = this.artickleServ.popular;
   }
 
   hoveredIndex: number | null = null;
@@ -111,7 +112,7 @@ export class RuBlogHomepageComponent implements OnInit {
   private applyGroup(group?: string, page = 0) {
     this.artickleServ.selectedGroups = group ? [group] : [];
     this.grr = this.artickleServ.selectedGroups;
-    this.filteredArticles = this.artickleServ.russianssArticles();
+    this.filteredArticles = this.artickleServ.filtered();
     this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
     this.checkedGroup = this.artickleServ.selectedGroups;
   }
@@ -158,18 +159,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
-    this.articleCounts = {}; // очищаем
-
-    this.artickleServ.ukrArtickles.forEach((article) => {
-      // article.groupsUkr — это массив, например ['Програмування', 'Маркетинг']
-      article.groupsRus.forEach((group) => {
-        if (!this.articleCounts[group]) {
-          this.articleCounts[group] = 1;
-        } else {
-          this.articleCounts[group]++;
-        }
-      });
-    });
+    this.articleCounts=this.artickleServ.articleCounts();
   }
   //popup
   flag1: boolean = false;
@@ -180,7 +170,7 @@ export class RuBlogHomepageComponent implements OnInit {
   }
 
   isFocused = false;
-  displayedArticles: artickle[] = [];
+  displayedArticles: CatalogueEntry[] = [];
   maxResults = 5;
   searchQuery: string = '';
 
@@ -189,7 +179,7 @@ export class RuBlogHomepageComponent implements OnInit {
 
     // Показываем 5 случайных статей при фокусе, если инпут пуст
     if (!this.searchQuery) {
-      const shuffled = [...this.artickleServ.ukrArtickles].sort(
+      const shuffled = [...this.artickleServ.entries].sort(
         () => Math.random() - 0.5,
       );
       this.displayedArticles = shuffled.slice(0, this.maxResults);
@@ -211,8 +201,8 @@ export class RuBlogHomepageComponent implements OnInit {
   onSearchChange() {
     this.isFocused = true;
     const query = normalizeLibrarySearch(this.searchQuery);
-    const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      normalizeLibrarySearch(a.titleRus).includes(query),
+    const filtered = this.artickleServ.entries.filter((a) =>
+      normalizeLibrarySearch(a.title).includes(query),
     );
     this.displayedArticles = filtered.slice(0, this.maxResults);
   }

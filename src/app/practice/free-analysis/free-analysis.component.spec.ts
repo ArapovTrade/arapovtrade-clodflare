@@ -1,3 +1,4 @@
+import {freeLabels} from './free-analysis.labels';
 import { TestBed } from '@angular/core/testing';
 import { FreeAnalysisComponent } from './free-analysis.component';
 import { FREE_ANALYSIS_KEY, FreeState } from './free-analysis.model';
@@ -9,7 +10,7 @@ describe('Trading simulator failure recovery',()=>{
  let serialized:jasmine.Spy,sync:jasmine.Spy;
  beforeEach(()=>{
   TestBed.overrideComponent(FreeAnalysisComponent,{set:{template:'',imports:[]}});
-  const fixture=TestBed.createComponent(FreeAnalysisComponent);fixture.detectChanges();
+  const fixture=TestBed.createComponent(FreeAnalysisComponent);fixture.componentRef.setInput('labels',freeLabels.ru);fixture.detectChanges();
   c=fixture.componentInstance;internals=c as any;c.storageAvailable.set(false);
   serialized=spyOn(internals,'serialized');
   sync=spyOn(internals,'syncStorage');

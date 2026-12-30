@@ -44,40 +44,13 @@ export const OTHER_THEORY=[
  {slug:'smart-money-guide',fragment:'topic-08',title:{ru:'Smart Money: вход после ложного пробоя',uk:'Smart Money: вхід після хибного пробою',en:'Smart Money: entry after a false breakout'}}
 ] as const;
 
-const green='#24866c',red='#ad5145',line='#9cb4c4';
-const start='<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" class="theory-diagram"><rect width="160" height="160" fill="#f2f6f9"/><path d="M9 30H151M9 65H151M9 100H151M9 135H151" stroke="#d8e5ed" fill="none"/>';
+
+
 type Candle=readonly [open:number,high:number,low:number,close:number];
 /** Conditional, pedagogical OHLC shapes. Only named levels supplied by
  * the source are literal. Other candle bodies
  * illustrate the article's qualitative sequence; they are not market data. */
-export function theoryDiagram(id:LearningExample['id'],side:'entry'|'exit'):string{
- const price=id==='price',entry=side==='entry';
- const top=115,bottom=95;
- const y=(v:number)=>+(12+(id==='wyckoff'?106:136)*(top-v)/(top-bottom)).toFixed(2);
- const level=(v:number,n:string,color=line,left=false,offset=0)=>'<path d="M8 '+y(v)+'H150" stroke="'+color+'" stroke-dasharray="4 3"/><text x="'+(left?8:153)+'" y="'+(y(v)-3+offset)+'" text-anchor="'+(left?'start':'end')+'" font-size="10" paint-order="stroke" stroke="#f2f6f9" stroke-width="2" fill="#345b70">'+n+'</text>';
- const draw=(candles:readonly Candle[])=>candles.map(([o,h,l,c],i)=>{
-  const x=12+i*13.1,col=c>=o?green:red,by=Math.min(y(o),y(c)),height=Math.max(1.5,Math.abs(y(o)-y(c)));
-  return '<g class="theory-candle"><path d="M'+x.toFixed(1)+' '+y(h)+'V'+y(l)+'" stroke="'+col+'" stroke-width="1.5"/><rect x="'+(x-3.6).toFixed(1)+'" y="'+by+'" width="7.2" height="'+height.toFixed(2)+'" rx="0.5" fill="'+col+'"/></g>';
- }).join('');
- let art='',candles:readonly Candle[];
- if(id==='smc'){
-  candles=[[103,105,100,104],[104,110,103,108],[108,108,100,101],[101,102,98,100.8],[100.8,104,100,103],[103,103.5,100.5,101.5],[101.5,106,101,105],...(entry?[[105,108,104,107] as Candle]:[[105,106,99,100] as Candle,[100,101,97,97.8] as Candle])];
-  art=level(110,'110')+level(100,'100')+level(98,'98',red)+draw(candles)+level(100.5,'100.50',line,true,-1);
- }else if(price){
-  const structure:readonly Candle[]=[[101,103,100,102],[102,106,101.5,105],[105,110,104,109],[109,109.5,106,106.5],[106.5,107,105,106],[106,107.5,105.5,107],[107,107.2,105.8,106.8]];
-  candles=entry?[...structure,[106.8,109,106.5,108.8],[108.8,110,108,109.5]]:[...structure,[106.8,107.3,102,102.5],[102.5,103,98.6,99]];
-  art=level(110,'110')+level(105,'105',line,true)+level(100,'100',red)+draw(candles);
-  art+='<path d="M69 '+y(107.5)+'H150" stroke="'+green+'" stroke-width="1.6" stroke-dasharray="3 3"/>';
 
- }else{
-  const spring:readonly Candle[]=[[101,106,100,105],[105,110,104,109],[109,110,100,101],[101,102,98,100.8]];
-  candles=entry?[...spring,[100.8,105,100,104],[104,104.8,101,102],[102,108,101.5,107],[107,113,106,112],[112,112.5,110,111],[111,114,110.5,113]]:[...spring,[100.8,102,99,99.5],[99.5,100.3,97,97.5]];
-  const volumes=entry?[3,4,8,9,5,3,5,8,4,5]:[3,4,8,9,5,7];
-  const bars='<path d="M8 123H151" stroke="#b9cdd8"/>'+volumes.map((v,i)=>'<rect class="theory-volume" x="'+(12+i*13.1-3.6).toFixed(1)+'" y="'+(148-v*2.5)+'" width="7.2" height="'+v*2.5+'" fill="#7fa9bf"/>').join('')+'<text x="38.2" y="157" text-anchor="middle" font-size="9" fill="#345b70">A</text>'+(entry?'<text x="77.5" y="157" text-anchor="middle" font-size="9" fill="#345b70">B</text>':'');
-  art=level(110,'110')+level(100,'100')+level(98,'98',red,true)+draw(candles)+bars;if(entry)art+=level(101,'101',line,true,-2);
- }
- return start+art+'</svg>';
-}
 
 // New self-contained exercises use different conditional prices and tasks from
 // the source article trainers. They do not add mechanical strategies or stats.
@@ -105,10 +78,7 @@ export const PRACTICE:Record<LearningExample['id'],readonly [PracticeQuestion,Pr
   {prompt:L('Цена вышла выше 330 и сначала удержала возврат. Затем вернулась ниже 300 и обновила минимум до 292. Что с идеей накопления?','Ціна вийшла вище 330 і спочатку втримала повернення. Потім повернулася нижче 300 й оновила мінімум до 292. Що з ідеєю накопичення?','Price broke above 330 and initially held the pullback; then fell below 300 and made a new low at 292. What about the accumulation idea?'),choices:[L('Гипотеза накопления отменена','Гіпотезу накопичення скасовано','The accumulation hypothesis is invalidated'),L('Сохранить идею покупки, пока цена не проверит 300 снизу','Зберегти ідею купівлі, поки ціна не перевірить 300 знизу','Keep the long idea until price retests 300 from below')],correct:0,explanation:L('Удержание диапазона нарушено, а новые минимумы противоречат исходной гипотезе накопления. Это условная оценка структуры, не точная цена защитного выхода.','Утримання діапазону порушено, а нові мінімуми суперечать початковій гіпотезі накопичення. Це умовна оцінка структури, не точна ціна захисного виходу.','The range failed to hold and the new lows contradict the accumulation hypothesis. This is a conditional structural assessment, not an exact protective exit price.'),candles:[...wy,[305,335,304,334],[334,335,330,332],[332,333,299,299.5],[299.5,301,292,293]],levels:[[330,'330'],[300,'300'],[294,'294']],range:[290,340],volumes:[3,4,5,9,5,3,8,4,8,7]}
  ]
 };
-export function practiceDiagram(q:PracticeQuestion):string {
- const [lo,hi]=q.range,chartBottom=q.volumes?118:146,y=(v:number)=>+(10+(chartBottom-10)*(hi-v)/(hi-lo)).toFixed(2);
- const x=(i:number)=>12+i*112/Math.max(1,q.candles.length-1),levels=q.levels.map(([v,n],i)=>'<path d="M8 '+y(v)+'H151" stroke="'+line+'" stroke-dasharray="4 3"/><text x="'+(i%2?8:153)+'" y="'+(y(v)-3)+'" text-anchor="'+(i%2?'start':'end')+'" font-size="10" paint-order="stroke" stroke="#f2f6f9" stroke-width="2" fill="#345b70">'+n+'</text>').join('');
- const bars=q.candles.map(([o,h,l,c],i)=>{const k=x(i),col=c>=o?green:red;return '<g><path d="M'+k.toFixed(1)+' '+y(h)+'V'+y(l)+'" stroke="'+col+'" stroke-width="1.6"/><rect x="'+(k-3.5).toFixed(1)+'" y="'+Math.min(y(o),y(c))+'" width="7" height="'+Math.max(1.5,Math.abs(y(o)-y(c))).toFixed(2)+'" fill="'+col+'"/></g>';}).join('');
- const volume=q.volumes?'<path d="M8 126H151" stroke="#b9cdd8"/>'+q.volumes.map((v,i)=>'<rect x="'+(x(i)-3.5).toFixed(1)+'" y="'+(151-v*2.4)+'" width="7" height="'+v*2.4+'" fill="#7fa9bf"/>').join(''):'';
- return start+levels+bars+volume+'</svg>';
-}
+
+
+export {theoryDiagram,practiceDiagram} from './strategy-diagrams';
+export type {LearningExample,PracticeQuestion,Candle};

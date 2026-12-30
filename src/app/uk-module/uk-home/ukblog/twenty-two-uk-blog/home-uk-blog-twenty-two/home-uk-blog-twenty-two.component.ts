@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 
 
-import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -99,18 +98,7 @@ export class HomeUkBlogTwentyTwoComponent implements OnInit {
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
-    this.articleCounts = {}; // очищаем
-
-    this.artickleServ.ukrArtickles.forEach((article) => {
-      // article.groupsUkr — это массив, например ['Програмування', 'Маркетинг']
-      article.groupsUkr.forEach((group) => {
-        if (!this.articleCounts[group]) {
-          this.articleCounts[group] = 1;
-        } else {
-          this.articleCounts[group]++;
-        }
-      });
-    });
+    this.articleCounts = this.artickleServ.getArticleCounts('uk');
   }
   //popup
   flag1: boolean = false;
@@ -118,37 +106,6 @@ export class HomeUkBlogTwentyTwoComponent implements OnInit {
   searchtoggle(event: Event) {
     this.flag1 = !this.flag1;
     this.flagTrue1 = !this.flagTrue1;
-  }
-
-  isFocused = false;
-  displayedArticles: artickle[] = [];
-  maxResults = 5;
-  searchQuery: string = '';
-
-  onFocus() {
-    this.isFocused = true;
-
-    // Показываем 5 случайных статей при фокусе, если инпут пуст
-    if (!this.searchQuery) {
-      const shuffled = [...this.artickleServ.ukrArtickles].sort(
-        () => Math.random() - 0.5,
-      );
-      this.displayedArticles = shuffled.slice(0, this.maxResults);
-    }
-  }
-
-  onBlur() {
-    setTimeout(() => {
-      this.isFocused = false;
-    }, 150); // таймаут чтобы клик по статье сработал
-  }
-
-  onSearchChange() {
-    // Логика асинхронного поиска
-    const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      a.titleUkr.toLowerCase().includes(this.searchQuery.toLowerCase()),
-    );
-    this.displayedArticles = filtered.slice(0, this.maxResults);
   }
 
   moveToTheTop() {

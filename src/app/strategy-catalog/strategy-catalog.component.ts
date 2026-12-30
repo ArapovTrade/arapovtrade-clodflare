@@ -4,12 +4,8 @@ import { DOCUMENT } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 
-import { COPY, EXIT_COPY, DESCRIPTIONS, FULL_SELL, SECTION_ICONS, scheme } from './strategy-catalog.copy';
-import { STRATEGIES } from './strategy-catalog-runtime.data';
-import { THEORY, THEORY_LABELS, OTHER_THEORY, theoryDiagram, PRACTICE, QUIZ_LABELS, practiceDiagram } from './strategy-theory.data';
-import { PATTERNS,PATTERN_LABELS,patternDiagram } from './strategy-patterns.data';
-import { CANDLESTICKS,CANDLE_LABELS,candlestickDiagram } from './strategy-candlestick.data';
-import { FIBONACCI,FIB_LABELS,fibonacciDiagram } from './strategy-fibonacci.data';
+import {scheme,theoryDiagram,practiceDiagram,patternDiagram,candlestickDiagram,fibonacciDiagram} from './strategy-diagrams';
+import type {StrategyLocalData} from './strategy-local-data';
 
 import {researchAi,researchBacktests,researchLab} from './research-tiles.data';
 import {STUDY} from '../practice/bot-backtest/bot-backtest.study';
@@ -29,6 +25,7 @@ const BACKTEST_IDS=['practice-bot-backtest','practice-averaging-backtest'] as co
 })
 export class StrategyCatalogComponent implements OnDestroy {
  readonly lang=inject(ActivatedRoute).snapshot.data['strategyLang'] as Lang;
+ private readonly localized=inject(ActivatedRoute).snapshot.data['strategyData'] as StrategyLocalData;
 
  private readonly sanitizer=inject(DomSanitizer);
  private readonly doc=inject(DOCUMENT);
@@ -166,14 +163,14 @@ export class StrategyCatalogComponent implements OnDestroy {
    }
  }
 
- readonly t=COPY[this.lang]; readonly exit=EXIT_COPY[this.lang];
+ readonly t=this.localized.COPY[this.lang]; readonly exit=this.localized.EXIT_COPY[this.lang];
  readonly categoryHref='/'+this.lang+'/freestudying#group-practice-and-strategies';
  readonly section=signal(-1);readonly filter=signal<'all'|'single'|'combo'>('all');readonly query=signal('');
  // Only trusted, generated SVG from the checked-in artifact; never user text or URL input.
- readonly theoryLabels=THEORY_LABELS[this.lang];readonly otherTheory=OTHER_THEORY;
- readonly theory=THEORY.map(x=>({...x,entrySvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'entry')),exitSvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'exit'))}));
- readonly quizLabels=QUIZ_LABELS[this.lang];
- readonly quizzes=Object.fromEntries(Object.entries(PRACTICE).map(([id,questions])=>[id,questions.map(q=>({...q,chart:this.sanitizer.bypassSecurityTrustHtml(practiceDiagram(q))}))]));
+ readonly theoryLabels=this.localized.THEORY_LABELS[this.lang];readonly otherTheory=this.localized.OTHER_THEORY;
+ readonly theory=this.localized.THEORY.map(x=>({...x,entrySvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'entry')),exitSvg:this.sanitizer.bypassSecurityTrustHtml(theoryDiagram(x.id,'exit'))}));
+ readonly quizLabels=this.localized.QUIZ_LABELS[this.lang];
+ readonly quizzes=Object.fromEntries(Object.entries(this.localized.PRACTICE).map(([id,questions])=>[id,questions.map(q=>({...q,chart:this.sanitizer.bypassSecurityTrustHtml(practiceDiagram(q))}))]));
  readonly quizState=signal<Record<string,{step:number;choice:number|null}>>({});
  quiz(id:string){return this.quizState()[id]??{step:0,choice:null};}
  question(id:string){return this.quizzes[id][this.quiz(id).step];}
@@ -181,22 +178,22 @@ export class StrategyCatalogComponent implements OnDestroy {
  nextQuiz(id:string){const state=this.quiz(id);if(state.step===0&&state.choice===this.question(id).correct)this.quizState.update(s=>({...s,[id]:{step:1,choice:null}}));}
  resetQuiz(id:string){this.quizState.update(s=>({...s,[id]:{step:0,choice:null}}));}
  readonly studySections=[
-  {section:6,prefix:'pattern',slug:'chart-patterns',labels:PATTERN_LABELS[this.lang],cards:PATTERNS.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(patternDiagram(x.chart))}))},
-  {section:7,prefix:'candle-pattern',slug:'candlestick-patterns',labels:CANDLE_LABELS[this.lang],cards:CANDLESTICKS.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(candlestickDiagram(x.chart))}))},
-  {section:8,prefix:'fib',slug:'fibonacci-levels',labels:FIB_LABELS[this.lang],cards:FIBONACCI.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(fibonacciDiagram(x.chart))}))},
+  {section:6,prefix:'pattern',slug:'chart-patterns',labels:this.localized.PATTERN_LABELS[this.lang],cards:this.localized.PATTERNS.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(patternDiagram(x.chart))}))},
+  {section:7,prefix:'candle-pattern',slug:'candlestick-patterns',labels:this.localized.CANDLE_LABELS[this.lang],cards:this.localized.CANDLESTICKS.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(candlestickDiagram(x.chart))}))},
+  {section:8,prefix:'fib',slug:'fibonacci-levels',labels:this.localized.FIB_LABELS[this.lang],cards:this.localized.FIBONACCI.map(x=>({...x,svg:this.sanitizer.bypassSecurityTrustHtml(fibonacciDiagram(x.chart))}))},
  ];
  readonly patternAnswers=signal<Record<string,number>>({});
  choosePattern(id:string,index:number){if(index===0||index===1)this.patternAnswers.update(s=>({...s,[id]:index}));}
  resetPattern(id:string){this.patternAnswers.update(s=>Object.fromEntries(Object.entries(s).filter(([key])=>key!==id)));}
  readonly tabNames=[...{ru:['Как торговать по индикаторам','Как торговать сеткой и мартингейлом','Как торговать с помощью ботов и ИИ','Как торговать по Smart Money','Как торговать по Price Action','Как торговать по методу Вайкоффа'],uk:['Як торгувати за індикаторами','Як торгувати сіткою та мартингейлом','Як торгувати за допомогою ботів і ШІ','Як торгувати за Smart Money','Як торгувати за Price Action','Як торгувати за методом Вайкоффа'],en:['How to trade with indicators','How to trade with grids and Martingale','How to trade with bots and AI','How to trade with Smart Money','How to trade with Price Action','How to trade using the Wyckoff method']}[this.lang],...this.studySections.map(x=>x.labels.title)];
  readonly tabSubtitles=[...this.t.sub,...this.theory.map(x=>x.subtitle[this.lang]),...this.studySections.map(x=>x.labels.subtitle)];
- readonly icons=SECTION_ICONS.map(x=>this.sanitizer.bypassSecurityTrustHtml(x));
+ readonly icons=this.localized.SECTION_ICONS.map(x=>this.sanitizer.bypassSecurityTrustHtml(x));
  readonly methodIcons=['/assets/img/content/course-module-sliders.svg','/assets/img/content/course-module-target.svg','/assets/img/content/course-module-volume.svg','/assets/img/content/course-module-chart.svg','/assets/img/content/course-module-arrows.svg','/assets/img/content/course-module-sliders.svg'];
  readonly schemes=Object.fromEntries(['grid','martin','bot','ai'].map(k=>[k,this.sanitizer.bypassSecurityTrustHtml(scheme(k))]));
- readonly rows=STRATEGIES.map((r,index)=> {
+ readonly rows=this.localized.STRATEGIES.map((r,index)=> {
   const rule=[...r.rules[this.lang]];
-  const full=(FULL_SELL[this.lang] as Record<string,string>)[r.id];if(full)rule[3]=full;
-  return {...r,index:index+1,rule,description:(DESCRIPTIONS[this.lang] as Record<string,string>)[r.id],buySvg:this.sanitizer.bypassSecurityTrustHtml(r.buy.labels),sellSvg:this.sanitizer.bypassSecurityTrustHtml(r.sell.labels)};
+  const full=(this.localized.FULL_SELL[this.lang] as Record<string,string>)[r.id];if(full)rule[3]=full;
+  return {...r,index:index+1,rule,description:(this.localized.DESCRIPTIONS[this.lang] as Record<string,string>)[r.id],buySvg:this.sanitizer.bypassSecurityTrustHtml(r.buy.labels),sellSvg:this.sanitizer.bypassSecurityTrustHtml(r.sell.labels)};
  });
  readonly singles=this.rows.filter(r=>r.group==='single');readonly combinations=this.rows.filter(r=>r.group==='combo');
  readonly visibleTotal=computed(()=>this.rows.filter(r=>this.matches(r)).length);

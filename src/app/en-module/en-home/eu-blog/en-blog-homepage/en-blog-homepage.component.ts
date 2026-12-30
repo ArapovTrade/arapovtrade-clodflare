@@ -4,7 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { artickle, ArticlesService } from '../../../../servises/articles.service';
+import { CATALOGUE_DATA, LocalCatalogue, CatalogueEntry } from '../../../../servises/local-catalogue';
+import { catalogueData } from '../../../../servises/catalogue-en.data';
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
@@ -17,7 +18,7 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 @Component({
     imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
-    providers: [MatPaginatorIntl],
+    providers: [MatPaginatorIntl, LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-en-blog-homepage',
     templateUrl: './en-blog-homepage.component.html',
     styleUrl: './en-blog-homepage.component.scss'
@@ -28,11 +29,11 @@ export class EnBlogHomepageComponent implements OnInit {
   readonly onGroupChange = this.libraryFilter.onGroupChange;
   readonly categoryAnchors = libraryGroups;
   private readonly scrollToTarget = injectTargetScroll();
-  protected readonly covers = this.artickleServ.libraryCovers('en');
+  protected readonly covers = this.artickleServ.covers;
   constructor(
     private activateRout: ActivatedRoute,
     private lang: LangService,
-    private artickleServ: ArticlesService,
+    private artickleServ: LocalCatalogue,
     private paginator: MatPaginatorIntl,
     private router: Router,
     private metadata: LibraryMetadataService,
@@ -63,12 +64,12 @@ export class EnBlogHomepageComponent implements OnInit {
   dropdownOpen = false;
   menuOpen: boolean = false;
 
-  filteredArticles: artickle[] = [];
+  filteredArticles: CatalogueEntry[] = [];
   enGroups: any = [];
   ngOnInit(): void {
 
 
-    this.metadata.show('en');
+    this.metadata.show('en',this.artickleServ.entries);
     this.paginator.itemsPerPageLabel = '';
     this.paginator.previousPageLabel = 'Previous page';
     this.paginator.nextPageLabel = 'Next page';
@@ -79,7 +80,7 @@ export class EnBlogHomepageComponent implements OnInit {
         : `0 of ${total}`;
     };
     this.lang.setNumber(3);
-    this.enGroups = this.artickleServ.getEnglishGroups();
+    this.enGroups = this.artickleServ.categories;
     let previousGroup: string | undefined;
     this.libraryFilter.selection$.subscribe(([group, fragment]) => {
       const page = group ? undefined : libraryPageIndex(fragment);
@@ -97,7 +98,7 @@ export class EnBlogHomepageComponent implements OnInit {
 
   randomArticleEn: any = [];
   gerRandom() {
-    this.randomArticleEn = this.artickleServ.getRandomUkArticlesFive();
+    this.randomArticleEn = this.artickleServ.popular;
   }
 
   hoveredIndex: number | null = null;
@@ -110,7 +111,7 @@ export class EnBlogHomepageComponent implements OnInit {
   private applyGroup(group?: string, page = 0) {
     this.artickleServ.selectedGroups = group ? [group] : [];
     this.grr = this.artickleServ.selectedGroups;
-    this.filteredArticles = this.artickleServ.englishArticles();
+    this.filteredArticles = this.artickleServ.filtered();
     this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
     this.checkedGroup = this.artickleServ.selectedGroups;
   }
@@ -158,18 +159,7 @@ export class EnBlogHomepageComponent implements OnInit {
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
-    this.articleCounts = {}; // очищаем
-
-    this.artickleServ.ukrArtickles.forEach((article) => {
-      // article.groupsUkr — это массив, например ['Програмування', 'Маркетинг']
-      article.groupsEng.forEach((group) => {
-        if (!this.articleCounts[group]) {
-          this.articleCounts[group] = 1;
-        } else {
-          this.articleCounts[group]++;
-        }
-      });
-    });
+    this.articleCounts=this.artickleServ.articleCounts();
   }
   //popup
   flag1: boolean = false;
@@ -180,7 +170,7 @@ export class EnBlogHomepageComponent implements OnInit {
   }
 
   isFocused = false;
-  displayedArticles: artickle[] = [];
+  displayedArticles: CatalogueEntry[] = [];
   maxResults = 5;
   searchQuery: string = '';
 
@@ -189,7 +179,7 @@ export class EnBlogHomepageComponent implements OnInit {
 
     // Показываем 5 случайных статей при фокусе, если инпут пуст
     if (!this.searchQuery) {
-      const shuffled = [...this.artickleServ.ukrArtickles].sort(
+      const shuffled = [...this.artickleServ.entries].sort(
         () => Math.random() - 0.5,
       );
       this.displayedArticles = shuffled.slice(0, this.maxResults);
@@ -211,8 +201,8 @@ export class EnBlogHomepageComponent implements OnInit {
   onSearchChange() {
     this.isFocused = true;
     const query = normalizeLibrarySearch(this.searchQuery);
-    const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      normalizeLibrarySearch(a.titleEn).includes(query),
+    const filtered = this.artickleServ.entries.filter((a) =>
+      normalizeLibrarySearch(a.title).includes(query),
     );
     this.displayedArticles = filtered.slice(0, this.maxResults);
   }

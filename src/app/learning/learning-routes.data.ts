@@ -1,3 +1,5 @@
+import {allRouteTokens,unitKey} from './learning-route-keys';
+export {unitKey,unitTarget,routeTokens,allRouteTokens} from './learning-route-keys';
 // Stable language-independent keys keep one progress record across languages.
 export type LearningLanguage = 'ru' | 'uk' | 'en';
 export type LocalizedText = Record<LearningLanguage, string>;
@@ -852,21 +854,6 @@ export const courseChapterTitles: Readonly<Record<string, LocalizedText>> = {
     "en": "The trading journal"
   }
 };
-export function unitKey(token: string): string {
-  return token.startsWith('#') ? 'course:' + token.slice(1) : 'article:' + token.split('@')[0];
-}
-export function unitTarget(token: string): { slug: string; fragment?: string } {
-  if (token.startsWith('#')) return {slug: 'freeeducation', fragment: token.slice(1)};
-  const [slug, fragment] = token.split('@');
-  return {slug, fragment};
-}
-export function routeTokens(route: LearningRoute): string[] {
-  return route.modules.flatMap(module => module.optional ? [] : module.tokens);
-}
-// Optional reading still belongs to the route and counts towards the library total.
-export function allRouteTokens(route: LearningRoute): string[] {
-  return route.modules.flatMap(module => module.tokens);
-}
 export const learningUnitIds = new Set(learningRoutes.flatMap(allRouteTokens).map(unitKey));
 export const articleUnitSlugs = new Set([...learningUnitIds].filter(x => x.startsWith('article:')).map(x => x.slice(8)));
 export const courseChapterIds = new Set(Object.keys(courseChapterTitles));

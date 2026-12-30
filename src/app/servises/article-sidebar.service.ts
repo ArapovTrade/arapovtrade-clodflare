@@ -1,13 +1,12 @@
 import {Injectable} from '@angular/core';
-import type {artickle} from './articles.service';
 import {LibrarySelection} from './library-selection';
 import {libraryGroups} from './library-groups';
-import {sidebarArticles,sidebarPopular} from './article-sidebar.data';
-export type SidebarArticle = Omit<artickle,'descrUkr'|'descrRus'|'descrEn'|'realTitleRus'|'realTitleUkr'|'realTitleEn'>;
+import {sidebarArticles,sidebarCounts,sidebarPopular} from './article-sidebar.data';
 @Injectable({providedIn:'root'})
 export class ArticleSidebarService {
  constructor(private readonly selection:LibrarySelection) {}
  readonly ukrArtickles=sidebarArticles;
+ getArticleCounts(lang:'ru'|'uk'|'en'):Record<string,number>{return {...sidebarCounts[lang]};}
  get selectedGroups() {return this.selection.selectedGroups;}
  set selectedGroups(groups:string[]) {this.selection.selectedGroups=groups;}
  getUkrainianGroups(){return libraryGroups.map(g=>g.uk);}

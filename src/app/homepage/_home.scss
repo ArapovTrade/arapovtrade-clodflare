@@ -704,14 +704,6 @@ $intro-line-height: null !default;
   z-index: 211;
 }
 
-.flex-row-ba {
-  position: relative;
-  width: 100%;
-  height: fit-content;
-  margin: 150px auto 150px;
-  z-index: 444;
-}
-
 .row {
   display: flex;
   align-items: center;
@@ -738,57 +730,6 @@ $intro-line-height: null !default;
   width: 633px;
   height: fit-content;
   z-index: 199;
-}
-
-.dorogiy-chitachu {
-  position: relative;
-  width: fit-content;
-  height: fit-content;
-  margin: 0 0 0 0;
-  font-family: Advent Pro;
-  font-size: 50px;
-  font-weight: 600;
-  line-height: $intro-line-height;
-  text-overflow: initial;
-  white-space: normal;
-  z-index: 203;
-}
-
-.dorogiy {
-  position: relative;
-  font-family: Advent Pro;
-  font-size: 50px;
-  font-weight: 600;
-  text-align: justify;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin: 0;
-}
-
-.chitachu {
-  position: relative;
-  font-family: Advent Pro;
-  font-size: 50px;
-  font-weight: 600;
-  line-height: 56px;
-  text-align: center;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text_second-block {
-  position: relative;
-  width: 95%;
-  height: fit-content;
-  margin: 16px 0 0px 0;
-  font-family: "Lato" !important;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 150%;
-  text-align: left;
-  z-index: 202;
 }
 
 .learning-materials {
@@ -965,12 +906,6 @@ $intro-line-height: null !default;
     margin: 0;
   }
 
-  .flex-row-ba {
-    width: 100%;
-    height: auto;
-    margin: 50px auto 0 !important;
-  }
-
   .row {
     width: 90%;
     flex-direction: column-reverse;
@@ -993,20 +928,6 @@ $intro-line-height: null !default;
     margin-top: 50px;
   }
 
-  .dorogiy-chitachu {
-    width: 100%;
-    font-size: 28px;
-    text-align: start;
-    margin: 10px 0;
-  }
-
-  .text_second-block {
-    width: 95%;
-    height: auto;
-    font-size: 16px;
-    line-height: 22px;
-    text-align: start;
-  }
 }
 
 @media (max-width: 766px) {
@@ -1116,13 +1037,6 @@ $intro-line-height: null !default;
     align-items: center;
   }
 
-  .flex-row-ba {
-    width: 100%;
-    height: auto;
-    margin-top: 80px;
-    margin-bottom: 0;
-  }
-
   .row {
     width: 100%;
     height: 100%;
@@ -1142,28 +1056,6 @@ $intro-line-height: null !default;
     height: auto;
     position: relative;
     padding: 0 20px;
-  }
-
-  .dorogiy-chitachu {
-    width: 100%;
-    font-size: clamp(24px, 3.7vw + 10px, 28px);
-    text-align: start;
-    margin-top: 0px;
-  }
-
-  .dorogiy,
-  .chitachu {
-    font-size: 32px;
-    text-align: center;
-    line-height: 40px;
-  }
-
-  .text_second-block {
-    width: 100%;
-    height: auto;
-    font-size: clamp(14px, 2.1vw + 5px, 16px);
-    line-height: clamp(20px, 2.9vw, 22px);
-    text-align: start;
   }
 
   .phone {

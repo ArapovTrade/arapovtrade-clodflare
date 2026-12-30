@@ -12,11 +12,8 @@
 .course-chapter-body{box-sizing:border-box;min-width:0;padding:20px 20px 16px;background:var(--cc-card);border-radius:0 0 12px 12px;color:var(--cc-ink);overflow-wrap:anywhere}
 .course-chapter-body > :first-child{margin-top:0!important}
 .course-chapter-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:22px 0 0!important;padding-top:16px;border-top:1px solid var(--cc-line);font:400 14px/1.4 Lato,Arial,sans-serif;min-width:0}
-.course-chapter-nav .course-chapter-link{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid var(--cc-border);border-radius:9px;min-height:44px;min-width:0;padding:9px 12px;text-decoration:none!important;font:700 14px/1.25 Lato,Arial,sans-serif!important;touch-action:manipulation;box-sizing:border-box;white-space:normal}
-.course-chapter-nav .course-chapter-prev{grid-column:1;background:var(--cc-card);color:var(--cc-accent)!important}
-.course-chapter-nav .course-chapter-next{grid-column:3;background:var(--cc-accent);border-color:var(--cc-accent);color:var(--cc-on)!important}
-.course-chapter-position{grid-column:2;grid-row:1;white-space:nowrap;color:var(--cc-muted);text-align:center}
-@media(max-width:600px){.course-chapter{margin:10px 0;border-radius:11px}.course-chapter > .course-chapter-summary{padding:11px 12px;gap:9px;min-height:54px}.course-chapter .course-chapter-summary h2{font-size:clamp(21px,5.7vw,25px)!important}.course-chapter-number{padding:4px 5px;min-width:29px;min-height:30px;font-size:13px}.course-chapter-body{padding:14px 12px}.course-chapter-nav{gap:7px;padding-top:13px}.course-chapter-nav .course-chapter-link{padding:8px 6px;font-size:13px!important}.course-chapter-position{font-size:12px}}
+
+@media(max-width:600px){.course-chapter{margin:10px 0;border-radius:11px}.course-chapter > .course-chapter-summary{padding:11px 12px;gap:9px;min-height:54px}.course-chapter .course-chapter-summary h2{font-size:clamp(21px,5.7vw,25px)!important}.course-chapter-number{padding:4px 5px;min-width:29px;min-height:30px;font-size:13px}.course-chapter-body{padding:14px 12px}.course-chapter-nav{gap:7px;padding-top:13px}}
 @media(prefers-reduced-motion:reduce){.course-chapter-chevron{transition:none}}
 /* The eight subject tiles form the course's visual navigation, not a second table of contents. */
 .course-dashboard{--cc-bg:#f0f7fb;--cc-card:#fff;--cc-border:#afd9f4;--cc-line:#d7e5ed;--cc-ink:#0c263a;--cc-muted:#456575;--cc-accent:#007db5;--cc-on:#fff;--cc-green:#187760;margin:34px 0 28px;scroll-margin-top:95px;min-width:0}
@@ -111,7 +108,7 @@
   .course-module:not([open]) .course-module-footer{padding-top:5px}
   .course-module :is(h2,h3).course-module-title{overflow-wrap:normal;hyphens:auto;font-size:24px!important}
   .course-module p.course-module-description{font-size:13px!important}
-  .course-dashboard .course-chapter-nav .course-chapter-link{min-height:44px}
+
 }
 @media(max-width:355px){.course-module:not([open])>summary{grid-template-columns:49px minmax(0,1fr);column-gap:9px;padding:12px}.course-module:not([open]) .course-module-icon{width:46px;height:38px;flex-basis:46px}.course-module :is(h2,h3).course-module-title{font-size:22px!important}}
 
@@ -183,13 +180,13 @@
   background:none!important;border-color:transparent!important;box-shadow:none!important;
   font-weight:400!important;text-decoration:underline!important;text-underline-offset:3px;
 }
-.course-dashboard .course-chapter-nav .course-chapter-position{opacity:.8}
+
 @media(max-width:600px){
 .free-courses_main-container main > article:is(.course-theme-light) .course-dashboard .course-chapter-nav {
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:7px;column-gap:12px;
     padding-top:14px;margin-top:18px!important;
   }
-  .course-dashboard .course-chapter-nav .course-chapter-position{grid-column:1/-1;grid-row:1}
+
 .free-courses_main-container main > article:is(.course-theme-light) .course-dashboard .course-chapter-nav a.course-chapter-prev {grid-column:1;grid-row:2;text-align:left;justify-content:flex-start}
 .free-courses_main-container main > article:is(.course-theme-light) .course-dashboard .course-chapter-nav a.course-chapter-next {grid-column:2;grid-row:2;padding:9px 11px;font-size:13px!important;text-align:center}
 }

@@ -1,6 +1,6 @@
 import { NavigationEnd, Router } from '@angular/router';
-import { articleUnitSlugs, courseChapterIds, LearningLanguage } from './learning-routes.data';
-import { researchTopicSlugs } from './research-learning.data';
+import {articleUnitSlugs,courseChapterIds,researchTopicSlugs} from './learning-runtime-index.data';
+import type {LearningLanguage} from './learning-routes.data';
 
 export const READING_RESUME_KEY = 'arapov-reading-resume-v1';
 export const READING_RESUME_LOCALE_PREFIX = READING_RESUME_KEY + ':locale:';

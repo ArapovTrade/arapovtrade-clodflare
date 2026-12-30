@@ -29,11 +29,7 @@ export class HowToMakeMoneyTradingEnComponent implements OnInit {
 
 
   ngOnInit(): void {
-    for (const item of this.articles.ukrArtickles) {
-      for (const group of item.groupsEng) {
-        this.articleCounts[group] = (this.articleCounts[group] ?? 0) + 1;
-      }
-    }
+    Object.assign(this.articleCounts, this.articles.getArticleCounts('en'));
 
     // AppComponent uses this same catalogue entry for page metadata and breadcrumbs.
     const article = resolvedArticleMetadata(this.route.snapshot.root);

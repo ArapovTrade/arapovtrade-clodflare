@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const data = readFileSync(root+'src/app/learning/learning-routes.data.ts','utf8');
 const routes = JSON.parse(data.match(/export const learningRoutes: readonly LearningRoute\[\] = ([\s\S]*?);\nexport const courseChapterTitles/)[1]);
-const titles = JSON.parse(data.match(/export const courseChapterTitles: Readonly<Record<string, LocalizedText>> = ([\s\S]*?);\nexport function unitKey/)[1]);
+const titles = JSON.parse(data.match(/export const courseChapterTitles: Readonly<Record<string, LocalizedText>> = ([\s\S]*?);\nexport const learningUnitIds/)[1]);
 const key = token => token.startsWith('#') ? 'course:'+token.slice(1) : 'article:'+token.split('@')[0];
 const tokens = routes.flatMap(r => r.modules.flatMap(m => m.tokens));
 const slugs = new Set(tokens.filter(t=>!t.startsWith('#')).map(t=>t.split('@')[0]));

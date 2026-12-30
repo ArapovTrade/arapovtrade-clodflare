@@ -17,6 +17,9 @@ test('local workshop bundles preserve every question, answer and stable validati
  for(const lang of ['ru','uk','en']){
   const {practiceContent}=values('practice-content.'+lang+'.ts',name=>{assert.equal(name,'./practice-localized-content');return adapter});
   assert.equal(practiceContent.lang,lang);
+  const source=values('practice-page.copy.ts'),free=values('free-analysis/free-analysis.labels.ts');
+  for(const key of ['labels','MANUAL','catalogLabels','tileLabels','workshopFaq'])assert.deepEqual(practiceContent.copy[key],source[key][lang]);
+  assert.deepEqual(practiceContent.freeAnalysisLabels,free.freeLabels[lang]);
   const task=t=>({...t,title:t.title[lang],prompt:t.prompt[lang],options:t.options.map(x=>x[lang]),explanation:t.explanation[lang]});
   const question=t=>({...t,question:t.question[lang],answer:t.answer[lang],...(t.title?{title:t.title[lang]}:{})});
   assert.deepEqual(practiceContent.practice.map(task),practiceTasks.map(task));

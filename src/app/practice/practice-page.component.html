@@ -84,7 +84,7 @@
       <span class="course-module-footer"><span>30 {{tiles.scenarios}}</span></span>
     </summary>
     <div class="course-module-body">
-      <app-free-analysis #freeAnalysis [lang]="lang"></app-free-analysis>
+      <app-free-analysis #freeAnalysis [lang]="lang" [labels]="freeAnalysisLabels"></app-free-analysis>
     </div>
   </details>
   <details class="course-module practice-deal-module" id="practice-deal-builder" name="practice-main-module" (toggle)="openToolTile($event,'deal')">

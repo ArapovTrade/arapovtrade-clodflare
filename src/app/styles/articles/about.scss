@@ -5,18 +5,14 @@
     color: white;
     height: 130px;
 }
-.head_block{
-  display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+
 .section-i {
     padding: 0;
 }
 
 .pictureImg {
     width: 800px;
-     
+
 }
 
 h2,
@@ -52,26 +48,10 @@ h1 {
     align-items: center;
 }
 
-.pad6 {
-    padding: 60px 0;
-}
-
 .pad {
     margin: 10px 30px 40px;
     text-align: center;
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 //main block!!!!!!!@!#!@#!@#!@#!@#!@#!
 .free-courses_main-container{
@@ -101,17 +81,15 @@ h1 {
     width: 100%;
     position: sticky;
     top: 20px;
- 
+
 }
-
-
 
 .side-bar_groups-wrapper{
 border-radius: 15px;
 width: 100%;
 }
 .side-bar_groups-item{
-    
+
     font-family: Lato;
     font-size: 18px;
     font-weight: 400;
@@ -141,8 +119,6 @@ width: 100%;
   width: 100%;
 }
 
-
-
 .side-bar_groups-wrapper{
   display: flex;
   flex-direction: column;
@@ -158,10 +134,6 @@ width: 100%;
   .article-title_light:hover {
     color: #0082cc !important;
   }
-
-.image_table_block{
-  display: none !important;
-}
 
 .mask_archive_main{
   display: none;
@@ -225,8 +197,8 @@ width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-   
-   
+
+
 }
 .author-page_section-three-block{
     width: 100%;
@@ -238,13 +210,7 @@ width: 100%;
      margin-top: 25px;
       padding-bottom: 35px;
 }
-.author-page_section-three-block-text{
-    font-family: "Lato";
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 150%;
-  z-index: 237;
-}
+
 .author-page_section-three-block_description{
 width: 86%;
     text-align: center;
@@ -257,7 +223,7 @@ width: 86%;
     font-size: 30px;
     text-align: center;
 }
- 
+
 .author-page_section-three-block_social-links{
     margin: 0 auto;
     display: flex;
@@ -277,16 +243,16 @@ width: 86%;
 .three-block_social-links_item-light:hover{
    background-color: #0082CC !important  ;
     transform: scale(1.1);
-     
+
 
 }
    .three-block_social-links_item-light:hover .svg-link-light{
     fill: #ffffff;
-     
+
    }
 .svg-link-light{
   fill:#0082CC;
-  
+
 }
 .section-three-block_social-link{
      display: inline-block;
@@ -369,7 +335,7 @@ font-family: Lato;
           display: flex
 ;
     justify-content: center;
-    
+
     margin: 0;
     padding: 0;
     height: 100%;
@@ -382,15 +348,13 @@ font-family: Lato;
             border-radius: 5px;
     }
 
-     
+
   }
 
 .shadow-box-light{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 48px 0px rgba(6, 35, 63, 0.15);
 border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
- 
-
 
 }
 
@@ -411,7 +375,7 @@ border: 2px solid transparent;
         text-align: left !important;
     }
 
-     
+
 }
 
 .next-page-block{
@@ -432,7 +396,7 @@ border: 2px solid transparent;
 .next_page{
     padding-right: 10px;
     justify-content: flex-end;
-   
+
 }
 .previous_page_text-block{
   font-family: Lato;
@@ -452,19 +416,6 @@ letter-spacing: 0px;
   height: 16px;
 }
 
-.author-page_main-descr-block {
-  font-family: Lato;
-font-weight: 600;
- width: 80%;
-font-size: 20px;
- 
-line-height: 30px;
-letter-spacing: 0px;
-text-align: center;
-vertical-align: bottom;
-  margin:   15px 0;
-}
-
 .page_none_block{
   display: block;
 }
@@ -477,7 +428,7 @@ vertical-align: bottom;
             padding: 20px 24px;
             margin-bottom: 12px;
         }
-        
+
         .block-title {
             font-weight: 600;
             color: #1a2b4a;
@@ -488,7 +439,7 @@ vertical-align: bottom;
             gap: 10px;
             flex-wrap: wrap;
         }
-        
+
         .block-badge {
             background: #3b82f6;
             color: #ffffff;
@@ -497,18 +448,18 @@ vertical-align: bottom;
             font-size: 0.8rem;
             font-weight: 500;
         }
-        
+
         .block-level {
             color: #6b7280;
             font-size: 0.85rem;
             font-weight: 400;
         }
-        
+
         .block-content {
             color: #6b7280;
             font-size: 0.92rem;
         }
-        
+
         .block-line {
             padding: 10px 0;
             border-bottom: 1px solid #e5e7eb;
@@ -516,59 +467,31 @@ vertical-align: bottom;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .block-line:last-child {
             border-bottom: none;
             padding-bottom: 0;
         }
-        
+
         .block-line:first-child {
             padding-top: 0;
         }
-        
+
         .block-label {
             color: #6b7280;
             font-weight: 600;
             font-size: 16px;
         }
-        
+
         .block-value {
             color: #1a2b4a;
             font-weight: 500;
         }
-        
+
         .block-value .highlight {
             color: #3b82f6;
             font-weight: 700;
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (min-width: 767px) and (max-width: 1200px) {
 .container main{
@@ -656,8 +579,8 @@ display: flex
     border-radius: 8px;
     flex-shrink: 0;
   }
-  
-  
+
+
   .mobile_menu{
     display: flex;  
     gap: 25px;
@@ -665,12 +588,12 @@ display: flex
   }
   .our_projects_container{
     padding-top: 40px;
-  
+
   height: 530px;
  }
 .random-pages_container{
   padding-top: 20px;
-   
+
   height: 444px;
 }
 
@@ -702,18 +625,6 @@ width: 70%;
 }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 766px) {
 header{
   margin-top: 20px;
@@ -728,7 +639,7 @@ header{
      .free-courses_main-container{
     width: 90%;
     flex-direction: column;
-    
+
     margin: 0 auto 50px;
   }
    .free-courses_main-container_artickle-block{
@@ -780,12 +691,10 @@ display: flex
     // box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px -16px 48px 0px rgba(6, 35, 63, 0.03);
   }
 
-
-
   .next-page-block{
     margin: 25px 0;
   }
-  
+
 .previous_page,.next_page{
     align-items: center;
   width: 50%;    height: 100%;  display: flex; gap: 12px;
@@ -798,14 +707,14 @@ display: flex
 .next_page{
     padding-right: 10px;
     justify-content: flex-end;
-   
+
 }
 .previous_page_text-block{
   font-family: Lato;
 font-weight: 400;
 font-style: Regular;
 font-size: 18px;
- 
+
 line-height: 22.81px;
 letter-spacing: 0px;
 
@@ -829,37 +738,30 @@ letter-spacing: 0px;
   line-height: 120%;
 }
 
-
-
-
-
-
-
-
  @media (max-width: 640px) {
             // .container {
             //     padding: 40px 16px;
             // }
-            
+
             // .header h1 {
             //     font-size: 1.7rem;
             // }
-            
+
             // .cta-grid {
             //     grid-template-columns: 1fr;
             // }
-            
+
             // .ai-block {
             //     flex-direction: column;
             //     text-align: center;
             // }
-            
+
             .block-line {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 4px;
             }
-            
+
             .block-title {
                 flex-direction: column;
                 align-items: flex-start;
@@ -875,7 +777,7 @@ letter-spacing: 0px;
 
         }
         .youtube-icon {
-            
+
             width: 36px;
             height: 36px;
             border-radius: 8px;
@@ -884,7 +786,7 @@ letter-spacing: 0px;
             justify-content: center;
             flex-shrink: 0;
         }
-        
+
         .youtube-icon::after {
             content: '▶';
             // color: #3b82f6;
@@ -897,7 +799,7 @@ letter-spacing: 0px;
             padding-left: 14px;
             // border-left: 3px solid #3b82f6;
         }
-        
+
         .book-lang:last-child {
             margin-bottom: 0;
         }
@@ -910,16 +812,16 @@ letter-spacing: 0px;
             padding: 10px 0;
             border-bottom: 1px solid #e5e7eb;
         }
-        
+
         .verify-row:last-child {
             border-bottom: none;
         }
-        
+
         .verify-name {
             color: #6b7280;
             font-size: 0.95rem;
         }
-        
+
         .verify-id {
             font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
             font-size: 0.85rem;
@@ -928,17 +830,17 @@ letter-spacing: 0px;
         }
 
         .ai-label {
-            
+
             font-size: 0.95rem;
         }
-        
+
         .ai-block code {
-             
+
             padding: 8px 14px;
             border-radius: 6px;
             font-size: 0.9rem;
-            
-             
+
+
         }
         .ai-block{
           margin-bottom: 50px;
@@ -952,9 +854,6 @@ letter-spacing: 0px;
           text-decoration: none !important;
 
         }
-
-
-
 
         .podrobnee {
   display: flex;
@@ -988,7 +887,7 @@ letter-spacing: 0px;
         gap: 10px;
         padding: 10px 0;
             margin-bottom: 20px;
-         
+
  }
  .table-item ul{
   flex-direction: column;

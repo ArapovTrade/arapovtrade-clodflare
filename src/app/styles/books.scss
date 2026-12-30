@@ -21,9 +21,6 @@
   0px 16px 48px 0px rgba(6, 35, 63, 0.03),
   0px -16px 48px 0px rgba(6, 35, 63, 0.03);
 
-
-
-
 }
 .shadow-box-featured{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px 0px 20px 0px rgba(255, 205, 41, 0.15);
@@ -37,23 +34,16 @@ border: 2px solid transparent;
 
 }
 
-
-
 .shadow-box-light{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 48px 0px rgba(6, 35, 63, 0.15);
 border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
- 
-
 
 }
 
 .shadow-box-light:hover{
  border-color:  rgba(0, 130, 204, 0.5);
  box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 20px 0px rgba(0, 130, 204, 0.5);
-
- 
-
 
 }
 .free-courses_item_container{
@@ -70,8 +60,8 @@ display: flex
        width: 300px;
     height: 400px;
     margin: 0 auto;
-    
-    
+
+
 }
 .free-courses_item_img img{
     width: 100%;
@@ -91,9 +81,6 @@ display: flex
   font-weight: bold;
   line-height: 32px;
 
-   
-
-
 }
 .free-courses_item-title_block{
    max-height: 100px;
@@ -112,7 +99,7 @@ font-size: 20px;
     align-content: center;
     align-items: center;
     margin-top: 15px;
-   
+
     gap: 15px;transition: padding-left 0.5s ease-out;
 }
 
@@ -120,38 +107,14 @@ font-size: 20px;
     color: #0082CC !important;
     cursor: pointer;  
     padding-left: 15px;
-   
-
-}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.main-conrainer {
-  scroll-behavior: smooth;
 }
 
   .footer-main-block{
     margin-bottom: 15px;
   }
 
-
-
- 
 .author-page_main-block_image-block img {
   width: 330px;
   height: auto;
@@ -199,7 +162,7 @@ font-size: 20px;
     color: #0C263A;
     width: 100%;
     text-align: center;
-  
+
   }
 }
 .author-page_main-block_title-block {
@@ -280,17 +243,10 @@ font-size: 20px;
   z-index: 206;
 }
 
-  
-
-
-
-
- 
- 
 /* Медиа-запрос для планшетов (до 767px) */
 
 @media (min-width: 767px) and (max-width: 1200px) {
- 
+
   .author-page_section-one {
     height: fit-content;
   }
@@ -342,35 +298,17 @@ font-size: 20px;
     height: auto;
   }
 
-   
-
 }
 
 //Медиа запрос для мобилки
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 766px) {
   .free-courses_item_img{
        width: 99%;
     height: 400px;
     margin: 0 auto;
-    
-    
+
+
 }
 .artickle-block_item{
       width: 350px;
@@ -402,7 +340,7 @@ font-size: 20px;
     height: 858px;
     mask-image: linear-gradient(#000 calc(100% - 120px), transparent);
   }
-   
+
   .header-new_block {
     padding: 0 20px;
   }
@@ -447,7 +385,7 @@ font-size: 20px;
   .author-page_main-block_image-block img {
     width: 335px;
   }
-   
+
 
   .author-page_main-block_bg {
     position: absolute;
@@ -457,14 +395,13 @@ font-size: 20px;
     left: 0px;
     background-size: contain !important;
   }
-  
-   
+
+
   .author-page_main-block_title-block h2{
     font-size: 24px !important;
   }
   .author-page_main-block_title-block h1{
     font-size: 32px !important;
   }
-   
+
 }
- 

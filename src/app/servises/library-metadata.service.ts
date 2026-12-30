@@ -1,20 +1,19 @@
 
 import { Inject, Injectable, DOCUMENT } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { ArticlesService } from './articles.service';
+import type { CatalogueEntry } from './local-catalogue';
 import { library } from './library-metadata';
 
 @Injectable({ providedIn: 'root' })
 export class LibraryMetadataService {
   constructor(
     @Inject(DOCUMENT) private document: Document,
-    private articles: ArticlesService,
     private title: Title,
     private meta: Meta,
   ) {}
 
-  show(lang: keyof typeof library) {
-    const { title, description, locale, field } = library[lang];
+  show(lang: keyof typeof library, entries: readonly CatalogueEntry[]) {
+    const { title, description, locale } = library[lang];
     const site = 'https://arapovtrade.com';
     const url = `${site}/${lang}/freestudying`;
     const image = `${site}/assets/redesignArapovTrade/img/trading-education-library-${lang}.jpg`;
@@ -34,10 +33,10 @@ export class LibraryMetadataService {
     }
 
     // Describe the full catalogue at its canonical URL, independently of the active filter.
-    const items = this.articles.ukrArtickles.map((article, i) => ({
+    const items = entries.map((article, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: article[field],
+      name: article.title,
       url: `${url}/${article.linkUkr}`,
     }));
     this.clear();

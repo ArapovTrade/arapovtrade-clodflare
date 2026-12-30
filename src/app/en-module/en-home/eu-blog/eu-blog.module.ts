@@ -1021,6 +1021,7 @@ const routes: Routes = [
       {
         path: 'trading-strategies',
         data: { strategyLang: 'en' },
+        resolve: { strategyData: () => import('../../../strategy-catalog/strategy-local-en.data').then(m => m.strategyData) },
         loadComponent: () => import('../../../strategy-catalog/strategy-catalog.component').then(m => m.StrategyCatalogComponent),
       },
       {

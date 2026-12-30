@@ -1,8 +1,8 @@
 import { Router, NavigationEnd } from '@angular/router';
 import { appliedStudySlug, LearningProgressService } from './learning-progress.service';
-import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, LearningLanguage, learningRoutes, routeTokens, unitKey, unitTarget } from './learning-routes.data';
+import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, learningRoutes, routeTokens, unitKey, unitTarget, researchLearningTopics, researchTopicSlugs, researchForRoute } from './learning-runtime-index.data';
+import type {LearningLanguage} from './learning-routes.data';
 import { learningLabels } from './learning-labels';
-import { researchLearningTopics, researchTopicSlugs, researchForRoute } from './research-learning.data';
 
 export function courseProgramHref(lang: LearningLanguage): string {
   return '/' + lang + '/freestudying/freeeducation#course-contents';

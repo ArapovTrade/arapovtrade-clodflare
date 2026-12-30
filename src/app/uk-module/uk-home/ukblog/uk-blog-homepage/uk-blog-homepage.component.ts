@@ -4,7 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { artickle, ArticlesService } from '../../../../servises/articles.service';
+import { CATALOGUE_DATA, LocalCatalogue, CatalogueEntry } from '../../../../servises/local-catalogue';
+import { catalogueData } from '../../../../servises/catalogue-uk.data';
 import { LangService } from '../../../../servises/lang.service';
 import { injectLibraryPosition, normalizeLibrarySearch } from '../../../../servises/library-catalog';
 import { injectLibraryFilter } from '../../../../servises/library-filter';
@@ -17,7 +18,7 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 @Component({
     imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
-    providers: [MatPaginatorIntl],
+    providers: [MatPaginatorIntl, LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-uk-blog-homepage',
     templateUrl: './uk-blog-homepage.component.html',
     styleUrl: './uk-blog-homepage.component.scss'
@@ -28,11 +29,11 @@ export class UkBlogHomepageComponent implements OnInit {
   readonly onGroupChange = this.libraryFilter.onGroupChange;
   readonly categoryAnchors = libraryGroups;
   private readonly scrollToTarget = injectTargetScroll();
-  protected readonly covers = this.artickleServ.libraryCovers('uk');
+  protected readonly covers = this.artickleServ.covers;
 
   constructor(
     private activateRout: ActivatedRoute,
-    private artickleServ: ArticlesService,
+    private artickleServ: LocalCatalogue,
     private router: Router,
     private metadata: LibraryMetadataService,
     private paginator: MatPaginatorIntl,
@@ -63,12 +64,12 @@ export class UkBlogHomepageComponent implements OnInit {
   dropdownOpen = false;
   menuOpen: boolean = false;
 
-  filteredArticles: artickle[] = [];
+  filteredArticles: CatalogueEntry[] = [];
   ukrGroups: any = [];
   ngOnInit(): void {
 
 
-    this.metadata.show('uk');
+    this.metadata.show('uk',this.artickleServ.entries);
     this.paginator.itemsPerPageLabel = '';
     this.paginator.previousPageLabel = 'Попередня сторінка';
     this.paginator.nextPageLabel = 'Наступна сторінка';
@@ -79,7 +80,7 @@ export class UkBlogHomepageComponent implements OnInit {
         : `0 з ${total}`;
     };
     this.lang.setNumber(1);
-    this.ukrGroups = this.artickleServ.getUkrainianGroups();
+    this.ukrGroups = this.artickleServ.categories;
     let previousGroup: string | undefined;
     this.libraryFilter.selection$.subscribe(([group, fragment]) => {
       const page = group ? undefined : libraryPageIndex(fragment);
@@ -96,7 +97,7 @@ export class UkBlogHomepageComponent implements OnInit {
   }
   randomArticleRus: any = [];
   gerRandom() {
-    this.randomArticleRus = this.artickleServ.getRandomUkArticlesFive();
+    this.randomArticleRus = this.artickleServ.popular;
   }
 
   hoveredIndex: number | null = null;
@@ -109,7 +110,7 @@ export class UkBlogHomepageComponent implements OnInit {
   private applyGroup(group?: string, page = 0) {
     this.artickleServ.selectedGroups = group ? [group] : [];
     this.grr = this.artickleServ.selectedGroups;
-    this.filteredArticles = this.artickleServ.ukrainiansArticles();
+    this.filteredArticles = this.artickleServ.filtered();
     this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
     this.checkedGroup = this.artickleServ.selectedGroups;
   }
@@ -156,18 +157,7 @@ export class UkBlogHomepageComponent implements OnInit {
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
-    this.articleCounts = {}; // очищаем
-
-    this.artickleServ.ukrArtickles.forEach((article) => {
-      // article.groupsUkr — это массив, например ['Програмування', 'Маркетинг']
-      article.groupsUkr.forEach((group) => {
-        if (!this.articleCounts[group]) {
-          this.articleCounts[group] = 1;
-        } else {
-          this.articleCounts[group]++;
-        }
-      });
-    });
+    this.articleCounts=this.artickleServ.articleCounts();
   }
   //popup
   flag1: boolean = false;
@@ -178,7 +168,7 @@ export class UkBlogHomepageComponent implements OnInit {
   }
 
   isFocused = false;
-  displayedArticles: artickle[] = [];
+  displayedArticles: CatalogueEntry[] = [];
   maxResults = 5;
   searchQuery: string = '';
 
@@ -187,7 +177,7 @@ export class UkBlogHomepageComponent implements OnInit {
 
     // Показываем 5 случайных статей при фокусе, если инпут пуст
     if (!this.searchQuery) {
-      const shuffled = [...this.artickleServ.ukrArtickles].sort(
+      const shuffled = [...this.artickleServ.entries].sort(
         () => Math.random() - 0.5,
       );
       this.displayedArticles = shuffled.slice(0, this.maxResults);
@@ -209,8 +199,8 @@ export class UkBlogHomepageComponent implements OnInit {
   onSearchChange() {
     this.isFocused = true;
     const query = normalizeLibrarySearch(this.searchQuery);
-    const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      normalizeLibrarySearch(a.titleUkr).includes(query),
+    const filtered = this.artickleServ.entries.filter((a) =>
+      normalizeLibrarySearch(a.title).includes(query),
     );
     this.displayedArticles = filtered.slice(0, this.maxResults);
   }

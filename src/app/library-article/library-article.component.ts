@@ -77,11 +77,7 @@ export class LibraryArticleComponent implements OnInit {
   get text() { return labels[this.lang]; }
 
   ngOnInit() {
-    for (const item of this.articles.ukrArtickles) {
-      for (const group of item[this.text.categories]) {
-        this.counts[group] = (this.counts[group] ?? 0) + 1;
-      }
-    }
+    Object.assign(this.counts, this.articles.getArticleCounts(this.lang));
     // The interactive workshop retains its WebPage schema from the root component.
     if (this.workshop) return;
     const site = 'https://arapovtrade.com';

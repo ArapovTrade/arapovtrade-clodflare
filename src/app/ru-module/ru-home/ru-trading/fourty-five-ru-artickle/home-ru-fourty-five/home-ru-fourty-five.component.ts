@@ -18,7 +18,6 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
 import { ActivatedRoute } from '@angular/router';
 
 
-import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 @Component({
@@ -148,18 +147,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
-    this.articleCounts = {}; // очищаем
-
-    this.artickleServ.ukrArtickles.forEach((article) => {
-      // article.groupsUkr — это массив, например ['Програмування', 'Маркетинг']
-      article.groupsRus.forEach((group) => {
-        if (!this.articleCounts[group]) {
-          this.articleCounts[group] = 1;
-        } else {
-          this.articleCounts[group]++;
-        }
-      });
-    });
+    this.articleCounts = this.artickleServ.getArticleCounts('ru');
   }
   //popup
   flag1: boolean = false;
@@ -167,37 +155,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   searchtoggle(event: Event) {
     this.flag1 = !this.flag1;
     this.flagTrue1 = !this.flagTrue1;
-  }
-
-  isFocused = false;
-  displayedArticles: artickle[] = [];
-  maxResults = 5;
-  searchQuery: string = '';
-
-  onFocus() {
-    this.isFocused = true;
-
-    // Показываем 5 случайных статей при фокусе, если инпут пуст
-    if (!this.searchQuery) {
-      const shuffled = [...this.artickleServ.ukrArtickles].sort(
-        () => Math.random() - 0.5,
-      );
-      this.displayedArticles = shuffled.slice(0, this.maxResults);
-    }
-  }
-
-  onBlur() {
-    setTimeout(() => {
-      this.isFocused = false;
-    }, 150); // таймаут чтобы клик по статье сработал
-  }
-
-  onSearchChange() {
-    // Логика асинхронного поиска
-    const filtered = this.artickleServ.ukrArtickles.filter((a) =>
-      a.titleUkr.toLowerCase().includes(this.searchQuery.toLowerCase()),
-    );
-    this.displayedArticles = filtered.slice(0, this.maxResults);
   }
 
   moveToTheTop() {

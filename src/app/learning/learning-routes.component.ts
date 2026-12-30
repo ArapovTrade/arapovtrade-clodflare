@@ -3,7 +3,7 @@ import { ResearchLearningListComponent } from './research-learning-list.componen
 import { CommonModule } from '@angular/common';
 import { Component, Input, Injector, NgZone, OnDestroy, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArticleSidebarService } from '../servises/article-sidebar.service';
+import { routeArticleTitles } from '../servises/article-route-titles.data';
 import { LearningProgressService } from './learning-progress.service';
 import { learningLabels } from './learning-labels';
 import { courseChapterTitles, learningRoutes, learningUnitIds, legacyLearningDomains, LearningLanguage, LearningRoute, routeTokens, unitKey, unitTarget } from './learning-routes.data';
@@ -25,7 +25,7 @@ export class LearningRoutesComponent implements OnDestroy {
   get researchProgressLabel() { return {ru:'Практические статьи и стратегии',uk:'Практичні статті та стратегії',en:'Practical articles and strategies'}[this.lang]; }
   readonly key = unitKey;
   readonly target = unitTarget;
-  constructor(readonly progress: LearningProgressService, private readonly articles: ArticleSidebarService, private readonly injector: Injector, private readonly zone: NgZone) {
+  constructor(readonly progress: LearningProgressService, private readonly injector: Injector, private readonly zone: NgZone) {
     afterNextRender(() => {
       this.progress.init();
       // Hash-only navigation (bookmarks, browser Back/Forward and direct route
@@ -47,8 +47,7 @@ export class LearningRoutesComponent implements OnDestroy {
   title(token: string): string {
     const target = unitTarget(token);
     if (target.slug === 'freeeducation' && target.fragment) return courseChapterTitles[target.fragment][this.lang];
-    const article = this.articles.ukrArtickles.find(item=>item.linkUkr===target.slug);
-    return (this.lang === 'ru' ? article?.titleRus : this.lang === 'uk' ? article?.titleUkr : article?.titleEn) ?? target.slug;
+    return routeArticleTitles[target.slug]?.[this.lang] ?? target.slug;
   }
   firstIncomplete(route: LearningRoute): string {
     const list = routeTokens(route);

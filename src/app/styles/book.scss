@@ -1,28 +1,9 @@
 @use 'mobile-cover-art';
 
-.main-conrainer {
-  scroll-behavior: smooth;
-}
-
   .footer-main-block{
     margin-bottom: 15px;
   }
 
-
-
-
-
-.second-section_programm-block-title {
-  font-family: Advent Pro;
-  font-size: 40px;
-  font-weight: bold;
-  text-align: left;
-  letter-spacing: 0;
-  z-index: 238;
-  line-height: normal;
-  transition: color 0.5s ease;
-}
- 
   .forth-section {
   width: 100%;
   height: fit-content;
@@ -30,62 +11,7 @@
   padding-top: 50px;
   padding-bottom: 100px;
 }
-.forth-section-container {
-  width: 81.25%;
-  height: fit-content;
-  margin: 0 auto;
-  padding-top: 30px;
-  position: relative;
-}
-.forth-section-container-bg {
-  margin-top: 15px;
-  width: 100%;
-  height: 600%;
-  background-size: contain !important;
-  position: absolute;
-  left: 0;
-  top: 0;
-}
 
-.forth-section-container_tabs-block {
-  display: flex;
-  margin-top: 50px;
-  width: 100%;
-  height: fit-content;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  // margin-bottom: 100px;
-}
-.item-title_head{
-  font-size: 28px !important;
-}
-.forth-section-container_tab {
-  display: flex;
- width: 23%;
-     justify-content: flex-start;
-    align-items: center;
-    gap: 30px;
-   justify-content: center;
-    height: 50px;
-  border-radius: 15px;
-  position: relative;
-  transition: transform 0.3s ease;
-}
-.forth-section-container_tab:hover{
-   transform: translateY(-5px);
-   cursor: pointer;
-}
-.forth-section-container_tab img {
-  // object-fit: none;
-  position: relative;
-}
-.forth-section-title {
-  width: 40%;
-    text-align: center;
-  margin: 0 auto;
-  position: relative;
-}
 .tick-icon {
   width: 50px;
   display: flex;
@@ -97,21 +23,7 @@
     top: 2px;
     position: absolute;
 }
-  .forth-section-container-bg-light{
-  background: rgba(230,243,250, 1);
-}
 
-.forth-block_image-container {
-  position: absolute;
-  top: -225px;
-  left: 151px;
-  height: 329px;
-  width: 585px;
-}
-.forth-block_image-container .main-img {
-  position: absolute;
-  left: 0;
-}
 .isbt-text {
   padding: 0;
   margin: 0;
@@ -366,12 +278,7 @@ gap: 15px;
   flex-direction: column;
 }
 
-.proc-block_item {
-  width: 495px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
+
 .proc-block_tick {
   display: flex;
   align-items: center;
@@ -390,9 +297,7 @@ gap: 15px;
 .proc-block_descr-text {
   width: 100%;
 }
-.proc-block_descr {
-  width: 85%;
-}
+
 .proc-block_descr-title {
   font-family: "Lato";
   font-size: 24px;
@@ -447,13 +352,7 @@ gap: 15px;
   align-items: center;
   justify-content: center;
 }
-.author-page_section-three-block-text {
-  font-family: "Lato";
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 150%;
-  z-index: 237;
-}
+
 .author-page_section-three-block_description {
   width: 86%;
   text-align: center;
@@ -504,29 +403,6 @@ gap: 15px;
   transition: transform 0.6s ease-in-out, background-color 0.4s ease-in-out;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (min-width: 1200px) and (max-width: 1300px){
-  .item-title_head{
-    margin-left: 20px;
-  }
-}
-
-
-
 @media (min-width: 767px) and (max-width: 840px){
 .book_block_container-item{
   width: 200px;
@@ -538,9 +414,7 @@ gap: 15px;
 /* Медиа-запрос для планшетов (до 767px) */
 
 @media (min-width: 767px) and (max-width: 1200px) {
-.second-section_programm-block-title-small{
-    font-size: 30px;
-  }
+
    .second-section {
     padding-top: 80px;
   }
@@ -588,44 +462,7 @@ gap: 15px;
   }
 
   //forth
-  .item-title_head{
-    display: flex;
-    height: 50px;
-    text-align: center;
-    align-items: center;
-  }
-   
-  .forth-section-title {
-    width: 70%;
-  }
-  .forth-section-container_tabs-block { 
-    gap: 25px;
-     flex-wrap: wrap; 
-  }
-  .forth-section-container_tab {
-    width:275px;
-    
-    height: fit-content;
-  }
 
-  .third-section_text-block {
-    padding: 190px 0 40px;
-  }
-  .forth-block-pad {
-    padding: 290px 0 40px;
-    width: 72%;
-  }
-  .forth-block_image-container {
-    position: absolute;
-    top: -134px;
-    left: 57px;
-    height: 329px;
-    width: 585px;
-  }
-  .forth-section-container-bg {
-    width: 306%;
-    height: 236%;
-  }
   .pochaty-navchannya {
     font-family: "Lato";
     font-weight: 600;
@@ -726,22 +563,6 @@ gap: 15px;
 
 //Медиа запрос для мобилки
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 766px) {
   .forth-section{
     padding-bottom: 70px;
@@ -775,15 +596,7 @@ gap: 15px;
   .timeline-content {
     width: 89%;
   }
-  .img-courses-main-page-desc {
-    display: none;
-  }
-  .img-courses-main-page-phone {
-    display: block;
-  }
-  .img-courses-main-page-phone img {
-    width: 100%;
-  }
+
   .coins {
     top: 88%;
     left: min(80.4%, calc(100% - 75px));
@@ -804,29 +617,20 @@ gap: 15px;
     height: 858px;
     mask-image: linear-gradient(#000 calc(100% - 120px), transparent);
   }
-  .second-pad{
-    padding-top: 0;
-  }
+
   .second-section{
     padding-top: 80px;
     width: 100%;
   }
-  .second-section_programm-block{
-        width: 99%;
-    padding: 0 20px;
-  }
-  .second-section_programm-block-title-small{
-    font-size: 30px;
-  }
+
+
   .timeline{
     display: none;
   }
   .timeline-content{
     width: 100%;
   }
-  .second-block-phone-descr{
-    font-size: 16px;
-  }
+
   .gap{
     margin-bottom: 0;
   }
@@ -847,27 +651,7 @@ gap: 15px;
     flex-direction: column;
     align-items: center;
   }
-  .forth-section-container{
-    width: 90%;
-    margin: 20px 20px 0;
-    height: 400px;
-  }
-  .forth-section-title{
-    width: 100%;
-    text-align: center;
-    font-size: 30px;
-  }
-  .forth-section-container_tabs-block{
-    margin-top: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;margin-bottom: 215px;
-  }
-  .forth-section-container_tab{
-    width: 100%;
-    padding: 10px 15px;
-    height: fit-content;
-  }
+
   .tick-icon{
     left: 10px;
     top: 0px;
@@ -877,16 +661,8 @@ gap: 15px;
     height: 65px;
     object-fit: cover !important;
   }
-  .forth-block_image-container{
-    width: 190px; 
-    height: 202px;
-    
-        top: -135px;
-        left: -10px;
-  }
-  .forth-block-pad{
-    padding: 85px 0 30px;
-  }
+
+
   .pochaty-navchannya {
     font-size: 16px;
     font-family: "Lato";
@@ -987,16 +763,8 @@ gap: 15px;
     height: fit-content;
     margin-bottom: 70px;
   }
-  .proc-block_item {
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    height: fit-content;
-    gap: 15px;
-  }
-  .proc-block_descr {
-    width: 100%;
-  }
+
+
   .section-two_image-block {
     width: 100%;
     height: fit-content;

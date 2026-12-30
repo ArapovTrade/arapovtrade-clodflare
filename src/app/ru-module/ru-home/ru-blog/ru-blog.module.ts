@@ -1043,6 +1043,7 @@ const routes: Routes = [
       {
         path: 'trading-strategies',
         data: { strategyLang: 'ru' },
+        resolve: { strategyData: () => import('../../../strategy-catalog/strategy-local-ru.data').then(m => m.strategyData) },
         loadComponent: () => import('../../../strategy-catalog/strategy-catalog.component').then(m => m.StrategyCatalogComponent),
       },
       {

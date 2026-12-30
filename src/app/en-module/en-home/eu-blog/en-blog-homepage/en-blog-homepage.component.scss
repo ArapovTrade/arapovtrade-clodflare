@@ -156,9 +156,7 @@
   z-index: 206;
 }
 
-.ggg {
-  margin-top: 100px;
-}
+
 .follow-us-block {
   height: 50px;
   justify-content: space-between;
@@ -183,7 +181,7 @@
     // row-gap: 25px;
 
 }
- 
+
 
 .artickle-block_item{
     width: 393px;
@@ -192,16 +190,13 @@
   0px 16px 48px 0px rgba(6, 35, 63, 0.03),
   0px -16px 48px 0px rgba(6, 35, 63, 0.03);
 
-
-
-
 }
 .free-courses_item_img{
     width: 345px;
     aspect-ratio: 16 / 9;
     margin: 0 auto;
-    
-    
+
+
 }
 .free-courses_item_img img{
     width: 100%;
@@ -241,9 +236,6 @@
   font-weight: bold;
   line-height: 32px;
 
-   
-
-
 }
 .free-courses_item-title_block{
    max-height: 95.5px;
@@ -261,7 +253,7 @@
     align-content: center;
     align-items: center;
     margin-top: 15px;
-   
+
     gap: 15px;transition: padding-left 0.5s ease-out;
 }
 
@@ -269,10 +261,10 @@
     color: #0082CC !important;
     cursor: pointer;  
     padding-left: 15px;
-   
+
 
 }
- 
+
 //side bar
 
 .free-courses_main-container_side-bar{
@@ -284,17 +276,15 @@
     width: 100%;
     position: sticky;
     top: 20px;
- 
+
 }
-
-
 
 .side-bar_groups-wrapper{
 border-radius: 15px;
 width: 100%;
 }
 .side-bar_groups-item{
-    
+
     font-family: Lato;
     font-size: 18px;
     font-weight: 400;
@@ -324,8 +314,6 @@ width: 100%;
   width: 100%;
 }
 
-
-
 .side-bar_groups-wrapper{
   display: flex;
   flex-direction: column;
@@ -341,10 +329,6 @@ width: 100%;
   .article-title_light:hover {
     color: #0082cc !important;
   }
-
-.image_table_block{
-  display: none !important;
-}
 
 .mask_archive_main{
   display: none;
@@ -409,18 +393,13 @@ width: 100%;
   display: block;
 }
 
-
-
-
-
-
 // search bar
 
 .search-container{
   margin-bottom: 25px;  position: relative;
   width: 100%;
 }
- 
+
 
 .search-input-wrapper {
   display: flex;
@@ -456,11 +435,11 @@ width: 100%;
   input{
     color: #0C263A;
   }
-     
+
    input::placeholder {
     color: #0C263A !important;     font-size: 16px;}
 }
- 
+
 .search-input-wrapper-light{
   border: 1px solid rgba(0, 130, 204, 0.30);
   background-color: #FFFFFF;
@@ -474,7 +453,7 @@ width: 100%;
     color: #0C263A !important;     font-size: 16px;}
 }
 .search-results {
-   
+
   position: absolute; /* ✅ вместо relative */
   top: calc(100% - 15px); /* чуть ниже инпута */
   left: 4%;
@@ -495,7 +474,7 @@ width: 100%;
   }
 
   .search-result-item {
-     
+
       display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -521,7 +500,7 @@ width: 100%;
     }
 
     img {
-       
+
        width: 64px;
       height: 56px;
       border-radius: 6px;
@@ -539,29 +518,14 @@ width: 100%;
         text-overflow: ellipsis;
         font-size: 16px;
         line-height: 1.2em;
-         
 
-          
       }
     }
 
-   
+
   }
 
-  
-
 }
-
-
-  
-
-
- 
-
-
-
-
-
 
 .groups_menu{
     display: none;
@@ -631,7 +595,7 @@ font-family: Lato;
           display: flex
 ;
     justify-content: center;
-    
+
     margin: 0;
     padding: 0;
     height: 100%;
@@ -644,35 +608,11 @@ font-family: Lato;
             border-radius: 5px;
     }
 
-     
+
   }
   .search-input-wrapper{
     height: 56px;    font-size: 16px;
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Медиа-запрос для планшетов (до 767px) */
 @media (min-width: 767px) and (max-width: 1200px) {
@@ -740,7 +680,7 @@ font-family: Lato;
         top: -61px;
         left: -13%;
 
-    
+
   }
   .follow-us-block{
     width: 415px;
@@ -748,18 +688,7 @@ font-family: Lato;
   .icons{
     width: 285px;
   }
-  .image_table_block{
-    width: 100%;
 
-  background: url(/assets/redesignArapovTrade/img/Mask_group_archive.webp);
-          display: block !important;
-        background-size: 100% 100%  ;
-        position: absolute;
-        top: -54px;
-        left: 0px;
-        background-repeat: no-repeat;
-        background-size: cover;
-}
 .mask_archive_main{
   display: block;
   background-color: #000000 ;
@@ -846,19 +775,19 @@ display: flex
     border-radius: 8px;
     flex-shrink: 0;
   }
-  
-  
+
+
   .mobile_menu{
     display: flex;  
     gap: 25px;
     margin-bottom: 0;
   }
   .our_projects_container{
-  
+
   height: 530px;
  }
 .random-pages_container{
-   
+
   height: 530px;
 }
 
@@ -881,14 +810,10 @@ border: 2px solid transparent;
 
 }
 
-
-
 .shadow-box-light{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 48px 0px rgba(6, 35, 63, 0.15);
 border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
- 
-
 
 }
 
@@ -896,42 +821,7 @@ border: 2px solid transparent;
  border-color:  rgba(0, 130, 204, 0.5);
  box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 20px 0px rgba(0, 130, 204, 0.5);
 
- 
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 //Медиа запрос для мобилки
 
@@ -1036,20 +926,9 @@ border: 2px solid transparent;
         // left: -13%;
     left: 0;
     background-size: 427% 293% !important;
-    
-  }
-  .image_table_block{
-    width: 100%;
 
-  background: url(/assets/redesignArapovTrade/img/Mask_group_archive.webp);
-          display: block !important;
-        background-size: 100% 100%  ;
-        position: absolute;
-        top: -54px;
-        left: 0px;
-        background-repeat: no-repeat;
-        background-size: cover;
-}
+  }
+
 .mask_archive_main{
   display: block;
   background-color: #000000 ;
@@ -1167,7 +1046,7 @@ display: flex
 .group-input-wrapper{
     display: flex;
     justify-content: space-between;
-    
+
   }
 
 }
@@ -1206,7 +1085,7 @@ display: flex
     display: flex;
     justify-content: space-between;
   }
-   
+
   .groups_menu-wrapper {
     position: absolute;
     top: calc(100% - 15px);
@@ -1292,7 +1171,7 @@ display: flex
 
   }
   .random-pages_container{
-  
+
   height: 530px;
 }
 }
@@ -1349,7 +1228,7 @@ display: flex
   width: 73px;
   height: 73px;
   top: 0;
-  
+
   right: 10px;
   opacity: 0.5;
   z-index: 149;
@@ -1415,8 +1294,6 @@ display: flex
     padding: clamp(20px, 4vh + 10px, 30px) 0 0 0;
     margin: 0 auto;
   }
-
-  
 
   .flex-row-12 {
     margin: 0;

@@ -21,21 +21,17 @@ h1 {
   align-items: center;
   width: 100%;
 
-  
+
   aspect-ratio: 16 / 9; /* меняй под своё соотношение */
   background-color: #f0f0f0;
   overflow: hidden;
-}
-
-.pad6 {
-  padding: 60px 0;
 }
 
 .pad {
   margin: 10px 30px 40px;
   text-align: center;
 }
- 
+
 .img_title {
   width: 30px;
   height: 30px;
@@ -234,7 +230,7 @@ h1 {
   transform: translateY(-5px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
- 
+
 .article-block h3 {
   font-size: 18px;
   color: #1e3a8a;
@@ -320,12 +316,6 @@ h1 {
   }
 }
 
- 
- 
-   
-
-
-
 //main block!!!!!!!@!#!@#!@#!@#!@#!@#!
 .free-courses_main-container{
     display: flex;
@@ -354,17 +344,15 @@ h1 {
     width: 100%;
     position: sticky;
     top: 20px;
- 
+
 }
-
-
 
 .side-bar_groups-wrapper{
 border-radius: 15px;
 width: 100%;
 }
 .side-bar_groups-item{
-    
+
     font-family: Lato;
     font-size: 18px;
     font-weight: 400;
@@ -394,8 +382,6 @@ width: 100%;
   width: 100%;
 }
 
-
-
 .side-bar_groups-wrapper{
   display: flex;
   flex-direction: column;
@@ -411,10 +397,6 @@ width: 100%;
   .article-title_light:hover {
     color: #0082cc !important;
   }
-
-.image_table_block{
-  display: none !important;
-}
 
 .mask_archive_main{
   display: none;
@@ -543,7 +525,7 @@ font-family: Lato;
           display: flex
 ;
     justify-content: center;
-    
+
     margin: 0;
     padding: 0;
     height: 100%;
@@ -556,15 +538,13 @@ font-family: Lato;
             border-radius: 5px;
     }
 
-     
+
   }
 
 .shadow-box-light{
 box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03),0px 0px 48px 0px rgba(6, 35, 63, 0.15);
 border: 2px solid transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
- 
-
 
 }
 
@@ -585,7 +565,7 @@ border: 2px solid transparent;
         text-align: left !important;
     }
 
-     
+
 }
 
 .next-page-block{
@@ -606,7 +586,7 @@ border: 2px solid transparent;
 .next_page{
     padding-right: 10px;
     justify-content: flex-end;
-   
+
 }
 .previous_page_text-block{
   font-family: Lato;
@@ -629,25 +609,6 @@ letter-spacing: 0px;
 .page_none_block{
   display: block;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (min-width: 767px) and (max-width: 1200px) {
 .container main{
@@ -732,8 +693,8 @@ display: flex
     border-radius: 8px;
     flex-shrink: 0;
   }
-  
-  
+
+
   .mobile_menu{
     display: flex;  
     gap: 25px;
@@ -741,12 +702,12 @@ display: flex
   }
   .our_projects_container{
     padding-top: 40px;
-  
+
   height: 530px;
  }
 .random-pages_container{
   padding-top: 20px;
-   
+
   height: 444px;
 }
 
@@ -759,18 +720,6 @@ display: flex
   display: block;
 }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 @media (max-width: 766px) {
 header{
@@ -786,7 +735,7 @@ header{
      .free-courses_main-container{
     width: 90%;
     flex-direction: column;
-    
+
     margin: 0 auto 50px;
   }
    .free-courses_main-container_artickle-block{
@@ -838,12 +787,10 @@ display: flex
     // box-shadow: 0px 16px 48px 0px rgba(6, 35, 63, 0.03), 0px -16px 48px 0px rgba(6, 35, 63, 0.03);
   }
 
-
-
   .next-page-block{
     margin: 25px 0;
   }
-  
+
 .previous_page,.next_page{
     align-items: center;
   width: 50%;    height: 100%;  display: flex; gap: 12px;
@@ -856,14 +803,14 @@ display: flex
 .next_page{
     padding-right: 10px;
     justify-content: flex-end;
-   
+
 }
 .previous_page_text-block{
   font-family: Lato;
 font-weight: 400;
 font-style: Regular;
 font-size: 18px;
- 
+
 line-height: 22.81px;
 letter-spacing: 0px;
 
@@ -1029,25 +976,6 @@ letter-spacing: 0px;
 
 /* Compact native course contents. */
 .free-courses_main-container main .course-toc {margin:32px 0;border:1px solid #dbe6ec;border-radius:8px;background:#fff;}
-.free-courses_main-container main .course-toc-summary {display:flex;align-items:center;gap:12px;padding:18px 20px;cursor:pointer;list-style:none;}
-.free-courses_main-container main .course-toc-summary::-webkit-details-marker {display:none;}
-.free-courses_main-container main .course-toc-summary::before {content:"+";font-family:Lato,sans-serif;font-size:24px;font-weight:400;color:#2375a0;}
-.free-courses_main-container main .course-toc[open] > .course-toc-summary::before {content:"−";}
-.free-courses_main-container main .course-toc-summary h2 {margin:0;line-height:1.25;font-size:1.3rem;}
-.free-courses_main-container main .course-toc-count {margin-left:auto;white-space:nowrap;font-family:Lato,sans-serif;font-size:.85rem;color:#617687;}
-.free-courses_main-container main .course-toc-summary:focus-visible {outline:2px solid #2375a0;outline-offset:3px;}
-.free-courses_main-container main .course-toc-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;padding:6px 20px 24px;}
-.free-courses_main-container main .course-toc-group p {margin:0 0 8px;}
-.free-courses_main-container main .course-toc-group p strong {font-family:Lato,sans-serif;font-style:normal;font-weight:800;color:#294b60;}
-.free-courses_main-container main .course-toc-group ul {margin:0;padding-left:18px;}
-.free-courses_main-container main .course-toc-group li {margin-bottom:6px;}
-.free-courses_main-container main .course-toc-group a {cursor:pointer;line-height:1.5;}
-@media (max-width:640px) {
-.free-courses_main-container main .course-toc-grid {grid-template-columns:1fr;gap:20px;padding:4px 16px 20px;}
-.free-courses_main-container main .course-toc-summary {padding:16px;gap:10px;}
-.free-courses_main-container main .course-toc-summary h2 {font-size:1.15rem;}
-.free-courses_main-container main .course-toc-count {font-size:.75rem;}
-}
 
 /* RU questions and answers */
 .course-selfcheck { margin: 28px 0 40px; border: 1px solid #c8e1f2; border-radius: 10px; background: #fbfdff; color: #102b45; }

@@ -1,3 +1,4 @@
+import {strategyData} from './strategy-local-ru.data';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { StrategyCatalogComponent } from './strategy-catalog.component';
@@ -15,7 +16,7 @@ describe('Strategy catalogue history', () => {
     previousUrl = location.href;
     previousState = history.state;
     history.replaceState({ navigationId: 7, strategyCatalog: initial() }, '', path);
-    TestBed.overrideProvider(ActivatedRoute, {useValue: {snapshot: {data: {strategyLang: 'ru'}}}});
+    TestBed.overrideProvider(ActivatedRoute, {useValue: {snapshot: {data: {strategyLang: 'ru',strategyData}}}});
     TestBed.overrideComponent(StrategyCatalogComponent, { set: {imports: [], template: `
       <article class="strategy-page">
         <details id="catalog-module-6" class="catalog-module" [open]="section() === 6">
