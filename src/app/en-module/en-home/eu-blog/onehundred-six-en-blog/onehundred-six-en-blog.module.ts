@@ -4,13 +4,12 @@ import { HomeEnBlogOnehundredSixComponent } from './home-en-blog-onehundred-six/
 
 
 
-import { MatExpansionModule } from '@angular/material/expansion';
 
 import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [{ path: '', component: HomeEnBlogOnehundredSixComponent }];
 
 @NgModule({
   declarations: [HomeEnBlogOnehundredSixComponent],
-  imports: [CommonModule, MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [CommonModule, RouterModule.forChild(routes)],
 })
 export class OnehundredSixEnBlogModule { }

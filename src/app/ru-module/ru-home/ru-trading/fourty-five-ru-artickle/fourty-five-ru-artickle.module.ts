@@ -15,13 +15,12 @@ import { ChartExerciseComponent } from '../../../../course/chart-exercise.compon
 import { CommonModule } from '@angular/common';
 import { HomeRuFourtyFiveComponent } from './home-ru-fourty-five/home-ru-fourty-five.component';
 
-import { MatExpansionModule } from '@angular/material/expansion';
 import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [{ path: '', component: HomeRuFourtyFiveComponent }];
 
 @NgModule({
   declarations: [HomeRuFourtyFiveComponent],
-  imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule, RouterModule.forChild(routes)],
 })
 export class FourtyFiveRuArtickleModule {}

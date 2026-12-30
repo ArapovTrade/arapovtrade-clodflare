@@ -2,7 +2,6 @@ import { ArticleTrainerComponent } from '../../../../article-trainers/article-tr
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HomeEuBlogThirtyThreeComponent } from './home-eu-blog-thirty-three/home-eu-blog-thirty-three.component';
-import { MatExpansionModule } from '@angular/material/expansion';
 import { Routes, RouterModule } from '@angular/router';
 const routes: Routes = [
   { path: '', component: HomeEuBlogThirtyThreeComponent },
@@ -10,6 +9,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [HomeEuBlogThirtyThreeComponent],
-  imports: [ArticleTrainerComponent, CommonModule,MatExpansionModule, RouterModule.forChild(routes)],
+  imports: [ArticleTrainerComponent, CommonModule, RouterModule.forChild(routes)],
 })
 export class ThirtyThreeEuBlogModule {}
