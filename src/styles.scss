@@ -4898,3 +4898,23 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
 
 /* The FAQ search appends results in place. Do not anchor to unrelated content below it. */
 @media(scripting:enabled){html:has(app-faq-explorer){overflow-anchor:none}}
+
+/* Short, actionable lead; optional supporting facts remain in the document. */
+.library-intro-lead{margin:12px 0!important;font-size:1.08rem;line-height:1.55;color:inherit}
+.library-intro-more{margin:10px 0 20px;border:1px solid #afd9f4;border-radius:12px;background:linear-gradient(150deg,#fff,#e9f5fd);box-shadow:inset 0 1px 2px #fff,0 2px 4px rgba(28,73,102,.10);overflow:hidden;color:#102c40}
+.library-intro-more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;min-height:44px;font:700 1rem/1.4 Lato,Arial,sans-serif;cursor:pointer;color:inherit;touch-action:manipulation}
+.library-intro-more>summary::-webkit-details-marker{display:none}
+.library-intro-more>summary::after{content:'+';font-size:1.3rem;color:#0073b3;flex:none}
+.library-intro-more[open]>summary::after{content:'−'}
+.library-intro-more[open]>summary{border-bottom:1px solid #afd9f4}
+.library-intro-more>summary:focus-visible{outline:2px solid #0073b3;outline-offset:-3px}
+.library-intro-body{padding:12px 14px;background:#fff;color:#102c40}
+.library-intro-body p{margin:0 0 12px!important;font-size:1rem!important;line-height:1.55!important;text-align:left!important}
+.library-intro-body p:last-child{margin-bottom:0!important}
+.library-intro-body picture.course-intro-diagram{display:block;width:min(100%,720px)!important;max-width:100%!important;height:auto!important;margin:10px auto 0!important;padding:0!important}
+.library-intro-body picture.course-intro-diagram img{display:block;max-width:100%;height:auto!important}
+:is(.dark-theme-main-cont,.course-theme-dark,.strategy-page.dark) .library-intro-more{background:linear-gradient(150deg,#2b4658,#1f394d);color:#edf5fa;border-color:#526f84;box-shadow:inset 0 1px 2px rgba(255,255,255,.13)}
+:is(.dark-theme-main-cont,.course-theme-dark,.strategy-page.dark) .library-intro-more>summary::after{color:#ffcf46}
+:is(.dark-theme-main-cont,.course-theme-dark,.strategy-page.dark) .library-intro-more[open]>summary{border-color:#526f84}
+:is(.dark-theme-main-cont,.course-theme-dark,.strategy-page.dark) .library-intro-body{background:#203c50;color:#edf5fa}
+@media(max-width:600px){.library-intro-lead{font-size:1rem!important;line-height:1.5!important;margin:10px 0!important}.library-intro-more{margin:8px 0 15px}.library-intro-more>summary{font-size:.95rem}.library-intro-body{padding:10px 12px}}

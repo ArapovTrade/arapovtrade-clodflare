@@ -1,7 +1,7 @@
 <app-library-article [lang]="lang" published="2026-12-28">
  <article class="strategy-page" [class.dark]="dark()" [class.course-theme-dark]="dark()" (click)="rememberNavigation($event)">
   <nav class="crumb" [attr.aria-label]="t.library"><a [routerLink]="['/',lang,'freestudying']">{{t.library}}</a> / <a [href]="categoryHref">{{t.category}}</a> / <span>{{t.title}}</span></nav>
-  <p>{{t.intro}}</p><p>{{t.intro2}}</p>
+  <p class="library-intro-lead">{{t.introLead}}</p><details class="library-intro-more"><summary>{{t.introMore}}</summary><div class="library-intro-body"><p>{{t.intro}}</p><p>{{t.intro2}}</p></div></details>
   <section class="course-dashboard catalog-dashboard" [class.course-theme-dark]="dark()" [attr.aria-label]="t.title">
    <div class="course-module-grid">
     @for(name of tabNames;track $index;let tileIndex=$index){<details class="course-module catalog-module" name="catalog-module" [id]="'catalog-module-'+tileIndex" [open]="section()===tileIndex">
