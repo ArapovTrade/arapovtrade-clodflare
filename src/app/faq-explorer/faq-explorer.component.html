@@ -15,16 +15,17 @@
   </select>
  </div>
  <div class="examples"><span>{{copy().examples}}:</span>@for(q of copy().suggestions;track q){<button type="button" (click)="quick(q)">{{q}}</button>}</div>
+ @if(!searching()){<button class="browse" type="button" (click)="browseAll()">{{copy().browse}}</button>}
  @if(searching()){
   <div class="search-results">
    <div class="results-head"><span role="status">{{loading()?copy().loading:error()?copy().error:copy().results+': '+count(results().length)}}</span><button class="clear" type="button" (click)="clear()">{{copy().clear}}</button></div>
    @if(error()){<button type="button" (click)="load()">{{copy().retry}}</button>}
    @else if(!loading()&&index()){
     @if(!results().length){<p class="hint">{{copy().empty}}</p>}
-    @for(entry of visible();track entry.category+'#'+entry.id;let i=$index){
-     <details class="faq-result" [open]="i===0">
+    @for(entry of visible();track entry.category+'#'+entry.id){
+     <details class="faq-result" [open]="requested()===entry.id" [attr.id]="entry.id">
       <summary><span><small>{{categoryTitle(entry.category)}}</small><strong>{{entry.question}}</strong></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-      <div class="answer"><p>{{entry.answer}}</p><a [href]="href(entry)">{{copy().read}} →</a></div>
+      <div class="answer"><p>{{entry.answer}}</p>@for(link of entry.links;track link.href){<a [href]="link.href">{{link.text}} →</a>}</div>
      </details>
     }
     @if(visible().length<results().length){<button class="more" type="button" (click)="showMore()">{{copy().next}}</button>}

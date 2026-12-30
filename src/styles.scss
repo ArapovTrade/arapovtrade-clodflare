@@ -4895,3 +4895,6 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   object-fit: cover !important;
   object-position: center !important;
 }
+
+/* The FAQ search appends results in place. Do not anchor to unrelated content below it. */
+@media(scripting:enabled){html:has(app-faq-explorer){overflow-anchor:none}}

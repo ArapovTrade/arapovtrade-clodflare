@@ -4,17 +4,27 @@ export interface FaqEntry {
   question:string;
   label:string;
   answer:string;
+  topic:string;
+  links:readonly {href:string;text:string}[];
 }
 export const normalizeFaq=(value:string)=>value.normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/[ʼ’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+
+const synonyms:readonly [RegExp,string][]=[
+ [/\bsmart money concepts\b|\bsmartmoney\b|\bsmc\b|(?<![\p{L}\p{N}])(?:смарт\s*ман[иі]|умные деньги|розумні гроші)(?![\p{L}\p{N}])/gu,'smart money'],
+ [/\bwyckoff\b|(?<![\p{L}\p{N}])вайкоф{1,2}(?:а|у|ом|ом)?(?![\p{L}\p{N}])/gu,'wyckoff'],
+ [/\bforex\b|(?<![\p{L}\p{N}])форекс(?:а|е|і|ом)?(?![\p{L}\p{N}])/gu,'forex'],
+ [/\bdemo account\b|(?<![\p{L}\p{N}])демо\s*(?:счет|рахунок)(?:а|у|ом|е|і)?(?![\p{L}\p{N}])/gu,'demo account']
+];
+function normalizeSearch(value:string){return synonyms.reduce((s,[pattern,word])=>s.replace(pattern,word),normalizeFaq(value));}
 const stop=new Set(['что','такое','как','чем','можно','ли','мне','для','могу','это','когда','почему','в','на','по','и','с','а','о','во','из','у','от','не','що','таке','як','чим','чи','який','яка','яке','де','коли','чому','у','з','та','від','до','про','цей','what','is','are','how','to','do','does','can','i','the','a','an','for','of','in','on','and','or','with','my','which','why','when','where']);
 const normalizedIndexes=new WeakMap<readonly FaqEntry[], readonly {entry:FaqEntry;q:string;label:string;body:string;index:number}[]>();
 function prepared(entries:readonly FaqEntry[]){
   let value=normalizedIndexes.get(entries);
-  if(!value){value=entries.map((entry,index)=>({entry,index,q:normalizeFaq(entry.question),label:normalizeFaq(entry.label),body:normalizeFaq(entry.answer)}));normalizedIndexes.set(entries,value);}
+  if(!value){value=entries.map((entry,index)=>({entry,index,q:normalizeSearch(entry.question),label:normalizeSearch(entry.label),body:normalizeSearch(entry.answer)}));normalizedIndexes.set(entries,value);}
   return value;
 }
 export function searchFaq(entries:readonly FaqEntry[],query:string,category=''):FaqEntry[]{
-  const normalized=normalizeFaq(query);
+  const normalized=normalizeSearch(query);
   const terms=normalized.split(' ').filter(t=>t.length>0&&!stop.has(t));
   const candidates=category?prepared(entries).filter(e=>e.entry.category===category):prepared(entries);
   if(!normalized)return category?candidates.map(e=>e.entry):[];

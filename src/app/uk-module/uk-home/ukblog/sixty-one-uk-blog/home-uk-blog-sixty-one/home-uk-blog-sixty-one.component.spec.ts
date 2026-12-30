@@ -21,7 +21,7 @@ describe('HomeUkBlogSixtyOneComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
-    expect(fixture.nativeElement.querySelectorAll('.faq-card').length).toBe(8);
+    expect(fixture.nativeElement.querySelectorAll('.faq-card').length).toBe(0);
     expect(fixture.nativeElement.querySelector('app-faq-explorer input')).toBeTruthy();
   });
 });

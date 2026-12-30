@@ -972,63 +972,6 @@ const routes: Routes = [
             (m) => m.SixtyOneEnBlogModule,
           ),
       },
-      {
-        path: 'trading-faq-getting-started', //62
-        loadChildren: () =>
-          import('../eu-blog/sixty-two-en-blog/sixty-two-en-blog.module').then(
-            (m) => m.SixtyTwoEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-risk-psychology', //63 
-        loadChildren: () =>
-          import('../eu-blog/sixty-three-en-blog/sixty-three-en-blog.module').then(
-            (m) => m.SixtyThreeEnBlogModule,
-          ),
-      },
-     
-      {
-        path: 'trading-faq-chart-analysis', //65
-        loadChildren: () =>
-          import('../eu-blog/sixty-five-en-blog/sixty-five-en-blog.module').then(
-            (m) => m.SixtyFiveEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-indicators', //66
-        loadChildren: () =>
-          import('../eu-blog/sixty-six-en-blog/sixty-six-en-blog.module').then(
-            (m) => m.SixtySixEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-financial-markets', //67
-        loadChildren: () =>
-          import('../eu-blog/sixty-seven-en-blog/sixty-seven-en-blog.module').then(
-            (m) => m.SixtySevenEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-volume-wyckoff-smc', //68
-        loadChildren: () =>
-          import('../eu-blog/sixty-eight-en-blog/sixty-eight-en-blog.module').then(
-            (m) => m.SixtyEightEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-crypto-mechanics', //69 
-        loadChildren: () =>
-          import('../eu-blog/sixty-nine-en-blog/sixty-nine-en-blog.module').then(
-            (m) => m.SixtyNineEnBlogModule,
-          ),
-      },
-      {
-        path: 'trading-faq-bitcoin-altcoins', //70
-        loadChildren: () =>
-          import('../eu-blog/seventy-en-blog/seventy-en-blog.module').then(
-            (m) => m.SeventyEnBlogModule,
-          ),
-      },
       { path: 'sma-trading-strategy', loadComponent: () => import('../../../indicator-studies/sma.en.component').then(m => m.IndicatorSmaEnComponent) },
       { path: 'rsi-trading-strategy', loadComponent: () => import('../../../indicator-studies/rsi.en.component').then(m => m.IndicatorRsiEnComponent) },
       { path: 'macd-trading-strategy', loadComponent: () => import('../../../indicator-studies/macd.en.component').then(m => m.IndicatorMacdEnComponent) },

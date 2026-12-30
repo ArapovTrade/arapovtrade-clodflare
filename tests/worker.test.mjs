@@ -150,5 +150,14 @@ test('only the two revoked dataset bundles are gone before any asset lookup', as
   const config = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   const workerFirst = config.match(/^run_worker_first\s*=\s*(\[.*\])$/m);
   assert(workerFirst, 'exact asset paths must be routed to the Worker first');
-  assert.deepEqual(JSON.parse(workerFirst[1]), revoked);
+  assert.deepEqual(JSON.parse(workerFirst[1]).filter(x=>x.endsWith('.js')), revoked);
+});
+
+const retiredFaqTopics=['getting-started','risk-psychology','chart-analysis','indicators','financial-markets','volume-wyckoff-smc','crypto-mechanics','bitcoin-altcoins'];
+test('retired topic routes redirect to a single localized FAQ and preserve the filter and tracking',async()=>{
+ for(const lang of ['ru','uk','en',''])for(const topic of retiredFaqTopics){
+  const old=(lang?'/'+lang:'')+'/freestudying/trading-faq-'+topic;
+  assert(!paths.has(old));
+  for(const method of ['GET','HEAD']){const r=await visit(old+'?utm_source=old',method);assert.equal(r.status,301);const u=new URL(r.headers.get('location'));assert.equal(u.pathname,'/'+(lang||'uk')+'/freestudying/trading-faq');assert.equal(u.searchParams.get('topic'),topic);assert.equal(u.searchParams.get('utm_source'),'old');}
+ }
 });

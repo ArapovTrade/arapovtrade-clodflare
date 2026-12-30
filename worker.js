@@ -13,6 +13,7 @@ for (const locale of ['ru', 'en', 'uk', '']) {
 // even if an older static asset version remains reachable.
 const retiredDatasetPaths = new Set(['/chunk-SJ4HYAET.js', '/chunk-KAJCIF54.js']);
 
+const retiredFaqTopics = new Set(["getting-started", "risk-psychology", "chart-analysis", "indicators", "financial-markets", "volume-wyckoff-smc", "crypto-mechanics", "bitcoin-altcoins"]);
 const legacyPath = /^\/(?:freestudying(?:\/[a-z0-9-]+)?|books(?:\/[a-z0-9-]+)?|studying|disclaimer|privacy-policy)\/?$/;
 
 export default {
@@ -23,6 +24,12 @@ export default {
         status: 410,
         headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
       });
+    }
+    const faq = url.pathname.match(/^\/(?:([a-z]{2})\/)?freestudying\/trading-faq-([a-z-]+)\/?$/);
+    if (faq && (!faq[1] || ['ru','uk','en'].includes(faq[1])) && retiredFaqTopics.has(faq[2]) && ['GET','HEAD'].includes(request.method)) {
+      const target = new URL(url); target.pathname = '/'+(faq[1] || 'uk')+'/freestudying/trading-faq';
+      target.searchParams.set('topic',faq[2]);
+      return Response.redirect(target.href, 301);
     }
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404 || !['GET', 'HEAD'].includes(request.method)) {

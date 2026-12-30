@@ -4,2836 +4,5671 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-01",
+    "topic": "topic-trading-for-beginners",
     "question": "What is trading?",
     "label": "Trading for beginners",
-    "answer": "Trading means buying and selling assets or contracts to profit from price changes. A trade can gain or lose money."
+    "answer": "Trading means buying and selling assets or contracts to profit from price changes. A trade can gain or lose money.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-intro",
+        "text": "See what to learn before your first trade"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-02",
+    "topic": "topic-trading-for-beginners",
     "question": "Is trading right for everyone?",
     "label": "Learning to trade",
-    "answer": "Trading takes study, patience and the ability to follow rules through losses. It may not suit someone who expects quick money without risk."
+    "answer": "Trading takes study, patience and the ability to follow rules through losses. It may not suit someone who expects quick money without risk.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-01",
+        "text": "Check whether trading fits your goals and time"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-03",
+    "topic": "topic-trading-for-beginners",
     "question": "What do long and short mean?",
     "label": "Long vs short",
-    "answer": "Going long means buying with the expectation that the price will rise. A traditional short involves borrowing an asset, selling it and buying it back later, hoping the price falls."
+    "answer": "Going long means buying with the expectation that the price will rise. A traditional short involves borrowing an asset, selling it and buying it back later, hoping the price falls.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-02",
+        "text": "Tell a long position from a short position"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-04",
+    "topic": "topic-trading-for-beginners",
     "question": "Why look at price levels and volume together?",
     "label": "Price and volume",
-    "answer": "A price level is a price or zone used to check how the market reacts. Volume measures quantity traded in the selected data source. Compare the price reaction at the level with trading activity. Check the conditions in your entry rule separately."
+    "answer": "A price level is a price or zone used to check how the market reacts. Volume measures quantity traded in the selected data source. Compare the price reaction at the level with trading activity. Check the conditions in your entry rule separately.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/support-and-resistance-levels#volume-at-level",
+        "text": "Compare two price reactions at support on the same volume"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-05",
+    "topic": "topic-trading-for-beginners",
     "question": "What should a beginner trade first?",
     "label": "Choosing a market",
-    "answer": "Begin by studying one actively traded instrument and a small, consistent set of observations. Learn the data and method’s conditions before adding more markets or indicators."
+    "answer": "Begin by studying one actively traded instrument and a small, consistent set of observations. Learn the data and method’s conditions before adding more markets or indicators.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-03",
+        "text": "Choose one instrument to practise on"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-06",
+    "topic": "topic-trading-for-beginners",
     "question": "Where should I start learning to trade?",
     "label": "How to start trading",
-    "answer": "Learn how orders, quantity and price changes work, then practise one method’s observations and conditions on a demo account using virtual funds. Keep written rules and distinguish results from different rule versions before considering real money."
+    "answer": "Learn how orders, quantity and price changes work, then practise one method’s observations and conditions on a demo account using virtual funds. Keep written rules and distinguish results from different rule versions before considering real money.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-04",
+        "text": "Make a plan for learning and practising trading"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-07",
+    "topic": "topic-trading-for-beginners",
     "question": "How much money do I need to start trading?",
     "label": "Trading account balance",
-    "answer": "You can begin simulated practice without a real deposit. For live trading, the product’s minimum quantity, cash value of price changes, costs and loss you can afford determine whether the account can support the trade. Skip it if the minimum is already too large."
+    "answer": "You can begin simulated practice without a real deposit. For live trading, the product’s minimum quantity, cash value of price changes, costs and loss you can afford determine whether the account can support the trade. Skip it if the minimum is already too large.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-05",
+        "text": "Check minimum trade size and broker terms"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-08",
+    "topic": "topic-trading-for-beginners",
     "question": "What should I decide before opening a trade?",
     "label": "Entry, stop and target",
-    "answer": "Write down the reason and conditions for entry, what price behaviour would invalidate the idea, the money you are prepared to lose and how you plan to take a profit. Choose quantity afterwards. A planned loss exit does not guarantee an exact fill price."
+    "answer": "Write down the reason and conditions for entry, what price behaviour would invalidate the idea, the money you are prepared to lose and how you plan to take a profit. Choose quantity afterwards. A planned loss exit does not guarantee an exact fill price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-06",
+        "text": "Make a checklist for your first trade"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-09",
+    "topic": "topic-trading-for-beginners",
     "question": "What can I learn on a demo account?",
     "label": "Demo account",
-    "answer": "A demo account uses virtual money, so you can learn the platform and test rules without risking your funds. Live trading adds the emotions of real gains and losses."
+    "answer": "A demo account uses virtual money, so you can learn the platform and test rules without risking your funds. Live trading adds the emotions of real gains and losses.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-07",
+        "text": "Practise your trading rules on a demo account"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-10",
+    "topic": "topic-trading-for-beginners",
     "question": "What mistakes can wipe out a trading account?",
     "label": "Beginner trading mistakes",
-    "answer": "Mistakes include trading without conditions, using a quantity the account cannot support, moving the planned loss exit farther away and immediately trying to recover a loss. Record the action that broke the rule and practise its concrete correction."
+    "answer": "Mistakes include trading without conditions, using a quantity the account cannot support, moving the planned loss exit farther away and immediately trying to recover a loss. Record the action that broke the rule and practise its concrete correction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-08",
+        "text": "Review beginner mistakes in your trading journal"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-11",
+    "topic": "topic-trading-for-beginners",
     "question": "Can I learn trading on my own?",
     "label": "Trading education",
-    "answer": "You can study the mechanics, learn one method and practise its orders with virtual funds. Keep its rules and record changes so that trades made under different methods are not mistaken for one consistent test. Reading should resolve a practical question, then lead to checking that action."
+    "answer": "You can study the mechanics, learn one method and practise its orders with virtual funds. Keep its rules and record changes so that trades made under different methods are not mistaken for one consistent test. Reading should resolve a practical question, then lead to checking that action.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading#topic-05",
+        "text": "Use a trading journal to check your progress"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-for-beginners-12",
+    "topic": "topic-trading-for-beginners",
     "question": "What habits should a beginner develop?",
     "label": "Trading discipline",
-    "answer": "Record why you entered, quantity, exit, result after costs and departures from the rules. Use the record to correct a specific action, such as entering before confirmation or submitting the wrong quantity. A losing planned trade is not automatically a mistake."
+    "answer": "Record why you entered, quantity, exit, result after costs and departures from the rules. Use the record to correct a specific action, such as entering before confirmation or submitting the wrong quantity. A losing planned trade is not automatically a mistake.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-for-beginners#topic-08",
+        "text": "Review beginner mistakes in your trading journal"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-vs-investing-01",
+    "topic": "topic-trading-vs-investing",
     "question": "How is trading different from investing?",
     "label": "Trading time horizon",
-    "answer": "Traders usually aim to profit from shorter price moves. Investors generally hold assets longer, seeking growth or income from ownership."
+    "answer": "Traders usually aim to profit from shorter price moves. Investors generally hold assets longer, seeking growth or income from ownership.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-vs-investing#topic-01",
+        "text": "Compare trading and long-term investing"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-vs-investing-02",
+    "topic": "topic-trading-vs-investing",
     "question": "Does trading take more time than investing?",
     "label": "Time spent trading",
-    "answer": "Active trading usually requires more frequent decisions about entries and exits. Long-term investing generally involves fewer trades and a longer holding period."
+    "answer": "Active trading usually requires more frequent decisions about entries and exits. Long-term investing generally involves fewer trades and a longer holding period.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-vs-investing#topic-03",
+        "text": "Compare the time each approach takes"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-vs-investing-03",
+    "topic": "topic-trading-vs-investing",
     "question": "Is trading more profitable than investing?",
     "label": "Trading returns",
-    "answer": "There is no single answer. Results depend on skill, risk, costs and the method used. Making more trades does not automatically mean earning more."
+    "answer": "There is no single answer. Results depend on skill, risk, costs and the method used. Making more trades does not automatically mean earning more.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-vs-investing#topic-04",
+        "text": "Compare trading and investing returns after costs"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-vs-investing-04",
+    "topic": "topic-trading-vs-investing",
     "question": "How do traders and investors manage risk?",
     "label": "Protecting your money",
-    "answer": "Traders plan position size and exits, but execution can make the loss larger than planned. Investors consider asset quality and spread their holdings; a longer horizon and diversification do not remove all risk. Both need a loss plan."
+    "answer": "Traders plan position size and exits, but execution can make the loss larger than planned. Investors consider asset quality and spread their holdings; a longer horizon and diversification do not remove all risk. Both need a loss plan.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-vs-investing#topic-05",
+        "text": "Compare how traders and investors manage risk"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-vs-investing-05",
+    "topic": "topic-trading-vs-investing",
     "question": "Should I trade or invest?",
     "label": "Choosing an approach",
-    "answer": "Consider your goals, available time and ability to handle losses. The approach should fit your life, rather than promises of unusually high returns."
+    "answer": "Consider your goals, available time and ability to handle losses. The approach should fit your life, rather than promises of unusually high returns.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-vs-investing#topic-06",
+        "text": "Decide whether to trade, invest or do both"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-n075",
+    "topic": "topic-practic",
     "question": "Can a high win rate still lose money?",
     "label": "Profit factor vs win rate",
-    "answer": "Yes. Win rate counts how often trades win; profit factor compares total gains with total losses. Many small wins can be outweighed by a few large losses and trading costs."
+    "answer": "Yes. Win rate counts how often trades win; profit factor compares total gains with total losses. Many small wins can be outweighed by a few large losses and trading costs.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/practic#topic-03",
+        "text": "Check how to read the trading practice results"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-01",
+    "topic": "topic-platforms-broker",
     "question": "What is a trading platform?",
     "label": "Trading platform",
-    "answer": "A trading platform is software for viewing data, sending instructions and monitoring trades. Features depend on the program, connection and account; a charting service does not necessarily support live trading."
+    "answer": "A trading platform is software for viewing data, sending instructions and monitoring trades. Features depend on the program, connection and account; a charting service does not necessarily support live trading.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-01",
+        "text": "Distinguish the trading platform, broker and exchange"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-02",
+    "topic": "topic-platforms-broker",
     "question": "What can I do with TradingView?",
     "label": "TradingView for beginners",
-    "answer": "TradingView provides charts, drawing tools and indicators. Paper Trading uses virtual funds. Trading through a connected broker is separate and depends on supported integrations, products and account permissions."
+    "answer": "TradingView provides charts, drawing tools and indicators. Paper Trading uses virtual funds. Trading through a connected broker is separate and depends on supported integrations, products and account permissions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-02",
+        "text": "See how TradingView can help you read a chart"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-03",
+    "topic": "topic-platforms-broker",
     "question": "How do I set up the chart for my course exercises?",
     "label": "TradingView volume",
-    "answer": "For my course exercises, start with the exact instrument, data source and timeframe. Keep price, relevant levels and volume visible. Check whether the feed counts traded units or quote updates."
+    "answer": "For my course exercises, start with the exact instrument, data source and timeframe. Keep price, relevant levels and volume visible. Check whether the feed counts traded units or quote updates.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-02",
+        "text": "Check chart and volume settings in TradingView"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-04",
+    "topic": "topic-platforms-broker",
     "question": "How should I practise with virtual money?",
     "label": "Paper trading practice",
-    "answer": "Confirm that the account uses virtual money. Practise submitting an order, checking its status and fill, changing or cancelling an unfilled order, and closing an open trade. Compare the requested quantity and price with the execution history. A simulator helps you learn these controls. Its results do not establish how orders will fill in live trading or whether the method is profitable."
+    "answer": "Confirm that the account uses virtual money. Practise submitting an order, checking its status and fill, changing or cancelling an unfilled order, and closing an open trade. Compare the requested quantity and price with the execution history. A simulator helps you learn these controls. Its results do not establish how orders will fill in live trading or whether the method is profitable.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-03",
+        "text": "Practise placing orders in a demo account"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-05",
+    "topic": "topic-platforms-broker",
     "question": "How is a broker different from an exchange?",
     "label": "Broker vs exchange",
-    "answer": "An exchange organises trading. A broker gives clients access to markets, while a platform is the software they use."
+    "answer": "An exchange organises trading. A broker gives clients access to markets, while a platform is the software they use.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-01",
+        "text": "Distinguish the trading platform, broker and exchange"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-06",
+    "topic": "topic-platforms-broker",
     "question": "How do I choose a broker?",
     "label": "Choosing a broker",
-    "answer": "Check the contracting company and its current permitted services in the regulator’s official register. For a US derivatives firm, check its registration in NFA BASIC. Read how client money is held, complaint procedures, product and execution terms, charges and withdrawals. Registration does not guarantee profit or protection against every loss."
+    "answer": "Check the contracting company and its current permitted services in the regulator’s official register. For a US derivatives firm, check its registration in NFA BASIC. Read how client money is held, complaint procedures, product and execution terms, charges and withdrawals. Registration does not guarantee profit or protection against every loss.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-04",
+        "text": "Verify a broker before you deposit money"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-platforms-broker-07",
+    "topic": "topic-platforms-broker",
     "question": "How can I spot a suspicious broker?",
     "label": "Broker warning signs",
-    "answer": "Be wary of guaranteed returns, pressure to deposit and unclear withdrawal rules. Check the company through official sources rather than relying on its advertising."
+    "answer": "Be wary of guaranteed returns, pressure to deposit and unclear withdrawal rules. Check the company through official sources rather than relying on its advertising.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-06",
+        "text": "Spot warning signs when opening a trading account"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-f002",
+    "topic": "topic-platforms-broker",
     "question": "What is a price alert?",
     "label": "Price alerts",
-    "answer": "It notifies you when price reaches a level or another chosen condition occurs. An alert helps you monitor a market, but it is not a reason to trade on its own."
+    "answer": "It notifies you when price reaches a level or another chosen condition occurs. An alert helps you monitor a market, but it is not a reason to trade on its own.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/platforms-broker#topic-02",
+        "text": "Set a price alert to review a level"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-01",
+    "topic": "topic-trading-styles",
     "question": "What are scalping, day trading and swing trading?",
     "label": "Types of trading",
-    "answer": "Scalping uses very short trades. Day trading opens and closes trades within a day. Swing trading holds positions for several days or longer."
+    "answer": "Scalping uses very short trades. Day trading opens and closes trades within a day. Swing trading holds positions for several days or longer.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-intro",
+        "text": "Compare the four main trading styles"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-02",
+    "topic": "topic-trading-styles",
     "question": "Why do fees matter so much in scalping?",
     "label": "Scalping fees",
-    "answer": "Scalpers make many trades for small price moves. Commissions and other costs can therefore take a large share of their gains."
+    "answer": "Scalpers make many trades for small price moves. Commissions and other costs can therefore take a large share of their gains.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-05",
+        "text": "Calculate how costs affect a short-term trade"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-03",
+    "topic": "topic-trading-styles",
     "question": "What is day trading?",
     "label": "Day trading",
-    "answer": "Day trading opens and closes trades within the same trading day. It avoids carrying them into the next session, but still requires attention to the chosen method and execution conditions."
+    "answer": "Day trading opens and closes trades within the same trading day. It avoids carrying them into the next session, but still requires attention to the chosen method and execution conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-02",
+        "text": "See what makes a trade intraday"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-04",
+    "topic": "topic-trading-styles",
     "question": "What is swing trading?",
     "label": "Swing trading",
-    "answer": "Swing trading holds trades for several days or weeks to capture a price move. Less frequent entries do not mean no monitoring; news during a market break and price gaps can affect the exit."
+    "answer": "Swing trading holds trades for several days or weeks to capture a price move. Less frequent entries do not mean no monitoring; news during a market break and price gaps can affect the exit.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-03",
+        "text": "See what swing traders look for"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-05",
+    "topic": "topic-trading-styles",
     "question": "What is the difference between position trading and algorithmic trading?",
     "label": "Position vs algorithmic trading",
-    "answer": "Position trading describes a long holding horizon. Algorithmic trading means software carries out trading rules, describing execution rather than the holding period. The same approach can use both."
+    "answer": "Position trading describes a long holding horizon. Algorithmic trading means software carries out trading rules, describing execution rather than the holding period. The same approach can use both.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-06",
+        "text": "Compare a position-trading horizon with algorithmic execution"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-06",
+    "topic": "topic-trading-styles",
     "question": "Why can frequent trading be expensive?",
     "label": "Trading costs",
-    "answer": "Each trade may involve a spread, commission or other cost. More trades increase total costs, especially when each expected gain is small."
+    "answer": "Each trade may involve a spread, commission or other cost. More trades increase total costs, especially when each expected gain is small.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-05",
+        "text": "Calculate how costs affect a short-term trade"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-styles-07",
+    "topic": "topic-trading-styles",
     "question": "How do I suggest beginners choose a trading style?",
     "label": "Trading pace",
-    "answer": "In my course, I wait for the stated conditions in price structure and at the chosen level. Choose a pace at which you can follow the rules, check the trade and manage it within the sessions you allow. I leave the choice between styles such as scalping and swing trading to those practical constraints."
+    "answer": "In my course, I wait for the stated conditions in price structure and at the chosen level. Choose a pace at which you can follow the rules, check the trade and manage it within the sessions you allow. I leave the choice between styles such as scalping and swing trading to those practical constraints.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-06",
+        "text": "Choose a trading style that fits your schedule"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-n009",
+    "topic": "topic-trading-styles",
     "question": "Why does speed matter in HFT?",
     "label": "High-frequency trading",
-    "answer": "High-frequency trading uses computers to submit and change orders very quickly. Shorter communication time, including locating equipment near an exchange’s systems, can matter when competing for a rapidly changing price."
+    "answer": "High-frequency trading uses computers to submit and change orders very quickly. Shorter communication time, including locating equipment near an exchange’s systems, can matter when competing for a rapidly changing price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/market-microstructure#topic-06",
+        "text": "See how speed changes which quotes are available"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-prop-trading-01",
+    "topic": "topic-prop-trading",
     "question": "What is prop trading?",
     "label": "Prop trading",
-    "answer": "Proprietary trading means a firm trading for its own account. Retail programmes using that label may instead sell an evaluation and simulated trading. The account model therefore needs to be identified before treating the programmes as the same thing."
+    "answer": "Proprietary trading means a firm trading for its own account. Retail programmes using that label may instead sell an evaluation and simulated trading. The account model therefore needs to be identified before treating the programmes as the same thing.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/prop-trading#topic-01",
+        "text": "See how proprietary trading works"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-prop-trading-02",
+    "topic": "topic-prop-trading",
     "question": "What can make me fail a prop challenge?",
     "label": "Prop challenge limits",
-    "answer": "Breaking a daily or overall loss limit can end the challenge, even if other trades were profitable. Read the rules and plan your risk before trading."
+    "answer": "Breaking a daily or overall loss limit can end the challenge, even if other trades were profitable. Read the rules and plan your risk before trading.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/prop-trading#topic-03",
+        "text": "Check a prop challenge’s loss limits and equity rules"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-prop-trading-03",
+    "topic": "topic-prop-trading",
     "question": "What is a funded trading account?",
     "label": "Funded account",
-    "answer": "It is a programme stage with specified trading and reward conditions. The account can remain simulated. Its advertised size does not mean that amount belongs to you or is available to withdraw."
+    "answer": "It is a programme stage with specified trading and reward conditions. The account can remain simulated. Its advertised size does not mean that amount belongs to you or is available to withdraw.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/prop-trading#topic-04",
+        "text": "Check funded account terms and payout conditions"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-prop-trading-04",
+    "topic": "topic-prop-trading",
     "question": "Should a beginner use a prop firm?",
     "label": "Personal vs prop account",
-    "answer": "If you do not yet have written trading rules and cannot apply the loss limits, practise first. A paid prop programme adds fees and reward conditions to the trading method. Check those terms and set a total budget for attempts before paying."
+    "answer": "If you do not yet have written trading rules and cannot apply the loss limits, practise first. A paid prop programme adds fees and reward conditions to the trading method. Check those terms and set a total budget for attempts before paying.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/prop-trading#topic-06",
+        "text": "Compare a prop programme with trading your own account"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-copy-trading-01",
+    "topic": "topic-copy-trading",
     "question": "What is copy trading?",
     "label": "Copy trading",
-    "answer": "Copy trading generates instructions in your account when a selected trader acts, under the service’s settings. It can reproduce losses as well as gains."
+    "answer": "Copy trading generates instructions in your account when a selected trader acts, under the service’s settings. It can reproduce losses as well as gains.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/copy-trading#topic-intro",
+        "text": "Check how a copy trading service works"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-copy-trading-02",
+    "topic": "topic-copy-trading",
     "question": "How are trades copied to my account?",
     "label": "Copy trading positions",
-    "answer": "The service generates account instructions when the selected trader opens, changes or closes a trade. Sizing may use a proportion, multiplier or fixed amount. Check which existing and future trades are copied and whether manual changes stay in effect."
+    "answer": "The service generates account instructions when the selected trader opens, changes or closes a trade. Sizing may use a proportion, multiplier or fixed amount. Check which existing and future trades are copied and whether manual changes stay in effect.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/copy-trading#topic-01",
+        "text": "See how trades are copied to your account"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-copy-trading-03",
+    "topic": "topic-copy-trading",
     "question": "Can copy trading help me learn?",
     "label": "Learning from copied trades",
-    "answer": "It can show how someone sizes trades and handles losses if you actively study their decisions. Copying alone does not teach you how to build your own method."
+    "answer": "It can show how someone sizes trades and handles losses if you actively study their decisions. Copying alone does not teach you how to build your own method.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/copy-trading#topic-05",
+        "text": "See what watching copied trades can teach you"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-copy-trading-04",
+    "topic": "topic-copy-trading",
     "question": "Is the top-ranked trader the safest choice?",
     "label": "Copy trading rankings",
-    "answer": "No. High past returns can come from high risk. Look at losses, position sizes and the length of the record, rather than choosing by returns alone."
+    "answer": "No. High past returns can come from high risk. Look at losses, position sizes and the length of the record, rather than choosing by returns alone.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/copy-trading#topic-02",
+        "text": "Check the track record of a trader you might copy"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-ai-in-trading-01",
+    "topic": "topic-ai-in-trading",
     "question": "How can AI help a trader?",
     "label": "AI trading tools",
-    "answer": "AI tools can provide explanations or code, estimate a defined outcome, or send orders under specified rules. First check which function the service provides, its data access and permissions, and whether its output is correct."
+    "answer": "AI tools can provide explanations or code, estimate a defined outcome, or send orders under specified rules. First check which function the service provides, its data access and permissions, and whether its output is correct.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ai-in-trading#topic-01",
+        "text": "Compare chatbots, forecasting models and trading bots"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-ai-in-trading-02",
+    "topic": "topic-ai-in-trading",
     "question": "Can AI predict market prices accurately every time?",
     "label": "AI price predictions",
-    "answer": "It cannot guarantee a future price. Its performance depends on the chosen task, horizon and data; test predictions on new observations rather than trusting a confident explanation."
+    "answer": "It cannot guarantee a future price. Its performance depends on the chosen task, horizon and data; test predictions on new observations rather than trusting a confident explanation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ai-in-trading#topic-02",
+        "text": "Check how to test an AI price forecast"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-ai-in-trading-03",
+    "topic": "topic-ai-in-trading",
     "question": "Can AI help review my trades?",
     "label": "Trading journal analysis",
-    "answer": "It can group and check recorded trades, provided the input fields and results are verified. A loss alone does not prove an emotional mistake."
+    "answer": "It can group and check recorded trades, provided the input fields and results are verified. A loss alone does not prove an emotional mistake.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ai-in-trading#topic-03",
+        "text": "Use AI to review your trade records"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-ai-in-trading-04",
+    "topic": "topic-ai-in-trading",
     "question": "Can AI replace a trading system?",
     "label": "AI and trading rules",
-    "answer": "An AI suggestion still needs clear data, entry conditions, exits and limits on quantity before it can be tested. Generated code can be wrong. Check individual cases and new data; a successful program run or attractive historical chart does not establish a profitable method."
+    "answer": "An AI suggestion still needs clear data, entry conditions, exits and limits on quantity before it can be tested. Generated code can be wrong. Check individual cases and new data; a successful program run or attractive historical chart does not establish a profitable method.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ai-in-trading#topic-04",
+        "text": "Test a trading rule suggested by AI"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-ai-in-trading-05",
+    "topic": "topic-ai-in-trading",
     "question": "Can I trade without predicting every price move?",
     "label": "Trading probabilities",
-    "answer": "You can use observable conditions and choose an exit if an expectation is wrong without predicting every move. The method still needs testing; limiting a loss alone does not make it profitable."
+    "answer": "You can use observable conditions and choose an exit if an expectation is wrong without predicting every move. The method still needs testing; limiting a loss alone does not make it profitable.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ai-in-trading#topic-06",
+        "text": "Fit AI assistance into your trading method"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-01",
+    "topic": "topic-trading-system",
     "question": "What is a trading system?",
     "label": "Trading system",
-    "answer": "It is a set of rules for entering, exiting and managing risk. Written rules help you make consistent decisions and review your results."
+    "answer": "It is a set of rules for entering, exiting and managing risk. Written rules help you make consistent decisions and review your results.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-01",
+        "text": "Write down the rules your trading system needs"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-02",
+    "topic": "topic-trading-system",
     "question": "What rules does a trading system need?",
     "label": "Trading system components",
-    "answer": "It needs trading conditions, an entry condition, exit rules, position size and loss limits. Write these down before opening a trade, including when the rules require you to skip it."
+    "answer": "It needs trading conditions, an entry condition, exit rules, position size and loss limits. Write these down before opening a trade, including when the rules require you to skip it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-01",
+        "text": "Write down the rules your trading system needs"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-03",
+    "topic": "topic-trading-system",
     "question": "How is a trading plan different from a system?",
     "label": "Trading plan",
-    "answer": "A system describes the method. A trading plan sets out how you will use it, including markets, entries, exits, risk and when to stop trading."
+    "answer": "A system describes the method. A trading plan sets out how you will use it, including markets, entries, exits, risk and when to stop trading.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-03",
+        "text": "Turn system rules into a trading plan"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-04",
+    "topic": "topic-trading-system",
     "question": "What is backtesting?",
     "label": "Backtesting",
-    "answer": "Backtesting checks trading rules against past data. If rules only work on the data used to tune them, they may have been fitted to history rather than finding a reliable pattern."
+    "answer": "Backtesting checks trading rules against past data. If rules only work on the data used to tune them, they may have been fitted to history rather than finding a reliable pattern.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-05",
+        "text": "Backtest trading rules on historical data"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-05",
+    "topic": "topic-trading-system",
     "question": "What is forward testing?",
     "label": "Forward testing",
-    "answer": "It checks ready-made rules on new trades as they occur, often on a demo account. Record results and whether the rules are practical to follow."
+    "answer": "It checks ready-made rules on new trades as they occur, often on a demo account. Record results and whether the rules are practical to follow.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-06",
+        "text": "Test your rules on new price data"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-trading-system-06",
+    "topic": "topic-trading-system",
     "question": "What should I write in a trading journal?",
     "label": "Trading journal",
-    "answer": "Record the instrument, reason for entry, exit, risk and result. Include mistakes and emotions so you can see what needs improvement."
+    "answer": "Record the instrument, reason for entry, exit, risk and result. Include mistakes and emotions so you can see what needs improvement.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-07",
+        "text": "Choose what to record in a trading journal"
+      }
+    ]
   },
   {
     "category": "getting-started",
     "id": "question-en-n010",
+    "topic": "topic-trading-system",
     "question": "What is the difference between mechanical and discretionary trading?",
     "label": "Mechanical vs discretionary trading",
-    "answer": "A mechanical system has explicit rules for each action. Discretionary trading allows judgement about the situation, but still needs rules and risk limits."
+    "answer": "A mechanical system has explicit rules for each action. Discretionary trading allows judgement about the situation, but still needs rules and risk limits.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-02",
+        "text": "Compare mechanical and discretionary trading rules"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-01",
+    "topic": "topic-risk-management",
     "question": "How are risk management and money management different?",
     "label": "Risk vs money management",
-    "answer": "Risk management sets limits on planned losses. Position sizing, often called money management, decides how much to trade while respecting those limits. The labels can overlap."
+    "answer": "Risk management sets limits on planned losses. Position sizing, often called money management, decides how much to trade while respecting those limits. The labels can overlap.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-01",
+        "text": "See how position size fits within risk limits"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-02",
+    "topic": "topic-risk-management",
     "question": "Why can good entries still lose money overall?",
     "label": "Trading losses",
-    "answer": "Risk may be too large, losses too big or trades taken without rules. A good entry cannot save an account if losses are not controlled."
+    "answer": "Risk may be too large, losses too big or trades taken without rules. A good entry cannot save an account if losses are not controlled.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-05",
+        "text": "Check whether each trade followed your risk rules"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-03",
+    "topic": "topic-risk-management",
     "question": "Why are several losses in a row dangerous?",
     "label": "Losing streaks",
-    "answer": "Losses reduce account equity, which also includes unrealised gains or losses on open positions. Risking a fixed percentage of lower equity means risking less money. Keeping or increasing the old dollar risk raises its share of the remaining equity. Set a limit before the series and recalculate quantity from current equity."
+    "answer": "Losses reduce account equity, which also includes unrealised gains or losses on open positions. Risking a fixed percentage of lower equity means risking less money. Keeping or increasing the old dollar risk raises its share of the remaining equity. Set a limit before the series and recalculate quantity from current equity.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-04",
+        "text": "Work through the effect of a losing streak"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-04",
+    "topic": "topic-risk-management",
     "question": "How much should I risk on one trade?",
     "label": "Risk per trade",
-    "answer": "CME Group illustrates the effect of a losing streak by comparing per-trade risk limits of 1% and 2% of account equity. It describes the 2% threshold as an arbitrary choice. Choose a limit that reflects an account decline you can tolerate, possible losing streaks and your other open trades."
+    "answer": "CME Group illustrates the effect of a losing streak by comparing per-trade risk limits of 1% and 2% of account equity. It describes the 2% threshold as an arbitrary choice. Choose a limit that reflects an account decline you can tolerate, possible losing streaks and your other open trades.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-01",
+        "text": "Choose a loss limit for each trade"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-05",
+    "topic": "topic-risk-management",
     "question": "How do I calculate my trade size?",
     "label": "Position sizing",
-    "answer": "Choose the planned exit and the amount you can afford to lose, then allow for costs and possible worse execution. Divide the remaining loss budget by the planned cash loss for one share, lot or contract. Use the product’s cash value per price unit when calculating that loss. Round down to an allowed size and skip the trade if even the minimum is too large."
+    "answer": "Choose the planned exit and the amount you can afford to lose, then allow for costs and possible worse execution. Divide the remaining loss budget by the planned cash loss for one share, lot or contract. Use the product’s cash value per price unit when calculating that loss. Round down to an allowed size and skip the trade if even the minimum is too large.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-02",
+        "text": "See a worked example of position sizing"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-06",
+    "topic": "topic-risk-management",
     "question": "Why set a stop-loss before entering?",
     "label": "Stop-loss order",
-    "answer": "A stop-loss instructs the platform to exit when a specified price condition occurs. Choosing the exit before entering ties it to the reason for the trade instead of hope that a loss will recover. The order does not guarantee an exact exit price."
+    "answer": "A stop-loss instructs the platform to exit when a specified price condition occurs. Choosing the exit before entering ties it to the reason for the trade instead of hope that a loss will recover. The order does not guarantee an exact exit price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-without-a-stop-loss#topic-01",
+        "text": "Calculate how much a delayed exit cost the trader"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-07",
+    "topic": "topic-risk-management",
     "question": "How does risk-reward affect the win rate I need?",
     "label": "Risk-reward and win rate",
-    "answer": "If the average win is three times the average loss before costs and there are no flat trades, one win covers three losses. That puts the break-even win rate at 25% before costs. Costs raise the required rate. Use actual average gains and losses rather than planned targets and stops."
+    "answer": "If the average win is three times the average loss before costs and there are no flat trades, one win covers three losses. That puts the break-even win rate at 25% before costs. Costs raise the required rate. Use actual average gains and losses rather than planned targets and stops.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/freeeducation#math",
+        "text": "See how risk-reward affects the required win rate"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-08",
+    "topic": "topic-risk-management",
     "question": "What is trading expectancy?",
     "label": "Trading expectancy",
-    "answer": "Expectancy is the average money result per trade, combining how often gains and losses occur with their sizes and costs. Compare rule-following trades separately from the result of every trade in the account."
+    "answer": "Expectancy is the average money result per trade, combining how often gains and losses occur with their sizes and costs. Compare rule-following trades separately from the result of every trade in the account.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-08",
+        "text": "Calculate trading expectancy from your results"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-risk-management-09",
+    "topic": "topic-risk-management",
     "question": "What does compounding mean in trading?",
     "label": "Compounding profits",
-    "answer": "Compounding in trading means retaining realised profits so they can help fund later trades. A fixed risk percentage then applies to the changing account base. Further losses reduce that base too."
+    "answer": "Compounding in trading means retaining realised profits so they can help fund later trades. A fixed risk percentage then applies to the changing account base. Further losses reduce that base too.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-04",
+        "text": "See how successive losses change account equity"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-n006",
+    "topic": "topic-risk-management",
     "question": "What are standard, mini and micro lots?",
     "label": "Forex lot sizes",
-    "answer": "For ordinary Forex trade sizing, a standard lot normally represents 100,000 units of the base currency, a mini lot 10,000 and a micro lot 1,000. The base currency is the first currency in the pair. Check the actual product’s contract size and permitted quantity step."
+    "answer": "For ordinary Forex trade sizing, a standard lot normally represents 100,000 units of the base currency, a mini lot 10,000 and a micro lot 1,000. The base currency is the first currency in the pair. Check the actual product’s contract size and permitted quantity step.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-02",
+        "text": "Compare standard, mini and micro lots"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-f004",
+    "topic": "topic-risk-management",
     "question": "Can different currency trades share the same risk?",
     "label": "Combined position risk",
-    "answer": "Yes. Several pairs can depend on the same US dollar move. A change in the dollar can therefore cause losses across multiple positions at once."
+    "answer": "Yes. Several pairs can depend on the same US dollar move. A change in the dollar can therefore cause losses across multiple positions at once.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-03",
+        "text": "Check total risk across open trades"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-01",
+    "topic": "topic-trade-management",
     "question": "What should I do after opening a trade?",
     "label": "Managing an open trade",
-    "answer": "Follow your planned exit, stop and profit-taking rules. Avoid changing the plan simply because you feel frightened or want a larger gain."
+    "answer": "Follow your planned exit, stop and profit-taking rules. Avoid changing the plan simply because you feel frightened or want a larger gain.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-06",
+        "text": "Check the open position and protective stop"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-02",
+    "topic": "topic-trade-management",
     "question": "What is a take-profit order?",
     "label": "Take-profit order",
-    "answer": "A take-profit instruction aims to close a trade at a chosen profit target. Its order type and available prices determine whether and how it executes; naming the target does not guarantee that the market reaches it."
+    "answer": "A take-profit instruction aims to close a trade at a chosen profit target. Its order type and available prices determine whether and how it executes; naming the target does not guarantee that the market reaches it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-02",
+        "text": "See how a take-profit order closes a trade"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-03",
+    "topic": "topic-trade-management",
     "question": "Where should I place a take-profit?",
     "label": "Profit target",
-    "answer": "For a take-profit, I look for areas where price may stall, such as resistance above a long position or support below a short position. I mark the chart level first and calculate the possible cash profit from there."
+    "answer": "For a take-profit, I look for areas where price may stall, such as resistance above a long position or support below a short position. I mark the chart level first and calculate the possible cash profit from there.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-02",
+        "text": "Choose a take-profit level from the price chart"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-04",
+    "topic": "topic-trade-management",
     "question": "How do I compare a trade's possible gain and loss?",
     "label": "Risk-reward ratio",
-    "answer": "Compare the planned money gain at the target with the planned money loss at the protective exit. Actual fills, partial exits and charges can change the result."
+    "answer": "Compare the planned money gain at the target with the planned money loss at the protective exit. Actual fills, partial exits and charges can change the result.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-02",
+        "text": "Compare the distances to a trade’s target and stop"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-05",
+    "topic": "topic-trade-management",
     "question": "What does moving a stop to break-even mean?",
     "label": "Break-even stop",
-    "answer": "It means moving the stop to the entry price. The trade may then close near its starting price, although fees and slippage can still leave a small loss."
+    "answer": "It means moving the stop to the entry price. The trade may then close near its starting price, although fees and slippage can still leave a small loss.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-03",
+        "text": "See which price counts as break-even after costs"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-06",
+    "topic": "topic-trade-management",
     "question": "Why can an early break-even stop hurt results?",
     "label": "Moving stops too early",
-    "answer": "An ordinary pullback can revisit the entry, trigger the stop and then continue towards the target. The stop can fill at a different price. Move it only when the conditions written before entry are met, such as a confirmed change in chart highs or lows that supports the new level."
+    "answer": "An ordinary pullback can revisit the entry, trigger the stop and then continue towards the target. The stop can fill at a different price. Move it only when the conditions written before entry are met, such as a confirmed change in chart highs or lows that supports the new level.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-03",
+        "text": "Check when to move a stop to break-even"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-07",
+    "topic": "topic-trade-management",
     "question": "How far away should a trailing stop be?",
     "label": "Trailing stop",
-    "answer": "A trailing stop follows price when it moves in your favour. Compare its distance with the instrument’s ordinary price swings. A small distance can trigger during a normal pullback. A larger distance gives price more room to move but can give back more of any open profit. Test the distance with your exit rule."
+    "answer": "A trailing stop follows price when it moves in your favour. Compare its distance with the instrument’s ordinary price swings. A small distance can trigger during a normal pullback. A larger distance gives price more room to move but can give back more of any open profit. Test the distance with your exit rule.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trade-management#topic-05",
+        "text": "See how a trailing stop follows price"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trade-management-08",
+    "topic": "topic-trade-management",
     "question": "What is hedging?",
     "label": "Hedging a position",
-    "answer": "Hedging uses another trade or contract to reduce an existing risk. For example, a producer may use a contract to protect the price of a future sale. The hedge has its own terms and costs; it does not guarantee a profit or remove every risk."
+    "answer": "Hedging uses another trade or contract to reduce an existing risk. For example, a producer may use a contract to protect the price of a future sale. The hedge has its own terms and costs; it does not guarantee a profit or remove every risk.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-01",
+        "text": "See how a derivative can hedge an existing risk"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-averaging-martingale-01",
+    "topic": "topic-averaging-martingale",
     "question": "How does buying more change my average price?",
     "label": "Average purchase price",
-    "answer": "Buying below your current average lowers it, and buying above it raises it. Divide the total cost of the units you now hold by the number of those units. Adding to the position also increases the amount you own and the money exposed to price moves."
+    "answer": "Buying below your current average lowers it, and buying above it raises it. Divide the total cost of the units you now hold by the number of those units. Adding to the position also increases the amount you own and the money exposed to price moves.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/averaging-martingale#topic-01",
+        "text": "Calculate your average entry price"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-averaging-martingale-02",
+    "topic": "topic-averaging-martingale",
     "question": "Why can buying more of a falling asset be risky?",
     "label": "Averaging down",
-    "answer": "If the price keeps falling, the larger position loses more money. A lower average purchase price does not protect the account by itself."
+    "answer": "If the price keeps falling, the larger position loses more money. A lower average purchase price does not protect the account by itself.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/averaging-martingale#topic-02",
+        "text": "See how adding to a loss changes your exposure"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-averaging-martingale-03",
+    "topic": "topic-averaging-martingale",
     "question": "Why do traders want to add to a losing position?",
     "label": "Adding to a losing trade",
-    "answer": "It can be difficult to admit a mistake and take the loss. Buying more in the hope of getting even can replace a planned decision with an emotional one."
+    "answer": "It can be difficult to admit a mistake and take the loss. Buying more in the hope of getting even can replace a planned decision with an emotional one.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/averaging-martingale#topic-04",
+        "text": "Distinguish a planned addition from trying to recover a loss"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-averaging-martingale-04",
+    "topic": "topic-averaging-martingale",
     "question": "Why is martingale risky?",
     "label": "Martingale strategy",
-    "answer": "Martingale increases the stake after a loss. With doubling, sizes grow as 1, 2, 4, 8 and so on, so a long losing streak can quickly exhaust an account."
+    "answer": "Martingale increases the stake after a loss. With doubling, sizes grow as 1, 2, 4, 8 and so on, so a long losing streak can quickly exhaust an account.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/averaging-martingale#topic-03",
+        "text": "Work through a Martingale losing streak"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-averaging-martingale-05",
+    "topic": "topic-averaging-martingale",
     "question": "How is a planned addition different from rescuing a losing trade?",
     "label": "Planned position additions",
-    "answer": "A planned addition is decided in advance with a limit on the total loss. Trying to rescue a trade often starts after losses and may lack that limit."
+    "answer": "A planned addition is decided in advance with a limit on the total loss. Trying to rescue a trade often starts after losses and may lack that limit.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/averaging-martingale#topic-04",
+        "text": "Plan your additions before entering a trade"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-01",
+    "topic": "topic-trading-psychology",
     "question": "How can emotions interfere with a trading plan?",
     "label": "Trading emotions",
-    "answer": "Emotions can replace the stated reason for a trade with excitement or a wish to recover a loss. Explain the conditions before placing an order."
+    "answer": "Emotions can replace the stated reason for a trade with excitement or a wish to recover a loss. Explain the conditions before placing an order.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-01",
+        "text": "Check how psychology affects your trading rules"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-02",
+    "topic": "topic-trading-psychology",
     "question": "How is systematic trading different from gambling?",
     "label": "Trading vs gambling",
-    "answer": "Systematic trading uses stated conditions rather than excitement or hope. You should be able to explain the reason before placing the order, and the method still needs sound evidence; following weak rules consistently does not make them profitable."
+    "answer": "Systematic trading uses stated conditions rather than excitement or hope. You should be able to explain the reason before placing the order, and the method still needs sound evidence; following weak rules consistently does not make them profitable.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-01",
+        "text": "Check how psychology affects your trading rules"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-03",
+    "topic": "topic-trading-psychology",
     "question": "What is trading tilt?",
     "label": "Fear, greed and tilt",
-    "answer": "Tilt is frustration or agitation that makes following your rules difficult. It can lead to entries without a signal, increased quantity after losses or ignored stopping conditions. Stop new entries when you cannot follow the plan."
+    "answer": "Tilt is frustration or agitation that makes following your rules difficult. It can lead to entries without a signal, increased quantity after losses or ignored stopping conditions. Stop new entries when you cannot follow the plan.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-04",
+        "text": "Spot tilt and the urge to win a loss back"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-04",
+    "topic": "topic-trading-psychology",
     "question": "What is FOMO in trading?",
     "label": "FOMO trading",
-    "answer": "FOMO is fear of missing out on a profitable move. It can push you to buy after a sharp rise without a plan instead of waiting for a suitable trade."
+    "answer": "FOMO is fear of missing out on a profitable move. It can push you to buy after a sharp rise without a plan instead of waiting for a suitable trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-05",
+        "text": "Recognise fear of missing a price move"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-05",
+    "topic": "topic-trading-psychology",
     "question": "How do I use crowd emotions to interpret the activity of large traders?",
     "label": "Crowd behaviour",
-    "answer": "I use crowd behaviour as one way to interpret how large positions may be built or closed. It is a model for reading the market, and this alone does not tell me who placed an order."
+    "answer": "I use crowd behaviour as one way to interpret how large positions may be built or closed. It is a model for reading the market, and this alone does not tell me who placed an order.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/why-traders-buy-high-and-sell-low#topic-01",
+        "text": "See why a fund might sell shares as the price rises"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-06",
+    "topic": "topic-trading-psychology",
     "question": "What thinking mistakes can affect a trader?",
     "label": "Trading biases",
-    "answer": "You may look only for evidence that supports your idea, fixate on the entry price or follow the crowd. These habits make a trade harder to assess calmly."
+    "answer": "You may look only for evidence that supports your idea, fixate on the entry price or follow the crowd. These habits make a trade harder to assess calmly.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-06",
+        "text": "Check common thinking biases before you trade"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-07",
+    "topic": "topic-trading-psychology",
     "question": "Is every losing trade a mistake?",
     "label": "Loss vs mistake",
-    "answer": "No. A trade that follows the rules can still lose. To identify a mistake, compare your actions with the plan rather than judging by the result alone."
+    "answer": "No. A trade that follows the rules can still lose. To identify a mistake, compare your actions with the plan rather than judging by the result alone.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-07",
+        "text": "Review your decision separately from the result"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-08",
+    "topic": "topic-trading-psychology",
     "question": "How can I reduce emotional trading?",
     "label": "Emotional control",
-    "answer": "Write down entry conditions, risk and reasons to take a break before trading. Review results later, when the immediate emotions have eased."
+    "answer": "Write down entry conditions, risk and reasons to take a break before trading. Review results later, when the immediate emotions have eased.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-08",
+        "text": "Reduce decisions driven by fear or excitement"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-trading-psychology-09",
+    "topic": "topic-trading-psychology",
     "question": "Does a trader's attitude to risk change with experience?",
     "label": "Learning to accept losses",
-    "answer": "I discuss how losses can turn early carelessness into excessive fear. Traders can respond to experience in different ways. Check your trading rules and how you apply them when a trade is losing."
+    "answer": "I discuss how losses can turn early carelessness into excessive fear. Traders can respond to experience in different ways. Check your trading rules and how you apply them when a trade is losing.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-07",
+        "text": "See how trading losses can change attitudes to risk"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-f095",
+    "topic": "topic-trading-psychology",
     "question": "Why is it hard to close a trade I have already put money into?",
     "label": "Sunk cost bias",
-    "answer": "You may want to justify earlier spending or recover losses. Money already spent does not make the remaining trade better; assess its current conditions."
+    "answer": "You may want to justify earlier spending or recover losses. Money already spent does not make the remaining trade better; assess its current conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-06",
+        "text": "Recognise sunk-cost thinking in a losing trade"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-f096",
+    "topic": "topic-trading-psychology",
     "question": "Why can several wins lead to excessive risk?",
     "label": "Winning streaks",
-    "answer": "A winning streak can make you expect more success and increase trade size. A few recent wins are not enough to evaluate a whole system."
+    "answer": "A winning streak can make you expect more success and increase trade size. A few recent wins are not enough to evaluate a whole system.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-03",
+        "text": "Recognise overconfidence after a winning streak"
+      }
+    ]
   },
   {
     "category": "risk-psychology",
     "id": "question-en-f097",
+    "topic": "topic-trading-psychology",
     "question": "Does price have to rise after falling several times?",
     "label": "Gambler's fallacy",
-    "answer": "No. The number of previous falls does not determine the next move. Expecting a reversal just because of a streak is called the gambler's fallacy."
+    "answer": "No. The number of previous falls does not determine the next move. Expecting a reversal just because of a streak is called the gambler's fallacy.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-psychology#topic-06",
+        "text": "Check the assumption that a losing streak must end soon"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-01",
+    "topic": "topic-chart-reading",
     "question": "What is technical analysis?",
     "label": "Technical analysis",
-    "answer": "It studies price charts and trading volume to assess market movement. Traders use it to identify possible conditions for a trade."
+    "answer": "It studies price charts and trading volume to assess market movement. Traders use it to identify possible conditions for a trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-01",
+        "text": "Read time and price on a chart"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-02",
+    "topic": "topic-chart-reading",
     "question": "How are line, bar and candlestick charts different?",
     "label": "Types of price charts",
-    "answer": "A line chart usually connects closing prices, although its input can be changed. Ordinary bars and candles also show the opening price and the highest and lowest prices for the period. Check the settings before comparing their shapes."
+    "answer": "A line chart usually connects closing prices, although its input can be changed. Ordinary bars and candles also show the opening price and the highest and lowest prices for the period. Check the settings before comparing their shapes.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-02",
+        "text": "Compare line charts, bars and candlesticks"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-03",
+    "topic": "topic-chart-reading",
     "question": "Do bars and candles show different data?",
     "label": "Bars vs candles",
-    "answer": "Ordinary bars and candles show the same opening, highest, lowest and closing prices for a period, with different drawings. Some bar settings omit the opening price. Synthetic charts can show calculated prices rather than the original recorded prices."
+    "answer": "Ordinary bars and candles show the same opening, highest, lowest and closing prices for a period, with different drawings. Some bar settings omit the opening price. Synthetic charts can show calculated prices rather than the original recorded prices.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-02",
+        "text": "Compare the prices shown by bars and candles"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-04",
+    "topic": "topic-chart-reading",
     "question": "What is a timeframe?",
     "label": "Chart timeframe",
-    "answer": "It is the period covered by one candle or bar. On an hourly chart, each candle represents one hour of price movement."
+    "answer": "It is the period covered by one candle or bar. On an hourly chart, each candle represents one hour of price movement.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-03",
+        "text": "See how a timeframe groups price data"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-05",
+    "topic": "topic-chart-reading",
     "question": "Why look at more than one timeframe?",
     "label": "Multiple timeframes",
-    "answer": "A higher timeframe shows the broader movement. A lower one can help examine an entry more closely, keeping the trade in context."
+    "answer": "A higher timeframe shows the broader movement. A lower one can help examine an entry more closely, keeping the trade in context.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/price-action#timeframes",
+        "text": "See how three five-minute candles form one 15-minute candle"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-06",
+    "topic": "topic-chart-reading",
     "question": "What is a trend, and what is a range?",
     "label": "Trend vs range",
-    "answer": "A trend is a sustained move mainly up or down. A range is movement between boundaries without a clear lasting direction."
+    "answer": "A trend is a sustained move mainly up or down. A range is movement between boundaries without a clear lasting direction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-04",
+        "text": "Tell a trend from a range or pullback"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-07",
+    "topic": "topic-chart-reading",
     "question": "Why treat support and resistance as zones?",
     "label": "Support and resistance",
-    "answer": "Price may react near a previous level without reaching the exact same price. I look at the area where those reactions occurred and mark it as a zone."
+    "answer": "Price may react near a previous level without reaching the exact same price. I look at the area where those reactions occurred and mark it as a zone.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/support-and-resistance-levels#topic-02",
+        "text": "Mark support and resistance zones"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-08",
+    "topic": "topic-chart-reading",
     "question": "How do I trade from one level to another?",
     "label": "Trading between levels",
-    "answer": "I look for an entry near a meaningful zone and a target near the next one. I also plan where to exit if the idea fails."
+    "answer": "I look for an entry near a meaningful zone and a target near the next one. I also plan where to exit if the idea fails.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/support-and-resistance-levels#entry-risk",
+        "text": "Compare risk and potential profit at two entry prices"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-09",
+    "topic": "topic-chart-reading",
     "question": "What is a trend channel?",
     "label": "Trend channel",
-    "answer": "A price channel is an area between two roughly parallel boundaries that follow swings in price. It can slope up, slope down or run sideways."
+    "answer": "A price channel is an area between two roughly parallel boundaries that follow swings in price. It can slope up, slope down or run sideways.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-06",
+        "text": "Draw a price channel around a move"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-10",
+    "topic": "topic-chart-reading",
     "question": "How is a pullback different from an impulse?",
     "label": "Impulse and pullback",
-    "answer": "An impulse advances the main move. A pullback temporarily moves in the opposite direction and gives back part of that move."
+    "answer": "An impulse advances the main move. A pullback temporarily moves in the opposite direction and gives back part of that move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-04",
+        "text": "Tell an impulse from a pullback"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-11",
+    "topic": "topic-chart-reading",
     "question": "Why check levels before trading a pattern?",
     "label": "Chart pattern context",
-    "answer": "A chart pattern shows only part of what is happening. I look at levels and volume to see where the pattern formed and how price behaves there."
+    "answer": "A chart pattern shows only part of what is happening. I look at levels and volume to see where the pattern formed and how price behaves there.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-07",
+        "text": "Check the level and reaction before trading a pattern"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-reading-12",
+    "topic": "topic-chart-reading",
     "question": "How does volume help with chart analysis?",
     "label": "Volume on a chart",
-    "answer": "Volume measures quantity traded in the selected data source. Compare that quantity with how far price moved and how it reacted near a level. More trading alone does not establish the next direction."
+    "answer": "Volume measures quantity traded in the selected data source. Compare that quantity with how far price moved and how it reacted near a level. More trading alone does not establish the next direction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-reading#topic-07",
+        "text": "Compare volume with how far price moves"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-breakout-strategy-01",
+    "topic": "topic-breakout-strategy",
     "question": "What is a breakout?",
     "label": "Price breakout",
-    "answer": "It is a move beyond a support or resistance zone. Traders then check whether price stays beyond the boundary or quickly returns."
+    "answer": "It is a move beyond a support or resistance zone. Traders then check whether price stays beyond the boundary or quickly returns.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-01",
+        "text": "Define what counts as a breakout"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-breakout-strategy-02",
+    "topic": "topic-breakout-strategy",
     "question": "How can I spot a false breakout?",
     "label": "False breakout",
-    "answer": "Price moves beyond a level and then returns to the previous area. I check volume, whether price holds beyond the level and what happens next."
+    "answer": "Price moves beyond a level and then returns to the previous area. I check volume, whether price holds beyond the level and what happens next.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-02",
+        "text": "Distinguish a false breakout from continuation"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-breakout-strategy-03",
+    "topic": "topic-breakout-strategy",
     "question": "Why can price break a level and quickly turn back?",
     "label": "Stops beyond a level",
-    "answer": "Triggered stop-market orders can strengthen the first move through a level when the resulting orders fill. In one study of a currency dealer’s orders, stop-loss orders clustered near round numbers. For stocks, reaching the stop price turns a stop order into a market order and a stop-limit order into a limit order, which may remain unfilled. If opposing orders absorb the extra buying or selling and the move loses momentum, price can return through the level."
+    "answer": "Triggered stop-market orders can strengthen the first move through a level when the resulting orders fill. In one study of a currency dealer’s orders, stop-loss orders clustered near round numbers. For stocks, reaching the stop price turns a stop order into a market order and a stop-limit order into a limit order, which may remain unfilled. If opposing orders absorb the extra buying or selling and the move loses momentum, price can return through the level.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-03",
+        "text": "See why stops can trigger beyond a level"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-breakout-strategy-04",
+    "topic": "topic-breakout-strategy",
     "question": "What is a retest?",
     "label": "Breakout retest",
-    "answer": "It is a return to a level after price has broken through it. The return helps show whether price behaves differently around that zone. Two charts in the course show how to tell whether a pullback reached the breakout level."
+    "answer": "It is a return to a level after price has broken through it. The return helps show whether price behaves differently around that zone. Two charts in the course show how to tell whether a pullback reached the breakout level.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-04",
+        "text": "Check the price reaction on a retest"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-breakout-strategy-05",
+    "topic": "topic-breakout-strategy",
     "question": "Where do I place the stop and target in my failed-breakout example?",
     "label": "Breakout stop and target",
-    "answer": "In my example of a buy after a failed break downwards, the low of the failed break helps me decide where the idea would be invalidated. I use an opposing price area as a possible profit target. These reference points depend on the setup, and the actual exit can fill at a different price."
+    "answer": "In my example of a buy after a failed break downwards, the low of the failed break helps me decide where the idea would be invalidated. I use an opposing price area as a possible profit target. These reference points depend on the setup, and the actual exit can fill at a different price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-05",
+        "text": "Plan your stop and target for a breakout"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-01",
+    "topic": "topic-candlestick-patterns",
     "question": "What does a candlestick show?",
     "label": "Japanese candlestick",
-    "answer": "It shows the open, close, high and low over a chosen period. The body spans the open and close; the wicks reach the highest and lowest prices."
+    "answer": "It shows the open, close, high and low over a chosen period. The body spans the open and close; the wicks reach the highest and lowest prices.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-01",
+        "text": "Read the open, high, low and close of a candle"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-02",
+    "topic": "topic-candlestick-patterns",
     "question": "What makes a candle bullish or bearish?",
     "label": "Bullish vs bearish candle",
-    "answer": "A bullish candle closes above its opening price. A bearish candle closes below it. Colours can be changed, so the prices matter more than the colour."
+    "answer": "A bullish candle closes above its opening price. A bearish candle closes below it. Colours can be changed, so the prices matter more than the colour.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-01",
+        "text": "Tell a bullish candle from a bearish candle"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-03",
+    "topic": "topic-candlestick-patterns",
     "question": "What is a pin bar?",
     "label": "Pin bar",
-    "answer": "A pin bar has a small body near one end, a dominant long wick at the other and a relatively short opposite wick. Price moved toward the long wick but returned before the candle closed. Its shape alone does not confirm a reversal."
+    "answer": "A pin bar has a small body near one end, a dominant long wick at the other and a relatively short opposite wick. Price moved toward the long wick but returned before the candle closed. Its shape alone does not confirm a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-03",
+        "text": "Identify a pin bar on a chart"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-04",
+    "topic": "topic-candlestick-patterns",
     "question": "What is an engulfing pattern?",
     "label": "Engulfing candle",
-    "answer": "It is a two-candle pattern in which the second body covers the first in the opposite direction. Its meaning depends on location and the next price move."
+    "answer": "It is a two-candle pattern in which the second body covers the first in the opposite direction. Its meaning depends on location and the next price move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-04",
+        "text": "Tell an engulfing pattern from a harami"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-05",
+    "topic": "topic-candlestick-patterns",
     "question": "How are a hammer, doji and evening star different?",
     "label": "Hammer, doji and evening star",
-    "answer": "A hammer has a small body near the high and a long lower wick after a decline. A doji closes at or near its opening price. An evening star forms after a rise: a strong rising candle is followed by a small-bodied candle and then a falling candle that closes well inside the first candle's body."
+    "answer": "A hammer has a small body near the high and a long lower wick after a decline. A doji closes at or near its opening price. An evening star forms after a rise: a strong rising candle is followed by a small-bodied candle and then a falling candle that closes well inside the first candle's body.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-05",
+        "text": "Read doji and star patterns in context"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-candlestick-patterns-06",
+    "topic": "topic-candlestick-patterns",
     "question": "Is one candle enough to enter a trade?",
     "label": "Candlestick confirmation",
-    "answer": "The same candle can form in very different conditions. I also check the level, volume and how price reacts next."
+    "answer": "The same candle can form in very different conditions. I also check the level, volume and how price reacts next.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/price-action#confirmation-and-failure",
+        "text": "Compare two outcomes after the same pin bar at support"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-n020",
+    "topic": "topic-candlestick-patterns",
     "question": "What is a harami?",
     "label": "Harami pattern",
-    "answer": "It is a two-candle pattern where the smaller candle's body sits within the previous larger body. It may show a pause, but does not confirm a reversal by itself."
+    "answer": "It is a two-candle pattern where the smaller candle's body sits within the previous larger body. It may show a pause, but does not confirm a reversal by itself.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-04",
+        "text": "Tell an engulfing pattern from a harami"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-f018",
+    "topic": "topic-candlestick-patterns",
     "question": "How is a hanging man different from a hammer?",
     "label": "Hanging man vs hammer",
-    "answer": "Their shapes are similar: a small body with a long lower wick. A hammer is considered after a fall; a hanging man after a rise."
+    "answer": "Their shapes are similar: a small body with a long lower wick. A hammer is considered after a fall; a hanging man after a rise.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/candlestick-patterns#topic-03",
+        "text": "Tell a hanging man from a hammer"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-01",
+    "topic": "topic-chart-patterns",
     "question": "What is a chart pattern?",
     "label": "Trading patterns",
-    "answer": "It is a recognisable price shape, such as a double top or triangle."
+    "answer": "It is a recognisable price shape, such as a double top or triangle.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-intro",
+        "text": "See how chart patterns are used to check setups"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-02",
+    "topic": "topic-chart-patterns",
     "question": "How do reversal and continuation patterns differ?",
     "label": "Reversal vs continuation",
-    "answer": "A reversal pattern points to a possible change in direction. A continuation pattern suggests a pause before the existing move resumes. Both need further checking."
+    "answer": "A reversal pattern points to a possible change in direction. A continuation pattern suggests a pause before the existing move resumes. Both need further checking.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-01",
+        "text": "Tell reversal patterns from continuation patterns"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-03",
+    "topic": "topic-chart-patterns",
     "question": "How is a head-and-shoulders pattern confirmed?",
     "label": "Head and shoulders",
-    "answer": "A usual head-and-shoulders pattern has three peaks, with the middle peak higher. Its neckline joins the intervening lows; a break below that boundary completes the proposed reversal pattern. The shape and break do not guarantee further decline."
+    "answer": "A usual head-and-shoulders pattern has three peaks, with the middle peak higher. Its neckline joins the intervening lows; a break below that boundary completes the proposed reversal pattern. The shape and break do not guarantee further decline.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-02",
+        "text": "Check what confirms a head-and-shoulders pattern"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-04",
+    "topic": "topic-chart-patterns",
     "question": "Do two peaks or lows always mean a reversal?",
     "label": "Double top and bottom",
-    "answer": "No. Price can remain in a range and continue the earlier move. Watch the level between the peaks or lows and how price behaves after it breaks."
+    "answer": "No. Price can remain in a range and continue the earlier move. Watch the level between the peaks or lows and how price behaves after it breaks.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-02",
+        "text": "Check what confirms a double top or bottom"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-05",
+    "topic": "topic-chart-patterns",
     "question": "What types of triangle patterns are there?",
     "label": "Triangle patterns",
-    "answer": "All three have narrowing boundaries. An ascending triangle has a roughly flat top and rising lows. A descending triangle has a roughly flat bottom and falling highs. A symmetrical triangle has falling highs and rising lows."
+    "answer": "All three have narrowing boundaries. An ascending triangle has a roughly flat top and rising lows. A descending triangle has a roughly flat bottom and falling highs. A symmetrical triangle has falling highs and rising lows.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-03",
+        "text": "Compare the main triangle patterns"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-06",
+    "topic": "topic-chart-patterns",
     "question": "How is a flag different from a pennant?",
     "label": "Flag vs pennant",
-    "answer": "Both are pauses after a strong move. A flag has roughly parallel boundaries; a pennant has boundaries that converge."
+    "answer": "Both are pauses after a strong move. A flag has roughly parallel boundaries; a pennant has boundaries that converge.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-04",
+        "text": "Tell a flag from a pennant"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-07",
+    "topic": "topic-chart-patterns",
     "question": "What is a cup-and-handle pattern?",
     "label": "Cup and handle",
-    "answer": "Price forms a rounded decline and recovery resembling a cup, followed by a smaller pullback near its upper area called the handle. A break above the handle is the proposed completion condition. A familiar shape does not guarantee continuation."
+    "answer": "Price forms a rounded decline and recovery resembling a cup, followed by a smaller pullback near its upper area called the handle. A break above the handle is the proposed completion condition. A familiar shape does not guarantee continuation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-04",
+        "text": "Recognise a cup-and-handle pattern"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-08",
+    "topic": "topic-chart-patterns",
     "question": "What is a 1-2-3 pattern?",
     "label": "1-2-3 reversal",
-    "answer": "In a bullish example, point one is a low, two is the rebound high and three is a higher low. A break above two completes the proposed reversal. Entering at three is earlier and risks acting before that condition occurs; the bearish version reverses the directions."
+    "answer": "In a bullish example, point one is a low, two is the rebound high and three is a higher low. A break above two completes the proposed reversal. Entering at three is earlier and risks acting before that condition occurs; the bearish version reverses the directions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-05",
+        "text": "Compare entry points in a 1-2-3 pattern"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-chart-patterns-09",
+    "topic": "topic-chart-patterns",
     "question": "Is a chart shape enough to open a trade?",
     "label": "Pattern entry signals",
-    "answer": "Before I trade a chart pattern, I also check the price level, volume, market reaction and where my stop would go. Similar shapes can lead to different outcomes."
+    "answer": "Before I trade a chart pattern, I also check the price level, volume, market reaction and where my stop would go. Similar shapes can lead to different outcomes.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-06",
+        "text": "Check a chart pattern’s breakout and target reference"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-n017",
+    "topic": "topic-chart-patterns",
     "question": "What is a wedge pattern?",
     "label": "Rising and falling wedge",
-    "answer": "A wedge has two narrowing boundaries sloping in the same direction. A rising or falling wedge may suggest weakening movement, but the breakout still needs checking."
+    "answer": "A wedge has two narrowing boundaries sloping in the same direction. A rising or falling wedge may suggest weakening movement, but the breakout still needs checking.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-03",
+        "text": "Identify a wedge on a chart"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-elliott-waves-01",
+    "topic": "topic-elliott-waves",
     "question": "What is Elliott Wave Theory?",
     "label": "Elliott Wave basics",
-    "answer": "It labels directional movement and pullbacks as waves nested within larger waves. The basic teaching model has a five-wave phase followed by an A–B–C correction, but corrections can be more complex. A count is an interpretation, not a guaranteed future sequence."
+    "answer": "It labels directional movement and pullbacks as waves nested within larger waves. The basic teaching model has a five-wave phase followed by an A–B–C correction, but corrections can be more complex. A count is an interpretation, not a guaranteed future sequence.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/elliott-waves#topic-01",
+        "text": "See how Elliott Wave Theory labels price moves"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-elliott-waves-02",
+    "topic": "topic-elliott-waves",
     "question": "How do Elliott waves relate to trader emotions?",
     "label": "Wave psychology",
-    "answer": "The theory interprets its patterns as changes in crowd confidence. A wave label does not measure any participant’s emotions."
+    "answer": "The theory interprets its patterns as changes in crowd confidence. A wave label does not measure any participant’s emotions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/elliott-waves#topic-01",
+        "text": "See how Elliott Wave Theory labels price moves"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-elliott-waves-03",
+    "topic": "topic-elliott-waves",
     "question": "Why can people count Elliott waves differently?",
     "label": "Wave-counting mistakes",
-    "answer": "Different starts, levels within the wave hierarchy and boundaries of an unfinished correction can produce different counts. Record those choices and the price condition that would invalidate the count before viewing later prices. Renumbering after the outcome does not prove the earlier count was useful."
+    "answer": "Different starts, levels within the wave hierarchy and boundaries of an unfinished correction can produce different counts. Record those choices and the price condition that would invalidate the count before viewing later prices. Renumbering after the outcome does not prove the earlier count was useful.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/elliott-waves#topic-06",
+        "text": "Check a wave count before seeing what happens next"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-fibonacci-levels-01",
+    "topic": "topic-fibonacci-levels",
     "question": "What do Fibonacci retracement levels show?",
     "label": "Fibonacci retracement",
-    "answer": "They mark fractions of one selected price movement. A 61.8% retracement gives back that fraction of the move, not necessarily 61.8% of the asset’s value. The marks are references to observe, not compulsory turning points."
+    "answer": "They mark fractions of one selected price movement. A 61.8% retracement gives back that fraction of the move, not necessarily 61.8% of the asset’s value. The marks are references to observe, not compulsory turning points.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-01",
+        "text": "See where common Fibonacci retracement levels come from"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-fibonacci-levels-02",
+    "topic": "topic-fibonacci-levels",
     "question": "How do I draw a Fibonacci retracement?",
     "label": "Drawing Fibonacci levels",
-    "answer": "Choose a clear price move and mark its start and end. Changing those points also changes the levels shown on the chart."
+    "answer": "Choose a clear price move and mark its start and end. Changing those points also changes the levels shown on the chart.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-02",
+        "text": "Draw a Fibonacci retracement on a price move"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-fibonacci-levels-03",
+    "topic": "topic-fibonacci-levels",
     "question": "Does price always turn at 61.8%?",
     "label": "61.8% retracement",
-    "answer": "No. A 61.8% retracement describes the fraction of the selected move given back; it does not force a reversal or establish the strongest entry level."
+    "answer": "No. A 61.8% retracement describes the fraction of the selected move given back; it does not force a reversal or establish the strongest entry level.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-01",
+        "text": "Check how to use the 61.8% retracement as a price reference"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-fibonacci-levels-04",
+    "topic": "topic-fibonacci-levels",
     "question": "How can you apply my approach when you draw a Fibonacci retracement?",
     "label": "Fibonacci trade setup",
-    "answer": "In my course example, I check a price area, how price responds and how much trading takes place. When you draw Fibonacci retracement levels, choose the move first, then define the reaction you need and what would cancel the idea."
+    "answer": "In my course example, I check a price area, how price responds and how much trading takes place. When you draw Fibonacci retracement levels, choose the move first, then define the reaction you need and what would cancel the idea.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-06",
+        "text": "Check price and volume at a Fibonacci level"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-fibonacci-levels-05",
+    "topic": "topic-fibonacci-levels",
     "question": "Why combine Fibonacci with volume?",
     "label": "Fibonacci and volume",
-    "answer": "Volume is the quantity traded in the selected source. Read it with the response of price near the chosen reference area: a large quantity alone does not confirm a reversal."
+    "answer": "Volume is the quantity traded in the selected source. Read it with the response of price near the chosen reference area: a large quantity alone does not confirm a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-06",
+        "text": "Check price and volume at a Fibonacci level"
+      }
+    ]
   },
   {
     "category": "chart-analysis",
     "id": "question-en-f033",
+    "topic": "topic-fibonacci-levels",
     "question": "How is a Fibonacci extension different from a retracement?",
     "label": "Fibonacci extension",
-    "answer": "A retracement measures the part of a selected move given back. In a three-point extension, A and B mark the start and end of the original move. The projection starts at C, where the pullback ends, and extends a chosen multiple of the distance from A to B in the original direction. Depending on that start and multiplier, the projected price need not lie outside the original range."
+    "answer": "A retracement measures the part of a selected move given back. In a three-point extension, A and B mark the start and end of the original move. The projection starts at C, where the pullback ends, and extends a chosen multiple of the distance from A to B in the original direction. Depending on that start and multiplier, the projected price need not lie outside the original range.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-03",
+        "text": "Work through a Fibonacci retracement and extension"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-trading-indicators-01",
+    "topic": "topic-trading-indicators",
     "question": "What is a trading indicator?",
     "label": "Trading indicators",
-    "answer": "It is a calculation based on market data, usually price or volume."
+    "answer": "It is a calculation based on market data, usually price or volume.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-indicators#topic-intro",
+        "text": "See what trading indicators can measure"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-trading-indicators-02",
+    "topic": "topic-trading-indicators",
     "question": "Is an indicator crossover enough to trade?",
     "label": "Indicator crossovers",
-    "answer": "I don’t enter on an indicator crossover alone. I also look at levels and volume because crossovers can repeat without a sustained price move."
+    "answer": "I don’t enter on an indicator crossover alone. I also look at levels and volume because crossovers can repeat without a sustained price move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-indicators#topic-05",
+        "text": "Choose an indicator for the question you need answered"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-trading-indicators-03",
+    "topic": "topic-trading-indicators",
     "question": "What is divergence in trading?",
     "label": "Indicator divergence",
-    "answer": "Divergence means price and an indicator are not making matching highs or lows. It can suggest that the price movement is losing strength, but it is not a complete entry signal."
+    "answer": "Divergence means price and an indicator are not making matching highs or lows. It can suggest that the price movement is losing strength, but it is not a complete entry signal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-indicators#topic-04",
+        "text": "Recognise divergence between price and an indicator"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-trading-indicators-04",
+    "topic": "topic-trading-indicators",
     "question": "Does divergence guarantee a reversal?",
     "label": "Divergence confirmation",
-    "answer": "No. A strong trend can continue through several divergences. Define what price response would confirm the idea and what would invalidate it; a disagreement alone is not confirmation that the market has turned."
+    "answer": "No. A strong trend can continue through several divergences. Define what price response would confirm the idea and what would invalidate it; a disagreement alone is not confirmation that the market has turned.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-06",
+        "text": "See why a trend can continue after RSI divergence"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-trading-indicators-05",
+    "topic": "topic-trading-indicators",
     "question": "Which indicators do I find useful?",
     "label": "Indicators in chart reading",
-    "answer": "Trading volume is central to how I read a chart. I use calculated indicators when they help me see something specific."
+    "answer": "Trading volume is central to how I read a chart. I use calculated indicators when they help me see something specific.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/best-trading-indicators-for-beginners#topic-01",
+        "text": "See how I compare a moving average and trading volume on one chart"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-adx-indicator-01",
+    "topic": "topic-adx-indicator",
     "question": "What does ADX measure?",
     "label": "ADX indicator",
-    "answer": "ADX measures the strength of directional movement. It can be high during a rise or a fall."
+    "answer": "ADX measures the strength of directional movement. It can be high during a rise or a fall.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-01",
+        "text": "See what ADX and the DI lines measure"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-adx-indicator-02",
+    "topic": "topic-adx-indicator",
     "question": "What does a high or low ADX mean?",
     "label": "ADX trend strength",
-    "answer": "Wilder’s ADX guidelines use readings below 20 for a weak or absent trend and readings above 25 for a strong trend. A high reading does not choose direction or prove that a move has ended."
+    "answer": "Wilder’s ADX guidelines use readings below 20 for a weak or absent trend and readings above 25 for a strong trend. A high reading does not choose direction or prove that a move has ended.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-04",
+        "text": "Interpret low and high ADX readings"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-adx-indicator-03",
+    "topic": "topic-adx-indicator",
     "question": "What are +DI and −DI?",
     "label": "ADX directional lines",
-    "answer": "These lines describe upward and downward directional movement. ADX measures the strength of that movement, so the lines serve different purposes."
+    "answer": "These lines describe upward and downward directional movement. ADX measures the strength of that movement, so the lines serve different purposes.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-01",
+        "text": "See how the DI lines describe direction"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-adx-indicator-04",
+    "topic": "topic-adx-indicator",
     "question": "Can ADX help distinguish a trend from a range?",
     "label": "ADX trend filter",
-    "answer": "It can help describe whether movement is strongly directional or weak. That can guide the choice of approach, but does not provide a trade by itself."
+    "answer": "It can help describe whether movement is strongly directional or weak. That can guide the choice of approach, but does not provide a trade by itself.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-06",
+        "text": "Use ADX to filter for trend strength"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-adx-indicator-05",
+    "topic": "topic-adx-indicator",
     "question": "Does a high ADX mean I should buy?",
     "label": "ADX trade direction",
-    "answer": "No. ADX measures directional strength without choosing its side. It can rise while price falls. Read direction separately from +DI and −DI and from price highs and lows. In the course, I explain how to check indicator signals."
+    "answer": "No. ADX measures directional strength without choosing its side. It can rise while price falls. Read direction separately from +DI and −DI and from price highs and lows. In the course, I explain how to check indicator signals.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-01",
+        "text": "Check the difference between trend strength and direction"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-sup-p015-s03",
+    "topic": "topic-adx-indicator",
     "question": "What does the ADX period change?",
     "label": "ADX settings",
-    "answer": "It changes how much recent data is used and how quickly the indicator reacts. A 14-period setting is common, but changing it does not remove reliance on past movement."
+    "answer": "It changes how much recent data is used and how quickly the indicator reacts. A 14-period setting is common, but changing it does not remove reliance on past movement.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-05",
+        "text": "Choose an ADX length for your chart"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-atr-indicator-01",
+    "topic": "topic-atr-indicator",
     "question": "What does ATR measure?",
     "label": "ATR volatility",
-    "answer": "ATR averages the size of price fluctuations over a chosen period, including gaps. It can rise during either an upward or downward move."
+    "answer": "ATR averages the size of price fluctuations over a chosen period, including gaps. It can rise during either an upward or downward move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-01",
+        "text": "See what ATR measures on a chart"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-atr-indicator-02",
+    "topic": "topic-atr-indicator",
     "question": "How can ATR help choose a stop distance?",
     "label": "ATR stop-loss",
-    "answer": "First define the price change that would invalidate the trade, then compare the exit distance with recent ATR. Before entry, a wider necessary distance calls for a smaller position if the loss budget is unchanged. No ATR multiplier guarantees that ordinary movement will not trigger a stop."
+    "answer": "First define the price change that would invalidate the trade, then compare the exit distance with recent ATR. Before entry, a wider necessary distance calls for a smaller position if the loss budget is unchanged. No ATR multiplier guarantees that ordinary movement will not trigger a stop.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-06",
+        "text": "Check a stop distance against ATR"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-atr-indicator-03",
+    "topic": "topic-atr-indicator",
     "question": "Why adjust position size when an ATR stop gets wider?",
     "label": "ATR and position size",
-    "answer": "Before entry, a wider necessary stop distance calls for a smaller quantity to fit the same money risk. Rising ATR after entry does not authorize moving the stop farther away or increasing the original loss budget."
+    "answer": "Before entry, a wider necessary stop distance calls for a smaller quantity to fit the same money risk. Rising ATR after entry does not authorize moving the stop farther away or increasing the original loss budget.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-06",
+        "text": "Adjust position size when your stop needs more room"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-atr-indicator-04",
+    "topic": "topic-atr-indicator",
     "question": "What can an unusually high ATR mean?",
     "label": "High ATR",
-    "answer": "An unusually high ATR means recent price ranges are large. I use an extreme reading as a reason to review the trade and its exit. The reading alone tells me little about whether price will reverse."
+    "answer": "An unusually high ATR means recent price ranges are large. I use an extreme reading as a reason to review the trade and its exit. The reading alone tells me little about whether price will reverse.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-05",
+        "text": "Interpret rising and falling ATR"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-atr-indicator-05",
+    "topic": "topic-atr-indicator",
     "question": "Does low ATR tell me which way price will break?",
     "label": "Low ATR",
-    "answer": "No. Low ATR describes smaller recent true ranges, not the direction of the next breakout. Check how price behaves after crossing the boundary; ATR does not distinguish a lasting breakout from a failed one."
+    "answer": "No. Low ATR describes smaller recent true ranges, not the direction of the next breakout. Check how price behaves after crossing the boundary; ATR does not distinguish a lasting breakout from a failed one.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-05",
+        "text": "Check what low ATR can tell you about a breakout"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-n092",
+    "topic": "topic-atr-indicator",
     "question": "How does True Range account for gaps?",
     "label": "True Range",
-    "answer": "It takes the largest of three values: the current candle’s high minus its low, the absolute difference between its high and the previous close, and the absolute difference between its low and the previous close."
+    "answer": "It takes the largest of three values: the current candle’s high minus its low, the absolute difference between its high and the previous close, and the absolute difference between its low and the previous close.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-02",
+        "text": "Calculate true range, including price gaps"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-f021",
+    "topic": "topic-atr-indicator",
     "question": "What is a Chandelier Exit?",
     "label": "Chandelier Exit",
-    "answer": "Chandelier Exit calculates a line a multiple of ATR below a period high for a buying position or above a period low for a position opened to benefit from a fall. The line can move in either direction. Protective-order update and execution rules must be defined separately."
+    "answer": "Chandelier Exit calculates a line a multiple of ATR below a period high for a buying position or above a period low for a position opened to benefit from a fall. The line can move in either direction. Protective-order update and execution rules must be defined separately.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-06",
+        "text": "See how Chandelier Exit uses ATR"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-macd-indicator-01",
+    "topic": "topic-macd-indicator",
     "question": "What is MACD?",
     "label": "MACD indicator",
-    "answer": "The standard MACD line uses two exponential moving averages of price. Subtract the longer average from the shorter one. Its signal line smooths that difference. These readings describe price movement rather than predict future prices."
+    "answer": "The standard MACD line uses two exponential moving averages of price. Subtract the longer average from the shorter one. Its signal line smooths that difference. These readings describe price movement rather than predict future prices.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-01",
+        "text": "See what the MACD lines and histogram measure"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-macd-indicator-02",
+    "topic": "topic-macd-indicator",
     "question": "What signals can MACD show?",
     "label": "MACD signals",
-    "answer": "The histogram shows the difference between the MACD line and its signal line. When the two lines cross, the histogram changes sign. When the MACD line itself crosses zero, the fast and slow moving averages of price cross each other. Traders also watch for divergence, a disagreement between price and indicator highs or lows. None of these signals guarantees a good entry."
+    "answer": "The histogram shows the difference between the MACD line and its signal line. When the two lines cross, the histogram changes sign. When the MACD line itself crosses zero, the fast and slow moving averages of price cross each other. Traders also watch for divergence, a disagreement between price and indicator highs or lows. None of these signals guarantees a good entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-02",
+        "text": "Distinguish a signal-line cross from a zero-line cross"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-macd-indicator-03",
+    "topic": "topic-macd-indicator",
     "question": "What do 12, 26 and 9 mean in MACD?",
     "label": "MACD settings",
-    "answer": "In the common MACD settings, 12 and 26 are the lengths of the fast and slow exponential moving averages of price. The signal line is a nine-period exponential moving average of the difference between them. Shorter lengths generally react faster but can produce more short-lived signals."
+    "answer": "In the common MACD settings, 12 and 26 are the lengths of the fast and slow exponential moving averages of price. The signal line is a nine-period exponential moving average of the difference between them. Shorter lengths generally react faster but can produce more short-lived signals.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-04",
+        "text": "Set up MACD on your chart timeframe"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-macd-indicator-04",
+    "topic": "topic-macd-indicator",
     "question": "Why can MACD and stochastic disagree?",
     "label": "Conflicting indicator signals",
-    "answer": "MACD compares two exponential moving averages. Stochastic compares the latest close with the recent high-low range. Because they measure different things, they can give different readings even when they use the same price data. When they disagree, I check the price chart and volume before choosing what to do."
+    "answer": "MACD compares two exponential moving averages. Stochastic compares the latest close with the recent high-low range. Because they measure different things, they can give different readings even when they use the same price data. When they disagree, I check the price chart and volume before choosing what to do.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-05",
+        "text": "Compare what MACD and stochastic measure"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-macd-indicator-05",
+    "topic": "topic-macd-indicator",
     "question": "Why do I avoid trading on MACD alone?",
     "label": "MACD limitations",
-    "answer": "In my course, I start with price structure, levels and trading activity. MACD processes price data already available. I choose the reason to enter and the loss limit separately."
+    "answer": "In my course, I start with price structure, levels and trading activity. MACD processes price data already available. I choose the reason to enter and the loss limit separately.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-05",
+        "text": "Read MACD alongside price movement"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-sup-p017-s04",
+    "topic": "topic-macd-indicator",
     "question": "Why can MACD differ on hourly and daily charts?",
     "label": "MACD timeframes",
-    "answer": "Each chart uses a different set of price periods. A short pullback can therefore appear against a broader trend."
+    "answer": "Each chart uses a different set of price periods. A short pullback can therefore appear against a broader trend.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/macd-indicator#topic-04",
+        "text": "See why hourly and daily MACD can differ"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-01",
+    "topic": "topic-rsi-indicator",
     "question": "What is RSI?",
     "label": "RSI indicator",
-    "answer": "RSI compares averaged price gains and losses on a scale from 0 to 100. It measures their relative size, not the number of buyers or sellers or the probability of a reversal."
+    "answer": "RSI compares averaged price gains and losses on a scale from 0 to 100. It measures their relative size, not the number of buyers or sellers or the probability of a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-01",
+        "text": "See what RSI measures"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-02",
+    "topic": "topic-rsi-indicator",
     "question": "Does RSI above 70 mean I should sell?",
     "label": "RSI overbought and oversold",
-    "answer": "No. RSI can stay high during a strong uptrend or low during a downtrend. Check the market situation rather than treating 70 and 30 as automatic commands."
+    "answer": "No. RSI can stay high during a strong uptrend or low during a downtrend. Check the market situation rather than treating 70 and 30 as automatic commands.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-04",
+        "text": "Interpret overbought and oversold RSI readings"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-03",
+    "topic": "topic-rsi-indicator",
     "question": "What is RSI divergence?",
     "label": "RSI divergence",
-    "answer": "RSI divergence occurs when corresponding price and RSI extremes disagree: a lower price low with a higher RSI low, or a higher price high with a lower RSI high. It does not set a reversal time and needs a separate price condition before a trade."
+    "answer": "RSI divergence occurs when corresponding price and RSI extremes disagree: a lower price low with a higher RSI low, or a higher price high with a lower RSI high. It does not set a reversal time and needs a separate price condition before a trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-06",
+        "text": "Check for RSI divergence on a chart"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-04",
+    "topic": "topic-rsi-indicator",
     "question": "Can RSI tell me exactly when to enter?",
     "label": "RSI signals",
-    "answer": "No. RSI processes price changes already received. The course treats indicators as supporting tools; entry, exit and permitted loss need their own rules."
+    "answer": "No. RSI processes price changes already received. The course treats indicators as supporting tools; entry, exit and permitted loss need their own rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-07",
+        "text": "Read RSI in the context of price movement"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-05",
+    "topic": "topic-rsi-indicator",
     "question": "Which RSI settings should a beginner learn first?",
     "label": "RSI settings",
-    "answer": "Begin with ordinary RSI using a 14-period length and closing prices. Record the chart period and source, and test one fixed rule before changing the settings. A shorter length reacts faster; a longer one smooths more, but neither is universally best."
+    "answer": "Begin with ordinary RSI using a 14-period length and closing prices. Record the chart period and source, and test one fixed rule before changing the settings. A shorter length reacts faster; a longer one smooths more, but neither is universally best.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-05",
+        "text": "Choose an RSI length and chart timeframe"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-rsi-indicator-06",
+    "topic": "topic-rsi-indicator",
     "question": "Is there a perfect RSI setting?",
     "label": "Perfect indicator settings",
-    "answer": "No setting turns RSI into a forecast. Fix the settings and observation time, with separate entry, exit and permitted-loss rules. Compare the same rule with and without the RSI condition, including failures and costs, rather than changing thresholds after each outcome."
+    "answer": "No setting turns RSI into a forecast. Fix the settings and observation time, with separate entry, exit and permitted-loss rules. Compare the same rule with and without the RSI condition, including failures and costs, rather than changing thresholds after each outcome.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-07",
+        "text": "Test an RSI setting against a fixed trading rule"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-sup-p018-s02",
+    "topic": "topic-rsi-indicator",
     "question": "How is RSI calculated in simple terms?",
     "label": "RSI calculation",
-    "answer": "It compares average gains with average losses over a period, then converts the ratio to a value between 0 and 100. Larger relative gains produce a higher reading."
+    "answer": "It compares average gains with average losses over a period, then converts the ratio to a value between 0 and 100. Larger relative gains produce a higher reading.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-02",
+        "text": "Work through the RSI calculation"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-stochastic-oscillator-01",
+    "topic": "topic-stochastic-oscillator",
     "question": "What does the stochastic oscillator show?",
     "label": "Stochastic oscillator",
-    "answer": "It compares the closing price with the recent high-low range. Its main line, %K, and smoothed line, %D, are shown on a scale from 0 to 100."
+    "answer": "It compares the closing price with the recent high-low range. Its main line, %K, and smoothed line, %D, are shown on a scale from 0 to 100.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stochastic-oscillator#topic-01",
+        "text": "See what the stochastic oscillator measures"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-stochastic-oscillator-02",
+    "topic": "topic-stochastic-oscillator",
     "question": "What do 14, 3 and 3 mean?",
     "label": "Stochastic settings",
-    "answer": "In TradingView's standard Stochastic settings, 14 is the number of bars used to find the recent high and low. The first 3 averages the raw readings over three bars to produce the main line. The second 3 averages that line over three bars to produce the signal line."
+    "answer": "In TradingView's standard Stochastic settings, 14 is the number of bars used to find the recent high and low. The first 3 averages the raw readings over three bars to produce the main line. The second 3 averages that line over three bars to produce the signal line.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stochastic-oscillator#topic-02",
+        "text": "Set up the stochastic oscillator"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-stochastic-oscillator-03",
+    "topic": "topic-stochastic-oscillator",
     "question": "Does stochastic above 80 mean price must fall?",
     "label": "Stochastic signals",
-    "answer": "No. A high reading describes a calculated position near the range’s upper end; smoothed readings also include earlier values. It can persist while price keeps rising. A threshold alone does not confirm a reversal."
+    "answer": "No. A high reading describes a calculated position near the range’s upper end; smoothed readings also include earlier values. It can persist while price keeps rising. A threshold alone does not confirm a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stochastic-oscillator#topic-03",
+        "text": "Read stochastic extremes and line crossings"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-stochastic-oscillator-04",
+    "topic": "topic-stochastic-oscillator",
     "question": "Why can stochastic stay overbought for a long time?",
     "label": "Stochastic in trends",
-    "answer": "In a strong uptrend, price can keep closing near the top of its range. Signals against that trend may therefore fail repeatedly."
+    "answer": "In a strong uptrend, price can keep closing near the top of its range. Signals against that trend may therefore fail repeatedly.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stochastic-oscillator#topic-03",
+        "text": "Read stochastic extremes and line crossings"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-stochastic-oscillator-05",
+    "topic": "topic-stochastic-oscillator",
     "question": "Does adding more indicators make a trade safer?",
     "label": "Too many indicators",
-    "answer": "Several indicators may repeat the same information, so adding more can leave the trade just as risky. I keep the chart clear and focus on levels and volume when signals conflict."
+    "answer": "Several indicators may repeat the same information, so adding more can leave the trade just as risky. I keep the chart clear and focus on levels and volume when signals conflict.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stochastic-oscillator#topic-05",
+        "text": "Check stochastic readings against the price trend"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-moving-averages-01",
+    "topic": "topic-moving-averages",
     "question": "How is an SMA different from an EMA?",
     "label": "SMA vs EMA",
-    "answer": "An SMA gives equal weight to prices in its period. An EMA gives more weight to recent prices, so it usually reacts faster. Both use past data."
+    "answer": "An SMA gives equal weight to prices in its period. An EMA gives more weight to recent prices, so it usually reacts faster. Both use past data.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/moving-averages#topic-01",
+        "text": "Calculate simple and exponential moving averages"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-moving-averages-02",
+    "topic": "topic-moving-averages",
     "question": "Why do moving averages give false signals?",
     "label": "Moving-average signals",
-    "answer": "They react after price moves and may cross repeatedly in a range. Changing the period trades off quicker reactions against more noise."
+    "answer": "They react after price moves and may cross repeatedly in a range. Changing the period trades off quicker reactions against more noise.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/moving-averages#topic-03",
+        "text": "Read moving-average direction and crossovers"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-moving-averages-03",
+    "topic": "topic-moving-averages",
     "question": "Can a moving average act as support or resistance?",
     "label": "Moving-average support",
-    "answer": "Price sometimes reacts near a moving average during a trend. The line does not display pending orders or prove why the reaction happened. Define the required price response before treating it as an extra condition."
+    "answer": "Price sometimes reacts near a moving average during a trend. The line does not display pending orders or prove why the reaction happened. Define the required price response before treating it as an extra condition.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/moving-averages#topic-04",
+        "text": "Check price reactions near moving averages"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-moving-averages-04",
+    "topic": "topic-moving-averages",
     "question": "What is the 200-day moving average used for?",
     "label": "200-day moving average",
-    "answer": "On a daily chart, a 200-day average provides a reference for longer-term movement. Position relative to the line can be a filter condition, but it does not choose an entry or guarantee continuation."
+    "answer": "On a daily chart, a 200-day average provides a reference for longer-term movement. Position relative to the line can be a filter condition, but it does not choose an entry or guarantee continuation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/moving-averages#topic-03",
+        "text": "Read moving-average direction and crossovers"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-n029",
+    "topic": "topic-moving-averages",
     "question": "What are a golden cross and a death cross?",
     "label": "Golden cross vs death cross",
-    "answer": "A golden cross is a faster moving average crossing above a slower one. A death cross is the reverse. The 50- and 200-period averages are commonly used."
+    "answer": "A golden cross is a faster moving average crossing above a slower one. A death cross is the reverse. The 50- and 200-period averages are commonly used.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/moving-averages#topic-03",
+        "text": "Recognise a golden cross and a death cross"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-01",
+    "topic": "topic-vwap-indicator",
     "question": "What is VWAP?",
     "label": "VWAP indicator",
-    "answer": "VWAP is the average traded price weighted by volume. A session VWAP starts again each session and is mainly used for intraday analysis."
+    "answer": "VWAP is the average traded price weighted by volume. A session VWAP starts again each session and is mainly used for intraday analysis.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-01",
+        "text": "See what the VWAP line measures"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-02",
+    "topic": "topic-vwap-indicator",
     "question": "Why do large traders compare trades with VWAP?",
     "label": "VWAP execution benchmark",
-    "answer": "They can use it to assess the average price achieved while buying or selling a large amount. This makes VWAP an execution reference as well as a chart line."
+    "answer": "They can use it to assess the average price achieved while buying or selling a large amount. This makes VWAP an execution reference as well as a chart line.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-05",
+        "text": "Compare your execution price with VWAP"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-03",
+    "topic": "topic-vwap-indicator",
     "question": "What does price above VWAP mean?",
     "label": "Price above or below VWAP",
-    "answer": "It means the current price is above the volume-weighted average for the selected period. This comparison alone is not a buy signal; specify the price reaction being checked before testing it."
+    "answer": "It means the current price is above the volume-weighted average for the selected period. This comparison alone is not a buy signal; specify the price reaction being checked before testing it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-06",
+        "text": "Read price above or below VWAP"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-04",
+    "topic": "topic-vwap-indicator",
     "question": "What are a VWAP reclaim and rejection?",
     "label": "VWAP reclaim and rejection",
-    "answer": "A reclaim is a move back across VWAP followed by holding on the other side. A rejection is an approach followed by a turn away. Define the observation period and what counts as holding before testing either condition."
+    "answer": "A reclaim is a move back across VWAP followed by holding on the other side. A rejection is an approach followed by a turn away. Define the observation period and what counts as holding before testing either condition.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-06",
+        "text": "Tell a VWAP reclaim from a rejection"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-05",
+    "topic": "topic-vwap-indicator",
     "question": "How is anchored VWAP different from session VWAP?",
     "label": "Anchored VWAP",
-    "answer": "Anchored VWAP starts at a chosen event or chart point rather than resetting each session. It can therefore cover a longer move."
+    "answer": "Anchored VWAP starts at a chosen event or chart point rather than resetting each session. It can therefore cover a longer move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-08",
+        "text": "Set up session and anchored VWAP"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-vwap-indicator-06",
+    "topic": "topic-vwap-indicator",
     "question": "Why combine VWAP with support and resistance?",
     "label": "VWAP with price levels",
-    "answer": "Their overlap can provide context, but both may reflect the same price history rather than independent confirmations. Observe the subsequent reaction and test whether VWAP adds information to the price-level rule."
+    "answer": "Their overlap can provide context, but both may reflect the same price history rather than independent confirmations. Observe the subsequent reaction and test whether VWAP adds information to the price-level rule.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-06",
+        "text": "Check a VWAP reading near support or resistance"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-bollinger-bands-01",
+    "topic": "topic-bollinger-bands",
     "question": "What do Bollinger Bands show?",
     "label": "Bollinger Bands",
-    "answer": "They show bands around a moving average based on how widely prices vary. Wider bands reflect greater recent variation; narrower bands reflect less."
+    "answer": "They show bands around a moving average based on how widely prices vary. Wider bands reflect greater recent variation; narrower bands reflect less.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-01",
+        "text": "See how Bollinger Bands are calculated"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-bollinger-bands-02",
+    "topic": "topic-bollinger-bands",
     "question": "Should I trade whenever price touches a band?",
     "label": "Bollinger Band touches",
-    "answer": "No. Price can follow a band during a sustained trend. A touch describes its position relative to the recent mean, not a confirmed reversal. Check the actual price movement before treating a touch as a trade condition."
+    "answer": "No. Price can follow a band during a sustained trend. A touch describes its position relative to the recent mean, not a confirmed reversal. Check the actual price movement before treating a touch as a trade condition.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-03",
+        "text": "Read a touch of the upper or lower band"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-bollinger-bands-03",
+    "topic": "topic-bollinger-bands",
     "question": "What is a Bollinger squeeze?",
     "label": "Bollinger squeeze",
-    "answer": "It is a narrowing of the bands as price variation decreases. It flags a quieter market, but does not determine the direction of the next move."
+    "answer": "It is a narrowing of the bands as price variation decreases. It flags a quieter market, but does not determine the direction of the next move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-04",
+        "text": "Recognise a Bollinger squeeze"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-bollinger-bands-04",
+    "topic": "topic-bollinger-bands",
     "question": "How can BandWidth help spot a squeeze?",
     "label": "BandWidth and Keltner Channels",
-    "answer": "BandWidth measures the distance between the Bollinger Bands relative to the middle band. Compare it with earlier readings on the same chart to spot compression. Another rule calls a squeeze when both Bollinger Bands fit inside the Keltner Channels. Neither check determines the direction of the breakout."
+    "answer": "BandWidth measures the distance between the Bollinger Bands relative to the middle band. Compare it with earlier readings on the same chart to spot compression. Another rule calls a squeeze when both Bollinger Bands fit inside the Keltner Channels. Neither check determines the direction of the breakout.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-06",
+        "text": "Measure price position and the width of the bands"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-bollinger-bands-05",
+    "topic": "topic-bollinger-bands",
     "question": "How can you apply my approach to a breakout from the Bollinger Bands?",
     "label": "Bollinger breakout",
-    "answer": "In my course, I use indicators to supplement price structure, levels and trading activity. Start by describing the price move, then test whether the width of the Bollinger Bands or price’s position in them adds a useful condition. Keep the settings fixed and record the failed patterns too."
+    "answer": "In my course, I use indicators to supplement price structure, levels and trading activity. Start by describing the price move, then test whether the width of the Bollinger Bands or price’s position in them adds a useful condition. Keep the settings fixed and record the failed patterns too.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-07",
+        "text": "Test a rule that uses Bollinger Bands"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-ichimoku-cloud-01",
+    "topic": "topic-ichimoku-cloud",
     "question": "What are the Ichimoku lines based on?",
     "label": "Ichimoku lines",
-    "answer": "The five plots use different calculations. Tenkan and Kijun are range midpoints, Spans A and B form the forward-displaced cloud, and Chikou is the current close displayed in the past. These shifts do not reveal future prices."
+    "answer": "The five plots use different calculations. Tenkan and Kijun are range midpoints, Spans A and B form the forward-displaced cloud, and Chikou is the current close displayed in the past. These shifts do not reveal future prices.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ichimoku-cloud#topic-01",
+        "text": "Identify the five lines of the Ichimoku indicator"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-ichimoku-cloud-02",
+    "topic": "topic-ichimoku-cloud",
     "question": "What does price above or below the cloud mean?",
     "label": "Ichimoku cloud",
-    "answer": "Compare price with both cloud boundaries on the same vertical line. Above both is conventionally an upward picture, below both a downward picture, and inside the cloud direction is less clear. That classification does not guarantee the next move."
+    "answer": "Compare price with both cloud boundaries on the same vertical line. Above both is conventionally an upward picture, below both a downward picture, and inside the cloud direction is less clear. That classification does not guarantee the next move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ichimoku-cloud#topic-03",
+        "text": "Interpret price above, below or inside the Ichimoku Cloud"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-ichimoku-cloud-03",
+    "topic": "topic-ichimoku-cloud",
     "question": "What is a Tenkan-Kijun crossover?",
     "label": "Tenkan-Kijun crossover",
-    "answer": "A bullish crossover occurs when Tenkan crosses above Kijun. A bearish crossover occurs when Tenkan crosses below Kijun. Staying on the same side is not a new crossing. A bullish crossing above the aligned cloud agrees with an upward picture. Below the cloud the conditions conflict. Check a completed bar if the rule requires one, rather than treating the crossing as an automatic trade."
+    "answer": "A bullish crossover occurs when Tenkan crosses above Kijun. A bearish crossover occurs when Tenkan crosses below Kijun. Staying on the same side is not a new crossing. A bullish crossing above the aligned cloud agrees with an upward picture. Below the cloud the conditions conflict. Check a completed bar if the rule requires one, rather than treating the crossing as an automatic trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ichimoku-cloud#topic-04",
+        "text": "Read crossings of the Ichimoku conversion and base lines"
+      }
+    ]
   },
   {
     "category": "indicators",
     "id": "question-en-ichimoku-cloud-04",
+    "topic": "topic-ichimoku-cloud",
     "question": "Should a beginner start with Ichimoku?",
     "label": "Learning Ichimoku",
-    "answer": "I suggest learning to read trends and levels directly on the chart first. Once you are comfortable with that, you can study the Ichimoku Cloud."
+    "answer": "I suggest learning to read trends and levels directly on the chart first. Once you are comfortable with that, you can study the Ichimoku Cloud.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ichimoku-cloud#topic-05",
+        "text": "Set up Ichimoku for your chart"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-01",
+    "topic": "topic-how-exchange-works",
     "question": "How is an exchange different from a broker?",
     "label": "Exchange vs broker",
-    "answer": "An exchange organises trading between participants. A broker provides a client with access to markets and handles orders."
+    "answer": "An exchange organises trading between participants. A broker provides a client with access to markets and handles orders.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-01",
+        "text": "See what an exchange does and when you need a broker"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-02",
+    "topic": "topic-how-exchange-works",
     "question": "Who trades on financial markets?",
     "label": "Market participants",
-    "answer": "Participants include individuals, banks and investment funds. Brokers, market makers and clearing organisations help provide access, liquidity and settlement."
+    "answer": "Participants include individuals, banks and investment funds. Brokers, market makers and clearing organisations help provide access, liquidity and settlement.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-02",
+        "text": "Identify the main participants in exchange trading"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-03",
+    "topic": "topic-how-exchange-works",
     "question": "What is a share?",
     "label": "Company shares",
-    "answer": "A share represents part ownership of a company. Its voting and payment rights depend on the share class and issue terms. Neither owning a share nor its class guarantees a dividend."
+    "answer": "A share represents part ownership of a company. Its voting and payment rights depend on the share class and issue terms. Neither owning a share nor its class guarantees a dividend.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-03",
+        "text": "See what owning a share gives you"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-04",
+    "topic": "topic-how-exchange-works",
     "question": "What can be traded on an exchange?",
     "label": "Exchange-traded assets",
-    "answer": "Different exchanges list different products, including company shares, bonds and futures on currencies, commodities or indices. Check the exact product: ownership of an asset and a contract position give different rights."
+    "answer": "Different exchanges list different products, including company shares, bonds and futures on currencies, commodities or indices. Check the exact product: ownership of an asset and a contract position give different rights.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-03",
+        "text": "Compare the products you can trade on an exchange"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-05",
+    "topic": "topic-how-exchange-works",
     "question": "What does the price on an exchange mean?",
     "label": "Last traded price",
-    "answer": "A trading screen may show Last, Bid or Ask. Last is the latest completed trade price. Bid is the highest available buying quote and Ask is the lowest available selling quote in the selected order book. Check which price field and data source the screen uses."
+    "answer": "A trading screen may show Last, Bid or Ask. Last is the latest completed trade price. Bid is the highest available buying quote and Ask is the lowest available selling quote in the selected order book. Check which price field and data source the screen uses.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-05",
+        "text": "Read bid and ask quotes, the order book and recent trades"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-06",
+    "topic": "topic-how-exchange-works",
     "question": "What is an order book?",
     "label": "Order book basics",
-    "answer": "It lists available buy and sell orders at different prices. Orders waiting at a price can be matched with orders seeking immediate execution."
+    "answer": "It lists available buy and sell orders at different prices. Orders waiting at a price can be matched with orders seeking immediate execution.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-05",
+        "text": "Read the buy and sell orders in an order book"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-07",
+    "topic": "topic-how-exchange-works",
     "question": "What is clearing?",
     "label": "Trade clearing",
-    "answer": "Clearing organises the obligations created by a trade and helps manage the risk that a participant fails to pay or deliver. It is part of how an exchange market operates."
+    "answer": "Clearing organises the obligations created by a trade and helps manage the risk that a participant fails to pay or deliver. It is part of how an exchange market operates.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-07",
+        "text": "See how an executed trade is cleared"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-how-exchange-works-08",
+    "topic": "topic-how-exchange-works",
     "question": "Which trading hours do I highlight in my course?",
     "label": "Busy trading hours",
-    "answer": "In my lesson on trading sessions, I highlight the European–US overlap. I suggest that beginners identify the most active hours and set a schedule instead of watching the screen all day. Check your instrument’s schedule and trading conditions before choosing when to trade."
+    "answer": "In my lesson on trading sessions, I highlight the European–US overlap. I suggest that beginners identify the most active hours and set a schedule instead of watching the screen all day. Check your instrument’s schedule and trading conditions before choosing when to trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-09",
+        "text": "Check how trading hours can affect execution"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n049",
+    "topic": "topic-how-exchange-works",
     "question": "What is share dilution?",
     "label": "Share dilution",
-    "answer": "If additional shares of the same class are issued, a holder keeping the same number can own a smaller percentage of that class. Buying enough additional shares can maintain the percentage. The change does not by itself show that the company’s total value fell."
+    "answer": "If additional shares of the same class are issued, a holder keeping the same number can own a smaller percentage of that class. Buying enough additional shares can maintain the percentage. The change does not by itself show that the company’s total value fell.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-03",
+        "text": "See how a new share issue can dilute ownership"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f063",
+    "topic": "topic-how-exchange-works",
     "question": "How are common and preferred shares different?",
     "label": "Common vs preferred shares",
-    "answer": "Common shares generally provide voting rights. Preferred shares may have priority for dividends or other rights defined by their terms; the label alone does not guarantee payments."
+    "answer": "Common shares generally provide voting rights. Preferred shares may have priority for dividends or other rights defined by their terms; the label alone does not guarantee payments.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-exchange-works#topic-03",
+        "text": "Compare the rights of common and preferred shareholders"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-01",
+    "topic": "topic-market-microstructure",
     "question": "Why do market prices move?",
     "label": "Supply and demand",
-    "answer": "Later trades can occur at higher prices when buyers accept higher offers after lower-priced quantity has traded or been withdrawn. Selling can similarly reach lower bids. Every completed trade has both a buyer and a seller."
+    "answer": "Later trades can occur at higher prices when buyers accept higher offers after lower-priced quantity has traded or been withdrawn. Selling can similarly reach lower bids. Every completed trade has both a buyer and a seller.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/market-microstructure#topic-03",
+        "text": "See how matching orders can move the price"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-02",
+    "topic": "topic-market-microstructure",
     "question": "What are bid, ask and spread?",
     "label": "Bid, ask and spread",
-    "answer": "Bid is the highest available buying quote and ask the lowest available selling quote in the selected book. Their difference is the spread. They can change before your order executes."
+    "answer": "Bid is the highest available buying quote and ask the lowest available selling quote in the selected book. Their difference is the spread. They can change before your order executes.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/market-microstructure#topic-01",
+        "text": "Read bid, ask and the last traded price"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-03",
+    "topic": "topic-market-microstructure",
     "question": "Why does the spread matter when the price target is small?",
     "label": "Spread costs",
-    "answer": "The spread is a cost relative to the price move you seek. It can take a large share of a small target price move even when it seems minor for a longer trade."
+    "answer": "The spread is a cost relative to the price move you seek. It can take a large share of a small target price move even when it seems minor for a longer trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/trading-styles#topic-05",
+        "text": "See how to avoid counting the spread twice in a trade"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-04",
+    "topic": "topic-market-microstructure",
     "question": "What happens when a market has low liquidity?",
     "label": "Liquidity and slippage",
-    "answer": "It may be harder to trade the desired size without moving price. Spreads can widen and the execution price can differ from the price expected."
+    "answer": "It may be harder to trade the desired size without moving price. Spreads can widen and the execution price can differ from the price expected.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/market-microstructure#topic-04",
+        "text": "Work through an example of slippage in a thin market"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-05",
+    "topic": "topic-market-microstructure",
     "question": "What is volatility?",
     "label": "Market volatility",
-    "answer": "Volatility describes the size of price fluctuations, not their direction. Average True Range (ATR) measures recent price ranges, including gaps."
+    "answer": "Volatility describes the size of price fluctuations, not their direction. Average True Range (ATR) measures recent price ranges, including gaps.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/atr-indicator#topic-01",
+        "text": "See how ATR measures price fluctuations"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-market-microstructure-06",
+    "topic": "topic-market-microstructure",
     "question": "What does a market maker do?",
     "label": "Market maker",
-    "answer": "A market maker provides liquidity by quoting prices at which it is willing to buy and sell."
+    "answer": "A market maker provides liquidity by quoting prices at which it is willing to buy and sell.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/market-microstructure#topic-06",
+        "text": "See how a market maker supplies liquidity"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-01",
+    "topic": "topic-order-types",
     "question": "What types of trading orders are there?",
     "label": "Types of orders",
-    "answer": "The basic types include market, limit and stop orders. They differ in how they balance execution speed, price control and activation conditions."
+    "answer": "The basic types include market, limit and stop orders. They differ in how they balance execution speed, price control and activation conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-01",
+        "text": "See how orders become trades"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-02",
+    "topic": "topic-order-types",
     "question": "What is a market order?",
     "label": "Market order",
-    "answer": "A market order seeks a trade at available opposing prices without a limit price chosen by the trader. The final price can differ from the quote, and available quantity or venue restrictions can prevent immediate completion."
+    "answer": "A market order seeks a trade at available opposing prices without a limit price chosen by the trader. The final price can differ from the quote, and available quantity or venue restrictions can prevent immediate completion.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-02",
+        "text": "See how a market order reaches available prices"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-03",
+    "topic": "topic-order-types",
     "question": "What is a limit order?",
     "label": "Limit order",
-    "answer": "A limit order sets the highest purchase price or lowest sale price you will accept. It may fill immediately, partly or not at all; touching the limit on a chart does not guarantee execution."
+    "answer": "A limit order sets the highest purchase price or lowest sale price you will accept. It may fill immediately, partly or not at all; touching the limit on a chart does not guarantee execution.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-03",
+        "text": "Set an acceptable price with a limit order"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-04",
+    "topic": "topic-order-types",
     "question": "How do buy stop and sell stop orders work?",
     "label": "Buy stop vs sell stop",
-    "answer": "A buy stop is normally placed above the current price, and a sell stop below it. The order activates when its trigger condition is met. After activation, execution follows the order type and venue rules."
+    "answer": "A buy stop is normally placed above the current price, and a sell stop below it. The order activates when its trigger condition is met. After activation, execution follows the order type and venue rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-04",
+        "text": "See what triggers a buy or sell stop"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-05",
+    "topic": "topic-order-types",
     "question": "How is a stop-limit different from a stop-market?",
     "label": "Stop-limit vs stop-market",
-    "answer": "A stop-limit activates a limit order, which may remain unfilled. A stop-market seeks execution at available prices, so its final price can differ from the trigger."
+    "answer": "A stop-limit activates a limit order, which may remain unfilled. A stop-market seeks execution at available prices, so its final price can differ from the trigger.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-05",
+        "text": "Compare stop-market and stop-limit execution"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-06",
+    "topic": "topic-order-types",
     "question": "Where do I put the stop-loss in my buying example?",
     "label": "Protective stop-loss",
-    "answer": "In the buying example from my course, I put the protective stop below the low of the completed pullback that justified the entry. A pullback is a temporary decline after a rise. I calculate position size from the loss I am prepared to take and the distance to the stop. The actual exit price can differ from the stop price."
+    "answer": "In the buying example from my course, I put the protective stop below the low of the completed pullback that justified the entry. A pullback is a temporary decline after a rise. I calculate position size from the loss I am prepared to take and the distance to the stop. The actual exit price can differ from the stop price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/risk-management#topic-02",
+        "text": "Choose where to place the stop before calculating size"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-07",
+    "topic": "topic-order-types",
     "question": "Why can price move through obvious stop levels?",
     "label": "Stop hunting",
-    "answer": "Many traders may place protective orders around visible highs and lows. When stop-market orders activate, their buying or selling can accelerate a move if opposing quantity is limited. A move through a level does not prove that someone deliberately targeted the stops."
+    "answer": "Many traders may place protective orders around visible highs and lows. When stop-market orders activate, their buying or selling can accelerate a move if opposing quantity is limited. A move through a level does not prove that someone deliberately targeted the stops.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-04",
+        "text": "See what triggers a buy or sell stop"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-08",
+    "topic": "topic-order-types",
     "question": "How does a trailing stop work?",
     "label": "Trailing protection",
-    "answer": "A trailing stop adjusts its trigger as price moves in the trade’s favour, using a specified distance. For a purchase, it moves up with the reference price and does not move down when that price falls. Platform rules and available prices determine execution; profit is not guaranteed."
+    "answer": "A trailing stop adjusts its trigger as price moves in the trade’s favour, using a specified distance. For a purchase, it moves up with the reference price and does not move down when that price falls. Platform rules and available prices determine execution; profit is not guaranteed.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-06",
+        "text": "Compare protective stops, profit targets and trailing stops"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-09",
+    "topic": "topic-order-types",
     "question": "What is an iceberg order?",
     "label": "Iceberg order",
-    "answer": "An iceberg order displays only part of its total quantity. Hidden quantity replenishes the displayed portion under the venue’s rules. Repeated trading at a price can suggest replenishment, but a normal chart does not identify the owner or prove the total hidden size."
+    "answer": "An iceberg order displays only part of its total quantity. Hidden quantity replenishes the displayed portion under the venue’s rules. Repeated trading at a price can suggest replenishment, but a normal chart does not identify the owner or prove the total hidden size.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-08",
+        "text": "See what an iceberg order displays and hides"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-order-types-10",
+    "topic": "topic-order-types",
     "question": "How is splitting an order different from spoofing?",
     "label": "Order splitting vs spoofing",
-    "answer": "Splitting divides a genuine trade into smaller orders. In US futures markets, spoofing means bidding or offering with the intent to cancel before execution. Cancelling an ordinary order does not by itself prove spoofing."
+    "answer": "Splitting divides a genuine trade into smaller orders. In US futures markets, spoofing means bidding or offering with the intent to cancel before execution. Cancelling an ordinary order does not by itself prove spoofing.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-08",
+        "text": "Distinguish order splitting from spoofing"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n051",
+    "topic": "topic-order-types",
     "question": "What do Day, GTC, IOC and FOK mean?",
     "label": "Order duration",
-    "answer": "A Day order expires after the specified session. GTC means good till cancelled, subject to the broker’s expiry rules. IOC means immediate or cancel: fill available quantity now and cancel the rest. FOK means fill or kill: complete the whole order immediately or cancel it."
+    "answer": "A Day order expires after the specified session. GTC means good till cancelled, subject to the broker’s expiry rules. IOC means immediate or cancel: fill available quantity now and cancel the rest. FOK means fill or kill: complete the whole order immediately or cancel it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-07",
+        "text": "Compare Day, GTC, IOC and FOK order instructions"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n082",
+    "topic": "topic-order-types",
     "question": "What is an OCO order?",
     "label": "OCO orders",
-    "answer": "OCO means one cancels the other: it links two orders so that filling one causes the other to be cancelled. A profit target and protective exit are a common pair. Check partial-fill and cancellation rules; the setting does not remove every execution or technical risk."
+    "answer": "OCO means one cancels the other: it links two orders so that filling one causes the other to be cancelled. A profit target and protective exit are a common pair. Check partial-fill and cancellation rules; the setting does not remove every execution or technical risk.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-types#topic-07",
+        "text": "See how linked orders cancel each other"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-01",
+    "topic": "topic-forex-guide",
     "question": "What is Forex?",
     "label": "Forex basics",
-    "answer": "Forex is the market for exchanging currencies. Prices are quoted in pairs, such as EUR/USD, showing one currency's value in another."
+    "answer": "Forex is the market for exchanging currencies. Prices are quoted in pairs, such as EUR/USD, showing one currency's value in another.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-intro",
+        "text": "Learn the basics of forex pairs, costs and leverage"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-02",
+    "topic": "topic-forex-guide",
     "question": "Who are the main participants in Forex?",
     "label": "Forex participants",
-    "answer": "Central banks, commercial banks, other institutions and individual traders participate. Their roles and trading sizes differ, so retail activity is only part of the market."
+    "answer": "Central banks, commercial banks, other institutions and individual traders participate. Their roles and trading sizes differ, so retail activity is only part of the market.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-01",
+        "text": "See how the forex market works"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-03",
+    "topic": "topic-forex-guide",
     "question": "How is Forex different from stock trading?",
     "label": "Forex vs stocks",
-    "answer": "A share represents ownership in a company; a currency pair expresses one currency’s price in another. Shares can trade on or off an exchange, while currency products can be over-the-counter or exchange-traded. Compare the actual product, venue and trading hours."
+    "answer": "A share represents ownership in a company; a currency pair expresses one currency’s price in another. Shares can trade on or off an exchange, while currency products can be over-the-counter or exchange-traded. Compare the actual product, venue and trading hours.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-01",
+        "text": "See how the forex market works"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-04",
+    "topic": "topic-forex-guide",
     "question": "How do long and short positions make money?",
     "label": "Long and short positions",
-    "answer": "Buying a currency pair benefits when its first currency rises against the second; selling benefits when it falls. Quantity, actual entry and exit prices, fees and financing determine the account result."
+    "answer": "Buying a currency pair benefits when its first currency rises against the second; selling benefits when it falls. Quantity, actual entry and exit prices, fees and financing determine the account result.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-03",
+        "text": "See what happens when you buy or sell a currency pair"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-05",
+    "topic": "topic-forex-guide",
     "question": "What is a Forex swap charge?",
     "label": "Forex swap",
-    "answer": "It is an overnight financing adjustment that can be a charge or credit. The terms depend on the pair and broker and can affect trades held for several days."
+    "answer": "It is an overnight financing adjustment that can be a charge or credit. The terms depend on the pair and broker and can affect trades held for several days.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-04",
+        "text": "Check the spread and overnight charges on a forex trade"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-06",
+    "topic": "topic-forex-guide",
     "question": "What are leverage, a margin call and a stop-out?",
     "label": "Leverage and margin call",
-    "answer": "Leverage lets a trade be larger than the funds put up to support it. Taking a larger trade increases the cash effect of a currency move. A margin call alerts you to a margin shortfall and may involve a request to add funds or reduce the position. A stop-out is forced closure under the account rules."
+    "answer": "Leverage lets a trade be larger than the funds put up to support it. Taking a larger trade increases the cash effect of a currency move. A margin call alerts you to a margin shortfall and may involve a request to add funds or reduce the position. A stop-out is forced closure under the account rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-05",
+        "text": "See when margin requirements can force a forex position to close"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-07",
+    "topic": "topic-forex-guide",
     "question": "What is currency risk?",
     "label": "Currency risk",
-    "answer": "Currency risk is the possibility of a loss from an exchange-rate move. Several open currency pairs can depend on the same currency movement, so their risks may overlap."
+    "answer": "Currency risk is the possibility of a loss from an exchange-rate move. Several open currency pairs can depend on the same currency movement, so their risks may overlap.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-06",
+        "text": "Check currency risk and how carry trades work"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-08",
+    "topic": "topic-forex-guide",
     "question": "What is a carry trade?",
     "label": "Carry trade",
-    "answer": "A carry trade seeks income by funding in a lower-interest currency and holding an investment in a higher-interest one. An unfavourable exchange-rate move can outweigh the income. The product’s actual financing terms determine any charge or credit."
+    "answer": "A carry trade seeks income by funding in a lower-interest currency and holding an investment in a higher-interest one. An unfavourable exchange-rate move can outweigh the income. The product’s actual financing terms determine any charge or credit.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-06",
+        "text": "See how a carry trade takes on currency risk"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-09",
+    "topic": "topic-forex-guide",
     "question": "Which forex sessions do I focus on?",
     "label": "Forex trading sessions",
-    "answer": "In my lesson on forex sessions, I highlight European–US trading activity. I suggest setting trading hours and taking time away from the screen. The useful window depends on the currency pair and the actual trading conditions."
+    "answer": "In my lesson on forex sessions, I highlight European–US trading activity. I suggest setting trading hours and taking time away from the screen. The useful window depends on the currency pair and the actual trading conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-07",
+        "text": "Choose when to watch your chosen forex pair"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-forex-guide-10",
+    "topic": "topic-forex-guide",
     "question": "What is DXY used for?",
     "label": "US Dollar Index",
-    "answer": "DXY shows the dollar’s movement against a basket of six currencies. It gives broad currency context, but does not supply a trade entry. EUR/USD materially influences the index, so comparing them is not an entirely independent confirmation."
+    "answer": "DXY shows the dollar’s movement against a basket of six currencies. It gives broad currency context, but does not supply a trade entry. EUR/USD materially influences the index, so comparing them is not an entirely independent confirmation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-08",
+        "text": "Read what the US Dollar Index tracks"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n052",
+    "topic": "topic-forex-guide",
     "question": "What is a pip?",
     "label": "Pips in Forex",
-    "answer": "A pip is a conventional price-change unit, usually 0.0001 or 0.01 when yen is the quote currency. It is not always the smallest displayed price step. Its cash value depends on quantity, the pair and the account currency."
+    "answer": "A pip is a conventional price-change unit, usually 0.0001 or 0.01 when yen is the quote currency. It is not always the smallest displayed price step. Its cash value depends on quantity, the pair and the account currency.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-02",
+        "text": "See how a pip measures a currency price change"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n083",
+    "topic": "topic-forex-guide",
     "question": "What types of currency pairs are there?",
     "label": "Major, cross and exotic pairs",
-    "answer": "A major pair combines the US dollar with another widely traded currency, as in EUR/USD. A cross pair excludes the US dollar, as in EUR/GBP. Exotic pairs usually contain a less widely traded currency."
+    "answer": "A major pair combines the US dollar with another widely traded currency, as in EUR/USD. A cross pair excludes the US dollar, as in EUR/GBP. Exotic pairs usually contain a less widely traded currency.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/forex-guide#topic-02",
+        "text": "Compare major, cross and exotic currency pairs"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-01",
+    "topic": "topic-fundamental-analysis",
     "question": "What is fundamental analysis?",
     "label": "Fundamental analysis",
-    "answer": "It examines a business and its economic environment to assess an asset’s value and factors that could change it. The evidence depends on the asset; an assessment does not promise an exact future price or trade entry."
+    "answer": "It examines a business and its economic environment to assess an asset’s value and factors that could change it. The evidence depends on the asset; an assessment does not promise an exact future price or trade entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-01",
+        "text": "Check what fundamental analysis looks at"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-02",
+    "topic": "topic-fundamental-analysis",
     "question": "What economic events can move markets?",
     "label": "Economic market drivers",
-    "answer": "Company results, central-bank decisions, inflation and employment releases can change expectations of income, costs and financing. Their effect depends on the asset and what participants already expected."
+    "answer": "Company results, central-bank decisions, inflation and employment releases can change expectations of income, costs and financing. Their effect depends on the asset and what participants already expected.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-05",
+        "text": "Check which economic releases can affect your market"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-03",
+    "topic": "topic-fundamental-analysis",
     "question": "Why does the same economic report cause different reactions?",
     "label": "Economic data surprises",
-    "answer": "Markets compare the release with what was expected. A strong-looking number can still disappoint if participants had expected more."
+    "answer": "Markets compare the release with what was expected. A strong-looking number can still disappoint if participants had expected more.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-05",
+        "text": "Compare an economic result with what traders expected"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-04",
+    "topic": "topic-fundamental-analysis",
     "question": "How can interest rates affect markets?",
     "label": "Central-bank interest rates",
-    "answer": "Rates affect borrowing costs and assessments of future earnings. Relative conditions matter for currencies, and bond payments must be compared with the return buyers require. A rate change alone does not determine the direction of every asset."
+    "answer": "Rates affect borrowing costs and assessments of future earnings. Relative conditions matter for currencies, and bond payments must be compared with the return buyers require. A rate change alone does not determine the direction of every asset.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-04",
+        "text": "See how changes in interest rates can affect assets"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-05",
+    "topic": "topic-fundamental-analysis",
     "question": "What do risk-on and risk-off mean?",
     "label": "Risk-on vs risk-off",
-    "answer": "Risk-on describes greater willingness to hold risky assets. Risk-off describes a shift towards perceived safety. These are broad market conditions, not individual trade signals."
+    "answer": "Risk-on describes greater willingness to hold risky assets. Risk-off describes a shift towards perceived safety. These are broad market conditions, not individual trade signals.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-05",
+        "text": "See what risk-on and risk-off describe"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-06",
+    "topic": "topic-fundamental-analysis",
     "question": "What is an economic calendar?",
     "label": "Economic calendar",
-    "answer": "It lists scheduled releases, previous readings, forecasts and publication times. Verify the time zone and units, compare the actual result with the forecast and check any revised previous value."
+    "answer": "It lists scheduled releases, previous readings, forecasts and publication times. Verify the time zone and units, compare the actual result with the forecast and check any revised previous value.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-06",
+        "text": "Use an economic calendar to prepare for upcoming releases"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-07",
+    "topic": "topic-fundamental-analysis",
     "question": "Why do prices move before news is announced?",
     "label": "Market expectations",
-    "answer": "Participants trade on expectations as well as published facts. By the time news arrives, part of its possible effect may already be reflected in price."
+    "answer": "Participants trade on expectations as well as published facts. By the time news arrives, part of its possible effect may already be reflected in price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-05",
+        "text": "See why prices can move before news is released"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-fundamental-analysis-08",
+    "topic": "topic-fundamental-analysis",
     "question": "What should I check before trading around major news?",
     "label": "Trading around news",
-    "answer": "Before the release, check its time and decide what your trading rules allow. Around the announcement, be prepared for rapid price changes, wider spreads and execution at a different price. After publication, compare price and activity with your entry conditions before placing an order."
+    "answer": "Before the release, check its time and decide what your trading rules allow. Around the announcement, be prepared for rapid price changes, wider spreads and execution at a different price. After publication, compare price and activity with your entry conditions before placing an order.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-06",
+        "text": "Use an economic calendar to prepare for upcoming releases"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n055",
+    "topic": "topic-fundamental-analysis",
     "question": "What does the COT report show?",
     "label": "COT report",
-    "answer": "It groups open positions on specified futures markets by participant category. In May 2026 the CFTC described its weekly reports as generally published on Friday using positions at Tuesday’s close. Compare the position date with the publication date to see how old the figures are. Categories do not disclose every trader’s intention."
+    "answer": "It groups open positions on specified futures markets by participant category. In May 2026 the CFTC described its weekly reports as generally published on Friday using positions at Tuesday’s close. Compare the position date with the publication date to see how old the figures are. Categories do not disclose every trader’s intention.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/fundamental-analysis#topic-05",
+        "text": "Check whose positions the COT report covers"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-assets-trading-01",
+    "topic": "topic-assets-trading",
     "question": "What is XAU/USD?",
     "label": "Gold trading",
-    "answer": "XAU/USD quotes gold in US dollars, usually per troy ounce. The label does not identify the product: check whether it is physical metal, a fund, a future or a CFD."
+    "answer": "XAU/USD quotes gold in US dollars, usually per troy ounce. The label does not identify the product: check whether it is physical metal, a fund, a future or a CFD.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/assets-trading#topic-01",
+        "text": "Read a gold quote in US dollars"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-assets-trading-02",
+    "topic": "topic-assets-trading",
     "question": "How are WTI and Brent different?",
     "label": "WTI vs Brent",
-    "answer": "Brent and WTI are different crude-oil benchmarks. The standard WTI CL futures contract provides for physical delivery at Cushing, Oklahoma. ICE Brent has a different delivery process and can settle in cash. Supply, demand, production decisions, transport and inventories can affect the two prices and the gap between them. Compare similar contract months and check the source of each quote."
+    "answer": "Brent and WTI are different crude-oil benchmarks. The standard WTI CL futures contract provides for physical delivery at Cushing, Oklahoma. ICE Brent has a different delivery process and can settle in cash. Supply, demand, production decisions, transport and inventories can affect the two prices and the gap between them. Compare similar contract months and check the source of each quote.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/assets-trading#topic-02",
+        "text": "Compare the Brent and WTI benchmarks"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-assets-trading-03",
+    "topic": "topic-assets-trading",
     "question": "What is a stock index?",
     "label": "Stock indices",
-    "answer": "A stock index is a calculated measure of a selected group of shares. It is not itself a security. Funds and futures provide different ways to follow it, with different ownership, costs and contract requirements."
+    "answer": "A stock index is a calculated measure of a selected group of shares. It is not itself a security. Funds and futures provide different ways to follow it, with different ownership, costs and contract requirements.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/assets-trading#topic-03",
+        "text": "Compare ways to trade a stock index"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-assets-trading-04",
+    "topic": "topic-assets-trading",
     "question": "Can the same chart-reading approach be used on gold, oil and indices?",
     "label": "Trading different assets",
-    "answer": "Levels, volume and price reactions can be examined on different charts. Applying the course’s tools to another market still requires checking that market’s data, contract size, costs and trading hours."
+    "answer": "Levels, volume and price reactions can be examined on different charts. Applying the course’s tools to another market still requires checking that market’s data, contract size, costs and trading hours.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/assets-trading#topic-05",
+        "text": "Check what changes when you switch markets"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f084",
+    "topic": "topic-assets-trading",
     "question": "Why do traders watch oil inventories?",
     "label": "Oil inventory reports",
-    "answer": "Inventory data adds information about available supply. The EIA report covers the US oil balance, not the entire world market. Compare the figures with expectations and the rest of the report rather than treating one change as a trade signal."
+    "answer": "Inventory data adds information about available supply. The EIA report covers the US oil balance, not the entire world market. Compare the figures with expectations and the rest of the report rather than treating one change as a trade signal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/assets-trading#topic-02",
+        "text": "See how oil inventories affect the Brent–WTI spread"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-derivatives-futures-spot-01",
+    "topic": "topic-derivatives-futures-spot",
     "question": "What is a derivative?",
     "label": "Derivative contracts",
-    "answer": "A derivative is a financial contract whose value and payments depend on an asset or another reference, such as an interest rate. Its terms determine the rights and obligations you take on."
+    "answer": "A derivative is a financial contract whose value and payments depend on an asset or another reference, such as an interest rate. Its terms determine the rights and obligations you take on.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-intro",
+        "text": "Understand the difference between holding an asset and trading a contract"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-derivatives-futures-spot-02",
+    "topic": "topic-derivatives-futures-spot",
     "question": "What is a futures contract?",
     "label": "Futures contract",
-    "answer": "A futures contract is a standardised agreement to buy or sell an asset at a price agreed now, for delivery or settlement at a future date. Some contracts settle in cash rather than by delivering the asset."
+    "answer": "A futures contract is a standardised agreement to buy or sell an asset at a price agreed now, for delivery or settlement at a future date. Some contracts settle in cash rather than by delivering the asset.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-02",
+        "text": "Read the terms of a futures contract"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-derivatives-futures-spot-03",
+    "topic": "topic-derivatives-futures-spot",
     "question": "How is spot trading different from futures?",
     "label": "Spot vs futures",
-    "answer": "Spot involves buying or selling the asset itself. Futures involve a contract linked to it, with funds pledged to support the contract and settlement rules that can add leverage and forced-closure risk."
+    "answer": "Spot involves buying or selling the asset itself. Futures involve a contract linked to it, with funds pledged to support the contract and settlement rules that can add leverage and forced-closure risk.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-03",
+        "text": "Compare spot ownership with a futures contract"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-derivatives-futures-spot-04",
+    "topic": "topic-derivatives-futures-spot",
     "question": "Does a small margin mean a small risk?",
     "label": "Futures margin risk",
-    "answer": "No. Margin is funds or eligible assets pledged to support a position, not its maximum loss. Price changes affect the full quantity traded. A small initial amount can therefore accompany a much larger percentage loss on those supporting funds."
+    "answer": "No. Margin is funds or eligible assets pledged to support a position, not its maximum loss. Price changes affect the full quantity traded. A small initial amount can therefore accompany a much larger percentage loss on those supporting funds.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-04",
+        "text": "See how margin and leverage affect futures risk"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-derivatives-futures-spot-05",
+    "topic": "topic-derivatives-futures-spot",
     "question": "Why is a fully paid spot purchase simpler to understand than futures?",
     "label": "Learning spot first",
-    "answer": "A fully paid spot purchase buys the asset using your own funds. Futures add contract quantity, funds pledged to support the contract and settlement rules. Borrowed spot trading can also require supporting funds, so check the exact product rather than relying on the spot label."
+    "answer": "A fully paid spot purchase buys the asset using your own funds. Futures add contract quantity, funds pledged to support the contract and settlement rules. Borrowed spot trading can also require supporting funds, so check the exact product rather than relying on the spot label.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-03",
+        "text": "Compare a fully paid asset purchase with futures margin"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f030",
+    "topic": "topic-derivatives-futures-spot",
     "question": "What is a swap contract?",
     "label": "Swap contracts",
-    "answer": "A swap contract exchanges payments under agreed rules, for example fixed-interest payments for payments based on a changing rate. It is different from the overnight charge or credit called swap in a retail Forex account."
+    "answer": "A swap contract exchanges payments under agreed rules, for example fixed-interest payments for payments based on a changing rate. It is different from the overnight charge or credit called swap in a retail Forex account.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-01",
+        "text": "See how payments work under a swap contract"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f069",
+    "topic": "topic-derivatives-futures-spot",
     "question": "How is an option different from a future?",
     "label": "Options vs futures",
-    "answer": "An option buyer pays for a right they do not have to exercise. A futures contract creates obligations under its terms, so the risks and settlement work differently."
+    "answer": "An option buyer pays for a right they do not have to exercise. A futures contract creates obligations under its terms, so the risks and settlement work differently.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-01",
+        "text": "Compare the rights in an option and a futures contract"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f070",
+    "topic": "topic-derivatives-futures-spot",
     "question": "How is a forward different from a future?",
     "label": "Forward vs futures",
-    "answer": "A forward has individually negotiated terms. Exchange-traded futures have standard specifications and exchange-based settlement arrangements."
+    "answer": "A forward has individually negotiated terms. Exchange-traded futures have standard specifications and exchange-based settlement arrangements.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-01",
+        "text": "Compare standard futures with negotiated forwards"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f071",
+    "topic": "topic-derivatives-futures-spot",
     "question": "What happens when a futures account runs short of margin?",
     "label": "Margin shortfall",
-    "answer": "The account may need more funds or eligible assets to support its positions, or a reduction in trade size. The broker or platform can close positions under its rules; a warning in time to respond is not guaranteed."
+    "answer": "The account may need more funds or eligible assets to support its positions, or a reduction in trade size. The broker or platform can close positions under its rules; a warning in time to respond is not guaranteed.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/derivatives-futures-spot#topic-04",
+        "text": "See what happens when a futures position runs short of margin"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-bonds-guide-01",
+    "topic": "topic-bonds-guide",
     "question": "How is a bond different from a share?",
     "label": "Bonds vs shares",
-    "answer": "A bond represents a debt owed by whoever issued it under specified payment terms. A share gives ownership in a company. The holder’s payment rights and risks differ."
+    "answer": "A bond represents a debt owed by whoever issued it under specified payment terms. A share gives ownership in a company. The holder’s payment rights and risks differ.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-01",
+        "text": "Compare what you own with bonds and shares"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-bonds-guide-02",
+    "topic": "topic-bonds-guide",
     "question": "Why can bond prices fall when interest rates rise?",
     "label": "Bond prices and rates",
-    "answer": "For a simple fixed-payment bond, other things equal, new bonds offering more attractive returns can make an existing lower-paying bond less valuable. Its price and yield therefore tend to move in opposite directions."
+    "answer": "For a simple fixed-payment bond, other things equal, new bonds offering more attractive returns can make an existing lower-paying bond less valuable. Its price and yield therefore tend to move in opposite directions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-05",
+        "text": "See why higher yields can mean lower bond prices"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-bonds-guide-03",
+    "topic": "topic-bonds-guide",
     "question": "How is a coupon different from yield?",
     "label": "Coupon vs bond yield",
-    "answer": "The coupon is the bond’s contractual interest payment. Current yield divides annual coupons by the market price. Yield to maturity uses the purchase price and the amount and timing of scheduled coupons and principal, assuming the bond is held to maturity and the issuer pays as scheduled."
+    "answer": "The coupon is the bond’s contractual interest payment. Current yield divides annual coupons by the market price. Yield to maturity uses the purchase price and the amount and timing of scheduled coupons and principal, assuming the bond is held to maturity and the issuer pays as scheduled.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-03",
+        "text": "Compare a bond’s coupon rate with its yield"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-bonds-guide-04",
+    "topic": "topic-bonds-guide",
     "question": "Can I lose money on a bond?",
     "label": "Bond risks",
-    "answer": "Yes. The borrower may fail to pay, a sale before maturity can occur below the purchase price, and inflation can reduce the purchasing power of payments. Currency, limited trading activity and early repayment create additional risks."
+    "answer": "Yes. The borrower may fail to pay, a sale before maturity can occur below the purchase price, and inflation can reduce the purchasing power of payments. Currency, limited trading activity and early repayment create additional risks.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-06",
+        "text": "Check a bond’s risks before buying"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-bonds-guide-05",
+    "topic": "topic-bonds-guide",
     "question": "Why do traders watch bond yields?",
     "label": "Bond yields and markets",
-    "answer": "Yields describe the returns buyers require for future debt payments. They provide context about rates, expectations and credit conditions, but do not by themselves determine a trade entry."
+    "answer": "Yields describe the returns buyers require for future debt payments. They provide context about rates, expectations and credit conditions, but do not by themselves determine a trade entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-05",
+        "text": "See what bond yields reflect"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n058",
+    "topic": "topic-bonds-guide",
     "question": "What does bond duration measure?",
     "label": "Bond duration",
-    "answer": "Macaulay duration is the average time until a bond’s payments arrive, weighted by their present values. Modified duration estimates a bond’s price sensitivity to a small yield change. Other things equal, a higher modified duration means a larger price response."
+    "answer": "Macaulay duration is the average time until a bond’s payments arrive, weighted by their present values. Modified duration estimates a bond’s price sensitivity to a small yield change. Other things equal, a higher modified duration means a larger price response.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-05",
+        "text": "Compare bond duration measures"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-n084",
+    "topic": "topic-bonds-guide",
     "question": "What is an inverted yield curve?",
     "label": "Inverted yield curve",
-    "answer": "An inverted yield curve has higher short-maturity yields than longer-maturity yields for comparable debt. It can reflect expectations of lower future rates or weaker conditions, but does not establish a recession date or trade entry."
+    "answer": "An inverted yield curve has higher short-maturity yields than longer-maturity yields for comparable debt. It can reflect expectations of lower future rates or weaker conditions, but does not establish a recession date or trade entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-05",
+        "text": "Read an inverted yield curve"
+      }
+    ]
   },
   {
     "category": "financial-markets",
     "id": "question-en-f086",
+    "topic": "topic-bonds-guide",
     "question": "What is a corporate bond yield spread?",
     "label": "Corporate bond spread",
-    "answer": "A corporate bond yield spread is the yield gap between the corporate bond and a suitable government reference. Compare similar currency, maturity or duration, and repayment rights. A wider gap can reflect credit or trading risk rather than a bargain."
+    "answer": "A corporate bond yield spread is the yield gap between the corporate bond and a suitable government reference. Compare similar currency, maturity or duration, and repayment rights. A wider gap can reflect credit or trading risk rather than a bargain.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bonds-guide#topic-05",
+        "text": "Compare yields on similar corporate and government bonds"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-01",
+    "topic": "topic-volume-analysis",
     "question": "What does trading volume show?",
     "label": "Volume analysis",
-    "answer": "Exchange volume measures quantity traded during a period, such as shares or futures contracts, rather than the number of traders. A completed trade contributes its quantity once, although it has both a buyer and a seller."
+    "answer": "Exchange volume measures quantity traded during a period, such as shares or futures contracts, rather than the number of traders. A completed trade contributes its quantity once, although it has both a buyer and a seller.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-01",
+        "text": "Check what your trading volume data measures"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-02",
+    "topic": "topic-volume-analysis",
     "question": "What does effort versus result mean in Wyckoff?",
     "label": "Effort vs result",
-    "answer": "In Wyckoff analysis, traded quantity is the effort and price progress is the result. Large activity with limited progress can suggest opposing orders limiting movement. Check where the bar closes and what price does next. The volume observation alone does not confirm a reversal."
+    "answer": "In Wyckoff analysis, traded quantity is the effort and price progress is the result. Large activity with limited progress can suggest opposing orders limiting movement. Check where the bar closes and what price does next. The volume observation alone does not confirm a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-04",
+        "text": "Compare trading volume with price progress"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-03",
+    "topic": "topic-volume-analysis",
     "question": "What does a new high on lower volume mean?",
     "label": "Price-volume divergence",
-    "answer": "A new high on lower volume can mean the move is drawing less activity. I treat it as a reason to look more closely. Price still needs to show whether a reversal is underway."
+    "answer": "A new high on lower volume can mean the move is drawing less activity. I treat it as a reason to look more closely. Price still needs to show whether a reversal is underway.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-05",
+        "text": "Compare volume in trends and possible reversals"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-04",
+    "topic": "topic-volume-analysis",
     "question": "Why can price fall without a surge in selling?",
     "label": "Weak demand and supply",
-    "answer": "I explain it through supply and demand. If there are too few buy orders at current prices, existing sell orders can reach lower bids without a surge in sales. The reverse can happen when less is offered for sale."
+    "answer": "I explain it through supply and demand. If there are too few buy orders at current prices, existing sell orders can reach lower bids without a surge in sales. The reverse can happen when less is offered for sale.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-05",
+        "text": "Compare volume in trends and possible reversals"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-05",
+    "topic": "topic-volume-analysis",
     "question": "What are POC and the value area?",
     "label": "Volume Profile",
-    "answer": "POC is the price row with the most traded volume in a profile. The value area contains a selected share of the profile’s traded volume, often about 70%. Its upper and lower boundaries are called VAH and VAL."
+    "answer": "POC is the price row with the most traded volume in a profile. The value area contains a selected share of the profile’s traded volume, often about 70%. Its upper and lower boundaries are called VAH and VAL.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Find the point of control and the value area"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-06",
+    "topic": "topic-volume-analysis",
     "question": "How is Market Profile different from Wyckoff analysis?",
     "label": "Market Profile",
-    "answer": "Time-based Market Profile records which price areas were visited in separate time blocks; Volume Profile records traded quantity by price. Wyckoff instead examines price and activity as a developing sequence."
+    "answer": "Time-based Market Profile records which price areas were visited in separate time blocks; Volume Profile records traded quantity by price. Wyckoff instead examines price and activity as a developing sequence.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Distinguish a market profile from Wyckoff analysis"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-07",
+    "topic": "topic-volume-analysis",
     "question": "How do I choose a price level using volume?",
     "label": "Volume levels",
-    "answer": "In my course example, I check an area where there was active trading during a rise that stalled. I then look for a change in price structure, a return towards the earlier area and renewed movement."
+    "answer": "In my course example, I check an area where there was active trading during a rise that stalled. I then look for a change in price structure, a return towards the earlier area and renewed movement.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-08",
+        "text": "See how I check volume around a price level"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-volume-analysis-08",
+    "topic": "topic-volume-analysis",
     "question": "Is all volume data the same?",
     "label": "Exchange vs tick volume",
-    "answer": "No. Exchange volume measures quantity traded in the selected market. Retail Forex tick volume counts incoming quote updates, not all global currency transactions. Futures and individual crypto exchanges also have their own coverage."
+    "answer": "No. Exchange volume measures quantity traded in the selected market. Retail Forex tick volume counts incoming quote updates, not all global currency transactions. Futures and individual crypto exchanges also have their own coverage.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-02",
+        "text": "Tell exchange volume from tick volume"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n067",
+    "topic": "topic-volume-analysis",
     "question": "How is open interest different from volume?",
     "label": "Open interest vs volume",
-    "answer": "Volume counts contracts traded during a period. Open interest counts contracts still open. High trading volume does not necessarily mean more positions remain open."
+    "answer": "Volume counts contracts traded during a period. Open interest counts contracts still open. High trading volume does not necessarily mean more positions remain open.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-01",
+        "text": "Tell traded volume from open interest"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f087",
+    "topic": "topic-volume-analysis",
     "question": "What are HVN and LVN?",
     "label": "High and low volume nodes",
-    "answer": "High-volume nodes, or HVNs, have relatively large accumulated volume; low-volume nodes, or LVNs, have relatively little. They describe the selected profile. On a return, check whether price hesitates or passes through; neither distribution guarantees its next speed or direction."
+    "answer": "High-volume nodes, or HVNs, have relatively large accumulated volume; low-volume nodes, or LVNs, have relatively little. They describe the selected profile. On a return, check whether price hesitates or passes through; neither distribution guarantees its next speed or direction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Identify high- and low-volume areas in a profile"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f088",
+    "topic": "topic-volume-analysis",
     "question": "How is a session profile different from a composite profile?",
     "label": "Session vs composite profile",
-    "answer": "A session profile covers one session. A composite profile combines a longer period, so the choice changes the scale and purpose of the analysis."
+    "answer": "A session profile covers one session. A composite profile combines a longer period, so the choice changes the scale and purpose of the analysis.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Compare a session profile with a composite profile"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f091",
+    "topic": "topic-volume-analysis",
     "question": "What is Initial Balance in Market Profile?",
     "label": "Initial Balance",
-    "answer": "TradingView’s TPO indicator defines Initial Balance as the range between the highest and lowest prices in a chosen number of opening time blocks. For example, two 30-minute blocks cover the first hour. Check the session start and included time blocks."
+    "answer": "TradingView’s TPO indicator defines Initial Balance as the range between the highest and lowest prices in a chosen number of opening time blocks. For example, two 30-minute blocks cover the first hour. Check the session start and included time blocks.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Find the opening range in a Market Profile"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f092",
+    "topic": "topic-volume-analysis",
     "question": "What are single prints?",
     "label": "Single prints",
-    "answer": "Single prints are price rows represented by only one time block in a selected time-based profile, not by one trade. A later visit can remove that status. Detection rules and settings matter, and the area does not require a future return."
+    "answer": "Single prints are price rows represented by only one time block in a selected time-based profile, not by one trade. A later visit can remove that status. Detection rules and settings matter, and the area does not require a future return.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/volume-analysis#topic-06",
+        "text": "Identify single prints in a Market Profile"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-wyckoff-method-01",
+    "topic": "topic-wyckoff-method",
     "question": "What is the Wyckoff method based on?",
     "label": "Wyckoff method",
-    "answer": "It compares supply and demand, cause and effect, and effort versus result. Price and volume help test the development of a range. Volume does not reveal every holder’s position or guarantee the next direction."
+    "answer": "It compares supply and demand, cause and effect, and effort versus result. Price and volume help test the development of a range. Volume does not reveal every holder’s position or guarantee the next direction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-02",
+        "text": "Apply Wyckoff’s three laws to a trading range"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-wyckoff-method-02",
+    "topic": "topic-wyckoff-method",
     "question": "What are accumulation and distribution?",
     "label": "Wyckoff market cycle",
-    "answer": "Accumulation describes position-building before an advance; distribution describes selling before a decline. The cycle also includes the rising markup and falling markdown phases."
+    "answer": "Accumulation describes position-building before an advance; distribution describes selling before a decline. The cycle also includes the rising markup and falling markdown phases.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-03",
+        "text": "Identify the four phases of a Wyckoff cycle"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-wyckoff-method-03",
+    "topic": "topic-wyckoff-method",
     "question": "What do I look for when assessing accumulation?",
     "label": "Wyckoff accumulation",
-    "answer": "I look for the decline to stop, a range to form and tests of its lower area, followed by signs of strength. A spring is one possible test. Sideways movement alone leaves accumulation and the end of the decline unconfirmed."
+    "answer": "I look for the decline to stop, a range to form and tests of its lower area, followed by signs of strength. A spring is one possible test. Sideways movement alone leaves accumulation and the end of the decline unconfirmed.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-04",
+        "text": "Check the phases of a possible accumulation range"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-wyckoff-method-04",
+    "topic": "topic-wyckoff-method",
     "question": "Can Wyckoff be used outside the stock market?",
     "label": "Wyckoff on Forex and crypto",
-    "answer": "I apply Wyckoff’s price-and-volume ideas to other markets and check what the data source covers. Volume data for forex and crypto differ in coverage and reliability."
+    "answer": "I apply Wyckoff’s price-and-volume ideas to other markets and check what the data source covers. Volume data for forex and crypto differ in coverage and reliability.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-07",
+        "text": "Check the volume data for Wyckoff analysis on forex or crypto"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n069",
+    "topic": "topic-wyckoff-method",
     "question": "Who is the Composite Operator?",
     "label": "Composite Operator",
-    "answer": "Wyckoff asked readers to interpret price movements as if the trading decisions behind them were all made by one imaginary operator. It does not mean one person controls the whole market."
+    "answer": "Wyckoff asked readers to interpret price movements as if the trading decisions behind them were all made by one imaginary operator. It does not mean one person controls the whole market.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-01",
+        "text": "See how Wyckoff reads market development"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n070",
+    "topic": "topic-wyckoff-method",
     "question": "What do accumulation phases A to E describe?",
     "label": "Wyckoff phases A–E",
-    "answer": "They describe the decline stopping, the range developing, a supply test, signs of strength and an advance beyond the range. Real markets need not follow the schematic exactly."
+    "answer": "They describe the decline stopping, the range developing, a supply test, signs of strength and an advance beyond the range. Real markets need not follow the schematic exactly.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-04",
+        "text": "Check the phases of a possible accumulation range"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n062",
+    "topic": "topic-wyckoff-method",
     "question": "What is an Automatic Rally?",
     "label": "Automatic Rally",
-    "answer": "An Automatic Rally is a significant rebound after intense selling stops near a Selling Climax. In an accumulation schematic, its high helps identify the developing range’s upper area. The rebound alone does not confirm completed accumulation."
+    "answer": "An Automatic Rally is a significant rebound after intense selling stops near a Selling Climax. In an accumulation schematic, its high helps identify the developing range’s upper area. The rebound alone does not confirm completed accumulation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-04",
+        "text": "Identify the Automatic Rally in a Wyckoff range"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n064",
+    "topic": "topic-wyckoff-method",
     "question": "How is a spring different from an upthrust?",
     "label": "Spring vs upthrust",
-    "answer": "A spring passes below support and returns inside suspected accumulation. An upthrust passes above resistance and returns below it; a UTAD is that kind of test late in suspected distribution. Neither is mandatory, and the next reaction still matters."
+    "answer": "A spring passes below support and returns inside suspected accumulation. An upthrust passes above resistance and returns below it; a UTAD is that kind of test late in suspected distribution. Neither is mandatory, and the next reaction still matters.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-05",
+        "text": "Tell a spring from a false break above resistance"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-n066",
+    "topic": "topic-wyckoff-method",
     "question": "What are SOS and LPS?",
     "label": "SOS vs LPS",
-    "answer": "A Sign of Strength, or SOS, is clearer upward progress in the developing range. In Wyckoff’s phase D accumulation schematic, a Last Point of Support (LPS) is a pullback after a sign of strength. The pullback is shown with a narrower price range and lower volume. SOS does not have to be the final exit from the range."
+    "answer": "A Sign of Strength, or SOS, is clearer upward progress in the developing range. In Wyckoff’s phase D accumulation schematic, a Last Point of Support (LPS) is a pullback after a sign of strength. The pullback is shown with a narrower price range and lower volume. SOS does not have to be the final exit from the range.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-04",
+        "text": "Recognise signs of strength and last points of support"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-01",
+    "topic": "topic-smart-money-guide",
     "question": "What does Smart Money mean?",
     "label": "Smart Money",
-    "answer": "Smart Money refers to large professional participants and their capital. They have different goals, can take opposite sides and can lose money. I compare trading activity with how far price moves and what happens next. A chart shape alone gives me no way to identify a particular bank."
+    "answer": "Smart Money refers to large professional participants and their capital. They have different goals, can take opposite sides and can lose money. I compare trading activity with how far price moves and what happens next. A chart shape alone gives me no way to identify a particular bank.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-01",
+        "text": "See who traders mean by Smart Money"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-02",
+    "topic": "topic-smart-money-guide",
     "question": "Why do large traders split their orders?",
     "label": "Large order execution",
-    "answer": "Buying or selling a large amount at once can move the price against them. Smaller orders can help build or close a position over time."
+    "answer": "Buying or selling a large amount at once can move the price against them. Smaller orders can help build or close a position over time.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-02",
+        "text": "See why large orders are split into smaller trades"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-03",
+    "topic": "topic-smart-money-guide",
     "question": "How do I connect Smart Money with the Wyckoff method?",
     "label": "Smart Money and market phases",
-    "answer": "I use accumulation, trends and distribution to explain how large participants can build and close positions. I look at price and volume to test that interpretation."
+    "answer": "I use accumulation, trends and distribution to explain how large participants can build and close positions. I look at price and volume to test that interpretation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-03",
+        "text": "Connect Smart Money Concepts with Wyckoff analysis"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-04",
+    "topic": "topic-smart-money-guide",
     "question": "Does every market move mean manipulation?",
     "label": "Liquidity and manipulation",
-    "answer": "No. Large trades can affect execution prices without deception. A false breakout does not prove spoofing, the placing of orders intended to mislead rather than execute. A permitted iceberg order that displays only part of its quantity is not automatically manipulation."
+    "answer": "No. Large trades can affect execution prices without deception. A false breakout does not prove spoofing, the placing of orders intended to mislead rather than execute. A permitted iceberg order that displays only part of its quantity is not automatically manipulation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-05",
+        "text": "Check whether a move through a level turns into a false breakout"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-05",
+    "topic": "topic-smart-money-guide",
     "question": "What are bull traps and bear traps?",
     "label": "Bull trap vs bear trap",
-    "answer": "A bull trap draws buyers into a failed move up. A bear trap draws sellers into a failed move down. I check volume and whether price returns through the level."
+    "answer": "A bull trap draws buyers into a failed move up. A bear trap draws sellers into a failed move down. I check volume and whether price returns through the level.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-05",
+        "text": "Check whether a move through a level turns into a false breakout"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-06",
+    "topic": "topic-smart-money-guide",
     "question": "What do I look for when assessing possible activity by large traders?",
     "label": "Large-player footprints",
-    "answer": "I compare the amount traded with how far price moved and what happened next around the area. Heavy activity with little progress can be a reason to look more closely. The chart does not identify the buyer or seller or reveal a bank’s intentions."
+    "answer": "I compare the amount traded with how far price moved and what happened next around the area. Heavy activity with little progress can be a reason to look more closely. The chart does not identify the buyer or seller or reveal a bank’s intentions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/why-traders-buy-high-and-sell-low#topic-02",
+        "text": "Compare volume and price gains across two candles"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-07",
+    "topic": "topic-smart-money-guide",
     "question": "Why add volume to Smart Money Concepts?",
     "label": "SMC with volume",
-    "answer": "After a move, you can mark price zones in many different ways. I check exchange volume to see whether meaningful trading activity supports my reading of the move."
+    "answer": "After a move, you can mark price zones in many different ways. I check exchange volume to see whether meaningful trading activity supports my reading of the move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-07",
+        "text": "Compare volume with price progress in an SMC setup"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-08",
+    "topic": "topic-smart-money-guide",
     "question": "What do BOS and CHoCH mean?",
     "label": "BOS and CHoCH",
-    "answer": "A break of structure, or BOS, usually passes a selected high or low in the existing direction. A change of character, or CHoCH, breaks against that sequence. Specify which turning points count and whether a candle must close beyond them; labels alone do not define entry."
+    "answer": "A break of structure, or BOS, usually passes a selected high or low in the existing direction. A change of character, or CHoCH, breaks against that sequence. Specify which turning points count and whether a candle must close beyond them; labels alone do not define entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-06",
+        "text": "Tell order blocks, fair value gaps and structure breaks apart"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-09",
+    "topic": "topic-smart-money-guide",
     "question": "What mistakes do I warn about in Smart Money Concepts?",
     "label": "SMC mistakes",
-    "answer": "I warn against entering just because price reached a marked zone or briefly crossed a level. Decide beforehand what reaction you need, what would invalidate the setup, where to exit and how much to trade. If the exit is too far away for your loss budget, reduce the size or skip the trade."
+    "answer": "I warn against entering just because price reached a marked zone or briefly crossed a level. Decide beforehand what reaction you need, what would invalidate the setup, where to exit and how much to trade. If the exit is too far away for your loss budget, reduce the size or skip the trade.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-08",
+        "text": "Check the entry and exit conditions of an SMC setup"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-smart-money-guide-10",
+    "topic": "topic-smart-money-guide",
     "question": "How do I plan a trade after a liquidity grab?",
     "label": "Liquidity-grab entry",
-    "answer": "In my written example, I look for a failed break, a return through the level and the reaction that follows. Before entering, I plan an exit beyond the failed break in case the idea fails. The plan depends on those conditions, and some sweeps will not reverse."
+    "answer": "In my written example, I look for a failed break, a return through the level and the reaction that follows. Before entering, I plan an exit beyond the failed break in case the idea fails. The plan depends on those conditions, and some sweeps will not reverse.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/smart-money-guide#topic-08",
+        "text": "Check the entry and exit conditions of an SMC setup"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-liquidity-pools-01",
+    "topic": "topic-liquidity-pools",
     "question": "What is a liquidity pool on a trading chart?",
     "label": "Liquidity pools",
-    "answer": "In Smart Money Concepts (SMC), it means a price area where stops or other orders may be concentrated. It is a chart interpretation rather than a visible list of every order, and it is different from a DeFi liquidity pool."
+    "answer": "In Smart Money Concepts (SMC), it means a price area where stops or other orders may be concentrated. It is a chart interpretation rather than a visible list of every order, and it is different from a DeFi liquidity pool.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/liquidity-pools#topic-01",
+        "text": "See where clusters of orders might form"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-liquidity-pools-02",
+    "topic": "topic-liquidity-pools",
     "question": "What is a liquidity sweep?",
     "label": "Liquidity sweep",
-    "answer": "It describes price moving through a visible price boundary associated with possible orders. Check whether price returns through that boundary or continues beyond it; crossing alone does not establish a reversal."
+    "answer": "It describes price moving through a visible price boundary associated with possible orders. Check whether price returns through that boundary or continues beyond it; crossing alone does not establish a reversal.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/liquidity-pools#topic-04",
+        "text": "Recognise a liquidity sweep"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-liquidity-pools-03",
+    "topic": "topic-liquidity-pools",
     "question": "Which areas do I suggest checking for liquidity?",
     "label": "Equal highs and lows",
-    "answer": "My checklist includes repeated highs and lows, session boundaries, daily or weekly extremes and round numbers. These are areas you can check, and the price reaction determines which are relevant."
+    "answer": "My checklist includes repeated highs and lows, session boundaries, daily or weekly extremes and round numbers. These are areas you can check, and the price reaction determines which are relevant.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/liquidity-pools#topic-03",
+        "text": "Mark likely liquidity areas on a price chart"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-liquidity-pools-04",
+    "topic": "topic-liquidity-pools",
     "question": "Is a liquidity sweep enough to enter?",
     "label": "Sweep confirmation",
-    "answer": "No. A return inside the old boundary still needs a subsequent reaction, such as a pullback holding the area and renewed movement. Before entry, define what would cancel the idea, the planned exit and the quantity that fits the permitted loss. A protective exit does not guarantee an exact fill."
+    "answer": "No. A return inside the old boundary still needs a subsequent reaction, such as a pullback holding the area and renewed movement. Before entry, define what would cancel the idea, the planned exit and the quantity that fits the permitted loss. A protective exit does not guarantee an exact fill.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/liquidity-pools#topic-06",
+        "text": "Follow a worked example of a liquidity sweep below a low"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f078",
+    "topic": "topic-liquidity-pools",
     "question": "How is internal liquidity different from external liquidity?",
     "label": "Internal vs external liquidity",
-    "answer": "External liquidity is beyond a range's outer highs or lows. Internal liquidity relates to smaller structures within the range."
+    "answer": "External liquidity is beyond a range's outer highs or lows. Internal liquidity relates to smaller structures within the range.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/liquidity-pools#topic-03",
+        "text": "Tell internal liquidity from external liquidity"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-order-block-01",
+    "topic": "topic-order-block",
     "question": "What is an order block?",
     "label": "Order block",
-    "answer": "A common SMC convention marks the last opposite-direction candle before a strong move through a selected high or low. It creates an area to test on a return, not proof that bank orders remain there. The convention is separate from the course’s general price-and-activity sequence."
+    "answer": "A common SMC convention marks the last opposite-direction candle before a strong move through a selected high or low. It creates an area to test on a return, not proof that bank orders remain there. The convention is separate from the course’s general price-and-activity sequence.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-block#topic-01",
+        "text": "See how traders define an order block"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-order-block-02",
+    "topic": "topic-order-block",
     "question": "How do I suggest marking an order block?",
     "label": "Finding an order block",
-    "answer": "In my written explanation, start with the chart period and a meaningful high or low. Find the last candle in the opposite direction before the move through that boundary, then fix the prices that mark its area. You can use a smaller chart period to see the return in more detail."
+    "answer": "In my written explanation, start with the chart period and a meaningful high or low. Find the last candle in the opposite direction before the move through that boundary, then fix the prices that mark its area. You can use a smaller chart period to see the return in more detail.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-block#topic-02",
+        "text": "Mark an order block before the price moves on"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-order-block-03",
+    "topic": "topic-order-block",
     "question": "Do I enter as soon as price touches an order block?",
     "label": "Order-block entry",
-    "answer": "In my course, I check the area, trading activity and the next move before entering. If price returns to an order block, check whether the move against the intended trade stops and price resumes in the expected direction."
+    "answer": "In my course, I check the area, trading activity and the next move before entering. If price returns to an order block, check whether the move against the intended trade stops and price resumes in the expected direction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-block#topic-03",
+        "text": "Check the price reaction when it returns to an order block"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f074",
+    "topic": "topic-order-block",
     "question": "What does mitigation mean in SMC?",
     "label": "Order-block mitigation",
-    "answer": "It describes a return to and reaction at a previously identified order block. A later return still needs fresh assessment rather than assuming the zone will hold."
+    "answer": "It describes a return to and reaction at a previously identified order block. A later return still needs fresh assessment rather than assuming the zone will hold.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-block#topic-03",
+        "text": "See what happens when price returns to an order block"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-f075",
+    "topic": "topic-order-block",
     "question": "What is a breaker block?",
     "label": "Breaker block",
-    "answer": "It is a former order block that has been broken and is considered in a new role. A former demand area may act as resistance, or supply as support."
+    "answer": "It is a former order block that has been broken and is considered in a new role. A former demand area may act as resistance, or supply as support.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/order-block#topic-05",
+        "text": "See when an order block setup fails"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-imbalance-fvg-01",
+    "topic": "topic-imbalance-fvg",
     "question": "How is an imbalance different from an FVG?",
     "label": "Imbalance vs FVG",
-    "answer": "Imbalance can mean unmatched buying or selling quantity under a venue’s order rules. In SMC it often names rapid directional movement. An FVG is a particular three-candle non-overlap; its rectangle does not measure the exact difference between orders or prove an empty market."
+    "answer": "Imbalance can mean unmatched buying or selling quantity under a venue’s order rules. In SMC it often names rapid directional movement. An FVG is a particular three-candle non-overlap; its rectangle does not measure the exact difference between orders or prove an empty market.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/imbalance-fvg#topic-01",
+        "text": "Tell order imbalance from a fair value gap"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-imbalance-fvg-02",
+    "topic": "topic-imbalance-fvg",
     "question": "How do I recognise an FVG?",
     "label": "Fair Value Gap",
-    "answer": "In a bullish FVG, the third candle's low is above the first candle's high. In a bearish FVG, the third candle's high is below the first candle's low. The middle candle carries the strong move."
+    "answer": "In a bullish FVG, the third candle's low is above the first candle's high. In a bearish FVG, the third candle's high is below the first candle's low. The middle candle carries the strong move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/imbalance-fvg#topic-02",
+        "text": "Mark a bullish or bearish fair value gap"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-imbalance-fvg-03",
+    "topic": "topic-imbalance-fvg",
     "question": "Does price always return to an FVG?",
     "label": "FVG pullback",
-    "answer": "No. The area can remain unvisited, and price can cross it without reversing. A marked gap does not guarantee later trading interest."
+    "answer": "No. The area can remain unvisited, and price can cross it without reversing. A marked gap does not guarantee later trading interest.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/imbalance-fvg#topic-03",
+        "text": "See what it means when price revisits a fair value gap"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-imbalance-fvg-04",
+    "topic": "topic-imbalance-fvg",
     "question": "How can an order block connect with an imbalance?",
     "label": "Order block and imbalance",
-    "answer": "An order block uses a selected candle near a move’s starting area; an FVG uses non-overlap between the first and third candles. They can describe the same move and overlap, so they are not automatically two independent confirmations. Check the later reaction and trading activity."
+    "answer": "An order block uses a selected candle near a move’s starting area; an FVG uses non-overlap between the first and third candles. They can describe the same move and overlap, so they are not automatically two independent confirmations. Check the later reaction and trading activity.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/imbalance-fvg#topic-04",
+        "text": "Check the price reaction at a fair value gap before entering"
+      }
+    ]
   },
   {
     "category": "volume-wyckoff-smc",
     "id": "question-en-imbalance-fvg-05",
+    "topic": "topic-imbalance-fvg",
     "question": "What makes a fair value gap worth watching in my approach?",
     "label": "FVG and volume",
-    "answer": "In my course, I check the return towards the earlier breakout area, the trading activity and whether price resumes in the expected direction. A fair value gap gives you another area where you can apply those same checks if price returns to it."
+    "answer": "In my course, I check the return towards the earlier breakout area, the trading activity and whether price resumes in the expected direction. A fair value gap gives you another area where you can apply those same checks if price returns to it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/imbalance-fvg#topic-05",
+        "text": "Check price and volume after a return to a marked area"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-01",
+    "topic": "topic-crypto-basics",
     "question": "What is cryptocurrency?",
     "label": "Cryptocurrency basics",
-    "answer": "It is a digital asset whose transfers are recorded under a computer network’s rules. Its purpose, supply and holder rights depend on the particular asset."
+    "answer": "It is a digital asset whose transfers are recorded under a computer network’s rules. Its purpose, supply and holder rights depend on the particular asset.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-intro",
+        "text": "Learn how crypto assets and exchanges work"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-02",
+    "topic": "topic-crypto-basics",
     "question": "What is a blockchain?",
     "label": "Blockchain transactions",
-    "answer": "A blockchain is a shared record organised in linked blocks. Computers on the network check transactions against common rules and maintain the record."
+    "answer": "A blockchain is a shared record organised in linked blocks. Computers on the network check transactions against common rules and maintain the record.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-01",
+        "text": "See how a blockchain records crypto transfers"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-03",
+    "topic": "topic-crypto-basics",
     "question": "How are the main types of cryptocurrency different?",
     "label": "Bitcoin, altcoins and stablecoins",
-    "answer": "Bitcoin follows a capped supply schedule. Altcoin is a broad term for cryptocurrencies other than Bitcoin, including Ethereum, whose network supports applications. Stablecoin describes a token designed to track a reference value, such as a currency."
+    "answer": "Bitcoin follows a capped supply schedule. Altcoin is a broad term for cryptocurrencies other than Bitcoin, including Ethereum, whose network supports applications. Stablecoin describes a token designed to track a reference value, such as a currency.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-02",
+        "text": "Tell coins, tokens and stablecoins apart"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-04",
+    "topic": "topic-crypto-basics",
     "question": "How is crypto trading different from other markets?",
     "label": "Crypto market risks",
-    "answer": "Many crypto markets trade around the clock on separate platforms, but service and withdrawals can still be interrupted. Check the exact product, the company serving the account and how the assets are stored; market access and custody are different questions."
+    "answer": "Many crypto markets trade around the clock on separate platforms, but service and withdrawals can still be interrupted. Check the exact product, the company serving the account and how the assets are stored; market access and custody are different questions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-03",
+        "text": "Compare crypto exchanges and custody options"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-05",
+    "topic": "topic-crypto-basics",
     "question": "What should I check before choosing a crypto exchange?",
     "label": "Choosing a crypto exchange",
-    "answer": "Check the company, country and service scope, purchase/sale/withdrawal charges, minimums and supported networks. Buying availability does not establish withdrawal availability. Exchange storage depends on the company; self-custody requires protecting and recovering your own access."
+    "answer": "Check the company, country and service scope, purchase/sale/withdrawal charges, minimums and supported networks. Buying availability does not establish withdrawal availability. Exchange storage depends on the company; self-custody requires protecting and recovering your own access.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-03",
+        "text": "Compare crypto exchanges and custody options"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-06",
+    "topic": "topic-crypto-basics",
     "question": "What should I plan before buying crypto?",
     "label": "First crypto trade",
-    "answer": "Choose the product and pair, quantity, entry condition, permitted money loss and exit instruction before ordering. Protective stops do not guarantee an exact sale price; a stop-limit can remain unfilled. Check actual fills rather than treating the intended price as the result. The course shows how to calculate position size from your risk limit."
+    "answer": "Choose the product and pair, quantity, entry condition, permitted money loss and exit instruction before ordering. Protective stops do not guarantee an exact sale price; a stop-limit can remain unfilled. Check actual fills rather than treating the intended price as the result. The course shows how to calculate position size from your risk limit.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-04",
+        "text": "Prepare your first crypto trade"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-07",
+    "topic": "topic-crypto-basics",
     "question": "How can you apply my chart-reading approach to a crypto market?",
     "label": "Crypto chart analysis",
-    "answer": "To apply my approach to a crypto market, start by identifying the exchange, product, chart interval and units for volume. Then compare price movement with trading activity on that market."
+    "answer": "To apply my approach to a crypto market, start by identifying the exchange, product, chart interval and units for volume. Then compare price movement with trading activity on that market.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/how-to-choose-a-cryptocurrency-for-trading#topic-01",
+        "text": "Compare 24-hour trading volume across pairs in USDT"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-basics-08",
+    "topic": "topic-crypto-basics",
     "question": "Why practise crypto trading on a demo account?",
     "label": "Crypto demo trading",
-    "answer": "A demo account helps practise order entry and rules without losing real trading funds. The course treats unprepared movement to real money as a mistake. Demo execution and emotions can differ from live trading, and practice does not verify a platform’s ability to safeguard funds."
+    "answer": "A demo account helps practise order entry and rules without losing real trading funds. The course treats unprepared movement to real money as a mistake. Demo execution and emotions can differ from live trading, and practice does not verify a platform’s ability to safeguard funds.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-06",
+        "text": "Practise crypto trading on a demo account"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-f036",
+    "topic": "topic-crypto-basics",
     "question": "What does KYC mean?",
     "label": "KYC checks",
-    "answer": "KYC means Know Your Customer: a service checks a customer's identity. Passing identity checks does not, by itself, prove that an exchange is reliable."
+    "answer": "KYC means Know Your Customer: a service checks a customer's identity. Passing identity checks does not, by itself, prove that an exchange is reliable.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-basics#topic-03",
+        "text": "Check why a crypto exchange asks for identification"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-storage-01",
+    "topic": "topic-crypto-storage",
     "question": "How are hot, cold and exchange wallets different?",
     "label": "Hot vs cold wallet",
-    "answer": "A hot wallet uses keys in an online environment; cold storage keeps signing keys offline. A hardware wallet can keep keys inside a device. With an exchange account, the service generally controls the keys. These arrangements create different access and recovery responsibilities."
+    "answer": "A hot wallet uses keys in an online environment; cold storage keeps signing keys offline. A hardware wallet can keep keys inside a device. With an exchange account, the service generally controls the keys. These arrangements create different access and recovery responsibilities.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-02",
+        "text": "Compare hot wallets, cold storage and hardware wallets"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-storage-02",
+    "topic": "topic-crypto-storage",
     "question": "What does a hardware wallet protect?",
     "label": "Hardware wallet",
-    "answer": "A hardware wallet keeps its private key, the secret used to authorise transactions, inside the device while signing. It cannot make a harmful action safe. Check the transaction details and protect the recovery words that restore access."
+    "answer": "A hardware wallet keeps its private key, the secret used to authorise transactions, inside the device while signing. It cannot make a harmful action safe. Check the transaction details and protect the recovery words that restore access.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-02",
+        "text": "See what a hardware wallet keeps offline"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-storage-03",
+    "topic": "topic-crypto-storage",
     "question": "Why should I keep my seed phrase offline?",
     "label": "Seed phrase",
-    "answer": "A seed phrase is a set of recovery words that can restore access to wallet accounts. Someone obtaining it may control the assets. Photos, cloud copies and entering it into an unsolicited site can expose it; use the wallet’s official recovery procedure."
+    "answer": "A seed phrase is a set of recovery words that can restore access to wallet accounts. Someone obtaining it may control the assets. Photos, cloud copies and entering it into an unsolicited site can expose it; use the wallet’s official recovery procedure.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-03",
+        "text": "Check how to keep your recovery phrase offline"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-storage-04",
+    "topic": "topic-crypto-storage",
     "question": "How should I prepare a wallet backup?",
     "label": "Wallet backup",
-    "answer": "Record the recovery words accurately and keep separate protected copies. Use the wallet’s official backup-check procedure before relying on them, and verify any passphrase and compatibility requirements."
+    "answer": "Record the recovery words accurately and keep separate protected copies. Use the wallet’s official backup-check procedure before relying on them, and verify any passphrase and compatibility requirements.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-03",
+        "text": "Create and test a wallet backup"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-storage-05",
+    "topic": "topic-crypto-storage",
     "question": "Should I keep all my crypto on an exchange?",
     "label": "Exchange vs personal wallet",
-    "answer": "An exchange controls its keys and withdrawal process, so a failure or suspension can affect your holdings. With a self-custodial wallet, you control the keys and must protect the access needed to recover them. Check the arrangement and its risks before depositing."
+    "answer": "An exchange controls its keys and withdrawal process, so a failure or suspension can affect your holdings. With a self-custodial wallet, you control the keys and must protect the access needed to recover them. Check the arrangement and its risks before depositing.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-01",
+        "text": "Check who controls the keys to your crypto"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-f047",
+    "topic": "topic-crypto-storage",
     "question": "What is a multisignature wallet?",
     "label": "Multisignature wallet",
-    "answer": "A multisignature wallet uses multiple signing keys and a chosen number of required signatures, for example two out of three. Access can remain available after a lost key if enough other keys and the wallet’s configuration remain available."
+    "answer": "A multisignature wallet uses multiple signing keys and a chosen number of required signatures, for example two out of three. Access can remain available after a lost key if enough other keys and the wallet’s configuration remain available.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-storage#topic-06",
+        "text": "Plan access to your wallets and backups"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-stablecoins-tether-01",
+    "topic": "topic-stablecoins-tether",
     "question": "How does a stablecoin keep its price stable?",
     "label": "Stablecoin peg",
-    "answer": "For a stablecoin backed by an issuer’s reserves, eligible customers can buy it below its target price, often USD 1, and redeem it at the stated value. That buying can help restore the price if redemption works and the difference covers costs. Other designs use assets committed under program rules, changes in supply or exchanges for a related asset. None guarantees the target price will hold."
+    "answer": "For a stablecoin backed by an issuer’s reserves, eligible customers can buy it below its target price, often USD 1, and redeem it at the stated value. That buying can help restore the price if redemption works and the difference covers costs. Other designs use assets committed under program rules, changes in supply or exchanges for a related asset. None guarantees the target price will hold.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-01",
+        "text": "See how stablecoins aim to track a reference price"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-stablecoins-tether-02",
+    "topic": "topic-stablecoins-tether",
     "question": "How are USDT, USDC and DAI different?",
     "label": "USDT vs USDC vs DAI",
-    "answer": "USDT and USDC depend on their issuers and reserve arrangements. DAI uses software rules and assets committed to support those rules, which can include outside assets and issuers. Compare backing, redemption access and control rights rather than treating all three as interchangeable dollars."
+    "answer": "USDT and USDC depend on their issuers and reserve arrangements. DAI uses software rules and assets committed to support those rules, which can include outside assets and issuers. Compare backing, redemption access and control rights rather than treating all three as interchangeable dollars.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-02",
+        "text": "Compare USDT, USDC and DAI"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-stablecoins-tether-03",
+    "topic": "topic-stablecoins-tether",
     "question": "Why do USDT reserves matter?",
     "label": "Tether reserves",
-    "answer": "Reserve assets can help support redemption. The reserve report describes the assets, while the terms say who can redeem and under what conditions. Check the date, asset categories, scope, eligibility and possible grounds for suspending redemption."
+    "answer": "Reserve assets can help support redemption. The reserve report describes the assets, while the terms say who can redeem and under what conditions. Check the date, asset categories, scope, eligibility and possible grounds for suspending redemption.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-03",
+        "text": "Check a stablecoin’s backing and redemption terms"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-stablecoins-tether-04",
+    "topic": "topic-stablecoins-tether",
     "question": "How do centralised and decentralised stablecoin risks differ?",
     "label": "Stablecoin control risks",
-    "answer": "A centralised design depends on its issuer’s backing and control rights. A protocol-based design depends on software rules and assets committed to support them, and may still rely on outside issuers."
+    "answer": "A centralised design depends on its issuer’s backing and control rights. A protocol-based design depends on software rules and assets committed to support them, and may still rely on outside issuers.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-02",
+        "text": "Compare issuer-backed and protocol-backed stablecoins"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-stablecoins-tether-05",
+    "topic": "topic-stablecoins-tether",
     "question": "What did the UST collapse show?",
     "label": "UST collapse",
-    "answer": "UST lost its dollar-price link in 2022. Its collapse shows that a stated reference price cannot guarantee what holders can sell or redeem for. Check the mechanism that supports the peg for the stablecoin you are considering."
+    "answer": "UST lost its dollar-price link in 2022. Its collapse shows that a stated reference price cannot guarantee what holders can sell or redeem for. Check the mechanism that supports the peg for the stablecoin you are considering.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-02",
+        "text": "See why the UST price peg failed"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-f041",
+    "topic": "topic-stablecoins-tether",
     "question": "Can a stablecoin issuer freeze my tokens?",
     "label": "Frozen stablecoins",
-    "answer": "Some centralised tokens allow an issuer to freeze transfers at particular addresses. The possibility depends on the contract and the issuer's control rights."
+    "answer": "Some centralised tokens allow an issuer to freeze transfers at particular addresses. The possibility depends on the contract and the issuer's control rights.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-04",
+        "text": "Check when a stablecoin issuer can restrict transfers"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-f042",
+    "topic": "topic-stablecoins-tether",
     "question": "Why must I choose the correct network when sending USDT?",
     "label": "USDT transfer network",
-    "answer": "The same token name can be used on different blockchains. The sender and receiving service must support the selected network, or funds may become inaccessible."
+    "answer": "The same token name can be used on different blockchains. The sender and receiving service must support the selected network, or funds may become inaccessible.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/stablecoins-tether#topic-04",
+        "text": "Check which network to use before sending USDT"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-perpetuals-margin-01",
+    "topic": "topic-crypto-perpetuals-margin",
     "question": "How is a perpetual contract different from a regular future?",
     "label": "Perpetual futures",
-    "answer": "A conventional perpetual contract has no scheduled expiry date. A regular future has contract expiry terms. Neither contract gives you ownership of the underlying cryptocurrency."
+    "answer": "A conventional perpetual contract has no scheduled expiry date. A regular future has contract expiry terms. Neither contract gives you ownership of the underlying cryptocurrency.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-perpetuals-margin#topic-01",
+        "text": "Compare perpetual futures with dated futures"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-perpetuals-margin-02",
+    "topic": "topic-crypto-perpetuals-margin",
     "question": "What is a funding payment?",
     "label": "Funding rate",
-    "answer": "Funding is a recurring payment between holders of long and short positions in a perpetual contract. Any exchange fees are separate. The contract’s rules determine which side pays, the rate, the timing and which open positions are included. The direction of the payment can change."
+    "answer": "Funding is a recurring payment between holders of long and short positions in a perpetual contract. Any exchange fees are separate. The contract’s rules determine which side pays, the rate, the timing and which open positions are included. The direction of the payment can change.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-perpetuals-margin#topic-02",
+        "text": "Check who pays funding on a perpetual contract"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-perpetuals-margin-03",
+    "topic": "topic-crypto-perpetuals-margin",
     "question": "How does leverage change gains and losses?",
     "label": "Crypto leverage",
-    "answer": "For the same contract quantity, leverage does not change the money gained or lost from the same price move. It reduces the funds required to open the position, so the result can be larger relative to those funds. Increasing the quantity increases monetary risk."
+    "answer": "For the same contract quantity, leverage does not change the money gained or lost from the same price move. It reduces the funds required to open the position, so the result can be larger relative to those funds. Increasing the quantity increases monetary risk.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-perpetuals-margin#topic-03",
+        "text": "See when leverage changes a trade’s cash gain or loss"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-perpetuals-margin-04",
+    "topic": "topic-crypto-perpetuals-margin",
     "question": "Why does higher leverage bring liquidation closer?",
     "label": "Liquidation price",
-    "answer": "If higher leverage lets you open the same position with fewer funds and you commit only that smaller amount, the same position has less room for an adverse move, other things being equal. The actual liquidation threshold also depends on maintenance and account rules; leverage alone does not fix it."
+    "answer": "If higher leverage lets you open the same position with fewer funds and you commit only that smaller amount, the same position has less room for an adverse move, other things being equal. The actual liquidation threshold also depends on maintenance and account rules; leverage alone does not fix it.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-perpetuals-margin#topic-03",
+        "text": "See why leverage can bring liquidation closer"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-perpetuals-margin-05",
+    "topic": "topic-crypto-perpetuals-margin",
     "question": "What is a liquidation cascade?",
     "label": "Liquidation cascade",
-    "answer": "Forced closures add orders to a moving market. Those orders can push price further and trigger more closures, amplifying the move."
+    "answer": "Forced closures add orders to a moving market. Those orders can push price further and trigger more closures, amplifying the move.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-perpetuals-margin#topic-04",
+        "text": "See what can trigger liquidation"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-defi-01",
+    "topic": "topic-defi",
     "question": "What is DeFi?",
     "label": "DeFi basics",
-    "answer": "DeFi provides financial operations through programs on a blockchain, a shared record of network transactions. You sign actions with a crypto wallet. Before committing funds, establish where the assets go and what conditions govern getting them back."
+    "answer": "DeFi provides financial operations through programs on a blockchain, a shared record of network transactions. You sign actions with a crypto wallet. Before committing funds, establish where the assets go and what conditions govern getting them back.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/defi#topic-intro",
+        "text": "Compare DeFi swaps, loans and their risks"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-defi-02",
+    "topic": "topic-defi",
     "question": "How is CeFi different from DeFi?",
     "label": "CeFi vs DeFi",
-    "answer": "CeFi relies on a company to manage the service and custody. DeFi uses blockchain applications and wallet interaction, changing who controls access and which risks you face."
+    "answer": "CeFi relies on a company to manage the service and custody. DeFi uses blockchain applications and wallet interaction, changing who controls access and which risks you face.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/defi#topic-01",
+        "text": "Compare DeFi with a company-run financial service"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-defi-03",
+    "topic": "topic-defi",
     "question": "What services make up DeFi?",
     "label": "DeFi building blocks",
-    "answer": "They include token exchanges, lending, stablecoins and data feeds called oracles. Connected services can pass a problem from one component to another."
+    "answer": "They include token exchanges, lending, stablecoins and data feeds called oracles. Connected services can pass a problem from one component to another.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/defi#topic-01",
+        "text": "Compare DeFi swaps, loans and liquidity pools"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-defi-04",
+    "topic": "topic-defi",
     "question": "What can I do in DeFi?",
     "label": "DeFi swaps and pools",
-    "answer": "Applications can offer token swaps, borrowing, lending and adding assets to pools used for other users’ swaps."
+    "answer": "Applications can offer token swaps, borrowing, lending and adding assets to pools used for other users’ swaps.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/defi#topic-01",
+        "text": "See what you can do with a wallet in DeFi"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-defi-05",
+    "topic": "topic-defi",
     "question": "Can an audited DeFi app still lose funds?",
     "label": "Smart-contract risk",
-    "answer": "Yes. A code audit examines a particular version and can find weaknesses without guaranteeing their absence. Price data, linked assets, spending permissions and later changes can still cause losses."
+    "answer": "Yes. A code audit examines a particular version and can find weaknesses without guaranteeing their absence. Price data, linked assets, spending permissions and later changes can still cause losses.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/defi#topic-05",
+        "text": "Check a DeFi protocol before using it"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-staking-01",
+    "topic": "topic-crypto-staking",
     "question": "What is staking?",
     "label": "Crypto staking",
-    "answer": "Staking commits coins under a network’s rules to help confirm transactions in a Proof of Stake system. Rewards come with network, asset and service risks."
+    "answer": "Staking commits coins under a network’s rules to help confirm transactions in a Proof of Stake system. Rewards come with network, asset and service risks.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-staking#topic-01",
+        "text": "See how cryptocurrency staking works"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-staking-02",
+    "topic": "topic-crypto-staking",
     "question": "Can Bitcoin be staked like Ethereum?",
     "label": "Bitcoin vs Proof of Stake",
-    "answer": "Bitcoin adds blocks through computational work, called Proof of Work, rather than native staking. Products advertised as Bitcoin staking use separate service or network arrangements; read what happens to the coins instead of assuming they participate in Bitcoin’s own block confirmation."
+    "answer": "Bitcoin adds blocks through computational work, called Proof of Work, rather than native staking. Products advertised as Bitcoin staking use separate service or network arrangements; read what happens to the coins instead of assuming they participate in Bitcoin’s own block confirmation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-staking#topic-01",
+        "text": "See how cryptocurrency staking works"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-staking-03",
+    "topic": "topic-crypto-staking",
     "question": "How is running a validator different from delegating?",
     "label": "Validator vs delegation",
-    "answer": "Running a validator means operating the equipment and software that check network blocks. With delegation, a selected operator performs that work, and you assign your staking weight to it under the network’s rules. A custodial service can also hold and manage the coins, so check who controls them and what each arrangement requires of you."
+    "answer": "Running a validator means operating the equipment and software that check network blocks. With delegation, a selected operator performs that work, and you assign your staking weight to it under the network’s rules. A custodial service can also hold and manage the coins, so check who controls them and what each arrangement requires of you.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-staking#topic-02",
+        "text": "Compare running a validator with delegation"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-staking-04",
+    "topic": "topic-crypto-staking",
     "question": "What are unbonding and slashing?",
     "label": "Unbonding and slashing",
-    "answer": "Unbonding is leaving staking and can involve a wait or withdrawal queue. Slashing reduces committed funds for specified validator violations. An ordinary missed-duty penalty is not always slashing; both exit and penalty rules depend on the network."
+    "answer": "Unbonding is leaving staking and can involve a wait or withdrawal queue. Slashing reduces committed funds for specified validator violations. An ordinary missed-duty penalty is not always slashing; both exit and penalty rules depend on the network.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-staking#topic-04",
+        "text": "Check staking withdrawals and penalties"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-staking-05",
+    "topic": "topic-crypto-staking",
     "question": "Can staking rewards be outweighed by losses?",
     "label": "Staking risks",
-    "answer": "Yes. The coin's price can fall more than the rewards earned."
+    "answer": "Yes. The coin's price can fall more than the rewards earned.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-staking#topic-03",
+        "text": "Check what staking rewards are worth after costs"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-tokenomics-01",
+    "topic": "topic-tokenomics",
     "question": "What is tokenomics?",
     "label": "Tokenomics",
-    "answer": "It is a token’s economic design: issuance, distribution, uses and incentives. It helps explain which units are available, who may receive more and what a holder can do with the token. Those rules do not predict a future price by themselves."
+    "answer": "It is a token’s economic design: issuance, distribution, uses and incentives. It helps explain which units are available, who may receive more and what a holder can do with the token. Those rules do not predict a future price by themselves.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/tokenomics#topic-intro",
+        "text": "See what token supply and releases mean for holders"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-tokenomics-02",
+    "topic": "topic-tokenomics",
     "question": "What should I check in a token's supply design?",
     "label": "Token supply and distribution",
-    "answer": "Check the token’s purpose and holder rights, supply date and source, the supply figure used for fully diluted valuation (FDV), which may use maximum supply or total supply, the next available portion and its recipient, and who can change the rules. Reconcile the documents with network records and the provider’s method before using the figures."
+    "answer": "Check the token’s purpose and holder rights, supply date and source, the supply figure used for fully diluted valuation (FDV), which may use maximum supply or total supply, the next available portion and its recipient, and who can change the rules. Reconcile the documents with network records and the provider’s method before using the figures.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/tokenomics#topic-06",
+        "text": "Check token supply and holder rights before buying"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-tokenomics-03",
+    "topic": "topic-tokenomics",
     "question": "What are vesting, cliffs and token unlocks?",
     "label": "Token unlocks",
-    "answer": "Vesting is a schedule for releasing tokens; an unlock makes restricted tokens available. A cliff is an initial waiting period before tokens become available under the schedule. A first release may occur when that period ends."
+    "answer": "Vesting is a schedule for releasing tokens; an unlock makes restricted tokens available. A cliff is an initial waiting period before tokens become available under the schedule. A first release may occur when that period ends.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/tokenomics#topic-05",
+        "text": "Read a token’s vesting and unlock schedule"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-tokenomics-04",
+    "topic": "topic-tokenomics",
     "question": "Why compare Bitcoin, ETH and LUNA tokenomics?",
     "label": "Token design examples",
-    "answer": "They show different issuance mechanisms. Bitcoin’s issuance rate declines as the total supply approaches its cap; ETH is issued as rewards while some fees destroy it. In the original Terra system, converting UST into LUNA destroyed UST and created LUNA."
+    "answer": "They show different issuance mechanisms. Bitcoin’s issuance rate declines as the total supply approaches its cap; ETH is issued as rewards while some fees destroy it. In the original Terra system, converting UST into LUNA destroyed UST and created LUNA.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/tokenomics#topic-06",
+        "text": "Compare the supply rules of Bitcoin, ETH and LUNA"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-tokenomics-05",
+    "topic": "topic-tokenomics",
     "question": "Which tokenomics warning signs need investigation?",
     "label": "Tokenomics warning signs",
-    "answer": "Unexplained issuance, unclear team releases, unknown powers to change rules and rewards without a stated source need investigation. They are unresolved risks, not automatic proof of fraud."
+    "answer": "Unexplained issuance, unclear team releases, unknown powers to change rules and rewards without a stated source need investigation. They are unresolved risks, not automatic proof of fraud.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/tokenomics#topic-06",
+        "text": "Recognise warning signs in token supply and allocation"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-arbitrage-01",
+    "topic": "topic-crypto-arbitrage",
     "question": "What is crypto arbitrage?",
     "label": "Crypto arbitrage",
-    "answer": "It tries to profit from price differences across linked cryptocurrency trades. A gain exists only after the required trades finish and their costs are deducted."
+    "answer": "It tries to profit from price differences across linked cryptocurrency trades. A gain exists only after the required trades finish and their costs are deducted.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-intro",
+        "text": "Check how execution and costs affect crypto arbitrage"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-arbitrage-02",
+    "topic": "topic-crypto-arbitrage",
     "question": "How is triangular arbitrage different from exchange arbitrage?",
     "label": "Exchange vs triangular arbitrage",
-    "answer": "Exchange arbitrage compares prices across venues. Triangular arbitrage trades through three pairs and returns to the starting asset, for example USDT → BTC → ETH → USDT, usually without transferring funds to another exchange."
+    "answer": "Exchange arbitrage compares prices across venues. Triangular arbitrage trades through three pairs and returns to the starting asset, for example USDT → BTC → ETH → USDT, usually without transferring funds to another exchange.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-01",
+        "text": "See how crypto arbitrage trades are linked"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-arbitrage-03",
+    "topic": "topic-crypto-arbitrage",
     "question": "Are there types of arbitrage besides exchange price gaps?",
     "label": "Other arbitrage strategies",
-    "answer": "A spot purchase paired with a futures trade opened for a fall can reduce directional price risk. Its result still depends on contract terms, changing periodic contract payments, price differences and costs. These conditions differ from a simple pair of spot trades."
+    "answer": "A spot purchase paired with a futures trade opened for a fall can reduce directional price risk. Its result still depends on contract terms, changing periodic contract payments, price differences and costs. These conditions differ from a simple pair of spot trades.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-03",
+        "text": "Compare a spot purchase with a futures sale"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-arbitrage-04",
+    "topic": "topic-crypto-arbitrage",
     "question": "What risks come with P2P arbitrage?",
     "label": "P2P arbitrage",
-    "answer": "It trades price differences in person-to-person markets. Problems with the other party, payment reversals or restrictions and account checks can outweigh the apparent gain."
+    "answer": "It trades price differences in person-to-person markets. Problems with the other party, payment reversals or restrictions and account checks can outweigh the apparent gain.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-04",
+        "text": "Check the payment risks in P2P arbitrage"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-arbitrage-05",
+    "topic": "topic-crypto-arbitrage",
     "question": "Why is arbitrage not risk-free profit?",
     "label": "Arbitrage costs",
-    "answer": "The available quantity can disappear, orders can fill partly and separate exchanges do not execute their orders as one indivisible transaction. Fees and restoring balances reduce the result. Plan what to do if only one side fills before relying on the displayed difference."
+    "answer": "The available quantity can disappear, orders can fill partly and separate exchanges do not execute their orders as one indivisible transaction. Fees and restoring balances reduce the result. Plan what to do if only one side fills before relying on the displayed difference.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-02",
+        "text": "Calculate an arbitrage result after costs"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-n086",
+    "topic": "topic-crypto-arbitrage",
     "question": "What does delta-neutral mean?",
     "label": "Delta-neutral position",
-    "answer": "A delta-neutral combination aims to offset changes caused by a small move in the asset’s price, for example a coin purchase matched with a contract trade opened for a fall. Their prices, contract payments and execution can still differ, so it is not a fixed or risk-free return."
+    "answer": "A delta-neutral combination aims to offset changes caused by a small move in the asset’s price, for example a coin purchase matched with a contract trade opened for a fall. Their prices, contract payments and execution can still differ, so it is not a fixed or risk-free return.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-03",
+        "text": "See how a futures position can offset spot exposure"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-risks-scams-01",
+    "topic": "topic-crypto-risks-scams",
     "question": "What risks should a crypto beginner understand?",
     "label": "Types of crypto risk",
-    "answer": "Price changes, service failures, loss of wallet access and fraud require different checks. Before committing funds, identify what you buy, who controls it and what permissions you grant."
+    "answer": "Price changes, service failures, loss of wallet access and fraud require different checks. Before committing funds, identify what you buy, who controls it and what permissions you grant.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-01",
+        "text": "Identify the main ways crypto users lose money"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-risks-scams-02",
+    "topic": "topic-crypto-risks-scams",
     "question": "Can a cryptocurrency lose most of its value?",
     "label": "Crypto drawdowns",
-    "answer": "Yes. A functioning project does not guarantee a profitable purchase. In a hypothetical purchase without borrowing, 100 coins bought at USD 10 each are worth USD 200 at USD 2 per coin, an 80% decline before fees. Waiting does not guarantee recovery."
+    "answer": "Yes. A functioning project does not guarantee a profitable purchase. In a hypothetical purchase without borrowing, 100 coins bought at USD 10 each are worth USD 200 at USD 2 per coin, an 80% decline before fees. Waiting does not guarantee recovery.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-02",
+        "text": "Distinguish market losses from fraud"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-risks-scams-03",
+    "topic": "topic-crypto-risks-scams",
     "question": "What types of crypto scams should I recognise?",
     "label": "Crypto scams",
-    "answer": "Examples include fake investment platforms, phishing messages that steal recovery access, recruitment-funded schemes and creators removing trading assets. Check verifiable actions, payment sources and permissions; a falling price alone does not prove fraud."
+    "answer": "Examples include fake investment platforms, phishing messages that steal recovery access, recruitment-funded schemes and creators removing trading assets. Check verifiable actions, payment sources and permissions; a falling price alone does not prove fraud.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-03",
+        "text": "Recognise common cryptocurrency scams"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-risks-scams-04",
+    "topic": "topic-crypto-risks-scams",
     "question": "How does a pump-and-dump scheme work?",
     "label": "Pump and dump",
-    "answer": "Early holders build a position, promotion draws in buyers and the holders sell into that demand. Late buyers can be left with a falling price and few available buyers."
+    "answer": "Early holders build a position, promotion draws in buyers and the holders sell into that demand. Late buyers can be left with a falling price and few available buyers.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-04",
+        "text": "See how a pump and dump unfolds"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-crypto-risks-scams-05",
+    "topic": "topic-crypto-risks-scams",
     "question": "What should make me stop before sending funds?",
     "label": "Scam warning signs",
-    "answer": "Pressure to act, an unverified recipient, unclear withdrawal terms or requests for excessive wallet permissions are reasons to stop. Check the genuine site, legal entity, payment purpose and access before transferring. Check transfer details carefully: a mistaken crypto transfer is generally not reversed like a bank payment."
+    "answer": "Pressure to act, an unverified recipient, unclear withdrawal terms or requests for excessive wallet permissions are reasons to stop. Check the genuine site, legal entity, payment purpose and access before transferring. Check transfer details carefully: a mistaken crypto transfer is generally not reversed like a bank payment.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/crypto-risks-scams#topic-05",
+        "text": "Check the recipient and network before a crypto transfer"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-memecoins-01",
+    "topic": "topic-memecoins",
     "question": "What do I mean by a memecoin?",
     "label": "Memecoin basics",
-    "answer": "I use memecoin to describe a cryptocurrency associated with jokes, characters or online communities. Attention can lift demand and then fade. Check each project’s issuance, what its creators can do and whether you can sell. The label alone tells you little about how safe the asset is."
+    "answer": "I use memecoin to describe a cryptocurrency associated with jokes, characters or online communities. Attention can lift demand and then fade. Check each project’s issuance, what its creators can do and whether you can sell. The label alone tells you little about how safe the asset is.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-intro",
+        "text": "See how memecoin prices and losses can develop"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-memecoins-02",
+    "topic": "topic-memecoins",
     "question": "Why can a memecoin's price change so sharply?",
     "label": "Memecoin liquidity",
-    "answer": "With few available buyers or few assets available for trading in a pool, even a modest sale can receive much lower prices. Large holders can also sell; token-specific creator powers may change supply or restrict selling."
+    "answer": "With few available buyers or few assets available for trading in a pool, even a modest sale can receive much lower prices. Large holders can also sell; token-specific creator powers may change supply or restrict selling.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-05",
+        "text": "Check liquidity and exit conditions before buying a memecoin"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-memecoins-03",
+    "topic": "topic-memecoins",
     "question": "How can supply and attention affect a memecoin?",
     "label": "Memecoin supply and hype",
-    "answer": "A large supply does not ensure buying demand. If the reason for purchasing is simply that new buyers will arrive, the result depends on future interest rather than an established source of income."
+    "answer": "A large supply does not ensure buying demand. If the reason for purchasing is simply that new buyers will arrive, the result depends on future interest rather than an established source of income.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-05",
+        "text": "Check liquidity and exit conditions before buying a memecoin"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-memecoins-04",
+    "topic": "topic-memecoins",
     "question": "Do stories of huge memecoin profits show what most buyers earn?",
     "label": "Memecoin speculation",
-    "answer": "No. Selected success stories do not describe all buyers or a complete sample. Costs and the prices actually available when selling matter; a displayed price is not proof that every holder could sell at that price."
+    "answer": "No. Selected success stories do not describe all buyers or a complete sample. Costs and the prices actually available when selling matter; a displayed price is not proof that every holder could sell at that price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-04",
+        "text": "Check what memecoin success stories leave out"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-n044",
+    "topic": "topic-memecoins",
     "question": "What does a memecoin launchpad do?",
     "label": "Memecoin launchpad",
-    "answer": "A launchpad can automate token issuance and initial trading. Check its distribution, fees, program-change and transition rules."
+    "answer": "A launchpad can automate token issuance and initial trading. Check its distribution, fees, program-change and transition rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-01",
+        "text": "See what happens on a memecoin launchpad"
+      }
+    ]
   },
   {
     "category": "crypto-mechanics",
     "id": "question-en-n087",
+    "topic": "topic-memecoins",
     "question": "What is a bonding curve?",
     "label": "Bonding curve",
-    "answer": "It links a token's price with purchase or issuance parameters. In the model discussed, later purchases face a higher price, giving early and late buyers different entry conditions."
+    "answer": "It links a token's price with purchase or issuance parameters. In the model discussed, later purchases face a higher price, giving early and late buyers different entry conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/memecoins#topic-01",
+        "text": "See how a bonding curve sets a token price"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-guide-01",
+    "topic": "topic-bitcoin-guide",
     "question": "What makes Bitcoin different from many other cryptocurrencies?",
     "label": "Bitcoin basics",
-    "answer": "Bitcoin’s issuance schedule allows slightly fewer than 21 million BTC in total. The block subsidy starts at 50 BTC and halves every 210,000 blocks, with fractions of a satoshi discarded."
+    "answer": "Bitcoin’s issuance schedule allows slightly fewer than 21 million BTC in total. The block subsidy starts at 50 BTC and halves every 210,000 blocks, with fractions of a satoshi discarded.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-guide#topic-01",
+        "text": "See how Bitcoin works and how its price forms"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-guide-02",
+    "topic": "topic-bitcoin-guide",
     "question": "How do Bitcoin transactions work?",
     "label": "Bitcoin transactions and mining",
-    "answer": "Secret keys authorise spending. Miners assemble transactions into proposed blocks and perform computational work. Network computers accept only blocks meeting the rules. An exchange account adds the company’s own transfer and withdrawal process."
+    "answer": "Secret keys authorise spending. Miners assemble transactions into proposed blocks and perform computational work. Network computers accept only blocks meeting the rules. An exchange account adds the company’s own transfer and withdrawal process.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-guide#topic-01",
+        "text": "See how Bitcoin transactions are recorded"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-guide-03",
+    "topic": "topic-bitcoin-guide",
     "question": "How can you use my approach to finding an entry on a Bitcoin chart?",
     "label": "Bitcoin support and resistance",
-    "answer": "My course demonstrates how to read successive highs and lows and check the reaction at a marked area on another market. Apply those observations to your chosen Bitcoin chart and look for a reason to enter beyond the fact that price has fallen."
+    "answer": "My course demonstrates how to read successive highs and lows and check the reaction at a marked area on another market. Apply those observations to your chosen Bitcoin chart and look for a reason to enter beyond the fact that price has fallen.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-guide#topic-04",
+        "text": "Mark price levels on a Bitcoin chart"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-guide-04",
+    "topic": "topic-bitcoin-guide",
     "question": "What does CME Bitcoin futures volume measure?",
     "label": "Bitcoin futures volume",
-    "answer": "CME Bitcoin futures volume counts how many contracts changed hands in the selected market during the period. Check the data source and compare that volume with price movement and the next reaction. The figure covers those CME contracts only."
+    "answer": "CME Bitcoin futures volume counts how many contracts changed hands in the selected market during the period. Check the data source and compare that volume with price movement and the next reaction. The figure covers those CME contracts only.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-guide#topic-05",
+        "text": "Check what your Bitcoin volume data covers"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-guide-05",
+    "topic": "topic-bitcoin-guide",
     "question": "Do I teach buying Bitcoin just because a halving is near?",
     "label": "Halving and trends",
-    "answer": "The example in my course does not give a rule to buy Bitcoin before a halving. Halving reduces the number of new BTC issued and leaves existing holdings unchanged. Price can still fall. A calendar event alone does not satisfy an entry condition."
+    "answer": "The example in my course does not give a rule to buy Bitcoin before a halving. Halving reduces the number of new BTC issued and leaves existing holdings unchanged. Price can still fall. A calendar event alone does not satisfy an entry condition.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-guide#topic-06",
+        "text": "Work through a Bitcoin spot trade plan"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-halving-01",
+    "topic": "topic-bitcoin-halving",
     "question": "What is a Bitcoin halving?",
     "label": "Bitcoin halving",
-    "answer": "A Bitcoin halving cuts the permitted new BTC subsidy per block in half. It does not halve existing holdings or automatically halve transaction fees. The rule reduces new issuance rather than setting a market price."
+    "answer": "A Bitcoin halving cuts the permitted new BTC subsidy per block in half. It does not halve existing holdings or automatically halve transaction fees. The rule reduces new issuance rather than setting a market price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-halving#topic-01",
+        "text": "See what changes at a Bitcoin halving"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-halving-02",
+    "topic": "topic-bitcoin-halving",
     "question": "How does a halving affect miners?",
     "label": "Halving and miners",
-    "answer": "It cuts the new-coin subsidy per block. Miners' results also depend on the Bitcoin price, fees, operating costs and network conditions."
+    "answer": "It cuts the new-coin subsidy per block. Miners' results also depend on the Bitcoin price, fees, operating costs and network conditions.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-halving#topic-03",
+        "text": "See how halving affects miners’ earnings"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-halving-03",
+    "topic": "topic-bitcoin-halving",
     "question": "Does a halving guarantee a new bull market?",
     "label": "Bitcoin market cycles",
-    "answer": "No. The library examines historical cycles, but events occurring together do not prove that the same price pattern must repeat."
+    "answer": "No. The library examines historical cycles, but events occurring together do not prove that the same price pattern must repeat.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-halving#topic-04",
+        "text": "Check what halving can tell you about Bitcoin’s price"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-halving-04",
+    "topic": "topic-bitcoin-halving",
     "question": "What changed at the 2024 Bitcoin halving?",
     "label": "2024 Bitcoin halving",
-    "answer": "At block 840,000, the new-coin subsidy fell from 6.25 BTC to 3.125 BTC per block. Transaction fees are separate from that subsidy. This was a change to the rate of new issuance under the existing protocol rules."
+    "answer": "At block 840,000, the new-coin subsidy fell from 6.25 BTC to 3.125 BTC per block. Transaction fees are separate from that subsidy. This was a change to the rate of new issuance under the existing protocol rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-halving#topic-02",
+        "text": "Check when a Bitcoin halving can occur"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-halving-05",
+    "topic": "topic-bitcoin-halving",
     "question": "Why can trading only on the halving story fail?",
     "label": "Halving trading myths",
-    "answer": "A known issuance event is background information. A calendar alone does not supply an entry condition or an exit plan. In my course, I introduce fundamental analysis after price structure and trading activity."
+    "answer": "A known issuance event is background information. A calendar alone does not supply an entry condition or an exit plan. In my course, I introduce fundamental analysis after price structure and trading activity.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-halving#topic-05",
+        "text": "Separate Bitcoin issuance from your entry conditions"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-etf-01",
+    "topic": "topic-bitcoin-etf",
     "question": "What do I own when I buy a Bitcoin ETF?",
     "label": "Bitcoin ETF",
-    "answer": "You own a share in a Bitcoin-linked product through a brokerage account, with rights set by its documents. You do not receive the keys to its Bitcoin or use the product’s holding for a payment from your personal wallet."
+    "answer": "You own a share in a Bitcoin-linked product through a brokerage account, with rights set by its documents. You do not receive the keys to its Bitcoin or use the product’s holding for a payment from your personal wallet.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-01",
+        "text": "See what you own when you buy a Bitcoin ETF"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-etf-02",
+    "topic": "topic-bitcoin-etf",
     "question": "How do spot, futures and income-oriented Bitcoin funds differ?",
     "label": "Types of Bitcoin funds",
-    "answer": "Spot funds hold Bitcoin; futures funds use contracts. Income-oriented strategies may exchange some upside for payments. The fund's structure matters more than its label."
+    "answer": "Spot funds hold Bitcoin; futures funds use contracts. Income-oriented strategies may exchange some upside for payments. The fund's structure matters more than its label.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-02",
+        "text": "Compare spot and futures Bitcoin ETFs"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-etf-03",
+    "topic": "topic-bitcoin-etf",
     "question": "When did US spot Bitcoin ETFs receive approval?",
     "label": "US spot ETF launch",
-    "answer": "On 10 January 2024, the SEC approved listing and trading of a group of US spot Bitcoin products. This provided another route to a Bitcoin-linked holding through a broker. Approval did not endorse Bitcoin or promise profit."
+    "answer": "On 10 January 2024, the SEC approved listing and trading of a group of US spot Bitcoin products. This provided another route to a Bitcoin-linked holding through a broker. Approval did not endorse Bitcoin or promise profit.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-01",
+        "text": "See what the US spot Bitcoin ETF approval covered"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-etf-04",
+    "topic": "topic-bitcoin-etf",
     "question": "How is a Bitcoin ETF different from holding BTC yourself?",
     "label": "ETF vs direct Bitcoin",
-    "answer": "A Bitcoin ETF share gives rights under the product, not BTC in your personal wallet. Holding BTC in your own wallet lets you control that wallet’s keys and make supported network transfers. BTC held by a custodial service does not give you the same direct control."
+    "answer": "A Bitcoin ETF share gives rights under the product, not BTC in your personal wallet. Holding BTC in your own wallet lets you control that wallet’s keys and make supported network transfers. BTC held by a custodial service does not give you the same direct control.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-01",
+        "text": "Compare holding ETF shares with holding Bitcoin directly"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-etf-05",
+    "topic": "topic-bitcoin-etf",
     "question": "What do Bitcoin ETF inflows and outflows show?",
     "label": "Bitcoin ETF flows",
-    "answer": "For a fund, net flows compare contributions for newly issued shares with distributions for redeemed shares. In the first quarter of 2026, iShares Bitcoin Trust ETF reported about $7.76 billion in contributions and $6.65 billion in distributions, a net inflow of $1.11 billion. Net flows differ from share turnover and from changes in the value of existing holdings. Cash and Bitcoin transfers depend on the product rules."
+    "answer": "For a fund, net flows compare contributions for newly issued shares with distributions for redeemed shares. In the first quarter of 2026, iShares Bitcoin Trust ETF reported about $7.76 billion in contributions and $6.65 billion in distributions, a net inflow of $1.11 billion. Net flows differ from share turnover and from changes in the value of existing holdings. Cash and Bitcoin transfers depend on the product rules.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-05",
+        "text": "Interpret Bitcoin ETF inflows and outflows"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-f049",
+    "topic": "topic-bitcoin-etf",
     "question": "How are ETF shares linked to the underlying Bitcoin?",
     "label": "ETF creations and redemptions",
-    "answer": "Authorised participants, organisations allowed to create and redeem large share baskets, provide the assets or money required by the product. This can bring the share price closer to net asset value, the calculated assets minus liabilities per share, but does not guarantee equality. An ordinary share trade is different from creation."
+    "answer": "Authorised participants, organisations allowed to create and redeem large share baskets, provide the assets or money required by the product. This can bring the share price closer to net asset value, the calculated assets minus liabilities per share, but does not guarantee equality. An ordinary share trade is different from creation.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-etf#topic-03",
+        "text": "Compare a Bitcoin ETF’s share price with its NAV"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-01",
+    "topic": "topic-ethereum-guide",
     "question": "How is Ethereum different from Bitcoin?",
     "label": "Ethereum vs Bitcoin",
-    "answer": "Ethereum runs application programs as well as recording transfers. Its native coin ETH pays for operations. Bitcoin’s issuance rules set a limit of about 21 million BTC; ETH has no equivalent fixed ceiling and its quantity changes through issuance and destruction."
+    "answer": "Ethereum runs application programs as well as recording transfers. Its native coin ETH pays for operations. Bitcoin’s issuance rules set a limit of about 21 million BTC; ETH has no equivalent fixed ceiling and its quantity changes through issuance and destruction.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-01",
+        "text": "Compare the uses and supply rules of Ethereum and Bitcoin"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-02",
+    "topic": "topic-ethereum-guide",
     "question": "What is ETH used for?",
     "label": "ETH, gas and staking",
-    "answer": "ETH pays the fees for network operations. Gas measures the work used; the fee pays for that work. Validators commit ETH to participate in checking and proposing blocks under Proof of Stake. New ETH rewards and the destruction of part of the fees affect supply separately."
+    "answer": "ETH pays the fees for network operations. Gas measures the work used; the fee pays for that work. Validators commit ETH to participate in checking and proposing blocks under Proof of Stake. New ETH rewards and the destruction of part of the fees affect supply separately.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-02",
+        "text": "See how Ethereum fees and staking affect ETH supply"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-03",
+    "topic": "topic-ethereum-guide",
     "question": "What is a smart contract?",
     "label": "Smart contracts",
-    "answer": "It is code that carries out rules on a blockchain. Bugs or unsafe design can put funds at risk, so automatic execution does not mean the code is safe."
+    "answer": "It is code that carries out rules on a blockchain. Bugs or unsafe design can put funds at risk, so automatic execution does not mean the code is safe.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-01",
+        "text": "See what a smart contract can do"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-04",
+    "topic": "topic-ethereum-guide",
     "question": "How can you apply my chart-reading approach to ETH?",
     "label": "Ethereum chart analysis",
-    "answer": "In my course, I teach you to mark price areas, look at recorded trading activity and check the next price reaction. Apply that general method to ETH after choosing the venue, pair and units for your data."
+    "answer": "In my course, I teach you to mark price areas, look at recorded trading activity and check the next price reaction. Apply that general method to ETH after choosing the venue, pair and units for your data.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-05",
+        "text": "Prepare and size a trade on an ETH market"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-05",
+    "topic": "topic-ethereum-guide",
     "question": "What does the ETH/BTC ratio show?",
     "label": "ETH/BTC ratio",
-    "answer": "ETH/BTC expresses the price of ETH in Bitcoin. A rising ratio means ETH strengthens relative to BTC, even if ETH is falling in dollars. It is not a correlation coefficient or proof of cash moving between the assets."
+    "answer": "ETH/BTC expresses the price of ETH in Bitcoin. A rising ratio means ETH strengthens relative to BTC, even if ETH is falling in dollars. It is not a correlation coefficient or proof of cash moving between the assets.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-04",
+        "text": "Read the ETH price and the ETH/BTC ratio"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-ethereum-guide-06",
+    "topic": "topic-ethereum-guide",
     "question": "How does my approach to risk apply to an ETH trade?",
     "label": "Ethereum trading risk",
-    "answer": "In my course, I start with the loss I’m willing to accept, the instrument’s specifications and how large a position fits the planned stop distance. For ETH, check the spread, available orders and what could trigger forced closure. A stop requests an exit, and the fill can differ from the planned price."
+    "answer": "In my course, I start with the loss I’m willing to accept, the instrument’s specifications and how large a position fits the planned stop distance. For ETH, check the spread, available orders and what could trigger forced closure. A stop requests an exit, and the fill can differ from the planned price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-05",
+        "text": "Prepare and size a trade on an ETH market"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-n042",
+    "topic": "topic-ethereum-guide",
     "question": "Why does Ethereum use Layer 2 networks?",
     "label": "Ethereum Layer 2",
-    "answer": "Layer 2 solutions perform some work separately while using Ethereum for specified verification or data publication. Rollups group transactions and submit data or results under their rules. Costs, confirmation, withdrawal and security depend on the particular solution; none is automatically cheaper for every action."
+    "answer": "Layer 2 solutions perform some work separately while using Ethereum for specified verification or data publication. Rollups group transactions and submit data or results under their rules. Costs, confirmation, withdrawal and security depend on the particular solution; none is automatically cheaper for every action.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/ethereum-guide#topic-03",
+        "text": "See what Ethereum Layer 2 networks do"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-solana-guide-01",
+    "topic": "topic-solana-guide",
     "question": "How does Solana differ from Ethereum?",
     "label": "Solana vs Ethereum",
-    "answer": "Solana keeps executable programs and changing application data in separate accounts, network records with their own addresses. An Ethereum contract has storage associated with its contract account. Compare a particular action, required confirmation and total cost."
+    "answer": "Solana keeps executable programs and changing application data in separate accounts, network records with their own addresses. An Ethereum contract has storage associated with its contract account. Compare a particular action, required confirmation and total cost.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/solana-guide#topic-01",
+        "text": "Compare how Solana and Ethereum organise application data"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-solana-guide-02",
+    "topic": "topic-solana-guide",
     "question": "What does Proof of History do on Solana?",
     "label": "Proof of History",
-    "answer": "In Solana’s original design, Proof of History provided a way to verify the order of events, while a separate consensus mechanism let validators agree on the ledger. Since Alpenglow went live on 21 October 2026, mainnet blocks no longer rely on PoH for timing."
+    "answer": "In Solana’s original design, Proof of History provided a way to verify the order of events, while a separate consensus mechanism let validators agree on the ledger. Since Alpenglow went live on 21 October 2026, mainnet blocks no longer rely on PoH for timing.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/solana-guide#topic-02",
+        "text": "See how Solana confirms transactions"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-solana-guide-03",
+    "topic": "topic-solana-guide",
     "question": "What is SOL used for?",
     "label": "SOL fees and staking",
-    "answer": "SOL pays network processing fees and can be committed to support participation in checking the network. Rewards depend on network and validator rules. More SOL received does not guarantee a dollar profit, and issuance is different from each participant’s reward rate."
+    "answer": "SOL pays network processing fees and can be committed to support participation in checking the network. Rewards depend on network and validator rules. More SOL received does not guarantee a dollar profit, and issuance is different from each participant’s reward rate.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/solana-guide#topic-03",
+        "text": "Check Solana fees, staking and token issuance"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-solana-guide-04",
+    "topic": "topic-solana-guide",
     "question": "How can you apply my chart-reading approach to SOL?",
     "label": "Solana chart levels",
-    "answer": "In my course, I teach you to read price areas and trading activity, then check what price does next. Apply that general method to SOL by choosing the venue, pair and product, examining the highs and lows and checking what the volume source counts."
+    "answer": "In my course, I teach you to read price areas and trading activity, then check what price does next. Apply that general method to SOL by choosing the venue, pair and product, examining the highs and lows and checking what the volume source counts.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/solana-guide#topic-05",
+        "text": "Read a SOL chart and calculate position size"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-solana-guide-05",
+    "topic": "topic-solana-guide",
     "question": "Why might a SOL trade need a different size from a BTC trade?",
     "label": "SOL volatility",
-    "answer": "A different distance between entry and the planned protective exit changes the quantity that fits the same money-loss budget. For SOL and BTC, check the selected instrument’s units and costs before entry."
+    "answer": "A different distance between entry and the planned protective exit changes the quantity that fits the same money-loss budget. For SOL and BTC, check the selected instrument’s units and costs before entry.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/solana-guide#topic-05",
+        "text": "Read a SOL chart and calculate position size"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-xrp-ripple-01",
+    "topic": "topic-xrp-ripple",
     "question": "What is XRP used for?",
     "label": "XRP payments",
-    "answer": "XRP can transfer value between XRP Ledger accounts, pay network transaction costs and provide the required balance supporting stored account records. It can also serve as an intermediate asset when exchanging two others, if available offers make that route useful. Not every payment must use that bridge route."
+    "answer": "XRP can transfer value between XRP Ledger accounts, pay network transaction costs and provide the required balance supporting stored account records. It can also serve as an intermediate asset when exchanging two others, if available offers make that route useful. Not every payment must use that bridge route.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/xrp-ripple#topic-02",
+        "text": "See what XRP is used for"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-xrp-ripple-02",
+    "topic": "topic-xrp-ripple",
     "question": "How are Ripple, XRP and XRP Ledger different?",
     "label": "Ripple vs XRP",
-    "answer": "Ripple is a company, XRP is the native asset and XRP Ledger is the network’s shared transaction record. Ripple told a US court that holders of XRP do not, simply by holding it, acquire a stake in the company or a right to its future profits."
+    "answer": "Ripple is a company, XRP is the native asset and XRP Ledger is the network’s shared transaction record. Ripple told a US court that holders of XRP do not, simply by holding it, acquire a stake in the company or a right to its future profits.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/xrp-ripple#topic-01",
+        "text": "Tell the XRP token from the company Ripple"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-xrp-ripple-03",
+    "topic": "topic-xrp-ripple",
     "question": "How does XRP Ledger work without mining?",
     "label": "XRP Ledger validation",
-    "answer": "Servers called validators agree on records using chosen sets of trusted validators, rather than Bitcoin’s computational mining. Enough overlap between those sets matters. Agreement can stop, so a typical quick transfer is not a guaranteed completion time."
+    "answer": "Servers called validators agree on records using chosen sets of trusted validators, rather than Bitcoin’s computational mining. Enough overlap between those sets matters. Agreement can stop, so a typical quick transfer is not a guaranteed completion time.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/xrp-ripple#topic-01",
+        "text": "See how XRP Ledger confirms transactions without mining"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-xrp-ripple-04",
+    "topic": "topic-xrp-ripple",
     "question": "How can you use my approach to price levels on an XRP chart?",
     "label": "XRP price levels",
-    "answer": "In my course, I examine price structure and the reaction at a marked area. On an XRP chart, choose the venue, pair and product, then examine the highs, lows and current reaction. A round number or a volume spike alone leaves the entry unconfirmed."
+    "answer": "In my course, I examine price structure and the reaction at a marked area. On an XRP chart, choose the venue, pair and product, then examine the highs, lows and current reaction. A round number or a volume spike alone leaves the entry unconfirmed.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/xrp-ripple#topic-04",
+        "text": "Read price levels on an XRP chart"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-xrp-ripple-05",
+    "topic": "topic-xrp-ripple",
     "question": "Why does regulatory history matter for XRP?",
     "label": "XRP regulatory risk",
-    "answer": "Legal news can change access to a venue, withdrawal rights or product terms. Check the actual document, jurisdiction, parties and type of transaction. A decision about particular sales does not establish the same rule for every holder, and news alone does not determine price."
+    "answer": "Legal news can change access to a venue, withdrawal rights or product terms. Check the actual document, jurisdiction, parties and type of transaction. A decision about particular sales does not establish the same rule for every holder, and news alone does not determine price.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/xrp-ripple#topic-04",
+        "text": "Check how legal news can affect access to XRP trading"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-dominance-01",
+    "topic": "topic-bitcoin-dominance",
     "question": "What does Bitcoin dominance measure?",
     "label": "Bitcoin dominance",
-    "answer": "Bitcoin dominance is BTC’s percentage share of the cryptocurrency market value measured by a particular data provider. Compare BTC’s estimated value with that provider’s total. The figure is a valuation ratio, not a count of cash transferred into Bitcoin."
+    "answer": "Bitcoin dominance is BTC’s percentage share of the cryptocurrency market value measured by a particular data provider. Compare BTC’s estimated value with that provider’s total. The figure is a valuation ratio, not a count of cash transferred into Bitcoin.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-01",
+        "text": "Calculate Bitcoin dominance"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-dominance-02",
+    "topic": "topic-bitcoin-dominance",
     "question": "Can Bitcoin dominance rise while BTC falls?",
     "label": "Dominance vs price",
-    "answer": "Yes. If Bitcoin’s supply and the set of assets in the comparison stay the same, Bitcoin’s share can rise even as its price falls. This happens when the combined market value of the other assets falls by a larger percentage."
+    "answer": "Yes. If Bitcoin’s supply and the set of assets in the comparison stay the same, Bitcoin’s share can rise even as its price falls. This happens when the combined market value of the other assets falls by a larger percentage.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-03",
+        "text": "Compare Bitcoin dominance with price movement"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-dominance-03",
+    "topic": "topic-bitcoin-dominance",
     "question": "How do Bitcoin dominance and an altcoin-season index differ?",
     "label": "Altseason",
-    "answer": "Dominance compares estimated market values, while an altcoin-season index checks how many eligible coins outperform BTC over a stated period. An altcoin can outperform BTC by falling less over that period."
+    "answer": "Dominance compares estimated market values, while an altcoin-season index checks how many eligible coins outperform BTC over a stated period. An altcoin can outperform BTC by falling less over that period.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-04",
+        "text": "Check whether altcoins are broadly outperforming Bitcoin"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-dominance-04",
+    "topic": "topic-bitcoin-dominance",
     "question": "Can Bitcoin dominance change without a Bitcoin trade?",
     "label": "Dominance data limits",
-    "answer": "Yes. Changes in other token values, supply or the data provider's coverage can change the percentage. It is not a direct measure of money flowing into Bitcoin."
+    "answer": "Yes. Changes in other token values, supply or the data provider's coverage can change the percentage. It is not a direct measure of money flowing into Bitcoin.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-02",
+        "text": "Check why Bitcoin dominance differs across data sources"
+      }
+    ]
   },
   {
     "category": "bitcoin-altcoins",
     "id": "question-en-bitcoin-dominance-05",
+    "topic": "topic-bitcoin-dominance",
     "question": "Can dominance tell me exactly when to buy?",
     "label": "Dominance as a filter",
-    "answer": "No. Dominance alone gives you neither an entry price nor a condition for rejecting your trade idea. In my course, I check the highs and lows on the instrument’s chart first, then the other conditions of the system."
+    "answer": "No. Dominance alone gives you neither an entry price nor a condition for rejecting your trade idea. In my course, I check the highs and lows on the instrument’s chart first, then the other conditions of the system.",
+    "links": [
+      {
+        "href": "https://arapovtrade.com/en/freestudying/bitcoin-dominance#topic-05",
+        "text": "Check a Bitcoin dominance reading before trading"
+      }
+    ]
   }
 ];

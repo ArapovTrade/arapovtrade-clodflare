@@ -46,35 +46,11 @@ His publications include three trading books with multilingual ISBN editions, a 
 
 ## Trading Q&A Navigation
 
-The main Q&A page leads to eight topic pages. Questions have short answers and links to detailed article sources. Counts and question selection can differ between languages; these are related topic editions, not an identical question inventory.
+The Q&A page offers search and an eight-topic filter in each language. Questions have short answers and direct links to the relevant articles. Counts and question selection can differ between languages.
 
-- [Trading Q&A — library entry point — English](https://arapovtrade.com/en/freestudying/trading-faq): Overview of the eight domains.
-- [Trading Q&A — library entry point — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq): Overview of the eight domains.
-- [Trading Q&A — library entry point — Russian](https://arapovtrade.com/ru/freestudying/trading-faq): Overview of the eight domains.
-- [Getting started and trading systems — English](https://arapovtrade.com/en/freestudying/trading-faq-getting-started): Topic-specific questions, short answers and source links.
-- [Getting started and trading systems — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-getting-started): Topic-specific questions, short answers and source links.
-- [Getting started and trading systems — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-getting-started): Topic-specific questions, short answers and source links.
-- [Risk management and trading psychology — English](https://arapovtrade.com/en/freestudying/trading-faq-risk-psychology): Topic-specific questions, short answers and source links.
-- [Risk management and trading psychology — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-risk-psychology): Topic-specific questions, short answers and source links.
-- [Risk management and trading psychology — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-risk-psychology): Topic-specific questions, short answers and source links.
-- [Charts and technical analysis — English](https://arapovtrade.com/en/freestudying/trading-faq-chart-analysis): Topic-specific questions, short answers and source links.
-- [Charts and technical analysis — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-chart-analysis): Topic-specific questions, short answers and source links.
-- [Charts and technical analysis — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-chart-analysis): Topic-specific questions, short answers and source links.
-- [Indicators and volatility — English](https://arapovtrade.com/en/freestudying/trading-faq-indicators): Topic-specific questions, short answers and source links.
-- [Indicators and volatility — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-indicators): Topic-specific questions, short answers and source links.
-- [Indicators and volatility — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-indicators): Topic-specific questions, short answers and source links.
-- [Financial market mechanics — English](https://arapovtrade.com/en/freestudying/trading-faq-financial-markets): Topic-specific questions, short answers and source links.
-- [Financial market mechanics — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-financial-markets): Topic-specific questions, short answers and source links.
-- [Financial market mechanics — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-financial-markets): Topic-specific questions, short answers and source links.
-- [Volume analysis, Wyckoff and Smart Money — English](https://arapovtrade.com/en/freestudying/trading-faq-volume-wyckoff-smc): Topic-specific questions, short answers and source links.
-- [Volume analysis, Wyckoff and Smart Money — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-volume-wyckoff-smc): Topic-specific questions, short answers and source links.
-- [Volume analysis, Wyckoff and Smart Money — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-volume-wyckoff-smc): Topic-specific questions, short answers and source links.
-- [Cryptocurrency mechanics and security — English](https://arapovtrade.com/en/freestudying/trading-faq-crypto-mechanics): Topic-specific questions, short answers and source links.
-- [Cryptocurrency mechanics and security — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-crypto-mechanics): Topic-specific questions, short answers and source links.
-- [Cryptocurrency mechanics and security — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-crypto-mechanics): Topic-specific questions, short answers and source links.
-- [Bitcoin, altcoins and market cycles — English](https://arapovtrade.com/en/freestudying/trading-faq-bitcoin-altcoins): Topic-specific questions, short answers and source links.
-- [Bitcoin, altcoins and market cycles — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq-bitcoin-altcoins): Topic-specific questions, short answers and source links.
-- [Bitcoin, altcoins and market cycles — Russian](https://arapovtrade.com/ru/freestudying/trading-faq-bitcoin-altcoins): Topic-specific questions, short answers and source links.
+- [Trading Q&A — library entry point — English](https://arapovtrade.com/en/freestudying/trading-faq): Searchable questions, short answers and direct article links.
+- [Trading Q&A — library entry point — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq): Searchable questions, short answers and direct article links.
+- [Trading Q&A — library entry point — Russian](https://arapovtrade.com/ru/freestudying/trading-faq): Searchable questions, short answers and direct article links.
 
 ## Start Here
 

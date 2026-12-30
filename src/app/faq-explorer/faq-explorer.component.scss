@@ -31,4 +31,6 @@ button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{
 .more{width:100%;margin-top:7px;color:var(--blue)}
 .learn-links{display:flex;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:16px;padding-top:12px;font-size:14px}
 @media(max-width:650px){.faq-explorer{padding:14px;border-radius:16px}.search-controls{grid-template-columns:1fr}.explorer-heading h2{font-size:23px!important}}
-@media(scripting:none){.search-controls,.examples,.search-results,.hint{display:none}}
+@media(scripting:none){.search-controls,.examples,.search-results,.hint,.browse{display:none}}
+
+.search-results{overflow-anchor:none}.browse{display:block;margin-top:14px;width:100%;color:var(--blue);background:linear-gradient(150deg,var(--glass-top),var(--glass-end));border-color:var(--glass-edge);box-shadow:var(--glass-shadow)}.answer a{display:block;margin-top:8px;overflow-wrap:anywhere}

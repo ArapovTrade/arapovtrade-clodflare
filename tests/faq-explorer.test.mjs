@@ -28,3 +28,12 @@ test('native search, punctuation, empty states, and topic filtering',()=>{
  }
  assert.equal(formatFaqCount('ru',53),'53 вопроса');assert.equal(formatFaqCount('ru',410),'410 вопросов');assert.equal(formatFaqCount('uk',41),'41 запитання');assert.equal(formatFaqCount('en',405),'405 questions');
 });
+
+test('cross-language Smart Money aliases find the same questions and real article links',()=>{
+ for(const [lang,entries] of Object.entries(indexes)){
+  const expected=searchFaq(entries,'Smart Money');assert(expected.length>0,lang);
+  for(const term of ['Смарт Мани','смарт-мані','SMC','Smart Money Concepts','smartmoney']){assert.deepEqual(searchFaq(entries,term).map(x=>x.id),expected.map(x=>x.id),lang+' '+term);}
+  assert(expected.slice(0,5).some(x=>x.category==='volume-wyckoff-smc'));
+  for(const e of entries){assert(e.topic);assert(e.links.length);for(const link of e.links){assert(link.text);assert(!/trading-faq-/.test(link.href));assert(link.href.startsWith('https://arapovtrade.com/')||link.href.startsWith('/'));}}
+ }
+});

@@ -24,12 +24,12 @@ export const libraryPageModified: Readonly<Record<string, Record<keyof typeof li
   'trading-practice': { ru: '2026-12-27', uk: '2026-12-27', en: '2026-12-27' },
   'library-knowledge-map': { ru: '2026-12-27', uk: '2026-12-27', en: '2026-12-27' },
   'trading-faq': { ru: '2026-12-12', uk: '2026-12-12', en: '2026-12-12' },
-  'trading-faq-bitcoin-altcoins': { ru: '2026-12-13', uk: '2026-12-13', en: '2026-12-12' },
-  'trading-faq-chart-analysis': { ru: '2026-12-20', uk: '2026-12-20', en: '2026-12-20' },
-  'trading-faq-crypto-mechanics': { ru: '2026-12-13', uk: '2026-12-12', en: '2026-12-12' },
-  'trading-faq-financial-markets': { ru: '2026-12-12', uk: '2026-12-13', en: '2026-12-12' },
-  'trading-faq-getting-started': { ru: '2026-12-12', uk: '2026-12-13', en: '2026-12-12' },
-  'trading-faq-indicators': { ru: '2026-12-13', uk: '2026-12-13', en: '2026-12-13' },
-  'trading-faq-risk-psychology': { ru: '2026-12-13', uk: '2026-12-12', en: '2026-12-13' },
-  'trading-faq-volume-wyckoff-smc': { ru: '2026-12-12', uk: '2026-12-12', en: '2026-12-12' },
+
+
+
+
+
+
+
+
 };

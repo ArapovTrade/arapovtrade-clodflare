@@ -9,6 +9,7 @@ export const categories=[
  ['getting-started','sixty-two'],['risk-psychology','sixty-three'],['chart-analysis','sixty-five'],['indicators','sixty-six'],
  ['financial-markets','sixty-seven'],['volume-wyckoff-smc','sixty-eight'],['crypto-mechanics','sixty-nine'],['bitcoin-altcoins','seventy']
 ];
+const titles={"ru":{"getting-started":"Начало торговли и торговая система","risk-psychology":"Риск и психология трейдинга","chart-analysis":"Графики и технический анализ","indicators":"Индикаторы и волатильность","financial-markets":"Устройство финансовых рынков","volume-wyckoff-smc":"Объёмный анализ, Вайкофф и Smart Money","crypto-mechanics":"Криптовалюты: устройство и безопасность","bitcoin-altcoins":"Bitcoin, альткоины и рыночные циклы"},"uk":{"getting-started":"Початок торгівлі та торгова система","risk-psychology":"Ризик і психологія трейдингу","chart-analysis":"Графіки та технічний аналіз","indicators":"Індикатори та волатильність","financial-markets":"Як влаштовані фінансові ринки","volume-wyckoff-smc":"Обʼємний аналіз, Вайкофф і Smart Money","crypto-mechanics":"Криптовалюти: устрій і безпека","bitcoin-altcoins":"Bitcoin, альткоїни та ринкові цикли"},"en":{"getting-started":"Getting Started and Trading Systems","risk-psychology":"Trading Risk and Psychology","chart-analysis":"Charts and Technical Analysis","indicators":"Indicators and Volatility","financial-markets":"How Financial Markets Work","volume-wyckoff-smc":"Volume Analysis, Wyckoff and Smart Money","crypto-mechanics":"Cryptocurrency Mechanics and Security","bitcoin-altcoins":"Bitcoin, Altcoins and Market Cycles"}};
 const locales={ru:['ru-module/ru-home/ru-blog','ru'],uk:['uk-module/uk-home/ukblog','uk'],en:['en-module/en-home/eu-blog','en']};
 const attr=(node,key)=>node.attrs?.find(a=>a.name===key)?.value;
 const hasClass=(node,key)=>(attr(node,'class')??'').split(/\s+/).includes(key);
@@ -25,11 +26,9 @@ export function buildFaqIndex(){
  const indexes={},catalog={};
  for(const [lang,[dir,prefix]] of Object.entries(locales)){
   indexes[lang]=[];catalog[lang]=[];
-  const hub=walk(template(dir,'sixty-one',prefix)),seen=new Set();
+  const seen=new Set();
   for(const [category,number] of categories){
-   const section=hub.find(n=>n.tagName==='section'&&attr(n,'id')===category);
-   if(!section)throw Error('Missing hub section '+lang+' '+category);
-   const title=text(walk(section).find(n=>n.tagName==='h2'));
+   const title=titles[lang][category];
    const list=walk(template(dir,number,prefix)).filter(n=>n.tagName==='div'&&hasClass(n,'faq-item')&&attr(n,'id')?.startsWith('question-'));
    if(!list.length)throw Error('No questions '+lang+' '+category);
    for(const item of list){
@@ -38,7 +37,11 @@ export function buildFaqIndex(){
     const body=children.filter(n=>n.tagName==='p'&&!hasClass(n,'faq-source')&&!hasClass(n,'faq-topic-label')).map(text).filter(Boolean);
     if(!id||!heading||!body.length||seen.has(category+'#'+id))throw Error('Bad FAQ '+lang+' '+category+' '+id);
     seen.add(category+'#'+id);
-    indexes[lang].push({category,id,question:text(heading),label:label?text(label):'',answer:body.join('\n\n')});
+    const links=children.filter(n=>hasClass(n,'faq-source')).flatMap(walk).filter(n=>n.tagName==='a').map(n=>({href:attr(n,'href'),text:text(n)}));
+    if(!links.length||links.some(l=>!l.href||!l.text))throw Error('FAQ source missing '+lang+' '+id);
+    let ancestor=item.parentNode;while(ancestor&&!hasClass(ancestor,'faq-reading-topic'))ancestor=ancestor.parentNode;
+    const topic=ancestor?attr(ancestor,'id'):'';
+    indexes[lang].push({category,id,topic,question:text(heading),label:label?text(label):'',answer:body.join('\n\n'),links});
    }
    catalog[lang].push({id:category,title,count:list.length});
   }
