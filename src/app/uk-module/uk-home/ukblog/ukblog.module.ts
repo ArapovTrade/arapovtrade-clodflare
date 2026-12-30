@@ -1045,6 +1045,7 @@ const routes: Routes = [
       {
         path: 'trading-practice',
         data: { practiceLang: 'uk' },
+        resolve: { practiceContent: () => import('../../../practice/practice-content.uk').then(m => m.practiceContent) },
         loadComponent: () => import('../../../practice/practice-page.component').then(m => m.PracticePageComponent),
       },
       {

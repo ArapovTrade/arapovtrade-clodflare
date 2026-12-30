@@ -4,6 +4,7 @@ import { learningReturnHref } from '../learning/learning-controls';
 import { LearningProgressService, LEARNING_STORAGE_KEY, LEARNING_FIELD_PREFIX } from '../learning/learning-progress.service';
 import { practiceTasks } from './practice.data';
 import { selfChecks } from './selfcheck.data';
+import { practiceContent } from './practice-content.ru';
 import { materialPracticeGroups } from './material-practice-catalog.data';
 import { PRACTICE_KEY, PRACTICE_FIELD_PREFIX, PracticePageComponent, parsePracticeState, readPracticeStorage } from './practice-page.component';
 
@@ -15,7 +16,7 @@ describe('Workshop progress and navigation', () => {
   };
   beforeEach(() => {
     clear();
-    TestBed.overrideProvider(ActivatedRoute, {useValue: {snapshot: {data: {practiceLang: 'ru'}}}});
+    TestBed.overrideProvider(ActivatedRoute, {useValue: {snapshot: {data: {practiceLang: 'ru',practiceContent}}}});
     // The prerender tests cover the full template, including all three languages.
     TestBed.overrideComponent(PracticePageComponent, {set: {template: '', imports: []}});
   });

@@ -5,8 +5,10 @@ import { Component, Inject, NgZone, OnDestroy, ViewChild, afterNextRender, compu
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, unitKey, courseChapterTitles } from '../learning/learning-routes.data';
 import { LearningProgressService } from '../learning/learning-progress.service';
-import { PracticeTask, practiceTasks } from './practice.data';
-import { selfChecks, SelfCheck } from './selfcheck.data';
+import type { PracticeTask } from './practice.data';
+import type { SelfCheck } from './selfcheck.data';
+import type { PracticeContent } from './practice-localized-content';
+import { practiceValidation, selfValidation } from './practice-validation.data';
 import { DealBuilderComponent } from '../deal-builder/deal-builder.component';
 import { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
 import { practiceVisuals } from './practice-visuals.data';
@@ -81,8 +83,8 @@ const workshopFaq = {
 } as const;
 
 export interface PracticeState { choices: Record<string, number>; known: string[]; solved: string[]; }
-const validPractice = new Map(practiceTasks.map(t=>[t.id,t]));
-const validSelf = new Set(selfChecks.map(t=>t.id));
+const validPractice = new Map<string,(typeof practiceValidation)[number]>(practiceValidation.map(t=>[t.id,t]));
+const validSelf = new Set<string>(selfValidation);
 // Correct indices for retained tasks are stable. A previous wrong answer must
 // not appear as a newly written alternative that the learner never selected.
 const optionsVersion = 2;
@@ -97,7 +99,7 @@ export function parsePracticeState(raw: string|null): PracticeState {
     const choices: Record<string, number> = {};
     for (const [id,value] of Object.entries(saved?.choices ?? {})) {
       const task = validPractice.get(id);
-      if (!task || typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value >= task.options.length) continue;
+      if (!task || typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value >= task.optionCount) continue;
       if (saved.optionsVersion === optionsVersion || value === task.correct || unchangedOptions.has(id)) choices[id] = value;
     }
     const known = Array.isArray(saved?.known)
@@ -121,7 +123,7 @@ export function readPracticeStorage(store:Pick<Storage,'getItem'>,pending:Readon
  for(const [id,task] of validPractice){
   const value=field(choiceField(id));
   if(value==='none')delete choices[id];
-  else if(value!==null&&/^\d+$/.test(value)&&Number(value)<task.options.length)choices[id]=Number(value);
+  else if(value!==null&&/^\d+$/.test(value)&&Number(value)<task.optionCount)choices[id]=Number(value);
   if(field(solvedField(id))==='1'||choices[id]===task.correct)solved.add(id);
  }
  for(const id of validSelf){const value=field(knownField(id));if(value==='1')known.add(id);else if(value==='0')known.delete(id);}
@@ -163,16 +165,12 @@ export class PracticePageComponent implements OnDestroy {
  readonly persistent = signal(true);
  readonly state = signal<PracticeState>(parsePracticeState(null));
  readonly draft = signal<Record<string,number>>({});
- readonly totalPractice = practiceTasks.length;
- readonly totalSelf = selfChecks.length;
+ readonly totalPractice = practiceValidation.length;
+ readonly totalSelf = selfValidation.length;
  readonly solved = computed(()=>this.state().solved.length);
  readonly known = computed(()=>this.state().known.length);
- readonly tasks = Object.fromEntries(learningRoutes.map(route => [
-   route.id, inRouteOrder(route, practiceTasks.filter(task => task.route === route.id), task => task.source)
- ]));
- readonly questions = Object.fromEntries(learningRoutes.map(route => [
-   route.id, inRouteOrder(route, selfChecks, selfCheckSource)
- ]));
+ readonly tasks:Record<string,PracticeTask[]>;
+ readonly questions:Record<string,SelfCheck[]>;
  private hashListener?:()=>void;
  private storageListener?:(event:StorageEvent)=>void;
  private readonly pendingFields=new Map<string,string>();
@@ -181,6 +179,14 @@ export class PracticePageComponent implements OnDestroy {
  @ViewChild('freeAnalysis') private freeAnalysis?:FreeAnalysisComponent;
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
    this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
+   const content=route.snapshot.data['practiceContent'] as PracticeContent;
+   if(content.lang!==this.lang) throw new Error('Workshop content locale mismatch');
+   this.tasks=Object.fromEntries(learningRoutes.map(r=>[
+     r.id,inRouteOrder(r,content.practice.filter(task=>task.route===r.id),task=>task.source)
+   ]));
+   this.questions=Object.fromEntries(learningRoutes.map(r=>[
+     r.id,inRouteOrder(r,content.checks,selfCheckSource)
+   ]));
    afterNextRender(()=>{
      const view=this.document.defaultView;if(!view)return;
      this.learning.init();
