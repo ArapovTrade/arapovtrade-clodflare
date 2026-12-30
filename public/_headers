@@ -70,3 +70,8 @@
 /assets/course-static/*.json
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=2592000, immutable
+
+# These five versioned UI font files are pinned by SHA-256 in webfonts.test.mjs.
+# Any glyph change requires a new filename version, never overwriting v3.
+/assets/fonts/Lato/ArapovUI-v3-*.woff2
+  Cache-Control: public, max-age=2592000, immutable

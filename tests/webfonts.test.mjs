@@ -14,10 +14,16 @@ const hash = data => createHash('sha256').update(data).digest('hex');
 test('all original Google font faces are local and the shared stylesheet is versioned', () => {
   assert.equal(hash(css), inventory.css_sha256);
   assert.equal((css.match(/@font-face\s*\{/g) || []).length, 30);
-  const name='webfonts-' + hash(css).slice(0,12) + '.css';
+  const name=head.match(/webfonts-[0-9a-f]{12}\.css/)[0];
   assert.equal((head.match(/\/assets\/fonts\/google-webfonts\/webfonts-[0-9a-f]{12}\.css/g) || []).length, 1);
   assert.ok(head.includes('/assets/fonts/google-webfonts/'+name));
-  assert.equal(readFileSync(join(base,name),'utf8'),css);
+  const combined=readFileSync(join(base,name),'utf8');
+  assert.equal(hash(combined).slice(0,12),name.slice(9,-4));
+  assert.ok(combined.startsWith(css+'\n'));
+  const fallback=combined.slice(css.length);
+  assert.equal((fallback.match(/@font-face\{/g)||[]).length,5);
+  assert.equal((fallback.match(/unicode-range:/g)||[]).length,5);
+  assert.equal((fallback.match(/Lato-.*?\.woff2/g)||[]).length,5);
   assert.doesNotMatch(head, /fonts\.(googleapis|gstatic)\.com/);
   assert.doesNotMatch(css, /https?:\/\//);
   assert.deepEqual(new Set([...css.matchAll(/url\(\/assets\/fonts\/google-webfonts\/([^\)]+)\)/g)].map(m => m[1])), new Set(inventory.files.map(f => f.path)));
@@ -52,6 +58,21 @@ test('prerendered TradingView archives preload each font exactly once', () => {
     walk(doc);
     assert.equal(fonts.length, lang === 'en' ? 3 : 4);
     assert.equal(new Set(fonts).size, fonts.length);
-    for (const weight of ['Regular', 'SemiBold']) assert.ok(fonts.includes('/assets/fonts/Lato/ArapovUI-v2-' + weight + '.woff2'));
+    for (const weight of ['Regular', 'SemiBold']) assert.ok(fonts.includes('/assets/fonts/Lato/ArapovUI-v3-' + weight + '.woff2'));
   }
+});
+
+test('versioned UI fonts are immutable, pinned and cached for 30 days', () => {
+  const expected = {
+    Light: '8371a87785e7058d72acb0184a3be964889d5c5585ce499bf916de826b54c01f',
+    LightItalic: 'c9e58d8e9a4159fbe824bbfd8177c3edec23f81ef1cded61b44a7ab26c13840c',
+    Regular: '6369c53a1114d83ce15e9df34e12418363d5cf16162310d19548e68f7650ed48',
+    SemiBold: '67c0f33c0d4e8dfbd64b76d6d9578e0f928f8d89b7dbf56075244b11cf299083',
+    SemiBoldItalic: 'd81b5c0f4e14caad23e10ee7a4523e6132db68b15b7b4fcda6df557654a50c46',
+  };
+  for (const [face, sha] of Object.entries(expected)) {
+    assert.equal(hash(readFileSync('public/assets/fonts/Lato/ArapovUI-v3-' + face + '.woff2')), sha);
+  }
+  const headers = readFileSync('public/_headers','utf8');
+  assert.ok(headers.includes('/assets/fonts/Lato/ArapovUI-v3-*.woff2\n  Cache-Control: public, max-age=2592000, immutable'));
 });
