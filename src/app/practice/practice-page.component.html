@@ -14,7 +14,7 @@
   <details class="course-module practice-material-catalog" id="practice-material-catalog" name="practice-main-module">
     <summary class="practice-module-summary">
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-chart.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">01</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{catalog.title}}</h3>
+      <h2 class="course-module-title">{{catalog.title}}</h2>
       <p class="course-module-description">{{catalog.subtitle}}</p>
       <span class="course-module-footer"><span>{{materialTotal}} {{tiles.materials}}</span></span>
 
@@ -39,7 +39,7 @@
   <details class="course-module practice-route-module" id="practice-route-workshop" name="practice-main-module">
     <summary class="practice-module-summary">
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-list.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">02</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{tiles.routesTitle}}</h3>
+      <h2 class="course-module-title">{{tiles.routesTitle}}</h2>
       <p class="course-module-description">{{tiles.routesDescription}}</p>
       <span class="course-module-footer"><span>{{totalPractice}} {{tiles.exercises}} · {{totalSelf}} {{tiles.questions}}</span><b class="course-module-progress">{{solved()+known()}} / {{totalPractice+totalSelf}}</b></span>
       <span class="course-module-progress-track" aria-hidden="true"><span [style.width.%]="(solved()+known())*100/(totalPractice+totalSelf)"></span></span>
@@ -79,7 +79,7 @@
       <span class="practice-trainer-alias" id="historical-replay" aria-hidden="true"></span><span class="practice-trainer-alias" id="practice-replay-workshop" aria-hidden="true"></span>
       @for(route of routes;track route.id){<span class="practice-trainer-alias" [attr.id]="'replay-route-'+route.id" aria-hidden="true"></span>}
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-target.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">03</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{tiles.freeTitle}}</h3>
+      <h2 class="course-module-title">{{tiles.freeTitle}}</h2>
       <p class="course-module-description">{{tiles.freeDescription}}</p>
       <span class="course-module-footer"><span>30 {{tiles.scenarios}}</span></span>
     </summary>
@@ -90,7 +90,7 @@
   <details class="course-module practice-deal-module" id="practice-deal-builder" name="practice-main-module">
     <summary class="practice-module-summary">
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-sliders.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{tiles.dealTitle}}</h3>
+      <h2 class="course-module-title">{{tiles.dealTitle}}</h2>
       <p class="course-module-description">{{tiles.dealDescription}}</p>
       <span class="course-module-footer"><span>5 {{tiles.dealScenarios}}</span></span>
     </summary>
@@ -101,7 +101,7 @@
   <details class="course-module practice-journal-module" id="practice-trade-journal" name="practice-main-module">
     <summary class="practice-module-summary">
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-book.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">05</span><span class="course-module-chevron" aria-hidden="true"></span></span>
-      <h3 class="course-module-title">{{journalCopy.title}}</h3>
+      <h2 class="course-module-title">{{journalCopy.title}}</h2>
       <p class="course-module-description">{{journalCopy.description}}</p>
       <span class="course-module-footer"><span>{{journalCopy.count}}</span></span>
     </summary>

@@ -14,7 +14,7 @@
     @for(f of filters;track f){<button type="button" [attr.aria-pressed]="filter()===f" (click)="choose(f)">{{t[f]}}</button>}
    </div>
    <section class="journal-selected" [attr.aria-label]="t.subset" aria-live="polite" aria-atomic="true">
-    <h4>{{t.subset}}</h4>
+    <h3>{{t.subset}}</h3>
     <div class="journal-metrics">
      <div><span>{{t.count}}</span><strong class="journal-count">{{metrics().count}}</strong></div>
      <div><span>{{t.total}}</span><strong class="journal-net" [class.gain]="metrics().net>0" [class.loss]="metrics().net<0">{{signed(metrics().net)}}</strong></div>

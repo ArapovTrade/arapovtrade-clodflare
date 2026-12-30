@@ -51,3 +51,8 @@
 .new-practical .decision-feedback p{margin:7px 0;line-height:1.5}
 .new-practical .decision-feedback p:last-child{margin-bottom:0}
 @media(max-width:600px){.new-practical .research-subheading,.new-practical .decision-case h3{font-size:17px!important}.new-practical .practice-values,.new-practical .divergence-table table{font-size:11px}.new-practical .practice-values :is(th,td),.new-practical .divergence-table :is(th,td){padding:7px 3px}.new-practical .decision-case{padding:10px}.new-practical .decision-buttons button{font-size:12px;padding:8px 4px}.new-practical .decision-feedback{padding:9px}}
+
+/* Shared chart annotation geometry: styles formerly repeated in each SVG/overlay. */
+article.new-practical .signal-zoom-graphic{position:relative;display:block;line-height:0;min-width:0}
+article.new-practical .signal-zoom-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;user-select:none}
+article.new-practical .signal-zoom-overlay{display:block;width:100%;height:100%;margin:0;max-width:100%;pointer-events:none;user-select:none}
