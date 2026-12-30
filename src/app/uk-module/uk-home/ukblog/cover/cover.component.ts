@@ -91,13 +91,6 @@ export class CoverComponent implements OnInit, OnDestroy {
   }
   registForm: any;
 
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
 
   ngOnInit(): void {
 
@@ -143,7 +136,6 @@ export class CoverComponent implements OnInit, OnDestroy {
   }
 
 
-  hovered: string | null = null;
   //delete description
   // hreflang
 

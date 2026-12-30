@@ -71,7 +71,6 @@ export class OsnovyTreydingaUkComponent
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
   openLink(url: string) {
     window.open(url, '_blank');

@@ -231,7 +231,6 @@ this.meta.updateTag({
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
   private removeExistingWebPageSchema(): void {
     const scripts = this.document.querySelectorAll(

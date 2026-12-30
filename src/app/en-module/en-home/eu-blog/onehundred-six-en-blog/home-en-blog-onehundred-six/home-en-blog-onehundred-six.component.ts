@@ -4,7 +4,6 @@ import { aboutMetadata } from '../../../../../servises/about-metadata';
 import {
   Component,
   OnInit,
-  ChangeDetectorRef,
   Inject,
   Renderer2,
   signal,
@@ -34,14 +33,12 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
     private meta: Meta,
     private titleService: Title,
     private artickleServ: ArticleSidebarService,
-    private cdr: ChangeDetectorRef,
     private router: Router,
     private route: ActivatedRoute,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
 
-  private routerSubscription!: Subscription;
 
 
   ukrGroups: any = [];
@@ -83,19 +80,11 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
   hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('en');
-  paginatedArticles = []; // Статьи для отображения на текущей странице
-  currentPage = 0;
-  pageSize = 10;
 
   ngOnDestroy() {
     this.fragmentSubscription?.unsubscribe();
-    // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
 
   }
-  hovered: string | null = null;
 
 
   navigateTo(path: string) {
@@ -106,13 +95,6 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('en');
   }
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
 
   moveToTheTop() {
     const element = document.getElementById('scrollToTop');
@@ -121,10 +103,6 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
     }
   }
 
-  groupsMenuOpen = false;
-  toggleGroupsMenu(event: Event) {
-    this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
 
   private removeSelectedSchemas(): void {
     const typesToRemove = [

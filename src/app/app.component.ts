@@ -4,8 +4,8 @@ import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
-import { bookMetadata } from './servises/book-metadata';
-import { legalMetadata } from './servises/legal-metadata';
+import type { ContactPanelComponent } from './contact-panel/contact-panel.component';
+import { resolvedPageMetadata } from './servises/page-route-metadata';
 import { aboutMetadata } from './servises/about-metadata';
 import { library, libraryPageModified } from './servises/library-metadata';
 import { courseMetadata } from './servises/course-metadata';
@@ -15,6 +15,8 @@ import {
   OnInit,
   ElementRef,
   ViewChild,
+  ViewContainerRef,
+  ComponentRef,
   NgZone,
   Renderer2,
   RendererFactory2,
@@ -30,9 +32,6 @@ import { take, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { resolvedArticleMetadata } from './servises/article-route-metadata';
 import { LangService } from './servises/lang.service';
-import emailjs from 'emailjs-com';
-import { FormGroup } from '@angular/forms';
-import { FormControl, Validators } from '@angular/forms';
 import { ServLangueageService } from './servises/serv-langueage.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
@@ -150,15 +149,8 @@ export class AppComponent implements OnInit, OnDestroy {
   setEnglish() {
     this.lan.setNumber(3);
   }
-  registForm!: FormGroup;
-  sending = false;
-  sendFailed = false;
-  deliveryUnknown = false;
   readonly helpLabels = ['', 'Потрібна допомога?', 'Нужна помощь?', 'Need help?'];
   readonly topLabels = ['', 'На початок сторінки', 'В начало страницы', 'Back to top'];
-  private sendingTimeout?: ReturnType<typeof setTimeout>;
-  private requestId = 0;
-
   ngOnInit(): void {
     this.contactDialog.openRequests.pipe(takeUntil(this.destroy$)).subscribe(() => this.openContact(true));
 
@@ -193,12 +185,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.metaTegServ.addOrganizationSchema();
     this.languageService.languageCode$.pipe(takeUntil(this.destroy$)).subscribe((code) => {
       this.checkLang = code;
+      this.contactPanel?.setInput('checkLang', code);
 
-    });
-    this.registForm = new FormGroup({
-      userName: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
-      userEmail: new FormControl('', [Validators.email, Validators.required]),
-      userMessage: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
     });
 
 
@@ -225,8 +213,8 @@ export class AppComponent implements OnInit, OnDestroy {
         const segments = urlPath.split('/'); // Розбиваємо на сегменти
         const link = segments[segments.length - 1] || '';
         const article = resolvedArticleMetadata(this.router.routerState.snapshot.root);
-        const book = bookMetadata[urlPath];
-        const pageMetadata = book ?? legalMetadata[urlPath];
+        const pageMetadata = resolvedPageMetadata(this.router.routerState.snapshot.root);
+        const book = pageMetadata?.cover ? pageMetadata : null;
         const isTradingViewRecord = segments[1] === 'freestudying' && segments[2] === tradingViewRecordSlug;
         const langCode = urlPath.startsWith('uk')
           ? 'uk'
@@ -611,16 +599,17 @@ export class AppComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe((value) => {
         this.checkLang = value;
+        this.contactPanel?.setInput('checkLang', value);
 
       });
   }
   ngOnDestroy() {
+    this.contactDestroyed = true;
+    this.contactCloseSubscription?.unsubscribe();
     this.stopTracking?.();
     if (this.learningFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.learningFrame);
     this.stopLearning?.();
     this.stopLinkTargets?.();
-    clearTimeout(this.sendingTimeout);
-    this.requestId++;
     this.destroy$.next();
     this.destroy$.complete();
     if (this.routerSubscription) {
@@ -629,22 +618,46 @@ export class AppComponent implements OnInit, OnDestroy {
 
   }
 
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
 
   //popup
   flag: boolean = false;
   flagTrue: boolean = true;
   private contactFromMenu = false;
+  @ViewChild('contactPanelHost', { read: ViewContainerRef }) private contactPanelHost?: ViewContainerRef;
+  private contactPanel?: ComponentRef<ContactPanelComponent>;
+  private contactLoading?: Promise<void>;
+  private contactCloseSubscription?: Subscription;
+  private contactDestroyed = false;
+  contactLoadFailed = false;
+
+  private prepareContactPanel() {
+    if (this.contactPanel) {
+      this.contactPanel.setInput('checkLang', this.checkLang);
+      this.contactPanel.setInput('flag', this.flag);
+      return;
+    }
+    if (this.contactLoading) return;
+    this.contactLoading = import('./contact-panel/contact-panel.component').then(({ ContactPanelComponent }) => {
+      if (this.contactDestroyed) return;
+      if (!this.contactPanelHost) throw new Error('Contact panel host unavailable');
+      const panel = this.contactPanelHost.createComponent(ContactPanelComponent);
+      this.contactPanel = panel;
+      this.contactCloseSubscription = panel.instance.closed.subscribe(() => this.close());
+      panel.setInput('checkLang', this.checkLang);
+      panel.setInput('flag', this.flag);
+    }).catch(() => {
+      if (!this.contactDestroyed && this.flag) this.contactLoadFailed = true;
+    }).finally(() => {
+      this.contactLoading = undefined;
+    });
+  }
+
   openContact(fromMenu = false) {
     this.contactFromMenu = fromMenu;
+    this.contactLoadFailed = false;
     this.flag = true;
     this.flagTrue = false;
+    this.prepareContactPanel();
     afterNextRender(() => {
       if (this.flag) this.document.querySelector<HTMLElement>('.popup_close-btn')?.focus({ preventScroll: true });
     }, { injector: this.injector });
@@ -704,42 +717,11 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  async onSubmit() {
-    if (this.sending || this.registForm.invalid) return;
-    const templateParams = this.registForm.value;
-    const id = ++this.requestId;
-    this.sending = true;
-    this.deliveryUnknown = false;
-    // EmailJS cannot cancel an in-flight delivery. Never resend automatically.
-    this.sendingTimeout = setTimeout(() => {
-      this.requestId++;
-      this.sending = false;
-      this.deliveryUnknown = true;
-    }, 20000);
-    this.sendFailed = false;
-    try {
-      await emailjs.send(
-        'service_qomgf4f',
-        'template_jif62uq',
-        templateParams,
-        'zvCuOnVqiMJMycGQ0',
-      );
-      if (id !== this.requestId) return;
-      this.registForm.reset();
-      if (this.flag) this.close();
-    } catch {
-      if (id === this.requestId) this.sendFailed = true;
-    } finally {
-      if (id === this.requestId) {
-        clearTimeout(this.sendingTimeout);
-        this.sending = false;
-      }
-    }
-  }
-
   close() {
     this.flag = false;
     this.flagTrue = true;
+    this.contactLoadFailed = false;
+    this.contactPanel?.setInput('flag', false);
     afterNextRender(() => {
       if (this.flag) return;
       const trigger = this.document.querySelector<HTMLElement>(
@@ -868,5 +850,4 @@ this.renderer.appendChild(this.document.head, defaultLink);
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  hovered: string | null = null;
 }

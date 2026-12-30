@@ -211,7 +211,6 @@ export class RuCryptoHomepageComponent
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
   private removeExistingWebPageSchema(): void {
     const scripts = this.document.querySelectorAll(

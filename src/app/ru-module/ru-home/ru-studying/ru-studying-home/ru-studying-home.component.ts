@@ -1,5 +1,4 @@
 import {
-  ChangeDetectorRef,
   Component,
   Inject,
   OnDestroy,
@@ -24,7 +23,6 @@ export class RuStudyingHomeComponent
   constructor(
     private router: Router,
     private meta: Meta,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
 
     private titleService: Title,

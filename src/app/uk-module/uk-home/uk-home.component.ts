@@ -217,7 +217,6 @@ this.meta.updateTag({
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
 
   toggleDropdown() {

@@ -4,7 +4,6 @@ import { injectArticleNavigation } from '../../../../../servises/article-navigat
 import {
   Component,
   OnInit,
-  ChangeDetectorRef,
   Inject,
   Renderer2,
   signal,
@@ -12,7 +11,6 @@ import {
 } from '@angular/core';
 
 
-import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
@@ -31,14 +29,12 @@ export class HomeUkBlogSixtyFourComponent {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private cdr: ChangeDetectorRef,
     private router: Router,
     private artickleServ: ArticleSidebarService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
     private route: ActivatedRoute,
   ) {}
-  private routerSubscription!: Subscription;
 
 
   ukrGroups: any = [];
@@ -101,18 +97,7 @@ export class HomeUkBlogSixtyFourComponent {
   hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
-  paginatedArticles = []; // Статьи для отображения на текущей странице
-  currentPage = 0;
-  pageSize = 10;
 
-  ngOnDestroy() {
-    // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
-
-  }
-  hovered: string | null = null;
 
 
   navigateTo(path: string) {
@@ -123,13 +108,6 @@ export class HomeUkBlogSixtyFourComponent {
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('uk');
   }
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
 
   moveToTheTop() {
     const element = document.getElementById('scrollToTop');
@@ -138,10 +116,6 @@ export class HomeUkBlogSixtyFourComponent {
     }
   }
 
-  groupsMenuOpen = false;
-  toggleGroupsMenu(event: Event) {
-    this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
 
   private removeSelectedSchemas(): void {
     const typesToRemove = [

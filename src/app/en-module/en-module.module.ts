@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { resolveArticleMetadata, articleMetadataChanged } from '../servises/article-route-metadata';
+import { resolveBookPageMetadata, resolveLegalPageMetadata, pageMetadataChanged } from '../servises/page-route-metadata';
 
 const routes: Routes = [
   {
@@ -13,6 +14,7 @@ const routes: Routes = [
   },
   {
     path: 'disclaimer',
+    resolve: { pageMetadata: resolveLegalPageMetadata },
     pathMatch: 'full',
     loadChildren: () =>
       import('./en-home/doc/disclaimeren/disclaimeren.module').then(
@@ -21,6 +23,7 @@ const routes: Routes = [
   },
   {
     path: 'privacy-policy',
+    resolve: { pageMetadata: resolveLegalPageMetadata },
     pathMatch: 'full',
     loadChildren: () =>
       import('./en-home/doc/privacy-policy-uk/privacy-policy-uk.module').then(
@@ -36,6 +39,8 @@ const routes: Routes = [
   },
   {
     path: 'books',
+    resolve: { pageMetadata: resolveBookPageMetadata },
+    runGuardsAndResolvers: pageMetadataChanged,
     loadChildren: () =>
       import('./en-home/en-book/en-book.module').then((m) => m.EnBookModule),
   },

@@ -10,9 +10,6 @@ import {
 
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { FormGroup } from '@angular/forms';
-import { FormControl, Validators } from '@angular/forms';
-import emailjs, { EmailJSResponseStatus } from 'emailjs-com';
 import { LangService } from '../../servises/lang.service';
 
 const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
@@ -59,18 +56,12 @@ export class RuHomeComponent implements OnInit, OnDestroy {
   dropdownOpen = false;
   menuOpen: boolean = false;
 
-  registForm: any;
 
   ngOnInit(): void {
     this.lang.setNumber(2);
 
     this.addAuthorPageSchema('ru');
 
-    this.registForm = new FormGroup({
-      userName: new FormControl('', Validators.required),
-      userEmail: new FormControl(null, [Validators.email, Validators.required]),
-      userMessage: new FormControl('', Validators.required),
-    });
     this.titleService.setTitle(
       'Игорь Арапов — специалист по финансовым рынкам | ArapovTrade',
     );
@@ -228,7 +219,6 @@ this.meta.updateTag({
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
 
 
@@ -248,51 +238,6 @@ this.meta.updateTag({
     this.menuOpen = false;
     this.router.navigate([path]);
   }
-  //popup
-  flag: boolean = false;
-  flagTrue: boolean = true;
-  popuptoggle() {
-    this.flag = !this.flag;
-    this.flagTrue = !this.flagTrue;
-  }
-
-  onSubmit(registForm: FormGroup) {
-    if (
-      registForm.value.userName &&
-      registForm.value.userEmail &&
-      registForm.value.userMessage
-    ) {
-      const templateParams = {
-        userName: registForm.value.userName,
-        userEmail: registForm.value.userEmail,
-        userMessage: registForm.value.userMessage,
-      };
-
-      emailjs
-        .send(
-          'service_qomgf4f',
-          'template_jif62uq',
-          templateParams,
-          'zvCuOnVqiMJMycGQ0',
-        )
-        .then(
-          (result: EmailJSResponseStatus) => {
-            console.log(result.text);
-            this.registForm.reset(); // Сброс формы после успешной отправки
-          },
-          (error) => {
-            console.error(error.text);
-          },
-        );
-    }
-  }
-  close() {
-    this.registForm.reset();
-
-    this.flag = true;
-    this.flagTrue = false;
-  }
-
   /**
    * Author page — trilingual JSON-LD (uk / ru / en).
    *

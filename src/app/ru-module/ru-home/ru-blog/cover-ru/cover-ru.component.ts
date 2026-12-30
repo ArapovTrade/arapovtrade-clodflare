@@ -87,12 +87,6 @@ menuOpen: boolean = false;
   registForm: any;
 
  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
 
 
   ngOnInit(): void {

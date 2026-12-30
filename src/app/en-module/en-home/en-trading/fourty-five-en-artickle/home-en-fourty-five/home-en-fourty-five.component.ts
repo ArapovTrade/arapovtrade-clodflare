@@ -5,7 +5,6 @@ import { courseMetadata } from '../../../../../servises/course-metadata';
 import {
   Component,
   OnInit,
-  ChangeDetectorRef,
   Inject,
   Renderer2,
   signal,
@@ -15,7 +14,6 @@ import {
 
 import { ActivatedRoute } from '@angular/router';
 
-import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
@@ -32,7 +30,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
 
     private router: Router,
@@ -40,7 +37,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}
-  private routerSubscription!: Subscription;
 
 
   ukrGroups: any = [];
@@ -121,17 +117,6 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   }
   hoveredIndex: number | null = null;
   readonly projects = libraryProjects('en');
-  paginatedArticles = []; // Статьи для отображения на текущей странице
-  currentPage = 0;
-  pageSize = 10;
-  ngOnDestroy() {
-    // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
-
-  }
-  hovered: string | null = null;
 
   // navigateTo(path: string) {
   //   this.router.navigate([path]);
@@ -140,22 +125,11 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('en');
   }
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
-  }
   moveToTheTop() {
     const element = document.getElementById('scrollToTop');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }
-  groupsMenuOpen = false;
-  toggleGroupsMenu(event: Event) {
-    this.groupsMenuOpen = !this.groupsMenuOpen;
   }
 
   private removeSelectedSchemas(): void {

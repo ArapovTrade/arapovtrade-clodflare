@@ -74,7 +74,6 @@ export class OsnovyTreydingaComponent
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
   private removeExistingSchema(): void {
     this.document

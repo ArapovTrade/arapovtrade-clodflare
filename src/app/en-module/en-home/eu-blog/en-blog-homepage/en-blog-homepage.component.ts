@@ -25,7 +25,11 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 })
 export class EnBlogHomepageComponent implements OnInit {
   private readonly libraryFilter = injectLibraryFilter('en');
-  private readonly restorePosition = injectLibraryPosition(() => this.currentPage);
+  private readonly restorePosition = injectLibraryPosition(() => ({
+    page: this.currentPage,
+    query: this.searchQuery,
+    searchOpen: this.isFocused,
+  }));
   readonly onGroupChange = this.libraryFilter.onGroupChange;
   readonly categoryAnchors = libraryGroups;
   private readonly scrollToTarget = injectTargetScroll();
@@ -84,10 +88,20 @@ export class EnBlogHomepageComponent implements OnInit {
     let previousGroup: string | undefined;
     this.libraryFilter.selection$.subscribe(([group, fragment]) => {
       const page = group ? undefined : libraryPageIndex(fragment);
-      const restoredPage = fragment && page === undefined ? undefined : this.restorePosition();
-      this.applyGroup(group, restoredPage ?? page ?? 0);
-      if (page !== undefined && restoredPage === undefined) this.scrollToTarget('scrollToTop');
-      if (restoredPage === undefined && group !== previousGroup && !fragment) {
+      const restored = fragment && page === undefined ? undefined : this.restorePosition();
+      this.applyGroup(group, restored?.page ?? page ?? 0);
+      if (restored) {
+        this.searchQuery = restored.query;
+        if (this.searchQuery) {
+          this.onSearchChange();
+          this.isFocused = restored.searchOpen;
+        } else {
+          this.isFocused = false;
+          this.displayedArticles = [];
+        }
+      }
+      if (page !== undefined && restored === undefined) this.scrollToTarget('scrollToTop');
+      if (restored === undefined && group !== previousGroup && !fragment) {
         this.scrollToTarget('scrollToTop');
       }
       previousGroup = group;
@@ -141,7 +155,6 @@ export class EnBlogHomepageComponent implements OnInit {
     // Отписка от подписок
 
   }
-  hovered: string | null = null;
 
 
 
@@ -160,13 +173,6 @@ export class EnBlogHomepageComponent implements OnInit {
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
     this.articleCounts=this.artickleServ.articleCounts();
-  }
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
   }
 
   isFocused = false;

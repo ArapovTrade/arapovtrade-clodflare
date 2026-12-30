@@ -18,7 +18,6 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
 import { ActivatedRoute } from '@angular/router';
 
 
-import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 @Component({
     selector: 'app-home-ru-fourty-five',
@@ -41,7 +40,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     private router: Router,
     private artickleServ: ArticleSidebarService,
   ) {}
-  private routerSubscription!: Subscription;
 
 
   ukrGroups: any = [];
@@ -131,30 +129,12 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
-  paginatedArticles = []; // Статьи для отображения на текущей странице
-  currentPage = 0;
-  pageSize = 10;
 
-  ngOnDestroy() {
-    // Отписка от подписок
-    if (this.routerSubscription) {
-      this.routerSubscription.unsubscribe();
-    }
-
-  }
-  hovered: string | null = null;
 
 
   articleCounts: { [key: string]: number } = {};
   updateArticleCounts() {
     this.articleCounts = this.artickleServ.getArticleCounts('ru');
-  }
-  //popup
-  flag1: boolean = false;
-  flagTrue1: boolean = true;
-  searchtoggle(event: Event) {
-    this.flag1 = !this.flag1;
-    this.flagTrue1 = !this.flagTrue1;
   }
 
   moveToTheTop() {
@@ -164,10 +144,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     }
   }
 
-  groupsMenuOpen = false;
-  toggleGroupsMenu(event: Event) {
-    this.groupsMenuOpen = !this.groupsMenuOpen;
-  }
   ngAfterViewInit() {
     // Затримка для забезпечення ініціалізації Angular Material
     setTimeout(() => {

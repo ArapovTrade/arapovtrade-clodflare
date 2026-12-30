@@ -2,6 +2,8 @@
 import { AfterRenderRef, Injectable, Injector, afterNextRender, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { suppressPracticeReloadAnchor } from '../practice/practice-view-state';
+import { libraryGroupFromFragment } from './library-groups';
+import { readLibraryPosition } from './library-catalog';
 
 @Injectable({ providedIn: 'root' })
 class TargetScroll {
@@ -61,12 +63,19 @@ class TargetScroll {
   }
 }
 
+/** On a Back/Forward return, the catalogue's exact saved scroll wins over its category anchor. */
+export function restoreCatalogueHistoryAnchor(path: string, id: string, trigger: string | undefined, state: unknown): boolean {
+  return trigger === 'popstate' && /^\/(?:ru|uk|en)\/freestudying\/?$/.test(path) &&
+    !!libraryGroupFromFragment(id) && !!readLibraryPosition(state);
+}
+
 /** The component injector cancels its pending work on destroy. No DOM reads during SSR. */
 export function injectTargetScroll(offset?: number) {
   const injector = inject(Injector);
   const scroll = inject(TargetScroll);
   const router = inject(Router);
   const route = inject(ActivatedRoute);
+  const view = inject(DOCUMENT).defaultView;
 
   return (id: string, event?: MouseEvent) => {
     if (event) {
@@ -78,6 +87,8 @@ export function injectTargetScroll(offset?: number) {
         return;
       }
     }
+    const trigger = (router.getCurrentNavigation() ?? router.lastSuccessfulNavigation())?.trigger;
+    if (!event && view && restoreCatalogueHistoryAnchor(view.location.pathname, id, trigger, view.history.state?.libraryPosition)) return;
     scroll.show(id, offset, injector);
   };
 }
