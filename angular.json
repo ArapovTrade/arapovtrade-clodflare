@@ -64,6 +64,19 @@
               ],
               "outputHashing": "all"
             },
+            "courseHydration": {
+              "outputPath": "dist/project-arapov-course",
+              "prerender": {
+                "discoverRoutes": false,
+                "routesFile": "tools/course-hydration-routes.txt"
+              },
+              "fileReplacements": [
+                {
+                  "replace": "src/app/app.module.ts",
+                  "with": "src/app/app.module.course.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

@@ -117,7 +117,7 @@
 
 
                 <div class="flex">
-                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/terminal.png.webp" /><img
+                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/terminal.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/terminal.png.webp" /><img
                     class="pictureImg"
                     loading="lazy"
                     src="https://arapovtrade.com/assets/img/content/terminal.png"
@@ -205,8 +205,8 @@
                   > торгов этой парой на Binance за день составил около 12 770 BTC. В других настройках объём может быть выражен в валюте котировки. Сначала я проверяю <a href="https://arapovtrade.com/ru/freestudying/crypto-basics#topic-05" target="_blank" rel="noopener">единицы измерения и площадку</a>, затем сравниваю высоту столбика объёма с движением цены за тот же период.</p>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="ru" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="ru"  data-course-practice-target=""></app-course-micro-practice>
+                @defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-candles" lang="ru" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-candles" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="reading-practice-candles" data-course-practice-target="" (click)="retryPractice('reading-practice-candles')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="ru"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-timeframes" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="micro-practice-timeframes" data-course-practice-target="" (click)="retryPractice('micro-practice-timeframes')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какие четыре цены показывает обычный бар или японская свеча?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Открытие, максимум, минимум и закрытие одного периода.</p></details></div>
@@ -256,7 +256,7 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="ru"  data-course-practice-target=""></app-course-demo-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-demo-practice id="demo-practice-account" lang="ru"  data-course-practice-target=""></app-course-demo-practice> } @placeholder { <div id="demo-practice-account" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="demo-practice-account" data-course-practice-target="" (click)="retryPractice('demo-practice-account')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какие средства используют на демосчёте и для чего он нужен?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>На демосчёте используют виртуальные средства. Он нужен для тренировки заявок и правил на доступных котировках без финансовой потери.</p></details></div>
@@ -319,8 +319,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="ru"  data-course-practice-target=""></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="ru"  data-course-practice-target=""></app-course-market-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-direction" mode="direction" lang="ru"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-direction" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="micro-practice-direction" data-course-practice-target="" (click)="retryPractice('micro-practice-direction')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-spread" mode="spread" lang="ru"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-spread" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="market-practice-spread" data-course-practice-target="" (click)="retryPractice('market-practice-spread')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какой спред между ценами покупки 1,0850 и продажи 1,0848 в примере?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Разница составляет 0,0002, или 2 пипса при стандартном для этой пары пипсе 0,0001.</p></details></div>
@@ -426,7 +426,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="ru"  data-course-practice-target=""></app-course-pending-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-pending-practice id="pending-practice-orders" lang="ru"  data-course-practice-target=""></app-course-pending-practice> } @placeholder { <div id="pending-practice-orders" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="pending-practice-orders" data-course-practice-target="" (click)="retryPractice('pending-practice-orders')">Открыть практику заново</button> }
 <nav class="course-practice-cta" aria-label="Практика по теме"><a class="course-practice-cta-link" href="/ru/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Практика: тренажёр исполнения ордеров</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
@@ -508,7 +508,7 @@
 
 
 <app-research-learning-list lang="ru" chapter="ta" context="course"></app-research-learning-list>
-<app-chart-reading-trainer id="reading-practice-extrema" lang="ru" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-extrema" lang="ru" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-extrema" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="reading-practice-extrema" data-course-practice-target="" (click)="retryPractice('reading-practice-extrema')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 октября 2026</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Биткоин не дошёл до 90 000. Где сформировался более низкий максимум?</a>
@@ -573,8 +573,8 @@
                 
 
 <app-research-learning-list lang="ru" chapter="phases" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="range" lang="ru"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="ru" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="range" lang="ru"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-range" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-range" data-course-practice-target="" (click)="retryPractice('course-practice-range')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-trend" lang="ru" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-trend" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="reading-practice-trend" data-course-practice-target="" (click)="retryPractice('reading-practice-trend')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 сентября 2023</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">Как Nasdaq вышел из боковика вниз и сформировал более низкий максимум</a>
@@ -636,8 +636,8 @@
                 
 
 <app-research-learning-list lang="ru" chapter="pcl" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="priority" lang="ru"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="ru" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="priority" lang="ru"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-priority" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-priority" data-course-practice-target="" (click)="retryPractice('course-practice-priority')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-levels" lang="ru" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-levels" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="reading-practice-levels" data-course-practice-target="" (click)="retryPractice('reading-practice-levels')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 марта 2025</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Откуда начался предыдущий рост биткоина и при каком условии автор пересмотрел бы сценарий снижения?</a>
@@ -695,7 +695,7 @@
                 
 
 <app-research-learning-list lang="ru" chapter="reversals" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="reversal" lang="ru"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="reversal" lang="ru"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-reversal" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-reversal" data-course-practice-target="" (click)="retryPractice('course-practice-reversal')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 февраля 2024</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">Как на EUR/USD сформировался более высокий минимум у поддержки</a>
@@ -730,7 +730,7 @@
 
                 
                 <app-research-learning-list lang="ru" chapter="strength" context="course"></app-research-learning-list>
-<app-course-trend-practice id="trend-practice-strength" lang="ru"  data-course-practice-target=""></app-course-trend-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-trend-practice id="trend-practice-strength" lang="ru"  data-course-practice-target=""></app-course-trend-practice> } @placeholder { <div id="trend-practice-strength" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="trend-practice-strength" data-course-practice-target="" (click)="retryPractice('trend-practice-strength')">Открыть практику заново</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 марта 2025</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">Как слабели отскоки биткоина от 80 000</a>
@@ -760,7 +760,7 @@
                     Сравним <dfn>активность</dfn> за два равных промежутка времени. Если биржевой объём фьючерса снизился, значит, за это время проторговали меньше контрактов. Меньший тиковый объём означает, что котировка обновлялась реже.</li>
                 </ul>
                 <div class="flex">
-                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/phaze-trading_10.png.webp" /><img
+                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/phaze-trading_10.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/phaze-trading_10.png.webp" /><img
                     class="pictureImg"
                     loading="lazy"
                     src="https://arapovtrade.com/assets/img/content/phaze-trading_10.png"
@@ -780,7 +780,7 @@
 
                 
 <app-research-learning-list lang="ru" chapter="volume" context="course"></app-research-learning-list>
-<app-course-volume-practice id="volume-practice-reading" lang="ru"  data-course-practice-target=""></app-course-volume-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-volume-practice id="volume-practice-reading" lang="ru"  data-course-practice-target=""></app-course-volume-practice> } @placeholder { <div id="volume-practice-reading" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="volume-practice-reading" data-course-practice-target="" (click)="retryPractice('volume-practice-reading')">Открыть практику заново</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 апреля 2025</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">Канадский доллар на месячном графике. Что показал объём у поддержки?</a>
@@ -802,7 +802,7 @@
                     ><span itemprop="name">Ложный пробой</span></dfn
                   > - это выход цены за отмеченный уровень с последующим возвратом. На графике фьючерса на евро следите за узкой синей зоной между 1,16605 и 1,16615.</p>
 <div class="flex">
-                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/ordettypes_ru4.png.webp" /><img
+                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/ordettypes_ru4.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/ordettypes_ru4.png.webp" /><img
                     class="pictureImg"
                     loading="lazy"
                     src="https://arapovtrade.com/assets/img/content/ordettypes_ru4.png"
@@ -833,8 +833,8 @@
                 
 
 <app-research-learning-list lang="ru" chapter="working-with-levels" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="level-return" lang="ru"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="ru" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="level-return" lang="ru"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-level-return" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-level-return" data-course-practice-target="" (click)="retryPractice('course-practice-level-return')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-breakout" lang="ru" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-breakout" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="reading-practice-breakout" data-course-practice-target="" (click)="retryPractice('reading-practice-breakout')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 декабря 2021</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">Биткоин вернулся в зону продаж. Что произошло с объёмом?</a>
@@ -875,7 +875,7 @@
                 
 
 <app-research-learning-list lang="ru" chapter="wyckoff" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="ru"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="wyckoff-evidence" lang="ru"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-wyckoff-evidence" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-wyckoff-evidence" data-course-practice-target="" (click)="retryPractice('course-practice-wyckoff-evidence')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 ноября 2021</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Почему на графике эфира можно было предположить распределение</a>
@@ -930,8 +930,8 @@
                 
 
 <app-research-learning-list lang="ru" chapter="effort" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="effort-result" lang="ru"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="ru"  data-course-practice-target=""></app-course-market-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="effort-result" lang="ru"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-effort-result" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="course-practice-effort-result" data-course-practice-target="" (click)="retryPractice('course-practice-effort-result')">Открыть практику заново</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-effort" mode="effort" lang="ru"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-effort" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="market-practice-effort" data-course-practice-target="" (click)="retryPractice('market-practice-effort')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 мая 2022</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Почему крупные покупки не вывели биткоин выше 30 000</a>
@@ -1006,7 +1006,7 @@
 
                 
                 <app-research-learning-list lang="ru" chapter="entry" context="course"></app-research-learning-list>
-<app-course-entry-practice id="entry-practice-setup" lang="ru"  data-course-practice-target=""></app-course-entry-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-entry-practice id="entry-practice-setup" lang="ru"  data-course-practice-target=""></app-course-entry-practice> } @placeholder { <div id="entry-practice-setup" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="entry-practice-setup" data-course-practice-target="" (click)="retryPractice('entry-practice-setup')">Открыть практику заново</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 октября 2023</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Индекс доллара на коррекции. Зачем ждать реакции цены у уровня?</a>
@@ -1085,7 +1085,7 @@
 
                 
                 <app-research-learning-list lang="ru" chapter="size" context="course"></app-research-learning-list>
-                <app-course-market-practice id="market-practice-size" mode="size" lang="ru"  data-course-practice-target=""></app-course-market-practice>
+                @defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-size" mode="size" lang="ru"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-size" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="market-practice-size" data-course-practice-target="" (click)="retryPractice('market-practice-size')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 мая 2023</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Где планировался стоп относительно зоны 28 200 на графике биткоина?</a>
@@ -1106,7 +1106,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="ru"  data-course-practice-target=""></app-course-discipline-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-discipline-practice id="discipline-practice-stop" lang="ru"  data-course-practice-target=""></app-course-discipline-practice> } @placeholder { <div id="discipline-practice-stop" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="discipline-practice-stop" data-course-practice-target="" (click)="retryPractice('discipline-practice-stop')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Какие действия в разделе связывают со страхом и жадностью?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Страх упустить движение может привести к входу без запланированного отката, страх признать убыток - к отмене стопа. Из жадности трейдер может увеличить объём сверх плана.</p></details></div>
@@ -1216,7 +1216,7 @@
 
                 
 <app-research-learning-list lang="ru" chapter="indicatorsInTrading" context="course"></app-research-learning-list>
-<app-course-sma-practice id="sma-practice-average" lang="ru"  data-course-practice-target=""></app-course-sma-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-sma-practice id="sma-practice-average" lang="ru"  data-course-practice-target=""></app-course-sma-practice> } @placeholder { <div id="sma-practice-average" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="sma-practice-average" data-course-practice-target="" (click)="retryPractice('sma-practice-average')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Что отображает торговый индикатор?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Расчёт по выбранным данным. Для его использования нужно понимать формулу, период и условия сигнала.</p></details></div>
@@ -1288,7 +1288,7 @@
                 <h3 class="course-ru-style-012">Фьючерс на японскую иену, 30-минутный график</h3>
                 <p class="course-ru-style-003">На графике фьючерса на иену один бар охватывает 30 минут, вдвое больше, чем в примере с евро. Биржа CME указывает, сколько долларов стоит одна иена. В паре USD/JPY котировка показывает, сколько иен дают за доллар. Проследим по точкам 1–5, как менялась цена фьючерса.</p>
                 <div class="flex">
-                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/japanYene.png.webp" /><img
+                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/japanYene.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/japanYene.png.webp" /><img
                     class="pictureImg"
                     loading="lazy"
                     src="https://arapovtrade.com/assets/img/content/japanYene.png"
@@ -1322,7 +1322,7 @@
                     ><span itemprop="name">фазу распределения</span></dfn
                   > и переход от восходящей структуры к нисходящей. Цифры 1–5 обозначают последовательность наблюдений. Данные относятся к этому контракту и интервалу графика, а не ко всем сделкам EUR/USD.</p>
                 <div class="flex">
-                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/eutoPhaze.png.webp" /><img
+                  <picture style="display: contents"><source type="image/webp" media="(max-width: 766px)" srcset="/assets/img/reading/896/eutoPhaze.png.webp" /><source type="image/webp" srcset="/assets/img/reading/full/eutoPhaze.png.webp" /><img
                     class="pictureImg"
                     loading="lazy"
                     src="https://arapovtrade.com/assets/img/content/eutoPhaze.png"
@@ -1398,7 +1398,7 @@
 
                 
                 <app-research-learning-list lang="ru" chapter="howToLeave" context="course"></app-research-learning-list>
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="ru"  data-course-practice-target=""></app-course-micro-practice>
+                @defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="ru"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-exit" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="micro-practice-exit" data-course-practice-target="" (click)="retryPractice('micro-practice-exit')">Открыть практику заново</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 февраля 2024</time></span>
                   <a href="/ru/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">При каком закрытии свечи пришлось бы пересмотреть сценарий роста золота?</a>
@@ -1654,7 +1654,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="ru"  data-course-practice-target=""></app-course-journal-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-journal-practice id="journal-practice-review" lang="ru"  data-course-practice-target=""></app-course-journal-practice> } @placeholder { <div id="journal-practice-review" data-course-practice-target="" role="status" style="min-height:48px">Загрузка практики…</div> } @error { <button type="button" id="journal-practice-review" data-course-practice-target="" (click)="retryPractice('journal-practice-review')">Открыть практику заново</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Проверь себя</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Что нужно записывать о каждой сделке в журнал?</p><details class="course-selfcheck-answer"><summary>Показать ответ</summary><p>Запишите дату и время, инструмент, направление, объём, причину входа, стоп и цель. Укажите фактические цены входа и выхода, расходы и результат до и после них. Отдельно можно отметить своё состояние.</p></details></div>

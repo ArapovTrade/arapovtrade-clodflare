@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import {HtmlParser} from '@angular/compiler';
+import {activeChildren} from './helpers/course-template.mjs';
 const m={};
 new Function('exports',ts.transpileModule(fs.readFileSync('src/app/course-market-practice/market-practice.model.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(m);
 const {efforts,spreadQuote,spreadPips,sizeFor,distances,limit,pointCost}=m;
@@ -50,7 +51,7 @@ test('three practices are unique and are placed before chapter links and self-ch
   const parsed=new HtmlParser().parse(fs.readFileSync(path,'utf8'),path);assert.equal(parsed.errors.length,0);
   const nodes=[...all(parsed.rootNodes)];assert.equal(nodes.filter(n=>n.name==='app-course-market-practice').length,3);
   for(const [part,mode] of [['spredLotLongShort','spread'],['effort','effort'],['size','size']]){
-   const chapter=nodes.find(n=>attr(n,'data-course-part')===part),body=chapter.children.find(n=>cls(n,'course-chapter-body')),content=body.children.filter(n=>n.name);
+   const chapter=nodes.find(n=>attr(n,'data-course-part')===part),body=chapter.children.find(n=>cls(n,'course-chapter-body')),content=activeChildren(body.children);
    const practice=content.filter(n=>n.name==='app-course-market-practice');assert.equal(practice.length,1);
    assert.equal(attr(practice[0],'mode'),mode);assert.equal(attr(practice[0],'lang'),lang);assert.equal(attr(practice[0],'id'),'market-practice-'+mode);
    assert.ok(content.slice(content.indexOf(practice[0])+1).every(n=>cls(n,'course-practice')||cls(n,'course-selfcheck')||cls(n,'course-return-nav')));

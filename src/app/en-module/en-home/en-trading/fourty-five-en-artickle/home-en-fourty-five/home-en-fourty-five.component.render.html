@@ -79,8 +79,8 @@
                 <div data-course-static="en:4" class="course-static-fragment" style="display: contents"></div>
 
 
-                <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer>
-<app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en"  data-course-practice-target=""></app-course-micro-practice>
+                @defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-candles" lang="en" [topic]="0"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-candles" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="reading-practice-candles" data-course-practice-target="" (click)="retryPractice('reading-practice-candles')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-timeframes" mode="timeframes" lang="en"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-timeframes" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="micro-practice-timeframes" data-course-practice-target="" (click)="retryPractice('micro-practice-timeframes')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which four prices does a standard bar or Japanese candlestick show?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The open, high, low and close of one period.</p></details></div>
@@ -94,7 +94,7 @@
 
 
                 
-<app-course-demo-practice id="demo-practice-account" lang="en"  data-course-practice-target=""></app-course-demo-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-demo-practice id="demo-practice-account" lang="en"  data-course-practice-target=""></app-course-demo-practice> } @placeholder { <div id="demo-practice-account" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="demo-practice-account" data-course-practice-target="" (click)="retryPractice('demo-practice-account')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What money does a demo account use, and what can you practice with it?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Virtual funds. You can practice placing orders and following your rules using the available price feed without risking real money.</p></details></div>
@@ -111,8 +111,8 @@
 
 
                 
-<app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en"  data-course-practice-target=""></app-course-micro-practice>
-<app-course-market-practice id="market-practice-spread" mode="spread" lang="en"  data-course-practice-target=""></app-course-market-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-direction" mode="direction" lang="en"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-direction" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="micro-practice-direction" data-course-practice-target="" (click)="retryPractice('micro-practice-direction')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-spread" mode="spread" lang="en"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-spread" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="market-practice-spread" data-course-practice-target="" (click)="retryPractice('market-practice-spread')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What is the spread if you can buy at 1.0850 and sell at 1.0848?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>The difference is 0.0002, or 2 pips using the standard 0.0001 pip for this pair.</p></details></div>
@@ -126,7 +126,7 @@
 
 
                 
-<app-course-pending-practice id="pending-practice-orders" lang="en"  data-course-practice-target=""></app-course-pending-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-pending-practice id="pending-practice-orders" lang="en"  data-course-practice-target=""></app-course-pending-practice> } @placeholder { <div id="pending-practice-orders" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="pending-practice-orders" data-course-practice-target="" (click)="retryPractice('pending-practice-orders')">Reload practice</button> }
 <nav class="course-practice-cta" aria-label="Practice for this topic"><a class="course-practice-cta-link" href="/en/freestudying/order-types#order-execution-trainer"><img src="/assets/img/content/course-module-arrows.svg" width="48" height="40" alt="" loading="lazy" decoding="async"><span>Practice: order execution simulator</span><span class="course-practice-cta-arrow" aria-hidden="true">→</span></a></nav>
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
@@ -159,7 +159,7 @@
 
 
 <app-research-learning-list lang="en" chapter="ta" context="course"></app-research-learning-list>
-<app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-extrema" lang="en" [topic]="2"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-extrema" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="reading-practice-extrema" data-course-practice-target="" (click)="retryPractice('reading-practice-extrema')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2026-10-18">18 October 2026</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-7jiJyd58" target="_blank" rel="noopener">Bitcoin fell short of 90,000. Where did the lower high form?</a>
@@ -183,8 +183,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="phases" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="range" lang="en"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="range" lang="en"  id="course-practice-range" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-range" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-range" data-course-practice-target="" (click)="retryPractice('course-practice-range')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-trend" lang="en" [topic]="1"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-trend" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="reading-practice-trend" data-course-practice-target="" (click)="retryPractice('reading-practice-trend')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-09-21">21 September 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-nKZFqzDX" target="_blank" rel="noopener">How the Nasdaq broke down out of its range and formed a lower high</a>
@@ -207,8 +207,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="pcl" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="priority" lang="en"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="priority" lang="en"  id="course-practice-priority" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-priority" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-priority" data-course-practice-target="" (click)="retryPractice('course-practice-priority')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-levels" lang="en" [topic]="3"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-levels" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="reading-practice-levels" data-course-practice-target="" (click)="retryPractice('reading-practice-levels')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-08">8 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-o2tJW8n2" target="_blank" rel="noopener">Where did Bitcoin’s previous rally begin, and under what condition would the author reconsider the bearish scenario?</a>
@@ -233,7 +233,7 @@
                 
 
 <app-research-learning-list lang="en" chapter="reversals" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="reversal" lang="en"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="reversal" lang="en"  id="course-practice-reversal" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-reversal" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-reversal" data-course-practice-target="" (click)="retryPractice('course-practice-reversal')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-13">13 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-ph3tu5p1" target="_blank" rel="noopener">How EUR/USD formed a higher low on a retest of support</a>
@@ -251,7 +251,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="strength" context="course"></app-research-learning-list>
-<app-course-trend-practice id="trend-practice-strength" lang="en"  data-course-practice-target=""></app-course-trend-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-trend-practice id="trend-practice-strength" lang="en"  data-course-practice-target=""></app-course-trend-practice> } @placeholder { <div id="trend-practice-strength" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="trend-practice-strength" data-course-practice-target="" (click)="retryPractice('trend-practice-strength')">Reload practice</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-03-19">19 March 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-rmlFxbZD" target="_blank" rel="noopener">How Bitcoin’s rebounds from 80,000 lost strength</a>
@@ -273,7 +273,7 @@
 
                 
 <app-research-learning-list lang="en" chapter="volume" context="course"></app-research-learning-list>
-<app-course-volume-practice id="volume-practice-reading" lang="en"  data-course-practice-target=""></app-course-volume-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-volume-practice id="volume-practice-reading" lang="en"  data-course-practice-target=""></app-course-volume-practice> } @placeholder { <div id="volume-practice-reading" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="volume-practice-reading" data-course-practice-target="" (click)="retryPractice('volume-practice-reading')">Reload practice</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2025-04-10">10 April 2025</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-zoXfu002" target="_blank" rel="noopener">What volume at support revealed on the monthly Canadian dollar chart</a>
@@ -295,8 +295,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="working-with-levels" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="level-return" lang="en"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise>
-<app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="level-return" lang="en"  id="course-practice-level-return" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-level-return" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-level-return" data-course-practice-target="" (click)="retryPractice('course-practice-level-return')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-chart-reading-trainer id="reading-practice-breakout" lang="en" [topic]="4"  data-course-practice-target=""></app-chart-reading-trainer> } @placeholder { <div id="reading-practice-breakout" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="reading-practice-breakout" data-course-practice-target="" (click)="retryPractice('reading-practice-breakout')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-12-27">27 December 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-s5BrjRtB" target="_blank" rel="noopener">What happened to volume when Bitcoin returned to the selling zone?</a>
@@ -319,7 +319,7 @@
                 
 
 <app-research-learning-list lang="en" chapter="wyckoff" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="wyckoff-evidence" lang="en"  id="course-practice-wyckoff-evidence" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-wyckoff-evidence" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-wyckoff-evidence" data-course-practice-target="" (click)="retryPractice('course-practice-wyckoff-evidence')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2021-11-26">26 November 2021</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-u5yqfONg" target="_blank" rel="noopener">Signs of possible distribution on the Ether chart</a>
@@ -340,8 +340,8 @@
                 
 
 <app-research-learning-list lang="en" chapter="effort" context="course"></app-research-learning-list>
-<app-course-chart-exercise exerciseId="effort-result" lang="en"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise>
-<app-course-market-practice id="market-practice-effort" mode="effort" lang="en"  data-course-practice-target=""></app-course-market-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-chart-exercise exerciseId="effort-result" lang="en"  id="course-practice-effort-result" data-course-practice-target=""></app-course-chart-exercise> } @placeholder { <div id="course-practice-effort-result" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="course-practice-effort-result" data-course-practice-target="" (click)="retryPractice('course-practice-effort-result')">Reload practice</button> }
+@defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-effort" mode="effort" lang="en"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-effort" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="market-practice-effort" data-course-practice-target="" (click)="retryPractice('market-practice-effort')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2022-05-27">27 May 2022</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-gkYiQjsS" target="_blank" rel="noopener">Why heavy buying failed to push Bitcoin above 30,000</a>
@@ -373,7 +373,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="entry" context="course"></app-research-learning-list>
-<app-course-entry-practice id="entry-practice-setup" lang="en"  data-course-practice-target=""></app-course-entry-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-entry-practice id="entry-practice-setup" lang="en"  data-course-practice-target=""></app-course-entry-practice> } @placeholder { <div id="entry-practice-setup" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="entry-practice-setup" data-course-practice-target="" (click)="retryPractice('entry-practice-setup')">Reload practice</button> }
                 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-10-08">8 October 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-P1MNZr9x" target="_blank" rel="noopener">Why wait to see how the US Dollar Index reacts at a level during a pullback?</a>
@@ -413,7 +413,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="size" context="course"></app-research-learning-list>
-                <app-course-market-practice id="market-practice-size" mode="size" lang="en"  data-course-practice-target=""></app-course-market-practice>
+                @defer (on viewport; hydrate on viewport) { <app-course-market-practice id="market-practice-size" mode="size" lang="en"  data-course-practice-target=""></app-course-market-practice> } @placeholder { <div id="market-practice-size" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="market-practice-size" data-course-practice-target="" (click)="retryPractice('market-practice-size')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2023-05-04">4 May 2023</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-RrLrR04j" target="_blank" rel="noopener">Where was the planned stop relative to Bitcoin’s 28,200 zone?</a>
@@ -433,7 +433,7 @@
 
 
                 
-<app-course-discipline-practice id="discipline-practice-stop" lang="en"  data-course-practice-target=""></app-course-discipline-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-discipline-practice id="discipline-practice-stop" lang="en"  data-course-practice-target=""></app-course-discipline-practice> } @placeholder { <div id="discipline-practice-stop" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="discipline-practice-stop" data-course-practice-target="" (click)="retryPractice('discipline-practice-stop')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>Which actions does this chapter associate with fear and greed?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Fear of missing out can prompt an entry before the planned pullback. Fear of realizing a loss can lead to canceling a stop. Greed can lead to taking a larger position than planned.</p></details></div>
@@ -481,7 +481,7 @@
 
                 
 <app-research-learning-list lang="en" chapter="indicatorsInTrading" context="course"></app-research-learning-list>
-<app-course-sma-practice id="sma-practice-average" lang="en"  data-course-practice-target=""></app-course-sma-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-sma-practice id="sma-practice-average" lang="en"  data-course-practice-target=""></app-course-sma-practice> } @placeholder { <div id="sma-practice-average" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="sma-practice-average" data-course-practice-target="" (click)="retryPractice('sma-practice-average')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What does a trading indicator display?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>A calculation based on selected data. To use it, understand the formula, period and signal conditions.</p></details></div>
@@ -534,7 +534,7 @@
 
                 
                 <app-research-learning-list lang="en" chapter="howToLeave" context="course"></app-research-learning-list>
-                <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en"  data-course-practice-target=""></app-course-micro-practice>
+                @defer (on viewport; hydrate on viewport) { <app-course-micro-practice id="micro-practice-exit" mode="exit" lang="en"  data-course-practice-target=""></app-course-micro-practice> } @placeholder { <div id="micro-practice-exit" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="micro-practice-exit" data-course-practice-target="" (click)="retryPractice('micro-practice-exit')">Reload practice</button> }
 <p class="course-practice">
                   <span>TradingView · <time datetime="2024-02-09">9 February 2024</time></span>
                   <a href="/en/freestudying/arapov-tradingview-ideas-6-years#idea-HSXMLZlC" target="_blank" rel="noopener">What closing price would invalidate the bullish case for gold?</a>
@@ -631,7 +631,7 @@
 
 
                 
-<app-course-journal-practice id="journal-practice-review" lang="en"  data-course-practice-target=""></app-course-journal-practice>
+@defer (on viewport; hydrate on viewport) { <app-course-journal-practice id="journal-practice-review" lang="en"  data-course-practice-target=""></app-course-journal-practice> } @placeholder { <div id="journal-practice-review" data-course-practice-target="" role="status" style="min-height:48px">Loading practice…</div> } @error { <button type="button" id="journal-practice-review" data-course-practice-target="" (click)="retryPractice('journal-practice-review')">Reload practice</button> }
 <!-- course-selfcheck:start -->
 <details class="course-selfcheck"><summary>Check your understanding</summary><div class="course-selfcheck-content">
 <div class="course-selfcheck-question"><p>What should you record about every trade?</p><details class="course-selfcheck-answer"><summary>Show answer</summary><p>Record the date and time, instrument, direction, size, entry rationale, stop and target. Include actual entry and exit prices, costs and the result before and after costs. You can also note how you felt.</p></details></div>

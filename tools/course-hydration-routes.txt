@@ -1,0 +1,3 @@
+/ru/freestudying/freeeducation
+/uk/freestudying/freeeducation
+/en/freestudying/freeeducation

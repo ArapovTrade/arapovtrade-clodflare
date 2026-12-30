@@ -1,17 +1,4 @@
-import { ResearchLearningListComponent } from '../../../../../learning/research-learning-list.component';
-import { PendingPracticeComponent } from '../../../../../course-pending-practice/pending-practice.component';
-import { JournalPracticeComponent } from '../../../../../course-journal-practice/journal-practice.component';
-import { DemoPracticeComponent } from '../../../../../course-demo-practice/demo-practice.component';
-import { VolumePracticeComponent } from '../../../../../course-volume-practice/volume-practice.component';
-import { DisciplinePracticeComponent } from '../../../../../course-discipline-practice/discipline-practice.component';
-import { TrendPracticeComponent } from '../../../../../course-trend-practice/trend-practice.component';
-import { EntryPracticeComponent } from '../../../../../course-entry-practice/entry-practice.component';
-import { SmaPracticeComponent } from '../../../../../course-sma-practice/sma-practice.component';
-import { MarketPracticeComponent } from '../../../../../course-market-practice/market-practice.component';
-import { MicroPracticeComponent } from '../../../../../course-micro-practice/micro-practice.component';
-import { ChartReadingTrainerComponent } from '../../../../../chart-reading-trainer/chart-reading-trainer.component';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChartExerciseComponent } from '../../../../../course/chart-exercise.component';
+import { ComponentFixture, TestBed, DeferBlockBehavior, DeferBlockState } from '@angular/core/testing';
 
 import { HomeRuFourtyFiveComponent } from './home-ru-fourty-five.component';
 
@@ -21,8 +8,8 @@ describe('HomeRuFourtyFiveComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeRuFourtyFiveComponent],
-      imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent]
+      imports: [HomeRuFourtyFiveComponent],
+      deferBlockBehavior: DeferBlockBehavior.Manual
     })
     .compileComponents();
 
@@ -31,8 +18,13 @@ describe('HomeRuFourtyFiveComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should create and keep the training widgets deferred until needed', async () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('app-course-entry-practice').length).toBe(0);
+    const blocks = await fixture.getDeferBlocks();
+    expect(blocks.length).toBe(25);
+    for (const block of blocks) await block.render(DeferBlockState.Complete);
+    fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-research-learning-list').length).toBe(14);
     expect(fixture.nativeElement.querySelectorAll('app-course-chart-exercise').length).toBe(6);
     expect(fixture.nativeElement.querySelectorAll('app-chart-reading-trainer').length).toBe(5);

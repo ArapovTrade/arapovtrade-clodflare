@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { HtmlParser } from '@angular/compiler';
-
+import {activeChildren} from './helpers/course-template.mjs';
 const paths = {
  ru:'src/app/ru-module/ru-home/ru-trading/fourty-five-ru-artickle/home-ru-fourty-five/home-ru-fourty-five.component.html',
  uk:'src/app/uk-module/uk-home/uk-trading/fourty-five-uk-artickle/home-uk-fourty-five/home-uk-fourty-five.component.html',
@@ -88,7 +88,7 @@ test('course practice precedes all related archive links within the chapter',()=
   for(const part of [...all(parsed.rootNodes)].filter(n=>n.name==='details'&&cls(n,'course-chapter'))){
    const body=part.children.find(n=>cls(n,'course-chapter-body'));
    if(!body)continue;
-   const children=body.children.filter(n=>n.name);
+   const children=activeChildren(body.children);
    const practice=children.filter(n=>['app-course-chart-exercise','app-chart-reading-trainer','app-course-micro-practice','app-course-market-practice'].includes(n.name)||cls(n,'course-practice-cta'));
    const links=children.filter(n=>cls(n,'course-practice'));
    if(practice.length&&links.length){
@@ -106,7 +106,7 @@ test('every module has a separate practice index with exact direct exercise link
  for(const [lang,file] of Object.entries(paths)){
   const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file);assert.equal(parsed.errors.length,0);
   const nodes=[...all(parsed.rootNodes)],modules=nodes.filter(n=>n.name==='details'&&cls(n,'course-module'));
-  const targets=nodes.filter(n=>attr(n,'data-course-practice-target')!==undefined);assert.equal(targets.length,25);
+  const targets=nodes.filter(n=>attr(n,'data-course-practice-target')!==undefined&&n.name?.startsWith('app-'));assert.equal(targets.length,25);
   const visited=new Set();
   for(const [i,module] of modules.entries()){
    const members=[...all(module.children)],index=members.filter(n=>n.name==='details'&&cls(n,'course-practice-index'));
@@ -118,7 +118,7 @@ test('every module has a separate practice index with exact direct exercise link
     const href=attr(link,'href');assert.ok(!visited.has(href));visited.add(href);
     const coursePrefix=`/${lang}/freestudying/freeeducation#`;
     if(href.startsWith(coursePrefix)){
-     const id=href.slice(coursePrefix.length),t=members.filter(n=>attr(n,'id')===id);
+     const id=href.slice(coursePrefix.length),t=members.filter(n=>attr(n,'id')===id&&n.name?.startsWith('app-'));
      assert.equal(t.length,1);assert.equal(attr(t[0],'data-course-practice-target'),'');
      assert.equal(attr(link,'(click)'),`navigateTo('${id}', $event)`);
      assert.equal(new URL(href,'https://arapovtrade.com/').pathname,`/${lang}/freestudying/freeeducation`);
@@ -127,5 +127,43 @@ test('every module has a separate practice index with exact direct exercise link
   }
   assert.equal(visited.size,28);
   assert.deepEqual(new Set([...visited].filter(href=>href.startsWith(`/${lang}/freestudying/freeeducation#`)).map(href=>href.split('#')[1])),new Set(targets.map(t=>attr(t,'id'))));
+ }
+});
+
+test('each course exercise has one deferred main branch and exact same-ID fallback branches',()=>{
+ for(const [lang,file] of Object.entries(paths)){
+  const parsed=new HtmlParser().parse(fs.readFileSync(file,'utf8'),file);assert.equal(parsed.errors.length,0);
+  const bodies=[...all(parsed.rootNodes)].filter(n=>cls(n,'course-chapter-body'));
+  const ids=new Set();
+  for(const body of bodies){
+   const direct=body.children.filter(n=>n.constructor.name==='Element'||n.constructor.name==='Block');
+   for(let i=0;i<direct.length;i++){
+    const block=direct[i];
+    if(block.constructor.name!=='Block'||block.name!=='defer')continue;
+    assert.deepEqual(block.parameters.map(p=>p.expression),['on viewport','hydrate on viewport']);
+    const widgets=activeChildren(block.children);assert.equal(widgets.length,1);
+    const widget=widgets[0];assert.ok(widget.name.startsWith('app-'));assert.equal(attr(widget,'data-course-practice-target'),'');
+    const id=attr(widget,'id');assert.ok(id&&!ids.has(id));ids.add(id);assert.equal(attr(widget,'lang'),lang);
+    const placeholder=direct[i+1],error=direct[i+2];
+    assert.equal(placeholder?.constructor.name,'Block');assert.equal(placeholder.name,'placeholder');
+    assert.equal(error?.constructor.name,'Block');assert.equal(error.name,'error');
+    const [p]=activeChildren(placeholder.children),[e]=activeChildren(error.children);
+    assert.equal(activeChildren(placeholder.children).length,1);assert.equal(activeChildren(error.children).length,1);
+    for(const fallback of [p,e]){assert.equal(attr(fallback,'id'),id);assert.equal(attr(fallback,'data-course-practice-target'),'');}
+    assert.equal(attr(p,'role'),'status');assert.equal(e.name,'button');assert.equal(attr(e,'type'),'button');assert.equal(attr(e,'(click)'),`retryPractice('${id}')`);
+   }
+  }
+  assert.equal(ids.size,25,lang);
+  const allTargets=[...all(parsed.rootNodes)].filter(n=>attr(n,'data-course-practice-target')!==undefined);
+  assert.equal(allTargets.length,75,lang);
+  for(const id of ids)assert.equal(allTargets.filter(n=>attr(n,'id')===id).length,3,lang);
+ }
+});
+
+
+test('dehydrated exercise controls wait for activation only with scripting enabled',()=>{
+ for(const file of Object.values(paths)){
+  const css=fs.readFileSync(file.replace(/\.html$/,'.scss'),'utf8');
+  assert.match(css, /@media \(scripting: enabled\) \{[\s\S]*\[data-course-practice-target\]\[ngh\][\s\S]*min-height: 48px;[\s\S]*> \* \{\s*visibility: hidden !important;[\s\S]*::before/);
  }
 });

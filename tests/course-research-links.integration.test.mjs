@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { HtmlParser } from '@angular/compiler';
-
+import {activeChildren} from './helpers/course-template.mjs';
 const attr=(node,key)=>node.attrs?.find(item=>item.name===key)?.value;
 const cls=(node,name)=>(attr(node,'class')||'').split(/\s+/).includes(name);
 function* all(nodes){for(const node of nodes){yield node;if(node.children)yield* all(node.children);}}
@@ -17,7 +17,7 @@ test('optional research precedes each existing practice/self-check without alter
   const lists=nodes.filter(n=>n.name==='app-research-learning-list');assert.equal(lists.length,parts.length);
   for(const part of parts){
    const chapter=chapters.find(n=>attr(n,'data-course-part')===part);
-   const body=chapter.children.find(n=>cls(n,'course-chapter-body')),content=body.children.filter(n=>n.name);
+   const body=chapter.children.find(n=>cls(n,'course-chapter-body')),content=activeChildren(body.children);
    const list=content.filter(n=>n.name==='app-research-learning-list');assert.equal(list.length,1);
    assert.equal(attr(list[0],'lang'),lang);assert.equal(attr(list[0],'chapter'),part);assert.equal(attr(list[0],'context'),'course');
    const first=content.find(n=>/^app-course-/.test(n.name)||n.name==='app-chart-reading-trainer'||cls(n,'course-practice')||cls(n,'course-selfcheck')||cls(n,'course-return-nav'));

@@ -28,6 +28,10 @@ export function openCourseFragment(document:Document,fragment:string):void {
 }
 function directClick(event:MouseEvent):boolean{return event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey;}
 function remember(view:Window,fragment:string){view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#'+fragment);}
+/** A rejected lazy import may be cached until a real document reload. */
+export function retryCoursePractice(document:Document,fragment:string):void {
+ const view=document.defaultView;if(!view)return;remember(view,fragment);view.location.reload();
+}
 export function toggleCourseChapter(document:Document,fragment:string,event:MouseEvent):void {
  if(!directClick(event))return;const view=document.defaultView,heading=document.getElementById(fragment),chapter=heading?.closest<HTMLDetailsElement>(CHAPTER_SELECTOR);if(!view||!heading||!chapter)return;event.preventDefault();if(chapter.open){chapter.open=false;return;}selectChapter(chapter);remember(view,fragment);scrollVisible(view,chapter);
 }

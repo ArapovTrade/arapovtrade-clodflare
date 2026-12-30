@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import {HtmlParser} from '@angular/compiler';
+import {activeChildren} from './helpers/course-template.mjs';
 const m={};
 new Function('exports',ts.transpileModule(fs.readFileSync('src/app/course-micro-practice/micro-practice.model.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(m);
 const {minuteCandles,aggregate,scenarios,result,validLevel,touch,planMatches}=m;
@@ -48,7 +49,7 @@ test('three new practices occur once, in the approved chapters after theory and 
   const parsed=new HtmlParser().parse(fs.readFileSync(f,'utf8'),f);assert.equal(parsed.errors.length,0);
   const ns=[...all(parsed.rootNodes)];assert.equal(ns.filter(n=>n.name==='app-course-micro-practice').length,3);
   for(const [id,mode] of [['terminal','timeframes'],['spredLotLongShort','direction'],['howToLeave','exit']]){
-   const part=ns.find(n=>attr(n,'data-course-part')===id),body=part.children.find(n=>classes(n,'course-chapter-body')),nodes=body.children.filter(n=>n.name);
+   const part=ns.find(n=>attr(n,'data-course-part')===id),body=part.children.find(n=>classes(n,'course-chapter-body')),nodes=activeChildren(body.children);
    const p=nodes.find(n=>n.name==='app-course-micro-practice');assert.equal(attr(p,'mode'),mode);assert.equal(attr(p,'lang'),lang);assert.equal(attr(p,'id'),'micro-practice-'+mode);
    const last=nodes.indexOf(p);
    assert.ok(nodes.filter(n=>classes(n,'course-practice')||classes(n,'course-selfcheck')).every(n=>nodes.indexOf(n)>last));

@@ -1102,3 +1102,25 @@ letter-spacing: 0px;
     .course-toc-count { color: #617687 !important; }
     .course-final-task-result { border-color: #dbe6ec !important; }
 }
+
+/* Keep server-rendered practice readable without JS, but never accept input
+   while Angular is still hydrating a deferred exercise. The ngh marker is
+   removed by Angular on hydration; retain the target geometry for viewport
+   detection and direct links. */
+@media (scripting: enabled) {
+  :host [data-course-practice-target][ngh] {
+    position: relative;
+    min-height: 48px;
+  }
+  :host ::ng-deep [data-course-practice-target][ngh] > * {
+    visibility: hidden !important;
+  }
+  :host [data-course-practice-target][ngh]::before {
+    content: "Loading practice…";
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #456575;
+    font: 400 16px/1.45 Lato, Arial, sans-serif;
+  }
+}
