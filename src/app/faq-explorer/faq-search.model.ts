@@ -27,11 +27,19 @@ const stop=new Set(['что','такое','как','чем','можно','ли',
 function words(value:string){return value.split(' ').filter(t=>t.length>=2&&!stop.has(t));}
 export function searchTokens(value:string):string[]{return [...new Set([...words(normalizeFaq(value)),...words(normalizeSearch(value))])].sort();}
 function termsFor(query:string){return words(normalizeSearch(query));}
+// All token lists use JavaScript's lexicographic string ordering. A prefix,
+// if present, begins at its lower bound; no full vocabulary scan is needed.
+function lowerBound(tokens:readonly string[],value:string){
+  let low=0,high=tokens.length;
+  while(low<high){const mid=(low+high)>>>1;if(tokens[mid]<value)low=mid+1;else high=mid;}
+  return low;
+}
 function quality(tokens:readonly string[],term:string){
-  if(tokens.includes(term))return 3;
-  if(tokens.some(t=>t.startsWith(term)))return 2;
-  // Modest inflection fallback only for longer words, never arbitrary substrings.
-  if(term.length>=5&&tokens.some(t=>t.startsWith(term.slice(0,-1))))return 1;
+  const index=lowerBound(tokens,term);
+  if(tokens[index]===term)return 3;
+  if(tokens[index]?.startsWith(term))return 2;
+  // Same modest inflection fallback as before, only for longer words.
+  if(term.length>=5){const prefix=term.slice(0,-1);if(tokens[lowerBound(tokens,prefix)]?.startsWith(prefix))return 1;}
   return 0;
 }
 function phrase(haystack:string,needle:string){return (' '+haystack+' ').includes(' '+needle+' ');}
@@ -67,7 +75,7 @@ export interface LibrarySearchEntry {
 const articleIndexes=new WeakMap<readonly LibrarySearchEntry[],readonly {entry:LibrarySearchEntry;index:number;title:string[];description:string[];headings:string[];body:string[];phrase:string}[]>();
 function preparedArticles(entries:readonly LibrarySearchEntry[]){
   let value=articleIndexes.get(entries);
-  if(!value){value=entries.map((entry,index)=>({entry,index,title:searchTokens(entry.title),description:searchTokens(entry.description),headings:searchTokens(entry.headings),body:entry.body.split(' '),phrase:normalizeSearch(entry.title)}));articleIndexes.set(entries,value)}
+  if(!value){value=entries.map((entry,index)=>({entry,index,title:searchTokens(entry.title),description:searchTokens(entry.description),headings:searchTokens(entry.headings),body:entry.body.split(' ').sort(),phrase:normalizeSearch(entry.title)}));articleIndexes.set(entries,value)}
   return value;
 }
 export function searchLibrary(entries:readonly LibrarySearchEntry[],query:string,category=''):LibrarySearchEntry[]{

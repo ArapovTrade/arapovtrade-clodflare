@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 import {parseLibraryPage} from '../tools/build-library-search.mjs';
-const exported={};new Function('exports',ts.transpileModule(readFileSync(new URL('../src/app/faq-explorer/faq-search.model.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exported);
+const modelSource=readFileSync(new URL('../src/app/faq-explorer/faq-search.model.ts',import.meta.url),'utf8');
+const compile=source=>{const exported={};new Function('exports',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exported);return exported;};
+const exported=compile(modelSource);
 const {searchFaq,searchLibrary,searchTokens}=exported;
 function readFaq(lang){const t=readFileSync(new URL('../src/app/faq-explorer/faq-index.'+lang+'.ts',import.meta.url),'utf8');return JSON.parse(t.slice(t.indexOf(' = ')+3).trimEnd().slice(0,-1));}
 test('case and common spelling variants are equivalent, short prefixes are not arbitrary substrings',()=>{
@@ -18,4 +20,23 @@ test('actual prerender content creates a direct article result including accordi
  const other=parseLibraryPage('<main><h1>Демосчёт</h1><article><p>Учебная практика</p></article></main>','demo');const list=[other,entry];
  for(const q of ['стоп-лосс','СТОП ЛОСС','стоплосс','stop loss','ATR','атр','волатильность'])assert.equal(searchLibrary(list,q)[0]?.slug,entry.slug,q);
  assert.equal(searchLibrary(list,'ATR','risk-psychology')[0]?.slug,entry.slug);assert.equal(searchLibrary(list,'XYZ123').length,0);
+});
+
+// Independent linear reference retained for ranking invariance, not in the browser bundle.
+test('binary token lookup preserves every result and ranking of linear lookup across localized text',()=>{
+ const linear=compile(modelSource.replace(/function quality\(.*?\n}\n/s,`function quality(tokens,term){
+   if(tokens.includes(term))return 3;
+   if(tokens.some(t=>t.startsWith(term)))return 2;
+   if(term.length>=5&&tokens.some(t=>t.startsWith(term.slice(0,-1))))return 1;
+   return 0;
+ }\n`));
+ for(const lang of ['ru','uk','en']){
+  const entries=readFaq(lang);const library=entries.map((e,i)=>({slug:String(i),title:e.question,description:e.label,headings:e.topic,body:searchTokens(e.answer).reverse().join(' '),categories:[e.category],study:i%2===0}));
+  const vocabulary=[...new Set(entries.flatMap(e=>searchTokens(e.question+' '+e.answer)))].sort();
+  const terms=['ATR','стоп-лосс','STOP LOSS','смарт мани','демосчёт','?',...Array.from({length:130},(_,i)=>vocabulary[Math.floor(i*(vocabulary.length-1)/129)]),...Array.from({length:50},(_,i)=>vocabulary[Math.floor(i*(vocabulary.length-1)/49)].slice(0,5))];
+  for(const q of terms){
+   assert.deepEqual(searchFaq(entries,q).map(e=>e.id),linear.searchFaq(entries,q).map(e=>e.id),lang+' FAQ '+q);
+   assert.deepEqual(searchLibrary(library,q).map(e=>e.slug),linear.searchLibrary(library,q).map(e=>e.slug),lang+' articles '+q);
+  }
+ }
 });
