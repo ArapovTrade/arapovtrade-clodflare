@@ -595,6 +595,8 @@ export class AppComponent implements OnInit, OnDestroy {
       if (slug) trail.push({ name: names[slug] || pageName, item: site + '/' + path });
     }
     this.document.getElementById('page-breadcrumbs')?.remove();
+    // A homepage has no breadcrumb trail; Google requires at least two ListItems.
+    if (trail.length < 2) return;
     const script = this.document.createElement('script');
     script.id = 'page-breadcrumbs';
     script.type = 'application/ld+json';

@@ -92,6 +92,10 @@ describe('Page navigation', () => {
         const path = trail.at(-1)!;
         await router.navigateByUrl((path || '/') + (path === library ? '?group=technical-analysis' : ''));
         const scripts = document.head.querySelectorAll('script#page-breadcrumbs');
+        if (trail.length < 2) {
+          expect(scripts.length).toBe(0);
+          continue;
+        }
         expect(scripts.length).toBe(1);
         const items = JSON.parse(scripts[0].textContent!).itemListElement;
         expect(items.map((item: { item: string }) => item.item)).toEqual(
