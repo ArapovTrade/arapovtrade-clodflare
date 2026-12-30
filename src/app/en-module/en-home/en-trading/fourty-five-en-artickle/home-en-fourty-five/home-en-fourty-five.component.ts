@@ -1,3 +1,4 @@
+import { appendArticlePageSchema } from '../../../../../servises/article-navigation';
 import { openCourseFragment, toggleCourseChapter, toggleCourseModule } from '../../../../../course/course-chapters';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
@@ -164,18 +165,13 @@ export class HomeEnFourtyFiveComponent implements OnInit {
     });
   }
 
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
+
 
   // ============================================================
   //  ARTICLE
   // ============================================================
   private setArticleSchema(): void {
-    this.addJsonLdSchema({
+    appendArticlePageSchema(this.document, this.renderer, {
       '@context': 'https://schema.org',
       '@graph': [
         {
@@ -217,7 +213,7 @@ export class HomeEnFourtyFiveComponent implements OnInit {
   }
 // COURSE
 private setCourseSchema(): void {
-  this.addJsonLdSchema({
+  appendArticlePageSchema(this.document, this.renderer, {
     '@context': 'https://schema.org',
     '@graph': [
       {

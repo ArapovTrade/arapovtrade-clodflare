@@ -29,3 +29,6 @@ export function injectArticleNavigation() {
     },
   };
 }
+
+// Shared article-page schema lifecycle, using the existing article navigation chunk.
+export { removeArticlePageSchemas, appendArticlePageSchema } from './article-schema-helpers';

@@ -1,3 +1,4 @@
+import { removeArticlePageSchemas } from '../../../../../servises/article-navigation';
 import { FAQ_CATALOG } from '../../../../../faq-explorer/faq-catalog';
 import { formatFaqCount } from '../../../../../faq-explorer/faq-search.model';
 import { libraryProjects } from '../../../../../servises/library-projects';
@@ -41,7 +42,7 @@ export class HomeEnBlogSixtyOneComponent {
   readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
-    this.removeSelectedSchemas();
+    removeArticlePageSchemas(this.document);
 
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
@@ -94,38 +95,5 @@ export class HomeEnBlogSixtyOneComponent {
     }
   }
 
-  private removeSelectedSchemas(): void {
-    const typesToRemove = [
-      'Article',
-      'FAQPage',
-      'HowTo',
-      'DefinedTermSet',
-      'Person',
-    ];
 
-    const scripts = this.document.querySelectorAll(
-      'script[type="application/ld+json"]',
-    );
-
-    scripts.forEach((script) => {
-      try {
-        const json = JSON.parse(script.textContent || '{}');
-
-        // Массив, объект-граф или одиночный объект
-        const candidates =
-          json['@graph'] ?? (Array.isArray(json) ? json : [json]);
-
-        const shouldRemove = candidates.some(
-          (entry: any) =>
-            entry['@type'] && typesToRemove.includes(entry['@type']),
-        );
-
-        if (shouldRemove) {
-          script.remove();
-        }
-      } catch {
-        /* ignore invalid */
-      }
-    });
-  }
 }

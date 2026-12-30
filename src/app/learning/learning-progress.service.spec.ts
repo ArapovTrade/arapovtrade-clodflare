@@ -1,9 +1,11 @@
+import { Router } from '@angular/router';
+import { Subject } from 'rxjs';
 import { NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { LearningProgressService, LEARNING_STORAGE_KEY, LEARNING_FIELD_PREFIX, readLearningStorage, APPLIED_STUDY_STORAGE_PREFIX, appliedStudyStorageKey, parseLearningState } from './learning-progress.service';
 import { researchLearningTopics, researchTopicSlugs } from './research-learning.data';
 import { courseChapterIds, learningRoutes, routeTokens, unitKey, unitTarget } from './learning-routes.data';
-import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref, learningContinueLink } from './learning-controls';
+import { articleCompletionAnchor, placeArticleCompletion, courseProgramHref, learningReturnHref, learningContinueLink, installLearningControls } from './learning-controls';
 
 describe('Learning progress', () => {
   const clear = () => {
@@ -245,5 +247,46 @@ describe('Explicit learning route continuation', () => {
     expect(learningContinueLink('ru','course:start','crypto','route')).toBeNull();
     expect(learningContinueLink('ru','course:start','https://example.com','route')).toBeNull();
     expect(learningReturnHref('ru','article:chart-reading','beginner','price')).toBe('/ru/freestudying/library-knowledge-map#learning-route-price');
+  });
+});
+
+describe('Course control refresh', () => {
+  it('reuses the progress snapshot, counts all 32 chapters once, and updates every module and button', () => {
+    const doc = document.implementation.createHTMLDocument('Course');
+    const callbacks: FrameRequestCallback[] = [];
+    const view = {
+      location:{pathname:'/ru/freestudying/freeeducation',search:''},
+      requestAnimationFrame:(callback:FrameRequestCallback) => callbacks.push(callback),
+      cancelAnimationFrame:() => {}
+    };
+    Object.defineProperty(doc, 'defaultView', {value:view});
+    const ids=[...courseChapterIds];
+    doc.body.innerHTML = '<main lang="ru"><article>' +
+      '<div data-course-progress><span data-course-overall></span><i data-course-overall-bar></i></div>' +
+      Array.from({length:8},(_,i)=>'<section data-course-module><span data-module-progress></span><div data-module-track><i data-module-bar></i></div>'+
+        ids.slice(i*4,i*4+4).map(id=>'<details class="course-chapter" data-course-part="'+id+'"><summary><h2 id="'+id+'">'+id+'</h2></summary><div class="course-chapter-body"><nav class="course-return-nav"><a data-course-program-return></a><a data-course-route-return></a></nav></div></details>').join('')+'</section>').join('') +
+      '</article></main>';
+    const completed = new Set(ids.slice(0,7).map(id=>'course:'+id));
+    const has=spyOn(completed,'has').and.callThrough();
+    const events=new Subject<unknown>();
+    let refresh:()=>void=()=>{};
+    const snapshot=jasmine.createSpy('completed').and.returnValue(completed);
+    const progress={
+      completed:snapshot,active:()=> 'beginner',totalDone:()=>completed.size,appliedDone:()=>0,persistent:()=>true,
+      subscribe:(callback:()=>void)=>{refresh=callback;return ()=>{};},toggle:()=>{}
+    } as unknown as LearningProgressService;
+    const stop=installLearningControls(doc,{events} as unknown as Router,progress);
+    while(callbacks.length)callbacks.shift()!(0);
+    expect(doc.querySelectorAll('[data-learning-control]').length).toBe(32);
+    expect(doc.querySelector('[data-course-overall]')?.textContent).toBe('7 / 32');
+    expect([...doc.querySelectorAll('[data-module-progress]')].map(n=>n.textContent)).toEqual(['4 / 4','3 / 4','0 / 4','0 / 4','0 / 4','0 / 4','0 / 4','0 / 4']);
+    expect([...doc.querySelectorAll('.learning-mark-total')].every(n=>n.textContent==='7 / 32')).toBeTrue();
+    completed.add('course:'+ids[7]);has.calls.reset();snapshot.calls.reset();refresh();
+    expect(doc.querySelector('[data-course-overall]')?.textContent).toBe('8 / 32');
+    expect(doc.querySelectorAll('button[aria-pressed="true"]').length).toBe(8);
+    expect([...doc.querySelectorAll('.learning-mark-total')].every(n=>n.textContent==='8 / 32')).toBeTrue();
+    expect(has.calls.count()).toBe(96); // 32 totals + 32 buttons + 32 module chapters.
+    expect(snapshot).toHaveBeenCalledTimes(1);
+    stop();events.complete();
   });
 });

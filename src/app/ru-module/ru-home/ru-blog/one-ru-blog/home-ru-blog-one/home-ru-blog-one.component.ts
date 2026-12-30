@@ -1,3 +1,4 @@
+import { removeArticlePageSchemas, appendArticlePageSchema } from '../../../../../servises/article-navigation';
 import { practiceForArticle } from '../../../../../article-visual-practice/topics/imbalance-fvg';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
@@ -42,7 +43,7 @@ export class HomeRuBlogOneComponent implements OnInit {
   readonly panelOpenState = signal(false);
 
   ngOnInit(): void {
-    this.removeSelectedSchemas();
+    removeArticlePageSchemas(this.document);
     this.setArticleSchema();
 
 
@@ -93,47 +94,9 @@ export class HomeRuBlogOneComponent implements OnInit {
     }
   }
 
-  private removeSelectedSchemas(): void {
-    const typesToRemove = [
-      'Article',
-      'FAQPage',
-      'HowTo',
-      'DefinedTermSet',
-      'Person',
-    ];
 
-    const scripts = this.document.querySelectorAll(
-      'script[type="application/ld+json"]',
-    );
 
-    scripts.forEach((script) => {
-      try {
-        const json = JSON.parse(script.textContent || '{}');
 
-        // Массив, объект-граф или одиночный объект
-        const candidates =
-          json['@graph'] ?? (Array.isArray(json) ? json : [json]);
-
-        const shouldRemove = candidates.some(
-          (entry: any) =>
-            entry['@type'] && typesToRemove.includes(entry['@type']),
-        );
-
-        if (shouldRemove) {
-          script.remove();
-        }
-      } catch {
-        /* ignore invalid */
-      }
-    });
-  }
-
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
 
   // ============================================================
   //  ARTICLE
@@ -184,6 +147,6 @@ export class HomeRuBlogOneComponent implements OnInit {
       ],
     };
 
-    this.addJsonLdSchema(data);
+    appendArticlePageSchema(this.document, this.renderer, data);
   }
 }

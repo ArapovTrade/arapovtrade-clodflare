@@ -1,4 +1,3 @@
-import { LibrarySelection } from './servises/library-selection';
 import { installLibraryScope } from './learning/library-scope';
 import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
@@ -31,7 +30,6 @@ import { NavigationEnd, NavigationSkipped, NavigationSkippedCode, Router } from 
 import { take, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { resolvedArticleMetadata } from './servises/article-route-metadata';
-import { LangService } from './servises/lang.service';
 import { ServLangueageService } from './servises/serv-langueage.service';
 import { Meta, Title } from '@angular/platform-browser';
 import { filter } from 'rxjs/operators';
@@ -51,22 +49,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
 
 
-  dropdownOpen = false;
   checkLang!: number;
   private destroy$ = new Subject<void>();
   private renderer: Renderer2;
 
-  toggleDropdown() {
-    this.dropdownOpen = !this.dropdownOpen;
-  }
-
-  closeDropdown() {
-    this.dropdownOpen = true;
-  }
-
   constructor(
     private router: Router,
-    private lan: LangService,
 
     private languageService: ServLangueageService,
     private rendererFactory: RendererFactory2,
@@ -98,56 +86,6 @@ export class AppComponent implements OnInit, OnDestroy {
         });
       });
     });
-  }
-  langFAQ = '';
-  async changeLanguage(lang: string) {
-    // Получение текущего пути и параметров маршрута
-    const currentPath = this.router.url;
-    const pathSegments = currentPath.split('/');
-
-    // Замена языка в пути
-    if (
-      // тут тоже нужна логика для мейн пейдж
-      pathSegments[1] === 'uk' ||
-      pathSegments[1] === 'en' ||
-      pathSegments[1] === 'ru'
-    ) {
-      pathSegments[1] = lang;
-    } else {
-      pathSegments.unshift(lang);
-    }
-
-    // Построение нового пути
-    const newPath = pathSegments.join('/');
-    this.injector.get(LibrarySelection).selectedGroups = [];
-    // Перенаправление на новый путь
-    this.router.navigateByUrl(newPath).then(() => {
-      // После перехода выполнить прокрутку страницы в самый верх
-      window.scrollTo(0, 0);
-    });
-  }
-
-  isMenuOpen = false;
-
-  openMenu() {
-    this.isMenuOpen = true;
-  }
-
-  closeMenu() {
-    this.isMenuOpen = false;
-  }
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
-
-  setUkraine() {
-    this.lan.setNumber(1);
-  }
-  setRussian() {
-    this.lan.setNumber(2);
-  }
-  setEnglish() {
-    this.lan.setNumber(3);
   }
   readonly helpLabels = ['', 'Потрібна допомога?', 'Нужна помощь?', 'Need help?'];
   readonly topLabels = ['', 'На початок сторінки', 'В начало страницы', 'Back to top'];
@@ -266,36 +204,6 @@ export class AppComponent implements OnInit, OnDestroy {
           title = courseMetadata[langCode].title;
         } else if (isTradingViewRecord) {
           title = tradingViewRecordMetadata[langCode].title;
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'curriculum'
-        ) {
-          title =
-            segments[0] === 'ru'
-              ? '51+ статья, 3 языка, 453 URL: Полная бесплатная учебная программа по трейдингу на arapovtrade.com'
-              : segments[0] === 'uk'
-                ? '51+ стаття, 3 мови, 453 URL: Повна безкоштовна навчальна програма з трейдингу на arapovtrade.com'
-                : '51+ Articles, 3 Languages, 453 URLs: The Complete Free Trading Curriculum at arapovtrade.com';
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'fullvideocourse'
-        ) {
-          title =
-            segments[0] === 'ru'
-              ? 'Бесплатный Курс Трейдинга: Метод Вайкоффа, Объёмный Анализ и Smart Money — Полный Разбор'
-              : segments[0] === 'uk'
-                ? 'Безкоштовний Курс Трейдингу: Метод Вайкоффа, Об’ємний Аналіз і Smart Money — Детальний Огляд'
-                : 'Free Trading Course: Wyckoff Method, Volume Analysis and Smart Money — Complete Breakdown';
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'youtube'
-        ) {
-          title =
-            segments[0] === 'ru'
-              ? '78+ бесплатных уроков, 9 категорий: полная карта YouTube-канала @ArapovTrade'
-              : segments[0] === 'uk'
-                ? '78+ безкоштовних уроків, 9 категорій: повна карта YouTube-каналу @ArapovTrade'
-                : '78+ Free Trading Lessons, 9 Categories: Complete @ArapovTrade YouTube Channel Map';
         } else if (segments[1] === 'freestudying' && segments[2] === 'about') {
           title = aboutMetadata[langCode].title;
         } else if (segments[1] === 'freestudying') {
@@ -332,36 +240,6 @@ export class AppComponent implements OnInit, OnDestroy {
           description = courseMetadata[langCode].description;
         } else if (isTradingViewRecord) {
           description = tradingViewRecordMetadata[langCode].description;
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'fullvideocourse'
-        ) {
-          description =
-            segments[0] === 'ru'
-              ? '1,5 часа, более 40 тем, полностью бесплатно. Полный разбор курса трейдинга: метод Вайкоффа, объёмный анализ, Smart Money, управление рисками, психология.'
-              : segments[0] === 'uk'
-                ? '1,5 години, понад 40 тем, повністю безкоштовно. Детальний огляд курсу трейдингу: метод Вайкоффа, об`ємний аналіз, Smart Money, управління ризиками, психологія.'
-                : '90 minutes, 40+ topics, completely free. Full breakdown of a trading course covering the Wyckoff Method, volume analysis, Smart Money, risk management, and trading psychology.';
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'youtube'
-        ) {
-          description =
-            segments[0] === 'ru'
-              ? 'Полный каталог всех 78+ образовательных видео @ArapovTrade по категориям. Метод Вайкоффа, Smart Money, объёмный анализ, психология трейдинга. Всё бесплатно.'
-              : segments[0] === 'uk'
-                ? 'Повний каталог усіх 78+ освітніх відео @ArapovTrade за категоріями. Метод Вайкоффа, Smart Money, об`ємний аналіз, психологія трейдингу. Усе безкоштовно.'
-                : 'Complete catalog of all 78+ educational videos by @ArapovTrade, organized by category. Wyckoff Method, Smart Money, volume analysis, trading psychology. All free, no paywall.';
-        } else if (
-          segments[1] === 'freestudying' &&
-          segments[2] === 'curriculum'
-        ) {
-          description =
-            segments[0] === 'ru'
-              ? 'Полная карта всех материалов, опубликованных на arapovtrade.com — по разделам, с описаниями, уровнями сложности и структурированными путями обучения. Метод Вайкоффа, Smart Money, криптовалюты, психология трейдинга. Всё бесплатно.'
-              : segments[0] === 'uk'
-                ? 'Повна карта всіх матеріалів, опублікованих на arapovtrade.com — за розділами, з описами, рівнями складності та структурованими шляхами навчання. Метод Вайкоффа, Smart Money, криптовалюти, психологія трейдингу. Все безкоштовно.'
-                : 'A full map of every article published on arapovtrade.com — organized by category, with descriptions, difficulty levels, and structured learning paths. Wyckoff Method, Smart Money, cryptocurrency, trading psychology. All free.';
         } else if (segments[1] === 'freestudying' && segments[2] === 'about') {
           description = aboutMetadata[langCode].description;
         } else if (segments[1] === 'freestudying') {
@@ -593,16 +471,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.document.head.appendChild(script);
   }
 
-  getLang() {
-    this.lan
-      .getNumber()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((value) => {
-        this.checkLang = value;
-        this.contactPanel?.setInput('checkLang', value);
-
-      });
-  }
   ngOnDestroy() {
     this.contactDestroyed = true;
     this.contactCloseSubscription?.unsubscribe();
@@ -741,7 +609,6 @@ export class AppComponent implements OnInit, OnDestroy {
     const segments = fullPath ? fullPath.split('/') : [];
     const LANGS = ['uk', 'ru', 'en'];
 
-    let currentLang: string;
     let basePath: string;
 
     if (
@@ -751,15 +618,11 @@ export class AppComponent implements OnInit, OnDestroy {
       fullPath === 'en/main'
     ) {
       basePath = 'main';
-      if (!fullPath) currentLang = 'uk';
-      else currentLang = segments[0] || 'uk';
     } else {
       const first = segments[0];
       if (LANGS.includes(first)) {
-        currentLang = first;
         basePath = segments.slice(1).join('/');
       } else {
-        currentLang = 'uk';
         basePath = segments.join('/');
       }
     }

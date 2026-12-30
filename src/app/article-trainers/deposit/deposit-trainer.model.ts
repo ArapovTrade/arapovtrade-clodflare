@@ -46,3 +46,16 @@ export function simulateDeposit(risk: RiskPreset, winRate: WinPreset, reward: Re
   }
   return {equity, wins, final: current, returnPercent: (current / INITIAL_EQUITY - 1) * 100, maxDrawdownPercent};
 }
+
+/** Derive the chart only after a new simulation; preserve its exact coordinates. */
+export function depositChart(equity: readonly number[]) {
+  const min = Math.min(...equity), max = Math.max(...equity);
+  const pad = Math.max((max - min) * 0.1, 100);
+  const low = Math.max(0, min - pad), high = max + pad;
+  const y = (value: number) => 10 + (high - value) / (high - low) * 150;
+  return {
+    baseline: y(INITIAL_EQUITY),
+    levels: [high, (high+low)/2, low],
+    points: equity.map((value, i) => `${i * 4},${y(value)}`).join(' ')
+  };
+}

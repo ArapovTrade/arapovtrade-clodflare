@@ -1,3 +1,4 @@
+import { appendArticlePageSchema } from '../../../../../servises/article-navigation';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -129,12 +130,7 @@ export class HomeUkBlogSeventyTwoComponent {
     });
   }
 
-  private addJsonLdSchema(data: any): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    this.renderer.appendChild(this.document.head, script);
-  }
+
 
   // ============================================================
   //  ARTICLE
@@ -180,6 +176,6 @@ export class HomeUkBlogSeventyTwoComponent {
       ],
     };
 
-    this.addJsonLdSchema(data);
+    appendArticlePageSchema(this.document, this.renderer, data);
   }
 }

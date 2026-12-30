@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router } from '@angular/router';
 
 export function normalizeLibrarySearch(value: string): string {
-  return value.trim().toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʼ`]/g, "'").replace(/\s+/g, ' ');
+  return value.toLowerCase().replace(/ё/g, 'е').replace(/[‘’ʼ`]/g, "'").replace(/[-‐‑‒–—−]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 export interface LibraryPosition {

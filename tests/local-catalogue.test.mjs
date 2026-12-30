@@ -35,3 +35,12 @@ for(const [lang,title,groups,image] of [['ru','titleRus','groupsRus','imgUkr'],[
   console.log(lang,'queries',queries.size);
  });
 }
+
+test('catalogue title search treats spaces, case and hyphen variants identically in all three languages',()=> {
+ for(const [lang,hyphen,space] of [['ru','стоп-лосс','стоп лосс'],['uk','стоп-лос','стоп лос'],['en','stop-loss','stop loss']]){
+  const entries=load('./catalogue-'+lang+'.data').catalogueData.entries;
+  const find=q=>entries.filter(a=>normalizeLibrarySearch(a.title).includes(normalizeLibrarySearch(q))).map(a=>a.linkUkr);
+  const expected=['trading-without-a-stop-loss','stop-loss-bid-ask','how-to-place-stop-loss','how-to-reenter-after-stop-loss'];
+  for(const q of [hyphen,space,hyphen.toUpperCase(),space.toUpperCase(),hyphen.replace('-', '‑'),hyphen.replace('-', '–')]) assert.deepEqual(find(q),expected,lang+': '+q);
+ }
+});

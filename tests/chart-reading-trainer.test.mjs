@@ -67,3 +67,24 @@ test('one shared trainer per relevant course chapter before self-check, all thir
   const tag=[...nodes(doc.rootNodes)].filter(n=>n.name==='app-chart-reading-trainer');assert.equal(tag.length,1);assert.equal(attrs(tag[0],'id'),'chart-reading-trainer');assert.equal(attrs(tag[0],'lang'),lang);assert.equal(attrs(tag[0],'[topic]'),undefined);
  }
 });
+
+test('immutable chart subsets and price ranges are reused, with exact old bounds for all 30 questions',()=>{
+ for(const topic of [null,0,1,2,3,4]) {
+   const selected=exp.questionsForTopic(topic);
+   assert.deepEqual(selected,topic===null?qs:qs.filter(q=>q.topic===topic));
+   assert.equal(selected,exp.questionsForTopic(topic));
+ }
+ for(const q of qs){
+   const vals=[...q.ticks,...q.candles.flatMap(c=>[c[1],c[2]])];
+   const lo=Math.min(...vals),hi=Math.max(...vals),pad=Math.max(1,(hi-lo)*.085);
+   const actual=exp.readingChartBounds(q);
+   assert.deepEqual(actual,{lo:lo-pad,hi:hi+pad});
+   assert.equal(actual,exp.readingChartBounds(q));
+   for (const width of [320,390,620,1200]){
+     const height=width<460?244:296;
+     const old=value=>30+(hi+pad-value)/(hi+pad-(lo-pad))*(height-30-23);
+     const now=value=>30+(actual.hi-value)/(actual.hi-actual.lo)*(height-30-23);
+     for(const v of vals)assert.equal(now(v),old(v));
+   }
+ }
+});

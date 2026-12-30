@@ -81,20 +81,25 @@ export function installLearningControls(document: Document, router: Router, prog
   let current = '';
   const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; next: HTMLAnchorElement; note?: HTMLElement}> = [];
   const refresh = () => {
+    const completed = progress.completed();
+    const whole = document.querySelector<HTMLElement>('[data-course-progress]');
+    const courseDone = whole || controls.some(control => control.chapter)
+      ? [...courseChapterIds].filter(id => completed.has('course:' + id)).length : 0;
+    const params = controls.length ? new URLSearchParams(view.location.search) : null;
+    const origin = params?.get('learningRoute'), from = params?.get('learningFrom');
+    const active = progress.active();
     for (const {button,key,lang,chapter,applied,total,map,next,note} of controls) {
-      const done = progress.completed().has(key);
+      const done = completed.has(key);
       const labels = learningLabels[lang];
       button.textContent = done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle;
       button.setAttribute('aria-pressed', String(done));
       button.title = done ? labels.undo : '';
       button.classList.toggle('learning-button-done', done);
-      total.textContent = chapter ? [...courseChapterIds].filter(id => progress.completed().has('course:' + id)).length + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size;
+      total.textContent = chapter ? courseDone + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size;
       if (chapter) {
         button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
       }
-      const params = new URLSearchParams(view!.location.search);
-      const origin = params.get('learningRoute'), from = params.get('learningFrom');
-      const href = learningReturnHref(lang, key, progress.active(), origin, from);
+      const href = learningReturnHref(lang, key, active, origin, from);
       const continuation = learningContinueLink(lang,key,origin,from);
       next.hidden = !continuation;
       if (continuation) {
@@ -108,7 +113,7 @@ export function installLearningControls(document: Document, router: Router, prog
     // Module summaries and overall course progress are read-only views of the same saved lesson IDs.
     document.querySelectorAll<HTMLElement>('[data-course-module]').forEach(module => {
       const lessons = [...module.querySelectorAll<HTMLElement>('[data-course-part]')].map(part=>part.dataset["coursePart"]!).filter(id=>courseChapterIds.has(id));
-      const done = lessons.filter(id=>progress.completed().has('course:'+id)).length;
+      const done = lessons.filter(id=>completed.has('course:'+id)).length;
       const count = module.querySelector<HTMLElement>('[data-module-progress]');
       const track = module.querySelector<HTMLElement>('[data-module-track]');
       const bar = module.querySelector<HTMLElement>('[data-module-bar]');
@@ -116,9 +121,8 @@ export function installLearningControls(document: Document, router: Router, prog
       if (track) track.hidden=false;
       if (bar) bar.style.width=(lessons.length ? done/lessons.length*100 : 0)+'%';
     });
-    const whole = document.querySelector<HTMLElement>('[data-course-progress]');
     if (whole) {
-      const done = [...courseChapterIds].filter(id=>progress.completed().has('course:'+id)).length;
+      const done = courseDone;
       const count = whole.querySelector<HTMLElement>('[data-course-overall]');
       const bar = whole.querySelector<HTMLElement>('[data-course-overall-bar]');
       if (count) count.textContent=done+' / '+courseChapterIds.size;

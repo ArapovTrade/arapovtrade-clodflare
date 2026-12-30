@@ -1,6 +1,6 @@
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
-import {INITIAL_EQUITY, RISK_PRESETS, WIN_PRESETS, REWARD_PRESETS, RiskPreset, WinPreset, RewardPreset, simulateDeposit} from './deposit-trainer.model';
+import {INITIAL_EQUITY, RISK_PRESETS, WIN_PRESETS, REWARD_PRESETS, RiskPreset, WinPreset, RewardPreset, simulateDeposit, depositChart} from './deposit-trainer.model';
 
 const COPY = {
   ru: {risk:'Риск на сделку', win:'Доля прибыльных сделок', reward:'Прибыль к риску на сделку', run:'Новая последовательность сделок', initial:'Начальный депозит', final:'Итоговый депозит', change:'Изменение депозита', drawdown:'Максимальная просадка', chart:'Изменение депозита за 100 сделок', trades:'Номер сделки', equity:'Депозит, USD', note:'В 100 сделках без комиссий число выигрышей задано, порядок случаен. Риск R считают от текущего депозита. При риске 5% и прибыли 1R выигрыш и убыток дают 1,05 × 0,95 = 0,9975 от исходной суммы. Перестановка множителей сохраняет итог, но просадка от пика может измениться.', chartDescription:'Динамика депозита от первой до сотой сделки; штриховая линия обозначает начальный депозит.', usd:'USD'},
@@ -26,6 +26,7 @@ export class DepositTrainerComponent {
   reward: RewardPreset = 2;
   seed = 3242026;
   result = simulateDeposit(this.risk, this.winRate, this.reward, this.seed);
+  chart = depositChart(this.result.equity);
 
   get copy() { return COPY[this.lang]; }
   get locale() { return this.lang === 'ru' ? 'ru-RU' : this.lang === 'uk' ? 'uk-UA' : 'en-US'; }
@@ -35,13 +36,8 @@ export class DepositTrainerComponent {
   chooseWin(value: WinPreset) { this.winRate = value; this.recalculate(); }
   chooseReward(value: RewardPreset) { this.reward = value; this.recalculate(); }
   rerun() { this.seed = (this.seed + 0x9e3779b9) >>> 0; this.recalculate(); }
-  private recalculate() { this.result = simulateDeposit(this.risk, this.winRate, this.reward, this.seed); }
-  get scale() {
-    const min = Math.min(...this.result.equity), max = Math.max(...this.result.equity);
-    const pad = Math.max((max - min) * 0.1, 100);
-    return {min: Math.max(0, min - pad), max: max + pad};
+  private recalculate() {
+    this.result = simulateDeposit(this.risk, this.winRate, this.reward, this.seed);
+    this.chart = depositChart(this.result.equity);
   }
-  chartY(value: number) { const {min,max} = this.scale; return 10 + (max - value) / (max - min) * 150; }
-  get chartPoints() { return this.result.equity.map((v,i) => `${i * 4},${this.chartY(v)}`).join(' '); }
-  get chartLevels() { const {min,max} = this.scale; return [max, (max+min)/2, min]; }
 }

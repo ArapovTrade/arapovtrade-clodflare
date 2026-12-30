@@ -42,3 +42,15 @@ test('losses, gains and volatility drag have correct signs', () => {
   assert.ok(simulateDeposit(1,60,3,1).returnPercent>0);
   assert.ok(simulateDeposit(1,50,1,1).returnPercent<0);
 });
+
+test('chart computed once per simulation exactly reproduces legacy coordinates for every preset and 32 seeds', () => {
+  const {depositChart}=exports;
+  for (const risk of RISK_PRESETS) for (const rate of WIN_PRESETS) for(const reward of REWARD_PRESETS) for(let seed=0;seed<32;seed++) {
+    const {equity}=simulateDeposit(risk,rate,reward,seed);
+    // Independent copy of the prior visual formula; compare strings exactly.
+    const scale=()=>{const min=Math.min(...equity),max=Math.max(...equity),pad=Math.max((max-min)*.1,100);return {min:Math.max(0,min-pad),max:max+pad};};
+    const y=value=>{const {min,max}=scale();return 10+(max-value)/(max-min)*150;};
+    const {min,max}=scale();
+    assert.deepEqual(depositChart(equity),{baseline:y(INITIAL_EQUITY),levels:[max,(max+min)/2,min],points:equity.map((v,i)=>i*4+','+y(v)).join(' ')});
+  }
+});

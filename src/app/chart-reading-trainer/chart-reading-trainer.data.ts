@@ -168,3 +168,28 @@ export const readingQuestions:readonly ReadingQuestion[]=[
   words('Яку роль відіграла попередня підтримка після пробою?',['Підтримки','Опору'],'Під час повернення до пробитого рівня 100 зростання зупинилося й зниження відновилося.'),
   words('What role did former support play after the breakdown?',['Support','Resistance'],'The rebound stopped at the broken level of 100 and price resumed its decline.'))
 ];
+
+// The immutable educational questions are shared by the article and course.
+// Build each topic subset and price range only on first use.
+const topicQuestions = new Map<number, readonly ReadingQuestion[]>();
+export function questionsForTopic(topic: number | null): readonly ReadingQuestion[] {
+  if (topic === null) return readingQuestions;
+  let result = topicQuestions.get(topic);
+  if (!result) {
+    result = readingQuestions.filter(q => q.topic === topic);
+    if (result.length) topicQuestions.set(topic, result);
+  }
+  return result;
+}
+
+const chartBounds = new WeakMap<ReadingQuestion, {lo:number; hi:number}>();
+export function readingChartBounds(question: ReadingQuestion) {
+  let range = chartBounds.get(question);
+  if (!range) {
+    const values = [...question.ticks, ...question.candles.flatMap(c => [c[1], c[2]])];
+    const lo = Math.min(...values), hi = Math.max(...values), pad = Math.max(1, (hi-lo)*.085);
+    range = {lo:lo-pad, hi:hi+pad};
+    chartBounds.set(question, range);
+  }
+  return range;
+}

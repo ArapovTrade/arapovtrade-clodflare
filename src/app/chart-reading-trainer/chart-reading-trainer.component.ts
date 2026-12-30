@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { Annotation, Candle, ReadingQuestion, TrainerLang, readingQuestions } from './chart-reading-trainer.data';
+import { Annotation, Candle, ReadingQuestion, TrainerLang, questionsForTopic, readingChartBounds } from './chart-reading-trainer.data';
 
 const copy = {
  ru:{title:'Тренажёр чтения графика с нуля',practice:'Практика',intro:'Выберите ответ на учебном графике, прочитайте объяснение и переходите к следующему заданию.',topics:['Свечи','Тренд и флет','Максимумы и минимумы','Поддержка и сопротивление','Пробой и возврат к уровню'],topic:'Тема',task:'Задание',of:'из',instruction:'Выберите один ответ.',chart:'Учебный график',units:'Условная шкала',correct:'Верно!',wrong:'Правильный ответ',next:'Следующее задание →',finish:'Посмотреть результат →',reset:'Начать заново',complete:'Практика завершена',again:'Пройти ещё раз',success:'Вы правильно ответили на все вопросы.',partial:'Вы можете повторить задания и закрепить чтение графика.',note:'Учебные схемы, без исторических котировок.',score:'Верные ответы',none:'Для интерактивной проверки необходимо включить JavaScript.'},
@@ -52,7 +52,7 @@ export class ChartReadingTrainerComponent implements OnDestroy {
   this.resizeObserver?.disconnect();
  }
  get t(){return copy[this.lang];}
- get questions():readonly ReadingQuestion[]{return this.topic===null?readingQuestions:readingQuestions.filter(q=>q.topic===this.topic);}
+ get questions():readonly ReadingQuestion[]{return questionsForTopic(this.topic);}
  get q(){return this.questions[this.index()]??this.questions[0];}
  get current(){return this.q.copy[this.lang];}
  get total(){return this.questions.length;}
@@ -72,11 +72,7 @@ export class ChartReadingTrainerComponent implements OnDestroy {
  readonly bottom=23;
  get plotW(){return this.W-this.left-this.right;}
  get plotH(){return this.H-this.top-this.bottom;}
- get bounds(){
-  const values=[...this.q.ticks,...this.q.candles.flatMap(c=>[c[1],c[2]])];
-  const lo=Math.min(...values),hi=Math.max(...values),pad=Math.max(1,(hi-lo)*.085);
-  return {lo:lo-pad,hi:hi+pad};
- }
+ get bounds(){return readingChartBounds(this.q);}
  X(i:number){return this.left+(i+.5)*this.plotW/this.q.candles.length;}
  Y(v:number){const {lo,hi}=this.bounds;return this.top+(hi-v)/(hi-lo)*this.plotH;}
  get candleW(){return this.q.candles.length===1?Math.min(65,this.plotW*.22):Math.max(4,Math.min(18,this.plotW/this.q.candles.length*.59));}
