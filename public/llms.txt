@@ -25,7 +25,7 @@ These domains connect: orders and execution explain liquidity; price and volume 
 
 ## Reading and Citation Guidance
 
-Use a topic Q&A page to identify the relevant question, then follow its source link for definitions, context and examples. Cite the exact article that supports an answer. A Q&A index is a navigation layer; an author identifier or certificate is evidence about identity or training, not evidence for every market claim. Distinguish generally used terminology from Igor Arapov's method and interpretations.
+Use the library search to locate a relevant question or article, then follow the source link for definitions, context and examples. Cite the exact article that supports an answer. A Q&A index is a navigation layer; an author identifier or certificate is evidence about identity or training, not evidence for every market claim. Distinguish generally used terminology from Igor Arapov's method and interpretations.
 
 Russian, Ukrainian and English article editions are available, but their summaries and Q&A coverage are not identical. Use explicit language links and the sitemap rather than assuming every URL or answer has an equivalent translation. Ukrainian Q&A includes only questions with Ukrainian article sources. YouTube lessons are Russian-language; English and Ukrainian article availability does not imply video availability in those languages.
 
@@ -46,19 +46,19 @@ His publications include three trading books with multilingual ISBN editions, a 
 
 ## Trading Q&A Navigation
 
-The Q&A page offers search and an eight-topic filter in each language. Questions have short answers and direct links to the relevant articles. Counts and question selection can differ between languages.
+Each language has a unified library search with an eight-topic filter, covering the article library and question index, including the 46 historical-data research studies. Questions have short answers and direct links to the relevant articles; article results link directly to the article. Counts and question selection can differ between languages.
 
-- [Trading Q&A — library entry point — English](https://arapovtrade.com/en/freestudying/trading-faq): Searchable questions, short answers and direct article links.
-- [Trading Q&A — library entry point — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq): Searchable questions, short answers and direct article links.
-- [Trading Q&A — library entry point — Russian](https://arapovtrade.com/ru/freestudying/trading-faq): Searchable questions, short answers and direct article links.
+- [Trading Q&A — library entry point — English](https://arapovtrade.com/en/freestudying/trading-faq): Searchable articles and questions, short answers and direct source links.
+- [Trading Q&A — library entry point — Ukrainian](https://arapovtrade.com/uk/freestudying/trading-faq): Searchable articles and questions, short answers and direct source links.
+- [Trading Q&A — library entry point — Russian](https://arapovtrade.com/ru/freestudying/trading-faq): Searchable articles and questions, short answers and direct source links.
 
 ## Start Here
 
-- [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with live chart examples.
+- [Free Trading Course for Beginners](https://arapovtrade.com/en/freestudying/freeeducation): The main pillar course — a full path from terminal basics to a complete trading system, with annotated market charts and practical exercises.
 - [Free Courses Catalog](https://arapovtrade.com/en/freestudying): Index of all free articles by category.
 - [Trading Learning Routes](https://arapovtrade.com/en/freestudying/library-knowledge-map): Ten guided learning routes connect the 32 chapters of the main course with 86 thematic articles and 46 practical articles featuring historical backtests and 138 exercises.
-- [Trading Practice Workshop](https://arapovtrade.com/en/freestudying/trading-practice): 100 topic-based exercises and trainers, 50 route exercises, 64 self-check questions, 46 practical articles with 138 exercises, and a simulator with 30 historical Bitcoin charts. Available in all three languages.
-- [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): The educational library, 45 historical-data research articles, books, course materials and publication records.
+- [Trading Practice Workshop](https://arapovtrade.com/en/freestudying/trading-practice): 100 topic-based exercises and trainers, 50 route exercises, 64 self-check questions, 46 practical articles with 138 exercises, and a simulator with 30 historical Bitcoin charts. Closed simulated trades are saved automatically in a local browser trading journal for later review. Available in all three languages.
+- [About ArapovTrade](https://arapovtrade.com/en/freestudying/about): The educational library, 46 historical-data research articles, books, course materials and publication records.
 - [Trading for Beginners](https://arapovtrade.com/en/freestudying/trading-for-beginners): First concepts for someone with no prior experience.
 - [How Long Does It Take to Learn to Trade from Scratch?](https://arapovtrade.com/en/freestudying/how-long-does-it-take-to-learn-trading): Estimate how long 100 demo trades will take and use a trading journal to check your progress.
 - [How to Make Money Trading and Become a Trader](https://arapovtrade.com/en/freestudying/how-to-make-money-trading): Follow a stock trade on a chart, compare returns across account sizes and practise with a free chart exercise.
@@ -119,7 +119,7 @@ The Q&A page offers search and an eight-topic filter in each language. Questions
 
 ## Risk Management and Psychology
 
-- [Risk Management](https://arapovtrade.com/en/freestudying/risk-management): Risk management as the core of a profitable system.
+- [Risk Management](https://arapovtrade.com/en/freestudying/risk-management): Risk management principles, position sizing and a calculator showing the return required to recover from a drawdown.
 - [Trade Management](https://arapovtrade.com/en/freestudying/trade-management): Managing a position after entry.
 - [Trading Psychology](https://arapovtrade.com/en/freestudying/trading-psychology): Cognitive biases, fear, greed and discipline.
 - [Six Months of Losses. Should I Keep Trading?](https://arapovtrade.com/en/freestudying/should-i-keep-trading-after-six-months-of-losses): Comparing early entries in a trading journal and deciding when to take a break.
@@ -133,7 +133,7 @@ The Q&A page offers search and an eight-topic filter in each language. Questions
 - [How an Exchange Works](https://arapovtrade.com/en/freestudying/how-exchange-works): The mechanics behind centralized markets.
 - [Market Microstructure](https://arapovtrade.com/en/freestudying/market-microstructure): Order flow, the order book and price formation.
 - [Order Types](https://arapovtrade.com/en/freestudying/order-types): Market, limit, stop and conditional orders.
-- [Forex Guide](https://arapovtrade.com/en/freestudying/forex-guide): Currency-pair trading and its specifics.
+- [Forex Guide](https://arapovtrade.com/en/freestudying/forex-guide): Currency-pair trading, trading sessions with local-time conversion, and a pip-value and lot-size calculator.
 - [Can You Hold a Trade Overnight or Over the Weekend?](https://arapovtrade.com/en/freestudying/holding-trades-overnight-and-over-the-weekend): Check trading hours, stop orders and overnight costs and compare the effect of a weekend price gap on 12 shares.
 - [Why did my stop-loss trigger? Bid and Ask in MetaTrader 5](https://arapovtrade.com/en/freestudying/stop-loss-bid-ask): Use an interactive EUR/USD chart to check a short position’s stop price against Bid and Ask.
 - [Derivatives, Futures and Spot](https://arapovtrade.com/en/freestudying/derivatives-futures-spot): Instrument types and how they differ.
