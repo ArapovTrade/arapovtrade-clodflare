@@ -1,5 +1,6 @@
 import { afterNextRender, DestroyRef, ElementRef, inject, NgZone } from '@angular/core';
-import type { Locale } from './render';
+import type { Locale, Publication, Edition } from './render';
+import {archiveAssets} from './archive-assets';
 import { enhanceArchive } from './interactive';
 
 export function injectTradingViewArchive(lang: Locale) {
@@ -24,11 +25,23 @@ export function injectTradingViewArchive(lang: Locale) {
     // needs to load the local publications and the current translation.
     if (!archive.querySelector('.library')) {
       try {
-        const { renderArchive } = await import('./render');
-        const html = await renderArchive(lang);
+        const controller=new AbortController();
+        destroy.onDestroy(()=>controller.abort());
+        const json=async <T>(url:string):Promise<T>=>{
+          const response=await fetch(url,{signal:controller.signal});
+          if(!response.ok)throw new Error('Archive data HTTP '+response.status);
+          return response.json() as Promise<T>;
+        };
+        const [{renderArchive},publications,edition]=await Promise.all([
+          import('./render'),
+          json<Record<string,Publication>>(archiveAssets.publications),
+          json<Edition>(archiveAssets[lang]),
+        ]);
+        const html=renderArchive(lang,publications,edition);
         if (!archive.isConnected) return;
         archive.innerHTML = html;
       } catch {
+        if(!archive.isConnected)return;
         // A stale tab may reference a chunk from a previous deployment.
         const retry = document.createElement('a');
         retry.href = location.href;

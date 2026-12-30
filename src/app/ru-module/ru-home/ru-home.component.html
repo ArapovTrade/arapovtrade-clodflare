@@ -1,55 +1,55 @@
 <div
   class="main-container"
 
-  [ngStyle]="{ 'background-color': '#FFFFFF' }"
+  style="background-color: #FFFFFF;"
 >
   <div class="mask_drop-menu" *ngIf="menuOpen" style="margin-top: 40px">
     <div
       class="menu-dropdown"
-      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
+      style="background: rgba(255, 255, 255, 1);"
     >
       <ul>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/main"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             ГЛАВНАЯ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/freestudying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             БЕСПЛАТНОЕ ОБУЧЕНИЕ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             ОБ АВТОРЕ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/studying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             КУРСЫ ТРЕЙДИНГА
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/books"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             МОИ КНИГИ
           </a>
@@ -60,23 +60,23 @@
 
   <main>
   <div class="author-page_section-one">
-    <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
+    <header class="header-new_block">
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+          style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: '#0C263A' }"
+          style="color: #0C263A;"
           >ArapovTrade</span
         >
       </div>
 
       <nav aria-label="Основное меню" class="nav-bar">
         <ul
-          class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-light': true }"
+          class="nav-list desktop-nav menu-item-light"
+
         >
           <li>
             <a
@@ -98,7 +98,7 @@
             <a
               routerLink="/ru"
               (click)="closeNavigation()"
-              [ngStyle]="{ color: '#006399' }"
+              style="color: #006399;"
             >
               Об авторе
             </a>
@@ -119,7 +119,7 @@
           <button aria-label="Язык" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex"
               >
@@ -131,7 +131,7 @@
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: '#0C263A' }"
+              style="color: #0C263A;"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
@@ -147,9 +147,9 @@
           <ul
             class="dropdown"
             *ngIf="dropdownOpen"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/uk"
                 (click)="selectLang('ua'); closeNavigation()"
@@ -157,7 +157,7 @@
                 UA
               </a>
             </li>
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/ru"
                 (click)="selectLang('ru'); closeNavigation()"
@@ -165,7 +165,7 @@
                 RU
               </a>
             </li>
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/en"
                 (click)="selectLang('en'); closeNavigation()"
@@ -181,7 +181,7 @@
           <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex" *ngIf="!menuOpen">
 
@@ -204,7 +204,7 @@
         </div>
       </div>
     </header>
-    <div class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
+    <div class="author-page_main-block">
       <div class="author-page_main-block_image-block">
         <picture class="author-photo">
           <source
@@ -227,12 +227,12 @@
       </div>
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
-          <h1 class=" " [ngStyle]="{ color: '#0C263A' }">
+          <h1 class=" " style="color: #0C263A;">
             Арапов Игорь Витальевич
           </h1>
           <span
-            class="author_descr_span"
-            [ngClass]="{ 'gradient-blue_author-page': true }"
+            class="author_descr_span gradient-blue_author-page"
+
           >
             (30.09.1990)</span
           >
@@ -241,7 +241,7 @@
         <div class="author-page_main-block_description">
           <span
             class="author-page_main-block_description-text"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             Специалист в области финансовых рынков, независимый исследователь
             психологии инвестиционных решений и поведенческих финансов.
@@ -280,31 +280,31 @@
 
         <div
           (click)="navigateTo('ru/freestudying/freeeducation')"
-          [ngClass]="{ 'author-page_main-block_btn': true, 'gradient-block-blue': true }"
+          class="author-page_main-block_btn gradient-block-blue"
         >
           <a
             routerLink="/ru/freestudying/freeeducation"
             (click)="closeNavigation()"
             ><span
               class="author-page_main-block_btn-text"
-              [ngStyle]="{ color: '#ffffff' }"
+              style="color: #ffffff;"
               >Начать обучение</span
             ></a
           >
         </div>
 
-        <div class="follow-us-block" [ngClass]="{ 'follow-pad': true }">
+        <div class="follow-us-block follow-pad" >
           <span
             class="follow-us"
-            [ngStyle]="{ color: '#03314b' }"
+            style="color: #03314b;"
             >Подписывайтесь:</span
           >
           <div>
             <div class="icons">
               <!-- facebook -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light': true }"
+                class="fb links-light"
+
               >
                 <a aria-label="Facebook"
                   rel="me nofollow"
@@ -326,8 +326,8 @@
               </div>
               <!-- linkedin -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light': true }"
+                class="fb links-light"
+
               >
                 <a aria-label="LinkedIn"
                   rel="me nofollow"
@@ -349,8 +349,8 @@
               </div>
               <!-- twitter -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light': true }"
+                class="fb links-light"
+
               >
                 <a aria-label="TradingView"
                   rel="me nofollow"
@@ -373,8 +373,8 @@
 
               <!-- youtube -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light-special': true }"
+                class="fb links-light-special"
+
               >
                 <a aria-label="YouTube"
                   rel="me nofollow"
@@ -404,8 +404,8 @@
 
               <!-- tg -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light-special': true }"
+                class="fb links-light-special"
+
               >
                 <a aria-label="Telegram" rel="nofollow" href="https://telegram.me/+380506308200">
                   <svg
@@ -428,8 +428,8 @@
 
               <!-- insta -->
               <div
-                class="fb"
-                [ngClass]="{ 'links-light': true }"
+                class="fb links-light"
+
               >
                 <a aria-label="Instagram"
                   rel="me nofollow"
@@ -457,18 +457,18 @@
     <div class="coins"></div>
     <div
       class="author-page_main-block_bg"
-      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) no-repeat center' }"
+      style="background: url(/assets/redesignArapovTrade/img/author-page_main-block_bg-light.png) no-repeat center;"
     ></div>
     <div
       class="author-page_main-block_bg-image"
-      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) no-repeat' }"
+      style="background: url(/assets/redesignArapovTrade/img/author-page_main-block_bg-image-light.png) no-repeat;"
     ></div>
   </div>
 
   <div
     class="author-page_section-two"
-    data-aos="fade-up"
-    data-aos-delay="300"
+
+
     id="person"
   >
     <div class="section-two_text-block" id="author">
@@ -625,32 +625,32 @@
       </picture>
       <div
         class="section-two_image-block_shape-one"
-        [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/section-two_image-block_shape-one.png) no-repeat center' }"
+        style="background: url(/assets/redesignArapovTrade/img/section-two_image-block_shape-one.png) no-repeat center;"
       ></div>
       <div
         class="section-two-bg"
-        [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-page_second-block_bg-light.png) no-repeat' }"
+        style="background: url(/assets/redesignArapovTrade/img/author-page_second-block_bg-light.png) no-repeat;"
       ></div>
     </div>
   </div>
 
   <div class="up-block">
     <div
-      [ngClass]="{ 'arrow-11': true, 'arrow-11-light': true }"
+      class="arrow-11 arrow-11-light"
     ></div>
     <div
       class="trading-definition"
-      [ngStyle]="{ background: 'rgba(0, 131, 205, 0.08)', border: '2px solid #E6EDFB' }"
+      style="background: rgba(0, 131, 205, 0.08); border: 2px solid #E6EDFB;"
     >
       <div class="flex-row-12">
         <div class="info-icon">
           <div
-            [ngClass]="{ 'group-13': true, 'group-13-light': true }"
+            class="group-13 group-13-light"
           ></div>
         </div>
         <h2
           id="newTrader"
-          [ngClass]="{ 'trading-definition-title': true, 'gradient-blue': true }"
+          class="trading-definition-title gradient-blue"
         >
           Профессиональная Подготовка, Исследования И Академическая Деятельность
         </h2>
@@ -951,7 +951,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+                style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -1244,7 +1244,7 @@
       </div>
     </div>
     <div
-      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
+      class="bg-shapes-footer bg-shapes-footer-light"
     ></div>
   </footer>
 </div>

@@ -10,10 +10,12 @@ import type { SelfCheck } from './selfcheck.data';
 import type { PracticeContent } from './practice-localized-content';
 import { practiceValidation, selfValidation } from './practice-validation.data';
 import { DealBuilderComponent } from '../deal-builder/deal-builder.component';
+import { DEAL_BUILDER_PREVIEW } from '../deal-builder/deal-builder-preview.copy';
 import { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
 import { practiceVisuals } from './practice-visuals.data';
 import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracticeLink } from './material-practice-catalog.data';
-import {TradeJournalComponent,JOURNAL_COPY} from './trade-journal/trade-journal.component';
+import {TradeJournalComponent} from './trade-journal/trade-journal.component';
+import {JOURNAL_CARD_COPY} from './trade-journal/trade-journal.copy';
 import {researchAi,researchBacktests,researchLab} from '../strategy-catalog/research-tiles.data';
 import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl, suppressPracticeReloadAnchor } from './practice-view-state';
 
@@ -162,6 +164,8 @@ export class PracticePageComponent implements OnDestroy {
  readonly mode = signal<'practice'|'self'>('practice');
  readonly currentIndex = signal(0);
  readonly ready = signal(false);
+ readonly dealOpened = signal(false);
+ readonly journalOpened = signal(false);
  readonly persistent = signal(true);
  readonly state = signal<PracticeState>(parsePracticeState(null));
  readonly draft = signal<Record<string,number>>({});
@@ -208,6 +212,8 @@ export class PracticePageComponent implements OnDestroy {
      this.installViewState();
      // A restored terminal can be open before its toggle is delivered.
      if((this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null)?.open)void this.freeAnalysis?.open();
+     if((this.document.getElementById('practice-deal-builder') as HTMLDetailsElement|null)?.open)this.dealOpened.set(true);
+     if((this.document.getElementById('practice-trade-journal') as HTMLDetailsElement|null)?.open)this.journalOpened.set(true);
    });
  }
  private installViewState(){
@@ -280,7 +286,9 @@ export class PracticePageComponent implements OnDestroy {
  get researchLinks(){return [{id:'practice-signal-lab',title:researchLab[this.lang].title},{id:'practice-ai-trading',title:researchAi[this.lang].title},...researchBacktests[this.lang].map(c=>({id:'practice-'+c.mode+'-backtest',title:c.title}))];}
  researchQuery(){return this.document.defaultView?.location.search??'';}
  get manual(){return MANUAL[this.lang];}
- get journalCopy(){return JOURNAL_COPY[this.lang];}
+ get journalCopy(){return JOURNAL_CARD_COPY[this.lang];}
+ get dealPreview(){return DEAL_BUILDER_PREVIEW[this.lang];}
+ get toolStatus(){return {ru:{loading:'Загрузка тренажёра…',error:'Не удалось загрузить инструмент. Обновите страницу и попробуйте ещё раз.'},uk:{loading:'Завантаження тренажера…',error:'Не вдалося завантажити інструмент. Оновіть сторінку та спробуйте ще раз.'},en:{loading:'Loading simulator…',error:'The tool could not load. Refresh the page and try again.'}}[this.lang];}
  goToPractice(id:string,event:MouseEvent){
    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    const view=this.document.defaultView;if(!view)return;
@@ -290,6 +298,7 @@ export class PracticePageComponent implements OnDestroy {
    if(id==='practice-material-catalog'||id==='practice-route-workshop')view.requestAnimationFrame(()=>this.document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));
  }
  openFreeAnalysisTile(event:Event,analysis:FreeAnalysisComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open)analysis.open();}
+ openToolTile(event:Event,tool:'deal'|'journal'){if((event.currentTarget as HTMLDetailsElement|null)?.open)(tool==='deal'?this.dealOpened:this.journalOpened).set(true);}
  private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
  materialGroupFragment(id:string){return 'practice-catalog-group-'+id;}

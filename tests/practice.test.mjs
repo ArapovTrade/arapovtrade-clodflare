@@ -213,18 +213,25 @@ test('workshop has five localized collapsed tools in matching native cards',()=>
  if(!existsSync(new URL(dist,root)))return;
  const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-deal-builder','practice-trade-journal'];
  const names={ru:'Конструктор сделки',uk:'Конструктор угоди',en:'Trade builder'};
+ const {DEAL_BUILDER_PREVIEW}=values('src/app/deal-builder/deal-builder-preview.copy.ts');
+ const {JOURNAL_CARD_COPY}=values('src/app/practice/trade-journal/trade-journal.copy.ts');
+ const text=n=>n.nodeName==='#text'?n.value:(n.childNodes??[]).map(text).join(' ');
  for(const lang of langs){
   const html=read(dist+lang+'/freestudying/trading-practice/index.html');
   const p=nodes(html);
   const cards=p.filter(n=>n.tagName==='details'&&n.attrs.name==='practice-main-module');
   assert.deepEqual(cards.map(n=>n.attrs.id),ids);
   assert.ok(cards.every(n=>n.attrs.open===undefined),lang);
-  assert.equal(p.filter(n=>n.tagName==='app-deal-builder').length,1,lang);
+  // Dormant tools are not instantiated by SSR; their original preview text is.
+  assert.equal(p.filter(n=>n.tagName==='app-deal-builder').length,0,lang);
+  assert.ok(text(cards.find(n=>n.attrs.id==='practice-deal-builder')).includes(DEAL_BUILDER_PREVIEW[lang].intro),lang);
   assert.ok(html.includes(names[lang]),lang);
   assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,lang);
   assert.equal(p.filter(n=>n.tagName==='app-bot-backtest').length,0,lang);
   assert.ok(!html.includes('13,97%')&&!html.includes('13.97%'),lang);
-  assert.equal(p.filter(n=>n.tagName==='app-trade-journal').length,1,lang);
+  assert.equal(p.filter(n=>n.tagName==='app-trade-journal').length,0,lang);
+  const journal=text(cards.find(n=>n.attrs.id==='practice-trade-journal'));
+  assert.ok(journal.includes(JOURNAL_CARD_COPY[lang].intro)&&journal.includes(JOURNAL_CARD_COPY[lang].local),lang);
   assert.ok(!html.includes('practice-grid-backtest')&&!html.includes('practice-martin-backtest'),lang);
   assert.equal(p.filter(n=>n.attrs.id==='practice-manual-heading').length,1,lang);
  }

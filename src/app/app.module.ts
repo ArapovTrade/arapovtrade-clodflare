@@ -11,10 +11,8 @@ import { AppComponent } from './app.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { BgImgDirective } from './servises/bg-img.directive';
-
 @NgModule({
-  declarations: [AppComponent, PageNotFoundComponent, BgImgDirective],
+  declarations: [AppComponent, PageNotFoundComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

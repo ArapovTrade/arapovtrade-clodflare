@@ -47,4 +47,27 @@ export function buildLibrarySearch(browser){const sitemap=readFileSync(join(brow
  const count=index.ru.length;if(!count||langs.some(l=>index[l].length!==count))throw Error('Incomplete localized search index');for(const lang of langs){const keys=new Set(index[lang].map(e=>e.slug));if([...researchSet].some(x=>!keys.has(x)))throw Error('Missing research article in '+lang);index[lang].sort((a,b)=>a.slug.localeCompare(b.slug));}
  return index;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const arg=process.argv.find(x=>x.startsWith('--browser-dir='));const browser=arg?resolve(arg.slice(14)):join(root,'dist/project-arapov/browser');const index=buildLibrarySearch(browser);const out=join(browser,'assets','library-search');mkdirSync(out,{recursive:true});for(const lang of langs){const data=JSON.stringify({version:1,articles:index[lang]});writeFileSync(join(out,lang+'.json'),data);console.log(lang,index[lang].length,'pages',index[lang].filter(x=>x.study).length,'studies',Buffer.byteLength(data),'bytes',gzipSync(data).length,'gzip');}}
+// Keep the vocabulary in JS lexical order, identical to searchTokens/lowerBound.
+export function packLibraryIndex(articles){
+ const dictionary=[...new Set(articles.flatMap(entry=>entry.body?entry.body.split(' '):[]))].sort();
+ const index=new Map(dictionary.map((word,i)=>[word,i]));
+ return {version:2,dictionary,articles:articles.map(entry=>{
+  let last=0;
+  const body=entry.body?entry.body.split(' ').map((word,i)=>{
+   const at=index.get(word);
+   if(at===undefined||(i>0&&at<=last))throw Error('Unsorted body tokens: '+entry.slug);
+   const delta=at-last;last=at;return delta.toString(36);
+  }).join(' '):'';
+  return {...entry,body};
+ })};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const arg=process.argv.find(x=>x.startsWith('--browser-dir='));const browser=arg?resolve(arg.slice(14)):join(root,'dist/project-arapov/browser');const index=buildLibrarySearch(browser);const out=join(browser,'assets','library-search');mkdirSync(join(out,'v2'),{recursive:true});
+ for(const lang of langs){
+  // Preserve v1 for older retained bundles; current search requests only v2.
+  const data=JSON.stringify({version:1,articles:index[lang]});
+  const packed=JSON.stringify(packLibraryIndex(index[lang]));
+  writeFileSync(join(out,lang+'.json'),data);writeFileSync(join(out,'v2',lang+'.json'),packed);
+  console.log(lang,index[lang].length,'pages',index[lang].filter(x=>x.study).length,'studies',Buffer.byteLength(data),'→',Buffer.byteLength(packed),'bytes',gzipSync(data).length,'→',gzipSync(packed).length,'gzip');
+ }
+}

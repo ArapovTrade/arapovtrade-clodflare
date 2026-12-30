@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import { Component, Input } from '@angular/core';
 import { executeOrder, TRAINING_BOOK, type ExecutionResult, type OrderSide, type OrderType } from './order-execution.model';
 const copy = {
@@ -21,8 +22,8 @@ export class OrdersTrainerComponent {
  get t(){return copy[this.lang]??copy.ru;}
  get status(){switch(this.result?.status){case 'filled':return this.t.statusFilled;case 'partial':return this.t.statusPartial;case 'resting':return this.t.statusResting;default:return this.t.statusUnfilled;}}
  get totalFilled(){return this.result?.fills.reduce((sum,f)=>sum+f.price*f.quantity,0)??0;}
- calculatedPrice(value:number|null){return value===null?this.t.none:new Intl.NumberFormat(this.lang==='uk'?'uk-UA':this.lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:3}).format(value/100);}
- price(value:number|null){return value===null?this.t.none:new Intl.NumberFormat(this.lang==='uk'?'uk-UA':this.lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value/100);}
+ calculatedPrice(value:number|null){return value===null?this.t.none:cachedNumberFormat(this.lang==='uk'?'uk-UA':this.lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:3}).format(value/100);}
+ price(value:number|null){return value===null?this.t.none:cachedNumberFormat(this.lang==='uk'?'uk-UA':this.lang==='ru'?'ru-RU':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value/100);}
  setType(type:OrderType){this.type=type;this.result=null;this.snapshot='before';}
  setQuantity(quantity:number){this.quantity=quantity;this.result=null;this.snapshot='before';}
  selectPrice(price:number){this.type='limit';this.limitPrice=price;this.result=null;this.snapshot='before';}

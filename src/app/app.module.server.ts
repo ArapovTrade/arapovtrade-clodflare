@@ -75,15 +75,17 @@ function prerenderArchive(doc: Document) {
       }
       // Inline the same stylesheet used on client-side navigation so the
       // first paragraph can paint without waiting for a blocking CSS request.
-      const [css, { renderArchive }] = await Promise.all([
+      const [css, { renderArchive }, {publications}, {default:edition}] = await Promise.all([
         readFile('public/assets/tv/archive.css', 'utf8'),
         import('./tradingview/render'),
+        import('./tradingview/publications'),
+        ({ru:()=>import('./tradingview/ru'),uk:()=>import('./tradingview/uk'),en:()=>import('./tradingview/en')})[code](),
       ]);
       const style = doc.createElement('style');
       style.id = 'tv-archive-style';
       style.textContent = css;
       doc.head.appendChild(style);
-      host.innerHTML = await renderArchive(code);
+      host.innerHTML = renderArchive(code,publications,edition);
       normalizeLinkTargets(host);
     }
   };

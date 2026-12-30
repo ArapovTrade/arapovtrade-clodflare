@@ -5,7 +5,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 
 import { COPY, EXIT_COPY, DESCRIPTIONS, FULL_SELL, SECTION_ICONS, scheme } from './strategy-catalog.copy';
-import { STRATEGIES } from './strategy-catalog.data';
+import { STRATEGIES } from './strategy-catalog-runtime.data';
 import { THEORY, THEORY_LABELS, OTHER_THEORY, theoryDiagram, PRACTICE, QUIZ_LABELS, practiceDiagram } from './strategy-theory.data';
 import { PATTERNS,PATTERN_LABELS,patternDiagram } from './strategy-patterns.data';
 import { CANDLESTICKS,CANDLE_LABELS,candlestickDiagram } from './strategy-candlestick.data';
@@ -196,7 +196,7 @@ export class StrategyCatalogComponent implements OnDestroy {
  readonly rows=STRATEGIES.map((r,index)=> {
   const rule=[...r.rules[this.lang]];
   const full=(FULL_SELL[this.lang] as Record<string,string>)[r.id];if(full)rule[3]=full;
-  return {...r,index:index+1,rule,description:(DESCRIPTIONS[this.lang] as Record<string,string>)[r.id],buySvg:this.sanitizer.bypassSecurityTrustHtml(r.buy.svg),sellSvg:this.sanitizer.bypassSecurityTrustHtml(r.sell.svg)};
+  return {...r,index:index+1,rule,description:(DESCRIPTIONS[this.lang] as Record<string,string>)[r.id],buySvg:this.sanitizer.bypassSecurityTrustHtml(r.buy.labels),sellSvg:this.sanitizer.bypassSecurityTrustHtml(r.sell.labels)};
  });
  readonly singles=this.rows.filter(r=>r.group==='single');readonly combinations=this.rows.filter(r=>r.group==='combo');
  readonly visibleTotal=computed(()=>this.rows.filter(r=>this.matches(r)).length);

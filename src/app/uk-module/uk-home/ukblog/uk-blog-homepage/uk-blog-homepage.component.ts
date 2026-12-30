@@ -1,6 +1,6 @@
 import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -14,8 +14,6 @@ import { LibraryMetadataService } from '../../../../servises/library-metadata.se
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
 import { injectTargetScroll } from '../../../../servises/target-scroll';
 
-
-declare var AOS: any;
 
 @Component({
     imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
@@ -37,13 +35,12 @@ export class UkBlogHomepageComponent implements OnInit {
     private artickleServ: ArticlesService,
     private router: Router,
     private metadata: LibraryMetadataService,
-    private cdr: ChangeDetectorRef,
     private paginator: MatPaginatorIntl,
     private lang: LangService,
   ) {
   }
 
-  ngAfterViewInit() {}
+
   isMenuOpen = false;
 
   openMenu() {
@@ -143,16 +140,7 @@ export class UkBlogHomepageComponent implements OnInit {
   }
   hovered: string | null = null;
 
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

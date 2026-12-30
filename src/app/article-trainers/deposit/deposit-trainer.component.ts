@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 import {INITIAL_EQUITY, RISK_PRESETS, WIN_PRESETS, REWARD_PRESETS, RiskPreset, WinPreset, RewardPreset, simulateDeposit} from './deposit-trainer.model';
 
@@ -28,7 +29,7 @@ export class DepositTrainerComponent {
 
   get copy() { return COPY[this.lang]; }
   get locale() { return this.lang === 'ru' ? 'ru-RU' : this.lang === 'uk' ? 'uk-UA' : 'en-US'; }
-  format(value: number, digits = 2) { return new Intl.NumberFormat(this.locale, {maximumFractionDigits: digits, minimumFractionDigits: digits}).format(value); }
+  format(value: number, digits = 2) { return cachedNumberFormat(this.locale, {maximumFractionDigits: digits, minimumFractionDigits: digits}).format(value); }
   formatChange(value: number) { return (value > 0 ? '+' : '') + this.format(value) + '%'; }
   chooseRisk(value: RiskPreset) { this.risk = value; this.recalculate(); }
   chooseWin(value: WinPreset) { this.winRate = value; this.recalculate(); }

@@ -1,22 +1,22 @@
 <div
   class="main-container"
-  [ngStyle]="{ 'background-color': '#FFFFFF' }"
+  style="background-color: #FFFFFF;"
 >
   <div>
     <main aria-labelledby="what-is-arapov-trade">
     <div
-      [ngClass]="{ 'open-ecosystem': true, 'open-ecosystem-light': true }"
+      class="open-ecosystem open-ecosystem-light"
     >
       <div>
         <header class="header-new_block">
           <div class="header-logo-block">
             <div
               class="header-logo"
-              [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+              style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
             ></div>
             <span
               class="loog-text"
-              [ngStyle]="{ color: '#0C263A' }"
+              style="color: #0C263A;"
               >ArapovTrade</span
             >
           </div>
@@ -24,12 +24,12 @@
           <nav aria-label="Головне меню" class="nav-bar">
             <!-- Список для десктопа -->
             <ul
-              class="nav-list desktop-nav"
-              [ngClass]="{ 'menu-item-light': true }"
+              class="nav-list desktop-nav menu-item-light"
+
             >
               <li>
                 <a
-                  [ngStyle]="{ color: '#006399' }"
+                  style="color: #006399;"
                   routerLink="/"
                   (click)="closeNavigation()"
                 >
@@ -68,7 +68,7 @@
               <button aria-label="Мова" [attr.aria-expanded]="dropdownOpen"
                 class="lang-btn"
                 (click)="menuOpen = false; toggleDropdown()"
-                [ngStyle]="{ background: '#DBE2E7' }"
+                style="background: #DBE2E7;"
               >
                 <span class="icon flex"
                   >
@@ -81,7 +81,7 @@
                 </span>
                 <span
                   class="code"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                   >{{ currentLang.toUpperCase() }}</span
                 >
                 <span class="arrow flex"
@@ -98,11 +98,11 @@
               <ul
                 class="dropdown"
                 *ngIf="dropdownOpen"
-                [ngStyle]="{ background: '#DBE2E7' }"
+                style="background: #DBE2E7;"
               >
                 <li>
                   <a
-                    [ngClass]="{ 'drop-light': true }"
+                    class="drop-light"
                     routerLink="/"
                     (click)="selectLang('ua'); closeNavigation()"
                   >
@@ -111,7 +111,7 @@
                 </li>
                 <li>
                   <a
-                    [ngClass]="{ 'drop-light': true }"
+                    class="drop-light"
                     routerLink="/ru/main"
                     (click)="selectLang('ru'); closeNavigation()"
                   >
@@ -120,7 +120,7 @@
                 </li>
                 <li>
                   <a
-                    [ngClass]="{ 'drop-light': true }"
+                    class="drop-light"
                     routerLink="/en/main"
                     (click)="selectLang('en'); closeNavigation()"
                   >
@@ -136,7 +136,7 @@
               <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
                 class="menu-btn"
                 (click)="toggleMenu()"
-                [ngStyle]="{ background: '#DBE2E7' }"
+                style="background: #DBE2E7;"
               >
                 <span class="icon flex" *ngIf="!menuOpen">
 
@@ -163,57 +163,57 @@
         <div class="mask_drop-menu" *ngIf="menuOpen">
           <div
             class="menu-dropdown"
-            [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
+            style="background: rgba(255, 255, 255, 1);"
           >
             <ul>
-              <li [ngClass]="{ 'drop-light': true }">
+              <li class="drop-light">
                 <a
                   routerLink="/"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   ГОЛОВНА
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-light': true }">
+              <li class="drop-light">
                 <a
                   routerLink="/uk/freestudying"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   БЕЗКОШТОВНЕ НАВЧАННЯ
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-light': true }">
+              <li class="drop-light">
                 <a
                   routerLink="/uk"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   ПРО АВТОРА
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-light': true }">
+              <li class="drop-light">
                 <a
                   routerLink="/uk/studying"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   КУРСИ ТРЕЙДИНГУ
                 </a>
               </li>
-              <li [ngClass]="{ 'drop-light': true }">
+              <li class="drop-light">
                 <a
                   routerLink="/uk/books"
                   (click)="closeNavigation()"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   МОЇ КНИГИ
                 </a>
               </li>
               <li
-                [ngStyle]="{ color: '#0C263A' }"
-                [ngClass]="{ 'drop-light': true }"
+                style="color: #0C263A;"
+                class="drop-light"
               >
                 <button type="button" class="library-help" (click)="menuOpen = false; contactDialog.open()">Допомога</button>
               </li>
@@ -224,18 +224,18 @@
       <div class="open-ecosystem_title-block">
         <div
           class="open-ecosystem_label"
-          [ngStyle]="{ color: '#0C263A', border: '2px solid #0C263A', background: '#ffffff' }"
+          style="color: #0C263A; border: 2px solid #0C263A; background: #ffffff;"
         >
           Відкрита екосистема
         </div>
         <div
-          [ngClass]="{ 'open-ecosystem_header': true, 'open-ecosystem_header-light': true }"
+          class="open-ecosystem_header open-ecosystem_header-light"
         >
           Arapov <span>Trade</span>
         </div>
         <div
           class="open-ecosystem_text"
-          [ngStyle]="{ color: '#0C263A' }"
+          style="color: #0C263A;"
         >
           Навчання трейдингу та основ фінансових ринків
         </div>
@@ -243,14 +243,14 @@
 
       <div class="open-ecosystem_btn">
         <div
-          [ngClass]="{ 'btn-section-one': true, 'gradient-block-blue': true }"
+          class="btn-section-one gradient-block-blue"
         >
           <a
-            [ngStyle]="{ cursor: 'pointer' }"
+            style="cursor: pointer;"
             routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
             ><span
               class="pochaty-navchannya"
-              [ngStyle]="{ color: '#ffffff' }"
+              style="color: #ffffff;"
               >Почати навчання
               <svg
                 style="margin-left: 10px"
@@ -272,7 +272,7 @@
       </div>
       <div class="open-ecosystem_cards">
         <div
-          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
+          class="open-ecosystem_card open-ecosystem_card-light"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -309,7 +309,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
+          class="open-ecosystem_card open-ecosystem_card-light"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -345,7 +345,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
+          class="open-ecosystem_card open-ecosystem_card-light"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -382,7 +382,7 @@
           </div>
         </div>
         <div
-          [ngClass]="{ 'open-ecosystem_card': true, 'open-ecosystem_card-light': true }"
+          class="open-ecosystem_card open-ecosystem_card-light"
         >
           <div class="open-ecosystem_card_frame">
             <div class="frame_block">
@@ -422,11 +422,11 @@
       </div>
       <div
         class="bg-glow-blue-left"
-        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.40)', opacity: '15%', top: '194px', left: '21px' }"
+        style="background: rgba(15, 151, 255, 0.40); opacity: 15%; top: 194px; left: 21px;"
       ></div>
       <div
         class="bg-glow-blue-right"
-        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.40)', opacity: '20%', top: '209px' }"
+        style="background: rgba(15, 151, 255, 0.40); opacity: 20%; top: 209px;"
       ></div>
       <div class="rectangless_graff">
 
@@ -801,11 +801,11 @@
 
       <div
         class="forex-widget"
-        [ngStyle]="{ background: '#F9F9F9' }"
+        style="background: #F9F9F9;"
       >
         <p
           class="forex-widget_text"
-          [ngStyle]="{ color: '#485E9D' }"
+          style="color: #485E9D;"
         >
           Forex Heat Map
         </p>
@@ -817,11 +817,11 @@
       </div>
       <div
         class="spx-widget" aria-hidden="true"
-        [ngStyle]="{ border: '1px solid #ffffff', background: '#ffffff' }"
+        style="border: 1px solid #ffffff; background: #ffffff;"
       >
         <div class="spx-widget_title">
           <p
-            [ngStyle]="{ color: '#485E9D' }"
+            style="color: #485E9D;"
           >
             S&P 500 · Приклад
           </p>
@@ -857,7 +857,7 @@
         <div class="spx-widget_chart1">
           <p
             class="spx-widget_price1"
-            [ngStyle]="{ color: '#0F97FF' }"
+            style="color: #0F97FF;"
           >
             5,842.10
           </p>
@@ -867,13 +867,13 @@
           <div class="spx-widget_chart2_item">
             <p
               class="spx-widget_chart2_item-label"
-              [ngStyle]="{ color: '#485E9D' }"
+              style="color: #485E9D;"
             >
               High
             </p>
             <p
               class="spx-widget_chart2_item-value"
-              [ngStyle]="{ color: '#485E9D' }"
+              style="color: #485E9D;"
             >
               5,871.40
             </p>
@@ -881,13 +881,13 @@
           <div class="spx-widget_chart2_item">
             <p
               class="spx-widget_chart2_item-label"
-              [ngStyle]="{ color: '#485E9D' }"
+              style="color: #485E9D;"
             >
               Low
             </p>
             <p
               class="spx-widget_chart2_item-value"
-              [ngStyle]="{ color: '#485E9D' }"
+              style="color: #485E9D;"
             >
               5,810.20
             </p>
@@ -896,7 +896,7 @@
       </div>
       <div
         class="bitcoin-widget" aria-hidden="true"
-        [ngStyle]="{ background: '#ffffff', border: '1px solid #ffffff' }"
+        style="background: #ffffff; border: 1px solid #ffffff;"
       >
         <div class="bitcoin0widget_svg">
 
@@ -1022,14 +1022,14 @@
 
         <p
           class="bitcoin0widget_svg-price"
-          [ngStyle]="{ color: '#0F97FF' }"
+          style="color: #0F97FF;"
         >
           $67,420.50
         </p>
         <div class="bitcoin0widget_svg-change">
           <p
             class="bitcoin0widget_svg-change-value"
-            [ngStyle]="{ color: '#485E9D' }"
+            style="color: #485E9D;"
           >
             BTC / USD · Приклад
           </p>
@@ -1049,7 +1049,7 @@
       </picture>
       <div
         class="uah-widget" aria-hidden="true"
-        [ngStyle]="{ background: 'rgba(15, 151, 255, 0.52)', border: '' }"
+        style="background: rgba(15, 151, 255, 0.52);"
       >
         <div class="uah-widget_first">
           <p class="uah-widget_first-label">USD / UAH · Приклад</p>
@@ -1069,55 +1069,55 @@
                 <h1 class="zagolovok" id="what-is-arapov-trade">
                   <span
                     class="navchannya-treidzingu-z-nulya"
-                    [ngStyle]="{ color: '#03314B' }"
+                    style="color: #03314B;"
                   >
                     Що таке <span class="brand-underline">ArapovTrade</span>&ngsp;</span
                   ><br /><span
-                    class="posibnik-dlya-pochatkivtsiv"
-                    [ngClass]="{ 'gradient-blue': true }"
+                    class="posibnik-dlya-pochatkivtsiv gradient-blue"
+
                     >та з чого почати</span
                   >
                 </h1>
 
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   ArapovTrade — безкоштовна освітня платформа з трейдингу та фінансових ринків.
                 </p>
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   Основний курс із 32 розділів дає змогу послідовно вивчити теорію трейдингу з нуля. Десять тематичних маршрутів допомагають обирати матеріали з урахуванням досвіду й мети навчання: від перших кроків на деморахунку до аналізу ринку, управління ризиками та розроблення торгової системи.
                 </p>
                 <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   У 46 практичних статтях зібрано бектести торгових методів і 138 завдань для самостійної роботи.
               </p>
               <p
                   class="tekst-opisanye"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
                   У практикумі доступні 100 тематичних завдань і тренажерів. Для десяти навчальних маршрутів підготовлено 50 практичних завдань і 64 запитання для самоперевірки.
               </p>
               <p
                   class="tekst-opisanye home-platform-description"
-                  [ngStyle]="{ color: '#0C263A' }"
+                  style="color: #0C263A;"
                 >
-                  У <a href="/uk/freestudying/trading-practice#practice-free-analysis" [ngStyle]="{ color: '#0082cc' }">торговому тренажері</a> доступні 30 навчальних графіків біткоїна, інструменти розмітки й навчальний рахунок із торговим журналом для самостійних угод.
+                  У <a href="/uk/freestudying/trading-practice#practice-free-analysis" style="color: #0082cc;">торговому тренажері</a> доступні 30 навчальних графіків біткоїна, інструменти розмітки й навчальний рахунок із торговим журналом для самостійних угод.
                 </p>
 
                 <div class="authot_button_block" id="choseTheWay">
                   <a
-                    [ngClass]="{ 'btn-section-one': true, 'gradient-block-blue': true }"
+                    class="btn-section-one gradient-block-blue"
                     routerLink="/uk/freestudying/library-knowledge-map" fragment="learning-routes"
                   >
                     <span
                         class="pochaty-navchannya"
-                        [ngStyle]="{ color: '#ffffff' }"
+                        style="color: #ffffff;"
                         >Обрати напрямок</span>
                   </a>
 
@@ -1126,8 +1126,8 @@
                       $event.preventDefault();
                       navigateTo('uk/freestudying/trading-faq')
                     "
-                    class="podrobnee phone"
-                    [ngClass]="{ 'podrobnee-light': true }"
+                    class="podrobnee phone podrobnee-light"
+
                   >
                     <span class="text-p"
                       ><a href="https://arapovtrade.com/uk/freestudying/trading-faq"
@@ -1138,20 +1138,20 @@
                 </div>
 
                 <div
-                  class="follow-us-block"
-                  [ngClass]="{ 'follow-pad': true }"
+                  class="follow-us-block follow-pad"
+
                 >
                   <span
                     class="follow-us"
-                    [ngStyle]="{ color: '#03314b' }"
+                    style="color: #03314b;"
                     >Підписуйтесь:</span
                   >
                   <div>
                     <div class="icons">
                       <!-- facebook -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light': true }"
+                        class="fb links-light"
+
                       >
                         <a aria-label="Facebook"
                           rel="me nofollow"
@@ -1173,8 +1173,8 @@
                       </div>
                       <!-- linkedin -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light': true }"
+                        class="fb links-light"
+
                       >
                         <a aria-label="LinkedIn"
                           rel="me nofollow"
@@ -1196,8 +1196,8 @@
                       </div>
                       <!-- twitter -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light': true }"
+                        class="fb links-light"
+
                       >
                         <a aria-label="TradingView"
                           rel="me nofollow"
@@ -1220,8 +1220,8 @@
 
                       <!-- youtube -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light-special': true }"
+                        class="fb links-light-special"
+
                       >
                         <a aria-label="YouTube"
                           rel="me nofollow"
@@ -1251,8 +1251,8 @@
 
                       <!-- tg -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light-special': true }"
+                        class="fb links-light-special"
+
                       >
                         <a aria-label="Telegram"
                           rel="nofollow"
@@ -1278,8 +1278,8 @@
 
                       <!-- insta -->
                       <div
-                        class="fb"
-                        [ngClass]="{ 'links-light': true }"
+                        class="fb links-light"
+
                       >
                         <a aria-label="Instagram"
                           rel="me nofollow"
@@ -1349,7 +1349,7 @@
               <div class="header-logo-block">
                 <div
                   class="header-logo hhd"
-                  [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+                  style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
                 ></div>
                 <span class="loog-text hg">ArapovTrade</span>
               </div>
@@ -1499,7 +1499,7 @@
         </div>
       </div>
       <div
-        [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
+        class="bg-shapes-footer bg-shapes-footer-light"
       ></div>
     </footer>
   </div>

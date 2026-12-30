@@ -2,8 +2,6 @@ import {
   Component,
   OnInit,
   HostListener,
-  AfterViewInit,
-  ChangeDetectorRef,
   Inject,
   OnDestroy,
   DOCUMENT
@@ -11,24 +9,20 @@ import {
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
-declare var AOS: any;
-
-
 @Component({
     selector: 'app-ru-book-page',
     templateUrl: './ru-book-page.component.html',
     styleUrl: '../../../../styles/books.scss',
     standalone: false
 })
-export class RuBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
+export class RuBookPageComponent implements OnInit, OnDestroy {
   constructor(
     private meta: Meta,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
   ) {}
 
-  ngAfterViewInit() {}
+
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';

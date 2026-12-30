@@ -2,7 +2,6 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 import { currentLibraryFragment, libraryPageIndex, translatedFragment, isReplayFragment } from '../../../../servises/library-fragments';
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
 import {
-  ChangeDetectorRef,
   Component,
   Renderer2,
   RendererFactory2,
@@ -22,9 +21,6 @@ import { filter } from 'rxjs/operators';
 import { MetaservService } from '../../../../servises/metaserv.service';
 import { takeUntil } from 'rxjs/operators';
 import { Subscription } from 'rxjs';
-declare var AOS: any;
-
-
 @Component({
     selector: 'app-cover',
     templateUrl: './cover.component.html',
@@ -44,8 +40,6 @@ export class CoverComponent implements OnInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute,
     private lan: LangService,
-    private cdr: ChangeDetectorRef,
-
     private languageService: ServLangueageService,
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
@@ -148,16 +142,7 @@ export class CoverComponent implements OnInit, OnDestroy {
 
   }
 
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
-  }
+
   hovered: string | null = null;
   //delete description
   // hreflang

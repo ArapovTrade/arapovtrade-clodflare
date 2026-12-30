@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {FormsModule} from '@angular/forms';
@@ -342,8 +343,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
  y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}
- fmt(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
- money(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
+ fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
+ money(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
  signed(n:number){return (n>0?'+':'')+this.fmt(n);}
  shortDate(d:string){return this.lang==='en'?d.slice(5):d.slice(8)+'.'+d.slice(5,7);}
  get geometricTool(){return this.mode()==='analysis'&&(this.tool()==='zone'||this.tool()==='trend');}

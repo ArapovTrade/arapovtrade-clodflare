@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {ChangeDetectionStrategy, Component, computed, input, signal} from '@angular/core';
 import {ACCOUNTS, Account, conversionKind, lotSize, PAIRS, Pair, pipValue, pipSize} from './forex-lot.model';
 
@@ -31,6 +32,6 @@ export class ForexLotComponent {
  choosePair(value:string){if((PAIRS as readonly string[]).includes(value)){this.pair.set(value as Pair);this.rate.set(0);}}
  chooseAccount(value:string){if((ACCOUNTS as readonly string[]).includes(value)){this.account.set(value as Account);this.rate.set(0);}}
  number(value:string){return value.trim()===''?0:Number(value);}
- format(value:number,digits=2){return new Intl.NumberFormat(this.lang()==='ru'?'ru-RU':this.lang()==='uk'?'uk-UA':'en-US',{maximumFractionDigits:digits}).format(value);}
+ format(value:number,digits=2){return cachedNumberFormat(this.lang()==='ru'?'ru-RU':this.lang()==='uk'?'uk-UA':'en-US',{maximumFractionDigits:digits}).format(value);}
  money(value:number){return this.format(value, Math.abs(value)>0 && Math.abs(value)<.01?8:2)+' '+this.account();}
 }

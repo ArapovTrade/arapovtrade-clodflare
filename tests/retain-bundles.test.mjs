@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
@@ -270,4 +270,40 @@ test('persistent timeout fails with the exact path and bounded attempts', async 
   });
   await assert.rejects(retainBundles({ directory: dir, origin: 'https://example.test', fetcher, now: time, log() {} }), /Live request failed: \/assets\/build-retention.json/);
   assert.equal(attempts, 3);
+});
+
+
+test('staging retains no partial files and never overwrites a concurrent path', async t => {
+  const parent = await mkdtemp(join(tmpdir(), 'arapov-retention-stage-test-'));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  const dir = join(parent,'browser');
+  await mkdir(dir);
+  await Promise.all([
+    writeFile(join(dir,currentMain),currentBytes),
+    writeFile(join(dir,shared),sharedBytes),
+    writeFile(join(dir,style),styleBytes),
+    writeFile(join(dir,'index.html'),definePage(currentMain)),
+  ]);
+  const previous=JSON.stringify(makeManifest());
+  let manifestReads=0;
+  const {fetcher}=mock({
+    [MANIFEST]: async ()=>{
+      if(++manifestReads===2){
+        assert.deepEqual((await readdir(dir)).sort(),[currentMain,shared,style,'index.html'].sort());
+        assert.ok((await readdir(parent)).some(name=>name.startsWith('.arapov-retention-')));
+        // Simulate an unexpected collision after verification, before promotion.
+        await writeFile(join(dir,oldChunk),'concurrent file');
+      }
+      return response(previous,'application/json');
+    },
+    ['/'+oldMain]:()=>response(oldBytes),
+    ['/'+oldChunk]:()=>response(olderBytes),
+    ['/'+retainedChunk]:()=>response('older-but-valid'),
+  });
+  await assert.rejects(retainBundles({directory:dir,origin:'https://example.test',fetcher,now:time,log() {}}),/EEXIST/);
+  assert.equal(await readFile(join(dir,oldChunk),'utf8'),'concurrent file');
+  assert(!(await readdir(dir)).includes(oldMain));
+  assert(!(await readdir(dir)).includes(retainedChunk));
+  assert.deepEqual(await readdir(parent),['browser']);
+  await assert.rejects(readFile(join(dir,'assets','build-retention.json')), {code:'ENOENT'});
 });

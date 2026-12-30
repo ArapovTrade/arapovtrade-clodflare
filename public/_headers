@@ -54,3 +54,15 @@
 
 /assets/fonts/google-webfonts/sora/v17/*.woff2
   Cache-Control: public, max-age=2592000, immutable
+
+# Content-addressed TradingView publications and language editions.
+/assets/tv/data/*.json
+  Cache-Control: public, max-age=2592000, immutable
+
+# Content-addressed FAQ index and strategy signal illustrations.
+/assets/faq-index/*.json
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable
+
+/assets/strategy-signals/*.svg
+  Cache-Control: public, max-age=2592000, immutable

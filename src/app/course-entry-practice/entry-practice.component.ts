@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { entryCopy, Lang } from './entry-practice.copy';
@@ -53,7 +54,7 @@ export class EntryPracticeComponent implements OnDestroy{
  Y(v:number){return this.top+(104-v)/10*this.plotH;}
  bodyY(c:Candle){return Math.min(this.Y(c[0]),this.Y(c[3]));}
  bodyH(c:Candle){return Math.max(1.4,Math.abs(this.Y(c[0])-this.Y(c[3])));}
- number(v:number){return new Intl.NumberFormat(this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US',{maximumFractionDigits:1}).format(v);}
+ number(v:number){return cachedNumberFormat(this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US',{maximumFractionDigits:1}).format(v);}
  get chartDescription(){return this.t.chart+'. '+this.t.level+' '+LEVEL+'. '+this.candles().slice(before.length-1).map((c,i)=>i+': '+[this.t.open,this.t.high,this.t.low,this.t.close].map((label,j)=>label+' '+this.number(c[j])).join(', ')).join('. ');}
  selectScenario(i:number){if(i>=0&&i<scenarios.length){this.scenarioIndex.set(i);this.reset();}}
  reset(){this.revealed.set(0);this.done.set(false);this.feedback.set(null);}

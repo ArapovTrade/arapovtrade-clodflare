@@ -83,16 +83,14 @@
 <section><p class="article-author-compact" id="topic-09"><em>Автор:</em>&nbsp;<a href="https://arapovtrade.com/ru">Игорь Арапов</a></p></section>
 </article>
              <div
-               class=""
-               [ngClass]="{
-                 'next-page-block': true,
-               }"
-               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
+               class="next-page-block"
+
+               style="background: rgba(255, 255, 255, 0.05); border: rgba(0, 130, 204, 0.15);"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
+                 class="previous_page shadow-box-light"
+                 style="border: 1px solid rgba(0, 130, 204, 0.15);"
                >
                  <svg
                    class="previous_page_svg"
@@ -116,8 +114,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
+                 class="next_page shadow-box-light"
+                 style="border: 1px solid rgba(0, 130, 204, 0.15);"
                >
                  <span class="previous_page_text-block">
                    СЛЕДУЮЩАЯ <span class="page_none_block">СТАТЬЯ</span>
@@ -145,28 +143,22 @@
              <div class="main-container_side-bar_groups">
                <div class="groups_phone">
                  <div
-                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
-                   [ngStyle]="{ background: '#ffffff' }"
+                   class="side-bar_groups-wrapper shadow-box-light"
+                   style="background: #ffffff;"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: '#0C263A' }"
+                     style="color: #0C263A;"
                    >
                      Фильтр по категориям
                      <hr
-                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                       style="border: 1px solid #0082CC; width: 100%;"
                      />
                    </div>
                    <div *ngFor="let group of groups">
                      <label
-                       [ngStyle]="{ color: checkedGroup.includes(group)
-                           ? false
-                             ? '#FFCD29'
-                             : '#0082CC'
-                           : false
-                             ? '#ffffff'
-                             : '#0C263A' }"
-                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
+                       [ngStyle]="{ color: checkedGroup.includes(group) ? '#0082CC' : '#0C263A' }"
+                       class="side-bar_groups-item side-bar_groups-item_light"
                      >
                        <input
                          type="checkbox"
@@ -187,16 +179,16 @@
                </div>
                <!-- Random pages -->
                <div
-                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
-                 [ngStyle]="{ background: '#ffffff' }"
+                 class="side-bar_groups-wrapper random-pages_container shadow-box-light"
+                 style="background: #ffffff;"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: '#0C263A' }"
+                   style="color: #0C263A;"
                  >
                    Популярное
                    <hr
-                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                     style="border: 1px solid #0082CC; width: 100%;"
                    />
                  </div>
                  <div class="articles-list">
@@ -216,8 +208,8 @@
                          class="article-img" width="63" height="63"
                        />
                        <span
-                         class="article-title"
-                         [ngClass]="{ 'article-title_light': true }"
+                         class="article-title article-title_light"
+
                        >
                          {{ article.titleRus }}
                        </span>
@@ -227,8 +219,8 @@
                </div>
                <!-- Our projects  -->
                <div
-                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ color: '#ffffff' }"
+                 class="side-bar_groups-wrapper our_projects_container shadow-box-light"
+                 style="color: #ffffff;"
                >
                  <div class="banner">
                    <img
@@ -239,17 +231,17 @@
                  <div class="mask-our_project"></div>
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: '#ffffff' }"
+                   style="color: #ffffff;"
                  >
                    Наши проекты доступны каждому желающему
                    <hr
-                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                     style="border: 1px solid #0082CC; width: 100%;"
                    />
                  </div>
                  <div class="our_projects_block">
                    <div
                      class="our_projects_title"
-                     [ngStyle]="{ color: '#ffffff' }"
+                     style="color: #ffffff;"
                    >
                      Выбирайте интересующую Вас тему и начинайте увлекательное
                      обучение

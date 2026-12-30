@@ -2,8 +2,6 @@ import {
   Component,
   OnInit,
   HostListener,
-  AfterViewInit,
-  ChangeDetectorRef,
   Inject,
   OnDestroy,
   DOCUMENT
@@ -11,24 +9,20 @@ import {
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
-declare var AOS: any;
-
-
 @Component({
     selector: 'app-en-book-page',
     templateUrl: './en-book-page.component.html',
     styleUrl: '../../../../styles/books.scss',
     standalone: false
 })
-export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
+export class EnBookPageComponent implements OnInit, OnDestroy {
   constructor(
     private meta: Meta,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
   ) {}
 
-  ngAfterViewInit() {}
+
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'en';
@@ -52,16 +46,7 @@ export class EnBookPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   }
 
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

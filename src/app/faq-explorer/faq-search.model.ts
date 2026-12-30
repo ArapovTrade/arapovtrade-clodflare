@@ -70,12 +70,35 @@ export function searchFaq(entries:readonly FaqEntry[],query:string,category=''):
 }
 export interface LibrarySearchEntry {
   readonly slug:string;readonly title:string;readonly description:string;readonly categories:readonly string[];
-  readonly study:boolean;readonly headings:string;readonly body:string;
+  readonly study:boolean;readonly headings:string;readonly body:string|readonly string[];
 }
-const articleIndexes=new WeakMap<readonly LibrarySearchEntry[],readonly {entry:LibrarySearchEntry;index:number;title:string[];description:string[];headings:string[];body:string[];phrase:string}[]>();
+// v2 is a lossless lexical dictionary with base-36 deltas. Decode directly
+// to sorted token arrays; the search model no longer needs to split or sort them.
+export function decodeLibrarySearch(value: unknown):readonly LibrarySearchEntry[]{
+  const data=value as {version?:number;dictionary?:unknown;articles?:unknown};
+  if(!data||!Array.isArray(data.articles))throw Error('Library index');
+  if(data.version===1)return data.articles as LibrarySearchEntry[];
+  if(data.version!==2||!Array.isArray(data.dictionary))throw Error('Library index version');
+  const dictionary=data.dictionary as unknown[];
+  if(dictionary.some((word,i)=>typeof word!=='string'||!word||(i>0&&String(dictionary[i-1])>=word)))throw Error('Library dictionary');
+  return (data.articles as Array<LibrarySearchEntry>).map(entry=>{
+    if(!entry||typeof entry.body!=='string')throw Error('Library document');
+    let index=0;
+    const body=entry.body?entry.body.split(' ').map((part,i)=>{
+      if(!/^[0-9a-z]+$/.test(part))throw Error('Library token');
+      const delta=parseInt(part,36);
+      if(!Number.isSafeInteger(delta)||(i>0&&delta===0))throw Error('Library delta');
+      index+=delta;
+      if(index>=dictionary.length)throw Error('Library token index');
+      return dictionary[index] as string;
+    }):[];
+    return {...entry,body};
+  });
+}
+const articleIndexes=new WeakMap<readonly LibrarySearchEntry[],readonly {entry:LibrarySearchEntry;index:number;title:string[];description:string[];headings:string[];body:readonly string[];phrase:string}[]>();
 function preparedArticles(entries:readonly LibrarySearchEntry[]){
   let value=articleIndexes.get(entries);
-  if(!value){value=entries.map((entry,index)=>({entry,index,title:searchTokens(entry.title),description:searchTokens(entry.description),headings:searchTokens(entry.headings),body:entry.body.split(' ').sort(),phrase:normalizeSearch(entry.title)}));articleIndexes.set(entries,value)}
+  if(!value){value=entries.map((entry,index)=>({entry,index,title:searchTokens(entry.title),description:searchTokens(entry.description),headings:searchTokens(entry.headings),body:typeof entry.body==='string'?entry.body.split(' ').sort():entry.body,phrase:normalizeSearch(entry.title)}));articleIndexes.set(entries,value)}
   return value;
 }
 export function searchLibrary(entries:readonly LibrarySearchEntry[],query:string,category=''):LibrarySearchEntry[]{

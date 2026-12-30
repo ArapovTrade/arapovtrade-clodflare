@@ -1,5 +1,4 @@
 import { frameInstruments } from './frame-instruments';
-import { publications } from './publications';
 
 export type Locale = 'ru' | 'uk' | 'en';
 export interface Publication {
@@ -63,10 +62,10 @@ const followUps = [
     ru: 'BTC · Спрос у 60\u202f000', en: 'BTC · Demand at 60,000', uk: 'BTC · Попит біля 60\u202f000' },
 ];
 
-// Only read the edition for the current route. All entries are present before pagination.
-const editions = { ru: () => import('./ru'), uk: () => import('./uk'), en: () => import('./en') };
-export async function renderArchive(lang: Locale) {
-  const { default: { labels: l, intro, supplement, commentary } } = await editions[lang]();
+// The renderer is pure. SSR supplies canonical TS data, whereas client-side
+// navigation loads the compact, content-addressed JSON for the current locale.
+export function renderArchive(lang: Locale, publications: Record<string,Publication>, edition:Edition) {
+  const { labels: l, intro, supplement, commentary } = edition;
   const calendar = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang,
     { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
   const dateLabel = (id: string) => calendar.format(new Date(publications[id].date)).replace(/ (г|р)\.$/, '');

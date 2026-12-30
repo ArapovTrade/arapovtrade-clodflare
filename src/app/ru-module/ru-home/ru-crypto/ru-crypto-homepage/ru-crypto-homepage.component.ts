@@ -3,8 +3,6 @@ import {
   Component,
   OnInit,
   HostListener,
-  AfterViewInit,
-  ChangeDetectorRef,
   Inject,
   OnDestroy,
   DOCUMENT
@@ -15,8 +13,6 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
 import { ContactDialogService } from '../../../../servises/contact-dialog.service';
-declare var AOS: any;
-
 @Component({
     selector: 'app-ru-crypto-homepage',
     templateUrl: './ru-crypto-homepage.component.html',
@@ -24,19 +20,18 @@ declare var AOS: any;
     standalone: false
 })
 export class RuCryptoHomepageComponent
-  implements OnInit, AfterViewInit, OnDestroy
+  implements OnInit, OnDestroy
 {
   constructor(
     readonly contactDialog: ContactDialogService,
     private meta: Meta,
     private titleService: Title,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
     private route: ActivatedRoute,
   ) {}
 
-  ngAfterViewInit() {}
+
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ru';

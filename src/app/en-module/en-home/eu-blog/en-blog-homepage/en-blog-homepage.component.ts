@@ -1,6 +1,6 @@
 import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -14,8 +14,6 @@ import { LibraryMetadataService } from '../../../../servises/library-metadata.se
 import { LibrarySidebarDirective } from '../../../../servises/library-sidebar.directive';
 import { injectTargetScroll } from '../../../../servises/target-scroll';
 
-
-declare var AOS: any;
 
 @Component({
     imports: [CommonModule, RouterModule, FormsModule, MatPaginatorModule, LibrarySidebarDirective],
@@ -36,16 +34,13 @@ export class EnBlogHomepageComponent implements OnInit {
     private lang: LangService,
     private artickleServ: ArticlesService,
     private paginator: MatPaginatorIntl,
-    private cdr: ChangeDetectorRef,
     private router: Router,
     private metadata: LibraryMetadataService,
 
   ) {
   }
 
-  ngAfterViewInit() {
-     
-  }
+
   isMenuOpen = false;
 
   openMenu() {
@@ -147,9 +142,7 @@ export class EnBlogHomepageComponent implements OnInit {
   }
   hovered: string | null = null;
 
-  refreshAOS() {
-    
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

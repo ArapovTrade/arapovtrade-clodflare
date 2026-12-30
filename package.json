@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
-    "build": "node tools/build-practice-locales.mjs && node tools/build-article-practice-topics.mjs && node tools/build-article-metadata-slices.mjs && ng build && node tools/optimize-inline-bootstrap.mjs && node tools/build-library-search.mjs && node tools/build-signal-lab.mjs && node tools/build-ai-trading.mjs && node tools/build-bot-backtest.mjs && node tools/retain-bundles.mjs",
+    "build": "node tools/build-practice-locales.mjs && node tools/build-article-practice-topics.mjs && node tools/build-article-metadata-slices.mjs && node tools/build-strategy-signal-charts.mjs && node tools/build-tradingview-data.mjs && node tools/build-faq-json.mjs && ng build && node tools/optimize-inline-bootstrap.mjs && node tools/build-library-search.mjs && node tools/build-signal-lab.mjs && node tools/build-ai-trading.mjs && node tools/build-bot-backtest.mjs && node tools/retain-bundles.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:projectArapov": "node dist/project-arapov/server/server.mjs"

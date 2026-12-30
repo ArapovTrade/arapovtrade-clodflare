@@ -1,6 +1,4 @@
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
   Inject,
   OnDestroy,
@@ -12,7 +10,6 @@ import {
 import { Meta, Title } from '@angular/platform-browser';
 
 import { Router } from '@angular/router';
-declare var AOS: any;
 import { LangService } from '../../servises/lang.service';
 
 
@@ -29,7 +26,6 @@ export class UkHomeComponent implements OnInit, OnDestroy {
   constructor(
     private meta: Meta,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     private titleService: Title,
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,

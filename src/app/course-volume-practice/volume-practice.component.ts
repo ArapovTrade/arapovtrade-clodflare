@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, ViewChild, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { volumeCopy, Lang } from './volume-practice.copy';
@@ -50,7 +51,7 @@ export class VolumePracticeComponent implements OnDestroy{
  V(v:number){return this.volumeBottom-v/MAX_VOLUME*(this.volumeBottom-this.volumeTop);}
  bodyY(c:VolumeCandle){return Math.min(this.Y(c[0]),this.Y(c[3]));}
  bodyH(c:VolumeCandle){return Math.max(1.4,Math.abs(this.Y(c[0])-this.Y(c[3])));}
- format(n:number,digits=2){return new Intl.NumberFormat(this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US',{maximumFractionDigits:digits}).format(n);}
+ format(n:number,digits=2){return cachedNumberFormat(this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US',{maximumFractionDigits:digits}).format(n);}
  signed(n:number){return (n<0?'−':n>0?'+':'')+this.format(Math.abs(n));}
  label(i:number){const c=this.candles[i];return this.t.candle+' '+(i+1)+'. '+this.t.volume+' '+this.format(c[4])+' '+this.t.unit+'. '+this.t.open+' '+this.format(c[0])+', '+this.t.close+' '+this.format(c[3]);}
  choose(i:number){if(volumeSelection(i))this.selectedIndex.set(i);}

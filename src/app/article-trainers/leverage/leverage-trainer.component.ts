@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import { Component, Input, computed, signal } from '@angular/core';
 import { LEVERAGE_CAPITAL, LEVERAGE_CHOICES, MOVEMENT_CHOICES, simulateLeverage } from './leverage.model';
 
@@ -42,8 +43,8 @@ export class LeverageTrainerComponent {
   readonly comparison=computed(()=>this.choices.map(leverage=>simulateLeverage(this.capital,leverage,this.movement())!));
   get t(){return labels[this.lang];}
   get locale(){return this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US';}
-  money(value:number,signed=false){const sign=value<0?'−':value>0&&signed?'+':'';return sign+new Intl.NumberFormat(this.locale,{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(Math.abs(value));}
-  percent(value:number){const sign=value<0?'−':value>0?'+':'';return sign+new Intl.NumberFormat(this.locale,{maximumFractionDigits:2}).format(Math.abs(value))+'%';}
+  money(value:number,signed=false){const sign=value<0?'−':value>0&&signed?'+':'';return sign+cachedNumberFormat(this.locale,{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(Math.abs(value));}
+  percent(value:number){const sign=value<0?'−':value>0?'+':'';return sign+cachedNumberFormat(this.locale,{maximumFractionDigits:2}).format(Math.abs(value))+'%';}
   barWidth(value:number){return Math.min(100,Math.abs(value))/2;}
   barLeft(value:number){return value<0?50-this.barWidth(value):50;}
 }

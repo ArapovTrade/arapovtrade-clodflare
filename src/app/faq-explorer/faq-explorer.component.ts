@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, signal} from '@angular/core';
 import {FAQ_CATALOG} from './faq-catalog';
-import {FaqEntry, LibrarySearchEntry, formatFaqCount, searchFaq, searchLibrary} from './faq-search.model';
+import {FAQ_INDEX_ASSETS} from './faq-index-assets';
+import {FaqEntry, LibrarySearchEntry, formatFaqCount, searchFaq, searchLibrary, decodeLibrarySearch} from './faq-search.model';
 
 const COPY={
  ru:{title:'Поиск по библиотеке',placeholder:'Введите вопрос или термин',all:'Все темы',examples:'Например',suggestions:['Демосчёт','Стоп-лосс','RSI','Forex','Smart Money'],results:'Найдено',empty:'Совпадений нет. Попробуйте другой термин или выберите тему.',loading:'Загрузка вопросов…',error:'Не удалось загрузить поиск. Попробуйте ещё раз.',retry:'Повторить',next:'Показать ещё',read:'Перейти к ответу и материалам',clear:'Очистить поиск',browse:'Показать все вопросы',select:'Тема вопросов',searchHint:'Найдите быстрые ответы, статьи и практические исследования по всей библиотеке.',articles:'Статьи и исследования',questions:'Вопросы и ответы',article:'Статья библиотеки',study:'Практическое исследование',moreArticles:'Показать ещё статьи',articleLoading:'Поиск по статьям…',articleError:'Не удалось загрузить поиск по статьям.',practice:'Перейти к практикуму',routes:'Учебные маршруты'},
@@ -80,17 +81,23 @@ export class FaqExplorerComponent {
   if(this.articleIndex())return Promise.resolve();if(this.pendingArticles)return this.pendingArticles;
   const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return Promise.resolve();
   this.articleLoading.set(true);this.articleError.set(false);
-  const pending:Promise<void>=view.fetch('/assets/library-search/'+this.lang()+'.json',{cache:'no-cache'}).then(async res=>{if(!res.ok)throw Error('Library search');const data=await res.json() as {version:number;articles:LibrarySearchEntry[]};if(data.version!==1||!Array.isArray(data.articles))throw Error('Library index');this.articleIndex.set(data.articles);}).catch(()=>this.articleError.set(true)).finally(()=>{this.articleLoading.set(false);this.pendingArticles=undefined;});
+  const pending:Promise<void>=view.fetch('/assets/library-search/v2/'+this.lang()+'.json',{cache:'no-cache'}).then(async res=>{if(res.status===404)res=await view.fetch('/assets/library-search/'+this.lang()+'.json',{cache:'no-cache'});if(!res.ok)throw Error('Library search');this.articleIndex.set(decodeLibrarySearch(await res.json()));}).catch(()=>this.articleError.set(true)).finally(()=>{this.articleLoading.set(false);this.pendingArticles=undefined;});
   this.pendingArticles=pending;return pending;
  }
  load(): Promise<void>{
    if(this.index())return Promise.resolve();
    if(this.pendingIndex)return this.pendingIndex;
+   const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return Promise.resolve();
+   const lang=this.lang(),expected=FAQ_CATALOG[lang].reduce((n,c)=>n+c.count,0);
    this.loading.set(true);this.error.set(false);
-   const module=this.lang()==='ru'?import('./faq-index.ru'):this.lang()==='uk'?import('./faq-index.uk'):import('./faq-index.en');
-   this.pendingIndex=module.then(m=>{this.index.set(m.FAQ_INDEX);})
+   const pending:Promise<void>=view.fetch(FAQ_INDEX_ASSETS[lang]).then(async response=>{
+    if(!response.ok)throw Error('FAQ index');
+    const data=await response.json() as FaqEntry[];
+    if(!Array.isArray(data)||data.length!==expected)throw Error('Incomplete FAQ index');
+    this.index.set(data);
+   })
     .catch(()=>{this.error.set(true);})
     .finally(()=>{this.loading.set(false);this.pendingIndex=undefined;});
-   return this.pendingIndex;
+   this.pendingIndex=pending;return pending;
  }
 }

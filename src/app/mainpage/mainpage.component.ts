@@ -4,8 +4,6 @@ import {
   OnInit,
   Inject,
   HostListener,
-  AfterViewInit,
-  ChangeDetectorRef,
   OnDestroy,
   DOCUMENT
 } from '@angular/core';
@@ -13,7 +11,6 @@ import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
 import { ContactDialogService } from '../servises/contact-dialog.service';
-declare var AOS: any;
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 @Component({
@@ -22,28 +19,17 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
     templateUrl: './mainpage.component.html',
     styleUrl: './mainpage.component.scss'
 })
-export class MainpageComponent implements OnInit, AfterViewInit, OnDestroy {
+export class MainpageComponent implements OnInit, OnDestroy {
   constructor(
     readonly contactDialog: ContactDialogService,
     private meta: Meta,
     private titleService: Title,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
  private route: ActivatedRoute
   ) {}
 
-  ngAfterViewInit() {
-    setTimeout(() => {
-      if (typeof AOS !== 'undefined') {
-        AOS.init({
-          duration: 1000,
-          once: false,
-          offset: 100,
-        });
-      }
-    }, 500); // Задержка 0.5s
-  }
+
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'ua';
@@ -205,16 +191,7 @@ this.meta.updateTag({
 
   readonly scrollToFragment = injectTargetScroll(80);
 
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

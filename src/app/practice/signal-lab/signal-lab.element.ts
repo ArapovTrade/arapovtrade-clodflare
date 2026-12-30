@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {coinloreCandles as DATA} from '../replay/coinlore-candles.data';
 import {COMBINATIONS,EvaluatedSignal,Filter,HORIZONS,Horizon,INDICATORS,Indicator,LabKind,OscillatorPanel,Values,calculateCombinations,calculateIndicators,evaluateSignals,statistics} from './signal-lab.model';
 import {LAB_COPY,COMBINATION_COPY} from './signal-lab.copy';
@@ -53,8 +54,8 @@ class SignalLabElement extends HTMLElement{
  get legend(){return [...this.def.price,...this.panels.flatMap(p=>p.lines)];}
  get start(){return this.s.start;}
  get end(){return this.s.start+this.s.window;}
- format(v:number|null,digits=2){return v===null?'—':new Intl.NumberFormat(this.locale,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);}
- number(v:number){return new Intl.NumberFormat(this.locale,{maximumFractionDigits:0}).format(v);}
+ format(v:number|null,digits=2){return v===null?'—':cachedNumberFormat(this.locale,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);}
+ number(v:number){return cachedNumberFormat(this.locale,{maximumFractionDigits:0}).format(v);}
  price(v:number|null){return v===null?'—':this.format(v)+' $';}
  percent(v:number|null){return v===null?'—':(v>0?'+':'')+this.format(v)+'%';}
  share(v:number,total:number){return total?this.format(v/total*100)+'%':'—';}

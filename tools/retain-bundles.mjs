@@ -2,9 +2,9 @@
 // Keep exact, content-hashed JS/CSS from the currently deployed site for 30 days
 // after retirement. Never keep HTML, non-fingerprinted files, or invent content
 // for missing assets. The live manifest makes retention work with a fresh CI checkout.
-import { mkdir, readFile, readdir, writeFile, stat } from 'node:fs/promises';
+import { mkdir, readFile, readdir, writeFile, stat, mkdtemp, link, unlink, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const BUNDLE = /^(?:chunk|main|polyfills|styles)-[A-Z0-9]{8}\.(?:js|css)$/;
@@ -129,103 +129,131 @@ export async function retainBundles({
     }
   }
   let fetched = 0;
-  const pending = new Map();
-  async function getBundle(name) {
-    requireValid(BUNDLE.test(name), 'Invalid bundle name');
-    requireValid(!REVOKED_BUNDLES.has(name), 'Refusing to collect revoked bundle: ' + name);
-    if (pending.has(name)) return pending.get(name);
-    const response = await request('/' + name, name.endsWith('.css') ? 'text/css' : 'application/javascript, text/javascript');
-    requireValid(response.status === 200, 'Live bundle not available: ' + name + ' (' + response.status + ')');
-    const type = response.headers.get('content-type') ?? '';
-    const validType = name.endsWith('.css') ? /^text\/css(?:;|$)/i.test(type) : /^(?:text|application)\/(?:x-)?javascript(?:;|$)/i.test(type);
-    requireValid(validType, 'Unexpected content type for live bundle: ' + name);
-    const bytes = await bytesOf(response, MAX_FILE_BYTES, name);
-    pending.set(name, bytes); fetched++;
-    return bytes;
-  }
-  // A manifest is absent only when we are bootstrapping the very first
-  // retention-enabled deployment. Read the old main/import graph in that case.
-  const response = await request(MANIFEST, 'application/json');
-  let previous, originalManifestHash, originalSeeds;
-  if (response.status === 404) {
-    const home = await request('/', 'text/html');
-    requireValid(home.status === 200 && /^text\/html(?:;|$)/i.test(home.headers.get('content-type') ?? ''), 'Cannot bootstrap: live homepage unavailable');
-    const homeBytes = await bytesOf(home, 4 * 1024 * 1024, 'live homepage');
-    const seed = refs(homeBytes.toString('utf8')).sort();
-    requireValid(seed.some(n => n.startsWith('main-')), 'Cannot bootstrap: no live main bundle');
-    originalSeeds = seed.join('\n');
-    const queue = [...seed], visited = new Set(), active = [];
-    while (queue.length) {
-      const name = queue.pop();
-      if (visited.has(name) || REVOKED_BUNDLES.has(name)) continue;
-      visited.add(name);
-      requireValid(visited.size <= MAX_FILES, 'Previous import graph too large');
-      // Same content-hashed filename is reusable; only request files absent
-      // from the freshly compiled output.
-      const bytes = current.has(name) ? await readFile(join(dir, name)) : await getBundle(name);
-      active.push(metadata(name, bytes));
-      if (name.endsWith('.js')) queue.push(...refs(bytes.toString('utf8')).filter(ref => !visited.has(ref)));
+  // Stage on the same filesystem, outside the deploy directory. A build may
+  // retain over a gigabyte; never accumulate those buffers in memory.
+  const stage = await mkdtemp(join(dirname(dir), '.arapov-retention-'));
+  const pending = new Set();
+  try {
+    async function getBundle(name) {
+      requireValid(BUNDLE.test(name), 'Invalid bundle name');
+      requireValid(!REVOKED_BUNDLES.has(name), 'Refusing to collect revoked bundle: ' + name);
+      if (pending.has(name)) return readFile(join(stage, name));
+      const response = await request('/' + name, name.endsWith('.css') ? 'text/css' : 'application/javascript, text/javascript');
+      requireValid(response.status === 200, 'Live bundle not available: ' + name + ' (' + response.status + ')');
+      const type = response.headers.get('content-type') ?? '';
+      const validType = name.endsWith('.css') ? /^text\/css(?:;|$)/i.test(type) : /^(?:text|application)\/(?:x-)?javascript(?:;|$)/i.test(type);
+      requireValid(validType, 'Unexpected content type for live bundle: ' + name);
+      const bytes = await bytesOf(response, MAX_FILE_BYTES, name);
+      await writeFile(join(stage, name), bytes, { flag: 'wx' });
+      pending.add(name); fetched++;
+      return bytes;
     }
-    previous = validateManifest({ schema: 1, active, retained: [] });
-    log('Bootstrapped live build: ' + active.length + ' hashed files');
-  } else {
-    requireValid(response.status === 200, 'Live retention manifest request failed: ' + response.status);
-    requireValid(/^application\/json(?:;|$)/i.test(response.headers.get('content-type') ?? ''), 'Unexpected manifest Content-Type');
-    const bytes = await bytesOf(response, MAX_MANIFEST_BYTES, 'live manifest');
-    originalManifestHash = hash(bytes);
-    previous = validateManifest(JSON.parse(bytes.toString('utf8')));
-  }
+    // A manifest is absent only when we are bootstrapping the very first
+    // retention-enabled deployment. Read the old main/import graph in that case.
+    const response = await request(MANIFEST, 'application/json');
+    let previous, originalManifestHash, originalSeeds;
+    if (response.status === 404) {
+      const home = await request('/', 'text/html');
+      requireValid(home.status === 200 && /^text\/html(?:;|$)/i.test(home.headers.get('content-type') ?? ''), 'Cannot bootstrap: live homepage unavailable');
+      const homeBytes = await bytesOf(home, 4 * 1024 * 1024, 'live homepage');
+      const seed = refs(homeBytes.toString('utf8')).sort();
+      requireValid(seed.some(n => n.startsWith('main-')), 'Cannot bootstrap: no live main bundle');
+      originalSeeds = seed.join('\n');
+      const queue = [...seed], visited = new Set(), active = [];
+      while (queue.length) {
+        const name = queue.pop();
+        if (visited.has(name) || REVOKED_BUNDLES.has(name)) continue;
+        visited.add(name);
+        requireValid(visited.size <= MAX_FILES, 'Previous import graph too large');
+        // Same content-hashed filename is reusable; only request files absent
+        // from the freshly compiled output.
+        const bytes = current.has(name) ? await readFile(join(dir, name)) : await getBundle(name);
+        active.push(metadata(name, bytes));
+        if (name.endsWith('.js')) queue.push(...refs(bytes.toString('utf8')).filter(ref => !visited.has(ref)));
+      }
+      previous = validateManifest({ schema: 1, active, retained: [] });
+      log('Bootstrapped live build: ' + active.length + ' hashed files');
+    } else {
+      requireValid(response.status === 200, 'Live retention manifest request failed: ' + response.status);
+      requireValid(/^application\/json(?:;|$)/i.test(response.headers.get('content-type') ?? ''), 'Unexpected manifest Content-Type');
+      const bytes = await bytesOf(response, MAX_MANIFEST_BYTES, 'live manifest');
+      originalManifestHash = hash(bytes);
+      previous = validateManifest(JSON.parse(bytes.toString('utf8')));
+    }
 
-  const retired = [];
-  const expires = new Date(now.getTime() + RETENTION_MS).toISOString();
-  for (const old of [...previous.active.map(e => ({ ...e, expiresAt: expires })), ...previous.retained]) {
-    if (REVOKED_BUNDLES.has(old.name)) continue;
-    if (current.has(old.name)) {
-      // A content-hashed path must never be reused with different bytes.
-      requireValid(current.get(old.name).sha256 === old.sha256, 'Content-hash collision or different asset bytes: ' + old.name);
-      continue;
+    const retired = [];
+    const expires = new Date(now.getTime() + RETENTION_MS).toISOString();
+    for (const old of [...previous.active.map(e => ({ ...e, expiresAt: expires })), ...previous.retained]) {
+      if (REVOKED_BUNDLES.has(old.name)) continue;
+      if (current.has(old.name)) {
+        // A content-hashed path must never be reused with different bytes.
+        requireValid(current.get(old.name).sha256 === old.sha256, 'Content-hash collision or different asset bytes: ' + old.name);
+        continue;
+      }
+      if (Date.parse(old.expiresAt) <= now.getTime()) continue;
+      retired.push(old);
     }
-    if (Date.parse(old.expiresAt) <= now.getTime()) continue;
-    retired.push(old);
-  }
-  const currentFiles = (await readdir(dir, { recursive: true, withFileTypes: true })).filter(e => e.isFile()).length;
-  const retainedBytes = retired.reduce((sum, e) => sum + e.size, 0);
-  validateRetentionCapacity(activeNames.length, retired.length, retainedBytes, currentFiles);
-  log('Bundle retention capacity: ' + (currentFiles + retired.length + 1) + '/' + MAX_STATIC_FILES + ' static files, ' + Math.ceil(retainedBytes / 1024 / 1024) + ' MiB retained.');
-  // Keep the bounded worker pool busy instead of waiting for the slowest
-  // request in each batch. A failed verification still prevents deployment.
-  let next = 0, checked = 0;
-  const workers = Array.from({ length: Math.min(FETCH_CONCURRENCY, retired.length) }, async () => {
-    while (next < retired.length) {
-      const old = retired[next++];
-      const bytes = await getBundle(old.name);
-      requireValid(bytes.length === old.size && hash(bytes) === old.sha256, 'Live bundle checksum mismatch: ' + old.name);
-      checked++;
-      if (checked % 250 === 0 || checked === retired.length) log('Bundle retention progress: ' + checked + '/' + retired.length);
+    const currentFiles = (await readdir(dir, { recursive: true, withFileTypes: true })).filter(e => e.isFile()).length;
+    const retainedBytes = retired.reduce((sum, e) => sum + e.size, 0);
+    validateRetentionCapacity(activeNames.length, retired.length, retainedBytes, currentFiles);
+    log('Bundle retention capacity: ' + (currentFiles + retired.length + 1) + '/' + MAX_STATIC_FILES + ' static files, ' + Math.ceil(retainedBytes / 1024 / 1024) + ' MiB retained.');
+    // Keep the bounded worker pool busy instead of waiting for the slowest
+    // request in each batch. A failed verification still prevents deployment.
+    let next = 0, checked = 0, failure;
+    const workers = Array.from({ length: Math.min(FETCH_CONCURRENCY, retired.length) }, async () => {
+      try {
+        while (!failure && next < retired.length) {
+          const old = retired[next++];
+          const bytes = await getBundle(old.name);
+          requireValid(bytes.length === old.size && hash(bytes) === old.sha256, 'Live bundle checksum mismatch: ' + old.name);
+          checked++;
+          if (checked % 250 === 0 || checked === retired.length) log('Bundle retention progress: ' + checked + '/' + retired.length);
+        }
+      } catch (error) { failure ??= error; }
+    });
+    // Wait for all in-flight writes before cleanup; never leak staged data.
+    await Promise.all(workers);
+    if (failure) throw failure;
+    // Avoid building a mixed release if another deployment changes the live
+    // manifest while we are collecting its files.
+    if (originalManifestHash) {
+      const latest = await request(MANIFEST, 'application/json');
+      requireValid(latest.status === 200 && hash(await bytesOf(latest, MAX_MANIFEST_BYTES, 'manifest recheck')) === originalManifestHash, 'Live deployment changed during retention; retry build');
+    } else {
+      const latest = await request('/', 'text/html');
+      requireValid(latest.status === 200 && refs((await bytesOf(latest, 4 * 1024 * 1024, 'homepage recheck')).toString('utf8')).sort().join('\n') === originalSeeds, 'Live deployment changed during bootstrap; retry build');
     }
-  });
-  await Promise.all(workers);
-  // Avoid building a mixed release if another deployment changes the live
-  // manifest while we are collecting its files.
-  if (originalManifestHash) {
-    const latest = await request(MANIFEST, 'application/json');
-    requireValid(latest.status === 200 && hash(await bytesOf(latest, MAX_MANIFEST_BYTES, 'manifest recheck')) === originalManifestHash, 'Live deployment changed during retention; retry build');
-  } else {
-    const latest = await request('/', 'text/html');
-    requireValid(latest.status === 200 && refs((await bytesOf(latest, 4 * 1024 * 1024, 'homepage recheck')).toString('utf8')).sort().join('\n') === originalSeeds, 'Live deployment changed during bootstrap; retry build');
+    requireValid(retired.every(e => pending.has(e.name)), 'Retired asset was not collected');
+    const manifest = {
+      schema: 1,
+      generatedAt: now.toISOString(),
+      active: [...current.values()],
+      retained: retired.sort((a, b) => a.name.localeCompare(b.name)),
+    };
+    // Publish only after *all* checks and the live manifest recheck succeed.
+    // link is atomic, refuses to overwrite an existing path, and does not copy
+    // the staged bytes. Roll back only paths created by this operation on error.
+    const linked = [];
+    try {
+      await mkdir(join(dir, 'assets'), { recursive: true });
+      for (const e of retired) {
+        const destination = join(dir,e.name);
+        await link(join(stage,e.name), destination);
+        linked.push(destination);
+      }
+      const stagedManifest = join(stage, 'build-retention.json');
+      await writeFile(stagedManifest, JSON.stringify(manifest) + '\n', { flag: 'wx' });
+      await link(stagedManifest, manifestPath);
+      linked.push(manifestPath);
+    } catch (error) {
+      await Promise.allSettled(linked.map(path => unlink(path)));
+      throw error;
+    }
+    log('Bundle retention: ' + manifest.active.length + ' current, ' + manifest.retained.length + ' retained, ' + fetched + ' fetched from live.');
+    return manifest;
+  } finally {
+    await rm(stage, { recursive: true, force: true });
   }
-  requireValid(retired.every(e => pending.has(e.name)), 'Retired asset was not collected');
-  for (const e of retired) await writeFile(join(dir, e.name), pending.get(e.name), { flag: 'wx' });
-  const manifest = {
-    schema: 1,
-    generatedAt: now.toISOString(),
-    active: [...current.values()],
-    retained: retired.sort((a, b) => a.name.localeCompare(b.name)),
-  };
-  await mkdir(join(dir, 'assets'), { recursive: true });
-  await writeFile(manifestPath, JSON.stringify(manifest) + '\n', { flag: 'wx' });
-  log('Bundle retention: ' + manifest.active.length + ' current, ' + retired.length + ' retained, ' + fetched + ' fetched from live.');
-  return manifest;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

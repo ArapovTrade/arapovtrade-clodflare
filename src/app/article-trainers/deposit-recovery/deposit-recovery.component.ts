@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {ChangeDetectionStrategy, Component, computed, input, signal} from '@angular/core';
 import {depositRecovery} from './deposit-recovery.model';
 
@@ -47,7 +48,7 @@ export class DepositRecoveryComponent {
   number(value: string) { return value.trim()==='' ? NaN : Number(value); }
   inputValue(value:number) { return Number.isFinite(value)?value:''; }
   format(value: number, digits=2) {
-    return new Intl.NumberFormat(this.lang()==='ru'?'ru-RU':this.lang()==='uk'?'uk-UA':'en-US',
+    return cachedNumberFormat(this.lang()==='ru'?'ru-RU':this.lang()==='uk'?'uk-UA':'en-US',
       {maximumFractionDigits:digits}).format(value);
   }
   money(value:number) { return this.format(value,value>0 && value<0.01?6:2)+' USD'; }

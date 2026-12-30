@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import type { ArticlePractice, ArticlePracticeKey, PracticeLang, PracticeSeries } from './article-visual-practice.data';
@@ -79,7 +80,7 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  Y(v:number){const b=this.bounds;return this.scenario.waveLabels?22+(b.hi-v)/(b.hi-b.lo)*120:12+(b.hi-v)/(b.hi-b.lo)*134;}
  waveY(i:number){const y=this.Y(this.scenario.series[0].values[i]);return i%2?y-9:y+15;}
  points(s:PracticeSeries){return s.values.map((v,i)=>this.X(i)+','+this.Y(v)).join(' ');}
- format(n:number){return new Intl.NumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:this.kind==='bitcoin-halving'?3:2}).format(n);}
+ format(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:this.kind==='bitcoin-halving'?3:2}).format(n);}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);this.syncDock();}
  choose(i:number){if(i>=0&&i<this.exercise.cases.length)this.index.set(i);}
  select(i:number){

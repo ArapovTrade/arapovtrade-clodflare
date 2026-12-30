@@ -1,6 +1,4 @@
 import {
-  AfterViewInit,
-  ChangeDetectorRef,
   Component,
   Inject,
   OnDestroy,
@@ -9,8 +7,6 @@ import {
   RendererFactory2,
   DOCUMENT
 } from '@angular/core';
-
-declare var AOS: any;
 
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -27,14 +23,13 @@ const PROFILE_MODIFIED = '2026-12-20T03:15:00+02:00';
     styleUrls: ['./en-home.component.scss', '../../author-profile.scss'],
     standalone: false
 })
-export class EnHomeComponent implements OnInit, AfterViewInit, OnDestroy {
+export class EnHomeComponent implements OnInit, OnDestroy {
   private renderer: Renderer2;
   constructor(
     private router: Router,
     private meta: Meta,
     private titleService: Title,
     private lang: LangService,
-    private cdr: ChangeDetectorRef,
     private rendererFactory: RendererFactory2,
     @Inject(DOCUMENT) private document: Document,
   ) {
@@ -42,7 +37,7 @@ export class EnHomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   registForm: any;
 
-  ngAfterViewInit() {}
+
   isMenuOpen = false;
 
   openMenu() {
@@ -233,16 +228,7 @@ this.meta.updateTag({
   }
   hovered: string | null = null;
 
-  refreshAOS() {
-    if (typeof AOS !== 'undefined') {
-      setTimeout(() => {
-        AOS.refresh(); // Обновление позиций AOS
-        this.cdr.detectChanges(); // Принудительное обнаружение изменений
-      }, 100); // Задержка для синхронизации
-    } else {
-      console.warn('AOS is not defined, refresh skipped');
-    }
-  }
+
 
   toggleDropdown() {
     this.dropdownOpen = !this.dropdownOpen;

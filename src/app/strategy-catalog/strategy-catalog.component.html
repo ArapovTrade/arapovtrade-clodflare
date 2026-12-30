@@ -32,8 +32,8 @@
         <summary><span class="badge">{{r.index<10?'0':''}}{{r.index}}</span><span class="rule-title"><strong>{{r.rule[0]}}</strong><small>{{r.description}}</small></span><span class="arrow" aria-hidden="true">⌄</span></summary>
         <div class="rule-inner">
          <div class="signals">
-          <div class="signal buy"><div><div class="chart-wrap" [innerHTML]="r.buySvg"></div><p class="caption">{{r.buy.date?date(r.buy.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Buy</strong><p>{{r.rule[2]}}</p></div></div>
-          <div class="signal sell"><div><div class="chart-wrap" [innerHTML]="r.sellSvg"></div><p class="caption">{{r.sell.date?date(r.sell.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Sell</strong><p>{{r.rule[3]}}</p></div></div>
+          <div class="signal buy"><div><div class="chart-wrap strategy-signal-chart"><img [src]="r.buy.src" [alt]="r.buy.alt" width="160" height="160" loading="lazy" decoding="async"><div class="strategy-signal-labels" aria-hidden="true" [innerHTML]="r.buySvg"></div></div><p class="caption">{{r.buy.date?date(r.buy.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Buy</strong><p>{{r.rule[2]}}</p></div></div>
+          <div class="signal sell"><div><div class="chart-wrap strategy-signal-chart"><img [src]="r.sell.src" [alt]="r.sell.alt" width="160" height="160" loading="lazy" decoding="async"><div class="strategy-signal-labels" aria-hidden="true" [innerHTML]="r.sellSvg"></div></div><p class="caption">{{r.sell.date?date(r.sell.date)+' · '+t.first:t.scheme}}</p></div><div class="signal-text"><strong>Sell</strong><p>{{r.rule[3]}}</p></div></div>
          </div>
          <div class="chart-legend" [attr.aria-label]="r.rule[0]">
           @if(r.legend.price.length){<div><b>{{legendLabels.price}}:</b> @for(l of r.legend.price;track $index){<span><i [style.backgroundColor]="l.color"></i>{{legendText(l.id)}}</span>}</div>}

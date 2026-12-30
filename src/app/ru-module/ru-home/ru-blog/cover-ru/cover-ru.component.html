@@ -1,26 +1,26 @@
 <div
-  class="main-container"
-  [ngStyle]="{ 'background-color': 'rgba(255,255,255,1)' }"
-  [ngClass]="{ 'light-theme-main-cont': true }"
+  class="main-container light-theme-main-cont"
+  style="background-color: rgba(255,255,255,1);"
+
 >
   <div class="author-page_section-one">
-    <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
+    <header class="header-new_block">
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+          style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: '#0C263A' }"
+          style="color: #0C263A;"
           >ArapovTrade</span
         >
       </div>
 
       <nav aria-label="Основное меню" class="nav-bar">
         <ul
-          class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-light': true }"
+          class="nav-list desktop-nav menu-item-light"
+
         >
           <li>
             <a
@@ -35,7 +35,7 @@
             <a
               routerLink="/ru/freestudying"
               (click)="closeNavigation()"
-              [ngStyle]="{ color: '#006399' }"
+              style="color: #006399;"
             >
               Бесплатное обучение
             </a>
@@ -63,7 +63,7 @@
           <button [attr.aria-label]="currentLang.toUpperCase() + ', сменить язык'" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex"
               >
@@ -76,7 +76,7 @@
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: '#0C263A' }"
+              style="color: #0C263A;"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
@@ -93,9 +93,9 @@
           <ul
             class="dropdown library-languages"
             [class.library-languages-closed]="!dropdownOpen"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 [routerLink]="languagePath('ru')"
                 queryParamsHandling="preserve"
@@ -107,7 +107,7 @@
                 >RU</a
               >
             </li>
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 [routerLink]="languagePath('uk')"
                 queryParamsHandling="preserve"
@@ -120,7 +120,7 @@
               >
             </li>
 
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 [routerLink]="languagePath('en')"
                 queryParamsHandling="preserve"
@@ -140,7 +140,7 @@
           <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex" *ngIf="!menuOpen">
               <img
@@ -165,12 +165,12 @@
   <div class="mask_drop-menu" *ngIf="menuOpen">
     <div
       class="menu-dropdown"
-      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
+      style="background: rgba(255, 255, 255, 1);"
     >
       <ul>
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <a
             routerLink="/ru/main"
@@ -181,8 +181,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <a
             routerLink="/ru/freestudying"
@@ -193,8 +193,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <a routerLink="/ru" (click)="closeNavigation()">
             ОБ АВТОРЕ
@@ -202,8 +202,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <a
             routerLink="/ru/studying"
@@ -214,8 +214,8 @@
         </li>
 
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <a
             routerLink="/ru/books"
@@ -225,8 +225,8 @@
           </a>
         </li>
         <li
-          [ngStyle]="{ color: '#0C263A' }"
-          [ngClass]="{ 'drop-light': true }"
+          style="color: #0C263A;"
+          class="drop-light"
         >
           <button type="button" class="library-help" (click)="menuOpen = false; contactDialog.open()">Помощь</button>
         </li>
@@ -252,7 +252,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+                style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -377,7 +377,7 @@
         </div>
     </div>
     <div
-      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
+      class="bg-shapes-footer bg-shapes-footer-light"
     ></div>
   </footer>
 </div>

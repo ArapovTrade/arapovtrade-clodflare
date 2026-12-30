@@ -1,45 +1,45 @@
 <div
   class="main-container"
-  [ngStyle]="{ 'background-color': '#FFFFFF' }"
+  style="background-color: #FFFFFF;"
 >
   <div class="mask_drop-menu" *ngIf="menuOpen" style="margin-top: 40px">
     <div
       class="menu-dropdown"
-      [ngStyle]="{ background: 'rgba(255, 255, 255, 1)' }"
+      style="background: rgba(255, 255, 255, 1);"
     >
       <ul>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/main"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             ГЛАВНАЯ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/freestudying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             БЕСПЛАТНОЕ ОБУЧЕНИЕ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             ОБ АВТОРЕ
           </a>
         </li>
-        <li [ngClass]="{ 'drop-light': true }">
+        <li class="drop-light">
           <a
             routerLink="/ru/studying"
             (click)="closeNavigation()"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             КУРСЫ ТРЕЙДИНГА
           </a>
@@ -49,23 +49,23 @@
   </div>
 
   <div class="author-page_section-one">
-    <header class="header-new_block" data-aos="fade-down" data-aos-delay="300">
+    <header class="header-new_block">
       <div class="header-logo-block">
         <div
           class="header-logo"
-          [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+          style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
         ></div>
         <span
           class="loog-text"
-          [ngStyle]="{ color: '#0C263A' }"
+          style="color: #0C263A;"
           >ArapovTrade</span
         >
       </div>
 
       <nav aria-label="Основное меню" class="nav-bar">
         <ul
-          class="nav-list desktop-nav"
-          [ngClass]="{ 'menu-item-light': true }"
+          class="nav-list desktop-nav menu-item-light"
+
         >
           <li>
             <a
@@ -104,7 +104,7 @@
           <button aria-label="Язык" [attr.aria-expanded]="dropdownOpen"
             class="lang-btn"
             (click)="menuOpen = false; toggleDropdown()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex"
               >
@@ -116,7 +116,7 @@
             </span>
             <span
               class="code"
-              [ngStyle]="{ color: '#0C263A' }"
+              style="color: #0C263A;"
               >{{ currentLang.toUpperCase() }}</span
             >
             <span class="arrow flex"
@@ -132,9 +132,9 @@
           <ul
             class="dropdown"
             *ngIf="dropdownOpen"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/uk/books"
                 (click)="selectLang('ua'); closeNavigation()"
@@ -142,7 +142,7 @@
                 UA
               </a>
             </li>
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/ru/books"
                 (click)="selectLang('ru'); closeNavigation()"
@@ -150,7 +150,7 @@
                 RU
               </a>
             </li>
-            <li [ngClass]="{ 'drop-light': true }">
+            <li class="drop-light">
               <a
                 routerLink="/en/books"
                 (click)="selectLang('en'); closeNavigation()"
@@ -166,7 +166,7 @@
           <button aria-label="Меню" [attr.aria-expanded]="menuOpen"
             class="menu-btn"
             (click)="toggleMenu()"
-            [ngStyle]="{ background: '#DBE2E7' }"
+            style="background: #DBE2E7;"
           >
             <span class="icon flex" *ngIf="!menuOpen">
 
@@ -189,19 +189,19 @@
         </div>
       </div>
     </header>
-    <main class="author-page_main-block" data-aos="fade-up" data-aos-delay="300">
+    <main class="author-page_main-block">
       <div class="author-page_main-block_text-block">
         <div class="author-page_main-block_title-block">
           <h1
-            class=" "
-            [ngStyle]="{ color: '#0C263A' }"
-            [ngClass]="{ 'gradient-blue_author-page': true }"
+            class="gradient-blue_author-page"
+            style="color: #0C263A;"
+
           >
             Список книг по трейдингу
           </h1>
           <p
             class="book_page-text"
-            [ngStyle]="{ color: '#0C263A' }"
+            style="color: #0C263A;"
           >
             «<a
               style="text-decoration: underline !important"
@@ -223,9 +223,9 @@
             <div class="item-flex">
               <!-- Frist book -->
               <div
-                class="artickle-block_item shadow-box-featured"
-                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
-                [ngStyle]="{ background: '#ffffff' }"
+                class="artickle-block_item shadow-box-featured shadow-box-light"
+
+                style="background: #ffffff;"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -255,7 +255,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: '#0C263A' }"
+                      style="color: #0C263A;"
                     >
                       <span itemprop="headline"
                         >Основы трейдинга. Устройство рынка
@@ -267,7 +267,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: '#0C263A' }"
+                    style="color: #0C263A;"
                   >
                     <a
                       [routerLink]="'osnovy-treydinga'"
@@ -276,8 +276,8 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
-                        [ngStyle]="{ color: '#0C263A' }"
+                        class="read_more-text read_more-text-light"
+                        style="color: #0C263A;"
                       >
                         Читать дальше
 
@@ -295,9 +295,9 @@
               <!-- Second Book -->
 
               <div
-                class="artickle-block_item shadow-box-featured"
-                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
-                [ngStyle]="{ background: '#ffffff' }"
+                class="artickle-block_item shadow-box-featured shadow-box-light"
+
+                style="background: #ffffff;"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -326,7 +326,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: '#0C263A' }"
+                      style="color: #0C263A;"
                     >
                       <span itemprop="headline"
                         >Основы трейдинга. Том 2. Технический анализ
@@ -338,7 +338,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: '#0C263A' }"
+                    style="color: #0C263A;"
                   >
                     <a
                       [routerLink]="'osnovy-treydinga-tom-two'"
@@ -347,8 +347,8 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
-                        [ngStyle]="{ color: '#0C263A' }"
+                        class="read_more-text read_more-text-light"
+                        style="color: #0C263A;"
                       >
                         Читать дальше
 
@@ -366,9 +366,9 @@
               <!-- third book -->
 
               <div
-                class="artickle-block_item shadow-box-featured"
-                [ngClass]="{ 'artickle-block_item': true, 'shadow-box-light': true }"
-                [ngStyle]="{ background: '#ffffff' }"
+                class="artickle-block_item shadow-box-featured shadow-box-light"
+
+                style="background: #ffffff;"
               >
                 <div class="free-courses_item_container">
                   <div class="free-courses_item_img">
@@ -397,7 +397,7 @@
                   <div class="free-courses_item-title_block">
                     <span
                       class="free-courses_item-title"
-                      [ngStyle]="{ color: '#0C263A' }"
+                      style="color: #0C263A;"
                     >
                       <span itemprop="headline"
                         >Психология трейдинга: Как управлять эмоциями и мыслить
@@ -408,7 +408,7 @@
 
                   <div
                     class="free-courses_item_descr"
-                    [ngStyle]="{ color: '#0C263A' }"
+                    style="color: #0C263A;"
                   >
                     <a
                       [routerLink]="'psihologiya-treydinga'"
@@ -417,8 +417,8 @@
                       itemprop="url"
                     >
                       <span
-                        [ngClass]="{ 'read_more-text': true, 'read_more-text-light': true }"
-                        [ngStyle]="{ color: '#0C263A' }"
+                        class="read_more-text read_more-text-light"
+                        style="color: #0C263A;"
                       >
                         Читать дальше
 
@@ -441,11 +441,11 @@
     <div class="coins"></div>
     <div
       class="author-page_main-block_bg"
-      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-light.webp) no-repeat center' }"
+      style="background: url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-light.webp) no-repeat center;"
     ></div>
     <div
       class="author-page_main-block_bg-image"
-      [ngStyle]="{ background: 'url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image-light.webp) no-repeat' }"
+      style="background: url(/assets/redesignArapovTrade/img/author-webp/author-page_main-block_bg-image-light.webp) no-repeat;"
     ></div>
   </div>
 
@@ -458,7 +458,7 @@
             <div class="header-logo-block">
               <div
                 class="header-logo hhd"
-                [ngStyle]="{ background: 'url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center' }"
+                style="background: url(assets/redesignArapovTrade/img/logo-new-light.png) no-repeat center;"
               ></div>
               <span class="loog-text hg">ArapovTrade</span>
             </div>
@@ -575,7 +575,7 @@
       </div>
     </div>
     <div
-      [ngClass]="{ 'bg-shapes-footer': true, 'bg-shapes-footer-light': true }"
+      class="bg-shapes-footer bg-shapes-footer-light"
     ></div>
   </footer>
 </div>

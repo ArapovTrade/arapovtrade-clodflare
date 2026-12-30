@@ -2,17 +2,12 @@ import {
   Component,
   OnInit,
   HostListener,
-  AfterViewInit,
-  ChangeDetectorRef,
   Inject,
   OnDestroy,
   DOCUMENT
 } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-
-declare var AOS: any;
-
 
 @Component({
     selector: 'app-psychologiya-treydinga-en',
@@ -21,16 +16,15 @@ declare var AOS: any;
     standalone: false
 })
 export class PsychologiyaTreydingaEnComponent
-  implements OnInit, AfterViewInit, OnDestroy
+  implements OnInit, OnDestroy
 {
   constructor(
     private meta: Meta,
     private router: Router,
-    private cdr: ChangeDetectorRef,
     @Inject(DOCUMENT) private document: Document,
   ) {}
 
-  ngAfterViewInit() {}
+
 
   languages = ['ua', 'en', 'ru']; // какие языки нужны
   currentLang = 'en';

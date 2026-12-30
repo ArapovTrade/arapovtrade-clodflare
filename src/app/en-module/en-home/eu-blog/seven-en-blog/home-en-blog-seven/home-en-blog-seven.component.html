@@ -81,16 +81,14 @@
 
 
              <div
-               class=""
-               [ngClass]="{
-                 'next-page-block': true,
-               }"
-               [ngStyle]="{ background: 'rgba(255, 255, 255, 0.05)', border: 'rgba(0, 130, 204, 0.15)' }"
+               class="next-page-block"
+
+               style="background: rgba(255, 255, 255, 0.05); border: rgba(0, 130, 204, 0.15);"
              >
                <a
                  [routerLink]="navigation.previous" rel="prev"
-                 [ngClass]="{ previous_page: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
+                 class="previous_page shadow-box-light"
+                 style="border: 1px solid rgba(0, 130, 204, 0.15);"
                >
                  <svg
                    class="previous_page_svg"
@@ -116,8 +114,8 @@
                </a>
                <a
                  [routerLink]="navigation.next" rel="next"
-                 [ngClass]="{ next_page: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ border: '1px solid rgba(0, 130, 204, 0.15)' }"
+                 class="next_page shadow-box-light"
+                 style="border: 1px solid rgba(0, 130, 204, 0.15);"
                >
                  <span class="previous_page_text-block">
                    NEXT <span class="page_none_block">ARTICLE</span>
@@ -146,16 +144,16 @@
                <!-- //Groups -->
                <div class="groups_phone">
                  <div
-                   [ngClass]="{ 'side-bar_groups-wrapper': true, 'shadow-box-light': true }"
-                   [ngStyle]="{ background: '#ffffff' }"
+                   class="side-bar_groups-wrapper shadow-box-light"
+                   style="background: #ffffff;"
                  >
                    <div
                      class="side-bar_groups-title"
-                     [ngStyle]="{ color: '#0C263A' }"
+                     style="color: #0C263A;"
                    >
                      Filter by category
                      <hr
-                       [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                       style="border: 1px solid #0082CC; width: 100%;"
                      />
                    </div>
 
@@ -165,15 +163,9 @@
 
 
                      <label
-                       [ngStyle]="{ color: checkedGroup.includes(group)
-                           ? false
-                             ? '#FFCD29'
-                             : '#0082CC'
-                           : false
-                             ? '#ffffff'
-                             : '#0C263A' }"
-                       [ngClass]="{ 'side-bar_groups-item': true, 'side-bar_groups-item_light': true }"
-                       [ngStyle]="{ color: '#0C263A' }"
+                       [ngStyle]="{ color: checkedGroup.includes(group) ? '#0082CC' : '#0C263A' }"
+                       class="side-bar_groups-item side-bar_groups-item_light"
+                       style="color: #0C263A;"
                      >
                        <input
                          type="checkbox"
@@ -196,16 +188,16 @@
 
                <!-- Random pages -->
                <div
-                 [ngClass]="{ 'side-bar_groups-wrapper': true, 'random-pages_container': true, 'shadow-box-light': true }"
-                 [ngStyle]="{ background: '#ffffff' }"
+                 class="side-bar_groups-wrapper random-pages_container shadow-box-light"
+                 style="background: #ffffff;"
                >
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: '#0C263A' }"
+                   style="color: #0C263A;"
                  >
                    Popular
                    <hr
-                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                     style="border: 1px solid #0082CC; width: 100%;"
                    />
                  </div>
 
@@ -227,8 +219,8 @@
                          class="article-img"
                        />
                        <span
-                         class="article-title"
-                         [ngClass]="{ 'article-title_light': true }"
+                         class="article-title article-title_light"
+
                        >
                          {{ article.titleEn }}
                        </span>
@@ -242,8 +234,8 @@
 
 
                <div
-                 [ngClass]="{ 'side-bar_groups-wrapper': true, our_projects_container: true, 'shadow-box-light': true }"
-                 [ngStyle]="{ color: '#ffffff' }"
+                 class="side-bar_groups-wrapper our_projects_container shadow-box-light"
+                 style="color: #ffffff;"
                >
 
                  <div class="banner">
@@ -255,11 +247,11 @@
                  <div class="mask-our_project"></div>
                  <div
                    class="side-bar_groups-title"
-                   [ngStyle]="{ color: '#ffffff' }"
+                   style="color: #ffffff;"
                  >
                    Our projects are available to everyone
                    <hr
-                     [ngStyle]="{ border: '1px solid #0082CC', width: '100%' }"
+                     style="border: 1px solid #0082CC; width: 100%;"
                    />
                  </div>
 
@@ -267,7 +259,7 @@
                  <div class="our_projects_block">
                    <div
                      class="our_projects_title"
-                     [ngStyle]="{ color: '#ffffff' }"
+                     style="color: #ffffff;"
                    >
                      Choose a topic that interests you and start learning
                    </div>

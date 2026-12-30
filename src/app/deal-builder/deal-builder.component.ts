@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,ViewChild,afterNextRender,computed,inject,signal} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {DEAL_COPY} from './deal-builder.copy';
@@ -68,8 +69,8 @@ export class DealBuilderComponent implements OnDestroy{
  ngOnDestroy(){this.observer?.disconnect();if(this.storageListener)this.doc.defaultView?.removeEventListener('storage',this.storageListener);}
  get t(){return DEAL_COPY[this.language]??DEAL_COPY.ru;}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
- format(v:number,digits=2){return new Intl.NumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(v)<.5*10**(-digits)?0:v);}
- formatPrice(v:number){return new Intl.NumberFormat(this.locale,{maximumFractionDigits:2}).format(v);}
+ format(v:number,digits=2){return cachedNumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(v)<.5*10**(-digits)?0:v);}
+ formatPrice(v:number){return cachedNumberFormat(this.locale,{maximumFractionDigits:2}).format(v);}
  signed(v:number){return (v>0?'+':'')+this.format(v);}
  private mergeExternal(storage:Storage,preserveActive:boolean){
   const remote=readDealProgress(storage);

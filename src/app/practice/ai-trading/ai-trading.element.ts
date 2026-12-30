@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {coinloreCandles as DATA} from '../replay/coinlore-candles.data';
 import {AiDecision,AiEvaluation,AiFilter,AiHorizon,AiLanguage,AiTrial,AI_HORIZONS,PRIMARY_HORIZON,aiStatistics,evaluateTrial,normalization,validateTrials} from './ai-trading.model';
 import {AI_COPY} from './ai-trading.copy';
@@ -38,7 +39,7 @@ class AiTradingElement extends HTMLElement{
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
  get selected(){return TRIALS[this.s.chosen];}
  get evaluation(){return evaluateTrial(DATA,this.selected,this.s.h);}
- number(x:number|null,digits=2){return x===null?'—':new Intl.NumberFormat(this.locale,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(x);}
+ number(x:number|null,digits=2){return x===null?'—':cachedNumberFormat(this.locale,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(x);}
  price(x:number|null){return x===null?'—':this.number(x)+' $';}
  pct(x:number|null){return x===null?'—':(x>0?'+':'')+this.number(x)+'%';}
  date(i:number,short=false){const str=DATA[i]?.[0];if(!str)return '—';const [y,m,d]=str.split('-');return short?(this.language==='en'?m+'/'+d:d+'.'+m):this.language==='en'?y+'-'+m+'-'+d:d+'.'+m+'.'+y;}

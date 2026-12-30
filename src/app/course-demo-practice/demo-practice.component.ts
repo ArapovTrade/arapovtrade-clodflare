@@ -1,3 +1,4 @@
+import {cachedNumberFormat} from '../servises/cached-number-format';
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,afterNextRender,inject,signal,computed} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {Lang,demoCopy} from './demo-practice.copy';
@@ -29,7 +30,7 @@ export class DemoPracticeComponent implements OnDestroy{
  ngOnDestroy(){if(this.hashListener)this.doc.defaultView?.removeEventListener('hashchange',this.hashListener);}
  get t(){return demoCopy[this.lang];}
  get locale(){return this.lang==='ru'?'ru-RU':this.lang==='uk'?'uk-UA':'en-US';}
- format(value:number){return new Intl.NumberFormat(this.locale,{maximumFractionDigits:0}).format(value)+' USD';}
+ format(value:number){return cachedNumberFormat(this.locale,{maximumFractionDigits:0}).format(value)+' USD';}
  signed(value:number){return (value>0?'+':value<0?'−':'')+this.format(Math.abs(value));}
  toggle(e:Event){this.opened.set((e.currentTarget as HTMLDetailsElement).open);}
  open(){this.account.update(openLong);}
