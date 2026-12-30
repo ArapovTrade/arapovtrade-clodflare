@@ -4675,3 +4675,8 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   .library-search-link { width:34px; height:34px; }
   .library-search-link svg { width:21px; height:21px; }
 }
+
+/* Make the visible single-link CTA and editorial card match their hit area. */
+.author-page_section-one .authot_button_block>div.btn-section-one:has(>a:only-child){position:relative}
+.author-page_section-one .authot_button_block>div.btn-section-one>a:only-child,.open-ecosystem_card .frame_block-link{position:static}
+.author-page_section-one .authot_button_block>div.btn-section-one>a:only-child::after,.open-ecosystem_card .frame_block-link::after{content:"";position:absolute;inset:0;z-index:1}
