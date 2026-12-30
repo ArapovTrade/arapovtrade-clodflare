@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../article-visual-practice/topics/can-you-lose-more-than-you-invest-in-trading';
 import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { Component } from '@angular/core';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
@@ -8,4 +9,5 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
     templateUrl: './can-you-lose-more-than-you-invest-in-trading.component.html',
     styleUrl: '../../../../library-article/beginner-guides.scss'
 })
-export class BeginnerDebtUkComponent {}
+export class BeginnerDebtUkComponent {
+  readonly articlePracticeData = practiceForArticle;}

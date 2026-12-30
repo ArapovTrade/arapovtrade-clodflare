@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../../article-visual-practice/topics/stablecoins-tether';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -24,6 +25,7 @@ import { Router } from '@angular/router';
     standalone: false
 })
 export class HomeUkBlogEighteenComponent implements OnInit {
+  readonly articlePracticeData = practiceForArticle;
   readonly navigation = injectArticleNavigation();
 
   constructor(

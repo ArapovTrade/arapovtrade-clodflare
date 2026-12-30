@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../../article-visual-practice/topics/memecoins';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -24,6 +25,7 @@ import { ArticlesService } from '../../../../../servises/articles.service';
     standalone: false
 })
 export class HomeRuBlogSeventeenComponent implements OnInit {
+  readonly articlePracticeData = practiceForArticle;
   readonly navigation = injectArticleNavigation();
 
   constructor(

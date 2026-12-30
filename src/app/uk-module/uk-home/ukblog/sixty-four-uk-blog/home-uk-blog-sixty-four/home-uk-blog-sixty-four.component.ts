@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../../article-visual-practice/topics/practic';
 import { libraryProjects } from '../../../../../servises/library-projects';
 import { injectArticleNavigation } from '../../../../../servises/article-navigation';
 import {
@@ -25,6 +26,7 @@ import { ActivatedRoute } from '@angular/router';
     standalone: false
 })
 export class HomeUkBlogSixtyFourComponent {
+  readonly articlePracticeData = practiceForArticle;
   readonly navigation = injectArticleNavigation();
 
   constructor(

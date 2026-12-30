@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../article-visual-practice/topics/how-to-stop-overtrading';
 import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { Component } from '@angular/core';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
@@ -8,4 +9,5 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
     templateUrl: './how-to-stop-overtrading.component.html',
     styleUrl: '../../../../library-article/beginner-guides.scss'
 })
-export class OvertradingUkComponent {}
+export class OvertradingUkComponent {
+  readonly articlePracticeData = practiceForArticle;}

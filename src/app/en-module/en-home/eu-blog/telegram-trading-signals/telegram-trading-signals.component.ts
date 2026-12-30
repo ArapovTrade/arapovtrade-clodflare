@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../article-visual-practice/topics/telegram-trading-signals';
 import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { Component } from '@angular/core';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
@@ -8,4 +9,5 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
     templateUrl: './telegram-trading-signals.component.html',
     styleUrl: '../../../../library-article/beginner-guides.scss'
 })
-export class BeginnerSignalsEnComponent {}
+export class BeginnerSignalsEnComponent {
+  readonly articlePracticeData = practiceForArticle;}

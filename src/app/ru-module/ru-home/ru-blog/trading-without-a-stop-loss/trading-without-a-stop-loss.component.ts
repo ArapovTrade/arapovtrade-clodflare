@@ -1,3 +1,4 @@
+import { practiceForArticle } from '../../../../article-visual-practice/topics/trading-without-a-stop-loss';
 import { ArticleVisualPracticeComponent } from '../../../../article-visual-practice/article-visual-practice.component';
 import { Component } from '@angular/core';
 import { LibraryArticleComponent } from '../../../../library-article/library-article.component';
@@ -8,4 +9,5 @@ import { LibraryArticleComponent } from '../../../../library-article/library-art
     templateUrl: './trading-without-a-stop-loss.component.html',
     styleUrl: '../../../../library-article/beginner-guides.scss'
 })
-export class NoStopLossRuComponent {}
+export class NoStopLossRuComponent {
+  readonly articlePracticeData = practiceForArticle;}

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, afterNextRender, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { articlePractices, practiceLabels, type ArticlePracticeKey, type PracticeLang, type PracticeSeries } from './article-visual-practice.data';
+import type { ArticlePractice, ArticlePracticeKey, PracticeLang, PracticeSeries } from './article-visual-practice.data';
+import { practiceLabels } from './article-visual-practice-labels';
 
 @Component({
  selector:'app-article-visual-practice',standalone:true,
@@ -11,6 +12,7 @@ import { articlePractices, practiceLabels, type ArticlePracticeKey, type Practic
 export class ArticleVisualPracticeComponent implements OnDestroy {
  @Input({required:true}) kind!:ArticlePracticeKey;
  @Input({required:true}) lang:PracticeLang='ru';
+ @Input({required:true}) exercise!:ArticlePractice;
 
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
@@ -33,7 +35,6 @@ export class ArticleVisualPracticeComponent implements OnDestroy {
  ngOnDestroy(){if(this.hashListener)this.doc.defaultView?.removeEventListener('hashchange',this.hashListener);this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-article-practice-visible');}
  private syncDock(){this.host.nativeElement.toggleAttribute('data-article-practice-visible',this.opened()&&this.bodyInView);}
  get t(){return practiceLabels[this.lang];}
- get exercise(){return articlePractices[this.kind];}
  get scenario(){return this.exercise.cases[this.index()];}
  get answer(){return this.answers()[this.index()]??null;}
  get chartVisible(){return !this.scenario.hideChart&&(!this.scenario.revealChart||this.answer!==null);}
