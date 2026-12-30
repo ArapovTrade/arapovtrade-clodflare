@@ -13,6 +13,8 @@ const COPY={
 })
 export class FaqExplorerComponent {
  private readonly host=inject(ElementRef<HTMLElement>);
+ private pendingIndex?: Promise<void>;
+ private topicScrollRequest=0;
  readonly lang=input.required<'ru'|'uk'|'en'>();
  readonly dark=input(false);
  readonly copy=computed(()=>COPY[this.lang()]);
@@ -32,21 +34,34 @@ export class FaqExplorerComponent {
  href(entry:FaqEntry){return '/'+this.lang()+'/freestudying/trading-faq-'+entry.category+'#'+entry.id;}
  chooseQuery(q:string){this.query.set(q.slice(0,160));this.limit.set(6);if(this.searching())void this.load();}
  chooseCategory(c:string){this.category.set(this.catalog().some(x=>x.id===c)?c:'');this.limit.set(6);if(this.searching())void this.load();}
- openTopic(event:MouseEvent,id:string){
+ async openTopic(event:MouseEvent,id:string){
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
-  event.preventDefault();this.query.set('');this.chooseCategory(id);
-  this.host.nativeElement.scrollIntoView({block:'start',behavior:'auto'});
+  event.preventDefault();
+  const request=++this.topicScrollRequest;
+  this.query.set('');this.chooseCategory(id);
+  // The result list is above the clicked card. Let it finish rendering before
+  // measuring the destination, otherwise Safari can jump as its height changes.
+  await this.load();
+  const view=this.host.nativeElement.ownerDocument.defaultView;
+  if(!view)return;
+  view.requestAnimationFrame(()=>view.requestAnimationFrame(()=>{
+   const host=this.host.nativeElement;
+   if(request!==this.topicScrollRequest||!host.isConnected)return;
+   const reduceMotion=view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   view.scrollTo({top:Math.max(0,host.getBoundingClientRect().top+view.scrollY-94),behavior:reduceMotion?'auto':'smooth'});
+  }));
  }
  quick(q:string){this.category.set('');this.chooseQuery(q);}
  showMore(){this.limit.update(v=>v+6);}
  clear(){this.query.set('');this.category.set('');this.limit.set(6);}
- async load(){
-   if(this.index()||this.loading())return;
+ load(): Promise<void>{
+   if(this.index())return Promise.resolve();
+   if(this.pendingIndex)return this.pendingIndex;
    this.loading.set(true);this.error.set(false);
-   try{
-    const module=await (this.lang()==='ru'?import('./faq-index.ru'):this.lang()==='uk'?import('./faq-index.uk'):import('./faq-index.en'));
-    this.index.set(module.FAQ_INDEX);
-   }catch{this.error.set(true);}
-   finally{this.loading.set(false);}
+   const module=this.lang()==='ru'?import('./faq-index.ru'):this.lang()==='uk'?import('./faq-index.uk'):import('./faq-index.en');
+   this.pendingIndex=module.then(m=>{this.index.set(m.FAQ_INDEX);})
+    .catch(()=>{this.error.set(true);})
+    .finally(()=>{this.loading.set(false);this.pendingIndex=undefined;});
+   return this.pendingIndex;
  }
 }

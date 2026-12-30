@@ -5,7 +5,7 @@ import { injectTargetScroll } from './target-scroll';
 
 @Component({
   standalone: true,
-  template: '<div id="anchor-test"></div><details class="article-fold-section"><summary><h2 id="fold-anchor">Section</h2></summary><p>Body</p></details>',
+  template: '<div id="anchor-test"></div><details class="article-fold-section"><summary><h2 id="fold-anchor">Section</h2></summary><p>Body</p></details><section id="faq-topic-test" class="faq-reading-topic"><details class="faq-topic-disclosure"><summary>Topic</summary><div class="faq-item" id="faq-question-test"><details class="faq-question-disclosure"><summary><h3 id="faq-legacy-test">Question</h3></summary><p>Answer</p></details></div></details></section>',
 })
 class ScrollHost {
   readonly shell = injectTargetScroll(80);
@@ -50,6 +50,22 @@ describe('Scroll targets', () => {
     fixture.detectChanges();
     expect(measure).toHaveBeenCalled();
     expect(details.open).toBeTrue();
+  });
+
+  it('opens nested FAQ disclosures before measuring a legacy question anchor', () => {
+    const fixture = TestBed.createComponent(ScrollHost);
+    const topic = fixture.nativeElement.querySelector('.faq-topic-disclosure') as HTMLDetailsElement;
+    const question = fixture.nativeElement.querySelector('.faq-question-disclosure') as HTMLDetailsElement;
+    const heading = fixture.nativeElement.querySelector('#faq-legacy-test') as HTMLElement;
+    spyOn(window, 'scrollTo');
+    const measure = spyOn(heading, 'getBoundingClientRect').and.callFake(() => {
+      expect(topic.open).toBeTrue();
+      expect(question.open).toBeTrue();
+      return new DOMRect(0, 240);
+    });
+    fixture.componentInstance.article('faq-legacy-test');
+    fixture.detectChanges();
+    expect(measure).toHaveBeenCalled();
   });
 
   it('keeps native modified clicks and only navigates to a new fragment', () => {

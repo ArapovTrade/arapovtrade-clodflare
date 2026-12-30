@@ -1,3 +1,4 @@
+@use "../../../../../faq-explorer/faq-category" as faqCategory;
 .hero-section {
     background: url(/assets/img/content/trading-faq-getting-started.jpg) no-repeat bottom right;
     @media (max-width: 766px) {
@@ -981,3 +982,5 @@ letter-spacing: 0px;
     margin-top: 2.5rem;
   }
 }
+
+@include faqCategory.category;

@@ -23,6 +23,12 @@ class TargetScroll {
       // Reveal the native article accordion before measuring a deep link.
       const fold = target.closest<HTMLDetailsElement>('details.article-fold-section');
       if (fold) fold.open = true;
+      // A FAQ deep link must open the containing topic and the exact question,
+      // including older localized question-heading IDs.
+      const faqTopic = target.closest('.faq-reading-topic')?.querySelector<HTMLDetailsElement>(':scope > details.faq-topic-disclosure');
+      if (faqTopic) faqTopic.open = true;
+      const faqQuestion = target.closest('.faq-item')?.querySelector<HTMLDetailsElement>(':scope > details.faq-question-disclosure');
+      if (faqQuestion) faqQuestion.open = true;
       if (offset === undefined) {
         // A large change in document height or a quick Back can cancel a
         // smooth scroll. Position the results as soon as the list is rendered.

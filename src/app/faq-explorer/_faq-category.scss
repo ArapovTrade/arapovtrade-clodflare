@@ -1,0 +1,244 @@
+@mixin category {
+  // Category pages reuse the existing course interaction. All answers stay in
+  // the initial server-rendered HTML; native details need no JS or fetch.
+  .hero-section {
+    height: 155px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 1170px;
+    margin: 12px auto 0;
+    border-radius: 17px;
+    background-size: cover !important;
+    background-position: center 42% !important;
+  }
+  .free-courses_main-container { margin: 11px 0 !important; }
+  .free-courses_main-container main header h1 {
+    font-size: clamp(27px,3.1vw,44px) !important;
+    line-height: 1.17 !important;
+    margin: 0 0 16px !important;
+    text-align: left !important;
+  }
+  .faq-reading.faq-accordion-reading {
+    --faq-ink: #0c263a;
+    --faq-muted: #456575;
+    --faq-accent: #0073b3;
+    --faq-edge: #c9d7df;
+    --faq-panel: #fff;
+    --faq-glass: linear-gradient(150deg,#fffefa,#f2f0e9);
+    --faq-glass-edge: #d7d6ce;
+    --faq-glass-shadow: inset 1px 2px 3px rgba(255,255,255,.98),inset -1px -2px 3px rgba(73,71,62,.12),0 3px 8px rgba(25,50,65,.10);
+    --faq-active: #f1f8fc;
+    --faq-shadow: 0 3px 8px rgba(12,38,58,.085);
+    width: 100%;
+    min-width: 0;
+  }
+  :host-context(.dark-theme-main-cont) .faq-reading.faq-accordion-reading {
+    --faq-ink: #edf5fa;
+    --faq-muted: #c4d3dc;
+    --faq-accent: #ffcf46;
+    --faq-edge: #527086;
+    --faq-panel: #19384d;
+    --faq-glass: linear-gradient(150deg,#2c3e4c,#233441);
+    --faq-glass-edge: #526270;
+    --faq-glass-shadow: inset 0 1px 2px rgba(255,255,255,.12),0 3px 8px rgba(0,0,0,.20);
+    --faq-active: #213f53;
+    --faq-shadow: 0 3px 8px rgba(0,0,0,.2);
+  }
+  .faq-accordion-reading .faq-category-intro {
+    border: 1px solid var(--faq-edge);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 0 0 16px;
+    box-shadow: var(--faq-shadow);
+  }
+  .faq-accordion-reading .faq-category-intro > p {
+    margin: 0 !important;
+    line-height: 1.55 !important;
+  }
+  .faq-accordion-reading .faq-category-intro > p + p {
+    margin-top: 12px !important;
+  }
+  .faq-accordion-reading .faq-category-intro > p:first-child a {
+    display: inline-block;
+    color: var(--faq-accent) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .faq-accordion-reading .faq-category-intro > p:first-child a::before {
+    content: '← ';
+  }
+  .faq-reading.faq-accordion-reading .faq-reading-topic,
+  .faq-reading.faq-accordion-reading .faq-reading-nav {
+    margin: 11px 0 !important;
+    scroll-margin-top: 95px;
+  }
+  .faq-reading.faq-accordion-reading .faq-topic-disclosure,
+  .faq-reading.faq-accordion-reading .faq-reading-navigation {
+    border: 1px solid var(--faq-edge);
+    border-radius: 13px;
+    box-shadow: var(--faq-glass-shadow);
+    background: var(--faq-glass);
+    border-color: var(--faq-glass-edge);
+    min-width: 0;
+  }
+  .faq-accordion-reading .faq-topic-disclosure > summary,
+  .faq-accordion-reading .faq-reading-navigation > summary,
+  .faq-accordion-reading .faq-question-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    list-style: none;
+    cursor: pointer;
+    min-width: 0;
+    padding: 13px 15px;
+    min-height: 55px;
+    box-sizing: border-box;
+    touch-action: manipulation;
+  }
+  .faq-accordion-reading summary::-webkit-details-marker { display: none; }
+  .faq-accordion-reading summary::marker { content: ''; }
+  .faq-accordion-reading summary:focus-visible {
+    outline: 2px solid var(--faq-accent);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+  .faq-accordion-reading .faq-topic-disclosure > summary h2,
+  .faq-accordion-reading .faq-reading-navigation > summary h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    font: 500 21px/1.35 Lato,Arial,sans-serif !important;
+    text-align: left !important;
+    color: var(--faq-ink) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--faq-ink) !important;
+  }
+  .faq-accordion-reading .faq-topic-count {
+    flex: 0 0 auto;
+    color: var(--faq-muted);
+    white-space: nowrap;
+    font: 600 13px/1.5 Lato,Arial,sans-serif;
+    border: 1px solid var(--faq-edge);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .faq-accordion-reading .faq-reading-chevron {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+    border: solid var(--faq-accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin: 0 3px 4px 0;
+  }
+  .faq-accordion-reading details[open] > summary > .faq-reading-chevron {
+    transform: rotate(225deg);
+    margin-top: 6px;
+  }
+  .faq-accordion-reading .faq-topic-disclosure[open] > summary,
+  .faq-accordion-reading .faq-reading-navigation[open] > summary {
+    background: var(--faq-glass);
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid var(--faq-edge);
+  }
+  .faq-accordion-reading .faq-topic-body,
+  .faq-accordion-reading .faq-reading-navigation-body {
+    padding: 12px;
+    min-width: 0;
+    background: var(--faq-panel);
+    border-radius: 0 0 12px 12px;
+  }
+  .faq-reading.faq-accordion-reading .faq-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0;
+    scroll-margin-top: 95px;
+  }
+  .faq-reading.faq-accordion-reading .faq-item + .faq-item {
+    margin-top: 8px !important;
+  }
+  .faq-accordion-reading .faq-question-disclosure {
+    border: 1px solid var(--faq-edge);
+    border-radius: 10px;
+    background: var(--faq-glass);
+    border-color: var(--faq-glass-edge);
+    box-shadow: var(--faq-glass-shadow);
+    overflow: hidden;
+  }
+  .faq-accordion-reading .faq-question-disclosure > summary {
+    padding: 12px 13px;
+    min-height: 48px;
+  }
+  .faq-accordion-reading .faq-question-disclosure > summary h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    font: 600 17px/1.45 Lato,Arial,sans-serif !important;
+    text-align: left !important;
+    color: var(--faq-ink) !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--faq-ink) !important;
+  }
+  .faq-accordion-reading .faq-question-disclosure[open] > summary {
+    background: var(--faq-glass);
+    border-bottom: 1px solid var(--faq-edge);
+  }
+  .faq-accordion-reading .faq-answer-body {
+    padding: 13px 14px 15px;
+    overflow-wrap: anywhere;
+    background: var(--faq-panel);
+  }
+  .faq-reading.faq-accordion-reading .faq-answer-body .faq-topic-label {
+    margin: 0 0 6px !important;
+    color: var(--faq-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .faq-reading.faq-accordion-reading .faq-answer-body > p:not(.faq-topic-label) {
+    margin: 0 !important;
+    font: 400 16px/1.6 Lato,Arial,sans-serif !important;
+  }
+  .faq-reading.faq-accordion-reading .faq-answer-body > p.faq-source {
+    margin: 12px 0 0 !important;
+    font-size: 14px !important;
+  }
+  .faq-accordion-reading .faq-answer-body .faq-source a {
+    color: var(--faq-accent) !important;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .faq-reading.faq-accordion-reading .faq-reading-navigation-body ul {
+    gap: 9px !important;
+    margin: 0 !important;
+  }
+  .faq-reading.faq-accordion-reading .faq-reading-navigation-body li a {
+    display: block;
+    border: 1px solid var(--faq-edge);
+    border-radius: 9px;
+    padding: 9px 10px;
+    color: var(--faq-accent) !important;
+    text-decoration: none !important;
+  }
+  .faq-reading.faq-accordion-reading .faq-reading-about {
+    margin: 11px 0 !important;
+  }
+  .faq-accordion-reading .faq-topic-body figure {
+    margin: 16px 0 4px !important;
+  }
+  @media (max-width: 650px) {
+    .hero-section { height: 96px !important; border-radius: 12px; }
+    .free-courses_main-container { margin-top: 18px !important; }
+    .faq-accordion-reading .faq-category-intro { padding: 12px; }
+    .faq-accordion-reading .faq-topic-disclosure > summary,
+    .faq-accordion-reading .faq-reading-navigation > summary {
+      gap: 8px; padding: 12px; min-height: 54px;
+    }
+    .faq-accordion-reading .faq-topic-disclosure > summary h2,
+    .faq-accordion-reading .faq-reading-navigation > summary h2 { font-size: 18px !important; }
+    .faq-accordion-reading .faq-topic-count { font-size: 11px; padding: 3px 6px; }
+    .faq-accordion-reading .faq-topic-body { padding: 8px; }
+    .faq-accordion-reading .faq-question-disclosure > summary h3 { font-size: 16px !important; }
+    .faq-accordion-reading .faq-answer-body { padding: 11px 12px; }
+  }
+}

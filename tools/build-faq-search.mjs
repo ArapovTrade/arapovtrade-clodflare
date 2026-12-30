@@ -33,10 +33,9 @@ export function buildFaqIndex(){
    const list=walk(template(dir,number,prefix)).filter(n=>n.tagName==='div'&&hasClass(n,'faq-item')&&attr(n,'id')?.startsWith('question-'));
    if(!list.length)throw Error('No questions '+lang+' '+category);
    for(const item of list){
-    const id=attr(item,'id'),children=item.childNodes??[],heading=children.find(n=>n.tagName==='h3');
-    const hi=children.indexOf(heading);
+    const id=attr(item,'id'),children=walk(item),heading=children.find(n=>n.tagName==='h3');
     const label=children.find(n=>hasClass(n,'faq-topic-label'));
-    const body=children.slice(hi+1).filter(n=>n.tagName==='p'&&!hasClass(n,'faq-source')).map(text).filter(Boolean);
+    const body=children.filter(n=>n.tagName==='p'&&!hasClass(n,'faq-source')&&!hasClass(n,'faq-topic-label')).map(text).filter(Boolean);
     if(!id||!heading||!body.length||seen.has(category+'#'+id))throw Error('Bad FAQ '+lang+' '+category+' '+id);
     seen.add(category+'#'+id);
     indexes[lang].push({category,id,question:text(heading),label:label?text(label):'',answer:body.join('\n\n')});

@@ -21,8 +21,8 @@ test('long articles retain native closed theory sections and separate end-of-art
     if(practice!==-1){assert.ok(practice>final,file);assert.ok(part.slice(final,practice).includes('</details>'),file)}
     sections+=cards.length;
   }
-  assert.equal(articles,195);
-  assert.equal(sections,1255);
+  assert.equal(articles,258);
+  assert.equal(sections,1513);
 });
 test('full trainer has the same chart icon without a numbered theory heading',()=>{
  const html=fs.readFileSync(path.join(root,'article-trainers/article-trainer.component.html'),'utf8');
