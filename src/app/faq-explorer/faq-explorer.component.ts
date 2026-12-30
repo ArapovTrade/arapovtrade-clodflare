@@ -39,9 +39,26 @@ export class FaqExplorerComponent {
  readonly visibleArticles=computed(()=>this.articleResults().slice(0,this.articleLimit()));
  count(n:number){return formatFaqCount(this.lang(),n);}
  categoryTitle(id:string){return this.catalog().find(c=>c.id===id)?.title??id;}
- constructor(){afterNextRender(()=>{const view=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;const url=new URL(view.location.href);const category=url.searchParams.get('topic')||'';const key=url.hash.slice(1);if(category||key.startsWith('question-')||key.startsWith('topic-')){this.category.set(this.catalog().some(c=>c.id===category)?category:'');this.requested.set(key);this.browsing.set(true);void this.load();if(category&&!key)void this.loadArticles();}});}
- chooseQuery(q:string){this.requested.set('');this.browsing.set(false);this.query.set(q.slice(0,160));this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();}
- chooseCategory(c:string){this.requested.set('');this.browsing.set(false);this.category.set(this.catalog().some(x=>x.id===c)?c:'');this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();}
+ constructor(){afterNextRender(()=>{
+  const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;
+  const url=new URL(view.location.href),category=url.searchParams.get('topic')||'',key=url.hash.slice(1),q=(url.searchParams.get('q')||'').slice(0,160);
+  if(q||category||key.startsWith('question-')||key.startsWith('topic-')){
+   this.category.set(this.catalog().some(c=>c.id===category)?category:'');this.query.set(q);
+   this.requested.set(!q&&(key.startsWith('question-')||key.startsWith('topic-'))?key:'');this.browsing.set(!q);void this.load();
+   if(this.articleSearchActive())void this.loadArticles();
+  }
+ });}
+ private rememberSearch(){
+  const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;
+  const url=new URL(view.location.href),q=this.query().trim(),category=this.category();
+  if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
+  if(category)url.searchParams.set('topic',category);else url.searchParams.delete('topic');
+  if(!this.requested()&&(url.hash.startsWith('#question-')||url.hash.startsWith('#topic-')))url.hash='library-search';
+  // Replace, never push or navigate on keystrokes. Back from an article restores this exact search.
+  try{view.history.replaceState(view.history.state,'',url.pathname+url.search+url.hash);}catch{}
+ }
+ chooseQuery(q:string){this.requested.set('');this.browsing.set(false);this.query.set(q.slice(0,160));this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();this.rememberSearch();}
+ chooseCategory(c:string){this.requested.set('');this.browsing.set(false);this.category.set(this.catalog().some(x=>x.id===c)?c:'');this.limit.set(6);this.articleLimit.set(3);if(this.searching())void this.load();if(this.articleSearchActive())void this.loadArticles();this.rememberSearch();}
  quick(q:string){this.category.set('');this.chooseQuery(q);}
  showMore(){
   const prior=this.limit(),host:HTMLElement=this.host.nativeElement,view=host.ownerDocument.defaultView;
@@ -57,8 +74,8 @@ export class FaqExplorerComponent {
  }
  showMoreArticles(){const prior=this.articleLimit(),host:HTMLElement=this.host.nativeElement,view=host.ownerDocument.defaultView;const top=view?.scrollY??0;const active=host.ownerDocument.activeElement as HTMLElement|null;if(active?.classList.contains('more-articles'))active.blur();this.articleLimit.update(v=>v+3);view?.requestAnimationFrame(()=>{host.querySelectorAll<HTMLElement>('.library-search-result')[prior]?.focus({preventScroll:true});if(Math.abs(view.scrollY-top)>1)view.scrollTo({top,behavior:'instant'});});}
  articleHref(entry:LibrarySearchEntry){return '/'+this.lang()+'/freestudying/'+entry.slug;}
- browseAll(){this.requested.set('');this.browsing.set(true);this.query.set('');this.category.set('');this.limit.set(6);void this.load();}
- clear(){this.requested.set('');this.browsing.set(false);this.query.set('');this.category.set('');this.limit.set(6);this.articleLimit.set(3);}
+ browseAll(){this.requested.set('');this.browsing.set(true);this.query.set('');this.category.set('');this.limit.set(6);void this.load();this.rememberSearch();}
+ clear(){this.requested.set('');this.browsing.set(false);this.query.set('');this.category.set('');this.limit.set(6);this.articleLimit.set(3);this.rememberSearch();}
  loadArticles():Promise<void>{
   if(this.articleIndex())return Promise.resolve();if(this.pendingArticles)return this.pendingArticles;
   const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return Promise.resolve();
