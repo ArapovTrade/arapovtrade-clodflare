@@ -1,12 +1,12 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArticlesService } from './articles.service';
+import { ArticleSidebarService } from './article-sidebar.service';
 import { libraryGroupFragment } from './library-groups';
 
 /** One instance per article. The router activates a new component for each slug. */
 export function injectArticleNavigation() {
   const router = inject(Router);
-  const articles = inject(ArticlesService).ukrArtickles;
+  const articles = inject(ArticleSidebarService).ukrArtickles;
   const segments = inject(ActivatedRoute).snapshot.pathFromRoot
     .flatMap(route => route.url.map(segment => segment.path));
   const [language, , slug] = segments;

@@ -13,11 +13,11 @@ import {
 } from '@angular/core';
 
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser'; import { ActivatedRoute } from '@angular/router';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
 @Component({
     selector: 'app-home-en-blog-sixty-one',
@@ -34,7 +34,7 @@ export class HomeEnBlogSixtyOneComponent {
     private titleService: Title,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private artickleServ: ArticlesService,   private route: ActivatedRoute,
+    private artickleServ: ArticleSidebarService,   private route: ActivatedRoute,
     @Inject(DOCUMENT) private document: Document,
   ) {}
   private routerSubscription!: Subscription;

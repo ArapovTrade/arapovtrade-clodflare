@@ -2,7 +2,8 @@ import { projectLabels } from '../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ArticlesService } from '../servises/articles.service';
+import { ArticleSidebarService } from '../servises/article-sidebar.service';
+import { resolvedArticleMetadata } from '../servises/article-route-metadata';
 import { injectArticleNavigation } from '../servises/article-navigation';
 
 import { libraryGroups } from '../servises/library-groups';
@@ -46,9 +47,9 @@ export class LibraryArticleComponent implements OnInit {
   @Input() modified?: string;
   @Input() research = false;
   private readonly document = inject(DOCUMENT);
-  private readonly articles = inject(ArticlesService);
+  private readonly articles = inject(ArticleSidebarService);
   private readonly slug = inject(ActivatedRoute).snapshot.routeConfig!.path!;
-  readonly article = this.articles.getArticleByLink(this.slug)!;
+  readonly article = resolvedArticleMetadata(inject(ActivatedRoute).snapshot.root)!;
   readonly workshop = this.slug === 'trading-practice';
   readonly cover = this.workshop ? '/assets/img/content/trading-practice.svg' : this.article.imgUkr;
   get coverAlt() { return this.slug === 'how-to-use-ai-in-trading' ? { ru:'Голова робота на мягком пастельном фоне, иллюстрация использования ИИ в трейдинге', uk:'Голова робота на м’якому пастельному тлі, ілюстрація використання ШІ в трейдингу', en:'Robot head on a soft pastel background, illustrating AI in trading' }[this.lang] : ''; }

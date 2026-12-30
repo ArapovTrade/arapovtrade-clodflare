@@ -12,10 +12,10 @@ import {
 } from '@angular/core';
 
 import { Meta, Title } from '@angular/platform-browser';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { injectTargetScroll } from '../../../../../servises/target-scroll';
@@ -34,7 +34,7 @@ export class HomeRuBlogOnehundredSixComponent implements OnInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private artickleServ: ArticlesService,
+    private artickleServ: ArticleSidebarService,
     private cdr: ChangeDetectorRef,
     private router: Router,
     private route: ActivatedRoute,

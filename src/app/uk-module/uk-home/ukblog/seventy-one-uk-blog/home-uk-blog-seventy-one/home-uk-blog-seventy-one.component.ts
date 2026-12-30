@@ -11,11 +11,11 @@ import {
 } from '@angular/core';
 
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';import { ActivatedRoute } from '@angular/router';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 
 @Component({
     selector: 'app-home-uk-blog-seventy-one',
@@ -31,7 +31,7 @@ export class HomeUkBlogSeventyOneComponent {
     private titleService: Title,
     private cdr: ChangeDetectorRef,
     private router: Router, private route: ActivatedRoute,
-    private artickleServ: ArticlesService,
+    private artickleServ: ArticleSidebarService,
     @Inject(DOCUMENT) private document: Document
   ) {}
   private routerSubscription!: Subscription;

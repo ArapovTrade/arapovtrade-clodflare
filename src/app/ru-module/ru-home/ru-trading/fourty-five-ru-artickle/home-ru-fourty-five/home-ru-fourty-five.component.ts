@@ -14,11 +14,11 @@ import {
   DOCUMENT
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 import { ActivatedRoute } from '@angular/router';
 
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 @Component({
@@ -35,13 +35,12 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private articleServ: ArticlesService,
     private route: ActivatedRoute,
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private artickleServ: ArticlesService,
+    private artickleServ: ArticleSidebarService,
   ) {}
   private routerSubscription!: Subscription;
 

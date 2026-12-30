@@ -1,3 +1,4 @@
+import { LibrarySelection } from './servises/library-selection';
 import { installLibraryScope } from './learning/library-scope';
 import { installLinkTargets } from './servises/link-targets';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
@@ -119,8 +120,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     // Построение нового пути
     const newPath = pathSegments.join('/');
-    const { ArticlesService } = await import('./servises/articles.service');
-    this.injector.get(ArticlesService).selectedGroups = [];
+    this.injector.get(LibrarySelection).selectedGroups = [];
     // Перенаправление на новый путь
     this.router.navigateByUrl(newPath).then(() => {
       // После перехода выполнить прокрутку страницы в самый верх

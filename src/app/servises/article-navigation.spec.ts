@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, PRIMARY_OUTLET, Router, UrlSegment } from '@angular/router';
 import { injectArticleNavigation } from './article-navigation';
 import { ArticlesService } from './articles.service';
+import {ArticleSidebarService} from './article-sidebar.service';
 import { libraryGroups } from './library-groups';
 
 describe('Article navigation', () => {
@@ -64,7 +65,7 @@ describe('Article navigation', () => {
   }
 
   it('offers a safe return to the library for an empty catalogue', () => {
-    articles.ukrArtickles = [];
+    Object.defineProperty(TestBed.inject(ArticleSidebarService),'ukrArtickles',{value:[]});
     const links = open('/en/freestudying/about');
     expect(links.previous).toBe('/en/freestudying');
     expect(links.next).toBe('/en/freestudying');

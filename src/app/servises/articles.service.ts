@@ -1,6 +1,7 @@
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata as record } from './tradingview-record-metadata';
 import { Injectable } from '@angular/core';
 import { libraryGroups } from './library-groups';
+import { LibrarySelection } from './library-selection';
 
 export interface artickle {
   titleUkr: string;
@@ -30,7 +31,9 @@ export class ArticlesService {
   groups = libraryGroups.map(group => group.uk);
   groupsRus = libraryGroups.map(group => group.ru);
   groupsEng = libraryGroups.map(group => group.en);
-  selectedGroups: string[] = [];
+  constructor(private readonly selection:LibrarySelection = new LibrarySelection()) {}
+  get selectedGroups() { return this.selection.selectedGroups; }
+  set selectedGroups(value:string[]) { this.selection.selectedGroups=value; }
 
   getArticleByLink(link: string) {
     return (

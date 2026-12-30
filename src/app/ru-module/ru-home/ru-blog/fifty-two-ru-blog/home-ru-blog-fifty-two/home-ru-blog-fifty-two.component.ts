@@ -12,11 +12,11 @@ import {
 } from '@angular/core';
 
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 @Component({
     selector: 'app-home-ru-blog-fifty-two',
     templateUrl: './home-ru-blog-fifty-two.component.html',
@@ -32,7 +32,7 @@ export class HomeRuBlogFiftyTwoComponent implements OnInit {
     private titleService: Title,
     private cdr: ChangeDetectorRef,
     private router: Router,
-    private artickleServ: ArticlesService,
+    private artickleServ: ArticleSidebarService,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {}

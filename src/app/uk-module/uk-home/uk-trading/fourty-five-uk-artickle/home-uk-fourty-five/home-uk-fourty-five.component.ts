@@ -12,11 +12,11 @@ import {
   DOCUMENT
 } from '@angular/core';
 
-import { artickle } from '../../../../../servises/articles.service';
+import type { SidebarArticle as artickle } from '../../../../../servises/article-sidebar.service';
 import { Subscription } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { ArticlesService } from '../../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../../servises/article-sidebar.service';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -32,13 +32,12 @@ export class HomeUkFourtyFiveComponent implements OnInit {
   constructor(
     private meta: Meta,
     private titleService: Title,
-    private articleServ: ArticlesService,
     private route: ActivatedRoute,
     @Inject(DOCUMENT) private document: Document,
     private cdr: ChangeDetectorRef,
     private router: Router,
     private renderer: Renderer2,
-    private artickleServ: ArticlesService,
+    private artickleServ: ArticleSidebarService,
   ) {}
   private routerSubscription!: Subscription;
 

@@ -2,7 +2,9 @@ import { libraryProjects } from '../../../../servises/library-projects';
 
 import { Component, inject, OnInit, DOCUMENT } from '@angular/core';
 import { injectArticleNavigation } from '../../../../servises/article-navigation';
-import { ArticlesService } from '../../../../servises/articles.service';
+import { ArticleSidebarService } from '../../../../servises/article-sidebar.service';
+import { ActivatedRoute } from '@angular/router';
+import { resolvedArticleMetadata } from '../../../../servises/article-route-metadata';
 
 
 @Component({
@@ -13,8 +15,9 @@ import { ArticlesService } from '../../../../servises/articles.service';
 })
 export class HowToMakeMoneyTradingUkComponent implements OnInit {
   private readonly document = inject(DOCUMENT);
-  private readonly articles = inject(ArticlesService);
+  private readonly articles = inject(ArticleSidebarService);
 
+  private readonly route = inject(ActivatedRoute);
   readonly navigation = injectArticleNavigation();
   readonly groups = this.articles.getUkrainianGroups();
   readonly checkedGroup = this.articles.selectedGroups;
@@ -33,7 +36,7 @@ export class HowToMakeMoneyTradingUkComponent implements OnInit {
     }
 
     // AppComponent uses this same catalogue entry for page metadata and breadcrumbs.
-    const article = this.articles.getArticleByLink('how-to-make-money-trading');
+    const article = resolvedArticleMetadata(this.route.snapshot.root);
     if (!article) return;
     const site = 'https://arapovtrade.com';
     const url = site + '/uk/freestudying/' + article.linkUkr;

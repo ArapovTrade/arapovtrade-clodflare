@@ -1,4 +1,3 @@
-import { Injector, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn } from '@angular/router';
 import type { artickle } from './articles.service';
 
@@ -14,9 +13,8 @@ function slugOf(route: ActivatedRouteSnapshot): string {
 export const resolveArticleMetadata: ResolveFn<artickle | null> = (route) => {
   const slug = slugOf(route);
   if (!slug || slug === 'freestudying') return null;
-  const injector = inject(Injector);
-  return import('./articles.service').then(({ ArticlesService }) =>
-    injector.get(ArticlesService).getArticleByLink(slug));
+  return import('./article-metadata-loaders').then(({articleMetadataLoaders}) =>
+    Object.hasOwn(articleMetadataLoaders,slug) ? articleMetadataLoaders[slug]() : null);
 };
 
 export function articleMetadataChanged(from: ActivatedRouteSnapshot, to: ActivatedRouteSnapshot): boolean {
