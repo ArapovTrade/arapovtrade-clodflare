@@ -1,3 +1,4 @@
+import { injectCourseStatic } from '../../../../../course/course-static';
 import { appendArticlePageSchema } from '../../../../../servises/article-navigation';
 import { openCourseFragment, toggleCourseChapter, toggleCourseModule } from '../../../../../course/course-chapters';
 import { libraryProjects } from '../../../../../servises/library-projects';
@@ -19,12 +20,13 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'app-home-uk-fourty-five',
-    templateUrl: './home-uk-fourty-five.component.html',
+    templateUrl: './home-uk-fourty-five.component.render.html',
     styleUrl: './home-uk-fourty-five.component.scss',
     standalone: false
 })
 export class HomeUkFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
+  private readonly staticContent = injectCourseStatic('uk');
 
   readonly panelOpenState = signal(false);
   constructor(

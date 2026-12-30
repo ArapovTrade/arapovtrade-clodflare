@@ -66,3 +66,7 @@
 
 /assets/strategy-signals/*.svg
   Cache-Control: public, max-age=2592000, immutable
+
+/assets/course-static/*.json
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable

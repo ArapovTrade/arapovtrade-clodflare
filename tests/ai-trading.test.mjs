@@ -50,3 +50,12 @@ test('incomplete and equal-price signals are handled honestly; skip never become
  assert.equal(m.evaluateTrial(c,{...t,decision:'SKIP'},1).directionalMovement,null);
  const s=m.aiStatistics(c,[t,{...t,decision:'SKIP'}],1);assert.equal(s.flat,1);assert.equal(s.skip,1);assert.equal(s.evaluated,1);
 });
+
+test('frozen AI summaries equal the original calculation at every horizon and are reused across actions',()=>{
+ const cached=m.createAiStatisticsCache(data,trials);
+ const results=m.AI_HORIZONS.map(h=>cached(h));
+ for(const [i,h] of m.AI_HORIZONS.entries()){
+  assert.deepEqual(results[i],m.aiStatistics(data,trials,h));
+  assert.equal(cached(h),results[i]);
+ }
+});

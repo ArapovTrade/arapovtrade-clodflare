@@ -58,7 +58,13 @@ test('research SVG browser cache applies only to content-addressed chart assets'
   assert.match(headers,/\/assets\/img\/indicator-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
   assert.match(headers,/\/assets\/img\/applied-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
   const immutablePaths = [...headers.matchAll(/^([^#\s][^\n]*)\n(?:[ \t]+[^\n]+\n)*?[ \t]+Cache-Control: public, max-age=2592000, immutable$/gm)].map(m => m[1]);
-  assert.deepEqual(immutablePaths.sort(), ['/assets/img/applied-research/*.svg','/assets/img/indicator-research/*.svg','/assets/tv/data/*.json','/assets/faq-index/*.json','/assets/strategy-signals/*.svg','/chunk-*.js','/main-*.js','/polyfills-*.js','/styles-*.css','/assets/fonts/google-webfonts/webfonts-*.css','/assets/fonts/google-webfonts/adventpro/v33/*.woff2','/assets/fonts/google-webfonts/bigshouldersdisplay/v24/*.woff2','/assets/fonts/google-webfonts/geist/v5/*.woff2','/assets/fonts/google-webfonts/opensans/v44/*.woff2','/assets/fonts/google-webfonts/sora/v17/*.woff2'].sort());
+  assert.deepEqual(immutablePaths.sort(), ['/assets/img/applied-research/*.svg','/assets/img/indicator-research/*.svg','/assets/tv/data/*.json','/assets/faq-index/*.json','/assets/course-static/*.json','/assets/strategy-signals/*.svg','/chunk-*.js','/main-*.js','/polyfills-*.js','/styles-*.css','/assets/fonts/google-webfonts/webfonts-*.css','/assets/fonts/google-webfonts/adventpro/v33/*.woff2','/assets/fonts/google-webfonts/bigshouldersdisplay/v24/*.woff2','/assets/fonts/google-webfonts/geist/v5/*.woff2','/assets/fonts/google-webfonts/opensans/v44/*.woff2','/assets/fonts/google-webfonts/sora/v17/*.woff2'].sort());
+  assert.match(headers,/\/assets\/course-static\/\*\.json\n\s+X-Robots-Tag: noindex\n\s+Cache-Control: public, max-age=2592000, immutable/);
+  for(const file of readdirSync('public/assets/course-static')){
+    const match=file.match(/^(?:ru|uk|en)-([a-f0-9]{16})\.json$/);
+    assert.ok(match,'Course asset must be content-addressed');
+    assert.equal(createHash('sha256').update(readFileSync(join('public/assets/course-static',file))).digest('hex').slice(0,16),match[1]);
+  }
   const config = JSON.parse(readFileSync('angular.json','utf8'));
   assert.equal(config.projects.projectArapov.architect.build.configurations.production.outputHashing,'all');
   assert.match(headers,/\/assets\/library-search\/\*\n\s+X-Robots-Tag: noindex\n\s+Cache-Control: public, max-age=0, must-revalidate/);

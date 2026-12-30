@@ -366,17 +366,3 @@ main#start{container-type:inline-size;min-width:0}
   .tv-book .pages{gap:4px}
   .tv-book .pages button{min-width:30px}
 }
-.dark-theme-main-cont .tv-book {
-  --text:#e7edf2;--head:#dbecfa;--blue:#8dd7ff;--light:#243849;--green:#85dfcb;--stroke:#405568;
-  color:var(--text);background:transparent;color-scheme:dark;
-}
-.dark-theme-main-cont .tv-book :is(h2,h3,h4){
-  background:transparent;color:var(--head);-webkit-text-fill-color:currentColor
-}
-.dark-theme-main-cont .tv-book :is(.modes,.filters,#filter-toggle,select,input[type=search],.cuebar,.memo,.series,.pick,.pointers button,.route,.more){background:#182934;color:var(--text)}
-.dark-theme-main-cont .tv-book :is(.row,summary,.meta,.format,.ticker,.reel figcaption time+span,.source,.related b,.shot figcaption,.reel figcaption time,.date-note,.route time,.dates a span,#matches,.original-chart,.pick small,small,.message b,.page-info,.fields label,.topline,.reel figcaption,.words,.over){color:var(--text)}
-.dark-theme-main-cont .tv-book :is(.message a,.reel figcaption a,.from-site a,.intro a,.related a,.entry h4 a){color:var(--blue)!important}
-.dark-theme-main-cont .tv-book :is(.rail nav>*,.years a,.pages button,.modes a span,.cuebar button){background:var(--light);color:var(--text)}
-.dark-theme-main-cont .tv-book :is(.rail nav>[aria-current],.years a[aria-current],.pages button[aria-current],.modes a[aria-current] span,.cuebar button[aria-pressed=true],.pointers button[aria-pressed=true]){background:#02679d;color:#fff}
-.dark-theme-main-cont .tv-book .pick strong{color:var(--head)}
-.dark-theme-main-cont .tv-book #viewer{color:#102f46;color-scheme:light}

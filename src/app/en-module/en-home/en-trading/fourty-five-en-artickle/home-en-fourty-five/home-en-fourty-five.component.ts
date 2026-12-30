@@ -1,3 +1,4 @@
+import { injectCourseStatic } from '../../../../../course/course-static';
 import { appendArticlePageSchema } from '../../../../../servises/article-navigation';
 import { openCourseFragment, toggleCourseChapter, toggleCourseModule } from '../../../../../course/course-chapters';
 import { libraryProjects } from '../../../../../servises/library-projects';
@@ -21,12 +22,13 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
 
 @Component({
     selector: 'app-home-en-fourty-five',
-    templateUrl: './home-en-fourty-five.component.html',
+    templateUrl: './home-en-fourty-five.component.render.html',
     styleUrl: './home-en-fourty-five.component.scss',
     standalone: false
 })
 export class HomeEnFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();
+  private readonly staticContent = injectCourseStatic('en');
 
   constructor(
     private meta: Meta,

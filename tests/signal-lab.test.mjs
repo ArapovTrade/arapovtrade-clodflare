@@ -85,3 +85,20 @@ test('incomplete signals never count in evaluated result; flat is separate',()=>
  const rows=m.evaluateSignals(fixture,[{i:0,dir:1},{i:1,dir:-1},{i:2,dir:1}],1);
  assert.deepEqual(m.statistics(rows),{total:3,evaluated:2,pending:1,positive:0,negative:0,flat:2,average:0});
 });
+
+test('laboratory caches exact signal lists and comparison metrics only for the current horizon/filter',()=>{
+ const cached=m.createSignalEvaluationCache(c,all);
+ for(const horizon of m.HORIZONS) for(const filter of ['all',1,-1]){
+   let first;
+   for(const kind of [...m.INDICATORS,...m.COMBINATIONS]){
+     const result=cached(kind,horizon,filter),signals=m.evaluateSignals(c,all[kind].signals,horizon,filter);
+     assert.deepEqual(result,{signals,stats:m.statistics(signals)});
+     assert.equal(cached(kind,horizon,filter),result);
+     first??=result;
+   }
+   assert.equal(cached(m.INDICATORS[0],horizon,filter),first);
+ }
+ const a=cached('rsi',1,'all');
+ cached('rsi',3,'all');
+ assert.notEqual(cached('rsi',1,'all'),a);
+});

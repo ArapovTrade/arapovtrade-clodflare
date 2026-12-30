@@ -1,6 +1,6 @@
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {coinloreCandles as DATA} from '../replay/coinlore-candles.data';
-import {AiDecision,AiEvaluation,AiFilter,AiHorizon,AiLanguage,AiTrial,AI_HORIZONS,PRIMARY_HORIZON,aiStatistics,evaluateTrial,normalization,validateTrials} from './ai-trading.model';
+import {AiDecision,AiFilter,AiHorizon,AiLanguage,AI_HORIZONS,PRIMARY_HORIZON,createAiStatisticsCache,evaluateTrial,normalization,validateTrials} from './ai-trading.model';
 import {AI_COPY} from './ai-trading.copy';
 import {AI_TRIALS as TRIALS} from './ai-trading.data';
 declare const AI_CSS:string;
@@ -34,6 +34,7 @@ class AiTradingElement extends HTMLElement{
  private observer?:ResizeObserver;
  private frame=0;
  private methodOpen=false;
+ private readonly statistics=createAiStatisticsCache(DATA,TRIALS);
  get language():AiLanguage{const l=this.getAttribute('lang');return l==='uk'||l==='en'?l:'ru';}
  get t(){return AI_COPY[this.language];}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
@@ -126,7 +127,7 @@ class AiTradingElement extends HTMLElement{
  }
  private drawOnly(){const a=this.root.querySelector('.overview-plots'),b=this.root.querySelector('.detail-plots');if(a)a.innerHTML=this.draw(true);if(b)b.innerHTML=this.draw(false);}
  private render(){
-  const s=this.s,t=this.t,p=this.selected,e=this.evaluation,stats=aiStatistics(DATA,TRIALS,s.h),results=filtered(s.filter),pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE)),rows=results.slice(s.page*PAGE_SIZE,(s.page+1)*PAGE_SIZE);
+  const s=this.s,t=this.t,p=this.selected,e=this.evaluation,stats=this.statistics(s.h),results=filtered(s.filter),pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE)),rows=results.slice(s.page*PAGE_SIZE,(s.page+1)*PAGE_SIZE);
   const focus=this.root.activeElement as HTMLElement|null,attrs=['data-h','data-unit','data-filter','data-control','data-marker','data-rowbutton'],a=focus?attrs.find(k=>focus.hasAttribute(k)):undefined,selector=a?'['+a+'="'+CSS.escape(focus!.getAttribute(a)!)+'"]':null;
   const metric=(label:string,value:string|number,note:string,cls='')=>'<div class="metric '+cls+'"><small>'+escape(label)+'</small><b>'+escape(value)+'</b><span>'+escape(note)+'</span></div>';
   const badge=(d:AiDecision)=>'<span class="badge '+d+'">'+escape(this.label(d))+'</span>';

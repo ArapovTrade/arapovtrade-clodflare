@@ -6,6 +6,8 @@ import { readFile } from 'node:fs/promises';
 import { AppModule } from './app.module';
 import { AppComponent } from './app.component';
 import { normalizeLinkTargets } from './servises/link-targets';
+import { fillCourseStatic } from './course/course-static';
+import { courseStaticAssets } from './course/course-static-assets';
 
 // Reuse the rendered mobile source so the preload matches the breakpoint.
 function preloadMobileImage(doc: Document) {
@@ -91,6 +93,18 @@ function prerenderArchive(doc: Document) {
   };
 }
 
+// Add the authored native course fragments after Angular's hydration instructions.
+function prerenderCourse(doc: Document) {
+  return async () => {
+    const first=doc.querySelector<HTMLElement>('[data-course-static]');
+    const lang=first?.getAttribute('data-course-static')?.split(':')[0];
+    if(lang==='ru'||lang==='uk'||lang==='en'){
+      const data=JSON.parse(await readFile('public'+courseStaticAssets[lang],'utf8'));
+      fillCourseStatic(doc,lang,data);
+    }
+  };
+}
+
 @NgModule({
   imports: [
     AppModule,
@@ -99,6 +113,7 @@ function prerenderArchive(doc: Document) {
   providers: [
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: (doc: Document) => () => normalizeLinkTargets(doc), deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderArchive, deps: [DOCUMENT] },
+    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderCourse, deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileImage, deps: [DOCUMENT] },
   ],
   bootstrap: [AppComponent],

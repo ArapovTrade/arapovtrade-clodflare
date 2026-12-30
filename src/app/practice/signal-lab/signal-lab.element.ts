@@ -1,6 +1,6 @@
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {coinloreCandles as DATA} from '../replay/coinlore-candles.data';
-import {COMBINATIONS,EvaluatedSignal,Filter,HORIZONS,Horizon,INDICATORS,Indicator,LabKind,OscillatorPanel,Values,calculateCombinations,calculateIndicators,evaluateSignals,statistics} from './signal-lab.model';
+import {COMBINATIONS,EvaluatedSignal,Filter,HORIZONS,Horizon,INDICATORS,Indicator,LabKind,OscillatorPanel,Values,calculateCombinations,calculateIndicators,evaluateSignals,createSignalEvaluationCache} from './signal-lab.model';
 import {LAB_COPY,COMBINATION_COPY} from './signal-lab.copy';
 declare const LAB_CSS:string;
 type Lang='ru'|'uk'|'en';
@@ -44,6 +44,7 @@ class SignalLabElement extends HTMLElement{
  private initialized=false;
  private loaded=false;
  private activeMethod=false;
+ private readonly evaluation=createSignalEvaluationCache(DATA,DEFS);
  get language():Lang{const v=this.getAttribute('lang');return v==='uk'||v==='en'?v:'ru';}
  get t(){return {...LAB_COPY[this.language],...COMBINATION_COPY[this.language]};}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
@@ -113,7 +114,7 @@ class SignalLabElement extends HTMLElement{
    if(ctl==='plot')this.quote(e);
   }
  };
- private signals(){return evaluateSignals(DATA,this.def.signals,this.s.horizon,this.s.filter);}
+ private signals(){return this.evaluation(this.s.kind,this.s.horizon,this.s.filter).signals;}
  private update(next:Partial<State>,clearQuote=false){this.s={...this.s,...next};if(clearQuote)this.quoteIndex=null;try{localStorage.setItem(STORAGE,JSON.stringify(this.s));}catch{}this.render();}
  private choose(kind:LabKind){if(kind!==this.s.kind)this.update({kind,selected:null,page:0},true);else{try{localStorage.setItem(STORAGE,JSON.stringify(this.s));}catch{}}}
  private pick(i:number){const ix=[...this.signals()].reverse().findIndex(x=>x.i===i);if(ix>=0)this.update({selected:i,page:Math.floor(ix/PAGE_SIZE),window:45,start:clamp(i-18,0,N-45)},true);}
@@ -142,7 +143,7 @@ class SignalLabElement extends HTMLElement{
   if(i>=this.start&&i<this.end){this.quoteIndex=i;const el=this.root.querySelector('.quote');if(el)el.textContent=this.quoteText();}
  }
  private quoteText(){const c=DATA[this.quoteIndex??this.end-1];return this.quoteIndex===null?this.t.quote+': '+this.price(c[4]):this.date(this.quoteIndex)+' · O '+this.price(c[1])+' · H '+this.format(c[2])+' · L '+this.format(c[3])+' · C '+this.format(c[4]);}
- private draw(signals:EvaluatedSignal[]){
+ private draw(signals:readonly EvaluatedSignal[]){
   const g=this.geometry(),{W,H,L,T,PW,PH,x,cw}=g,start=this.start,end=this.end,rows=DATA.slice(start,end),def=this.def;
   const vals=rows.flatMap(c=>[c[2],c[3]]);for(const line of def.price)vals.push(...line.values.slice(start,end).flatMap(v=>v===null?[]:[v]));
   const [lo,hi]=bounded(vals,[0,100]),y=(v:number)=>scale(v,lo,hi,T,PH);
@@ -179,7 +180,7 @@ class SignalLabElement extends HTMLElement{
  }
  private drawOnly(){const el=this.root.querySelector('.plots');if(el){el.innerHTML=this.draw(this.signals());}}
  private render(){
-  const t=this.t,s=this.s,rule=t.rules[s.kind],signals=this.signals(),stats=statistics(signals),pages=Math.max(1,Math.ceil(signals.length/PAGE_SIZE)),sel=signals.find(r=>r.i===s.selected),rows=[...signals].reverse().slice(s.page*PAGE_SIZE,(s.page+1)*PAGE_SIZE);
+  const t=this.t,s=this.s,rule=t.rules[s.kind],signals=this.signals(),stats=this.evaluation(s.kind,s.horizon,s.filter).stats,pages=Math.max(1,Math.ceil(signals.length/PAGE_SIZE)),sel=signals.find(r=>r.i===s.selected),rows=[...signals].reverse().slice(s.page*PAGE_SIZE,(s.page+1)*PAGE_SIZE);
   const focus=this.root.activeElement as HTMLElement|null,attrs=['data-mode','data-kind','data-h','data-f','data-w','data-control','data-signal','data-rowbutton','data-compare-button'];const focusAttr=focus?attrs.find(a=>focus.hasAttribute(a)):undefined;
   const focusSelector=focusAttr?'['+focusAttr+'="'+CSS.escape(focus!.getAttribute(focusAttr)!)+'"]':null;
   const comparisonScroll=this.root.querySelector('.compare-box')?.scrollLeft??0;
@@ -207,7 +208,7 @@ class SignalLabElement extends HTMLElement{
   html+=rows.length?rows.map(r=>'<tr data-row="'+r.i+'" class="'+(s.selected===r.i?'selected':'')+'"><td><button type="button" data-rowbutton="'+r.i+'">'+this.date(r.i)+'</button></td><td><span class="badge'+(r.dir===-1?' sell':'')+'">'+this.direction(r.dir)+'</span></td><td>'+this.price(r.entryPrice)+'</td><td>'+this.price(r.endPrice)+'</td><td class="'+color(r.result)+'">'+this.percent(r.result)+'</td><td>'+escape(this.status(r.result))+'</td></tr>').join(''):'<tr><td colspan="6">'+escape(this.combined?t.zero:t.empty)+'</td></tr>';
   html+='</tbody></table></div><div class="pagination">'+b(t.prev,'data-control="prevpage"',false,s.page===0)+'<span>'+(s.page+1)+' / '+pages+'</span>'+b(t.next,'data-control="nextpage"',false,s.page+1>=pages)+'</div>';
   html+=title(this.combined?t.compare:t.comparison,t.days[HORIZONS.indexOf(s.horizon)])+'<p class="note">'+escape(t.comparisonNote)+'</p><div class="table-box compare-box"><table class="compare-table"><thead><tr>'+t.comparisonHeads.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>';
-  html+=this.kinds.map(kind=>{const v=statistics(evaluateSignals(DATA,DEFS[kind].signals,s.horizon,s.filter));return '<tr data-compare="'+kind+'" class="'+(s.kind===kind?'selected':'')+'"><td><button type="button" data-compare-button="'+kind+'">'+escape(t.rules[kind][0])+'</button></td><td data-label="'+escape(t.comparisonHeads[1])+'">'+v.total+'</td><td data-label="'+escape(t.comparisonHeads[2])+'">'+v.evaluated+'</td><td data-label="'+escape(t.comparisonHeads[3])+'">'+v.positive+'</td><td data-label="'+escape(t.comparisonHeads[4])+'">'+v.negative+'</td><td data-label="'+escape(t.comparisonHeads[5])+'" class="'+color(v.average)+'">'+this.percent(v.average)+'</td></tr>';}).join('');
+  html+=this.kinds.map(kind=>{const v=this.evaluation(kind,s.horizon,s.filter).stats;return '<tr data-compare="'+kind+'" class="'+(s.kind===kind?'selected':'')+'"><td><button type="button" data-compare-button="'+kind+'">'+escape(t.rules[kind][0])+'</button></td><td data-label="'+escape(t.comparisonHeads[1])+'">'+v.total+'</td><td data-label="'+escape(t.comparisonHeads[2])+'">'+v.evaluated+'</td><td data-label="'+escape(t.comparisonHeads[3])+'">'+v.positive+'</td><td data-label="'+escape(t.comparisonHeads[4])+'">'+v.negative+'</td><td data-label="'+escape(t.comparisonHeads[5])+'" class="'+color(v.average)+'">'+this.percent(v.average)+'</td></tr>';}).join('');
   html+='</tbody></table></div><details class="method"'+(this.activeMethod?' open':'')+'><summary>'+escape(t.method)+'</summary><p>'+escape(t.method1)+'</p><p>'+escape(t.method2)+'</p><p>'+escape(t.method3)+'</p><p>'+escape(t.sarNote)+'</p></details><p class="note">'+escape(t.source)+' <a href="https://www.coinlore.com/" target="_blank" rel="noopener noreferrer">CoinLore ↗</a> · '+escape(t.sourceNote)+'</p></section>';
   this.root.innerHTML=html;
   const box=this.root.querySelector('.compare-box');if(box)box.scrollLeft=comparisonScroll;

@@ -41,3 +41,16 @@ export function aiStatistics(data:readonly AiCandle[],trials:readonly AiTrial[],
  const correct=values.filter(v=>v>0).length,wrong=values.filter(v=>v<0).length;
  return {total:trials.length,buy,sell,skip,evaluated:values.length,pending:buy+sell-values.length,correct,wrong,flat:values.length-correct-wrong,average:values.length?values.reduce((sum,v)=>sum+v,0)/values.length:null};
 }
+
+/** The frozen study has only four horizons; cache each summary on first use. */
+export function createAiStatisticsCache(data: readonly AiCandle[], trials: readonly AiTrial[]) {
+  const cache = new Map<AiHorizon, AiStatistics>();
+  return (horizon: AiHorizon) => {
+    let result = cache.get(horizon);
+    if (!result) {
+      result = aiStatistics(data, trials, horizon);
+      cache.set(horizon, result);
+    }
+    return result;
+  };
+}

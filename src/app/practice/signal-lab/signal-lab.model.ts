@@ -190,3 +190,22 @@ export function statistics(signals:readonly EvaluatedSignal[]):Statistics{
  const done=signals.flatMap(s=>s.result===null?[]:[s.result]),positive=done.filter(x=>x>0).length,negative=done.filter(x=>x<0).length;
  return {total:signals.length,evaluated:done.length,pending:signals.length-done.length,positive,negative,flat:done.length-positive-negative,average:done.length?mean(done):null};
 }
+
+/** Results are immutable for a fixed data archive, horizon and direction filter.
+ * Keep only the current horizon/filter to bound memory in the lazy laboratory. */
+export function createSignalEvaluationCache(data: readonly LabCandle[], definitions: Readonly<Record<LabKind, Definition>>) {
+  let horizon: Horizon | undefined, filter: Filter | undefined;
+  const current = new Map<LabKind, {signals: readonly EvaluatedSignal[]; stats: Statistics}>();
+  return (kind: LabKind, nextHorizon: Horizon, nextFilter: Filter) => {
+    if (horizon !== nextHorizon || filter !== nextFilter) {
+      current.clear(); horizon = nextHorizon; filter = nextFilter;
+    }
+    let result = current.get(kind);
+    if (!result) {
+      const signals = evaluateSignals(data, definitions[kind].signals, nextHorizon, nextFilter);
+      result = {signals, stats: statistics(signals)};
+      current.set(kind, result);
+    }
+    return result;
+  };
+}
