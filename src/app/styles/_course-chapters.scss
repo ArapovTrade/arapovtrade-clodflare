@@ -331,3 +331,6 @@
 .course-dashboard .course-practice-index-nav{display:block;box-sizing:border-box;width:100%;padding:0!important;margin:0!important;}
 
 .free-courses_main-container main article:is(.course-ru-style-001,.course-uk-style-001,.course-en-style-001)>.library-intro-more+.course-dashboard{margin-top:10px}
+/* Preserve the same inner spacing as the other library introductions. */
+.free-courses_main-container main article:is(.course-ru-style-001,.course-uk-style-001,.course-en-style-001)>.library-intro-more>.library-intro-body{padding:12px 14px!important;box-sizing:border-box}
+@media(max-width:600px){.free-courses_main-container main article:is(.course-ru-style-001,.course-uk-style-001,.course-en-style-001)>.library-intro-more>.library-intro-body{padding:10px 12px!important}}
