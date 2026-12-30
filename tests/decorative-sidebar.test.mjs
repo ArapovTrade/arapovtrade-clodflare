@@ -57,7 +57,13 @@ test('research SVG browser cache applies only to content-addressed chart assets'
   const headers=readFileSync('public/_headers','utf8');
   assert.match(headers,/\/assets\/img\/indicator-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
   assert.match(headers,/\/assets\/img\/applied-research\/\*\.svg\n\s+Cache-Control: public, max-age=2592000, immutable/);
-  assert.equal((headers.match(/Cache-Control: public, max-age=2592000, immutable/g)||[]).length,2);
+  const immutablePaths = [...headers.matchAll(/^([^#\s][^\n]*)\n(?:[ \t]+[^\n]+\n)*?[ \t]+Cache-Control: public, max-age=2592000, immutable$/gm)].map(m => m[1]);
+  assert.deepEqual(immutablePaths.sort(), ['/assets/img/applied-research/*.svg','/assets/img/indicator-research/*.svg','/chunk-*.js','/main-*.js','/polyfills-*.js','/styles-*.css'].sort());
+  const config = JSON.parse(readFileSync('angular.json','utf8'));
+  assert.equal(config.projects.projectArapov.architect.build.configurations.production.outputHashing,'all');
+  assert.match(headers,/\/assets\/library-search\/\*\n\s+X-Robots-Tag: noindex\n\s+Cache-Control: public, max-age=0, must-revalidate/);
+  const fileNames = readdirSync('public');
+  assert.equal(fileNames.some(n => /^(?:main|chunk|polyfills)-.*\.js$|^styles-.*\.css$/.test(n)), false, 'No mutable public files may occupy hashed bundle routes');
   for(const dir of ['indicator-research','applied-research'])for(const file of readdirSync(join('public/assets/img',dir)).filter(x=>x.endsWith('.svg'))){
     const match=file.match(/([a-f0-9]{16,20})\.svg$/);
     assert.ok(match,dir+'/'+file+' must be content-addressed before immutable caching');

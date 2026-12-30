@@ -20,3 +20,17 @@
 /assets/library-search/*
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=0, must-revalidate
+
+# Angular outputHashing and retention manifest guarantee immutable build bundles.
+# Match only the four generated root filename families; mutable HTML, JSON and other assets remain revalidated.
+/main-*.js
+  Cache-Control: public, max-age=2592000, immutable
+
+/chunk-*.js
+  Cache-Control: public, max-age=2592000, immutable
+
+/polyfills-*.js
+  Cache-Control: public, max-age=2592000, immutable
+
+/styles-*.css
+  Cache-Control: public, max-age=2592000, immutable
