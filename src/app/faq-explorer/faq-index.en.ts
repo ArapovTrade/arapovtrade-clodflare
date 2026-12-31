@@ -665,7 +665,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-trading-system",
     "question": "What is a trading system?",
     "label": "Trading system",
-    "answer": "It is a set of rules for entering, exiting and managing risk. Written rules help you make consistent decisions and review your results.",
+    "answer": "A trading system is a set of rules for entering, exiting and managing risk. Written rules help you make consistent decisions and review your results.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/trading-system#topic-01",
@@ -1435,7 +1435,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-breakout-strategy",
     "question": "What is a breakout?",
     "label": "Price breakout",
-    "answer": "It is a move beyond a support or resistance zone. Traders then check whether price stays beyond the boundary or quickly returns.",
+    "answer": "A breakout is a move beyond a support or resistance zone. Traders then check whether price stays beyond the boundary or quickly returns.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/breakout-strategy#topic-01",
@@ -1617,7 +1617,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-chart-patterns",
     "question": "What is a chart pattern?",
     "label": "Trading patterns",
-    "answer": "It is a recognisable price shape, such as a double top or triangle.",
+    "answer": "A chart pattern is a recognisable price shape, such as a double top or triangle.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/chart-patterns#topic-intro",
@@ -1813,7 +1813,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-fibonacci-levels",
     "question": "How do I draw a Fibonacci retracement?",
     "label": "Drawing Fibonacci levels",
-    "answer": "Choose a clear price move and mark its start and end. Changing those points also changes the levels shown on the chart.",
+    "answer": "To draw a Fibonacci retracement, choose a clear price move and mark its start and end. Changing those points also changes the levels shown on the chart.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/fibonacci-levels#topic-02",
@@ -1883,7 +1883,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-trading-indicators",
     "question": "What is a trading indicator?",
     "label": "Trading indicators",
-    "answer": "It is a calculation based on market data, usually price or volume.",
+    "answer": "A trading indicator is a calculation based on market data, usually price or volume.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/trading-indicators#topic-intro",
@@ -1995,7 +1995,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-adx-indicator",
     "question": "Can ADX help distinguish a trend from a range?",
     "label": "ADX trend filter",
-    "answer": "It can help describe whether movement is strongly directional or weak. That can guide the choice of approach, but does not provide a trade by itself.",
+    "answer": "ADX can help distinguish a strongly directional move from a weak one. That can guide the choice of approach, but does not provide a trade by itself.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/adx-indicator#topic-06",
@@ -2485,7 +2485,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-vwap-indicator",
     "question": "What does price above VWAP mean?",
     "label": "Price above or below VWAP",
-    "answer": "It means the current price is above the volume-weighted average for the selected period. This comparison alone is not a buy signal; specify the price reaction being checked before testing it.",
+    "answer": "Price above VWAP means the current price exceeds the volume-weighted average for the selected period. This comparison alone is not a buy signal; specify the price reaction being checked before testing it.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/vwap-indicator#topic-06",
@@ -2569,7 +2569,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-bollinger-bands",
     "question": "What is a Bollinger squeeze?",
     "label": "Bollinger squeeze",
-    "answer": "It is a narrowing of the bands as price variation decreases. It flags a quieter market, but does not determine the direction of the next move.",
+    "answer": "A Bollinger squeeze is a narrowing of the bands as price variation decreases. It flags a quieter market, but does not determine the direction of the next move.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/bollinger-bands#topic-04",
@@ -3843,7 +3843,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-wyckoff-method",
     "question": "What is the Wyckoff method based on?",
     "label": "Wyckoff method",
-    "answer": "It compares supply and demand, cause and effect, and effort versus result. Price and volume help test the development of a range. Volume does not reveal every holder’s position or guarantee the next direction.",
+    "answer": "The Wyckoff method compares supply and demand, cause and effect, and effort versus result. Price and volume help test the development of a range. Volume does not reveal every holder’s position or guarantee the next direction.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-02",
@@ -4179,7 +4179,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-order-block",
     "question": "What is an order block?",
     "label": "Order block",
-    "answer": "A common SMC convention marks the last opposite-direction candle before a strong move through a selected high or low. It creates an area to test on a return, not proof that bank orders remain there. The convention is separate from the course’s general price-and-activity sequence.",
+    "answer": "In a common SMC convention, an order block is marked from the last opposite-direction candle before a strong move through a selected high or low. It creates an area to test on a return, not proof that bank orders remain there. The convention is separate from the course’s general price-and-activity sequence.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/order-block#topic-01",

@@ -245,7 +245,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-platforms-broker",
     "question": "Что такое торговый терминал?",
     "label": "Торговый терминал",
-    "answer": "Это программа, в которой смотрят цены и открывают или закрывают сделки. Возможности зависят от платформы и подключённого брокера.",
+    "answer": "Торговый терминал — программа, в которой смотрят цены и открывают или закрывают сделки. Возможности зависят от платформы и подключённого брокера.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/platforms-broker#topic-01",
@@ -385,7 +385,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-trading-styles",
     "question": "Что такое дейтрейдинг?",
     "label": "Дейтрейдинг",
-    "answer": "Это торговля, при которой сделки обычно открывают и закрывают в течение одного дня. Позиции не оставляют на ночь.",
+    "answer": "Дейтрейдинг — торговля, при которой сделки обычно открывают и закрывают в течение одного дня. Позиции не оставляют на ночь.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/trading-styles#topic-02",
@@ -665,7 +665,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-trading-system",
     "question": "Из чего состоит торговая система?",
     "label": "Правила торговли",
-    "answer": "Нужны условия входа, выхода, размер сделки и предел убытка. Также важно заранее определить, как проверять результат и соблюдать правила.",
+    "answer": "Торговая система задаёт условия входа и выхода, размер сделки и предел убытка. Также важно заранее определить, как проверять результат и соблюдать правила.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/trading-system#topic-01",
@@ -1351,7 +1351,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-chart-reading",
     "question": "Как торговать от уровня к уровню?",
     "label": "Торговля от уровней",
-    "answer": "Вход ищут возле одной значимой зоны, а цель — возле следующей. Заранее определяют, где выйти с убытком, если идея не сработает.",
+    "answer": "При торговле от уровня к уровню вход ищут возле одной значимой зоны, а цель возле следующей. Заранее определяют, где выйти с убытком, если идея не сработает.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/support-and-resistance-levels#entry-risk",
@@ -1407,7 +1407,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-breakout-strategy",
     "question": "Что такое пробой уровня?",
     "label": "Пробой уровня",
-    "answer": "Это выход цены за зону поддержки или сопротивления. Важно проверить, удержится ли цена за границей или быстро вернётся обратно.",
+    "answer": "Пробой уровня — выход цены за зону поддержки или сопротивления. Важно проверить, удержится ли цена за границей или быстро вернётся обратно.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/breakout-strategy#topic-01",
@@ -1477,7 +1477,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-candlestick-patterns",
     "question": "Что показывает японская свеча?",
     "label": "Японская свеча",
-    "answer": "Открытие, закрытие, максимум и минимум за выбранное время. Тело показывает разницу между открытием и закрытием, тени — крайние цены.",
+    "answer": "Японская свеча показывает открытие, закрытие, максимум и минимум за выбранное время. Тело показывает разницу между открытием и закрытием, тени — крайние цены.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/candlestick-patterns#topic-01",
@@ -1771,7 +1771,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-fibonacci-levels",
     "question": "Что показывают уровни Фибоначчи?",
     "label": "Коррекция Фибоначчи",
-    "answer": "Они отмечают, какую долю предыдущего движения цена вернула при откате. Это ориентиры для наблюдения, а не обязательные точки разворота.",
+    "answer": "Уровни Фибоначчи отмечают, какую долю предыдущего движения цена вернула при откате. Это ориентиры для наблюдения, а не обязательные точки разворота.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/fibonacci-levels#topic-01",
@@ -2121,7 +2121,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-macd-indicator",
     "question": "Как устроен MACD?",
     "label": "Линии MACD",
-    "answer": "Он сравнивает две сглаженные средние цены. Основная линия обычно использует периоды 12 и 26, а сигнальная сглаживает результат за 9 периодов.",
+    "answer": "MACD сравнивает две сглаженные средние цены. Основная линия обычно использует периоды 12 и 26, а сигнальная сглаживает результат за 9 периодов.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/macd-indicator#topic-01",
@@ -2135,7 +2135,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-macd-indicator",
     "question": "Какие сигналы показывает MACD?",
     "label": "Сигналы MACD",
-    "answer": "Пересечения линий, переход через ноль, изменение столбиков и расхождение с ценой.",
+    "answer": "MACD показывает пересечения линий, переход через ноль, изменение столбиков и расхождение с ценой.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/macd-indicator#topic-02",
@@ -2303,7 +2303,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-stochastic-oscillator",
     "question": "Что показывает стохастик?",
     "label": "Диапазон стохастика",
-    "answer": "Он показывает, где находится цена закрытия внутри диапазона последних максимумов и минимумов. Его линии обычно меняются от 0 до 100.",
+    "answer": "Стохастик показывает, где находится цена закрытия внутри диапазона последних максимумов и минимумов. Его линии обычно меняются от 0 до 100.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/stochastic-oscillator#topic-01",
@@ -2331,7 +2331,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-stochastic-oscillator",
     "question": "Какие сигналы есть у стохастика?",
     "label": "Сигналы стохастика",
-    "answer": "Пересечения линий, значения выше 80 или ниже 20 и расхождения с ценой. Крайнее значение само по себе не означает покупку или продажу.",
+    "answer": "При анализе стохастика учитывают пересечения линий, значения выше 80 или ниже 20 и расхождения с ценой. Крайнее значение само по себе не означает покупку или продажу.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/stochastic-oscillator#topic-03",
@@ -2499,7 +2499,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-vwap-indicator",
     "question": "Почему VWAP зависит от биржи?",
     "label": "Данные для VWAP",
-    "answer": "Расчёт использует сделки выбранного источника. На другой площадке объёмы и цены могут отличаться, поэтому изменится и результат.",
+    "answer": "Для расчёта VWAP используются сделки выбранного источника. На другой площадке объёмы и цены могут отличаться, поэтому изменится и результат.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/vwap-indicator#topic-04",
@@ -2555,7 +2555,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-vwap-indicator",
     "question": "Чем Anchored VWAP отличается от обычного?",
     "label": "Anchored VWAP",
-    "answer": "Его считают от выбранной точки, например важного максимума или новости. Расчёт не обязан начинаться с новой торговой сессии.",
+    "answer": "Anchored VWAP считают от выбранной точки, например важного максимума или новости. Расчёт не обязан начинаться с новой торговой сессии.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/vwap-indicator#topic-08",
@@ -2569,7 +2569,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-vwap-indicator",
     "question": "Как использовать VWAP вместе с уровнями?",
     "label": "VWAP и объёмы",
-    "answer": "Ищите совпадение ориентиров и смотрите на реакцию цены и объёма. Линия помогает понять ситуацию, но не заменяет правила сделки.",
+    "answer": "Сопоставляйте VWAP с заранее отмеченными уровнями и смотрите на реакцию цены и объёма. Линия помогает понять ситуацию, но не заменяет правила сделки.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/vwap-indicator#topic-06",
@@ -2667,7 +2667,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-ichimoku-cloud",
     "question": "Из чего состоит индикатор Ишимоку?",
     "label": "Линии Ишимоку",
-    "answer": "Из пяти линий, две из которых образуют облако. Они рассчитаны по прошлым ценам: облако впереди графика не означает знания будущего.",
+    "answer": "Индикатор Ишимоку состоит из пяти линий, две из которых образуют облако. Они рассчитаны по прошлым ценам: облако впереди графика не означает знания будущего.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/ichimoku-cloud#topic-01",
@@ -3185,7 +3185,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-forex-guide",
     "question": "Что такое своп на Forex?",
     "label": "Перенос позиции",
-    "answer": "Это начисление или списание за удержание сделки через расчётную границу. Оно зависит от пары, календаря и правил брокера.",
+    "answer": "Своп на Forex — начисление или списание за перенос открытой позиции на следующий расчётный период. Оно зависит от пары, календаря и правил брокера.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/forex-guide#topic-04",
@@ -3899,7 +3899,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-wyckoff-method",
     "question": "На чём основан метод Вайкоффа?",
     "label": "Законы Вайкоффа",
-    "answer": "На спросе и предложении, связи причины и следствия, усилия и результата. Их применяют к цене, объёму и этапам рыночного движения.",
+    "answer": "Метод Вайкоффа основан на спросе и предложении, связи причины и следствия, усилия и результата. Их применяют к цене, объёму и этапам рыночного движения.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/wyckoff-method#topic-02",
@@ -3983,7 +3983,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-wyckoff-method",
     "question": "Что такое Automatic Rally у Вайкоффа?",
     "label": "Автоматический отскок",
-    "answer": "Это отскок после остановки резкого снижения в модели накопления. Он помогает наметить верхнюю границу диапазона, но сам по себе ещё не подтверждает накопление.",
+    "answer": "Automatic Rally у Вайкоффа — отскок после остановки резкого снижения в модели накопления. Он помогает наметить верхнюю границу диапазона, но сам по себе ещё не подтверждает накопление.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/wyckoff-method#topic-04",
@@ -4109,7 +4109,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-smart-money-guide",
     "question": "Зачем добавлять объёмы к Smart Money?",
     "label": "Объёмы в SMC",
-    "answer": "Они помогают сравнить отмеченную на графике зону с реальной торговой активностью.",
+    "answer": "Объём торгов помогает оценить торговую активность возле отмеченной зоны Smart Money.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/smart-money-guide#topic-07",
@@ -4165,7 +4165,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-liquidity-pools",
     "question": "Что такое пул ликвидности в Smart Money?",
     "label": "Пул ликвидности",
-    "answer": "Это предполагаемое скопление стопов и условных заявок возле заметного уровня. По обычному графику нельзя увидеть все эти заявки напрямую.",
+    "answer": "Пул ликвидности в Smart Money — предполагаемое скопление стопов и условных заявок возле заметного уровня. По обычному графику нельзя увидеть все эти заявки напрямую.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/liquidity-pools#topic-01",
@@ -4235,7 +4235,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-order-block",
     "question": "Что такое ордер-блок?",
     "label": "Зона перед импульсом",
-    "answer": "В SMC так обычно называют последнюю противоположную свечу перед сильным движением. Её используют как зону возможного спроса или предложения, а не как доказательство наличия всех заявок.",
+    "answer": "В SMC ордер-блок обычно размечают по последней свече противоположного направления перед сильным движением. Её используют как зону возможного спроса или предложения, а не как доказательство наличия всех заявок.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/order-block#topic-01",
@@ -4319,7 +4319,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-imbalance-fvg",
     "question": "Как найти FVG на графике?",
     "label": "Бычий и медвежий FVG",
-    "answer": "При движении вверх минимум третьей свечи выше максимума первой. При движении вниз максимум третьей ниже минимума первой: между ними отмечают зону.",
+    "answer": "Бычий FVG возникает, когда минимум третьей свечи выше максимума первой. Медвежий FVG возникает, когда максимум третьей свечи ниже минимума первой. В обоих случаях зону отмечают между этими ценами.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/imbalance-fvg#topic-02",
@@ -4641,7 +4641,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-stablecoins-tether",
     "question": "Может ли стейблкоин стоить меньше доллара?",
     "label": "Потеря привязки",
-    "answer": "Да. Проблемы резервов, выкупа или доверия могут нарушить привязку. Восстановление одной монеты не означает, что восстановится любая другая.",
+    "answer": "Да. Стейблкоин может стоить меньше доллара, если проблемы резервов, выкупа или доверия нарушат привязку. Восстановление одной монеты не означает, что восстановится любая другая.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/stablecoins-tether#topic-01",
@@ -5201,7 +5201,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-bitcoin-guide",
     "question": "Как искать уровни на графике Bitcoin?",
     "label": "Уровни BTC",
-    "answer": "Отмечайте зоны, где цена раньше останавливалась, и наблюдайте текущую реакцию.",
+    "answer": "На графике Bitcoin отмечайте зоны, где цена раньше останавливалась, и наблюдайте текущую реакцию.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/bitcoin-guide#topic-04",
@@ -5397,7 +5397,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-bitcoin-etf",
     "question": "Как цена доли ETF связана с Bitcoin?",
     "label": "Паи Bitcoin ETF",
-    "answer": "Специальные участники могут создавать и погашать доли фонда. Создание и погашение долей помогают удерживать их цену рядом со стоимостью активов, приходящихся на долю.",
+    "answer": "Специальные участники Bitcoin ETF могут создавать и погашать доли фонда. Создание и погашение долей помогают удерживать их цену рядом со стоимостью активов, приходящихся на долю.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/bitcoin-etf#topic-03",
@@ -5495,7 +5495,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-ethereum-guide",
     "question": "Что такое второй слой Ethereum?",
     "label": "Второй слой Ethereum",
-    "answer": "Это решения, которые выполняют часть операций вне основной сети и передают в неё данные или результаты. Они помогают снизить нагрузку и стоимость операций.",
+    "answer": "Решения второго слоя Ethereum выполняют часть операций вне основной сети и передают в неё данные или результаты. Они помогают снизить нагрузку и стоимость операций.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/ethereum-guide#topic-03",
@@ -5635,7 +5635,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-xrp-ripple",
     "question": "Как анализировать цену XRP?",
     "label": "График XRP",
-    "answer": "Смотрите на направление движения и реакцию возле важных уровней. Прошлый максимум может быть ориентиром, но не гарантированной целью.",
+    "answer": "На графике XRP смотрите на направление движения и реакцию возле важных уровней. Прошлый максимум может быть ориентиром, но не гарантированной целью.",
     "links": [
       {
         "href": "https://arapovtrade.com/ru/freestudying/xrp-ripple#topic-04",
