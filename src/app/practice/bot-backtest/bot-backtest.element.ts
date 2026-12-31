@@ -24,6 +24,7 @@ class BotBacktestElement extends HTMLElement{
  private selectedAI:number|null=null;
  private range=365; private start=0; private page=0; private selected:number|null=null;
  private output!:Result; private resultKey?:string; private observer?:ResizeObserver;private frame=0;
+ private readonly renderedPlots=new WeakMap<Element,{result:Result;key:string}>();
  private get locale():Lang{const l=this.getAttribute('lang')??document.documentElement.lang;return l.startsWith('uk')?'uk':l.startsWith('en')?'en':'ru';}
  private get copy(){return COPY[this.locale];}
  private get isAveraging(){return this.getAttribute('mode')==='averaging';}
@@ -162,7 +163,13 @@ class BotBacktestElement extends HTMLElement{
   const end=Math.min(N,this.start+this.range),rows=data.slice(this.start,end),eq=a.equity.slice(this.start,end);
   const chart=(id:string,isEq:boolean)=>{
    const svg=this.root.getElementById(id)!;
-   const W=Math.max(200,Math.round(svg.getBoundingClientRect().width)),H=isEq?94:W<480?195:200,L=12,R=W<300?52:62,T=12,B=24,pw=W-L-R,ph=H-T-B,sp=pw/(this.range+Math.max(3,Math.round(this.range*.04)));
+   const W=Math.max(200,Math.round(svg.getBoundingClientRect().width));
+   // Pagination does not change price/equity geometry or the simulated result.
+   // A new SVG after mount receives a fresh WeakMap entry.
+   const key=JSON.stringify([W,this.locale,this.source,this.start,this.range,this.selected,this.selectedAI]);
+   const prior=this.renderedPlots.get(svg);
+   if(prior?.result===a&&prior.key===key)return;
+   const H=isEq?94:W<480?195:200,L=12,R=W<300?52:62,T=12,B=24,pw=W-L-R,ph=H-T-B,sp=pw/(this.range+Math.max(3,Math.round(this.range*.04)));
    const x=(i:number)=>L+(i-this.start+.5)*sp;
    const v=isEq?eq.map(e=>e.value):rows.flatMap(c=>[c[2],c[3]]);
    if(isEq)v.push(a.initial);let lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.08||Math.max(Math.abs(hi)*.03,1);lo-=pad;hi+=pad;
@@ -187,6 +194,7 @@ class BotBacktestElement extends HTMLElement{
    const d=this.selected===null?undefined:a.deals[this.selected];
    if(d)for(const i of [d.start,d.end])if(i>=this.start&&i<end)html+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${T+ph}" stroke="#006e9d" stroke-dasharray="3 4"/>`;
    svg.innerHTML=html;
+   this.renderedPlots.set(svg,{result:a,key});
    svg.querySelectorAll<SVGElement>('[data-ai-event]').forEach(marker=>{
     const select=()=>this.selectAI(Number(marker.dataset['aiEvent']));
     marker.addEventListener('click',select);

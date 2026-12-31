@@ -1,3 +1,4 @@
+import {StablePlotDom} from '../stable-plot-dom';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {coinloreCandles as DATA} from '../replay/coinlore-candles.data';
 import {AiDecision,AiFilter,AiHorizon,AiLanguage,AI_HORIZONS,PRIMARY_HORIZON,createAiStatisticsCache,evaluateTrial,normalization,validateTrials} from './ai-trading.model';
@@ -27,6 +28,7 @@ const button=(text:string,data:string,active=false,disabled=false,title='',prima
 class AiTradingElement extends HTMLElement{
  static observedAttributes=['lang'];
  private root=this.attachShadow({mode:'open'});
+ private readonly plotDom=new StablePlotDom(this.root);
  private s:State=initial();
  private W=760;
  private initialized=false;
@@ -136,7 +138,7 @@ class AiTradingElement extends HTMLElement{
   }
   return out;
  }
- private drawOnly(){const a=this.root.querySelector('.overview-plots'),b=this.root.querySelector('.detail-plots');if(a)a.innerHTML=this.draw(true);if(b)b.innerHTML=this.draw(false);}
+ private drawOnly(){this.plotDom.update('.overview-plots',this.draw(true));this.plotDom.update('.detail-plots',this.draw(false));}
  private render(){
   const s=this.s,t=this.t,p=this.selected,e=this.evaluation,stats=this.statistics(s.h),results=filtered(s.filter),pages=Math.max(1,Math.ceil(results.length/PAGE_SIZE)),rows=results.slice(s.page*PAGE_SIZE,(s.page+1)*PAGE_SIZE);
   const focus=this.root.activeElement as HTMLElement|null,attrs=['data-h','data-unit','data-filter','data-control','data-marker','data-rowbutton'],a=focus?attrs.find(k=>focus.hasAttribute(k)):undefined,selector=a?'['+a+'="'+CSS.escape(focus!.getAttribute(a)!)+'"]':null;
@@ -145,8 +147,8 @@ class AiTradingElement extends HTMLElement{
   let html='<style>'+AI_CSS+'</style><section class="panel" aria-label="'+escape(t.title)+'"><p class="intro">'+escape(t.intro)+'</p><div class="protocol"><b>'+escape(t.protocol)+'</b><p>'+escape(t.protocolFlow)+'</p><p>'+escape(t.protocolText)+'</p></div>';
   html+='<div class="section"><h3>'+escape(t.statistics)+'</h3></div><div class="group horizons"><span>'+escape(t.horizon)+'</span>'+AI_HORIZONS.map((h,i)=>button(h===PRIMARY_HORIZON?t.primaryButton:t.days[i],'data-h="'+h+'"',s.h===h,false,h===PRIMARY_HORIZON?t.primary:t.secondary)).join('')+'</div><p class="note horizon-note">'+escape(s.h===PRIMARY_HORIZON?t.primary:t.secondary)+'</p>';
   html+='<div class="stats">'+metric(t.decisions,stats.total,t.points)+metric(t.signals,stats.buy+' / '+stats.sell,t.evaluated+' '+stats.evaluated)+metric(t.skip,stats.skip,t.excluded)+metric(t.accuracy,stats.evaluated?this.number(stats.correct/stats.evaluated*100)+'%':'—',t.correct+': '+stats.correct+' '+t.of+' '+stats.evaluated+' · '+t.wrong+' '+stats.wrong+' · '+t.flat+' '+stats.flat,'green')+metric(t.average,this.pct(stats.average),t.aligned+' · '+t.days[AI_HORIZONS.indexOf(s.h)],(stats.average??0)>0?'green':(stats.average??0)<0?'red':'')+'</div>';
-  html+='<div class="section"><h3>'+escape(t.overview)+'</h3><span class="label">'+escape(t.marker)+'</span></div><div class="chart"><div class="chart-head"><b>BTC/USD · '+t.day+'</b><span>'+escape(t.overviewCount)+'</span><span>'+this.date(0)+' – '+this.date(N-1)+'</span></div><div class="overview-plots">'+this.draw(true)+'</div></div><div class="key"><span style="--c:#378569">Buy</span><span style="--c:#b34f42">Sell</span><span style="--c:#72889a">'+escape(t.skip)+'</span><span style="--c:#006e9d">'+escape(t.chosen)+'</span></div>';
-  html+='<div class="section detail-anchor"><h3>'+escape(t.detail)+'</h3><div class="group">'+button('‹','data-control="prev"',false,s.chosen===0,t.previous)+'<span>'+(s.chosen+1)+' / '+TRIALS.length+'</span>'+button('›','data-control="next"',false,s.chosen===TRIALS.length-1,t.next)+'</div></div><div class="chart"><div class="chart-head"><b>'+this.date(p.i)+' · '+escape(t.closed)+'</b><div class="group">'+button(t.aiView,'data-unit="norm"',s.unit==='norm')+button(t.usdView,'data-unit="usd"',s.unit==='usd')+'</div></div><div class="detail-plots">'+this.draw(false)+'</div><div class="chart-foot"><span>'+escape(s.unit==='norm'?t.normalized:t.actual)+'</span><span>'+escape(t.revealed)+' '+s.reveal+' '+escape(t.of)+' '+s.h+' '+escape(t.candles)+'</span></div></div>';
+  html+='<div class="section"><h3>'+escape(t.overview)+'</h3><span class="label">'+escape(t.marker)+'</span></div><div class="chart"><div class="chart-head"><b>BTC/USD · '+t.day+'</b><span>'+escape(t.overviewCount)+'</span><span>'+this.date(0)+' – '+this.date(N-1)+'</span></div><div class="overview-plots"></div></div><div class="key"><span style="--c:#378569">Buy</span><span style="--c:#b34f42">Sell</span><span style="--c:#72889a">'+escape(t.skip)+'</span><span style="--c:#006e9d">'+escape(t.chosen)+'</span></div>';
+  html+='<div class="section detail-anchor"><h3>'+escape(t.detail)+'</h3><div class="group">'+button('‹','data-control="prev"',false,s.chosen===0,t.previous)+'<span>'+(s.chosen+1)+' / '+TRIALS.length+'</span>'+button('›','data-control="next"',false,s.chosen===TRIALS.length-1,t.next)+'</div></div><div class="chart"><div class="chart-head"><b>'+this.date(p.i)+' · '+escape(t.closed)+'</b><div class="group">'+button(t.aiView,'data-unit="norm"',s.unit==='norm')+button(t.usdView,'data-unit="usd"',s.unit==='usd')+'</div></div><div class="detail-plots"></div><div class="chart-foot"><span>'+escape(s.unit==='norm'?t.normalized:t.actual)+'</span><span>'+escape(t.revealed)+' '+s.reveal+' '+escape(t.of)+' '+s.h+' '+escape(t.candles)+'</span></div></div>';
   html+='<div class="decision '+p.decision.toLowerCase()+'"><div class="ai-notice"><span class="ai-icon">✦</span><div><h4>'+escape(t.aiDecision)+' · '+badge(p.decision)+'</h4><p class="verbatim" lang="'+this.language+'">'+escape(p.reason[this.language])+'</p><p class="note">'+escape(this.language==='ru'?t.original:t.translation)+'</p></div></div></div>';
   html+='<div class="actionbar">'+button(t.hide,'data-control="hide"',false,s.reveal===0)+button(t.step,'data-control="step"',false,s.reveal>=s.h,'',true)+button(t.show,'data-control="show"',false,s.reveal>=s.h,'',true)+'</div><div class="result" aria-live="polite">';
   if(s.reveal<s.h)html+='<b class="small-value">'+escape(t.hidden)+'</b><p>'+escape(t.hiddenText)+'</p>';
@@ -155,7 +157,7 @@ class AiTradingElement extends HTMLElement{
   html+='</div><div class="section"><h3>'+escape(t.history)+'</h3><div class="group"><span>'+escape(t.filter)+'</span>'+FILTERS.map(f=>button(f==='all'?t.all:this.label(f),'data-filter="'+f+'"',s.filter===f)).join('')+'</div></div><div class="table"><table><thead><tr>'+t.heads.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>';
   html+=rows.length?rows.map(row=>{const v=evaluateTrial(DATA,row,s.h);return '<tr data-row="'+row.k+'" class="'+(row.k===s.chosen?'selected':'')+'"><td><button type="button" data-rowbutton="'+row.k+'">'+this.date(row.i)+'</button></td><td>'+badge(row.decision)+'</td><td>'+this.price(row.decision==='SKIP'?null:v.referencePrice)+'</td><td>'+this.price(row.decision==='SKIP'?null:v.endPrice)+'</td><td class="'+tone(v.directionalMovement)+'">'+this.pct(v.directionalMovement)+'</td></tr>';}).join(''):'<tr><td colspan="5">'+escape(t.noRows)+'</td></tr>';
   html+='</tbody></table></div><div class="pagination">'+button(t.pageBack,'data-control="prevpage"',false,s.page===0)+'<span>'+(s.page+1)+' / '+pages+'</span>'+button(t.pageNext,'data-control="nextpage"',false,s.page+1>=pages)+'</div><details class="method"'+(this.methodOpen?' open':'')+'><summary>'+escape(t.method)+'</summary><p>'+escape(t.method1)+'</p><p>'+escape(t.method2)+'</p><p>'+escape(t.method3)+'</p></details><p class="note">'+escape(t.source)+' <a href="https://www.coinlore.com/" target="_blank" rel="noopener noreferrer">CoinLore ↗</a> · '+escape(t.sourceNote)+'</p></section>';
-  this.root.innerHTML=html;if(selector){const f=this.root.querySelector<HTMLElement>(selector);if(f&&!f.matches(':disabled'))f.focus({preventScroll:true});}
+  this.plotDom.render(html,[{selector:'.overview-plots',markup:this.draw(true)},{selector:'.detail-plots',markup:this.draw(false)}]);if(selector){const f=this.root.querySelector<HTMLElement>(selector);if(f&&!f.matches(':disabled'))f.focus({preventScroll:true});}
  }
 }
 if(!customElements.get('app-ai-trading'))customElements.define('app-ai-trading',AiTradingElement);
