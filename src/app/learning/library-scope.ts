@@ -2,7 +2,11 @@ import { Injector, NgZone } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 
 export function isLibraryPath(path: string): boolean {
-  return /^\/(ru|uk|en)\/freestudying(?:\/|$)/.test(path);
+  // These exact pages have their own interactive controls but no learning
+  // progress, reading-resume card, or course markers. Do not start the
+  // progress service or load its route/lesson inventory on their first visit.
+  return /^\/(ru|uk|en)\/freestudying(?:\/|$)/.test(path) &&
+    !/^\/(ru|uk|en)\/freestudying\/(about|trading-faq|trading-strategies|arapov-tradingview-ideas-6-years)\/?$/.test(path);
 }
 
 // Only the library needs progress storage, reading input listeners and controls.
