@@ -56,7 +56,10 @@
   Cache-Control: public, max-age=2592000, immutable
 
 # Content-addressed TradingView publications and language editions.
+# These are runtime data, not separate search landing pages; the archive
+# itself exposes all of the same public material in indexable HTML.
 /assets/tv/data/*.json
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=2592000, immutable
 
 # Content-addressed FAQ index and strategy signal illustrations.

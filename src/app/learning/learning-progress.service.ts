@@ -178,8 +178,12 @@ export class LearningProgressService {
     }));
   }
 
+  private readonly routeCounts = new WeakMap<LearningRoute,{completed:ReadonlySet<string>;count:number}>();
   routeDone(route: LearningRoute): number {
-    const completed=this.completed();let count=0;for(const id of routeUnitKeys(route))if(completed.has(id))count++;return count;
+    const completed=this.completed(),cached=this.routeCounts.get(route);
+    if(cached?.completed===completed)return cached.count;
+    let count=0;for(const id of routeUnitKeys(route))if(completed.has(id))count++;
+    this.routeCounts.set(route,{completed,count});return count;
   }
 
   subscribe(listener: () => void): () => void {

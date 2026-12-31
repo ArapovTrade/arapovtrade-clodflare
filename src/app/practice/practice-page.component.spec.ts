@@ -270,4 +270,22 @@ describe('Workshop progress and navigation', () => {
     first.destroy();second.destroy();
   });
 
+  it('keeps route counters identical to the original calculation and reuses a snapshot until progress changes', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page=fixture.componentInstance;
+    const allTasks=Object.values(page.tasks).flat().map(t=>t.id);
+    const allQuestions=Object.values(page.questions).flat().map(t=>t.id);
+    for(const stride of [1,2,3,5]){
+      page.state.set({...page.state(),solved:[...new Set(allTasks.filter((_,i)=>i%stride===0))],known:[...new Set(allQuestions.filter((_,i)=>i%stride===0))]});
+      const snapshot=(page as any).routeProgressCounts();
+      for(let pass=0;pass<6;pass++)for(const route of page.routes){
+        expect(page.practiceDone(route.id)).toBe(page.tasks[route.id].filter(t=>page.state().solved.includes(t.id)).length);
+        expect(page.selfDone(route.id)).toBe(page.questions[route.id].filter(t=>page.state().known.includes(t.id)).length);
+      }
+      expect((page as any).routeProgressCounts()).toBe(snapshot);
+    }
+    fixture.destroy();
+  });
+
 });

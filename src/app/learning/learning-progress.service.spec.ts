@@ -297,4 +297,20 @@ describe('Course control refresh', () => {
     expect(snapshot).toHaveBeenCalledTimes(1);
     stop();events.complete();
   });
+  it('reuses route counts until the completed snapshot changes, then updates every affected route',()=>{
+    const service=TestBed.inject(LearningProgressService);
+    service.init();
+    const route=learningRoutes.find(r=>r.id==='beginner')!;
+    const initial=service.routeDone(route);
+    const before=(service as any).routeCounts.get(route);
+    for(let i=0;i<20;i++)expect(service.routeDone(route)).toBe(initial);
+    expect((service as any).routeCounts.get(route)).toBe(before);
+    service.toggle('article:chart-reading');
+    expect(service.routeDone(route)).toBe(initial+1);
+    expect((service as any).routeCounts.get(route)).not.toBe(before);
+    service.toggle('article:chart-reading');
+    expect(service.routeDone(route)).toBe(initial);
+    service.destroy();
+  });
+
 });

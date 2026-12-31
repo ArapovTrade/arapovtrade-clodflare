@@ -48,3 +48,49 @@ test('desktop article sources preserve the fallback, mobile selection and intrin
   }
   assert.deepEqual([...referenced], [], 'missing files');
 });
+
+// Author chart examples are lazy below the article fold. Reserve their actual
+// aspect ratio so opening a section cannot shift the text as a chart arrives.
+function webpDimensions(bytes) {
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  for (let offset=12;offset+8<=bytes.length;) {
+    const kind=bytes.toString('ascii',offset,offset+4);
+    const size=bytes.readUInt32LE(offset+4),start=offset+8;
+    assert.ok(start+size<=bytes.length);
+    if(kind==='VP8X') return [bytes.readUIntLE(start+4,3)+1,bytes.readUIntLE(start+7,3)+1];
+    if(kind==='VP8L') {
+      assert.equal(bytes[start],0x2f);
+      const dimensions=bytes.readUInt32LE(start+1);
+      return [(dimensions&0x3fff)+1,((dimensions>>>14)&0x3fff)+1];
+    }
+    if(kind==='VP8 ') {
+      assert.equal(bytes.readUIntBE(start+3,3),0x9d012a);
+      return [bytes.readUInt16LE(start+6)&0x3fff,bytes.readUInt16LE(start+8)&0x3fff];
+    }
+    offset=start+size+(size%2);
+  }
+  throw new Error('Unsupported WebP header');
+}
+
+test('the five chart-pattern author examples reserve their source image dimensions in every language',()=>{
+  const paths=[
+    '/assets/tv/images/xHOC4JNX.webp',
+    '/assets/tv/images/4c1WUsVF.webp',
+    '/assets/tv/moments/SqswbqcX-19.webp',
+    '/assets/tv/images/cJ6Sbp6o.webp',
+    '/assets/tv/moments/Kzvf337Z-18.webp',
+  ];
+  const publicRoot=fileURLToPath(new URL('../public/',import.meta.url));
+  for(const lang of ['ru','uk','en']) {
+    const template=readFileSync(join(app,'applied-studies/chart-patterns.'+lang+'.html'),'utf8');
+    for(const src of paths) {
+      const [width,height]=webpDimensions(readFileSync(join(publicRoot,src)));
+      const tags=[...template.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]).filter(t=>t.includes('src="'+src+'"'));
+      assert.equal(tags.length,1,lang+': '+src);
+      assert.ok(tags[0].includes('width="'+width+'"'),lang+': '+src);
+      assert.ok(tags[0].includes('height="'+height+'"'),lang+': '+src);
+      assert.ok(tags[0].includes('loading="lazy"'),lang+': '+src);
+    }
+  }
+});

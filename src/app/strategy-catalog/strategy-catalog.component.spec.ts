@@ -98,8 +98,28 @@ describe('Strategy catalogue history', () => {
           (!query.trim() || [r.id, ...r.rule, r.description].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
         expect(c.rows.filter(r => c.matches(r))).toEqual(expected);
         expect(c.visibleTotal()).toBe(expected.length);
+        for (const group of c.groups) expect(c.count(group)).toBe(expected.filter(r=>r.group===group.id).length);
       }
     }
     fixture.destroy();
   });
+  it('scans the rows once per changed query/filter, not once per repeated render binding', () => {
+    const fixture = render();
+    const c = fixture.componentInstance;
+    const evaluate = spyOn<any>(c, 'rowMatches').and.callThrough();
+    c.query.set('  RSI  ');
+    c.visibleTotal();
+    expect(evaluate.calls.count()).toBe(c.rows.length);
+    for(let pass=0;pass<20;pass++){
+      for(const r of c.rows)c.matches(r);
+      for(const group of c.groups){c.count(group);c.count(group);}
+      c.visibleTotal();
+    }
+    expect(evaluate.calls.count()).toBe(c.rows.length);
+    c.filter.set('combo');
+    c.visibleTotal();
+    expect(evaluate.calls.count()).toBe(2*c.rows.length);
+    fixture.destroy();
+  });
+
 });

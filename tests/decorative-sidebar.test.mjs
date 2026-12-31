@@ -60,6 +60,7 @@ test('research SVG browser cache applies only to content-addressed chart assets'
   const immutablePaths = [...headers.matchAll(/^([^#\s][^\n]*)\n(?:[ \t]+[^\n]+\n)*?[ \t]+Cache-Control: public, max-age=2592000, immutable$/gm)].map(m => m[1]);
   assert.deepEqual(immutablePaths.sort(), ['/assets/img/applied-research/*.svg','/assets/img/indicator-research/*.svg','/assets/tv/data/*.json','/assets/faq-index/*.json','/assets/course-static/*.json','/assets/strategy-signals/*.svg','/chunk-*.js','/main-*.js','/polyfills-*.js','/styles-*.css','/assets/fonts/Lato/ArapovUI-v3-*.woff2','/assets/fonts/google-webfonts/webfonts-*.css','/assets/fonts/google-webfonts/adventpro/v33/*.woff2','/assets/fonts/google-webfonts/bigshouldersdisplay/v24/*.woff2','/assets/fonts/google-webfonts/geist/v5/*.woff2','/assets/fonts/google-webfonts/opensans/v44/*.woff2','/assets/fonts/google-webfonts/sora/v17/*.woff2'].sort());
   assert.match(headers,/\/assets\/course-static\/\*\.json\n\s+X-Robots-Tag: noindex\n\s+Cache-Control: public, max-age=2592000, immutable/);
+  assert.match(headers,/\/assets\/tv\/data\/\*\.json\n\s+X-Robots-Tag: noindex\n\s+Cache-Control: public, max-age=2592000, immutable/);
   for(const file of readdirSync('public/assets/course-static')){
     const match=file.match(/^(?:ru|uk|en)-([a-f0-9]{16})\.json$/);
     assert.ok(match,'Course asset must be content-addressed');

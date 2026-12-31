@@ -278,8 +278,16 @@ export class PracticePageComponent implements OnDestroy {
    return n+' '+words[index];
  }
  get active(){return this.routes.find(r=>r.id===this.selectedRoute())??this.routes[0];}
- practiceDone(id:string){return this.tasks[id].filter(t=>this.state().solved.includes(t.id)).length;}
- selfDone(id:string){return this.questions[id].filter(t=>this.state().known.includes(t.id)).length;}
+ // Compute each route's two counters once per saved progress state, not
+ // again for every template binding in a change-detection pass.
+ private readonly routeProgressCounts=computed(()=>{
+   const {solved,known}=this.state(),solvedIds=new Set(solved),knownIds=new Set(known);
+   const counts=new Map<string,{practice:number;self:number}>();
+   for(const {id} of this.routes)counts.set(id,{practice:this.tasks[id].filter(t=>solvedIds.has(t.id)).length,self:this.questions[id].filter(t=>knownIds.has(t.id)).length});
+   return counts;
+ });
+ practiceDone(id:string){return this.routeProgressCounts().get(id)!.practice;}
+ selfDone(id:string){return this.routeProgressCounts().get(id)!.self;}
  private load(){try{const store=this.document.defaultView?.localStorage;if(store)this.state.set(readPracticeStorage(store,this.pendingFields));}catch{this.persistent.set(false);}}
  private mirror(){try{const store=this.document.defaultView?.localStorage;if(!store)return;const raw=JSON.stringify({...this.state(),optionsVersion});if(store.getItem(PRACTICE_KEY)!==raw)store.setItem(PRACTICE_KEY,raw);}catch{this.persistent.set(false);}}
  private saveFields(fields:Record<string,string>,state:PracticeState){
