@@ -135,10 +135,12 @@ export function installReadingResume(document: Document, router: Router): () => 
     const button=document.createElement('button');button.type='button';
     const label=document.createElement('span'),arrow=document.createElement('i');arrow.className='fold-all-arrow';arrow.setAttribute('aria-hidden','true');
     button.append(label,arrow);row.append(count,button);active.folds[0].before(row);toolbar=row;
-    const sync=()=>{const opened=active.folds.every(f=>f.open);button.setAttribute('aria-expanded',String(opened));label.textContent=opened?copy[active.lang].close:copy[active.lang].open;};
-    const toggle=()=>{const opened=!active.folds.every(f=>f.open);ignoreScrollUntil=Date.now()+650;for(const fold of active.folds)fold.open=opened;sync();};
-    button.addEventListener('click',toggle);for(const fold of active.folds)fold.addEventListener('toggle',sync);sync();
-    toolbarCleanup=()=>{button.removeEventListener('click',toggle);for(const fold of active.folds)fold.removeEventListener('toggle',sync);};
+    let lastOpened:boolean|undefined,syncFrame:number|undefined;
+    const sync=()=>{const opened=active.folds.every(f=>f.open);if(opened===lastOpened)return;lastOpened=opened;button.setAttribute('aria-expanded',String(opened));label.textContent=opened?copy[active.lang].close:copy[active.lang].open;};
+    const scheduleSync=()=>{if(syncFrame!==undefined)return;syncFrame=view!.requestAnimationFrame(()=>{syncFrame=undefined;sync();});};
+    const toggle=()=>{const opened=!active.folds.every(f=>f.open);ignoreScrollUntil=Date.now()+650;for(const fold of active.folds)if(fold.open!==opened)fold.open=opened;sync();};
+    button.addEventListener('click',toggle);for(const fold of active.folds)fold.addEventListener('toggle',scheduleSync);sync();
+    toolbarCleanup=()=>{button.removeEventListener('click',toggle);for(const fold of active.folds)fold.removeEventListener('toggle',scheduleSync);if(syncFrame!==undefined)view!.cancelAnimationFrame(syncFrame);};
   }
   let currentPath='';
   function render() {
