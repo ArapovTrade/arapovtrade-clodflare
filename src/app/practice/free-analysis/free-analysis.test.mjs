@@ -13,7 +13,8 @@ const replayModel=load('replay-model.ts');
 const {createReplayModel}=replayModel;
 const {coinloreCandles}=load('coinlore-candles.data.ts');
 const {replaySources}=load('historical-replay-source.data.ts');
-const m=load('free-analysis.model.ts',import.meta.url,{'../replay/replay-position':positions,'../replay/replay-model':replayModel,'../chart-zoom':chartZoom});
+const marketCore=load('../market-chart-core.ts');
+const m=load('free-analysis.model.ts',import.meta.url,{'../market-chart-core':marketCore,'../replay/replay-position':positions,'../replay/replay-model':replayModel,'../chart-zoom':chartZoom});
 const cases=replaySources.map(s=>createReplayModel(s,coinloreCandles));
 test('all 30 real cases reveal only chosen dates; 180 market outcomes match established replay',()=>{
  assert.equal(cases.length,30);
@@ -646,4 +647,20 @@ test('same-day closures use a stable tie and earlier learner history is never re
  assert.deepEqual(one.journal,two.journal);assert.deepEqual(one.journal[0],previous);
  assert.deepEqual(one.journal.slice(1).map(r=>r.id),['A','B']);
  assert.equal(one.journal[1].balanceBefore,10100);assert.equal(one.journal[2].balanceBefore,one.journal[1].balanceAfter);
+});
+
+const {continuousCase,continuousCandles}=load('continuous-history.data.ts',import.meta.url);
+test('continuous SPY history contains exactly 2262 actual regular weekday candles and reveals all 2162 following sessions',()=>{
+ assert.equal(continuousCandles.length,2262);assert.equal(continuousCandles[0][0],'2017-01-03');assert.equal(continuousCandles.at(-1)[0],'2025-12-31');
+ assert.ok(continuousCandles.every((r,i)=>marketCore.validMarketCandle(r)&&![0,6].includes(new Date(r[0]+'T00:00:00Z').getUTCDay())&&(i===0||r[0]>continuousCandles[i-1][0])));
+ assert.equal(m.visibleRows(continuousCase,0).length,100);
+ for(let day=0;day<=2162;day++)assert.equal(m.visibleRows(continuousCase,day).at(-1)[0],continuousCandles[99+day][0]);
+ assert.equal(m.canReveal({...m.emptyAttempt(),days:2162},continuousCase),false);
+});
+test('legacy BTC positions are not mixed with SPY; closed records and realized balance survive',()=>{
+ const journal=[{id:'old',series:'initial',caseId:'btc-old',side:'long',entryDate:'2026-01-01',exitDate:'2026-01-02',entry:100,exit:101,net:8,fees:2,balanceBefore:10000,balanceAfter:10008,reason:'manual'}];
+ const old={id:'btc-old',attempts:{'btc-old':{...m.emptyAttempt(),side:'long',entry:100}},realizedNet:8,journal};
+ const migrated=m.migrateLegacyFreeState(old,continuousCase.id);
+ assert.equal(migrated.realizedNet,8);assert.deepEqual(migrated.journal,journal);assert.deepEqual(migrated.attempts,{});assert.equal(migrated.id,continuousCase.id);assert.notEqual(migrated.journalSeries,'initial');
+ assert.equal(m.journalSymbol(journal[0].caseId),'BTC/USD');assert.equal(m.journalSymbol(continuousCase.id),'SPY');assert.ok(old.attempts['btc-old'].side);
 });

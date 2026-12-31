@@ -205,3 +205,6 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .marker-positions button.sell{color:#b3463e}
 .marker-positions button[aria-pressed=true]{background:#e2eff7;border-width:2px;font-weight:700}
 @media(max-width:650px){.marker-positions button{min-height:44px;padding:3px 2px}}
+
+/* Continuous history: the replay controls no longer reserve a scenario-selector column. */
+.scenario{grid-template-columns:1fr}.reveal,.analysis-shell.fullscreen .reveal{grid-template-columns:1fr 1fr}.analysis-footer>span{flex:1 1 290px;line-height:1.35;font-size:.78rem}.analysis-footer>span a{display:inline;min-height:0}

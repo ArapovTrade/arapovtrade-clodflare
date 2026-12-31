@@ -1,3 +1,4 @@
+import {candleGlyph} from '../market-chart-core';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
@@ -7,7 +8,7 @@ import type {TradeSide} from '../replay/replay-position';
 import type {FreeAnalysisLabels} from '../practice-localized-content';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,MAX_MARKS,extendFreeCase,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
 const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
@@ -126,8 +127,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  // Cursor movement and draft drawing do not change candle geometry. Cache the
  // exact SVG values until candle data, axis range, zoom or viewport changes.
  readonly candleRenderRows=computed(()=>this.rows().map((row,i)=>{
-  const x=this.x(i),open=this.y(row[1]),close=this.y(row[4]),width=this.candleWidth,volume=this.bar(row[5]),up=row[4]>=row[1];
-  return {date:row[0],up,x,left:x-width/2,width,stroke:this.candleStroke,high:this.y(row[2]),low:this.y(row[3]),top:up?close:open,height:row[4]===row[1]?1:up?open-close:close-open,volume,volumeTop:this.volumeBase-volume};
+  const glyph=candleGlyph(row,this.x(i),this.candleWidth,p=>this.y(p),this.bar(row[5]),this.volumeBase);
+  return {...glyph,stroke:this.candleStroke};
  }));
 
  async open(){
@@ -136,12 +137,10 @@ export class FreeAnalysisComponent implements OnDestroy {
   if(viewport)this.defaultWindow.set(viewport.matchMedia?.('(max-width: 650px), (max-width: 950px) and (pointer: coarse)').matches?'45':'85');
   this.loading.set(true);this.failed.set(false);
   try{
-   const [{historicalReplay},{coinloreCandles}]=await Promise.all([import('../replay/historical-replay.data'),import('../replay/coinlore-candles.data')]);
+   const {continuousCase}=await import('./continuous-history.data');
    if(this.disposed)return;
-   this.cases.set(historicalReplay.cases.map(c=>extendFreeCase(c,coinloreCandles)));
-   let raw:string|null=null;
-   try{raw=this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY)??null;}catch{this.storageAvailable.set(false);}
-   this.state.set(restoreFreeState(raw,this.cases()));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(LOCK_KEY);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
+   this.cases.set([continuousCase]);
+   this.state.set(this.readStored()??migrateLegacyFreeState(null,continuousCase.id));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(LOCK_KEY);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
    if(typeof ResizeObserver!=='undefined') {this.resize??=new ResizeObserver(e=>{const width=e[0]?.contentRect.width??0;if(width>100)this.width.set(Math.max(230,Math.round(width)));});
    this.resize.observe(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell')??this.host.nativeElement);}
    if(typeof IntersectionObserver!=='undefined'){this.dockObserver=new IntersectionObserver(([entry])=>{this.dockInView=!!entry?.isIntersecting&&this.host.nativeElement.closest('details')?.open!==false;this.syncDockVisibility();});this.dockObserver.observe(this.host.nativeElement);}
@@ -159,7 +158,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
- private readStored():FreeState|null{try{const raw=this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY);return raw?restoreFreeState(raw,this.cases()):null;}catch{this.storageAvailable.set(false);return null;}}
+ private readStored():FreeState|null{try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(FREE_ANALYSIS_KEY);if(raw)return restoreFreeState(raw,this.cases());const old=store?.getItem(LEGACY_FREE_ANALYSIS_KEY);return old?migrateLegacyFreeState(JSON.parse(old),this.cases()[0]?.id??''):null;}catch{this.storageAvailable.set(false);return null;}}
+ private hasCurrentMirror():boolean{try{return this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY)!==null;}catch{return false;}}
  private writeStored(state:FreeState):boolean{try{this.doc.defaultView?.localStorage.setItem(FREE_ANALYSIS_KEY,JSON.stringify(state));return true;}catch{this.storageAvailable.set(false);return false;}}
  private opId(){return this.tabId+'-'+String(++this.operationSeq).padStart(8,'0');}
  private applyOperation(state:FreeState,op:StorageOperation):FreeState{
@@ -213,12 +213,17 @@ export class FreeAnalysisComponent implements OnDestroy {
    const open=w.indexedDB.open('arapov-free-analysis-mutex',1);
    open.onupgradeneeded=()=>{if(!open.result.objectStoreNames.contains('lock'))open.result.createObjectStore('lock');};
    open.onerror=()=>reject(open.error);open.onblocked=()=>reject(new Error('lock unavailable'));
-   open.onsuccess=()=>{const db=open.result,tx=db.transaction('lock','readwrite'),store=tx.objectStore('lock'),request=store.get('state');let value:StorageBatch;
+   open.onsuccess=()=>{const db=open.result,tx=db.transaction('lock','readwrite'),store=tx.objectStore('lock'),request=store.get('state-v2');let value:StorageBatch;
+    const commit=(authority?:FreeState)=>{try{value=action(authority);store.put(value.state,'state-v2');}catch(e){tx.abort();reject(e);}};
     request.onsuccess=()=>{try{
-     // The same transaction that serializes writers also holds the authoritative state.
-     // Safari's localStorage mirror can remain stale across renderer processes briefly.
-     const authority=request.result?restoreFreeState(JSON.stringify(request.result),this.cases()):undefined;
-     value=action(authority);store.put(value.state,'state');
+     if(request.result){commit(restoreFreeState(JSON.stringify(request.result),this.cases()));return;}
+     // Retain the old canonical record. If it exists, transfer only settled
+     // journal and balance; v2 operations never touch the old generation.
+     let newMirror=false;try{newMirror=!!w.localStorage.getItem(FREE_ANALYSIS_KEY);}catch{}
+     if(newMirror){commit();return;}
+     const legacy=store.get('state');
+     legacy.onsuccess=()=>commit(legacy.result?migrateLegacyFreeState(legacy.result,this.cases()[0]?.id??''):undefined);
+     legacy.onerror=()=>{tx.abort();reject(legacy.error);};
     }catch(e){tx.abort();reject(e);}};
     tx.oncomplete=()=>{this.canonicalAvailable=true;db.close();resolve({...value!,committedToIndexedDB:true});};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error);};
    };
@@ -259,7 +264,7 @@ export class FreeAnalysisComponent implements OnDestroy {
      if(work.length)state={...state,appliedOps:[...done].slice(-128),revision:(latest.revision??0)+1};
      // Mirror while the authoritative transaction still holds its write lock. Journal
      // records are removed only after the transaction has actually committed.
-     const failed=(work.length>0||JSON.stringify(mirror)!==JSON.stringify(state))&&!this.writeStored(state);
+     const failed=(work.length>0||!this.hasCurrentMirror()||JSON.stringify(mirror)!==JSON.stringify(state))&&!this.writeStored(state);
      return {state,ids,more:ordered.some(op=>!done.has(op.id)),failed,changed:work.length>0};
     });
     const ids=new Set(batch.ids);this.pendingOps=this.pendingOps.filter(op=>!ids.has(op.id));

@@ -1,5 +1,5 @@
 import {Component, DOCUMENT, inject, input, output, signal, computed, afterNextRender, OnDestroy} from '@angular/core';
-import {FREE_ANALYSIS_KEY,FREE_EQUITY,parseJournal,journalStats,type FreeState,type JournalTrade} from '../free-analysis/free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,FREE_EQUITY,journalSymbol,parseJournal,journalStats,type FreeState,type JournalTrade} from '../free-analysis/free-analysis.model';
 import {JOURNAL_REVIEW_PREFIX as PREFIX,readJournalReviews,updateJournalReview,type JournalReview as Review} from './journal-review-storage';
 type Lang='ru'|'uk'|'en';
 const COPY={
@@ -40,13 +40,14 @@ export class TradeJournalComponent implements OnDestroy {
    // Initialization/clear refresh everything. A simulator event updates the
    // journal mirror only; a review event reads only its own changed record.
    if(key===null||key===FREE_ANALYSIS_KEY){
-    const raw=JSON.parse(store.getItem(FREE_ANALYSIS_KEY)??'{}');
+    const raw=JSON.parse(store.getItem(FREE_ANALYSIS_KEY)??store.getItem(LEGACY_FREE_ANALYSIS_KEY)??'{}');
     this.mirror.set({journal:parseJournal(raw.journal),journalSeries:typeof raw.journalSeries==='string'?raw.journalSeries:'initial',realizedNet:Number.isFinite(raw.realizedNet)?raw.realizedNet:0});
    }
    if(key===null)this.reviews.set(readJournalReviews(store));
    else if(key.startsWith(PREFIX))this.reviews.update(reviews=>updateJournalReview(store,key,reviews));
   }catch{this.unavailable.set(true);}
  }
+ symbol=journalSymbol;
  key(r:JournalTrade){return encodeURIComponent(r.series)+':'+encodeURIComponent(r.id);}
  async newSeries(){
   if(this.resetting()||!this.canReset())return;
@@ -62,5 +63,5 @@ export class TradeJournalComponent implements OnDestroy {
  saveReview(row:JournalTrade){const key=this.key(row),value={status:this.status(),note:this.note()};this.reviews.update(r=>({...r,[key]:value}));try{this.doc.defaultView?.localStorage.setItem(PREFIX+key,JSON.stringify(value));this.saved.set(true);}catch{this.unavailable.set(true);}}
  money(n:number|null,signed=false){if(n===null)return '—';return (signed&&n>0?'+':'')+this.moneyFormat().format(n)+' USD';}
  percent(n:number|null){return n===null?'—':this.percentFormat().format(n)+'%';}
- exportCsv(){const view=this.doc.defaultView;if(!view)return;const esc=(v:unknown)=>{let str=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"';};const data=[['id','entry_date','exit_date','side','entry','exit','net_usd','fees_usd','balance_usd','reason','review','note'],...this.rows().map(r=>[r.id,r.entryDate,r.exitDate,r.side,r.entry,r.exit,r.net,r.fees,r.balanceAfter,r.reason,this.reviews()[this.key(r)]?.status??'unreviewed',this.reviews()[this.key(r)]?.note??''])].map(r=>r.map(esc).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));const a=this.doc.createElement('a');a.href=url;a.download='arapovtrade-journal.csv';a.click();view.setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ exportCsv(){const view=this.doc.defaultView;if(!view)return;const esc=(v:unknown)=>{let str=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"';};const data=[['id','symbol','entry_date','exit_date','side','entry','exit','net_usd','fees_usd','balance_usd','reason','review','note'],...this.rows().map(r=>[r.id,journalSymbol(r.caseId),r.entryDate,r.exitDate,r.side,r.entry,r.exit,r.net,r.fees,r.balanceAfter,r.reason,this.reviews()[this.key(r)]?.status??'unreviewed',this.reviews()[this.key(r)]?.note??''])].map(r=>r.map(esc).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}));const a=this.doc.createElement('a');a.href=url;a.download='arapovtrade-journal.csv';a.click();view.setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }

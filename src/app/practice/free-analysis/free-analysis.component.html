@@ -5,10 +5,7 @@
 @if(current(); as c){
 <p class="intro">{{t.intro}}</p>
 <div class="scenario">
-<div class="scenario-picker"><label>{{t.case}}
-<select [ngModel]="c.id" (ngModelChange)="selectCase($event)">
-@for(item of cases();track item.id;let i=$index){<option [value]="item.id">{{i+1}} / {{cases().length}} · {{item.candles[item.cutoffIndex][0]}}</option>}
-</select></label><button type="button" class="random-case" (click)="randomSituation()">{{randomFresh()?t.randomCase:t.randomSaved}}</button></div>
+
 <div class="scenario-date"><span>{{t.date}}</span><strong>{{rows()[rows().length-1][0]}}</strong></div>
 </div>
 <div class="instruction-slot" aria-live="polite">
@@ -33,7 +30,7 @@
 <button type="button" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.clear" [title]="t.clear" (click)="clear()">×</button>
 </div>
 <div class="chart">
-<header><div class="chart-title"><strong>BTC/USD</strong><span>{{t.days}}: {{attempt().days}} / {{maxDays()}}</span></div><button type="button" class="fullscreen-toggle" [attr.aria-label]="fullscreen()?t.exitFullscreen:t.fullscreen" [title]="fullscreen()?t.exitFullscreen:t.fullscreen" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button><div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="!canZoomOut()" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="!canZoomIn()" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div></header>
+<header><div class="chart-title"><strong>{{c.symbol}} · D1</strong><span>{{t.days}}: {{attempt().days}} / {{maxDays()}}</span></div><button type="button" class="fullscreen-toggle" [attr.aria-label]="fullscreen()?t.exitFullscreen:t.fullscreen" [title]="fullscreen()?t.exitFullscreen:t.fullscreen" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button><div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="!canZoomOut()" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="!canZoomIn()" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div></header>
 <svg [attr.viewBox]="'0 0 '+svgWidth+' '+svgHeight" [attr.tabindex]="mode()==='trade'&&!activeBoundary()?-1:0" role="img" [attr.aria-label]="t.chart" (click)="tap($event)" (pointerdown)="brushDown($event)" (pointermove)="hover($event)" (pointerup)="brushUp($event)" (pointercancel)="brushCancel($event)" (lostpointercapture)="brushCancel($event)" [class.brush-active]="brushActive" (pointerleave)="pointerLeave($event)" (keydown)="key($event)" [class.interactive]="mode()==='analysis'||activeBoundary()">
 <defs><clipPath id="free-analysis-brush-plot"><rect x="12" y="12" [attr.width]="plotRight-12" [attr.height]="pricePlotHeight"/></clipPath></defs>
 <rect x="0" y="0" [attr.width]="svgWidth" [attr.height]="svgHeight" fill="var(--fa-chart)"/>
@@ -100,8 +97,8 @@
 <div class="reveal">
 <button type="button" [disabled]="!revealAllowed()" (click)="reveal(1)">{{t.day}}</button>
 <button type="button" [disabled]="!revealAllowed()" (click)="reveal(7)">{{t.week}}</button>
-<button type="button" class="primary" [disabled]="!revealAllowed()" (click)="reveal(maxDays())">{{t.end}} →</button>
-<div class="situation-navigation"><button type="button" class="previous-situation-action" [disabled]="!previousCase()" (click)="previousSituation()">← {{t.previousSituation}}</button><button type="button" class="primary next-situation-action" [disabled]="!nextCase()" (click)="nextSituation()">{{t.nextSituation}} →</button></div>
+
+
 </div>
 <section class="demo-account" [attr.aria-label]="t.accountTitle">
  <div class="account-header"><strong>{{t.accountTitle}} · USD</strong><div class="account-header-actions"><details><summary>{{t.calculation}}</summary><p>{{t.accountHelp}}</p></details><button type="button" class="account-reset" data-account-reset (click)="accountResetAsk.set(true)">{{t.accountReset}}</button></div></div>
@@ -143,8 +140,7 @@
 </div>
 }
 
-@if(attempt().days===maxDays()){<div class="next-situation"><div class="next-situation-status"><p>{{t.finishedPeriod}}</p><p><strong>{{t.completed}}: {{completedCount()}} / {{cases().length}}</strong></p></div>
-@if(!remainingCase()){@if(completedCount()===cases().length){<p>{{t.allDone}}</p>}@else{<p>{{t.retryDecision}}</p>}}</div>}
+@if(attempt().days===maxDays()){<div class="next-situation"><p>{{t.finishedPeriod}}</p></div>}
 @if(attempt().marks.length){
 <div class="mark-list" [attr.aria-label]="t.marks">
 @for(m of attempt().marks;track $index){
@@ -162,7 +158,7 @@
 }
 
 <div class="analysis-footer">
-<a href="https://www.coinlore.com" target="_blank" rel="noopener noreferrer">{{t.provider}} ↗</a>
+<span lang="en">Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms">IEX Historical Data Terms of Use</a>.</span>
 @if(!resetAsk()){<button type="button" class="reset" (click)="resetAsk.set(true)">{{t.reset}}</button>}
 </div>
 @if(resetAsk()){<div class="confirmation"><p>{{t.resetConfirm}}</p><button type="button" (click)="reset()">{{t.yes}}</button><button type="button" (click)="resetAsk.set(false)">{{t.cancel}}</button></div>}

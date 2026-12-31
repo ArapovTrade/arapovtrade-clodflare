@@ -1,9 +1,12 @@
+import {revealedSlice} from '../market-chart-core';
 import type { ReplayCase, ReplayCandle } from '../replay/historical-replay.data';
 import { HISTORY_DAYS } from '../replay/replay-model';
 import { chartWindowCount,parseChartWindow,type ChartWindow } from '../chart-zoom';
 import type { TradeSide, TradeResult } from '../replay/replay-position';
 import { evaluateTrade,planMarketPosition,valueTrade } from '../replay/replay-position';
-export const FREE_ANALYSIS_KEY='arapov-free-analysis-v1';
+export const LEGACY_FREE_ANALYSIS_KEY='arapov-free-analysis-v1';
+export const FREE_ANALYSIS_KEY='arapov-free-analysis-v2';
+export const CONTINUOUS_SERIES='iex-history-2027';
 export const FREE_EQUITY=10_000,FREE_NOTIONAL=1_000,FREE_FEE=0.1;
 export const MAX_MARKS=12;
 export const MAX_BRUSH_POINTS=240;
@@ -29,6 +32,14 @@ export function parseJournal(data:unknown):JournalTrade[]{
  }
  return rows;
 }
+// Keep old BTC data untouched under its v1 key. Transfer completed journal
+// entries and realized balance only; never reprice open BTC trades as SPY.
+export function migrateLegacyFreeState(data:unknown,caseId:string):FreeState {
+ const old=data&&typeof data==='object'?data as Partial<FreeState>:{};
+ return {id:caseId,attempts:{},realizedNet:typeof old.realizedNet==='number'&&Number.isFinite(old.realizedNet)?old.realizedNet:0,
+  journal:parseJournal(old.journal),journalSeries:CONTINUOUS_SERIES,tradeBarrier:'iex-history-2027'};
+}
+export function journalSymbol(caseId:string){return caseId.startsWith('iex-spy-')?'SPY':'BTC/USD';}
 export function journalStats(rows:readonly JournalTrade[]){
  const start=rows[0]?.balanceBefore??FREE_EQUITY, end=rows.at(-1)?.balanceAfter??start;
  let peak=start,drawdown=0,win=0,loss=0,gains=0,losses=0;
@@ -59,7 +70,7 @@ export function extendFreeCase(c:ReplayCase,market:readonly ReplayCandle[]):Free
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 // Negative chart-local positions denote older real candles in the added prefix.
 export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
-export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...c.candles.slice(Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...revealedSlice(c.candles,Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
 function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
  const long=side==='long';
  return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));

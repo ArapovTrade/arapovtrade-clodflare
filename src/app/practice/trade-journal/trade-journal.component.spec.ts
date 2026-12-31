@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import {TradeJournalComponent} from './trade-journal.component';
-import {FREE_ANALYSIS_KEY,type JournalTrade} from '../free-analysis/free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,type JournalTrade} from '../free-analysis/free-analysis.model';
 import {JOURNAL_REVIEW_PREFIX as P} from './journal-review-storage';
 
 describe('Journal storage event scopes',()=>{
@@ -10,7 +10,7 @@ describe('Journal storage event scopes',()=>{
  const event=(key:string|null,newValue:string|null=null)=>window.dispatchEvent(new StorageEvent('storage',{key,newValue}));
  let backup:Map<string,string|null>;
  beforeEach(()=>{
-  backup=new Map([FREE_ANALYSIS_KEY,a,b].map(k=>[k,localStorage.getItem(k)]));
+  backup=new Map([FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,a,b].map(k=>[k,localStorage.getItem(k)]));
   localStorage.setItem(FREE_ANALYSIS_KEY,mirror(10));
   localStorage.setItem(a,JSON.stringify({status:'followed',note:'a'}));
   localStorage.setItem(b,JSON.stringify({status:'unreviewed',note:'b'}));
