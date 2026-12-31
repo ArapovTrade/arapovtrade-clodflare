@@ -17,7 +17,7 @@ import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracti
 import {TradeJournalComponent} from './trade-journal/trade-journal.component';
 import {JOURNAL_CARD_COPY} from './trade-journal/trade-journal.copy';
 import {researchAi,researchBacktests,researchLab} from '../strategy-catalog/research-tiles.data';
-import { PRACTICE_TILE_IDS, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl, suppressPracticeReloadAnchor } from './practice-view-state';
+import { PRACTICE_TILE_IDS, createPracticeViewSaver, practiceReloadState, practiceScrollY, savePracticeView, endPracticeReload, restorePracticeReloadUrl, suppressPracticeReloadAnchor } from './practice-view-state';
 
 export const PRACTICE_SLUG = 'trading-practice';
 export const PRACTICE_KEY = 'arapov-practice-v1';
@@ -178,7 +178,7 @@ export class PracticePageComponent implements OnDestroy {
    const w=this.document.defaultView;if(!w)return;
    const doc=this.document,abort=new AbortController(),signal=abort.signal;
    const snapshot=practiceReloadState(doc);
-   let restoring=!!snapshot,frame=0;
+   let restoring=!!snapshot;
    const save=()=>{
      if(restoring||signal.aborted)return;
      const tile=PRACTICE_TILE_IDS.find(id=>(doc.getElementById(id) as HTMLDetailsElement|null)?.open)??null;
@@ -186,7 +186,8 @@ export class PracticePageComponent implements OnDestroy {
      const selfOpen=tile==='practice-route-workshop'&&this.mode()==='self'&&!!doc.querySelector('.practice-current-exercise .practice-feedback[open]');
      savePracticeView(doc,{hash:w.location.hash,y:practiceScrollY(doc),tile,group,route:this.selectedRoute(),mode:this.mode(),index:this.currentIndex(),selfOpen});
    };
-   const scheduleSave=()=>{if(restoring||frame||signal.aborted)return;frame=w.requestAnimationFrame(()=>{frame=0;save();});};
+   const saver=createPracticeViewSaver(w,save,()=>!restoring&&!signal.aborted);
+   const scheduleSave=saver.schedule;
    let resize:ResizeObserver|undefined;
    const timers:number[]=[];
    const finish=()=>{
@@ -232,10 +233,13 @@ export class PracticePageComponent implements OnDestroy {
      timers.push(w.setTimeout(()=>endPracticeReload(doc),3500));
      scheduleSave();
    }
-   w.addEventListener('scroll',scheduleSave,{passive:true,signal});
-   w.addEventListener('pagehide',()=>{if(!restoring)save();},{signal});
-   doc.addEventListener('toggle',scheduleSave,{capture:true,signal});
-   this.stopViewState=()=>{if(!restoring)save();abort.abort();resize?.disconnect();for(const timer of timers)w.clearTimeout(timer);if(frame)w.cancelAnimationFrame(frame);endPracticeReload(doc);};
+   this.zone.runOutsideAngular(()=>{
+     w.addEventListener('scroll',saver.scroll,{passive:true,signal});
+     w.addEventListener('pagehide',saver.flush,{signal});
+     doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden')saver.flush();},{signal});
+     doc.addEventListener('toggle',scheduleSave,{capture:true,signal});
+   });
+   this.stopViewState=()=>{saver.flush();abort.abort();resize?.disconnect();for(const timer of timers)w.clearTimeout(timer);endPracticeReload(doc);};
  }
  get t(){return this.localizedCopy.labels;}
  get catalog(){return this.localizedCopy.catalogLabels;}

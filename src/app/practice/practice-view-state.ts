@@ -66,7 +66,33 @@ export function savePracticeView(doc:Document,state:PracticeViewState){
 export function practiceScrollY(doc:Document):number{
   const w=doc.defaultView;if(!w)return 0;
   // The terminal freezes the body at -scrollY while its overlay is open.
-  const lock=doc.querySelector('app-free-analysis[data-free-analysis-fullscreen]');
-  if(lock&&doc.body.style.position==='fixed'){const y=-parseFloat(doc.body.style.top);if(Number.isFinite(y)&&y>=0)return y;}
+  if(doc.body.style.position==='fixed'&&doc.querySelector('app-free-analysis[data-free-analysis-fullscreen]')){const y=-parseFloat(doc.body.style.top);if(Number.isFinite(y)&&y>=0)return y;}
   return Math.max(0,w.scrollY);
+}
+
+
+// Persist continuous scrolling at most once every 160ms. Discrete changes
+// retain their next-frame update; hide, reload and teardown flush immediately.
+export function createPracticeViewSaver(
+  view: Pick<Window,'setTimeout'|'clearTimeout'|'requestAnimationFrame'|'cancelAnimationFrame'>,
+  save: () => void,
+  enabled: () => boolean,
+) {
+  let frame=0,scrollTimer=0;
+  const cancel=()=>{
+    if(frame)view.cancelAnimationFrame(frame);
+    if(scrollTimer)view.clearTimeout(scrollTimer);
+    frame=scrollTimer=0;
+  };
+  const schedule=()=>{
+    if(!enabled())return;
+    if(scrollTimer){view.clearTimeout(scrollTimer);scrollTimer=0;}
+    if(!frame)frame=view.requestAnimationFrame(()=>{frame=0;if(enabled())save();});
+  };
+  const scroll=()=>{
+    if(!enabled()||frame||scrollTimer)return;
+    scrollTimer=view.setTimeout(()=>{scrollTimer=0;schedule();},160);
+  };
+  const flush=()=>{cancel();if(enabled())save();};
+  return {schedule,scroll,flush,cancel};
 }

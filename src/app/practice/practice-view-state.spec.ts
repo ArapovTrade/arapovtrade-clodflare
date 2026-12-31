@@ -1,4 +1,4 @@
-import { parsePracticeView, practiceReloadState, suppressPracticeReloadAnchor } from './practice-view-state';
+import { createPracticeViewSaver, practiceScrollY, parsePracticeView, practiceReloadState, suppressPracticeReloadAnchor } from './practice-view-state';
 
 describe('Workshop reload view state',()=>{
   const view={hash:'#practice-free-analysis',y:1791,tile:'practice-free-analysis',group:null,route:'markets',mode:'practice',index:2};
@@ -68,5 +68,53 @@ describe('Return from the theory link of a workshop task',()=>{
     }
     expect(practiceReloadState(doc('self','beginner'))).toBeNull();
     expect(practiceReloadState(doc('practice','markets','navigate'))).toBeNull();
+  });
+});
+
+
+describe('Workshop view-state scheduling',()=>{
+  function fixture(){
+    let id=0,enabled=true,y=0;
+    const timers=new Map<number,()=>void>(),frames=new Map<number,FrameRequestCallback>();
+    const view={
+      setTimeout:(cb:()=>void,delay:number)=>{expect(delay).toBe(160);timers.set(++id,cb);return id;},
+      clearTimeout:(n:number)=>timers.delete(n),
+      requestAnimationFrame:(cb:FrameRequestCallback)=>{frames.set(++id,cb);return id;},
+      cancelAnimationFrame:(n:number)=>frames.delete(n),
+    } as unknown as Pick<Window,'setTimeout'|'clearTimeout'|'requestAnimationFrame'|'cancelAnimationFrame'>;
+    const saved:number[]=[];
+    const saver=createPracticeViewSaver(view,()=>saved.push(y),()=>enabled);
+    const tickTimer=()=>{const batch=[...timers.values()];timers.clear();batch.forEach(cb=>cb());};
+    const tickFrame=()=>{const batch=[...frames.values()];frames.clear();batch.forEach(cb=>cb(0));};
+    return {saver,timers,frames,saved,tickTimer,tickFrame,position:(v:number)=>y=v,enable:(v:boolean)=>enabled=v};
+  }
+  it('coalesces scrolls and saves the latest position, not the first event',()=>{
+    const f=fixture();
+    for(let i=0;i<60;i++){f.position(i);f.saver.scroll();}
+    expect(f.timers.size).toBe(1);expect(f.frames.size).toBe(0);expect(f.saved).toEqual([]);
+    f.tickTimer();expect(f.frames.size).toBe(1);f.position(60);f.tickFrame();expect(f.saved).toEqual([60]);
+    f.position(61);f.saver.scroll();f.tickTimer();f.tickFrame();expect(f.saved).toEqual([60,61]);
+  });
+  it('uses the next frame for discrete changes and cancels the delayed scroll save',()=>{
+    const f=fixture();
+    f.saver.scroll();f.position(7);f.saver.schedule();f.saver.schedule();
+    expect(f.timers.size).toBe(0);expect(f.frames.size).toBe(1);f.tickFrame();expect(f.saved).toEqual([7]);
+  });
+  it('flushes exactly the current position on hide or immediate reload and stops pending callbacks',()=>{
+    const f=fixture();
+    f.saver.scroll();f.position(99);f.saver.flush();expect(f.saved).toEqual([99]);
+    f.tickFrame();f.tickTimer();expect(f.saved).toEqual([99]);
+    f.saver.schedule();f.position(105);f.saver.flush();expect(f.saved).toEqual([99,105]);
+    f.tickFrame();expect(f.saved).toEqual([99,105]);
+  });
+  it('does not save during restore or after teardown',()=>{
+    const f=fixture();f.enable(false);f.saver.scroll();f.saver.schedule();f.saver.flush();expect(f.saved).toEqual([]);expect(f.timers.size).toBe(0);
+    f.enable(true);f.saver.scroll();f.enable(false);f.tickTimer();f.tickFrame();expect(f.saved).toEqual([]);
+  });
+  it('avoids a DOM query when the terminal has not frozen body scrolling',()=>{
+    const query=jasmine.createSpy('querySelector').and.returnValue({});
+    const doc={defaultView:{scrollY:42},body:{style:{position:'',top:''}},querySelector:query} as unknown as Document;
+    expect(practiceScrollY(doc)).toBe(42);expect(query).not.toHaveBeenCalled();
+    doc.body.style.position='fixed';doc.body.style.top='-734px';expect(practiceScrollY(doc)).toBe(734);expect(query).toHaveBeenCalledTimes(1);
   });
 });
