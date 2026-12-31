@@ -692,13 +692,26 @@ this.renderer.appendChild(this.document.head, defaultLink);
     const ring = this.progressPath.nativeElement;
     const length = 2 * Math.PI * ring.r.baseVal.value;
     ring.style.strokeDasharray = `${length} ${length}`;
+    // Let a native scroll timeline follow the document without synchronous
+    // layout reads or inline SVG writes on every scroll frame. Creating the
+    // animation once also avoids adding repeated CSS to prerendered HTML.
+    const ScrollTimelineCtor = (view as Window & {ScrollTimeline?: new (options:{source:Element;axis:'block'})=>AnimationTimeline}).ScrollTimeline;
+    let nativeAnimation:Animation|undefined;
+    if (view.CSS?.supports('animation-timeline: scroll(root block)') && ScrollTimelineCtor && typeof ring.animate==='function') {
+      try {
+        const timeline=new ScrollTimelineCtor({source:this.document.scrollingElement??this.document.documentElement,axis:'block'});
+        const candidate=ring.animate([{strokeDashoffset:length+'px'},{strokeDashoffset:'0px'}],{timeline,duration:'auto',fill:'both',easing:'linear'});
+        if(candidate.timeline===timeline)nativeAnimation=candidate;
+        else candidate.cancel();
+      }catch{/* Older implementations may expose the feature but reject the timeline. */}
+    }
     let frame = 0;
     let visible = false;
     const update = () => {
       frame = 0;
       const y = Math.max(0, view.scrollY);
       const show = y > 100;
-      if (show) {
+      if (show && !nativeAnimation) {
         const distance = Math.max(1, this.document.documentElement.scrollHeight - view.innerHeight);
         ring.style.strokeDashoffset = String(length * (1 - Math.min(1, y / distance)));
       }
@@ -717,6 +730,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
     this.stopTracking = () => {
       view.removeEventListener('scroll', schedule);
       view.removeEventListener('resize', schedule);
+      nativeAnimation?.cancel();
       if (frame) view.cancelAnimationFrame(frame);
     };
   }

@@ -99,6 +99,20 @@ describe('Page navigation', () => {
     last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     expect(document.activeElement).toBe(first);
   });
+  for (const native of [true, false]) {
+    it(`keeps the reading ring available with native timeline support=${native}`, () => {
+      TestBed.overrideTemplate(AppComponent, progress);
+      spyOn(CSS, 'supports').and.returnValue(native);
+      const fixture = TestBed.createComponent(AppComponent);
+      fixture.detectChanges();
+      const ring = fixture.nativeElement.querySelector('circle') as SVGCircleElement;
+      expect(ring.style.strokeDasharray).not.toBe('');
+      const supportsTimeline=typeof (window as Window & {ScrollTimeline?:unknown}).ScrollTimeline==='function';
+      expect(ring.getAnimations().some(animation=>animation.timeline!==document.timeline)).toBe(native&&supportsTimeline);
+      fixture.destroy();
+    });
+  }
+
   it('prefetches languages only from the selector, never from an ordinary page click',()=>{
     TestBed.overrideTemplate(AppComponent,'<button id="ordinary">ordinary</button><div class="lang-switcher"><button class="lang-btn">RU</button><ul class="dropdown"><li><a href="/uk/freestudying">UK</a></li></ul></div>'+progress);
     const fixture=TestBed.createComponent(AppComponent),prepare=spyOn(TestBed.inject(LanguagePreload),'prepare');
