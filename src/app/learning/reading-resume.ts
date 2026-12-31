@@ -55,11 +55,28 @@ export function readReadingStorage(store: Pick<Storage,'getItem'>): ReadingState
   return state;
 }
 
+// Read only the selected language on the hot path. Compare the exact raw
+// storage value each time rather than relying on asynchronous storage events;
+// a concurrent tab or legacy bundle can change it between two scrolls.
+export function createReadingSpotReader() {
+  const cache = new Map<string, {raw: string | null; state: ReadingState}>();
+  function readKey(store: Pick<Storage,'getItem'>, key: string): ReadingState {
+    const raw = store.getItem(key);
+    const entry = cache.get(key);
+    if (entry && entry.raw === raw) return entry.state;
+    const state = parseReadingState(raw);
+    cache.set(key, {raw, state});
+    return state;
+  }
+  return (store: Pick<Storage,'getItem'>, lang: LearningLanguage): ReadingSpot | undefined =>
+    readKey(store, READING_RESUME_LOCALE_PREFIX + lang)[lang] ?? readKey(store, READING_RESUME_KEY)[lang];
+}
+
 export function readingHref(lang: LearningLanguage, spot: ReadingSpot): string {
   return '/' + lang + '/freestudying/' + spot.slug + (spot.fragment ? '#' + spot.fragment : '');
 }
 
-interface ReadingPage { path: string; lang: LearningLanguage; slug: string; article: HTMLElement; title: string; folds: HTMLDetailsElement[]; headings: HTMLElement[]; }
+interface ReadingPage { path: string; lang: LearningLanguage; slug: string; article: HTMLElement; title: string; folds: HTMLDetailsElement[]; courseChapters: HTMLDetailsElement[]; headings: HTMLElement[]; }
 
 export function installReadingResume(document: Document, router: Router): () => void {
   const view = document.defaultView;
@@ -68,8 +85,9 @@ export function installReadingResume(document: Document, router: Router): () => 
   let page: ReadingPage | undefined;
   let toolbar: HTMLElement | undefined, card: HTMLAnchorElement | undefined;
   let toolbarCleanup: (()=>void) | undefined;
-  const read = (): ReadingState => {
-    try { return readReadingStorage(view.localStorage); } catch { return {}; }
+  const readSpot = createReadingSpotReader();
+  const read = (lang: LearningLanguage): ReadingSpot | undefined => {
+    try { return readSpot(view.localStorage, lang); } catch { return undefined; }
   };
   function save(active: ReadingPage, heading?: HTMLElement|null) {
     if (page !== active || view!.location.pathname.replace(/\/$/,'') !== active.path) return;
@@ -79,7 +97,7 @@ export function installReadingResume(document: Document, router: Router): () => 
     const spot: ReadingSpot = {slug:active.slug, fragment, title:active.title, section};
     // Keep a previous precise position on this same article if the reader is
     // merely scrolling around the collapsed contents or intro.
-    const state = read(), previous = state[active.lang];
+    const previous = read(active.lang);
     if (previous?.slug === spot.slug && !spot.fragment && previous.fragment) return;
     if (previous && previous.slug === spot.slug && previous.fragment === spot.fragment && previous.title === spot.title && previous.section === spot.section) return;
     try {
@@ -94,7 +112,7 @@ export function installReadingResume(document: Document, router: Router): () => 
     toolbarCleanup?.();toolbarCleanup=undefined;toolbar?.remove();toolbar=undefined;card?.remove();card=undefined;
   }
   function renderCard(lang: LearningLanguage) {
-    const spot = read()[lang];
+    const spot = read(lang);
     const buttons=document.querySelector<HTMLElement>('.author-page_main-block_text-block .authot_button_block');
     if (!spot || !buttons) {card?.remove();card=undefined;return;}
     if (!card || !card.isConnected) {
@@ -138,7 +156,7 @@ export function installReadingResume(document: Document, router: Router): () => 
     if(!article || !title) return;
     if(page?.article===article && (toolbar?.isConnected || !page.folds.length)) return;
     removeUI();
-    page={path,lang,slug,article,title,folds:[...article.querySelectorAll<HTMLDetailsElement>('details.article-fold-section')],headings:[...article.querySelectorAll<HTMLElement>('h2[id]')]};
+    page={path,lang,slug,article,title,folds:[...article.querySelectorAll<HTMLDetailsElement>('details.article-fold-section')],courseChapters:slug==='freeeducation'?[...article.querySelectorAll<HTMLDetailsElement>('details.course-chapter[data-course-part]')]:[],headings:[...article.querySelectorAll<HTMLElement>('h2[id]')]};
     // Native details can respond before this lazy library module is ready.
     // All theory/research folds arrive closed; without an explicit URL
     // fragment an already open fold is an actual early reading selection.
@@ -184,18 +202,27 @@ export function installReadingResume(document: Document, router: Router): () => 
       const rect=active.article.getBoundingClientRect();
       if(rect.top>focus || rect.bottom<focus)return;
       if(active.slug==='freeeducation') {
-        const chapter=[...active.article.querySelectorAll<HTMLDetailsElement>('details.course-chapter[data-course-part][open]')].find(d=>{const r=d.getBoundingClientRect();return r.top<=focus&&r.bottom>=focus;});
+        const chapter=active.courseChapters.find(d=>{if(!d.open)return false;const r=d.getBoundingClientRect();return r.top<=focus&&r.bottom>=focus;});
         if(chapter)save(active,chapter.querySelector<HTMLElement>('h2[id]'));
       } else if(active.folds.length) {
         const fold=active.folds.find(d=>{if(!d.open)return false;const r=d.getBoundingClientRect();return r.top<=focus&&r.bottom>=focus;});
         save(active,fold?.querySelector<HTMLElement>('h2[id]'));
       } else {
-        const heading=active.headings.filter(h=>h.getBoundingClientRect().top<=focus).at(-1);
+        let heading: HTMLElement | undefined;
+        for(let i=active.headings.length-1;i>=0;i--){
+          const candidate=active.headings[i];
+          if(candidate.getBoundingClientRect().top<=focus){heading=candidate;break;}
+        }
         save(active,heading);
       }
     },180);
   }
-  const storageChanged=(event:StorageEvent)=>{if(event.key===READING_RESUME_KEY||event.key===null||event.key.startsWith(READING_RESUME_LOCALE_PREFIX))schedule();};
+  const storageChanged=(event:StorageEvent)=>{
+    // Only the library landing page displays stored positions. Active
+    // articles read current storage when saving, so no re-query is needed.
+    const library=/^\/(ru|uk|en)\/freestudying\/?$/.exec(view!.location.pathname);
+    if(library && (event.key===READING_RESUME_KEY||event.key===null||event.key===READING_RESUME_LOCALE_PREFIX+library[1]))schedule();
+  };
   const navigation=router.events.subscribe(e=>{if(e instanceof NavigationEnd)schedule();});
   document.addEventListener('click',onClick,true);
   for(const type of ['wheel','touchstart','pointerdown','keydown'])view.addEventListener(type,noteIntent,{passive:true});

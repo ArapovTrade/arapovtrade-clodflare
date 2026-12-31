@@ -1,4 +1,4 @@
-import { parseReadingState, readReadingStorage, readingHref, sectionCount, READING_RESUME_KEY, READING_RESUME_LOCALE_PREFIX } from './reading-resume';
+import { parseReadingState, readReadingStorage, createReadingSpotReader, readingHref, sectionCount, READING_RESUME_KEY, READING_RESUME_LOCALE_PREFIX } from './reading-resume';
 
 describe('Reading continuation', () => {
   const article={slug:'imbalance-fvg',fragment:'topic-03',title:'FVG',section:'Boundaries'};
@@ -21,6 +21,46 @@ describe('Reading continuation', () => {
     expect(readReadingStorage({getItem:key=>store.get(key)??null})).toEqual({ru:article,uk,en});
     store.set(READING_RESUME_KEY,JSON.stringify({en}));
     expect(readReadingStorage({getItem:key=>store.get(key)??null})).toEqual({uk,en});
+  });
+  it('reads only the active locale and skips reparsing unchanged values',()=>{
+    const store=new Map<string,string>();
+    const localeKey=READING_RESUME_LOCALE_PREFIX+'ru';
+    const ru={...article}, uk={...article,title:'FVG українською'};
+    store.set(READING_RESUME_KEY,JSON.stringify({ru,uk}));
+    store.set(localeKey,JSON.stringify({ru}));
+    const getItem=jasmine.createSpy('getItem').and.callFake((key:string)=>store.get(key)??null);
+    const read=createReadingSpotReader();
+    const parse=spyOn(JSON,'parse').and.callThrough();
+    expect(read({getItem},'ru')).toEqual(ru);
+    getItem.calls.reset();parse.calls.reset();
+    for(let i=0;i<100;i++)expect(read({getItem},'ru')).toEqual(ru);
+    expect(getItem.calls.count()).toBe(100);
+    expect(getItem).toHaveBeenCalledWith(localeKey);
+    expect(parse).not.toHaveBeenCalled();
+    const changed={...ru,fragment:'topic-04',section:'Another section'};
+    store.set(localeKey,JSON.stringify({ru:changed}));
+    expect(read({getItem},'ru')).toEqual(changed);
+    expect(parse.calls.count()).toBe(1);
+    store.delete(localeKey);
+    expect(read({getItem},'ru')).toEqual(ru);
+    store.set(localeKey,'invalid');
+    expect(read({getItem},'ru')).toEqual(ru);
+    expect(read({getItem},'uk')).toEqual(uk);
+    store.clear();
+    expect(read({getItem},'ru')).toBeUndefined();
+  });
+  it('matches the full reader for valid, corrupt, absent and legacy values',()=>{
+    const read=createReadingSpotReader(), store=new Map<string,string>();
+    const source={getItem:(key:string)=>store.get(key)??null};
+    const lang=['ru','uk','en'] as const;
+    const different={...article,fragment:'topic-04',section:'Updated'};
+    for(const legacy of [null,'invalid',JSON.stringify({ru:article,uk:article,en:different})]){
+      if(legacy===null)store.delete(READING_RESUME_KEY);else store.set(READING_RESUME_KEY,legacy);
+      for(const raw of [null,'broken',JSON.stringify({ru:different}),JSON.stringify({ru:{...article,slug:'bad'}})]){
+        if(raw===null)store.delete(READING_RESUME_LOCALE_PREFIX+'ru');else store.set(READING_RESUME_LOCALE_PREFIX+'ru',raw);
+        for(const l of lang)expect(read(source,l)).toEqual(readReadingStorage(source)[l]);
+      }
+    }
   });
   it('rejects malformed data, unknown material IDs and arbitrary URLs/fragments',()=>{
     expect(parseReadingState(null)).toEqual({});
