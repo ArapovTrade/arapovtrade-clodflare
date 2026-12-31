@@ -82,7 +82,10 @@ export class LearningProgressService {
         this.notify();
       });
     };
-    view.addEventListener('storage', this.storageListener);
+    // Ignore unrelated storage events without scheduling a framework update.
+    // The listener explicitly enters Angular only for actual learning keys.
+    const listener=this.storageListener;
+    this.zone.runOutsideAngular(()=>view.addEventListener('storage', listener));
     this.ready.set(true);
   }
 

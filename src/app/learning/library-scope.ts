@@ -36,7 +36,10 @@ export function installLibraryScope(document: Document, router: Router, injector
       console.error('Unable to initialize library controls', error);
     });
   };
-  const nav = router.events.subscribe(event => { if (event instanceof NavigationEnd) sync(); });
-  sync();
+  // Router events are emitted in Angular's zone even when subscribed outside.
+  // Register native reading/scroll listeners outside it on every route entry,
+  // not only on the initial prerendered page.
+  const nav = router.events.subscribe(event => { if (event instanceof NavigationEnd) zone.runOutsideAngular(sync); });
+  zone.runOutsideAngular(sync);
   return () => { disposed = true; nav.unsubscribe(); stop?.(); };
 }
