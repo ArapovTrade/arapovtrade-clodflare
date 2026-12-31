@@ -78,3 +78,8 @@
 # Any glyph change requires a new filename version, never overwriting v3.
 /assets/fonts/Lato/ArapovUI-v3-*.woff2
   Cache-Control: public, max-age=2592000, immutable
+
+# Content-addressed decorative contact icon; cache exact bytes once.
+/assets/ui-icons/contact-3cc3d646839abc4b.svg
+  Cache-Control: public, max-age=2592000, immutable
+  X-Robots-Tag: noindex
