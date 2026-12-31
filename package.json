@@ -3,8 +3,8 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "node tools/build-course-static.mjs && ng serve -o",
-    "build": "node tools/build-course-static.mjs && node tools/build-practice-locales.mjs && node tools/build-article-practice-topics.mjs && node tools/build-article-metadata-slices.mjs && node tools/build-learning-runtime-index.mjs && node tools/build-strategy-signal-charts.mjs && node tools/build-strategy-locales.mjs && node tools/build-tradingview-data.mjs && node tools/build-faq-json.mjs && node tools/build-course-variants.mjs && node tools/optimize-inline-bootstrap.mjs && node tools/build-library-search.mjs && node tools/build-signal-lab.mjs && node tools/build-ai-trading.mjs && node tools/build-bot-backtest.mjs && node tools/check-html-budget.mjs && node tools/retain-bundles.mjs",
+    "start": "node tools/build-course-static.mjs && node tools/build-lab-assets.mjs && ng serve -o",
+    "build": "node tools/build-course-static.mjs && node tools/build-practice-locales.mjs && node tools/build-article-practice-topics.mjs && node tools/build-article-metadata-slices.mjs && node tools/build-learning-runtime-index.mjs && node tools/build-strategy-signal-charts.mjs && node tools/build-strategy-locales.mjs && node tools/build-tradingview-data.mjs && node tools/build-faq-json.mjs && node tools/build-lab-assets.mjs && node tools/build-course-variants.mjs && node tools/optimize-inline-bootstrap.mjs && node tools/build-library-search.mjs && node tools/build-signal-lab.mjs && node tools/build-ai-trading.mjs && node tools/build-bot-backtest.mjs && node tools/check-html-budget.mjs && node tools/retain-bundles.mjs",
     "watch": "node tools/build-course-static.mjs && ng build --watch --configuration development",
     "test": "node tools/build-course-static.mjs && ng test",
     "serve:ssr:projectArapov": "node dist/project-arapov/server/server.mjs"

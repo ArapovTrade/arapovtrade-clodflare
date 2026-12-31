@@ -83,3 +83,9 @@
 /assets/ui-icons/contact-3cc3d646839abc4b.svg
   Cache-Control: public, max-age=2592000, immutable
   X-Robots-Tag: noindex
+
+# Content-addressed standalone labs are lazy-loaded and shared by the browser
+# cache across visits. Old mutable compatibility paths remain revalidated.
+/assets/lab-modules/*.js
+  Cache-Control: public, max-age=2592000, immutable
+  X-Robots-Tag: noindex

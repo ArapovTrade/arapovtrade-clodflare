@@ -1,3 +1,4 @@
+import {LAB_MODULE_ASSETS} from './lab-module-assets';
 import {cachedNumberFormat} from '../servises/cached-number-format';
 import { Component, inject, signal, computed, afterNextRender, OnDestroy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -140,7 +141,7 @@ export class StrategyCatalogComponent implements OnDestroy {
    if(lab.getAttribute('lang')!==this.lang)lab.setAttribute('lang',this.lang);
    if(explicit){const intent=practiceToolIntent(this.doc.defaultView?.location.search??'','#practice-signal-lab');if(intent?.tile==='practice-signal-lab')lab.setAttribute(intent.attr,intent.value);}if(fresh)host.appendChild(lab);
    if(!this.doc.getElementById('signal-lab-module')){
-     const script=this.doc.createElement('script');script.id='signal-lab-module';script.type='module';script.src='/assets/signal-lab/lab.js';
+     const script=this.doc.createElement('script');script.id='signal-lab-module';script.type='module';script.src=LAB_MODULE_ASSETS['signal-lab'];
      script.onerror=()=>script.remove();this.doc.head.appendChild(script);
    }
  }
@@ -149,7 +150,7 @@ export class StrategyCatalogComponent implements OnDestroy {
    let lab=host.querySelector('app-ai-trading');if(!lab){lab=this.doc.createElement('app-ai-trading');host.appendChild(lab);}
    lab.setAttribute('lang',this.lang);
    if(!this.doc.getElementById('ai-trading-module')){
-     const script=this.doc.createElement('script');script.id='ai-trading-module';script.type='module';script.src='/assets/ai-trading/lab.js';
+     const script=this.doc.createElement('script');script.id='ai-trading-module';script.type='module';script.src=LAB_MODULE_ASSETS['ai-trading'];
      script.onerror=()=>script.remove();this.doc.head.appendChild(script);
    }
  }
@@ -160,7 +161,7 @@ export class StrategyCatalogComponent implements OnDestroy {
    let lab=host.querySelector('app-bot-backtest');const fresh=!lab;if(!lab){lab=this.doc.createElement('app-bot-backtest');lab.setAttribute('lang',this.lang);lab.setAttribute('mode',mode);}
    if(explicit){const intent=practiceToolIntent(this.doc.defaultView?.location.search??'','#'+id);if(intent?.tile===id){lab.removeAttribute(intent.attr==='data-rule'?'data-view':'data-rule');lab.setAttribute(intent.attr,intent.value);}}if(fresh)host.appendChild(lab);
    if(!this.doc.getElementById('bot-backtest-module')){
-     const script=this.doc.createElement('script');script.id='bot-backtest-module';script.type='module';script.src='/assets/bot-backtest/lab.js';
+     const script=this.doc.createElement('script');script.id='bot-backtest-module';script.type='module';script.src=LAB_MODULE_ASSETS['bot-backtest'];
      script.onerror=()=>script.remove();this.doc.head.appendChild(script);
    }
  }
