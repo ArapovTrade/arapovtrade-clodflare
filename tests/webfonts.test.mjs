@@ -76,3 +76,17 @@ test('versioned UI fonts are immutable, pinned and cached for 30 days', () => {
   const headers = readFileSync('public/_headers','utf8');
   assert.ok(headers.includes('/assets/fonts/Lato/ArapovUI-v3-*.woff2\n  Cache-Control: public, max-age=2592000, immutable'));
 });
+
+
+test('TradingView archive reuses the site fonts without extending its legacy glyph coverage', () => {
+  const css=readFileSync('public/assets/tv/archive.css','utf8');
+  const faces=[...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map(m=>m[1]);
+  assert.equal(faces.length,2);
+  assert.doesNotMatch(css,/ArapovUI-v2-/);
+  const ui=readFileSync('src/styles.scss','utf8').split('$lato-ui-range:',2)[1].split(';')[0].replace(/\s+/g,'').replace(/,U\+25CB,U\+25CF$/,'');
+  for(const [i,weight] of ['Regular','SemiBold'].entries()){
+    assert.match(faces[i],new RegExp('ArapovUI-v3-'+weight+'\\.woff2'));
+    assert.equal(faces[i].match(/unicode-range:\s*([^;]+)/)[1].replace(/\s+/g,''),ui);
+    assert.equal(faces[i].match(/font-weight:\s*(\d+)/)[1],i?'700':'400');
+  }
+});
