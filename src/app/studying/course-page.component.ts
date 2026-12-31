@@ -70,28 +70,40 @@ export class CoursePageComponent {
         element => ({ element, visibility: element.style.visibility }));
       if (!floating.length) return;
       const controls = Array.from(host.querySelectorAll('.course-actions, #practice .inner, #next a'));
+      let frame = 0;
       const update = () => {
+        frame = 0;
         const boxes = controls.map(control => control.getBoundingClientRect());
-        for (const { element, visibility } of floating) {
-          const button = element.getBoundingClientRect();
+        // Read all geometry before writing; a burst of scroll and resize
+        // notifications needs only the final layout for the next frame.
+        const buttons = floating.map(({ element }) => element.getBoundingClientRect());
+        floating.forEach(({ element, visibility }, index) => {
+          const button = buttons[index];
           const overlaps = boxes.some(box =>
             button.right > box.left && button.left < box.right &&
             button.bottom > box.top && button.top < box.bottom
           );
-          element.style.visibility = overlaps ? 'hidden' : visibility;
-        }
+          const next = overlaps ? 'hidden' : visibility;
+          if (element.style.visibility !== next) element.style.visibility = next;
+        });
+      };
+      const schedule = () => {
+        if (!frame) frame = window.requestAnimationFrame(update);
       };
 
-      const observer = new ResizeObserver(update);
+      const observer = new ResizeObserver(schedule);
       observer.observe(host);
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
       update();
       destroy.onDestroy(() => {
         observer.disconnect();
-        window.removeEventListener('scroll', update);
-        window.removeEventListener('resize', update);
-        for (const { element, visibility } of floating) element.style.visibility = visibility;
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+        if (frame) window.cancelAnimationFrame(frame);
+        for (const { element, visibility } of floating) {
+          if (element.style.visibility !== visibility) element.style.visibility = visibility;
+        }
       });
     }));
   }
