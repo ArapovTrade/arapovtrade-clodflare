@@ -240,11 +240,11 @@ export class ArticlesService {
       titleRus: '3 простые стратегии трейдинга для начинающих',
       titleEn: '3 Simple Trading Strategies for Beginners',
       descrUkr:
-        'Як відрізнити відкат від пробою та відскоку від підтримки? Розгляньте три графіки й перевірте, коли варто переглянути план угоди.',
+        'Три навчальні стратегії для початківців: купівля на відкаті за трендом, пробої опору та відскоку від підтримки. Розгляньте графіки й перевірте, коли переглядати план угоди.',
       descrEn:
-        'Compare a pullback, a breakout and a bounce off support on three stock charts. See when each setup applies and what would invalidate the trade.',
+        'Three beginner strategies: buying a trend pullback, a breakout above resistance, or a bounce off support. Compare three charts to see when each setup applies and what invalidates the trade.',
       descrRus:
-        'Как отличить откат от пробоя и отскока от поддержки? Разберите три графика и проверьте, когда стоит пересмотреть план сделки.',
+        'Три учебные стратегии для начинающих: покупка на откате по тренду, пробое сопротивления и отскоке от поддержки. Разберите графики и проверьте, когда пересматривать план сделки.',
       realTitleRus: '3 простые стратегии трейдинга для начинающих',
       realTitleUkr: '3 прості стратегії трейдингу для початківців',
       realTitleEn: '3 Simple Trading Strategies for Beginners',
@@ -280,11 +280,11 @@ export class ArticlesService {
       titleRus: 'Можно ли заработать на торговом боте?',
       titleEn: 'Can You Make Money With a Trading Bot?',
       descrUkr:
-        'Бот закрив десять угод із прибутком. Чому з 1 000 доларів залишилося 965? Порівняємо результат бота зі звичайним зберіганням монет і врахуємо комісії.',
+        'Як оцінити прибуток торгового бота: результат закритих угод, вартість монет на рахунку та комісії. Порівняємо торгівлю зі зберіганням монет. Чому з 1 000 доларів залишилося 965?',
       descrEn:
-        'A crypto bot closed ten winning trades but the account fell from $1,000 to $965. Compare trading with holding the same coins and account for fees.',
+        'A trading bot can close profitable trades and still lose account value. Compare ten winning trades, the value of coins held and fees with holding the same coins: why did $1,000 become $965?',
       descrRus:
-        'Бот закрыл десять сделок с прибылью. Почему из 1 000 долларов осталось 965? Сравним результат бота с обычным хранением монет и учтём комиссии.',
+        'Как оценить прибыль торгового бота: результат закрытых сделок, стоимость монет на счёте и комиссии. Почему после десяти прибыльных сделок из 1 000 долларов осталось 965?',
       realTitleRus: 'Можно ли заработать на торговом боте?',
       realTitleUkr: 'Чи можна заробити на торговому боті?',
       realTitleEn: 'Can You Make Money With a Trading Bot?',
@@ -300,11 +300,11 @@ export class ArticlesService {
       titleRus: 'Почему начинающие трейдеры теряют деньги',
       titleEn: 'Why Beginner Traders Lose Money',
       descrUkr:
-        'Як одна збиткова угода перекреслила п’ять прибуткових? Змініть кількість акцій у прикладі й перевірте, скільки грошей залишиться на рахунку.',
+        'Як одна збиткова угода перекреслила п’ять прибуткових? На прикладі розберемо, як величина прибутку та збитку, а також збільшення збиткової позиції впливають на баланс.',
       descrEn:
-        'How can one losing trade wipe out five wins? Change the number of shares in the example to see how buying more as the price falls affects your balance.',
+        'How can one losing trade wipe out five wins? See how the size of profits and losses, and adding to a losing position, affect your account balance.',
       descrRus:
-        'Как одна убыточная сделка перечеркнула пять прибыльных? Измените число акций в примере и посмотрите, сколько денег останется на счёте.',
+        'Как одна убыточная сделка перечеркнула пять прибыльных? Разберём, как величина прибыли и убытка, а также добавление к убыточной позиции влияют на баланс.',
       realTitleRus: 'Почему начинающие трейдеры теряют деньги',
       realTitleUkr: 'Чому трейдери-початківці втрачають гроші',
       realTitleEn: 'Why Do Beginner Traders Lose Money?',
@@ -1876,11 +1876,11 @@ export class ArticlesService {
       titleRus: 'Почему я быстро забираю прибыль, а убыточную сделку держу до последнего?',
       titleEn: 'Why do I take profits too early and hold on to losing trades?',
       descrUkr:
-        'Чому ми поспішаємо забрати прибуток, а збиткову угоду тримаємо до останнього? На прикладі двох угод розберемо, як працює ефект диспозиції.',
+        'Чому трейдер завчасно фіксує прибуток, а збиткову позицію тримає довше? На прикладі двох угод розберемо ефект диспозиції та перевірку рішень за торговим журналом.',
       descrEn:
-        'Two trades in the same stock show how the disposition effect can lead you to take a $12 profit early and let a $36 loss grow to $60.',
+        'Two trades in the same stock show the disposition effect: taking a $12 profit early and letting a $36 loss grow to $60. Check your decisions against your trading plan.',
       descrRus:
-        'Почему при прибыли хочется продать акции, а при убытке ждать? На примере двух сделок разберём эффект диспозиции и покажем, как проверить себя по журналу.',
+        'Почему трейдер рано фиксирует прибыль, а убыточную позицию держит дольше? На примере двух сделок разберём эффект диспозиции и проверку решений по торговому журналу.',
       realTitleRus: 'Почему я рано забираю прибыль и долго держу убыток?',
       realTitleUkr: 'Чому я рано фіксую прибуток і довго тримаю збиткову угоду?',
       realTitleEn: 'Why traders sell winners early and hold on to losers',
