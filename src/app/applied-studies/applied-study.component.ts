@@ -1,5 +1,6 @@
 import { Component, Input, ElementRef, inject, afterNextRender, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
+import { sameStudyView } from '../servises/study-view-state';
 
 type Locale = 'ru'|'uk'|'en';
 type SavedStudy = { url:string; model:string; mode:string; open:boolean[]; answers:(string|null)[]; y:number };
@@ -32,6 +33,7 @@ export class AppliedStudyComponent implements OnDestroy {
       const document=article.ownerDocument;
       const details=Array.from(article.querySelectorAll<HTMLDetailsElement>('details'));
       const cases=Array.from(article.querySelectorAll<HTMLElement>('[data-practice-case]'));
+      const choicesByCase=cases.map(card=>Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]')));
       const base=win.location.pathname+win.location.search;
       let url=win.location.href, navId=win.history.state?.navigationId;
       let disposed=false,timer:number|undefined;
@@ -47,7 +49,7 @@ export class AppliedStudyComponent implements OnDestroy {
         if(valid(this.mode,saved.mode))this.mode!.value=saved.mode;
         details.forEach((d,i)=>d.open=saved.open[i]===true);
         cases.forEach((c,i)=>{
-          const choices=Array.from(c.querySelectorAll<HTMLButtonElement>('[data-decision]'));
+          const choices=choicesByCase[i];
           const chosen=choices.find(b=>b.dataset['decision']===saved.answers[i]);
           if(chosen)this.answer(chosen);
           else {choices.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
@@ -61,10 +63,12 @@ export class AppliedStudyComponent implements OnDestroy {
       if(!restore()){if(valid(this.mode,'reverse'))this.mode!.value='reverse';this.render();anchor();}
       // Persist only this history entry, never the destination of an Angular route change.
       this.remember=()=>{
-        if(disposed||win.location.href!==url||win.history.state?.navigationId!==navId)return;
+        const state=win.history.state;
+        if(disposed||win.location.href!==url||state?.navigationId!==navId)return;
         const appliedStudy:SavedStudy={url,model:this.model?.value??'',mode:this.mode?.value??'reverse',open:details.map(d=>d.open),
-          answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']??null),y:win.scrollY};
-        try{win.history.replaceState({...win.history.state,appliedStudy},'');}catch{/* restricted history must not prevent learning */}
+          answers:choicesByCase.map(choices=>choices.find(b=>b.classList.contains('active'))?.dataset['decision']??null),y:win.scrollY};
+        if(sameStudyView(state?.appliedStudy,appliedStudy))return;
+        try{win.history.replaceState({...state,appliedStudy},'');}catch{/* restricted history must not prevent learning */}
       };
       const changed=()=>{if(timer!==undefined)win.clearTimeout(timer);timer=win.setTimeout(()=>this.remember?.(),175);};
       const hashChanged=()=>{

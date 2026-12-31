@@ -1,5 +1,6 @@
 import { Component, Input, inject, ElementRef, afterNextRender, OnDestroy, ViewEncapsulation } from '@angular/core';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
+import { sameStudyView } from '../servises/study-view-state';
 
 /** Native, server-rendered research article. All results and text are available
  * before hydration; the controls only switch the displayed precomputed views. */
@@ -44,6 +45,7 @@ export class IndicatorStudyComponent implements OnDestroy {
       const details=Array.from(host.querySelectorAll<HTMLDetailsElement>('article.new-practical details'));
       const cases=Array.from(host.querySelectorAll<HTMLElement>('[data-practice-case]'));
       const article=host.querySelector('article.new-practical');
+      const choicesByCase=cases.map(card=>Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]')));
       const base=win.location.pathname+win.location.search;
       let url=win.location.href, navId=win.history.state?.navigationId;
       let disposed=false, timer:number|undefined;
@@ -73,7 +75,7 @@ export class IndicatorStudyComponent implements OnDestroy {
           else d.open=saved.open[migrateDivergence && i>divergenceIndex?i-1:i]===true;
         });
         cases.forEach((card,i)=>{
-          const choices=Array.from(card.querySelectorAll<HTMLButtonElement>('[data-decision]'));
+          const choices=choicesByCase[i];
           const choice=choices.find(b=>b.dataset['decision']===saved.answers[i]);
           if(choice)this.answer(choice);
           else {
@@ -92,11 +94,13 @@ export class IndicatorStudyComponent implements OnDestroy {
       // A fresh history entry needs its own snapshot immediately; only save
       // while this component still owns the location and navigation entry.
       this.remember=()=>{
-        if(disposed||win.location.href!==url||win.history.state?.navigationId!==navId)return;
+        const state=win.history.state;
+        if(disposed||win.location.href!==url||state?.navigationId!==navId)return;
         const indicatorStudy={url,setting:this.setting,mode:this.mode,scale:this.scale,
-          open:details.map(d=>d.open),answers:cases.map(c=>c.querySelector<HTMLElement>('[data-decision].active')?.dataset['decision']??null),
+          open:details.map(d=>d.open),answers:choicesByCase.map(choices=>choices.find(b=>b.classList.contains('active'))?.dataset['decision']??null),
           y:win.scrollY};
-        try{win.history.replaceState({...win.history.state,indicatorStudy},'');}catch{/* restricted history must not prevent navigation */}
+        if(sameStudyView(state?.indicatorStudy,indicatorStudy))return;
+        try{win.history.replaceState({...state,indicatorStudy},'');}catch{/* restricted history must not prevent navigation */}
       };
       const changed=()=>{if(timer!==undefined)win.clearTimeout(timer);timer=win.setTimeout(()=>this.remember?.(),175);};
       const hashChanged=()=>{
