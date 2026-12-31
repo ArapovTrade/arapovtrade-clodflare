@@ -94,3 +94,32 @@ test('the five chart-pattern author examples reserve their source image dimensio
     }
   }
 });
+
+// Keep the original full JPEG for high-DPR displays and non-WebP browsers;
+// desktop sizes reach only ~529 CSS px (author) and 424 CSS px (main).
+test('desktop photo delivery selects existing high-resolution WebP without changing mobile sources or fallback',()=>{
+  const publicRoot=fileURLToPath(new URL('../public/',import.meta.url));
+  const base='/assets/redesignArapovTrade/img/';
+  const configs=[
+    ...['ru','uk','en'].map(lang=>({file:`${lang}-module/${lang}-home/${lang}-home.component.html`,name:'igor-arapov-laptop',desktop:[['1.5','author-webp/igor-arapov-laptop-1058.webp',1058],['2.5','author-webp/igor-arapov-laptop-1587.webp',1587]]})),
+    ...['mainpage/mainpage.component.html','ru-module/ru-home/ru-crypto/ru-crypto-homepage/ru-crypto-homepage.component.html','en-module/en-home/en-crypto/en-crypto-homepage/en-crypto-homepage.component.html'].map(file=>({file,name:'igor-arapov-chart',desktop:[['2.5','igor-arapov-chart-1800.webp',1800]]})),
+  ];
+  for(const {file,name,desktop} of configs){
+    const source=readFileSync(join(app,file),'utf8');
+    const pictures=[...source.matchAll(/<picture\b[\s\S]*?<\/picture>/g)].map(m=>m[0]).filter(p=>p.includes('src="'+base+name+'.jpg"'));
+    assert.equal(pictures.length,1,file);
+    const picture=pictures[0],sources=[...picture.matchAll(/<source\b[^>]*>/g)].map(m=>m[0]);
+    assert.equal(sources.length,desktop.length+1,file);
+    assert.ok(sources[0].includes('media="(max-width: 766px)"'),file);
+    const original=statSync(join(publicRoot,base+name+'.jpg')).size;
+    for(let i=0;i<desktop.length;i++){
+      const [dpr,target,width]=desktop[i],s=sources[i+1];
+      assert.ok(s.includes('media="(min-width: 767px) and (max-resolution: '+dpr+'dppx)"'),file);
+      assert.ok(s.includes('srcset="'+base+target+'"'),file);
+      const bytes=readFileSync(join(publicRoot,base+target));
+      assert.equal(webpDimensions(bytes)[0],width,target);
+      assert.ok(bytes.length<original,target);
+    }
+    assert.ok(picture.includes('loading="lazy"'),file);
+  }
+});
