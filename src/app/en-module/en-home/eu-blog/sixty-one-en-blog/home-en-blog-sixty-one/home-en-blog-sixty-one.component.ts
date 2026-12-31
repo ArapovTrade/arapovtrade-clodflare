@@ -34,7 +34,7 @@ export class HomeEnBlogSixtyOneComponent {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -42,7 +42,7 @@ export class HomeEnBlogSixtyOneComponent {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Trading Q&A — ArapovTrade Library',
     );
@@ -73,7 +73,7 @@ export class HomeEnBlogSixtyOneComponent {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

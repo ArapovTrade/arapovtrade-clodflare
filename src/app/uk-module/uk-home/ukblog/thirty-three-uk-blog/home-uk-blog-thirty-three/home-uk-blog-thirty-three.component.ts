@@ -32,7 +32,7 @@ export class HomeUkBlogThirtyThreeComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -44,7 +44,7 @@ export class HomeUkBlogThirtyThreeComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Як читати біржовий стакан і стрічку угод | ArapovTrade',
     );
@@ -67,7 +67,6 @@ export class HomeUkBlogThirtyThreeComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

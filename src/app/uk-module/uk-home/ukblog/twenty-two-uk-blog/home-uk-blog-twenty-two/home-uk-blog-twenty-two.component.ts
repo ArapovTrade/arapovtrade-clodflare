@@ -35,7 +35,7 @@ export class HomeUkBlogTwentyTwoComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeUkBlogTwentyTwoComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle('DeFi: обмін, позики, дохід і ризики децентралізованих фінансів');
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -68,7 +68,6 @@ export class HomeUkBlogTwentyTwoComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

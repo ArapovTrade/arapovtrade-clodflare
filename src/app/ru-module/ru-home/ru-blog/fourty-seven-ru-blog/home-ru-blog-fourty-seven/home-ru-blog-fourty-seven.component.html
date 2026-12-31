@@ -157,16 +157,13 @@
 
 
                      <label
-                       [ngStyle]="{ color: checkedGroup.includes(group) ? '#0082CC' : '#0C263A' }"
                        class="side-bar_groups-item side-bar_groups-item_light"
-                       style="color: #0C263A;"
                      >
                        <input
                          type="checkbox"
                          [checked]="this.grr.includes(group)"
                          [value]="group"
                          (change)="navigation.onGroupChange($event)"
-                         [class.checked-class]="checkedGroup.includes(group)"
                        />
                        <div class="group-name-with-count">
                          <span (click)="moveToTheTop()">{{ group }} </span>
@@ -263,12 +260,7 @@
                    <div class="our_projects_buttons">
                      <div
                        class="our_projects_buttons-item"
-                       *ngFor="let item of projects; let i = index"
-                       (mouseenter)="hoveredIndex = i"
-                       (mouseleave)="hoveredIndex = null"
-                       [ngStyle]="{ border: '1px solid #015F95', background: hoveredIndex === i
-                             ? 'rgba(1, 95, 149, 1)'
-                             : 'rgba(0, 130, 204, 0.20)' }"
+                       *ngFor="let item of projects"
                      >
                        <a [href]="item.link">{{
                          item.title

@@ -35,7 +35,7 @@ export class HomeEuBlogThirtyEightComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -44,7 +44,7 @@ export class HomeEuBlogThirtyEightComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle(
       'Prop trading: challenges, loss limits and payouts',
@@ -65,7 +65,7 @@ export class HomeEuBlogThirtyEightComponent implements OnInit {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

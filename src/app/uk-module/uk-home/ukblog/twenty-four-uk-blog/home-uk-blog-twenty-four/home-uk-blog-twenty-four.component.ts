@@ -35,7 +35,7 @@ export class HomeUkBlogTwentyFourComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeUkBlogTwentyFourComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Метод Вайкоффа: накопичення, розподіл і фази A–E',
     );
@@ -67,7 +67,6 @@ export class HomeUkBlogTwentyFourComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

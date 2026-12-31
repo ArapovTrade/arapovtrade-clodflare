@@ -36,7 +36,7 @@ export class HomeEuBlogSixtyComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -46,7 +46,7 @@ export class HomeEuBlogSixtyComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle(
       'Trading Indicators: What They Show and How to Use Them',
@@ -65,7 +65,7 @@ export class HomeEuBlogSixtyComponent implements OnInit {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

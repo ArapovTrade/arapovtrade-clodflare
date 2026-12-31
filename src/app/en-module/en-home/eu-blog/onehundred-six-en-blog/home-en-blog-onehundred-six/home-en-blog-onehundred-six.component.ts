@@ -42,7 +42,7 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -57,7 +57,7 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle(aboutMetadata.en.title);
 
@@ -75,7 +75,6 @@ export class HomeEnBlogOnehundredSixComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('en');
 

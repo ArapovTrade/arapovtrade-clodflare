@@ -56,7 +56,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
@@ -69,7 +69,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle(courseMetadata.uk.title);
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -138,7 +138,7 @@ export class HomeUkFourtyFiveComponent implements OnInit {
         this.scrollToFragment(fragment);
       });
   }
-  hoveredIndex: number | null = null;
+
 
   readonly projects = libraryProjects('uk');
 

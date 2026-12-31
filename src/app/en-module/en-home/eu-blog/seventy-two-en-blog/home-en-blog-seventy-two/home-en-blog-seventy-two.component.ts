@@ -33,7 +33,7 @@ export class HomeEnBlogSeventyTwoComponent {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -43,7 +43,7 @@ export class HomeEnBlogSeventyTwoComponent {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle('Price Action: Market Structure, Levels and Candlestick Reactions');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -63,7 +63,7 @@ export class HomeEnBlogSeventyTwoComponent {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

@@ -35,7 +35,7 @@ export class HomeUkBlogTwentyComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeUkBlogTwentyComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Як безпечно зберігати криптовалюту: гаманці',
     );
@@ -70,7 +70,6 @@ export class HomeUkBlogTwentyComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

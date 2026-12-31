@@ -3330,3 +3330,11 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
 .author-page_section-one .authot_button_block>div.btn-section-one:has(>a:only-child){position:relative}
 .author-page_section-one .authot_button_block>div.btn-section-one>a:only-child,.open-ecosystem_card .frame_block-link{position:static}
 .author-page_section-one .authot_button_block>div.btn-section-one>a:only-child::after,.open-ecosystem_card .frame_block-link::after{content:"";position:absolute;inset:0;z-index:1}
+
+/* The legacy project tiles only need native pointer styling, not Angular listeners. */
+div.our_projects_buttons-item{border:1px solid #015f95;background:rgba(0,130,204,.2)}
+div.our_projects_buttons-item:hover{background:rgb(1,95,149)}
+
+/* Category colour follows the native checked state; no duplicate Angular bindings. */
+label.side-bar_groups-item_light{color:#0c263a}
+label.side-bar_groups-item_light:has(>input[type=checkbox]:checked){color:#0082cc}

@@ -35,7 +35,7 @@ export class HomeUkBlogTwentyFiveComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeUkBlogTwentyFiveComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Усереднення і мартингейл: середня ціна та ризик',
     );
@@ -68,7 +68,6 @@ export class HomeUkBlogTwentyFiveComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

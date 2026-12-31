@@ -24,7 +24,7 @@ export class HowToMakeMoneyTradingUkComponent implements OnInit {
   readonly popularArticles = this.articles.getRandomUkArticles();
   readonly articleCounts: Record<string, number> = {};
   readonly projects = libraryProjects('uk');
-  hoveredIndex: number | null = null;
+
 
 
 

@@ -35,7 +35,7 @@ export class HomeEnBlogSixtyFourComponent {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -44,7 +44,7 @@ export class HomeEnBlogSixtyFourComponent {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Trading Strategy Examples: Levels, Entries and Risk',
     );
@@ -64,7 +64,7 @@ export class HomeEnBlogSixtyFourComponent {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

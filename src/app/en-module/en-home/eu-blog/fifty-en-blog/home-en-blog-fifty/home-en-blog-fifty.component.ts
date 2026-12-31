@@ -35,7 +35,7 @@ export class HomeEnBlogFiftyComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     removeArticlePageSchemas(this.document);
@@ -44,7 +44,7 @@ export class HomeEnBlogFiftyComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getEnglishGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle('Bollinger Bands: what they show and how to use them');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
     this.meta.updateTag({
@@ -62,7 +62,7 @@ export class HomeEnBlogFiftyComponent implements OnInit {
   gerRandom() {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
-  hoveredIndex: number | null = null;
+
   readonly projects = libraryProjects('en');
 
   articleCounts: { [key: string]: number } = {};

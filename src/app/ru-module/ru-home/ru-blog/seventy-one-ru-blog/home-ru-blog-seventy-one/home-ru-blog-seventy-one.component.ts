@@ -34,7 +34,7 @@ export class HomeRuBlogSeventyOneComponent {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -45,7 +45,7 @@ export class HomeRuBlogSeventyOneComponent {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Маршруты обучения трейдингу на ArapovTrade',
     );
@@ -75,7 +75,6 @@ export class HomeRuBlogSeventyOneComponent {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

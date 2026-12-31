@@ -35,7 +35,7 @@ export class HomeUkBlogTenComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeUkBlogTenComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle('Як працює арбітраж криптовалют між біржами | ArapovTrade');
 
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -67,7 +67,6 @@ export class HomeUkBlogTenComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

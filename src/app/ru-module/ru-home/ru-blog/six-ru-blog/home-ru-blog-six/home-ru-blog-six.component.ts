@@ -35,7 +35,7 @@ export class HomeRuBlogSixComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeRuBlogSixComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle('Что показывает доминация биткоина (BTC.D) | ArapovTrade');
     this.meta.updateTag({ name: 'datePublished', content: '2026-06-25' });
@@ -66,7 +66,6 @@ export class HomeRuBlogSixComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

@@ -33,7 +33,7 @@ export class HomeRuBlogThirtyThreeComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -45,7 +45,7 @@ export class HomeRuBlogThirtyThreeComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Микроструктура рынка: как формируется цена | ArapovTrade',
     );
@@ -66,7 +66,6 @@ export class HomeRuBlogThirtyThreeComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

@@ -33,7 +33,7 @@ export class HomeUkBlogTwentyOneComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -45,7 +45,7 @@ export class HomeUkBlogTwentyOneComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Solana і SOL: робота мережі та аналіз угоди',
     );
@@ -67,7 +67,6 @@ export class HomeUkBlogTwentyOneComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

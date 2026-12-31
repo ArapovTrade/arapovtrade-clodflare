@@ -61,7 +61,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
   ngOnInit(): void {
     this.removeSelectedSchemas();
@@ -73,7 +73,7 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle(courseMetadata.ru.title);
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -147,7 +147,6 @@ export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

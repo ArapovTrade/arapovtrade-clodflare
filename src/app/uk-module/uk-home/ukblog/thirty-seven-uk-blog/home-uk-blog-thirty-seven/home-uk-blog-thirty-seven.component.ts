@@ -33,7 +33,7 @@ export class HomeUkBlogThirtySevenComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -45,7 +45,7 @@ export class HomeUkBlogThirtySevenComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Як обрати платформу й брокера для трейдингу | ArapovTrade',
     );
@@ -68,7 +68,6 @@ export class HomeUkBlogThirtySevenComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

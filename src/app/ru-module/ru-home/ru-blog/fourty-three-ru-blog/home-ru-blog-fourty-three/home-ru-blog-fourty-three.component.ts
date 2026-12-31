@@ -33,7 +33,7 @@ export class HomeRuBlogFourtyThreeComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -45,7 +45,7 @@ export class HomeRuBlogFourtyThreeComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Торговая система в трейдинге: что это и как её создать',
     );
@@ -66,7 +66,6 @@ export class HomeRuBlogFourtyThreeComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

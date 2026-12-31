@@ -35,7 +35,7 @@ export class HomeRuBlogThirtyComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeRuBlogThirtyComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle('Спот, фьючерсы и деривативы: в чём разница');
     this.meta.updateTag({ name: 'robots', content: 'index' });
     this.meta.updateTag({
@@ -65,7 +65,6 @@ export class HomeRuBlogThirtyComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

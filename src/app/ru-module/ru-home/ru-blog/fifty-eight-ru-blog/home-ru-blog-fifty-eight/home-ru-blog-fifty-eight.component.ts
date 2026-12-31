@@ -35,7 +35,7 @@ export class HomeRuBlogFiftyEightComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -47,7 +47,7 @@ export class HomeRuBlogFiftyEightComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
 
     this.titleService.setTitle('Облако Ишимоку: как использовать индикатор в трейдинге');
     this.meta.updateTag({ name: 'robots', content: 'index, follow' });
@@ -66,7 +66,6 @@ export class HomeRuBlogFiftyEightComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 

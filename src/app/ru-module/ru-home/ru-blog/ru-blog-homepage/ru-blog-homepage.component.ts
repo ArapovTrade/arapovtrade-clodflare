@@ -90,19 +90,18 @@ export class RuBlogHomepageComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.popular;
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 
   grr!: any;
-  checkedGroup!: any;
+
 
   private applyGroup(group?: string, page = 0) {
     this.artickleServ.selectedGroups = group ? [group] : [];
     this.grr = this.artickleServ.selectedGroups;
     this.filteredArticles = this.artickleServ.filtered();
     this.currentPage = page * this.pageSize < this.filteredArticles.length ? page : 0;
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
   }
 
   currentPage = 0;

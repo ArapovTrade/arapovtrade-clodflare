@@ -35,7 +35,7 @@ export class HomeUkBlogFiftyNineComponent implements OnInit {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -46,7 +46,7 @@ export class HomeUkBlogFiftyNineComponent implements OnInit {
     this.ukrGroups = this.artickleServ.getUkrainianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'ШІ в трейдингу: що може модель і як перевірити результат',
     );
@@ -66,7 +66,6 @@ export class HomeUkBlogFiftyNineComponent implements OnInit {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('uk');
 

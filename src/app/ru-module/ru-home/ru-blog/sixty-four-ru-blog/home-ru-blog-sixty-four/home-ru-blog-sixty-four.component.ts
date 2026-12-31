@@ -38,7 +38,7 @@ export class HomeRuBlogSixtyFourComponent {
 
   ukrGroups: any = [];
   grr!: any;
-  checkedGroup!: any;
+
 
 
   ngOnInit(): void {
@@ -50,7 +50,7 @@ export class HomeRuBlogSixtyFourComponent {
     this.ukrGroups = this.artickleServ.getRussianGroups();
     this.grr = this.artickleServ.selectedGroups;
     this.updateArticleCounts();
-    this.checkedGroup = this.artickleServ.selectedGroups;
+
     this.titleService.setTitle(
       'Стратегия торговли от уровней на пяти примерах',
     );
@@ -93,7 +93,6 @@ export class HomeRuBlogSixtyFourComponent {
     this.randomArticleRus = this.artickleServ.getRandomUkArticles();
   }
 
-  hoveredIndex: number | null = null;
 
   readonly projects = libraryProjects('ru');
 
