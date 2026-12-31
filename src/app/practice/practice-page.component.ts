@@ -318,11 +318,21 @@ export class PracticePageComponent implements OnDestroy {
    else{this.trainerAlignment?.abort();if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');}
    // Legacy route-specific replay bookmarks now open the same unrestricted demo.
    const id=trainer||builder||journal?'':hash.replace(/^#practice-(?:route|topic)-/,'');
-   const route=this.routes.find(r=>r.id===id)??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
+   const explicitRoute=this.routes.find(r=>r.id===id);
+   const route=explicitRoute??this.routes.find(r=>r.id===this.learning.active())??this.routes[0];
    this.select(route.id,false);
+   // A legacy route anchor is a small marker before the article, and the
+   // canonical topic can still be closed when the browser first scrolls.
+   // Wait for the selected workshop topic instead of leaving the learner at
+   // the page cover. Preserve real reload and Back/Forward restoration.
+   const navigationType=initial?(view?.performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined)?.type:undefined;
+   if(explicitRoute&&view&&navigationType!=='back_forward'&&
+      !suppressPracticeReloadAnchor(this.document,hash.slice(1))) {
+     this.alignTrainer(hash,'practice-topic-'+explicitRoute.id);
+   }
  }
- /** Legacy and canonical links share the terminal. Align while lazy content
-  * settles, never during a reload or after a reader's deliberate scroll. */
+ /** Legacy and canonical links share the workshop alignment. Align while
+  * lazy content settles, never during a reload or a reader's deliberate scroll. */
  private alignTrainer(hash:string,tileId='practice-free-analysis'){
    const view=this.document.defaultView;if(!view)return;this.trainerAlignment?.abort();
    const cancel=this.trainerAlignment=new AbortController(),stop=()=>cancel.abort();

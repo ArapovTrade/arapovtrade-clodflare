@@ -139,6 +139,14 @@ export function installReadingResume(document: Document, router: Router): () => 
     if(page?.article===article && (toolbar?.isConnected || !page.folds.length)) return;
     removeUI();
     page={path,lang,slug,article,title,folds:[...article.querySelectorAll<HTMLDetailsElement>('details.article-fold-section')],headings:[...article.querySelectorAll<HTMLElement>('h2[id]')]};
+    // Native details can respond before this lazy library module is ready.
+    // All theory/research folds arrive closed; without an explicit URL
+    // fragment an already open fold is an actual early reading selection.
+    // Never infer a reading position from opening a course chapter by URL.
+    if (slug!=='freeeducation' && !view!.location.hash) {
+      const early=page.folds.find(fold=>fold.open);
+      if (early) save(page,early.querySelector<HTMLElement>('h2[id]'));
+    }
     renderToolbar(page);
   }
   function schedule() {
@@ -153,7 +161,17 @@ export function installReadingResume(document: Document, router: Router): () => 
     // the display of the page. This preserves a previous reading spot when
     // someone simply lands on another article without reading it.
     const fold=target.closest<HTMLDetailsElement>('details.article-fold-section,details.course-chapter[data-course-part]');
-    if (fold) view!.requestAnimationFrame(()=>{if(fold.open)save(active,fold.querySelector<HTMLElement>('h2[id]'));});
+    if (fold) {
+      const persist=()=>{if(fold.open)save(active,fold.querySelector<HTMLElement>('h2[id]'));};
+      view!.requestAnimationFrame(persist);
+      // WebKit may finish a native details toggle after the first frame.
+      // Wait for the actual opening, only for a reader's summary click.
+      if (!fold.open && target.closest('summary')?.parentElement===fold) {
+        const cancel=new AbortController();
+        fold.addEventListener('toggle',()=>{persist();cancel.abort();},{once:true,signal:cancel.signal});
+        view!.setTimeout(()=>cancel.abort(),1200);
+      }
+    }
   }
   function onScroll() {
     const active=page;
