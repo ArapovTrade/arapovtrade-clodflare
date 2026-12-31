@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import fs from 'node:fs';
-import ts from 'typescript';
+import {buildSync} from 'esbuild';
 
-const source=fs.readFileSync('src/app/servises/article-schema-helpers.ts','utf8');
-const exp={};new Function('exports',ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(exp);
+const bundle=buildSync({entryPoints:['src/app/servises/article-schema-helpers.ts'],bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
+const module={exports:{}};new Function('module','exports',bundle)(module,module.exports);const exp=module.exports;
 
 test('shared article cleanup removes precisely the previous schema types without touching unrelated or malformed JSON-LD',()=>{
  const samples=[

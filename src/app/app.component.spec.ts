@@ -2,6 +2,7 @@ import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AppComponent } from './app.component';
+import {LanguagePreload} from './servises/language-preload';
 
 describe('Page navigation', () => {
   // The root component binds its reading progress controls after the first render.
@@ -98,4 +99,15 @@ describe('Page navigation', () => {
     last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
     expect(document.activeElement).toBe(first);
   });
+  it('prefetches languages only from the selector, never from an ordinary page click',()=>{
+    TestBed.overrideTemplate(AppComponent,'<button id="ordinary">ordinary</button><div class="lang-switcher"><button class="lang-btn">RU</button><ul class="dropdown"><li><a href="/uk/freestudying">UK</a></li></ul></div>'+progress);
+    const fixture=TestBed.createComponent(AppComponent),prepare=spyOn(TestBed.inject(LanguagePreload),'prepare');
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('#ordinary').click();fixture.detectChanges();
+    expect(prepare).not.toHaveBeenCalled();
+    fixture.nativeElement.querySelector('.lang-btn').click();fixture.detectChanges();
+    expect(prepare).toHaveBeenCalledOnceWith(['/uk/freestudying'],(navigator as Navigator & {connection?:unknown}).connection as any);
+    fixture.destroy();
+  });
+
 });

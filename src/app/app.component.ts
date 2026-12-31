@@ -1,5 +1,6 @@
 import { installLibraryScope } from './learning/library-scope';
 import { installLinkTargets } from './servises/link-targets';
+import {readSchemaJson} from './servises/schema-json-cache';
 import { tradingViewRecordSlug, tradingViewRecordImage, tradingViewRecordMetadata } from './servises/tradingview-record-metadata';
 import { LanguagePreload } from './servises/language-preload';
 import { ContactDialogService } from './servises/contact-dialog.service';
@@ -66,9 +67,18 @@ export class AppComponent implements OnInit, OnDestroy {
     private readonly injector: Injector,
     private readonly zone: NgZone,
     private readonly applicationRef: ApplicationRef,
+    private readonly host: ElementRef<HTMLElement>,
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
-    afterNextRender(() => this.zone.runOutsideAngular(() => this.trackReadingProgress()));
+    afterNextRender(() => this.zone.runOutsideAngular(() => {
+      this.trackReadingProgress();
+      const root=this.host.nativeElement;
+      const click=(event:MouseEvent)=>this.prepareLanguages(event.target);
+      // Only language-selector clicks need prefetch. A root Angular click
+      // listener would mark the application dirty on every ordinary click.
+      root.addEventListener('click',click);
+      this.stopLanguageClicks=()=>root.removeEventListener('click',click);
+    }));
     afterNextRender(() => {
       // The first root render can precede lazy-route hydration. Inserting
       // progress controls into the SSR article before hydration completes
@@ -408,7 +418,7 @@ export class AppComponent implements OnInit, OnDestroy {
     ]);
     for (const script of Array.from(this.document.head.querySelectorAll('script[type="application/ld+json"]'))) {
       try {
-        const data = JSON.parse(script.textContent || '{}');
+        const data = readSchemaJson(script);
         const entities = data['@graph'] || (Array.isArray(data) ? data : [data]);
         if (entities.some((entity: Record<string, string>) => pageTypes.has(entity['@type']))) script.remove();
       } catch {
@@ -475,6 +485,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.contactDestroyed = true;
     this.contactCloseSubscription?.unsubscribe();
     this.stopTracking?.();
+    this.stopLanguageClicks?.();
     if (this.learningFrame !== undefined) this.document.defaultView?.cancelAnimationFrame(this.learningFrame);
     this.stopLearning?.();
     this.stopLinkTargets?.();
@@ -531,7 +542,6 @@ export class AppComponent implements OnInit, OnDestroy {
     }, { injector: this.injector });
   }
 
-  @HostListener('click', ['$event.target'])
   prepareLanguages(target: EventTarget | null): void {
     if (!(target instanceof Element)) return;
     const switcher = target.closest('.lang-btn')?.closest('.lang-switcher');
@@ -670,6 +680,7 @@ this.renderer.appendChild(this.document.head, defaultLink);
   @ViewChild('backToTop', { static: true }) private backToTop!: ElementRef<HTMLElement>;
   @ViewChild('progressPath', { static: true }) private progressPath!: ElementRef<SVGCircleElement>;
   private stopTracking?: () => void;
+  private stopLanguageClicks?: () => void;
   private learningFrame?: number;
   private stopLearning?: () => void;
   private stopLinkTargets?: () => void;

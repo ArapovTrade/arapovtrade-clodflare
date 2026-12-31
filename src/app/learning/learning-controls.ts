@@ -103,6 +103,9 @@ export function installLearningControls(document: Document, router: Router, prog
   if (!view) return () => {};
   let frame = 0;
   let current = '';
+  // Only the actual course has these static progress elements. Cache their
+  // DOM references once after route hydration, not on every progress event.
+  let courseView:{whole:HTMLElement|null;count:HTMLElement|null;bar:HTMLElement|null;modules:Array<{lessons:string[];count:HTMLElement|null;track:HTMLElement|null;bar:HTMLElement|null}>}|undefined;
   const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; next: HTMLAnchorElement; note?: HTMLElement}> = [];
   const setText = (element: HTMLElement, text: string) => {
     if (element.textContent !== text) element.textContent = text;
@@ -118,7 +121,7 @@ export function installLearningControls(document: Document, router: Router, prog
   };
   const refresh = () => {
     const completed = progress.completed();
-    const whole = document.querySelector<HTMLElement>('[data-course-progress]');
+    const whole = courseView?.whole;
     const courseDone = whole || controls.some(control => control.chapter)
       ? [...courseChapterIds].filter(id => completed.has('course:' + id)).length : 0;
     const params = controls.length ? new URLSearchParams(view.location.search) : null;
@@ -147,20 +150,15 @@ export function installLearningControls(document: Document, router: Router, prog
       setText(map, '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute));
     }
     // Module summaries and overall course progress are read-only views of the same saved lesson IDs.
-    document.querySelectorAll<HTMLElement>('[data-course-module]').forEach(module => {
-      const lessons = [...module.querySelectorAll<HTMLElement>('[data-course-part]')].map(part=>part.dataset["coursePart"]!).filter(id=>courseChapterIds.has(id));
+    courseView?.modules.forEach(({lessons,count,track,bar}) => {
       const done = lessons.filter(id=>completed.has('course:'+id)).length;
-      const count = module.querySelector<HTMLElement>('[data-module-progress]');
-      const track = module.querySelector<HTMLElement>('[data-module-track]');
-      const bar = module.querySelector<HTMLElement>('[data-module-bar]');
       if (count) { setText(count,done+' / '+lessons.length); setHidden(count,false); }
       if (track) setHidden(track,false);
       if (bar) setWidth(bar,(lessons.length ? done/lessons.length*100 : 0)+'%');
     });
-    if (whole) {
+    if (whole && courseView) {
       const done = courseDone;
-      const count = whole.querySelector<HTMLElement>('[data-course-overall]');
-      const bar = whole.querySelector<HTMLElement>('[data-course-overall-bar]');
+      const {count,bar}=courseView;
       if (count) setText(count,done+' / '+courseChapterIds.size);
       if (bar) setWidth(bar,done/courseChapterIds.size*100+'%');
       setHidden(whole,false);
@@ -237,6 +235,7 @@ export function installLearningControls(document: Document, router: Router, prog
     if (current === newPath && (!newPath || document.querySelector('[data-learning-control]'))) {refresh();return;}
     document.querySelectorAll('[data-learning-control],[data-learning-route-next]').forEach(node => node.remove());
     controls.length = 0;
+    courseView=undefined;
     current = newPath;
     if (!match) return;
     const lang = match[1] as LearningLanguage, slug = match[2];
@@ -252,6 +251,12 @@ export function installLearningControls(document: Document, router: Router, prog
       const marker = makeControl(lang, 'article:' + slug, false);
       placeArticleCompletion(article, marker);
     } else if (slug === 'freeeducation') {
+      const whole=document.querySelector<HTMLElement>('[data-course-progress]');
+      courseView={whole,count:whole?.querySelector<HTMLElement>('[data-course-overall]')??null,bar:whole?.querySelector<HTMLElement>('[data-course-overall-bar]')??null,
+       modules:[...document.querySelectorAll<HTMLElement>('[data-course-module]')].map(module=>({
+        lessons:[...module.querySelectorAll<HTMLElement>('[data-course-part]')].map(part=>part.dataset['coursePart']!).filter(id=>courseChapterIds.has(id)),
+        count:module.querySelector<HTMLElement>('[data-module-progress]'),track:module.querySelector<HTMLElement>('[data-module-track]'),bar:module.querySelector<HTMLElement>('[data-module-bar]')
+       }))};
       const headings = Array.from(article.querySelectorAll<HTMLElement>('h2'));
       headings.forEach((heading,index) => {
         if (!courseChapterIds.has(heading.id)) return;

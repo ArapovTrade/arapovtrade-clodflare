@@ -1,4 +1,5 @@
 import type { Renderer2 } from '@angular/core';
+import {readSchemaJson} from './schema-json-cache';
 
 /** Keep exactly the same page-specific schema cleanup used by the article components. */
 export function removeArticlePageSchemas(document: Document): void {
@@ -16,7 +17,7 @@ export function removeArticlePageSchemas(document: Document): void {
 
     scripts.forEach((script) => {
       try {
-        const json = JSON.parse(script.textContent || '{}');
+        const json = readSchemaJson(script);
 
         // Массив, объект-граф или одиночный объект
         const candidates =

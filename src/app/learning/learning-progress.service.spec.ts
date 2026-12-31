@@ -284,7 +284,9 @@ describe('Course control refresh', () => {
     const firstButtonText=doc.querySelector('.learning-button')?.firstChild;
     const firstTotalText=doc.querySelector('.learning-mark-total')?.firstChild;
     const firstLinkText=doc.querySelector('[data-course-route-return]')?.firstChild;
+    const globalQueries=spyOn(doc,'querySelectorAll').and.callThrough();
     refresh();
+    expect(globalQueries).not.toHaveBeenCalled();
     // Unchanged state must not replace text nodes or repeatedly announce progress.
     expect(doc.querySelector('.learning-button')?.firstChild).toBe(firstButtonText ?? null);
     expect(doc.querySelector('.learning-mark-total')?.firstChild).toBe(firstTotalText ?? null);

@@ -1,3 +1,4 @@
+import {readSchemaJson} from './schema-json-cache';
 import {
   Injectable,
   PLATFORM_ID,
@@ -8,21 +9,7 @@ import {
 } from '@angular/core';
 
 
-@Injectable({
-  providedIn: 'root',
-})
-export class MetaservService {
-  private renderer: Renderer2;
-  constructor(
-    @Inject(PLATFORM_ID) private platformId: Object,
-    @Inject(DOCUMENT) private document: Document,
-    rendererFactory: RendererFactory2,
-  ) {
-    this.renderer = rendererFactory.createRenderer(null, null);
-  }
-
-  addOrganizationSchema() {
-    const schema = {
+const ORGANIZATION_JSON = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
       '@id': 'https://arapovtrade.com/#organization', // ← связка с publisher статей
@@ -83,27 +70,44 @@ export class MetaservService {
         areaServed: 'Worldwide',
         availableLanguage: ['uk', 'en', 'ru'],
       },
-    };
+});
 
-    // Снимаем старый Organization-узел, если он уже есть (и на сервере, и в браузере)
-    const existing = this.document.querySelectorAll(
-      'script[type="application/ld+json"]',
-    );
-    existing.forEach((script) => {
+@Injectable({
+  providedIn: 'root',
+})
+export class MetaservService {
+  private renderer: Renderer2;
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    @Inject(DOCUMENT) private document: Document,
+    rendererFactory: RendererFactory2,
+  ) {
+    this.renderer = rendererFactory.createRenderer(null, null);
+  }
+
+  addOrganizationSchema() {
+
+
+    // Keep the same single canonical Organization and exact script order.
+    // Hydration and a library shell can request it twice for the same page.
+    const existing = this.document.querySelectorAll('script[type="application/ld+json"]');
+    let canonical:Element|undefined;
+    existing.forEach(script => {
       try {
-        const data = JSON.parse(script.textContent || '{}');
-        if (data['@type'] === 'Organization') {
-          this.renderer.removeChild(script.parentNode, script);
+        if(script.textContent===ORGANIZATION_JSON&&script.attributes.length===1&&!canonical){
+          canonical=script;
+        }else if(readSchemaJson(script)?.['@type']==='Organization'){
+          this.renderer.removeChild(script.parentNode,script);
         }
-      } catch (e) {
-        /* невалидный JSON игнорируем */
-      }
+      }catch{/* ignore invalid JSON-LD */}
     });
-
-    // Выводим настоящий JSON-LD <script> ВСЕГДА — и на сервере (SSG), и в браузере
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    this.renderer.appendChild(this.document.head, script);
+    if(canonical){
+      if(this.document.head.lastChild!==canonical)this.renderer.appendChild(this.document.head,canonical);
+      return;
+    }
+    const script=this.renderer.createElement('script');
+    script.type='application/ld+json';
+    script.text=ORGANIZATION_JSON;
+    this.renderer.appendChild(this.document.head,script);
   }
 }
