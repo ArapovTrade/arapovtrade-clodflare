@@ -54,6 +54,54 @@ describe('Learning progress', () => {
     expect(service.persistent()).toBeTrue();service.destroy();
   });
 
+  it('uses one authoritative scan on a theory change and retains unseen concurrent fields',()=>{
+    const service=TestBed.inject(LearningProgressService);service.init();
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:risk-management','1');
+    const get=spyOn(Storage.prototype,'getItem').and.callThrough();
+    service.toggle('article:chart-reading');
+    expect(service.completed().has('article:chart-reading')).toBeTrue();
+    expect(service.completed().has('article:risk-management')).toBeTrue();
+    expect(get.calls.allArgs().filter(([k])=>k===LEARNING_FIELD_PREFIX+'unit:article:risk-management').length).toBe(1);
+    expect(get.calls.allArgs().filter(([k])=>k===LEARNING_STORAGE_KEY).length).toBe(2);
+    service.destroy();
+  });
+
+  it('recovers readable concurrent fields when a write fails and preserves pending edits',()=>{
+    const service=TestBed.inject(LearningProgressService);service.init();
+    localStorage.setItem(LEARNING_FIELD_PREFIX+'unit:article:risk-management','1');
+    const write=spyOn(Storage.prototype,'setItem').and.throwError('blocked');
+    service.toggle('article:chart-reading');
+    expect(service.completed().has('article:chart-reading')).toBeTrue();
+    expect(service.completed().has('article:risk-management')).toBeTrue();
+    expect(service.persistent()).toBeFalse();
+    write.and.callThrough();
+    service.toggle('course:start');
+    expect(readLearningStorage(localStorage).completed).toEqual(['article:chart-reading','article:risk-management','course:start']);
+    service.destroy();
+  });
+
+  it('reads just the changed practical key and ignores stale or forged event values',()=>{
+    const [first,second]=researchLearningTopics;
+    localStorage.setItem(appliedStudyStorageKey(first.slug),'1');
+    const service=new LearningProgressService(document,TestBed.inject(NgZone));service.init();
+    const event=(e:StorageEvent)=>(service as any).storageListener(e);
+    localStorage.setItem(appliedStudyStorageKey(second.slug),'1');
+    const get=spyOn(Storage.prototype,'getItem').and.callThrough();
+    event(new StorageEvent('storage',{key:appliedStudyStorageKey(second.slug),newValue:'0'}));
+    expect(get.calls.allArgs()).toEqual([[appliedStudyStorageKey(second.slug)]]);
+    expect(service.appliedDone()).toBe(2);
+    localStorage.removeItem(appliedStudyStorageKey(second.slug));
+    get.calls.reset();
+    event(new StorageEvent('storage',{key:appliedStudyStorageKey(second.slug),newValue:'1'}));
+    expect(get.calls.allArgs()).toEqual([[appliedStudyStorageKey(second.slug)]]);
+    expect(service.completed().has('article:'+first.slug)).toBeTrue();
+    expect(service.appliedDone()).toBe(1);
+    get.calls.reset();
+    event(new StorageEvent('storage',{key:APPLIED_STUDY_STORAGE_PREFIX+'invalid',newValue:'1'}));
+    expect(get).not.toHaveBeenCalled();expect(service.appliedDone()).toBe(1);
+    service.destroy();
+  });
+
   it('keeps simultaneous subjects, course marks and applied study marks in their own stores',()=>{
     const [first,second]=researchLearningTopics;
     const zone=TestBed.inject(NgZone),a=new LearningProgressService(document,zone),b=new LearningProgressService(document,zone);

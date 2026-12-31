@@ -75,7 +75,10 @@ export class LearningProgressService {
           const next=this.read();this.state.set(next);
           if(event.key!==null && (event.key!==LEARNING_STORAGE_KEY || event.newValue!==null))this.mirror(next);
         }
-        if (event.key === null || event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) this.applied.set(this.readApplied());
+        if (event.key === null) this.applied.set(this.readApplied());
+        else if (event.key.startsWith(APPLIED_STUDY_STORAGE_PREFIX)) {
+          this.refreshAppliedKey(event.key.slice(APPLIED_STUDY_STORAGE_PREFIX.length));
+        }
         this.notify();
       });
     };
@@ -115,6 +118,21 @@ export class LearningProgressService {
     }
   }
 
+  private refreshAppliedKey(slug: string): void {
+    if (!researchTopicSlugs.has(slug)) return;
+    try {
+      const storage=this.document.defaultView?.localStorage;
+      if(!storage)return;
+      // An event's value can already be stale when two tabs toggle quickly.
+      // Read this one key, retaining the other independent marks.
+      const marked=storage.getItem(appliedStudyStorageKey(slug))==='1';
+      if(this.applied().has(slug)===marked)return;
+      const next=new Set(this.applied());
+      if(marked)next.add(slug);else next.delete(slug);
+      this.applied.set(next);
+    } catch { this.persistent.set(false); }
+  }
+
   private toggleApplied(slug: string): void {
     if (!this.ready()) this.init();
     let marked = this.applied().has(slug);
@@ -147,8 +165,9 @@ export class LearningProgressService {
 
   private update(key:string,value:string,change:(previous:LearningState)=>LearningState):void {
     if (!this.ready()) this.init();
-    const previous=this.persistent()?this.read():this.state();
-    this.state.set(change(previous));
+    // The authoritative full merge after writing independent fields already
+    // sees all other tabs' writes. An earlier full scan repeats that work.
+    this.state.set(change(this.state()));
     this.pending.set(key,value);
     try {
       const store=this.document.defaultView?.localStorage;
@@ -156,7 +175,13 @@ export class LearningProgressService {
       for(const [field,desired] of this.pending){store.setItem(field,desired);this.pending.delete(field);}
       const next=readLearningStorage(store);this.state.set(next);
       this.persistent.set(true);this.mirror(next);
-    }catch{this.persistent.set(false);}
+    }catch{
+      this.persistent.set(false);
+      // Even if writing fails, recover any readable concurrent fields and
+      // overlay our pending local changes. If reading also fails, keep the
+      // in-memory state we already updated.
+      this.state.set(this.read());
+    }
     this.notify();
   }
 
