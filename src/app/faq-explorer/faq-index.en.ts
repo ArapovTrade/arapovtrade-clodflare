@@ -3955,7 +3955,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-wyckoff-method",
     "question": "What are SOS and LPS?",
     "label": "SOS vs LPS",
-    "answer": "A Sign of Strength, or SOS, is clearer upward progress in the developing range. In Wyckoff’s phase D accumulation schematic, a Last Point of Support (LPS) is a pullback after a sign of strength. The pullback is shown with a narrower price range and lower volume. SOS does not have to be the final exit from the range.",
+    "answer": "A Sign of Strength, or SOS, is clearer upward progress in the developing range. In Wyckoff’s phase D accumulation schematic, a Last Point of Support (LPS) is a pullback after a sign of strength. The pullback is shown with a narrower price range and lower volume. SOS does not have to be the final exit from the range. Neither label guarantees that price will continue to rise.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/wyckoff-method#topic-04",
