@@ -2233,7 +2233,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-rsi-indicator",
     "question": "Does RSI above 70 mean I should sell?",
     "label": "RSI overbought and oversold",
-    "answer": "No. RSI can stay high during a strong uptrend or low during a downtrend. Check the market situation rather than treating 70 and 30 as automatic commands.",
+    "answer": "No. RSI can stay high during a strong uptrend or low during a downtrend. Assess the market context rather than treating 70 and 30 as automatic trading signals.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/rsi-indicator#topic-04",
@@ -4949,7 +4949,7 @@ export const FAQ_INDEX: readonly FaqEntry[] = [
     "topic": "topic-crypto-arbitrage",
     "question": "What risks come with P2P arbitrage?",
     "label": "P2P arbitrage",
-    "answer": "It trades price differences in person-to-person markets. Problems with the other party, payment reversals or restrictions and account checks can outweigh the apparent gain.",
+    "answer": "Arbitrage in person-to-person markets seeks to profit from price differences. Problems with the other party, payment reversals or restrictions and account checks can outweigh the apparent gain.",
     "links": [
       {
         "href": "https://arapovtrade.com/en/freestudying/crypto-arbitrage#topic-04",

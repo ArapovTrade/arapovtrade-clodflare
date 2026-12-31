@@ -267,9 +267,9 @@ export const selfChecks: readonly SelfCheck[] = [
       "en": "What does volume analysis compare?"
     },
     "answer": {
-      "ru": "Количество проторгованных единиц инструмента и движение цены. Для биржевого фьючерса объём показывает число контрактов в исполненных сделках.",
+      "ru": "Торговый объём и движение цены. Для биржевого фьючерса объём показывает количество контрактов, по которым прошли сделки.",
       "uk": "Кількість одиниць інструмента в угодах та рух ціни. Для біржового ф’ючерсу обсяг показує число контрактів у виконаних угодах.",
-      "en": "The number of units traded and the movement in price. For an exchange-traded future, volume shows the number of contracts in executed trades."
+      "en": "The number of units traded and the movement in price. For an exchange-traded future, volume shows how many contracts were traded."
     }
   },
   {

@@ -34,3 +34,14 @@ test('cached bot number formatting is exact in all locales and precision setting
   c.lang=lang;assert.equal(c.fmt(v,d),v.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d}));
  }
 });
+
+test('stable result panels skip equal markup, but a changed result or remounted node is updated',()=>{
+ const c=new BotBacktestElement();
+ function panel(){return {writes:0,html:'',set innerHTML(value){this.html=value;this.writes++;},get innerHTML(){return this.html;}};}
+ const first=panel();c.setResultMarkup(first,'<p>Balance</p>');assert.equal(first.writes,1);
+ for(let i=0;i<30;i++)c.setResultMarkup(first,'<p>Balance</p>');
+ assert.equal(first.writes,1);
+ c.setResultMarkup(first,'<p>New balance</p>');assert.equal(first.writes,2);
+ const second=panel();c.setResultMarkup(second,'<p>New balance</p>');assert.equal(second.writes,1);
+ c.setResultMarkup(second,'');c.setResultMarkup(second,'');assert.equal(second.writes,2);assert.equal(second.innerHTML,'');
+});

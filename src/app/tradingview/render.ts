@@ -114,7 +114,7 @@ export function renderArchive(lang: Locale, publications: Record<string,Publicat
     const analysis = p.kind === 'other' ? l.about : isLesson ? l.lesson : l.analysis;
     const outcome = p.kind === 'market' ? l.outlook : l.conclusion;
     const outlook = !c.outlook ? '' : c.absent ? `<p class="absent">${prose(c.outlook)}</p>` :
-      `<p class="expect"><b>${outcome}</b>${prose(c.outlook)}</p>`;
+      `<p class="expect"><b>${outcome}</b> ${prose(c.outlook)}</p>`;
     const instruments = frameInstruments[id];
     function picture([w, h]: number[], at?: number, frameTicker = ticker) {
       const image = at === undefined ? `images/${id}.webp` : `moments/${id}-${at}.webp`;
@@ -136,7 +136,7 @@ export function renderArchive(lang: Locale, publications: Record<string,Publicat
         const illustration = cue.length === 3 ? picture(cue.slice(1), sec, frameTicker) : p.duration && !instruments ?
           `${picture(p.size)}<small class="original-chart">${l.sourceChart}</small>` : '';
         const market = instruments && cue.length === 3 ? `<strong>${frameTicker}</strong> · ` : '';
-        return `<figure>${illustration}<figcaption><time datetime="PT${sec}S">${time(sec)}</time><span>${market}${prose(c.notes![i])}</span></figcaption></figure>`;
+        return `<figure>${illustration}<figcaption><time datetime="PT${sec}S">${time(sec)}</time> <span>${market}${prose(c.notes![i])}</span></figcaption></figure>`;
       }).join('');
       if (p.duration) {
         graphics = `<div class="reel" data-length="${p.duration}"><div class="shot" aria-live="polite">${captions}${cover}</div></div>`;
@@ -144,13 +144,13 @@ export function renderArchive(lang: Locale, publications: Record<string,Publicat
         graphics = `<div class="reel notes-only">${cover}${captions}</div>`;
       }
     }
-    const related = c.related ? `<div class="related"><b>${l.related}</b>${Object.entries(c.related)
-      .map(([path, text]) => link(path, escapeHtml(text))).join('')}</div>` : '';
+    const related = c.related ? `<div class="related"><b>${l.related}</b> ${Object.entries(c.related)
+      .map(([path, text]) => link(path, escapeHtml(text))).join(' ')}</div>` : '';
     const detail = c.detail ? `<details class="fold"><summary>${l.details}</summary><p>${prose(c.detail)}</p></details>` : '';
     return `<article class="entry" id="idea-${id}" aria-labelledby="title-${id}" data-year="${p.date.slice(0, 4)}" data-symbol="${symbol}" data-kind="${p.kind}" data-media="${p.media}" data-method="${escapeHtml(p.method)}"${p.pick ? ' data-pick="1"' : ''} data-extra="${instrument}">
-<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time><span class="ticker">${ticker}</span><span class="rowtitle">${title}</span><span class="format">${p.pick ? '★ ' : ''}${format}</span><span class="meta"><span>${symbol}</span><span>${l[p.kind]}</span><span>${isVideo ? l.video : l.article}</span>${p.pick ? '<span class="honor">' + l.pick + '</span>' : ''}</span></summary>
+<details class="card" name="publication"><summary class="row"><time datetime="${p.date}">${date}</time> <span class="ticker">${ticker}</span> <span class="rowtitle">${title}</span> <span class="format">${p.pick ? '★ ' : ''}${format}</span> <span class="meta"><span>${symbol}</span> <span>${l[p.kind]}</span> <span>${isVideo ? l.video : l.article}</span>${p.pick ? ' <span class="honor">' + l.pick + '</span>' : ''}</span></summary>
 <div class="entrybody"><h4 id="title-${id}"><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
-<div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b>${prose(c.analysis)}</p>${outlook}</div></div>
+<div class="entrygrid">${graphics}<div class="message"><p><b>${analysis}</b> ${prose(c.analysis)}</p>${outlook}</div></div>
 ${c.extra ?? ''}${series.get(id) ?? ''}${detail}<details class="fold"><summary>${l.original}</summary><p class="original">${description}</p></details>${related}</div></details></article>`;
   }
   const groups = new Map<string, string[]>();

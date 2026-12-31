@@ -45,6 +45,12 @@ for (const file of ['stockorderbook.webp', 'volmarketanalisys.webp', 'trading-fa
   }
 }
 
+// The workshop card is a 70px centered square, not a full article cover.
+for (const width of [70, 140, 210]) {
+  const dest = 'img/sidebar/' + (width === 210 ? '' : width + '/') + 'trading-practice.webp';
+  add('img/content/trading-practice.webp', dest, width, 90, null, true);
+}
+
 // Mobile sources use fixed widths. Desktop diagrams keep all original pixels.
 for (const file of fs.readdirSync('src/app', { recursive: true })) {
   if (!/\.(html|scss)$/.test(file)) continue;

@@ -108,13 +108,6 @@ export class ArticlesService {
       .sort((a,b)=>['trading-practice','trading-strategies','trading-faq','library-knowledge-map'].indexOf(a.linkUkr)-['trading-practice','trading-strategies','trading-faq','library-knowledge-map'].indexOf(b.linkUkr))
       .map(article => {
         const file = thumbnails[article.linkUkr];
-        // Reuse the workshop's existing cover variants rather than introducing
-        // three more static assets for a sidebar-only link.
-        if(article.linkUkr==='trading-practice'){
-          const src='/assets/img/covers/544/trading-practice.webp.webp';
-          const sidebarSrcset=src+' 1x, /assets/img/covers/896/trading-practice.webp.webp 2x, /assets/img/content/trading-practice.webp 3x';
-          return {...article,imgUkr:src,imgUk:src,imgEn:src,sidebarSrcset};
-        }
         const thumbnail = '/assets/img/sidebar/' + file;
         // At 3x the visible square already uses all 210 original rows.
         const sidebarSrcset = [

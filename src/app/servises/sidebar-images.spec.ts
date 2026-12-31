@@ -12,13 +12,13 @@ describe('Sidebar thumbnails', () => {
     expect(new Set(sidebar.map(card => card.imgUkr)).size).toBe(4);
     for (const card of sidebar) {
       const source = originals.find(article => article.linkUkr === card.linkUkr);
-      if(card.linkUkr==='trading-practice')expect(card.imgUkr).toBe('/assets/img/covers/544/trading-practice.webp.webp');
-      else expect(card.imgUkr).toMatch(/^\/assets\/img\/sidebar\/[\w-]+\.webp$/);
+      expect(card.imgUkr).toMatch(/^\/assets\/img\/sidebar\/[\w-]+\.webp$/);
       const { sidebarSrcset, ...rest } = card;
       expect(rest).toEqual({ ...source!, imgUkr: card.imgUkr, imgUk: card.imgUkr, imgEn: card.imgUkr });
       const file = card.imgUkr.split('/').pop();
-      if(card.linkUkr==='trading-practice'){expect(sidebarSrcset).toContain('/assets/img/covers/544/trading-practice.webp.webp 1x');expect(sidebarSrcset).toContain('/assets/img/covers/896/trading-practice.webp.webp 2x');expect(sidebarSrcset.endsWith('/assets/img/content/trading-practice.webp 3x')).toBeTrue();}
-      else{expect(sidebarSrcset).toContain(`/assets/img/sidebar/70/${file} 1x`);expect(sidebarSrcset.includes(' 2x')).toBeTrue();expect(sidebarSrcset.endsWith(card.imgUkr+' 3x')).toBeTrue();}
+      expect(sidebarSrcset).toContain(`/assets/img/sidebar/70/${file} 1x`);
+      expect(sidebarSrcset).toContain(`/assets/img/sidebar/140/${file} 2x`);
+      expect(sidebarSrcset.endsWith(card.imgUkr+' 3x')).toBeTrue();
     }
     expect(service.ukrArtickles).toEqual(originals);
   });

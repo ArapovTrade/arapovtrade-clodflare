@@ -24,6 +24,12 @@ class BotBacktestElement extends HTMLElement{
  private selectedAI:number|null=null;
  private range=365; private start=0; private page=0; private selected:number|null=null;
  private output!:Result; private resultKey?:string; private observer?:ResizeObserver;private frame=0;
+ // Stable result panels should not be recreated when selecting a trade or paging.
+ private readonly resultMarkup=new WeakMap<HTMLElement,string>();
+ private setResultMarkup(node:HTMLElement,markup:string){
+  if(this.resultMarkup.get(node)===markup)return;
+  node.innerHTML=markup;this.resultMarkup.set(node,markup);
+ }
  private readonly renderedPlots=new WeakMap<Element,{result:Result;key:string}>();
  private get locale():Lang{const l=this.getAttribute('lang')??document.documentElement.lang;return l.startsWith('uk')?'uk':l.startsWith('en')?'en':'ru';}
  private get copy(){return COPY[this.locale];}
@@ -141,12 +147,12 @@ class BotBacktestElement extends HTMLElement{
    [s[3],a.deals.length,`${a.wins} ${s[8]} · ${a.losses} ${s[9]}`,''],
    [s[4],this.usd(a.fees),s[10],'']
   ];
-  this.el('stats').innerHTML=items.map(([l,v,sub,style])=>`<div class="metric"><small>${l}</small><b class="${style}">${v}</b><span>${sub}</span></div>`).join('');
+  this.setResultMarkup(this.el('stats'),items.map(([l,v,sub,style])=>`<div class="metric"><small>${l}</small><b class="${style}">${v}</b><span>${sub}</span></div>`).join(''));
   const reason=a.stopped==='limit'?r[6]:a.stopped==='capital'?r[7]:r[8];
   this.el('risk').textContent=this.mode==='grid'?`${r[0]}: ${a.maxSteps} · ${r[1]}: ${this.usd(a.maxUsed!)} · ${r[2]}: ${a.blocked}`:this.mode==='martin'?`${r[3]}: ${this.usd(a.stakePeak!)} · ${r[4]}: ${a.maxStreak} · ${a.stopped?r[5]+reason:r[9]}`:r[10]+(a.stopped?' '+r[5]+reason:'');
   const funding=this.el('funding-detail'),refusals=a.fundingRefusals??[];funding.hidden=!this.isAveraging||!refusals.length;
-  if(!funding.hidden)funding.innerHTML=refusals.map(f=>`<p><b>${esc(this.date(f.i))} · ${esc(f.kind==='position'?av.positionRefused:f.kind==='next-cycle'?av.cycleRefused:av.purchaseRefused)}</b><br>${esc(av.required)}: ${esc(this.usd(f.required))} + ${esc(av.commission)} ${esc(this.usd(f.fee))} = ${esc(this.usd(f.required+f.fee))}<br>${esc(av.available)}: ${esc(this.usd(f.available))}.</p>`).join('');
-  else funding.textContent='';
+  if(!funding.hidden)this.setResultMarkup(funding,refusals.map(f=>`<p><b>${esc(this.date(f.i))} · ${esc(f.kind==='position'?av.positionRefused:f.kind==='next-cycle'?av.cycleRefused:av.purchaseRefused)}</b><br>${esc(av.required)}: ${esc(this.usd(f.required))} + ${esc(av.commission)} ${esc(this.usd(f.fee))} = ${esc(this.usd(f.required+f.fee))}<br>${esc(av.available)}: ${esc(this.usd(f.available))}.</p>`).join(''));
+  else this.setResultMarkup(funding,'');
   const pages=Math.max(1,Math.ceil(a.deals.length/8));this.page=Math.max(0,Math.min(pages-1,this.page));
   this.el('count').textContent=a.deals.length+' · '+s[10];
   const reasonLabel=(k:string)=>k==='opposite'?t[14]:k==='end'?t[15]:k==='target'?t[16]:t[17];
