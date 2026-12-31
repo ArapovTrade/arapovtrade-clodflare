@@ -332,9 +332,15 @@ describe('Course control refresh', () => {
     const firstButtonText=doc.querySelector('.learning-button')?.firstChild;
     const firstTotalText=doc.querySelector('.learning-mark-total')?.firstChild;
     const firstLinkText=doc.querySelector('[data-course-route-return]')?.firstChild;
+    const firstButton=doc.querySelector<HTMLButtonElement>('.learning-button')!;
+    const firstMap=doc.querySelector<HTMLAnchorElement>('[data-course-route-return]')!;
+    const buttonClosest=spyOn(firstButton,'closest').and.callThrough();
+    const mapAttributes=spyOn(firstMap,'getAttribute').and.callThrough();
     const globalQueries=spyOn(doc,'querySelectorAll').and.callThrough();
     refresh();
     expect(globalQueries).not.toHaveBeenCalled();
+    expect(buttonClosest).not.toHaveBeenCalled();
+    expect(mapAttributes).not.toHaveBeenCalled();
     // Unchanged state must not replace text nodes or repeatedly announce progress.
     expect(doc.querySelector('.learning-button')?.firstChild).toBe(firstButtonText ?? null);
     expect(doc.querySelector('.learning-mark-total')?.firstChild).toBe(firstTotalText ?? null);
@@ -345,6 +351,18 @@ describe('Course control refresh', () => {
     expect([...doc.querySelectorAll('.learning-mark-total')].every(n=>n.textContent==='8 / 32')).toBeTrue();
     expect(has.calls.count()).toBe(96); // 32 totals + 32 buttons + 32 module chapters.
     expect(snapshot).toHaveBeenCalledTimes(1);
+    expect(mapAttributes).not.toHaveBeenCalled();
+    view.location.search='?learningRoute=beginner&learningFrom=route';
+    refresh();
+    expect(mapAttributes).toHaveBeenCalledWith('href');
+    const expected=learningContinueLink('ru','course:'+ids[0],'beginner','route');
+    const firstNext=doc.querySelector<HTMLAnchorElement>('[data-learning-route-next]')!;
+    expect(firstNext.hidden).toBe(!expected);
+    expect(firstNext.getAttribute('href')).toBe(expected?.href??null);
+    view.location.search='';
+    refresh();
+    expect(firstNext.hidden).toBeTrue();
+    expect(firstNext.getAttribute('href')).toBeNull();
     stop();events.complete();
   });
   it('reuses route counts until the completed snapshot changes, then updates every affected route',()=>{

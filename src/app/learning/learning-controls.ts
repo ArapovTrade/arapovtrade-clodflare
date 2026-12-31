@@ -106,7 +106,8 @@ export function installLearningControls(document: Document, router: Router, prog
   // Only the actual course has these static progress elements. Cache their
   // DOM references once after route hydration, not on every progress event.
   let courseView:{whole:HTMLElement|null;count:HTMLElement|null;bar:HTMLElement|null;modules:Array<{lessons:string[];count:HTMLElement|null;track:HTMLElement|null;bar:HTMLElement|null}>}|undefined;
-  const controls: Array<{button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; next: HTMLAnchorElement; note?: HTMLElement}> = [];
+  let lastNavSearch: string | undefined, lastNavActive: string | undefined;
+  const controls: Array<{done?: boolean; button: HTMLButtonElement; key: string; lang: LearningLanguage; chapter: boolean; applied: boolean; total: HTMLElement; map: HTMLAnchorElement; next: HTMLAnchorElement; note?: HTMLElement}> = [];
   const setText = (element: HTMLElement, text: string) => {
     if (element.textContent !== text) element.textContent = text;
   };
@@ -124,31 +125,40 @@ export function installLearningControls(document: Document, router: Router, prog
     const whole = courseView?.whole;
     const courseDone = whole || controls.some(control => control.chapter)
       ? [...courseChapterIds].filter(id => completed.has('course:' + id)).length : 0;
-    const params = controls.length ? new URLSearchParams(view.location.search) : null;
-    const origin = params?.get('learningRoute'), from = params?.get('learningFrom');
     const active = progress.active();
-    for (const {button,key,lang,chapter,applied,total,map,next,note} of controls) {
+    const search = view.location.search;
+    const navigationChanged = search !== lastNavSearch || active !== lastNavActive;
+    const params = controls.length && navigationChanged ? new URLSearchParams(search) : null;
+    const origin = params?.get('learningRoute'), from = params?.get('learningFrom');
+    for (const control of controls) {
+      const {button,key,lang,chapter,applied,total,map,next,note}=control;
       const done = completed.has(key);
       const labels = learningLabels[lang];
-      setText(button, done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle);
-      setAttr(button, 'aria-pressed', String(done));
-      setAttr(button, 'title', done ? labels.undo : '');
-      button.classList.toggle('learning-button-done', done);
-      setText(total, chapter ? courseDone + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size);
-      if (chapter) {
-        button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
+      // Progress in another article must not rewrite unchanged controls.
+      if (control.done !== done) {
+        setText(button, done ? '✓ ' + (chapter ? labels.markedChapter : labels.markedArticle) : chapter ? labels.markChapter : applied ? labels.markApplied : labels.markArticle);
+        setAttr(button, 'aria-pressed', String(done));
+        setAttr(button, 'title', done ? labels.undo : '');
+        button.classList.toggle('learning-button-done', done);
+        if (chapter) button.closest('details.course-chapter')?.classList.toggle('course-chapter-completed', done);
+        control.done = done;
       }
-      const href = learningReturnHref(lang, key, active, origin, from);
-      const continuation = learningContinueLink(lang,key,origin,from);
-      setHidden(next, !continuation);
-      if (continuation) {
-        setAttr(next, 'href', continuation.href);
-        setText(next, (continuation.last ? labels.routeOverview : labels.continueRoute) + ' →');
-      } else next.removeAttribute('href');
+      setText(total, chapter ? courseDone + ' / ' + courseChapterIds.size : applied ? progress.appliedDone() + ' / ' + researchTopicSlugs.size : progress.totalDone() + ' / ' + learningUnitIds.size);
+      // Destinations depend on the route entry context, not completion.
+      if (navigationChanged) {
+        const href = learningReturnHref(lang, key, active, origin, from);
+        const continuation = learningContinueLink(lang,key,origin,from);
+        setHidden(next, !continuation);
+        if (continuation) {
+          setAttr(next, 'href', continuation.href);
+          setText(next, (continuation.last ? labels.routeOverview : labels.continueRoute) + ' →');
+        } else next.removeAttribute('href');
+        setAttr(map, 'href', href);
+        setText(map, '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute));
+      }
       if (applied && note) { setHidden(note, progress.persistent()); setText(note, labels.unavailable); }
-      setAttr(map, 'href', href);
-      setText(map, '← ' + (href.endsWith('#learning-routes') ? labels.map : labels.returnRoute));
     }
+    lastNavSearch=search; lastNavActive=active;
     // Module summaries and overall course progress are read-only views of the same saved lesson IDs.
     courseView?.modules.forEach(({lessons,count,track,bar}) => {
       const done = lessons.filter(id=>completed.has('course:'+id)).length;
@@ -235,6 +245,7 @@ export function installLearningControls(document: Document, router: Router, prog
     if (current === newPath && (!newPath || document.querySelector('[data-learning-control]'))) {refresh();return;}
     document.querySelectorAll('[data-learning-control],[data-learning-route-next]').forEach(node => node.remove());
     controls.length = 0;
+    lastNavSearch=lastNavActive=undefined;
     courseView=undefined;
     current = newPath;
     if (!match) return;
