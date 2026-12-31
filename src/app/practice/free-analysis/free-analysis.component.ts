@@ -109,7 +109,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  get volumeBase(){return this.svgHeight-14;}
  get dateY(){return this.svgHeight-2;}
  get pricePlotHeight(){return this.plotBottom-12;}
- get geometry(){return chartGeometry(this.svgWidth);}
+ private readonly chartLayout=computed(()=>chartGeometry(this.svgWidth));
+ get geometry(){return this.chartLayout();}
  get plotRight(){return this.geometry.right;}
  get candleRight(){return this.geometry.candleRight;}
  readonly graphLabels=computed(()=>{
@@ -122,6 +123,13 @@ export class FreeAnalysisComponent implements OnDestroy {
  get candleSlot(){return this.plotWidth/Math.max(1,this.rows().length);}
  get candleWidth(){return Math.max(.15,Math.min(this.svgWidth<500?11:40,this.candleSlot*.65));}
  get candleStroke(){return Math.max(.12,Math.min(1,this.candleSlot*.35));}
+ // Cursor movement and draft drawing do not change candle geometry. Cache the
+ // exact SVG values until candle data, axis range, zoom or viewport changes.
+ readonly candleRenderRows=computed(()=>this.rows().map((row,i)=>{
+  const x=this.x(i),open=this.y(row[1]),close=this.y(row[4]),width=this.candleWidth,volume=this.bar(row[5]),up=row[4]>=row[1];
+  return {date:row[0],up,x,left:x-width/2,width,stroke:this.candleStroke,high:this.y(row[2]),low:this.y(row[3]),top:up?close:open,height:row[4]===row[1]?1:up?open-close:close-open,volume,volumeTop:this.volumeBase-volume};
+ }));
+
  async open(){
   if(this.ready()||this.loading()||this.disposed)return;
   const viewport=this.doc.defaultView;

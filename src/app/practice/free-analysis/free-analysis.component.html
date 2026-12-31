@@ -45,10 +45,10 @@
 <line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="12" [attr.y2]="volumeBase"/>
 <text class="axis" [attr.x]="x(i)" [attr.y]="dateY" [attr.text-anchor]="i===0?'start':i===rows().length-1?'end':'middle'">{{shortDate(rows()[i][0])}}</text>
 }
-@for(row of rows();track row[0];let i=$index){
-<line [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.stroke-width]="candleStroke" [attr.x1]="x(i)" [attr.x2]="x(i)" [attr.y1]="y(row[2])" [attr.y2]="y(row[3])"/>
-<rect [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.stroke-width]="candleStroke" [attr.x]="x(i)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="row[4]>=row[1]?y(row[4]):y(row[1])" [attr.height]="row[4]===row[1]?1:row[4]>=row[1]?y(row[1])-y(row[4]):y(row[4])-y(row[1])"/>
-<rect class="volume" [class.up]="row[4]>=row[1]" [class.down]="row[4]<row[1]" [attr.x]="x(i)-candleWidth/2" [attr.width]="candleWidth" [attr.y]="volumeBase-bar(row[5])" [attr.height]="bar(row[5])"/>
+@for(row of candleRenderRows();track row.date){
+<line [class.up]="row.up" [class.down]="!row.up" [attr.stroke-width]="row.stroke" [attr.x1]="row.x" [attr.x2]="row.x" [attr.y1]="row.high" [attr.y2]="row.low"/>
+<rect [class.up]="row.up" [class.down]="!row.up" [attr.stroke-width]="row.stroke" [attr.x]="row.left" [attr.width]="row.width" [attr.y]="row.top" [attr.height]="row.height"/>
+<rect class="volume" [class.up]="row.up" [class.down]="!row.up" [attr.x]="row.left" [attr.width]="row.width" [attr.y]="row.volumeTop" [attr.height]="row.volume"/>
 }
 <line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="plotBottom+8" [attr.y2]="plotBottom+8"/>
 @for(m of attempt().marks;track $index){
