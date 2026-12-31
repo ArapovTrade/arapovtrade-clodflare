@@ -211,3 +211,30 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 
 /* Gentle blue replay controls, distinct from Buy/Sell. */
 .reveal>button:not(:disabled){background:linear-gradient(180deg,#e8f5fd,#d8edfa);border-color:#afd2eb;color:#225f88}.reveal>button:not(:disabled):hover{background:#d2eafa}.reveal>button:not(:disabled):active{background:#c8e3f5}
+
+/* Indicator panes belong to the replay chart, never to the page outside it. */
+.drawing-tools .indicator-toggle{position:relative;font:700 italic 1.12rem system-ui,sans-serif;color:#1b6e9f}
+.indicator-toggle sup{position:absolute;top:3px;right:3px;font:700 9px system-ui,sans-serif;color:#176ea8;background:#e3f3fb;border-radius:50%;min-width:12px;height:12px}
+.indicator-toggle.active sup{color:#004b76;background:#fff}.indicator-toggle.indicators-on:not(.active){background:#e3f3fb;border-color:#8ec2e3}
+.indicator-line{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;vector-effect:non-scaling-stroke}
+.indicator-overlay-line[data-indicator-line="bb-mid"]{stroke-dasharray:3 3}
+.indicator-hist{fill:none;pointer-events:none;opacity:.70}.positive-hist{stroke:var(--fa-up)}.negative-hist{stroke:var(--fa-down)}
+.indicator-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:.76rem;line-height:1.3;padding:5px 8px;background:var(--fa-panel);font-variant-numeric:tabular-nums}
+.indicator-legend b{font-weight:700}
+.indicator-settings{border-top:1px solid var(--fa-border);background:#f4f9fc;padding:8px;min-width:0}
+.indicator-settings-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.88rem;margin-bottom:6px}
+.indicator-clear{padding:4px 6px!important;min-height:34px!important;min-width:0!important;border:1px solid var(--fa-border)!important;border-radius:6px!important;background:#fff!important;color:var(--fa-blue);font-size:.76rem!important}
+.indicator-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.indicator-option{border:1px solid #cfdfeb;border-radius:7px;padding:5px;background:#fff;min-width:0}
+.indicator-option.selected{background:#edf7fd;border-color:#9bc8e5}
+.indicator-choice{display:flex;align-items:center;gap:6px;font-size:.82rem;min-height:32px;cursor:pointer;color:var(--fa-ink)}
+.indicator-choice input{width:18px;height:18px;accent-color:#197da8;flex:none}
+.indicator-parameters{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}
+.indicator-parameters label{display:flex;align-items:center;gap:4px;font-size:.68rem;color:var(--fa-text);min-width:0}
+.indicator-parameters input{box-sizing:border-box;width:55px;height:32px;border:1px solid var(--fa-border);border-radius:5px;background:#fff;color:var(--fa-ink);padding:3px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.indicator-panel{border-top:1px solid var(--fa-border);min-width:0;background:var(--fa-chart)}
+.chart .indicator-panel-header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 8px;background:var(--fa-panel);font-size:.75rem}
+.chart .indicator-panel-header strong{font-size:.80rem}.indicator-panel-header .indicator-legend{padding:0;background:transparent;justify-content:flex-end}
+.chart .indicator-panel svg{display:block;width:100%;height:auto;max-height:140px;min-height:82px;touch-action:auto}
+.indicator-status{font-size:.75rem;color:var(--fa-text);padding:5px 8px;margin:0}
+@media(max-width:420px){.indicator-options{grid-template-columns:1fr}.indicator-choice{min-height:34px}.indicator-settings{padding:6px}.indicator-legend{font-size:.72rem}.chart .indicator-panel svg{min-height:100px}}

@@ -258,11 +258,11 @@ function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}
  const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
  return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step,step};
 }
-export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase):{lo:number;hi:number;step:number}{
+export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[]):{lo:number;hi:number;step:number}{
  const prices=rows.flatMap(r=>[r[2],r[3]]);
  if(!prices.length)return {lo:0,hi:100,step:20};
  const base=paddedRange(prices);
- const extra:number[]=[];
+ const extra:number[]=overlayPrices.filter(priceValid);
  for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
  const tradePrices=c?plottedCasePositions(a,c).flatMap(p=>[p.outcome.fill,p.position.stop,p.position.target]):[a.entry,a.stop,a.target,...(a.otherPositions??[]).flatMap(p=>[p.entry,p.stop,p.target])];
  for(const p of tradePrices)if(priceValid(p))extra.push(p);

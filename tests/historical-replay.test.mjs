@@ -103,8 +103,8 @@ test('all locales expose one trading simulator, canonical links and legacy entry
   assert.equal(m.filter(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'&&n.attrs.class?.includes('learning-replay-button')).length,routes.length,l+' route links');
   for(const c of historicalReplay.cases)assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);
   const homepage=read(dist+(l==='uk'?'index.html':l+'/main/index.html'));
-  const labels={ru:'30 учебных графиков',uk:'30 навчальних графіків',en:'30 educational Bitcoin charts'};
-  assert.ok(homepage.includes(labels[l]),l+' homepage case count');
+  const labels={ru:'девять лет исторических данных SPY',uk:'дев’ять років історичних даних SPY',en:'nine years of SPY price history'};
+  assert.ok(homepage.includes(labels[l]),l+' homepage continuous history');
   const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'),l);
  }
 });

@@ -21,6 +21,7 @@
 
 <div class="chart-area with-tools">
 <div class="drawing-tools" role="group" [attr.aria-label]="t.analysis">
+<button type="button" class="indicator-toggle" [class.active]="indicatorMenu()" [class.indicators-on]="activeIndicatorCount()>0" [attr.aria-expanded]="indicatorMenu()" [attr.aria-label]="indicatorCopy.title" [title]="indicatorCopy.title" aria-controls="free-analysis-indicator-settings" (click)="toggleIndicatorMenu()"><span aria-hidden="true">ƒx</span>@if(activeIndicatorCount()){<sup>{{activeIndicatorCount()}}</sup>}</button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='level'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='level'" [attr.aria-label]="t.level" [title]="t.level" (click)="changeTool('level')">━</button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='trend'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='trend'" [attr.aria-label]="t.trend" [title]="t.trend" (click)="changeTool('trend')">╱</button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='zone'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='zone'" [attr.aria-label]="t.zone" [title]="t.zone" (click)="changeTool('zone')"><svg class="brush-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6h3M4 6v3m16 9h-3m3 0v-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -46,6 +47,11 @@
 <line [class.up]="row.up" [class.down]="!row.up" [attr.stroke-width]="row.stroke" [attr.x1]="row.x" [attr.x2]="row.x" [attr.y1]="row.high" [attr.y2]="row.low"/>
 <rect [class.up]="row.up" [class.down]="!row.up" [attr.stroke-width]="row.stroke" [attr.x]="row.left" [attr.width]="row.width" [attr.y]="row.top" [attr.height]="row.height"/>
 <rect class="volume" [class.up]="row.up" [class.down]="!row.up" [attr.x]="row.left" [attr.width]="row.width" [attr.y]="row.volumeTop" [attr.height]="row.volume"/>
+}
+@for(group of indicatorOverlays();track group.id){
+ @for(line of group.lines;track line.id){
+  <path class="indicator-line indicator-overlay-line" [attr.d]="line.path" [attr.stroke]="line.color" clip-path="url(#free-analysis-brush-plot)" [attr.data-indicator-line]="line.id"/>
+ }
 }
 <line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="plotBottom+8" [attr.y2]="plotBottom+8"/>
 @for(m of attempt().marks;track $index){
@@ -93,6 +99,55 @@
  </div>
 }
 <div class="chart-price"><span>{{t.price}}: <strong>{{fmt(cursor()?.price??rows()[rows().length-1][4])}}</strong></span><span>{{crosshairActive&&crosshairDate()?crosshairDate():t.volume}}</span></div>
+@if(indicatorOverlays().length){
+ <div class="indicator-legend" aria-live="polite">
+  @for(group of indicatorOverlays();track group.id){@for(line of group.lines;track line.id){<span [style.color]="line.color">{{line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}}
+ </div>
+}
+@if(indicatorMenu()){
+ <div class="indicator-settings" id="free-analysis-indicator-settings">
+  <div class="indicator-settings-head"><strong>{{indicatorCopy.title}}</strong><button type="button" class="indicator-clear" (click)="disableIndicators()" [disabled]="activeIndicatorCount()===0">{{indicatorCopy.clear}}</button></div>
+  <div class="indicator-options">
+   @for(id of indicatorIds;track id){
+    <div class="indicator-option" [class.selected]="indicatorSettings()[id].enabled">
+     <label class="indicator-choice"><input type="checkbox" [checked]="indicatorSettings()[id].enabled" (change)="toggleIndicator(id)" [attr.data-indicator-toggle]="id"><b>{{indicatorNames[id]}}</b></label>
+     @if(indicatorSettings()[id].enabled){
+      @if(id==='macd'){
+       <div class="indicator-parameters">
+        <label>{{indicatorCopy.fast}} <input type="number" min="2" [max]="indicatorSettings()[id].slow-1" step="1" inputmode="numeric" [value]="indicatorSettings()[id].fast" (change)="setIndicatorParam(id,'fast',$event)"></label>
+        <label>{{indicatorCopy.slow}} <input type="number" [min]="indicatorSettings()[id].fast+1" max="250" step="1" inputmode="numeric" [value]="indicatorSettings()[id].slow" (change)="setIndicatorParam(id,'slow',$event)"></label>
+        <label>{{indicatorCopy.signal}} <input type="number" min="2" max="100" step="1" inputmode="numeric" [value]="indicatorSettings()[id].signal" (change)="setIndicatorParam(id,'signal',$event)"></label>
+       </div>
+      }@else{
+       <div class="indicator-parameters">
+        <label>{{indicatorCopy.period}} <input type="number" min="2" max="250" step="1" inputmode="numeric" [value]="indicatorSettings()[id].period" (change)="setIndicatorParam(id,'period',$event)"></label>
+        @if(id==='bb'){<label>{{indicatorCopy.deviation}} <input type="number" min="0.1" max="5" step="0.1" inputmode="decimal" [value]="indicatorSettings()[id].deviation" (change)="setIndicatorParam(id,'deviation',$event)"></label>}
+       </div>
+      }
+     }
+    </div>
+   }
+  </div>
+ </div>
+}
+@if(indicatorLoading()){<p class="indicator-status" role="status">{{indicatorCopy.loading}}</p>}
+@if(indicatorFailed()){<p class="indicator-status"><button type="button" (click)="retryIndicators()">{{indicatorCopy.retry}}</button></p>}
+@for(panel of indicatorPanels();track panel.id){
+ <section class="indicator-panel" [attr.data-indicator-panel]="panel.id" [attr.aria-label]="panel.name">
+  <header class="indicator-panel-header"><strong>{{panel.name}}</strong><div class="indicator-legend">
+   @for(line of panel.lines;track line.id){<span [style.color]="line.color">{{line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
+  </div></header>
+  <svg [attr.viewBox]="'0 0 '+svgWidth+' 110'" role="img" [attr.aria-label]="panel.name">
+   @for(tick of panel.ticks;track $index){<line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/><text class="axis" [attr.x]="plotRight+5" [attr.y]="tick.y+4">{{fmt(tick.value)}}</text>}
+   @for(line of panel.lines;track line.id){
+    @if(line.histogram){<path class="indicator-hist positive-hist" [attr.d]="line.positive" [attr.stroke-width]="candleWidth*.7"/><path class="indicator-hist negative-hist" [attr.d]="line.negative" [attr.stroke-width]="candleWidth*.7"/>}
+    @else{<path class="indicator-line" [attr.stroke]="line.color" [attr.d]="line.path" [attr.data-indicator-line]="line.id"/>}
+   }
+  </svg>
+  @if(panel.noData){<p class="indicator-status">{{indicatorCopy.noData}}</p>}
+ </section>
+}
+
 </div></div>
 <div class="reveal">
 <button type="button" [disabled]="!revealAllowed()" (click)="reveal(1)">{{t.day}}</button>

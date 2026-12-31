@@ -1,4 +1,6 @@
 import {candleGlyph} from '../market-chart-core';
+import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
+import type * as IndicatorEngine from './terminal-indicators.model';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
@@ -27,6 +29,47 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly current=computed(()=>this.cases().find(c=>c.id===this.state().id)??this.cases()[0]);
  readonly attempt=computed(()=>this.state().attempts[this.state().id]??emptyAttempt());
  readonly mode=signal<'analysis'|'trade'>('analysis');
+ readonly indicatorIds=TERMINAL_INDICATORS;readonly indicatorNames=INDICATOR_NAMES;
+ readonly indicatorMenu=signal(false);
+ readonly indicatorSettings=signal<IndicatorSettings>(defaultIndicatorSettings());
+ readonly indicatorEngine=signal<typeof IndicatorEngine|null>(null);
+ readonly indicatorLoading=signal(false);readonly indicatorFailed=signal(false);
+ get indicatorCopy(){return INDICATOR_COPY[this.lang];}
+ readonly activeIndicatorCount=computed(()=>this.indicatorIds.filter(id=>this.indicatorSettings()[id].enabled).length);
+ private async loadIndicatorEngine(){
+  if(this.indicatorEngine()||this.indicatorLoading()||this.disposed)return;
+  this.indicatorLoading.set(true);this.indicatorFailed.set(false);
+  try{const m=await import('./terminal-indicators.model');if(!this.disposed)this.indicatorEngine.set(m);}
+  catch{if(!this.disposed)this.indicatorFailed.set(true);}finally{if(!this.disposed)this.indicatorLoading.set(false);}
+ }
+ retryIndicators(){void this.loadIndicatorEngine();}
+ toggleIndicatorMenu(){this.indicatorMenu.update(v=>!v);}
+ toggleIndicator(id:TerminalIndicator){
+  this.indicatorSettings.update(s=>({...s,[id]:{...s[id],enabled:!s[id].enabled}}));this.saveIndicators();
+  if(this.activeIndicatorCount())void this.loadIndicatorEngine();
+ }
+ disableIndicators(){this.indicatorSettings.update(s=>Object.fromEntries(this.indicatorIds.map(id=>[id,{...s[id],enabled:false}])) as IndicatorSettings);this.saveIndicators();}
+ setIndicatorParam(id:TerminalIndicator,param:IndicatorParam,event:Event){
+  const t=event.target as HTMLInputElement,value=t.valueAsNumber;
+  this.indicatorSettings.update(s=>changeIndicatorParam(s,id,param,value));t.value=String(this.indicatorSettings()[id][param]);this.saveIndicators();
+ }
+ private saveIndicators(){try{this.doc.defaultView?.localStorage.setItem(INDICATOR_KEY,JSON.stringify(this.indicatorSettings()));}catch{}}
+ private restoreIndicators(){
+  try{const s=this.doc.defaultView?.localStorage.getItem(INDICATOR_KEY);if(s)this.indicatorSettings.set(normalizeIndicatorSettings(JSON.parse(s)));}catch{}
+  if(this.activeIndicatorCount())void this.loadIndicatorEngine();
+ }
+ readonly indicatorResults=computed(()=>{const m=this.indicatorEngine();return m&&this.activeIndicatorCount()?m.terminalIndicators(this.allRows(),this.indicatorSettings()):[];});
+ readonly visibleIndicators=computed(()=>{const m=this.indicatorEngine(),r=this.indicatorResults();return m&&r.length?m.indicatorVisible(r,this.rows().length):[];});
+ readonly overlayPrices=computed(()=>this.visibleIndicators().filter(r=>r.overlay).flatMap(r=>r.lines.flatMap(l=>l.values.filter((v):v is number=>v!==null))));
+ readonly indicatorOverlays=computed(()=>{const m=this.indicatorEngine();return m?this.visibleIndicators().filter(r=>r.overlay).map(r=>({...r,lines:r.lines.map(l=>({...l,path:m.indicatorPath(l.values,i=>this.x(i),v=>this.y(v)),last:l.values.at(-1)??null}))})):[];});
+ readonly indicatorPanels=computed(()=>{const m=this.indicatorEngine();if(!m)return [];
+  return this.visibleIndicators().filter(r=>!r.overlay).map(r=>{
+   const [lo,hi]=m.indicatorPanelRange(r),y=(v:number)=>9+(hi-v)/Math.max(1e-12,hi-lo)*90;
+   return {...r,noData:r.lines.every(l=>(l.values.at(-1)??null)===null),ticks:[...new Set([hi,...r.levels.filter(v=>v>lo&&v<hi),lo])].map(value=>({value,y:y(value)})),
+    lines:r.lines.map(l=>({...l,last:l.values.at(-1)??null,path:l.histogram?'':m.indicatorPath(l.values,i=>this.x(i),y),
+     positive:l.histogram?m.histogramPath(l.values,true,i=>this.x(i),y):'',negative:l.histogram?m.histogramPath(l.values,false,i=>this.x(i),y):''}))};
+  });
+ });
 
  readonly tool=signal<'level'|'trend'|'brush'|'zone'|'crosshair'>('crosshair');
  readonly first=signal<Point|null>(null);
@@ -43,7 +86,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
  private readonly onViewportResize=()=>{const w=this.doc.defaultView;if(w)this.viewportHeight.set(Math.round(w.visualViewport?.height??w.innerHeight));};
- private readonly fullscreenKey=(event:KeyboardEvent)=>{if(!this.fullscreen())return;if(event.key==='Escape'){event.preventDefault();this.exitFullscreen();return;}if(event.key!=='Tab')return;const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(!shell)return;const focusable=Array.from(shell.querySelectorAll<HTMLElement>('button:not([disabled]),select,summary,a[href],svg[tabindex="0"]')).filter(e=>e.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1)!;if(!shell.contains(this.doc.activeElement)||event.shiftKey&&this.doc.activeElement===first||!event.shiftKey&&this.doc.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}};
+ private readonly fullscreenKey=(event:KeyboardEvent)=>{if(!this.fullscreen())return;if(event.key==='Escape'){event.preventDefault();this.exitFullscreen();return;}if(event.key!=='Tab')return;const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(!shell)return;const focusable=Array.from(shell.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),select,summary,a[href],svg[tabindex="0"]')).filter(e=>e.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1)!;if(!shell.contains(this.doc.activeElement)||event.shiftKey&&this.doc.activeElement===first||!event.shiftKey&&this.doc.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}};
  private navigationAlignment?:AbortController;private resize?:ResizeObserver;private dockObserver?:IntersectionObserver;private dockInView=false;private disposed=false;
  private readonly tabId=Math.random().toString(36).slice(2)+Date.now().toString(36);
  private operationSeq=0;private pendingOps:StorageOperation[]=[];private draining=false;private canonicalAvailable=false;private retryStorage:number|undefined;private storageChannel?:BroadcastChannel;
@@ -57,7 +100,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly allRows=computed(()=>{const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
  readonly rows=computed(()=>{const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
  readonly viewStart=computed(()=>{const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
- readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current()):{lo:0,hi:100,step:20});
+ readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices()):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
  readonly maxDays=computed(()=>{const c=this.current();return c?c.revealIndex-c.cutoffIndex:0});
@@ -139,7 +182,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   try{
    const {continuousCase}=await import('./continuous-history.data');
    if(this.disposed)return;
-   this.cases.set([continuousCase]);
+   this.cases.set([continuousCase]);this.restoreIndicators();
    this.state.set(this.readStored()??migrateLegacyFreeState(null,continuousCase.id));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(LOCK_KEY);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
    if(typeof ResizeObserver!=='undefined') {this.resize??=new ResizeObserver(e=>{const width=e[0]?.contentRect.width??0;if(width>100)this.width.set(Math.max(230,Math.round(width)));});
    this.resize.observe(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell')??this.host.nativeElement);}

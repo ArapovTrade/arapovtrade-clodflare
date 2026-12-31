@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {buildSync} from 'esbuild';
+import path from 'node:path';
+const dir=path.resolve('src/app/practice/free-analysis');
+const code=buildSync({stdin:{contents:"export * from './terminal-indicators.model';export * from './terminal-indicators.config';export * from './continuous-history.data';",resolveDir:dir,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
+const m={exports:{}};new Function('module','exports',code)(m,m.exports);
+const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,continuousCandles,TERMINAL_INDICATORS}=m.exports;
+function all(){const s=defaultIndicatorSettings();for(const id of TERMINAL_INDICATORS)s[id].enabled=true;return s}
+function close(a,b){assert.ok(Math.abs(a-b)<1e-9, a+' != '+b)}
+test('disabled by default, independently selectable six indicators, malformed preferences normalized',()=>{
+ assert.equal(terminalIndicators(continuousCandles,defaultIndicatorSettings()).length,0);
+ for(const id of TERMINAL_INDICATORS){const s=defaultIndicatorSettings();s[id].enabled=true;assert.deepEqual(terminalIndicators(continuousCandles,s).map(x=>x.id),[id]);}
+ const bad=normalizeIndicatorSettings({ma:{enabled:true,period:9999},bb:{deviation:-20},macd:{fast:80,slow:5,signal:0}});
+ assert.equal(bad.ma.period,250);assert.equal(bad.bb.deviation,.1);assert.equal(bad.macd.fast,4);assert.equal(bad.macd.slow,5);assert.equal(bad.macd.signal,2);
+ assert.equal(changeIndicatorParam(bad,'macd','fast',1000).macd.fast,4);
+ assert.equal(changeIndicatorParam(bad,'macd','slow',0).macd.slow,5);
+});
+test('independent arithmetic reference checks SMA, EMA, RSI, MACD, BB and ATR on known bars',()=>{
+ const rows=[10,12,11,14,13,15,12,12,16,17].map((c,i)=>[''+i,c,c+1,c-1,c,100]);
+ const s=all();for(const id of TERMINAL_INDICATORS)s[id].period=3;s.macd.fast=2;s.macd.slow=3;s.macd.signal=2;
+ const out=Object.fromEntries(terminalIndicators(rows,s).map(x=>[x.id,x]));
+ assert.deepEqual(out.ma.lines[0].values.slice(0,2),[null,null]);close(out.ma.lines[0].values[2],11);
+ close(out.ema.lines[0].values[2],11);close(out.ema.lines[0].values[3],12.5);
+ close(out.rsi.lines[0].values[3],100-100/(1+5)); // 2 up, 1 down, 3 up.
+ close(out.atr.lines[0].values[2],(2+3+2)/3);
+ const center=11,dev=Math.sqrt(2/3);
+ close(out.bb.lines[0].values[2],center+2*dev);close(out.bb.lines[1].values[2],center);close(out.bb.lines[2].values[2],center-2*dev);
+ close(out.macd.lines[0].values[2],11-11); // EMA2 seeded by [10,12] and EMA3 [10,12,11]
+ close(out.macd.lines[0].values[3],13-12.5);close(out.macd.lines[1].values[3],.25);close(out.macd.lines[2].values[3],.25);
+});
+test('all six formulas are causal: revealing later candles cannot change earlier indicator values',()=>{
+ const s=all(),full=terminalIndicators(continuousCandles,s);
+ for(const n of [1,13,14,20,26,34,100,501,1200,2261]){
+  const shorter=terminalIndicators(continuousCandles.slice(0,n),s);
+  for(let i=0;i<shorter.length;i++)for(let j=0;j<shorter[i].lines.length;j++){
+   assert.deepEqual(shorter[i].lines[j].values,full[i].lines[j].values.slice(0,n),shorter[i].id+' prefix '+n);
+  }
+ }
+ const visible=indicatorVisible(full,45);
+ assert.ok(visible.every(r=>r.lines.every(l=>l.values.length===45)));
+ for(const r of visible.filter(x=>!x.overlay)){const [lo,hi]=indicatorPanelRange(r);assert.ok(Number.isFinite(lo)&&Number.isFinite(hi)&&hi>lo);}
+});
+test('SVG paths resume at gaps and draw positive and negative histogram bars independently',()=>{
+ assert.equal(indicatorPath([null,1,2,null,3],i=>i,v=>v),'M1.00 1.00 L2.00 2.00 M4.00 3.00');
+ assert.equal(histogramPath([1,-2,0,null],true,i=>i,v=>v),'M0.00 0.00V1.00');
+ assert.equal(histogramPath([1,-2,0,null],false,i=>i,v=>v),'M1.00 0.00V-2.00');
+});
