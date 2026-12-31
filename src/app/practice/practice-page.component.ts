@@ -128,6 +128,8 @@ export class PracticePageComponent implements OnDestroy {
  readonly totalSelf = selfValidation.length;
  readonly solved = computed(()=>this.state().solved.length);
  readonly known = computed(()=>this.state().known.length);
+ private readonly solvedIds=computed(()=>new Set(this.state().solved));
+ private readonly knownIds=computed(()=>new Set(this.state().known));
  readonly tasks:Record<string,PracticeTask[]>;
  readonly questions:Record<string,SelfCheck[]>;
  private hashListener?:()=>void;
@@ -281,7 +283,7 @@ export class PracticePageComponent implements OnDestroy {
  // Compute each route's two counters once per saved progress state, not
  // again for every template binding in a change-detection pass.
  private readonly routeProgressCounts=computed(()=>{
-   const {solved,known}=this.state(),solvedIds=new Set(solved),knownIds=new Set(known);
+   const solvedIds=this.solvedIds(),knownIds=this.knownIds();
    const counts=new Map<string,{practice:number;self:number}>();
    for(const {id} of this.routes)counts.set(id,{practice:this.tasks[id].filter(t=>solvedIds.has(t.id)).length,self:this.questions[id].filter(t=>knownIds.has(t.id)).length});
    return counts;
@@ -359,7 +361,7 @@ export class PracticePageComponent implements OnDestroy {
    if (changeHash && view) view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-topic-'+id);
  }
  chooseRoute(route:LearningRoute,event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;event.preventDefault();this.select(route.id);const view=this.document.defaultView;view?.requestAnimationFrame(()=>{const el=this.document.getElementById('practice-topic-'+route.id);if(el&&el.getBoundingClientRect().top>view.innerHeight*.8)view.scrollTo({top:Math.max(0,view.scrollY+el.getBoundingClientRect().top-70),behavior:view.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});}
- firstIncomplete(id:string,kind:'practice'|'self'){const list=kind==='practice'?this.tasks[id]:this.questions[id];const index=list.findIndex(t=>kind==='practice'?!this.state().solved.includes(t.id):!this.state().known.includes(t.id));return Math.max(0,index);}
+ firstIncomplete(id:string,kind:'practice'|'self'){const list=kind==='practice'?this.tasks[id]:this.questions[id];const ids=kind==='practice'?this.solvedIds():this.knownIds();const index=list.findIndex(t=>!ids.has(t.id));return Math.max(0,index);}
  switchMode(kind:'practice'|'self'){this.mode.set(kind);this.currentIndex.set(this.firstIncomplete(this.selectedRoute(),kind));}
  isVisible(id:string,kind:'practice'|'self',index:number){return !this.ready()||(this.selectedRoute()===id&&this.mode()===kind&&this.currentIndex()===index);}
  listLength(id:string,kind:'practice'|'self'){return kind==='practice'?this.tasks[id].length:this.questions[id].length;}
@@ -367,7 +369,8 @@ export class PracticePageComponent implements OnDestroy {
  answer(task:PracticeTask){return this.state().choices[task.id];}
  selected(task:PracticeTask){return this.answer(task)??this.draft()[task.id];}
  chooseOption(task:PracticeTask,i:number){if(this.answer(task)===undefined)this.draft.update(d=>({...d,[task.id]:i}));}
- hasCredit(task:PracticeTask){return this.state().solved.includes(task.id);}
+ hasCredit(task:PracticeTask){return this.solvedIds().has(task.id);}
+ isKnown(task:SelfCheck){return this.knownIds().has(task.id);}
  check(task:PracticeTask){
    const i=this.draft()[task.id];if(i===undefined||this.answer(task)!==undefined)return;
    const solved=new Set(this.state().solved);if(i===task.correct)solved.add(task.id);

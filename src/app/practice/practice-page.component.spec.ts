@@ -282,6 +282,9 @@ describe('Workshop progress and navigation', () => {
       for(let pass=0;pass<6;pass++)for(const route of page.routes){
         expect(page.practiceDone(route.id)).toBe(page.tasks[route.id].filter(t=>page.state().solved.includes(t.id)).length);
         expect(page.selfDone(route.id)).toBe(page.questions[route.id].filter(t=>page.state().known.includes(t.id)).length);
+        for(const question of page.questions[route.id])expect(page.isKnown(question)).toBe(page.state().known.includes(question.id));
+        for(const task of page.tasks[route.id])expect(page.hasCredit(task)).toBe(page.state().solved.includes(task.id));
+
       }
       expect((page as any).routeProgressCounts()).toBe(snapshot);
     }

@@ -92,4 +92,23 @@ describe('Trade builder storage availability and independent scene progress',()=
   expect(b.componentInstance.p().level).toBe(108);
   for(let i=0;i<4;i++)expect(b.componentInstance.progress().plans[i].level).toBe(101+i);
  });
+ it('keeps exact candle geometry and reuses it when only the risk or capital changes',async()=>{
+  const f=await fixture(),c=f.componentInstance;
+  for(let index=0;index<5;index++){
+   c.progress.update(v=>({...v,index}));
+   for(const width of [300,760,1200]){
+    c.width.set(width);
+    const expected=c.rows().map((row,i)=>({up:row[3]>=row[0],x:c.x(i),left:c.x(i)-c.candleW/2,high:c.y(row[1]),low:c.y(row[2]),top:c.bodyY(row),height:c.bodyH(row),width:c.candleW}));
+    expect(c.candleRenderRows()).toEqual(expected);
+    const rows=c.rows(),coords=c.candleRenderRows(),scale=c.scale();
+    c.progress.update(v=>({...v,plans:v.plans.map((p,i)=>i===index?{...p,capital:5000,risk:2}:p)}));
+    expect(c.rows()).toBe(rows);expect(c.scale()).toBe(scale);expect(c.candleRenderRows()).toBe(coords);
+   }
+  }
+  const before=c.candleRenderRows();
+  c.progress.update(v=>({...v,plans:v.plans.map((p,i)=>i===v.index?{...p,reveal:1}:p)}));
+  expect(c.candleRenderRows()).not.toBe(before);expect(c.candleRenderRows().length).toBe(before.length+1);
+  f.destroy();
+ });
+
 });

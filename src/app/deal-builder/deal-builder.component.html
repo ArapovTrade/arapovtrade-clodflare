@@ -31,10 +31,10 @@
     <rect class="future-shade" [attr.x]="shadeStart" [attr.y]="top" [attr.width]="shadeWidth" [attr.height]="plotH"/>
     @if (p().reveal===0) { <text class="future-label" [attr.x]="(shadeStart+left+plotW)/2" [attr.y]="top+20" text-anchor="middle">{{ t.future }}</text> }
    }
-   @for (c of rows(); track $index) {
-    <g [class.up]="c[3]>=c[0]" [class.down]="c[3]<c[0]">
-     <line class="wick" [attr.x1]="x($index)" [attr.x2]="x($index)" [attr.y1]="y(c[1])" [attr.y2]="y(c[2])"/>
-     <rect class="candle" [attr.x]="x($index)-candleW/2" [attr.y]="bodyY(c)" [attr.width]="candleW" [attr.height]="bodyH(c)"/>
+   @for (c of candleRenderRows(); track $index) {
+    <g [class.up]="c.up" [class.down]="!c.up">
+     <line class="wick" [attr.x1]="c.x" [attr.x2]="c.x" [attr.y1]="c.high" [attr.y2]="c.low"/>
+     <rect class="candle" [attr.x]="c.left" [attr.y]="c.top" [attr.width]="c.width" [attr.height]="c.height"/>
     </g>
    }
    @for (m of marks; track m.kind) {

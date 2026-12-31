@@ -38,7 +38,8 @@ export class DealBuilderComponent implements OnDestroy{
  readonly fill=computed(()=>entryFill(this.scene(),this.p()));
  readonly calculation=computed(()=>sizing(this.scene(),this.p()));
  readonly exit=computed(()=>evaluate(this.scene(),this.p()));
- readonly rows=computed(()=>this.scene().past.concat(this.scene().future.slice(0,this.p().reveal)));
+ private readonly visibleFuture=computed(()=>this.p().reveal);
+ readonly rows=computed(()=>this.scene().past.concat(this.scene().future.slice(0,this.visibleFuture())));
  readonly completed=computed(()=>this.p().step===6&&(!!this.exit()||this.p().reveal>=this.scene().future.length));
  readonly currentPrice=computed(()=>this.rows().at(-1)![3]);
  readonly activePnl=computed(()=>{
@@ -195,7 +196,12 @@ export class DealBuilderComponent implements OnDestroy{
   const lo=Math.floor((min-pad)/interval)*interval,hi=Math.ceil((max+pad)/interval)*interval;
   const ticks=Array.from({length:Math.round((hi-lo)/interval)+1},(_,i)=>lo+i*interval);
   return {lo,hi,ticks};
- });
+ },{equal:(a,b)=>a.lo===b.lo&&a.hi===b.hi&&a.ticks.length===b.ticks.length&&a.ticks.every((v,i)=>v===b.ticks[i])});
+ // A change to risk/capital does not change visible candles or their scale.
+ readonly candleRenderRows=computed(()=>this.rows().map((c,i)=>{
+  const x=this.x(i),open=this.y(c[0]),close=this.y(c[3]),width=this.candleW;
+  return {up:c[3]>=c[0],x,left:x-width/2,high:this.y(c[1]),low:this.y(c[2]),top:Math.min(open,close),height:Math.max(1.8,Math.abs(open-close)),width};
+ }));
  readonly dayTicks=[0,6,12,18,24];
  get shadeStart(){return this.left+this.rows().length*this.spacing;}
  get shadeWidth(){return Math.max(0,(this.scene().past.length+this.scene().future.length-this.rows().length)*this.spacing);}
