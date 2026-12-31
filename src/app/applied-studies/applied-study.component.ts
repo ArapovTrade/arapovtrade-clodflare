@@ -15,9 +15,17 @@ export class AppliedStudyComponent implements OnDestroy {
   private readonly host:ElementRef<HTMLElement> = inject(ElementRef);
   private dispose?:()=>void;
   private remember?:()=>void;
-  private get article(){return this.host.nativeElement.querySelector<HTMLElement>('article.new-practical');}
-  private get model(){return this.article?.querySelector<HTMLSelectElement>('[data-study-model]');}
-  private get mode(){return this.article?.querySelector<HTMLSelectElement>('[data-study-mode]');}
+  private controls?:{article:HTMLElement;model:HTMLSelectElement|null;mode:HTMLSelectElement|null;panels:readonly HTMLElement[]};
+  private get viewControls(){
+    if(this.controls)return this.controls;
+    const article=this.host.nativeElement.querySelector<HTMLElement>('article.new-practical');
+    if(!article)return;
+    return this.controls={article,model:article.querySelector<HTMLSelectElement>('[data-study-model]'),
+      mode:article.querySelector<HTMLSelectElement>('[data-study-mode]'),panels:Array.from(article.querySelectorAll<HTMLElement>('[data-study-panel]'))};
+  }
+  private get article(){return this.viewControls?.article;}
+  private get model(){return this.viewControls?.model;}
+  private get mode(){return this.viewControls?.mode;}
   constructor(){
     afterNextRender(()=>{
       const article=this.article,win=article?.ownerDocument.defaultView;if(!article||!win)return;
@@ -81,7 +89,7 @@ export class AppliedStudyComponent implements OnDestroy {
   onChange(){this.render();this.remember?.();}
   private render(){
     const key=(this.model?.value??'0')+'-'+(this.mode?.value??'reverse');
-    for(const panel of this.article?.querySelectorAll<HTMLElement>('[data-study-panel]')??[])panel.hidden=panel.dataset['studyPanel']!==key;
+    for(const panel of this.viewControls?.panels??[]){const hidden=panel.dataset['studyPanel']!==key;if(panel.hidden!==hidden)panel.hidden=hidden;}
   }
   private answer(button:HTMLButtonElement){
     const card=button.closest<HTMLElement>('[data-practice-case]');const feedback=card?.querySelector<HTMLElement>('[data-decision-feedback]');const status=feedback?.querySelector<HTMLElement>('[data-feedback-status]');if(!card||!feedback||!status)return;

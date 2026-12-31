@@ -18,6 +18,21 @@ export class IndicatorStudyComponent implements OnDestroy {
   private scale = '85';
   private cleanup?: () => void;
   private remember?: () => void;
+  private controls?: {
+    panels: readonly HTMLElement[]; comparisons: readonly HTMLElement[];
+    windows: readonly HTMLElement[]; tabs: readonly HTMLButtonElement[];
+  };
+  private get viewControls() {
+    if(this.controls)return this.controls;
+    const article=this.host.nativeElement.querySelector('article.new-practical');
+    if(!article)return;
+    return this.controls={
+      panels:Array.from(article.querySelectorAll<HTMLElement>('[data-panel]')),
+      comparisons:Array.from(article.querySelectorAll<HTMLElement>('[data-compare]')),
+      windows:Array.from(article.querySelectorAll<HTMLElement>('[data-window]')),
+      tabs:Array.from(article.querySelectorAll<HTMLButtonElement>('button.tab')),
+    };
+  }
   constructor(){
     afterNextRender(() => {
       const win = this.host.nativeElement.ownerDocument.defaultView;
@@ -146,16 +161,18 @@ export class IndicatorStudyComponent implements OnDestroy {
     feedback.hidden=false;
   }
   private render(){
-    const article=this.host.nativeElement.querySelector('article.new-practical');
-    if(!article)return;
-    for(const panel of article.querySelectorAll<HTMLElement>('[data-panel]'))panel.hidden=panel.dataset['panel']!==this.setting+'-'+this.mode;
-    for(const comparison of article.querySelectorAll<HTMLElement>('[data-compare]'))comparison.hidden=comparison.dataset['compare']!==this.mode;
-    for(const window of article.querySelectorAll<HTMLElement>('[data-window]'))window.hidden=window.dataset['window']!==this.scale;
-    for(const button of article.querySelectorAll<HTMLButtonElement>('button.tab')){
+    const controls=this.viewControls;
+    if(!controls)return;
+    const key=this.setting+'-'+this.mode;
+    for(const panel of controls.panels){const hidden=panel.dataset['panel']!==key;if(panel.hidden!==hidden)panel.hidden=hidden;}
+    for(const comparison of controls.comparisons){const hidden=comparison.dataset['compare']!==this.mode;if(comparison.hidden!==hidden)comparison.hidden=hidden;}
+    for(const window of controls.windows){const hidden=window.dataset['window']!==this.scale;if(window.hidden!==hidden)window.hidden=hidden;}
+    for(const button of controls.tabs){
       const {n,mode,scale}=button.dataset;
       const active=n!==undefined?n===this.setting:mode!==undefined?mode===this.mode:scale===this.scale;
-      button.classList.toggle('active',active);
-      button.setAttribute('aria-pressed',String(active));
+      if(button.classList.contains('active')!==active)button.classList.toggle('active',active);
+      const pressed=String(active);
+      if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
     }
   }
 }
