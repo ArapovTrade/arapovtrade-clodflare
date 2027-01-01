@@ -18,14 +18,14 @@
 .preview-toolbar>span{display:grid;place-items:center;min-width:26px;min-height:29px;padding:0 3px;border:1px solid transparent;border-radius:4px}
 .preview-toolbar .selected{background:#d6ebf6;border-color:#b4d7eb}.preview-toolbar strong{font-style:italic;color:#17364a;margin-right:auto;white-space:nowrap;font-size:12px}
 .preview-toolbar .preview-zoom{background:#fff;border-color:#b6d4e9;font-size:15px}
-.preview-plot img{display:block;width:100%;height:auto;aspect-ratio:600/396;object-fit:contain;background:#fff}
+.preview-plot img{display:block;width:100%;height:auto;aspect-ratio:600/416;object-fit:contain;background:#fff}
 .preview-price{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;background:#fff;font-size:12px;color:#4d697d}.preview-price b{color:#2458a6}
 .preview-reveal{grid-template-columns:1fr 1fr}.preview-reveal>span{background:linear-gradient(#eef8ff,#d8edf9);color:#24618a}
 .preview-note{padding:4px 7px;font-size:11px}.preview-account{display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px;padding:8px;background:#fff;border-top:1px solid #e4ebf0;font-size:11px;color:#506f81}.preview-account b{font-size:13px;color:#213e50}
 .preview-terms{display:block;font-size:10px;line-height:1.35;color:#476176;margin:6px 3px 1px;overflow-wrap:anywhere}.preview-terms a{font-size:inherit;color:#006ba2;text-decoration:underline}
 .preview-status{font-size:13px;margin:6px}
-@media(max-width:650px){.preview-toolbar{flex-wrap:wrap}.preview-toolbar>span{min-width:24px}.preview-toolbar strong{margin-right:auto}.preview-plot img{aspect-ratio:330/302;object-fit:fill}.home-trainer-preview{min-height:280px}.preview-account{flex-wrap:wrap}.preview-trades>span,.preview-reveal>span{min-height:36px}}
-@media(min-width:1201px){.preview-plot img{height:clamp(247px,36vh,297px);aspect-ratio:auto;object-fit:fill}.preview-note{padding:3px 7px}}
+@media(max-width:650px){.preview-toolbar{flex-wrap:wrap}.preview-toolbar>span{min-width:24px}.preview-toolbar strong{margin-right:auto}.preview-plot img{aspect-ratio:330/322;object-fit:fill}.home-trainer-preview{min-height:280px}.preview-account{flex-wrap:wrap}.preview-trades>span,.preview-reveal>span{min-height:36px}}
+@media(min-width:1201px){.preview-plot img{height:clamp(260px,38vh,312px);aspect-ratio:auto;object-fit:fill}.preview-note{padding:3px 7px}}
 
 /* Activation changes the contents, never the outer dimensions of the hero. */
 .home-trainer-frame.open{display:flex;flex-direction:column;min-height:0}

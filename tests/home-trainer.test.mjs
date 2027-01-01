@@ -28,8 +28,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const practiceFooter=practice.slice(practice.lastIndexOf('<footer'),practice.lastIndexOf('</footer>'));
   assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
-  assert.match(html,/spy-history-preview-30-mobile-ma-rsi\.svg/);
-  assert.match(html,/spy-history-preview-30-desktop-ma-rsi\.svg/);
+  assert.match(html,/spy-history-preview-30-mobile-spaced-ma-rsi\.svg/);
+  assert.match(html,/spy-history-preview-30-desktop-spaced-ma-rsi\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));
@@ -65,10 +65,24 @@ test('preview is a small real chart and uses historical candles only through the
  });
 
 test('desktop and mobile previews render exactly the last 30 real candles before the cutoff',()=>{
- for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-ma-rsi.svg');
+ for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-spaced-ma-rsi.svg');
  const wicks=[...preview.matchAll(/<path d="([^"]+)" fill="none" stroke="#[0-9a-f]+" stroke-width="\.75"/g)];
  assert.equal(wicks.reduce((n,x)=>n+(x[1].match(/M/g)?.length??0),0),30);
  assert.match(preview,/>05-25<\/text>/);assert.doesNotMatch(preview,/>05-26<\/text>/);
  assert.match(preview,/data-preview-indicator="ma"/);assert.match(preview,/data-preview-indicator="rsi"/);}
 
+});
+
+test('preview MA legend, divider, RSI heading and grid have separate vertical space',()=>{
+ for(const size of ['mobile','desktop']){
+  const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-spaced-ma-rsi.svg');
+  const legend=Number(preview.match(/<text x="[^"]+" y="([^"]+)" fill="#147ab8">MA 20/)[1]);
+  const divider=Number(preview.match(/<path d="M12 ([^H]+)H[^"]+" stroke="#b7d5e5"/)[1]);
+  const rsi=Number(preview.match(/<text x="[^"]+" y="([^"]+)" fill="#17364a" font-weight="bold">RSI/)[1]);
+  const font=size==='mobile'?11:15;
+  assert.ok(divider-legend>=7);assert.ok(rsi-divider>=font+5);
+  const panel=preview.slice(preview.indexOf('>RSI</text>'));
+  const grid=[...panel.matchAll(/<path d="M12 ([^H]+)H[^"]+" stroke="#d6e3eb"/g)].map(m=>Number(m[1]));
+  assert.ok(Math.min(...grid)-rsi>=8);
+ }
 });
