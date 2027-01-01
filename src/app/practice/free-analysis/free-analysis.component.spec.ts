@@ -26,6 +26,19 @@ describe('Trading simulator failure recovery',()=>{
    expect(c.candleRenderRows()).toEqual(expected);
   }
  });
+ it('keeps narrow intraday labels readable without changing daily and wide labels',()=>{
+  c.lang='ru';
+  c.width.set(270);
+  const rows=spyOn(c,'rows').and.returnValue([
+   ['2025-01-02T09:30:00',100,101,99,100,1000],['2025-01-02T15:30:00',100,101,99,100,1000]
+  ]);
+  expect(c.shortDate('2025-01-02T09:30:00')).toBe('09:30');
+  rows.and.returnValue([['2025-01-02T09:30:00',100,101,99,100,1000],['2025-01-03T15:30:00',100,101,99,100,1000]]);
+  expect(c.shortDate('2025-01-03T15:30:00')).toBe('03.01');
+  expect(c.shortDate('2025-01-03')).toBe('03.01');
+  c.lang='en';expect(c.shortDate('2025-01-03T15:30:00')).toBe('01-03');
+  c.width.set(600);expect(c.shortDate('2025-01-03T15:30:00')).toBe('01-03 15:30');
+ });
  it('does not recalculate the candle series on cursor or brush movement',()=>{
   const sample=historicalReplay.cases[0];c.cases.set([sample]);c.state.set({id:sample.id,attempts:{}});
   const before=c.candleRenderRows();const x=spyOn(c,'x').and.callThrough(),y=spyOn(c,'y').and.callThrough();

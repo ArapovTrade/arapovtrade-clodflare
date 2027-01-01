@@ -650,3 +650,28 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 }
 /* Drawing on the SVG must never select chart labels in mobile Safari. */
 .chart>svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Very narrow embedded terminals: keep all four timeframes clickable.
+ * Move fullscreen to the zoom row, keeping the instrument at the right. */
+@media(max-width:389px){
+ .analysis-shell:not(.fullscreen) .chart>header,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header{
+  grid-template-columns:minmax(0,1fr) 53px 36px;
+ }
+ .analysis-shell:not(.fullscreen) .chart>header .timeframe-toolbar{grid-column:1;grid-row:1}
+ .analysis-shell:not(.fullscreen) .chart>header .chart-title,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{grid-column:2/4;grid-row:1;justify-self:end}
+ .analysis-shell:not(.fullscreen) .chart>header .zoom-controls,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls{grid-column:1/3;grid-row:2;gap:3px;min-width:0}
+ .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle{grid-column:3;grid-row:2}
+ .analysis-shell:not(.fullscreen) .chart>header .zoom-controls button{width:36px;min-width:36px;height:36px;min-height:36px}
+ .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle{width:36px;min-width:36px;height:36px;min-height:36px}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls button,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle{width:27px;min-width:27px;height:26px;min-height:26px}
+ .analysis-shell:not(.fullscreen) .chart>header .zoom-controls span{font-size:11px;white-space:nowrap}
+}
+@media(max-width:350px){
+ .analysis-shell:not(.fullscreen) .chart>header,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header{grid-template-columns:minmax(0,1fr) 41px 36px}
+}

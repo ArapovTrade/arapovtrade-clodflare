@@ -602,7 +602,18 @@ export class FreeAnalysisComponent implements OnDestroy {
  fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
  money(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
  signed(n:number){return (n>0?'+':'')+this.fmt(n);}
- shortDate(d:string){const date=this.lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);return d.includes('T')?date+' '+d.slice(11,16):date;}
+ shortDate(d:string){
+  const date=this.lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);
+  if(!d.includes('T'))return date;
+  // Two complete timestamps cannot fit between the candles on the narrowest
+  // embedded charts. Keep time within one day, otherwise show dates; the
+  // exact date and time remain available in crosshair and trade information.
+  if(this.svgWidth<260){
+   const rows=this.rows(),sameDay=rows[0]?.[0].slice(0,10)===rows.at(-1)?.[0].slice(0,10);
+   return sameDay?d.slice(11,16):date;
+  }
+  return date+' '+d.slice(11,16);
+ }
  get geometricTool(){return this.mode()==='analysis'&&(this.tool()==='zone'||this.tool()==='trend');}
  private point(x:number,y:number,preview=false):Point|null{
   const c=this.current();if(!c||(this.mode()==='trade'&&!this.activeBoundary()))return null;

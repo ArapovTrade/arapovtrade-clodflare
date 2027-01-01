@@ -94,3 +94,13 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
  .trade .toolbar{margin-top:4px}
  .trade .toolbar button{padding:5px 8px;min-height:30px}
 }
+
+/* The instrument filter's full localized name must fit in the smallest
+ * journal; the shorter result labels can use the remaining space. */
+@container (max-width:310px){
+ .history-filters{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
+ .history-filters select{font-size:16px;padding-inline:4px}
+}
+@container (max-width:280px){
+ .history-filters{grid-template-columns:minmax(0,1fr)}
+}
