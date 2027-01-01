@@ -74,3 +74,7 @@
 .trainer-home-layout .authot_button_block{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;width:100%;max-width:440px;gap:15px}
 .trainer-home-layout .authot_button_block>a{width:100%;text-align:center;padding-inline:12px}
 @media(max-width:650px){.trainer-home-layout .authot_button_block{max-width:690px;gap:8px!important}.trainer-home-layout .authot_button_block>a{padding-inline:7px;font-size:14px;min-height:44px}}
+
+/* Keep the eyebrow and title together, rather than distributing a large gap between them. */
+.trainer-heading-group{display:flex;flex-direction:column;gap:12px}
+@media(max-width:1200px){.trainer-heading-group{display:contents}}
