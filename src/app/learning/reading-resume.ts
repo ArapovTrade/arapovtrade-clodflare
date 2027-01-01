@@ -114,7 +114,7 @@ export function installReadingResume(document: Document, router: Router): () => 
   function renderCard(lang: LearningLanguage) {
     const spot = read(lang);
     const buttons=document.querySelector<HTMLElement>('.author-page_main-block_text-block .authot_button_block');
-    if (!spot || !buttons || buttons.closest('.trainer-home-layout')) {card?.remove();card=undefined;return;}
+    if (!spot || !buttons) {card?.remove();card=undefined;return;}
     if (!card || !card.isConnected) {
       card=document.createElement('a');card.className='reading-resume-card';
       const img=document.createElement('img');img.src='/assets/img/content/course-module-book.svg';img.width=40;img.height=36;img.alt='';img.loading='lazy';img.decoding='async';

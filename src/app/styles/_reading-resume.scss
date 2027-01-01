@@ -15,5 +15,6 @@ main article .article-fold-toolbar + details{margin-top:3px!important}
 .reading-resume-section{font:400 13px/1.3 Lato,Arial,sans-serif;color:#456575}
 .reading-resume-arrow{color:#007db5;font:600 23px/1 Lato,Arial,sans-serif;text-align:right}
 @media(max-width:600px){main article .article-fold-toolbar{min-height:40px;font-size:13px}.reading-resume-card{grid-template-columns:34px minmax(0,1fr) 16px;gap:9px;padding:12px;margin:14px 0 0}.reading-resume-card img{width:34px;height:30px}.reading-resume-title{font-size:15px}.reading-resume-label{font-size:13px}.reading-resume-section{font-size:12px}}
-/* The landing trainer is between the course actions and the reading resume on mobile. */
-@media(max-width:1200px){.trainer-home-layout>.author-page_main-block_text-block>.reading-resume-card{order:6;width:100%;max-width:690px;margin:0}}
+/* Keep the reading shortcut on desktop; the mobile terminal landing stays compact. */
+.trainer-home-layout>.author-page_main-block_text-block>.reading-resume-card{margin:0}
+@media(max-width:1200px){.trainer-home-layout>.author-page_main-block_text-block>.reading-resume-card{display:none}}

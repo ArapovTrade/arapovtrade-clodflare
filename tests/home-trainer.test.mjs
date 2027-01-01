@@ -12,7 +12,9 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const html=read(dist+lang+'/freestudying/index.html');
   assert.match(html,/<app-home-trainer\b/);
   assert.match(html,/<app-home-journal\b/);
-  assert.match(html,/class="home-journal-card"/);
+  assert.match(html,/class="trainer-journal"/);
+  assert.match(html,/class="trainer-course"/);
+  assert.doesNotMatch(html,/class="home-journal-card"/);
   assert.doesNotMatch(html,/class="(?:coins|cube)"/);
   assert.doesNotMatch(html,/class="trainer-start"/);
   assert.doesNotMatch(html,/class="reading-resume-card"/);
