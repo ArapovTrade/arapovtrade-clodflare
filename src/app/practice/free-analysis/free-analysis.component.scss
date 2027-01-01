@@ -244,3 +244,25 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .chart header .timeframe-toolbar .timeframe-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:36px;min-width:36px;max-width:36px;height:34px;min-height:34px;padding:0;margin:0;border:1px solid transparent;border-radius:6px;background:transparent;color:#315e7c;font:600 13px/1 Lato,Arial,sans-serif;white-space:nowrap;box-shadow:none;touch-action:manipulation}
 .chart header .timeframe-toolbar .timeframe-button.active{background:#d8ecf8;color:#175e8b;border-color:#aacfe7}.chart header .timeframe-toolbar .timeframe-button:not(.active):hover{background:#e4f2fa}.chart header .chart-title{order:1;min-width:0;flex:1 1 150px;column-gap:6px}.chart header .zoom-controls{order:2}.chart header .fullscreen-toggle{order:3}.timeframe-error{margin:4px 8px;color:#ad4a36;font-size:.8rem}
 @media(max-width:650px){.chart header .timeframe-toolbar{border:0;padding:0;gap:2px}.chart header .timeframe-toolbar .timeframe-button{width:38px;min-width:38px;max-width:38px;height:38px;min-height:38px;font-size:13px}.chart header .fullscreen-toggle{order:1;margin-left:auto}.chart header .chart-title{order:2;flex:1 1 100%;gap:4px}.chart header .zoom-controls{order:3;flex-basis:100%}.chart header .chart-title span{font-size:.74rem}}
+
+/* Compact account summary and secondary controls. */
+
+.analysis-shell .demo-account {padding:11px 14px;gap:10px;background:#f5f9fc}
+.analysis-shell .account-header{gap:6px 10px;min-height:35px;border-bottom:1px solid #d4e5f0;padding-bottom:6px}
+.analysis-shell .account-header>strong{font:700 1rem/1.2 Lato,Arial,sans-serif;color:#1c526f}
+.analysis-shell .account-header-actions{gap:5px}
+.analysis-shell .account-header-actions summary,.analysis-shell .account-header-actions .account-reset{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:5px 9px;background:white;border:1px solid #c4dbea;border-radius:6px;text-decoration:none;font:600 .75rem/1.2 Lato,Arial,sans-serif;color:#24688b}
+.analysis-shell .account-header-actions .account-reset{background:#fff!important;border:1px solid #c4dbea!important;border-radius:6px!important;text-decoration:none!important;font:600 .75rem/1.2 Lato,Arial,sans-serif!important;min-height:32px!important;padding:5px 9px!important;color:#24688b!important}
+.analysis-shell .account-header-actions summary::before{content:'▸';margin-right:5px}
+.analysis-shell .account-header-actions details[open] summary::before{content:'▾'}
+.analysis-shell .account-totals{gap:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.analysis-shell .account-totals>div{padding:2px 12px;border-right:1px solid #d4e5f0;gap:4px}
+.analysis-shell .account-totals>div:first-child{padding-left:0}
+.analysis-shell .account-totals>div:last-child{border-right:0}
+.analysis-shell .account-totals strong{font:700 1rem/1.25 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.analysis-shell .analysis-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-top:1px solid #d4e5f0;padding-top:7px}
+.analysis-shell .analysis-footer .saving-note{grid-column:1;grid-row:1;font:500 .75rem/1.35 Lato,Arial,sans-serif;color:#547386;margin:0}
+.analysis-shell .analysis-footer .reset{grid-column:2;grid-row:1;min-height:34px;padding:6px 9px;border-radius:6px;font:600 .75rem/1.2 Lato,Arial,sans-serif;background:#f7fbfd}
+.analysis-shell .analysis-footer>span[lang=en]{grid-column:1/-1;grid-row:2;font:400 .69rem/1.4 Lato,Arial,sans-serif;color:#547386}
+.analysis-shell .analysis-footer>span[lang=en] a{font:inherit}
+@media(max-width:650px){.analysis-shell .demo-account{padding:9px 10px;gap:8px}.analysis-shell .account-header>strong{font-size:.92rem}.analysis-shell .account-header-actions{width:100%;justify-content:flex-start}.analysis-shell .account-header-actions summary,.analysis-shell .account-header-actions .account-reset{min-height:44px!important}.analysis-shell .account-totals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px}.analysis-shell .account-totals>div:nth-child(2){border-right:0}.analysis-shell .account-totals>div:nth-child(3){padding-left:0}.analysis-shell .analysis-footer{grid-template-columns:1fr}.analysis-shell .analysis-footer .reset{grid-column:1;grid-row:2;justify-self:start;min-height:44px}.analysis-shell .analysis-footer>span[lang=en]{grid-row:3}}

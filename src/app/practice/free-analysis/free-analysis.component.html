@@ -213,11 +213,12 @@
 }
 
 <div class="analysis-footer">
+<p class="saving-note">{{storageAvailable()?t.saving:t.noStorage}}</p>
 <span lang="en">Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms">IEX Historical Data Terms of Use</a>.</span>
 @if(!resetAsk()){<button type="button" class="reset" (click)="resetAsk.set(true)">{{t.reset}}</button>}
 </div>
 @if(resetAsk()){<div class="confirmation"><p>{{t.resetConfirm}}</p><button type="button" (click)="reset()">{{t.yes}}</button><button type="button" (click)="resetAsk.set(false)">{{t.cancel}}</button></div>}
-<p class="small">{{storageAvailable()?t.saving:t.noStorage}}</p>
+
 }
 }
 </section>
