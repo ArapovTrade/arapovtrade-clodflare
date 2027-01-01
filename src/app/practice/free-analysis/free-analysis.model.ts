@@ -256,7 +256,7 @@ function paddedRange(prices:readonly number[],fine=false):{lo:number;hi:number;s
  const low=Math.min(...prices),high=Math.max(...prices),span=Math.max(high-low,low*(fine?.001:.02),fine?.01:1);
  const pad=span*.07,raw=(span+2*pad)/4,pow=10**Math.floor(Math.log10(raw)),unit=raw/pow;
  const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
- return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step,step};
+ return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step+step*.35,step};
 }
 export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[],fine=false):{lo:number;hi:number;step:number}{
  const prices=rows.flatMap(r=>[r[2],r[3]]);
@@ -308,20 +308,24 @@ export function nextIncompleteCase(state:FreeState,cases:readonly ReplayCase[]):
 /** Leave terminal-style breathing space to the right without adding synthetic candles. */
 export function chartGeometry(svgWidth:number){
  const left=12,right=svgWidth-59,plotWidth=Math.max(1,right-left);
- const padding=Math.min(plotWidth*.2,Math.max(18,plotWidth*(svgWidth<500?.12:.20)));
+ const padding=plotWidth*(svgWidth<360?.18:.26);
  return {left,right,candleRight:right-padding,candleWidth:plotWidth-padding};
 }
 
+/** Anchor the last candle at a fixed x coordinate across every zoom preset. */
+export function chartCandleSlot(svgWidth:number,rowsCount:number){
+ const g=chartGeometry(svgWidth);return Math.max(1,g.candleWidth-4)/Math.max(.5,rowsCount-.5);
+}
 export function validBrushPoint(p:any,c:ReplayCase,days:number):p is Point{
  const first=startIndex(c),count=c.cutoffIndex+days-first+1;
- return !!p&&typeof p.index==='number'&&Number.isFinite(p.index)&&p.index>=first-.5&&p.index<=first+count*1.25-.5+1e-8&&priceValid(p.price);
+ return !!p&&typeof p.index==='number'&&Number.isFinite(p.index)&&p.index>=first-.5&&p.index<=first+count*1.42-.5+1e-8&&priceValid(p.price);
 }
 /** x can be in the blank chart margin; the index is a drawing coordinate only, never a candle. */
 export function brushPointFromPlot(x:number,y:number,svgWidth:number,rowsCount:number,start:number,range:{lo:number;hi:number},plotBottom=226):Point|null{
  if(rowsCount<=0||!Number.isFinite(x)||!Number.isFinite(y))return null;
  const g=chartGeometry(svgWidth);
  const xx=Math.max(g.left,Math.min(g.right,x)),yy=Math.max(12,Math.min(plotBottom,y));
- return {index:start+(xx-g.left)/g.candleWidth*rowsCount-.5,price:Math.max(1,range.hi-(yy-12)/Math.max(1,plotBottom-12)*(range.hi-range.lo))};
+ return {index:start+(xx-g.left)/chartCandleSlot(svgWidth,rowsCount)-.5,price:Math.max(1,range.hi-(yy-12)/Math.max(1,plotBottom-12)*(range.hi-range.lo))};
 }
 
 export function effectiveWindow(a:FreeAttempt,defaultWindow:ChartWindow):ChartWindow{return a.viewWindow==='auto'?defaultWindow:a.viewWindow;}

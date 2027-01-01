@@ -99,8 +99,8 @@ test('legacy empty reveals remain viewable but do not count; reserved space geom
  assert.equal(m.completedCases(state,cases),0);assert.equal(m.nextIncompleteCase(state,cases).id,cases[1].id);
  for(const width of [205,260,320,600,780]){
   const g=m.chartGeometry(width);const padding=g.right-g.candleRight;
-  assert.ok(padding>=18);assert.ok(padding<=(g.right-g.left)*.2);assert.equal(g.candleWidth,g.candleRight-g.left);
-  const lastX=g.left+29.5*g.candleWidth/30;assert.ok(lastX<g.candleRight&&g.candleRight<g.right);
+  assert.ok(padding>=18);assert.ok(Math.abs(padding/(g.right-g.left)-(width<360?.18:.26))<1e-9);assert.equal(g.candleWidth,g.candleRight-g.left);
+  for(const count of [15,45,85,160,240,500]){const lastX=g.left+(count-.5)*m.chartCandleSlot(width,count);assert.ok(Math.abs(lastX-(g.candleRight-4))<1e-8);assert.ok(lastX<g.candleRight&&g.candleRight<g.right);}
  }
 });
 

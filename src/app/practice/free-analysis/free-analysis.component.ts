@@ -11,7 +11,7 @@ import type {TradeSide} from '../replay/replay-position';
 import type {FreeAnalysisLabels} from '../practice-localized-content';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,chartCandleSlot,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
 type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'journal-reset';series:string}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
@@ -137,7 +137,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly canEditBoundary=computed(()=>{const r=this.result();return this.attempt().days<this.maxDays()&&r?.status==='filled'&&!r.closed&&!r.entryBarUncertain;});
  readonly activeBoundary=computed(()=>this.editingTrade()==='stop'||this.editingTrade()==='target');
  readonly caseNumber=computed(()=>this.cases().findIndex(c=>c.id===this.state().id)+1);
- readonly ticks=computed(()=>{const {lo,hi,step}=this.range();return Array.from({length:Math.min(12,Math.round((hi-lo)/step)+1)},(_,i)=>lo+i*step);});
+ readonly ticks=computed(()=>{const {lo,hi,step}=this.range();return Array.from({length:Math.min(12,Math.floor((hi-lo)/step+1e-8)+1)},(_,i)=>lo+i*step);});
  readonly dateTicks=computed(()=>{const n=this.rows().length;return [...new Set(this.svgWidth<350?[0,Math.floor((n-1)/2),n-1]:[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1])];});
  readonly volumeMax=computed(()=>Math.max(1,...this.rows().map(r=>r[5])));
  readonly tradeLines=computed(()=>{const a=this.attempt(),p=this.plottedPositions().find(v=>v.position.tradeEpoch===a.tradeEpoch);if(!p)return [];return [{kind:'entry',price:p.outcome.fill},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
@@ -197,7 +197,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
  });
  get plotWidth(){return this.geometry.candleWidth;}
- get candleSlot(){return this.plotWidth/Math.max(1,this.rows().length);}
+ get candleSlot(){return chartCandleSlot(this.svgWidth,this.rows().length);}
  get candleWidth(){return Math.max(.15,Math.min(this.svgWidth<500?11:40,this.candleSlot*.65));}
  get candleStroke(){return Math.max(.12,Math.min(1,this.candleSlot*.35));}
  // Cursor movement and draft drawing do not change candle geometry. Cache the
@@ -228,8 +228,6 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  async open(){
   if(this.ready()||this.loading()||this.disposed)return;
-  const viewport=this.doc.defaultView;
-  if(viewport)this.defaultWindow.set(viewport.matchMedia?.('(max-width: 650px), (max-width: 950px) and (pointer: coarse)').matches?'45':'85');
   this.loading.set(true);this.failed.set(false);
   try{
    const {continuousCase}=await import('./continuous-history.data');
@@ -441,8 +439,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c){const h=this.intraday(),index=c.cutoffIndex+this.attempt().days;const step=h?frameAdvance(h,this.timeframe(),index,days)-index:days;this.update(advanceAttempt(this.attempt(),c,step));}}
  closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.sltpOpen.set(null);this.update({...a,closedAtDay:a.days});}}
  reset(){this.sltpOpen.set(null);this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('crosshair');}
- x(i:number){return 12+(i+.5)*this.plotWidth/Math.max(1,this.rows().length);}
- rayEnd(a:Point,b:Point){const maxIndex=this.canonicalIndex((this.plotRight-12)/this.plotWidth*this.rows().length-.5);const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
+ x(i:number){return 12+(i+.5)*this.candleSlot;}
+ rayEnd(a:Point,b:Point){const maxIndex=this.canonicalIndex((this.plotRight-12)/this.candleSlot-.5);const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
  private canonicalIndex(display:number){const b=this.visibleFrame();if(!b?.length)return this.viewStart()+display;
   const i=Math.max(0,Math.min(b.length-1,Math.floor(display))),bar=b[i],next=b[Math.min(i+1,b.length-1)];return bar.end+(display-i)*(next===bar?Math.max(1,bar.end-bar.start+1):next.end-bar.end);}
  private displayIndex(index:number){const b=this.visibleFrame();if(!b?.length)return index-this.viewStart();
@@ -474,7 +472,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   if(this.geometricTool){if(outside&&!preview)return null;const p=brushPointFromPlot(x,y,this.svgWidth,this.rows().length,0,this.range(),this.plotBottom);return p?{...p,index:this.canonicalIndex(p.index)}:null;}
   if(outside)return null;
   if(x>this.candleRight&&this.mode()==='analysis'&&this.tool()!=='level')return null;
-  const ix=Math.min(this.rows().length-1,Math.max(0,Math.floor((x-12)/this.plotWidth*this.rows().length)));
+  const ix=Math.min(this.rows().length-1,Math.max(0,Math.floor((x-12)/this.candleSlot)));
   const {lo,hi}=this.range();const scale=this.timeframe()==='D1'?1:100;const p=Math.max(.01,Math.round((hi-(y-12)/this.pricePlotHeight*(hi-lo))*scale)/scale);
   return {index:Math.round(this.canonicalIndex(ix)),price:p};
  }

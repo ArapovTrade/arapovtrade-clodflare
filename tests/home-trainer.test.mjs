@@ -28,7 +28,7 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const practiceFooter=practice.slice(practice.lastIndexOf('<footer'),practice.lastIndexOf('</footer>'));
   assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
-  assert.match(html,/spy-history-preview-white\.svg/);
+  assert.match(html,/spy-history-preview-85\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));
@@ -46,8 +46,10 @@ test('library landing keeps only the lightweight localized simulator preview in 
 
 test('preview is a small real chart and uses historical candles only through the default cutoff',()=>{
  const data=JSON.parse(read('src/app/practice/free-analysis/continuous-history.data.ts').match(/continuousCandles:readonly ReplayCandle\[\]=(\[.*?\]);/s)[1]);
- const preview=read('public/assets/img/content/spy-history-preview-white.svg');
+ const preview=read('public/assets/img/content/spy-history-preview-85.svg');
  assert.ok(Buffer.byteLength(preview)<15000);
+ const wicks=[...preview.matchAll(/<path d="([^"]+)" fill="none" stroke="#[0-9a-f]+" stroke-width="\.75"/g)];
+ assert.equal(wicks.reduce((n,x)=>n+(x[1].match(/M/g)?.length??0),0),85);
  assert.match(preview,/<rect width="600" height="300" fill="#fff"/);
  assert.equal(data[99][0],'2017-05-25');
  assert.equal(data[99][4],241.71);
