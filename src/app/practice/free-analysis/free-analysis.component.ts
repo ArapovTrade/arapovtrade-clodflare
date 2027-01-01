@@ -111,7 +111,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly sltpOpen=signal<string|null>(null);
  readonly editingMark=signal<number|null>(null);readonly editingTrade=signal<'entry'|'stop'|'target'|null>(null);
  readonly width=signal(600);
- private readonly defaultWindow=signal<ChartWindow>('85');
+ private readonly defaultWindow=signal<ChartWindow>('45');
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
@@ -474,7 +474,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
- private resetChartZoom(){const a=this.attempt();if(a.viewWindow!=='85'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'85'});}
+ private resetChartZoom(){const a=this.attempt();if(a.viewWindow!=='45'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'45'});}
  private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}
