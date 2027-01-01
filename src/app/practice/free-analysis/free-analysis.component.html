@@ -1,4 +1,4 @@
-<section class="analysis-shell" [class.fullscreen]="fullscreen()" [style.--terminal-height]="fullscreen()?viewportHeight()+'px':null" [style.--terminal-top]="fullscreen()?viewportTop()+'px':null" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
+<section class="analysis-shell" [class.fullscreen]="fullscreen()" [class.short-viewport]="fullscreen()&&viewportHeight()<=740" [style.--terminal-height]="fullscreen()?viewportHeight()+'px':null" [style.--terminal-top]="fullscreen()?viewportTop()+'px':null" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
 @if(loading()){<p role="status">{{t.load}}</p>}
 @if(failed()){<button type="button" (click)="retryLoad()">{{t.retry}}</button>}
 @if(ready()){
@@ -173,19 +173,22 @@
 <section class="compact-account" [attr.aria-label]="t.accountTitle">
  <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}} USD</strong>
  @if(account().positions.length>1){<small class="compact-total" [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{compactTotalText}}: {{signed(compactResult)}} USD</small>}</div>
- <div><span>{{lang==='ru'?'Сделка':lang==='uk'?'Угода':'Trade'}}</span>
- @if(account().positions.length===0){<strong class="compact-position-result">{{lang==='ru'?'Нет':lang==='uk'?'Немає':'None'}}</strong>}
+ <div class="compact-trade-heading"><span>{{lang==='ru'?'Сделка':lang==='uk'?'Угода':'Trade'}}</span></div>
+ <div class="compact-result-heading"><span>{{lang==='ru'?'Результат':lang==='uk'?'Результат':'Result'}}</span></div>
+ <section class="compact-position-list" [attr.aria-label]="t.accountPositions">
+ @if(!account().positions.length){
+  <div class="compact-position-row"><strong class="compact-position-result">{{lang==='ru'?'Нет':lang==='uk'?'Немає':'None'}}</strong><strong class="compact-position-result" [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{signed(compactResult)}} USD</strong></div>
+ }
  @for(item of account().positions;track item.position.tradeEpoch){
-  <div class="compact-position-action">
-   <button type="button" class="compact-position-select" [attr.data-account-position]="item.position.tradeEpoch" [attr.aria-pressed]="item.selected" (click)="selectPosition(item.caseId,item.position.tradeEpoch)"><strong>{{account().positions.length>1?'#'+item.positionNumber+' ':''}}{{item.position.side==='long'?'Buy':'Sell'}}</strong></button>
-   <button type="button" class="compact-position-close" [attr.data-close-position]="item.position.tradeEpoch" [disabled]="!canCloseCompactPosition(item.position.tradeEpoch)" [attr.aria-label]="t.closePosition+' #'+item.positionNumber" [title]="t.closePosition" (click)="closeCompactPosition(item.position.tradeEpoch)">×</button>
+  <div class="compact-position-row">
+   <div class="compact-position-action">
+    <button type="button" class="compact-position-select" [attr.data-account-position]="item.position.tradeEpoch" [attr.aria-pressed]="item.selected" (click)="selectPosition(item.caseId,item.position.tradeEpoch)"><strong>{{account().positions.length>1?'#'+item.positionNumber+' ':''}}{{item.position.side==='long'?'Buy':'Sell'}}</strong></button>
+    <button type="button" class="compact-position-close" [attr.data-close-position]="item.position.tradeEpoch" [disabled]="!canCloseCompactPosition(item.position.tradeEpoch)" [attr.aria-label]="t.closePosition+' #'+item.positionNumber" [title]="t.closePosition" (click)="closeCompactPosition(item.position.tradeEpoch)">×</button>
+   </div>
+   <strong class="compact-position-result" [attr.data-position-result-id]="item.position.tradeEpoch" [attr.data-account-position-pnl]="positionNet(item.outcome)" [class.positive]="(positionNet(item.outcome)??0)>0" [class.negative]="(positionNet(item.outcome)??0)<0">{{positionNet(item.outcome)===null?'—':signed(positionNet(item.outcome)!)+ ' USD'}}</strong>
   </div>
  }
- </div>
- <div><span>{{lang==='ru'?'Результат':lang==='uk'?'Результат':'Result'}}</span>
- @if(!account().positions.length){<strong class="compact-position-result" [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{signed(compactResult)}} USD</strong>}
- @for(item of account().positions;track item.position.tradeEpoch){<strong class="compact-position-result" [attr.data-position-result-id]="item.position.tradeEpoch" [attr.data-account-position-pnl]="positionNet(item.outcome)" [class.positive]="(positionNet(item.outcome)??0)>0" [class.negative]="(positionNet(item.outcome)??0)<0">{{positionNet(item.outcome)===null?'—':signed(positionNet(item.outcome)!)+ ' USD'}}</strong>}
- </div>
+ </section>
 </section>
 } @else {
 <section class="demo-account" [attr.aria-label]="t.accountTitle">
@@ -197,9 +200,10 @@
   <div><span>{{t.accountFree}}</span><strong [attr.data-account-free]="account().free" [class.negative]="account().free<0">{{money(account().free)}}</strong></div>
   <div><span>{{t.accountOpenPnl}}</span><strong [attr.data-account-open-pnl]="account().openNet" [class.positive]="account().openNet>0" [class.negative]="account().openNet<0">{{signed(account().openNet)}}</strong></div>
  </div>
- @if(account().positions.length){
  <div class="account-positions" [attr.aria-label]="t.accountPositions">
-  <div class="account-position-heading"><span>{{t.accountPositions}}</span><span>{{account().positions.length}} / 4</span></div>
+  <div class="account-position-heading"><span>{{t.accountPositions}}</span>@if(attempt().days<maxDays()&&!canOpenTrade()){<span class="account-limit-inline" [title]="account().positions.length>=4?t.positionLimit:t.insufficientFunds" role="status">{{account().positions.length>=4?t.positionLimit:t.insufficientFunds}}</span>}<span>{{account().positions.length}} / 4</span></div>
+  <div class="account-position-list">
+  @if(!account().positions.length){<div class="account-position-empty">{{t.accountNoPositions}}</div>}
   @for(item of account().positions;track item.position.tradeEpoch;let i=$index){
   <div class="account-position" [class.selected]="item.selected" [attr.data-account-position]="item.position.tradeEpoch">
    <button type="button" class="position-select" [attr.aria-pressed]="item.selected" (click)="selectPosition(item.caseId,item.position.tradeEpoch)"><span [attr.title]="t.case+' '+item.caseNumber" [attr.data-account-position-number]="item.positionNumber">@if(item.caseId!==state().id){<small class="position-case">{{item.caseNumber}}/</small>}#{{item.positionNumber}} · <strong [class.positive]="item.position.side==='long'" [class.negative]="item.position.side==='short'">{{item.position.side==='long'?'Buy':'Sell'}}</strong></span><span [attr.data-account-position-entry]="item.outcome.status==='filled'?item.outcome.fill:item.position.entry">{{fmt(item.outcome.status==='filled'?item.outcome.fill:item.position.entry)}}</span><strong [attr.data-account-position-pnl]="positionNet(item.outcome)" [class.positive]="(positionNet(item.outcome)??0)>0" [class.negative]="(positionNet(item.outcome)??0)<0">{{positionNet(item.outcome)===null?'—':signed(positionNet(item.outcome)!)}}</strong></button>
@@ -207,9 +211,8 @@
    @if(item.selected&&sltpOpen()===item.position.tradeEpoch){<div class="position-boundaries"><button type="button" [disabled]="!canEditBoundary()" [class.active]="editingTrade()==='stop'" (click)="editTrade('stop')">{{attempt().stop===null?t.addStop:t.editStop}}</button><button type="button" [disabled]="!canEditBoundary()" [class.active]="editingTrade()==='target'" (click)="editTrade('target')">{{attempt().target===null?t.addTarget:t.editTarget}}</button></div>}
   </div>
   }
+  </div>
  </div>
- }
- @if(attempt().days<maxDays()&&!canOpenTrade()){<p class="account-limit">{{account().positions.length>=4?t.positionLimit:t.insufficientFunds}}</p>}
 </section>
 <details class="terminal-details" [class.fullscreen-details]="fullscreen()" [open]="!fullscreen()"><summary>{{fullscreenDetailsLabel}}</summary>
 @if(result();as o){
