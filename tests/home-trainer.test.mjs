@@ -12,6 +12,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const html=read(dist+lang+'/freestudying/index.html');
   assert.match(html,/<app-home-trainer\b/);
   assert.match(html,/<app-home-journal\b/);
+  assert.match(html,/class="home-journal-card"/);
+  assert.doesNotMatch(html,/class="reading-resume-card"/);
   assert.doesNotMatch(html,/<app-trade-journal\b/);
   assert.ok(html.indexOf('id="home-journal"')<html.indexOf('class="up-block"'));
   const footer=html.slice(html.lastIndexOf('<footer'),html.lastIndexOf('</footer>'));

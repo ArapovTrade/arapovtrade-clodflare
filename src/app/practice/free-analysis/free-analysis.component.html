@@ -155,6 +155,17 @@
 
 
 </div>
+@if(compact&&!fullscreen()){
+<section class="compact-account" [attr.aria-label]="t.accountTitle">
+ <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}} USD</strong></div>
+ <div><span>{{lang==='ru'?'Сделка':lang==='uk'?'Угода':'Trade'}}</span>
+ @if(account().positions.length===0){<strong>{{lang==='ru'?'Нет':lang==='uk'?'Немає':'None'}}</strong>}
+ @else if(account().positions.length===1){<strong [attr.data-account-position]="account().positions[0].position.tradeEpoch">{{account().positions[0].position.side==='long'?'Buy':'Sell'}}</strong>}
+ @else{<select [attr.aria-label]="t.accountPositions" [value]="compactPositionId" (change)="selectCompactPosition($event)">@for(item of account().positions;track item.position.tradeEpoch){<option [value]="item.position.tradeEpoch" [attr.data-account-position]="item.position.tradeEpoch">#{{item.positionNumber}} {{item.position.side==='long'?'Buy':'Sell'}}</option>}</select>}
+ </div>
+ <div><span>{{lang==='ru'?'Результат':lang==='uk'?'Результат':'Result'}}</span><strong [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{signed(compactResult)}} USD</strong></div>
+</section>
+} @else {
 <section class="demo-account" [attr.aria-label]="t.accountTitle">
  <div class="account-header"><strong>{{t.accountTitle}} · USD</strong><div class="account-header-actions"><details><summary>{{t.calculation}}</summary><p>{{t.accountHelp}}</p></details><button type="button" class="account-reset" data-account-reset (click)="accountResetAsk.set(true)">{{t.accountReset}}</button></div></div>
  @if(accountResetAsk()){<div class="account-reset-confirm" role="group" [attr.aria-label]="t.accountReset"><p>{{t.accountResetConfirm}}</p><button type="button" data-account-reset-confirm (click)="resetAccount()">{{t.yes}}</button><button type="button" data-account-reset-cancel (click)="accountResetAsk.set(false)">{{t.cancel}}</button></div>}
@@ -212,6 +223,7 @@
 </div>
 }
 
+}
 <div class="analysis-footer">
 <p class="saving-note">{{storageAvailable()?t.saving:t.noStorage}}</p>
 <span lang="en">Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms">IEX Historical Data Terms of Use</a>.</span>

@@ -47,3 +47,10 @@
 /* Safari may clip fixed descendants of an embedded scroll container. */
 .trainer-home-layout:has(app-home-trainer.trainer-fullscreen){z-index:2147483000}
 .trainer-home-layout .home-trainer-slot:has(app-home-trainer.trainer-fullscreen){position:relative;z-index:2147483000}
+
+.home-journal-card{display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:12px;margin:16px 0 14px;padding:14px 16px;box-sizing:border-box;width:100%;border:1px solid #b7dcf1;border-radius:13px;background:linear-gradient(160deg,#fff,#e3f2fc);box-shadow:0 2px 0 #cce3f2;color:#0c263a;text-decoration:none!important}
+.home-journal-card:hover{border-color:#007db5}
+.home-journal-card:focus-visible{outline:2px solid #007db5;outline-offset:2px}
+.home-journal-card img{width:40px;height:36px;object-fit:contain}
+@media(max-width:1200px){.trainer-home-layout .home-journal-card{order:6;max-width:690px;margin:0}}
+@media(max-width:600px){.home-journal-card{grid-template-columns:34px minmax(0,1fr) 16px;gap:9px;padding:12px}.home-journal-card img{width:34px;height:30px}}

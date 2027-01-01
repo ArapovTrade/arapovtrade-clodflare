@@ -3,7 +3,7 @@
 .home-trainer-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 5px 7px;color:#1e4d66;font-size:12px;line-height:1.3}
 .home-trainer-heading>span,.home-trainer-heading>a{font-size:11px;color:#577789;text-decoration:none}
 .home-trainer-heading>a{color:#006ba2;text-decoration:underline}
-.home-trainer-preview{display:flex;flex-direction:column;width:100%;min-width:0;padding:0;border:1px solid #b4d1e9;border-radius:10px;background:white;text-align:left;color:#405f73;font:inherit;cursor:pointer;overflow:hidden;box-shadow:none}
+.home-trainer-preview{display:flex;flex-direction:column;width:100%;min-width:0;padding:0;border:1px solid #fff;border-radius:10px;background:white;text-align:left;color:#405f73;font:inherit;cursor:pointer;overflow:hidden;box-shadow:none}
 .home-trainer-preview:focus-visible{outline:2px solid #007bb8;outline-offset:3px}
 .home-trainer-preview:disabled{cursor:wait}
 .preview-trades,.preview-reveal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#f5f9fb;width:100%;box-sizing:border-box}
@@ -31,5 +31,8 @@
 .home-trainer-frame.open{display:flex;flex-direction:column;min-height:0}
 .home-trainer-frame.open .home-trainer-heading{flex:none}
 .live-trainer-viewport{display:none;min-width:0;min-height:0}
-.live-trainer-viewport.visible{display:block;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0ced7 transparent}
+.live-trainer-viewport.visible{display:block;flex:1;overflow:hidden;overscroll-behavior:contain}
 .home-trainer-frame.fullscreen-active .live-trainer-viewport{overflow:visible;overscroll-behavior:auto}
+
+.home-trainer-frame{box-shadow:0 0 0 1px #ffffff,0 3px 0 #ffffffa0,0 12px 24px #16364a16}
+.preview-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.preview-account>span{display:grid;gap:4px;min-width:0}.preview-account>span:last-child{text-align:right}.preview-account b{white-space:nowrap}

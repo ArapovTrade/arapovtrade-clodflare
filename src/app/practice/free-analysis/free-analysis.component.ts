@@ -162,6 +162,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly compactPositionChoices=computed(()=>this.compactExecutionMarkers().length?[...this.executionMarkers()].sort((a,b)=>a.number-b.number):[]);
  get t(){return this.labels;}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
+ get compactPositionId(){const rows=this.account().positions;return (rows.find(x=>x.selected)??rows[0])?.position.tradeEpoch??'';}
+ selectCompactPosition(event:Event){const id=(event.target as HTMLSelectElement).value;const row=this.account().positions.find(x=>x.position.tradeEpoch===id);if(row)this.selectPosition(row.caseId,id);}
+ get compactResult(){const account=this.account();if(account.positions.length)return account.openNet;const r=this.result();return r?.status==='filled'&&r.closed?r.result.net:0;}
  get svgWidth(){return Math.max(205,this.width()-57);}
  get svgHeight(){if(!this.fullscreen())return this.compact?220:300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}
  get plotBottom(){return this.svgHeight-74;}

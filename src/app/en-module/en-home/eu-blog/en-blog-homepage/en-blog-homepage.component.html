@@ -13,6 +13,11 @@
         <a class="trainer-start" href="/en/freestudying/trading-practice#practice-free-analysis" (click)="homeTrainer.start($event)">Start practising →</a>
         <a class="trainer-course" routerLink="/en/freestudying/freeeducation" (click)="closeNavigation()">Start learning</a>
       </div>
+      <a class="home-journal-card" href="/en/freestudying/trading-practice#practice-trade-journal" (click)="homeTrainer.openJournal($event)">
+        <img src="/assets/img/content/course-module-book.svg" width="40" height="36" alt="">
+        <span class="reading-resume-body"><span class="reading-resume-label">Personal trading journal</span><span class="reading-resume-title">Practice trade statistics and review of mistakes.</span><span class="reading-resume-section">40-trade series</span></span>
+        <span class="reading-resume-arrow" aria-hidden="true">→</span>
+      </a>
       <div class="follow-us-block follow-pad" >
         <span
           class="follow-us"
