@@ -22,7 +22,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  readonly cases=signal<readonly ReplayCase[]>([]);
- readonly timeframes=TIMEFRAMES;readonly timeframe=signal<Timeframe>('D1');readonly intraday=signal<IntradayHistory|null>(null);
+ readonly timeframes=[...TIMEFRAMES].reverse();readonly timeframe=signal<Timeframe>('D1');readonly intraday=signal<IntradayHistory|null>(null);
  readonly timeframeError=signal(false);private dailyCase:ReplayCase|null=null;
  private get storageKey(){return this.intraday()?INTRADAY_STORAGE_KEY:FREE_ANALYSIS_KEY;}
  private get opPrefix(){return this.storageKey+'::op:';}private get lockKey(){return this.storageKey+'::lock';}
@@ -448,7 +448,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
  money(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
  signed(n:number){return (n>0?'+':'')+this.fmt(n);}
- shortDate(d:string){const date=this.lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);return d.includes('T')?(this.svgWidth<350?d.slice(11,16):date+' '+d.slice(11,16)):date;}
+ shortDate(d:string){const date=this.lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);return d.includes('T')?date+' '+d.slice(11,16):date;}
  get geometricTool(){return this.mode()==='analysis'&&(this.tool()==='zone'||this.tool()==='trend');}
  private point(x:number,y:number,preview=false):Point|null{
   const c=this.current();if(!c||(this.mode()==='trade'&&!this.activeBoundary()))return null;
