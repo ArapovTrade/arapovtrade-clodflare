@@ -258,10 +258,13 @@ function paddedRange(prices:readonly number[],fine=false):{lo:number;hi:number;s
  const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
  return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step+step*.35,step};
 }
-export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[],fine=false):{lo:number;hi:number;step:number}{
+export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[],fine=false,fitVisible=false):{lo:number;hi:number;step:number}{
  const prices=rows.flatMap(r=>[r[2],r[3]]);
  if(!prices.length)return {lo:0,hi:100,step:20};
  const base=paddedRange(prices,fine);
+ // The compact terminal keeps the price scale independent of trades and drawings.
+ // Distant order and mark prices remain stored and are presented at the plot edge.
+ if(fitVisible)return overlayPrices.some(priceValid)?paddedRange([...prices,...overlayPrices.filter(priceValid)],fine):base;
  const extra:number[]=overlayPrices.filter(priceValid);
  for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
  // A distant drawing/order must not flatten a narrow intraday chart.

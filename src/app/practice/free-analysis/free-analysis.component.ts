@@ -133,7 +133,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
  readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
  readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
- readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1'):{lo:0,hi:100,step:20});
+ readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1',this.compact):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
  readonly maxDays=computed(()=>{const c=this.current();return c?c.revealIndex-c.cutoffIndex:0});
@@ -166,7 +166,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const c=this.current();if(!c)return [];
   const positions=this.plottedPositions(),active=this.casePositions();
   const list=positions.map(v=>{const number=active.findIndex(p=>p.position.tradeEpoch===v.position.tradeEpoch)+1;return {id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,number,text:(active.length>1?'#'+number+' ':'')+(v.position.side==='long'?'Buy':'Sell')};});
-  const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days&&(this.timeframe()==='D1'||m.price>=this.range().lo&&m.price<=this.range().hi)).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
+  const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days&&(m.price>=this.range().lo&&m.price<=this.range().hi)).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
   markers.sort((a,b)=>a.ly-b.ly);let bottom=-4;for(const m of markers){m.ly=Math.max(m.ly,bottom+17);bottom=m.ly;}if(bottom>this.plotBottom-14){let ceiling=this.plotBottom-14;for(const m of [...markers].reverse()){m.ly=Math.min(m.ly,ceiling);ceiling=m.ly-17;}}
   return markers;
  });
@@ -210,11 +210,11 @@ export class FreeAnalysisComponent implements OnDestroy {
  get plotRight(){return this.geometry.right;}
  get candleRight(){return this.geometry.candleRight;}
  readonly graphLabels=computed(()=>{
-  const labels:Array<{kind:string;text:string;price:number;anchor:number;y:number}>=this.attempt().marks.flatMap((m,i)=>m.kind==='brush'?[]:[{kind:m.kind,text:this.width()<500||this.mode()==='trade'?'#'+(i+1):(i+1)+': '+this.fmt(m.kind==='level'?m.price:m.b.price),price:m.kind==='level'?m.price:m.b.price,anchor:m.kind==='level'?12:this.xIndex(m.b.index),y:0}]);
-  for(const l of this.tradeLines()){if(l.kind==='entry')continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
-  if(this.timeframe()!=='D1'){const {lo,hi}=this.range();for(let i=labels.length-1;i>=0;i--)if(labels[i].price<lo||labels[i].price>hi)labels.splice(i,1);}
-  labels.sort((a,b)=>b.price-a.price);const spacing=13;let last=-2;for(const l of labels){l.y=Math.max(10,this.y(l.price),last+spacing);last=l.y;}
-  if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
+  const labels:Array<{kind:string;text:string;price:number;anchor:number;y:number;lineY:number;markIndex:number|null}>=this.attempt().marks.flatMap((m,i)=>m.kind==='brush'?[]:[{kind:m.kind,text:m.kind==='zone'?this.fmt(Math.min(m.a.price,m.b.price))+'–'+this.fmt(Math.max(m.a.price,m.b.price)):this.fmt(m.kind==='level'?m.price:m.b.price),price:m.kind==='level'?m.price:m.b.price,anchor:m.kind==='level'?12:this.xIndex(m.b.index),y:0,lineY:0,markIndex:i}]);
+  for(const l of this.tradeLines()){if(l.kind==='entry')continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0,lineY:0,markIndex:null});}
+  const {lo,hi}=this.range();for(const l of labels){const arrow=l.price>hi?'▲ ':l.price<lo?'▼ ':'';l.text=arrow+l.text;l.lineY=Math.max(12,Math.min(this.plotBottom,this.y(l.price)));}
+  labels.sort((a,b)=>b.price-a.price);const top=14,bottom=Math.max(top,this.plotBottom-9),spacing=labels.some(l=>l.markIndex!==null)?Math.min(19,Math.max(12,(bottom-top)/Math.max(1,labels.length-1))):13;let last=top-spacing;for(const l of labels){l.y=Math.max(top,l.lineY,last+spacing);last=l.y;}
+  if(last>bottom){let ceiling=bottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
  });
  /** An entry whose candle is no longer in view still has a named price line. */
  readonly positionLineLabels=computed(()=>{
@@ -463,6 +463,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  undoDrawing(){if(this.mode()!=='analysis')this.changeMode('analysis');this.undo();}
  clear(){if(this.mode()!=='analysis')this.changeMode('analysis');this.cancelEdit();this.first.set(null);this.error.set(null);this.update({...this.attempt(),marks:[]});}
  removeMark(i:number){this.cancelEdit();this.first.set(null);this.update({...this.attempt(),marks:this.attempt().marks.filter((_,index)=>index!==i)});}
+ removeGraphMark(event:Event,i:number|null){event.preventDefault();event.stopPropagation();if(i!==null&&i>=0&&i<this.attempt().marks.length)this.removeMark(i); }
  cancelEdit(){this.abortBrush();this.editingMark.set(null);this.editingTrade.set(null);}
  editMark(i:number){const m=this.attempt().marks[i];if(!m)return;this.changeMode('analysis');this.changeTool(m.kind==='level'?'level':m.kind==='brush'?'brush':m.kind==='zone'?'zone':'trend');this.editingMark.set(i);}
  editTrade(kind:string){if(!this.canEditBoundary()||(kind!=='stop'&&kind!=='target'))return;this.changeMode('trade');this.editingTrade.set(kind);}

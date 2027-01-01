@@ -24,7 +24,7 @@
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='zone'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='zone'" [attr.aria-label]="t.zone" [title]="t.zone" (click)="changeTool('zone')"><svg class="brush-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6h3M4 6v3m16 9h-3m3 0v-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 <button type="button" [class.active]="crosshairActive" [attr.aria-pressed]="crosshairActive" [attr.aria-label]="t.crosshair" [title]="t.crosshair" (click)="changeTool('crosshair')"><svg class="brush-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v7m0 6v7M2 12h7m6 0h7" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
 <button type="button" [class.active]="brushActive" [attr.aria-pressed]="brushActive" [attr.aria-label]="t.brush" [title]="t.brush" (click)="changeTool('brush')"><svg class="brush-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.9 4.1 20 2.6l1.4 1.4-1.5 5.1-8.2 8.2-3.7-3.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 13.5c-3.4-.4-4.7 1.5-4.2 4.5.2 1.4-.9 2.5-2.1 2.8 3.6 1.2 7 .1 7.8-3.5Z" fill="currentColor"/></svg></button>
-<button type="button" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.undo" [title]="t.undo" (click)="undoDrawing()">↶</button>
+<button type="button" class="drawing-undo" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.undo" [title]="t.undo" (click)="undoDrawing()">↶</button>
 <button type="button" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.clear" [title]="t.clear" (click)="clear()">×</button>
 </div>
 <div class="chart">
@@ -64,9 +64,16 @@
 <line clip-path="url(#free-analysis-brush-plot)" class="trade-line" [attr.data-position-line]="line.kind==='entry'?attempt().tradeEpoch:null" [class.entry]="line.kind==='entry'" [class.buy]="line.kind==='entry'&&attempt().side==='long'" [class.sell]="line.kind==='entry'&&attempt().side==='short'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>
 }
 @for(label of graphLabels();track $index){
-<path class="label-connector" [attr.d]="'M 12 '+y(label.price)+' L 16 '+label.y+' L 23 '+label.y" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'"/>
-<rect class="label-bg" x="23" [attr.y]="label.y-7" [attr.width]="labelWidth(label.text)" height="14" rx="3"/>
-<text class="line-label" x="27" [attr.y]="label.y+3.5" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'">{{label.text}}</text>
+<path class="label-connector" [attr.d]="'M 12 '+label.lineY+' L 16 '+label.y+' L 23 '+label.y" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'"/>
+<rect class="label-bg" [class.mark-label-bg]="label.markIndex!==null" x="23" [attr.y]="label.y-(label.markIndex!==null?9:7)" [attr.width]="labelWidth(label.text)+(label.markIndex!==null?18:0)" [attr.height]="label.markIndex!==null?18:14" rx="3"/>
+<text class="line-label" [attr.data-mark-label-index]="label.markIndex" x="27" [attr.y]="label.y+3.5" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'">{{label.text}}</text>
+@if(label.markIndex!==null){
+ <g class="mark-delete" role="button" tabindex="0" [attr.data-mark-delete]="label.markIndex" [attr.aria-label]="t.remove+' '+label.text" (pointerdown)="$event.stopPropagation()" (pointerup)="$event.stopPropagation()" (click)="removeGraphMark($event,label.markIndex)" (keydown.enter)="removeGraphMark($event,label.markIndex)" (keydown.space)="removeGraphMark($event,label.markIndex)">
+  <title>{{t.remove}} {{label.text}}</title>
+  <rect class="mark-delete-hit" [attr.x]="23+labelWidth(label.text)" [attr.y]="label.y-9" width="18" height="18" rx="3"/>
+  <path [attr.d]="'M '+(28+labelWidth(label.text))+' '+(label.y-4)+' l 8 8 m 0 -8 l -8 8'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+}
 }
 @if(compactExecutionMarkers().length){
  @for(group of compactExecutionMarkers();track group.key){

@@ -403,3 +403,11 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header .indicator-legend{flex-wrap:nowrap;gap:2px;font-size:9px;min-width:0}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header strong{font-size:11px}
 }
+
+/* Individual drawing controls: the number was not part of the price. */
+.mark-label-bg{fill:#fff;opacity:.96;stroke:#d1e2ec;stroke-width:.65}
+.mark-delete{color:#b53d38;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.mark-delete-hit{fill:transparent;pointer-events:all}
+.mark-delete:hover .mark-delete-hit,.mark-delete:focus-visible .mark-delete-hit{fill:#fff0ed;stroke:#b53d38;stroke-width:.65}
+.drawing-tools .drawing-undo{font-weight:700}
+.drawing-tools .drawing-undo:not(:disabled){color:#b53d38}

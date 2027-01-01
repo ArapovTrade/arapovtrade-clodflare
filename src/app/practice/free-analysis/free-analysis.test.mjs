@@ -676,3 +676,9 @@ test('compact close settles the exact non-selected open position once and preser
  const retry=m.applyDemoAttempt(s,cs,id,base,close);assert.deepEqual(retry.journal,s.journal);assert.equal(m.closeDemoPosition(s.attempts[id],c,'A'),null);
  apply(m.closeDemoPosition(s.attempts[id],c,'B'));assert.equal(m.demoAccount(s,cs).positions.length,0);assert.equal(s.journal.length,2);
 });
+
+test('fit-visible terminal scale ignores distant trading prices and drawings without changing their values',()=>{
+ const c=cases[0],rows=m.visibleRows(c,0),a=m.emptyAttempt(),base=m.chartRange(rows,[],a,c,[],false,true);
+ const distant=base.hi*3,mark={kind:'level',price:distant,createdDays:0},entry={...a,side:'long',entry:base.lo/2,tradeStartDay:0,target:distant};
+ assert.deepEqual(m.chartRange(rows,[mark],entry,undefined,[],false,true),base);assert.ok(m.chartRange(rows,[mark],entry).hi>base.hi);assert.equal(mark.price,distant);assert.equal(entry.entry,base.lo/2);
+});
