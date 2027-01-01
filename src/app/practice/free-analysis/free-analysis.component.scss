@@ -707,3 +707,19 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  .analysis-shell.fullscreen.short-viewport .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex:0 0 78px;min-height:78px}
  .analysis-shell.fullscreen.short-viewport .indicator-panel>svg{min-height:40px}
 }
+
+/* A compact laptop viewport must keep the price and both oscillator plots
+ * readable. Reclaim the empty account reserve before allowing the terminal
+ * itself to scroll, so trading controls are still reachable. */
+@media(min-width:651px) and (max-height:800px){
+ .analysis-shell.fullscreen{gap:3px;padding-block:7px}
+ .analysis-shell.fullscreen .demo-account{padding:4px 8px;gap:3px}
+ .analysis-shell.fullscreen .account-position-list{block-size:34px}
+ .analysis-shell.fullscreen .chart-area.with-tools{min-height:280px}
+ .analysis-shell.fullscreen .chart-area.with-tools:has(.indicator-panel){min-height:368px}
+ .analysis-shell.fullscreen .chart-area.with-tools:has(.indicator-panel~.indicator-panel){min-height:448px}
+ .analysis-shell.fullscreen .chart>svg{flex-basis:200px;min-height:200px}
+ .analysis-shell.fullscreen .indicator-panel,
+ .analysis-shell.fullscreen .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex:0 0 80px;min-height:80px}
+ .analysis-shell.fullscreen .indicator-panel>svg{min-height:45px}
+}

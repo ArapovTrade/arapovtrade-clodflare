@@ -119,3 +119,12 @@ test('fullscreen settings overlay leaves price and oscillator flex geometry inta
  assert.match(css,/\.analysis-shell\.fullscreen\.short-viewport \.account-position-list\{block-size:64px\}/);
  assert.match(css,/\.analysis-shell\.fullscreen\.short-viewport \.chart>svg\{flex-basis:200px;min-height:200px\}/);
 });
+
+test('compact desktop preserves readable price plot and both oscillator heights',()=>{
+ const css=read('src/app/practice/free-analysis/free-analysis.component.scss');
+ const compact=css.slice(css.lastIndexOf('@media(min-width:651px) and (max-height:800px)'));
+ assert.match(compact,/\.account-position-list\{block-size:34px\}/);
+ assert.match(compact,/\.chart-area\.with-tools:has\(\.indicator-panel~\.indicator-panel\)\{min-height:448px\}/);
+ assert.match(compact,/\.chart>svg\{flex-basis:200px;min-height:200px\}/);
+ assert.match(compact,/\.indicator-panel>svg\{min-height:45px\}/);
+});
