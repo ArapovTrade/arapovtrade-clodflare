@@ -179,3 +179,8 @@
 .practice-roadmap .roadmap-link:focus-visible{outline:2px solid var(--pp-link);outline-offset:4px;border-radius:8px}
 .practice-roadmap p{margin:0 0 0 42px!important;font:400 1.05rem/1.55 Lato,Arial,sans-serif;color:var(--pp-text)}
 @media(max-width:650px){.practice-roadmap{gap:10px;margin:16px 0}.practice-roadmap li{padding:11px 12px 12px;border-radius:9px}.practice-roadmap .roadmap-link{grid-template-columns:27px minmax(0,1fr) 18px;gap:8px}.practice-roadmap .roadmap-number{font-size:14px}.practice-roadmap .roadmap-arrow{font-size:18px}.practice-roadmap p{margin:6px 0 0!important;font-size:15px;line-height:1.5}}
+
+// Highlight the main trading product while keeping the text area light.
+.practice-module-dashboard #practice-free-analysis > summary {
+  background: radial-gradient(ellipse at 45% 46%, #f5faff 36%, #e7f0fc 63%, #bfd4f5 100%);
+}
