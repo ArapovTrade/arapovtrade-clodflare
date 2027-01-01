@@ -84,6 +84,26 @@ describe('Workshop progress and navigation', () => {
     } finally { history.replaceState(history.state, '', before); }
   });
 
+  it('recognizes only the explicit terminal entry and consumes its query on exit', () => {
+    const fixture = TestBed.createComponent(PracticePageComponent);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    const before = location.href;
+    const align = spyOn<any>(page, 'alignTrainer');
+    try {
+      history.replaceState(history.state, '', location.pathname+'?terminal=fullscreen&keep=yes#practice-free-analysis');
+      expect(page['isDirectTerminalLink']()).toBe(true);
+      page.onTrainerFullscreenExited();
+      expect(new URL(location.href).searchParams.get('terminal')).toBeNull();
+      expect(new URL(location.href).searchParams.get('keep')).toBe('yes');
+      expect(location.hash).toBe('#practice-free-analysis');
+      expect(align).toHaveBeenCalledOnceWith('#practice-free-analysis','practice-free-analysis');
+      expect(page['isDirectTerminalLink']()).toBe(false);
+      history.replaceState(history.state, '', location.pathname+'?terminal=fullscreen#practice-trade-journal');
+      expect(page['isDirectTerminalLink']()).toBe(false);
+    } finally { history.replaceState(history.state, '', before);fixture.destroy(); }
+  });
+
   it('opens only the unified tile for existing route and trainer fragments without resetting route navigation', () => {
     const fixture = TestBed.createComponent(PracticePageComponent);
     fixture.detectChanges();

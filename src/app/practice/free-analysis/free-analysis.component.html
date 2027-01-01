@@ -1,4 +1,7 @@
 <section class="analysis-shell" [class.fullscreen]="fullscreen()" [class.short-viewport]="fullscreen()&&viewportHeight()<=740" [style.--terminal-height]="fullscreen()?viewportHeight()+'px':null" [style.--terminal-top]="fullscreen()?viewportTop()+'px':null" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
+@if(fullscreen()&&!ready()){
+<button type="button" class="fullscreen-loading-exit" [attr.aria-label]="t.exitFullscreen" (click)="exitFullscreen()">{{t.exitFullscreen}}</button>
+}
 @if(loading()){<p role="status">{{t.load}}</p>}
 @if(failed()){<button type="button" (click)="retryLoad()">{{t.retry}}</button>}
 @if(ready()){

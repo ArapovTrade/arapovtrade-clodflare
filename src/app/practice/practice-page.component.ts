@@ -165,11 +165,24 @@ export class PracticePageComponent implements OnDestroy {
      view.addEventListener('hashchange',this.hashListener);
      view.addEventListener('storage',this.storageListener);
      restorePracticeReloadUrl(this.document);
-     this.syncHash(true);
+     // An explicit terminal link overrides a stale, collapsed workshop snapshot.
+     // Keep the query on refresh until the learner deliberately exits the terminal.
+     const directTerminal=this.isDirectTerminalLink();
+     if(directTerminal)endPracticeReload(this.document);
+     this.syncHash(true,directTerminal);
      this.ready.set(true);
      this.installViewState();
      // A restored terminal can be open before its toggle is delivered.
-     if((this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null)?.open)void this.freeAnalysis?.open();
+     const trainer=this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null;
+     if(trainer?.open){
+       if(directTerminal&&this.freeAnalysis){
+         // Scroll the underlying page to the terminal first, so closing it
+         // returns to the same open tile instead of the top of the article.
+         view.scrollTo({top:Math.max(0,view.scrollY+trainer.getBoundingClientRect().top-95),behavior:'instant'});
+         if(!this.freeAnalysis.fullscreen())this.freeAnalysis.toggleFullscreen();
+       }
+       void this.freeAnalysis?.open();
+     }
      if((this.document.getElementById('practice-deal-builder') as HTMLDetailsElement|null)?.open)this.dealOpened.set(true);
      if((this.document.getElementById('practice-trade-journal') as HTMLDetailsElement|null)?.open)this.journalOpened.set(true);
    });
@@ -304,7 +317,21 @@ export class PracticePageComponent implements OnDestroy {
      this.state.set(readPracticeStorage(store));this.persistent.set(true);this.mirror();
    }catch{this.persistent.set(false);}
  }
- private syncHash(initial=false){
+ private isDirectTerminalLink(){
+   const view=this.document.defaultView;
+   return !!view&&view.location.hash==='#practice-free-analysis'&&
+     new URLSearchParams(view.location.search).get('terminal')==='fullscreen';
+ }
+ onTrainerFullscreenExited(){
+   const view=this.document.defaultView;
+   if(!view||!this.isDirectTerminalLink())return;
+   const url=new URL(view.location.href);
+   url.searchParams.delete('terminal');
+   // Do not create a history entry or change any unrelated URL parameter.
+   view.history.replaceState(view.history.state,'',url.pathname+url.search+url.hash);
+   this.alignTrainer(url.hash,'practice-free-analysis');
+ }
+ private syncHash(initial=false,directTerminal=false){
    const view=this.document.defaultView;const hash=view?.location.hash??'';
    // These anchors reveal a catalogue or the simulator rather than choosing
    // another route. A same-page visit must keep the current exercise and mode.
@@ -326,7 +353,7 @@ export class PracticePageComponent implements OnDestroy {
      // On an actual reload, let the saved view restore either an explicitly
      // closed lazy tool or its open state before requesting the module.
      this.expandTile(tile);
-     if(!suppressPracticeReloadAnchor(this.document,hash.slice(1)))this.alignTrainer(hash,tile);
+     if(!directTerminal&&!suppressPracticeReloadAnchor(this.document,hash.slice(1)))this.alignTrainer(hash,tile);
      if(!initial)return;
    }
    else{this.trainerAlignment?.abort();if(hash==='#practice-route-workshop'||hash.startsWith('#practice-route-')||hash.startsWith('#practice-topic-'))this.expandTile('practice-route-workshop');}

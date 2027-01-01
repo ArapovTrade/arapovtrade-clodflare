@@ -4,7 +4,7 @@ import type * as IndicatorEngine from './terminal-indicators.model';
 import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,buildInstrumentHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {MARKET_INSTRUMENTS,MARKET_CASE_IDS,SPY_INTRADAY_ID,instrumentById,instrumentBySymbol} from './market-instruments.config';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
-import {Component,Input,ElementRef,ViewChild,viewChildren,effect,inject,signal,computed,OnDestroy} from '@angular/core';
+import {Component,Input,ElementRef,ViewChild,viewChildren,effect,inject,signal,computed,OnDestroy,output} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
@@ -127,6 +127,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  // leak into the compact/mobile view or overwrite its saved chart preference.
  private readonly desktopFullscreenWindow=signal<ChartWindow|null>(null);
  private readonly viewAttempt=computed(()=>{const a=this.attempt(),fullscreen=this.desktopFullscreenWindow();return fullscreen===null?a:{...a,viewWindow:fullscreen};});
+ readonly fullscreenExited=output<void>();
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);readonly viewportTop=signal(0);
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
@@ -543,7 +544,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   this.leaveFullscreenLayer(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell'));if(w&&this.fullscreenFrame!==null)w.cancelAnimationFrame(this.fullscreenFrame);this.fullscreenFrame=null;this.desktopFullscreenWindow.set(null);this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('scroll',this.refreshFullscreenViewport);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
   const restore=(el:HTMLElement,values:Array<[string,string,string]>)=>values.forEach(([name,value,priority])=>value?el.style.setProperty(name,value,priority):el.style.removeProperty(name));
   restore(this.doc.body,lock.body);restore(this.doc.documentElement,lock.html);
-  if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});});
+  if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});this.fullscreenExited.emit();});
  }
  changeMode(mode:'analysis'|'trade'){this.cancelEdit();this.mode.set(mode);this.first.set(null);this.cursor.set(null);this.error.set(null);}
  changeTool(tool:'level'|'trend'|'brush'|'zone'|'crosshair'){if(this.mode()!=='analysis')this.changeMode('analysis');this.cancelEdit();this.tool.set(tool);this.first.set(null);this.cursor.set(null);this.error.set(null);}

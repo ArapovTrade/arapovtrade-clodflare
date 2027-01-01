@@ -723,3 +723,21 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  .analysis-shell.fullscreen .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex:0 0 80px;min-height:80px}
  .analysis-shell.fullscreen .indicator-panel>svg{min-height:45px}
 }
+
+
+/* An explicit link opens the terminal before its history bundle is loaded.
+ * Keep the exit target available even during loading and after a download failure. */
+.fullscreen-loading-exit{justify-self:end;max-width:100%;min-height:44px}
+@media(min-width:651px){
+ :host-context(.practice-free-module) .analysis-shell:not(.fullscreen){gap:8px}
+ :host-context(.practice-free-module) .analysis-shell:not(.fullscreen) .scenario-date{
+  display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px
+ }
+ :host-context(.practice-free-module) .analysis-shell:not(.fullscreen) .trade-controls{min-height:44px}
+ :host-context(.practice-free-module) .analysis-shell:not(.fullscreen) .trade-row{
+  height:44px;min-height:44px;grid-template-rows:44px
+ }
+ :host-context(.practice-free-module) .analysis-shell:not(.fullscreen) .trade-row>button{
+  min-height:44px;height:44px
+ }
+}

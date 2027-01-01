@@ -95,7 +95,7 @@
       <span class="course-module-footer"><span>D1 · H1 · M15 · M5</span></span>
     </summary>
     <div class="course-module-body">
-      <app-free-analysis #freeAnalysis [lang]="lang" [labels]="freeAnalysisLabels"></app-free-analysis>
+      <app-free-analysis #freeAnalysis [lang]="lang" [labels]="freeAnalysisLabels" (fullscreenExited)="onTrainerFullscreenExited()"></app-free-analysis>
     </div>
   </details>
   <details class="course-module practice-journal-module" id="practice-trade-journal" name="practice-main-module" (toggle)="openToolTile($event,'journal')">
