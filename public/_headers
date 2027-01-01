@@ -89,3 +89,8 @@
 /assets/lab-modules/*.js
   Cache-Control: public, max-age=2592000, immutable
   X-Robots-Tag: noindex
+
+# Content-addressed historical market data; loaded only by the terminal.
+/assets/market-history/*.json
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable

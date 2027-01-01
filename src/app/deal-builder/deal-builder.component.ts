@@ -24,6 +24,7 @@ export class DealBuilderComponent implements OnDestroy{
  private loaded=false;
  private dirtyPlans=new Map<number,Plan>();
  private dirtyIndex=false;
+ private drag:{key:'level'|'stop'|'target';pointer:number;lo:number;hi:number;original:Plan}|null=null;
  readonly progress=signal({index:FIRST_INDEX,plan:initialPlan()});
  readonly storageAvailable=signal(true);
  readonly width=signal(760);
@@ -34,6 +35,7 @@ export class DealBuilderComponent implements OnDestroy{
  readonly scene=computed(()=>historyScene(this.index()));
  readonly minDate=dateAt(FIRST_INDEX);readonly maxDate=dateAt(LAST_INDEX);
  readonly startDate=computed(()=>dateAt(this.index()));
+ get displayStartDate(){const date=this.startDate();return this.language==='en'?date:date.split('-').reverse().join('.');}
  readonly visibleDate=computed(()=>dateAt(this.index()+this.p().reveal));
  readonly marketPrice=computed(()=>entry(this.scene()));
  readonly entry=computed(()=>plannedEntry(this.scene(),this.p()));
@@ -208,6 +210,29 @@ export class DealBuilderComponent implements OnDestroy{
   if(excess>0)for(const m of sorted)m.labelY-=excess;
   return sorted;
  }
+ canDrag(kind:string):kind is 'level'|'stop'|'target'{return kind==='level'&&this.p().step===2||(kind==='stop'||kind==='target')&&this.p().step===4;}
+ adjustPrice(key:'level'|'stop'|'target',delta:number){if(!this.canDrag(key))return;const base=this.p()[key]??this.marketPrice();const price=this.roundPrice(base+delta);if(validPrice(price))this.update({...this.p(),[key]:price});}
+ get dragLabel(){return this.language==='ru'?'Перетащите уровень':this.language==='uk'?'Перетягніть рівень':'Drag the price level';}
+ get nudgeDown(){return this.language==='ru'?'Уменьшить цену на 0,10':this.language==='uk'?'Зменшити ціну на 0,10':'Decrease price by 0.10';}
+ get nudgeUp(){return this.language==='ru'?'Увеличить цену на 0,10':this.language==='uk'?'Збільшити ціну на 0,10':'Increase price by 0.10';}
+ beginDrag(event:PointerEvent,kind:string){
+  if(!this.canDrag(kind)||!event.isPrimary||event.button!==0)return;event.preventDefault();event.stopPropagation();const s=this.scale();
+  this.drag={key:kind,pointer:event.pointerId,lo:s.lo,hi:s.hi,original:this.p()};if(kind!=='level')this.tool.set(kind);
+  try{(event.currentTarget as Element).setPointerCapture(event.pointerId);}catch{}
+ }
+ moveDrag(event:PointerEvent){
+  const d=this.drag,svg=this.plot?.nativeElement;if(!d||event.pointerId!==d.pointer||!svg)return;
+  event.preventDefault();event.stopPropagation();const matrix=svg.getScreenCTM();if(!matrix)return;
+  const pt=svg.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;const y=pt.matrixTransform(matrix.inverse()).y;
+  const price=this.roundPrice(d.hi-(Math.max(this.top,Math.min(this.top+this.plotH,y))-this.top)/this.plotH*(d.hi-d.lo));
+  if(validPrice(price))this.progress.update(v=>({...v,plan:{...v.plan,[d.key]:price}}));
+ }
+ endDrag(event:PointerEvent,cancel=false){
+  const d=this.drag;if(!d||event.pointerId!==d.pointer)return;event.preventDefault();event.stopPropagation();this.drag=null;
+  if(cancel)this.progress.update(v=>({...v,plan:d.original}));else this.update(this.p());
+  try{(event.currentTarget as Element).releasePointerCapture(event.pointerId);}catch{}
+ }
+ handleKey(event:KeyboardEvent,kind:string){if(!this.canDrag(kind)||!['ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();this.adjustPrice(kind,event.key==='ArrowUp'?.10:-.10);}
  clickChart(event:MouseEvent){
   if(!this.chartActive)return;
   const svg=this.plot?.nativeElement;if(!svg)return;

@@ -26,7 +26,7 @@ export function parseJournal(data:unknown):JournalTrade[]{
  if(!Array.isArray(data))return [];
  const seen=new Set<string>();const rows:JournalTrade[]=[];
  for(const row of data){
-  if(!row||!['id','series','caseId'].every(k=>typeof row[k]==='string'&&row[k].length>0&&row[k].length<=120)||!['long','short'].includes(row.side)||!['stop','target','ambiguous','manual','forced','end'].includes(row.reason)||!['entryDate','exitDate'].every(k=>typeof row[k]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(row[k]))||!['entry','exit','net','fees','balanceBefore','balanceAfter'].every(k=>typeof row[k]==='number'&&Number.isFinite(row[k]))||row.entry<=0||row.exit<=0||row.fees<0||Math.abs(row.balanceBefore+row.net-row.balanceAfter)>1e-6)continue;
+  if(!row||!['id','series','caseId'].every(k=>typeof row[k]==='string'&&row[k].length>0&&row[k].length<=120)||!['long','short'].includes(row.side)||!['stop','target','ambiguous','manual','forced','end'].includes(row.reason)||!['entryDate','exitDate'].every(k=>typeof row[k]==='string'&&/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(row[k]))||!['entry','exit','net','fees','balanceBefore','balanceAfter'].every(k=>typeof row[k]==='number'&&Number.isFinite(row[k]))||row.entry<=0||row.exit<=0||row.fees<0||Math.abs(row.balanceBefore+row.net-row.balanceAfter)>1e-6)continue;
   const key=row.series+':'+row.id;if(seen.has(key))continue;seen.add(key);
   rows.push({id:row.id,series:row.series,caseId:row.caseId,side:row.side,entryDate:row.entryDate,exitDate:row.exitDate,entry:row.entry,exit:row.exit,net:row.net,fees:row.fees,balanceBefore:row.balanceBefore,balanceAfter:row.balanceAfter,reason:row.reason});
  }
@@ -69,8 +69,8 @@ export function extendFreeCase(c:ReplayCase,market:readonly ReplayCandle[]):Free
 }
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 // Negative chart-local positions denote older real candles in the added prefix.
-export function startIndex(c:ReplayCase){return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
-export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...revealedSlice(c.candles,Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
+export function startIndex(c:ReplayCase){if(c.id==='iex-spy-m5-2017-2025')return 0;return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...revealedSlice(c.candles,c.id==='iex-spy-m5-2017-2025'?0:Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
 function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
  const long=side==='long';
  return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));
@@ -252,23 +252,25 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
  return {id:cases.some(c=>c.id===data.id)?data.id:first,attempts,realizedNet,...(journal.length?{journal}:{}),...(journalSeries?{journalSeries}:{}),...(tradeBarrier?{tradeBarrier}:{}),...(retiredTradeIds.length?{retiredTradeIds}:{}),...(appliedOps.length?{appliedOps}:{}),...(revision?{revision}:{})};
  }catch{return fallback;}
 }
-function paddedRange(prices:readonly number[]):{lo:number;hi:number;step:number}{
- const low=Math.min(...prices),high=Math.max(...prices),span=Math.max(high-low,low*.02,1);
+function paddedRange(prices:readonly number[],fine=false):{lo:number;hi:number;step:number}{
+ const low=Math.min(...prices),high=Math.max(...prices),span=Math.max(high-low,low*(fine?.001:.02),fine?.01:1);
  const pad=span*.07,raw=(span+2*pad)/4,pow=10**Math.floor(Math.log10(raw)),unit=raw/pow;
  const step=(unit<=1?1:unit<=2?2:unit<=5?5:10)*pow;
  return {lo:Math.max(0,Math.floor((low-pad)/step)*step),hi:Math.ceil((high+pad)/step)*step,step};
 }
-export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[]):{lo:number;hi:number;step:number}{
+export function chartRange(rows:readonly ReplayCandle[],marks:readonly Mark[],a:FreeAttempt,c?:ReplayCase,overlayPrices:readonly number[]=[],fine=false):{lo:number;hi:number;step:number}{
  const prices=rows.flatMap(r=>[r[2],r[3]]);
  if(!prices.length)return {lo:0,hi:100,step:20};
- const base=paddedRange(prices);
+ const base=paddedRange(prices,fine);
  const extra:number[]=overlayPrices.filter(priceValid);
  for(const m of marks)extra.push(...(m.kind==='level'?[m.price]:m.kind==='brush'?m.points.map(p=>p.price):[m.a.price,m.b.price]));
+ // A distant drawing/order must not flatten a narrow intraday chart.
+ if(fine)return extra.length?paddedRange([...prices,...overlayPrices.filter(priceValid)],true):base;
  const tradePrices=c?plottedCasePositions(a,c).flatMap(p=>[p.outcome.fill,p.position.stop,p.position.target]):[a.entry,a.stop,a.target,...(a.otherPositions??[]).flatMap(p=>[p.entry,p.stop,p.target])];
  for(const p of tradePrices)if(priceValid(p))extra.push(p);
  // A mark selected inside the existing chart must not rescale the candles. Expand
  // only if a restored user annotation or previously selected price is outside its bounds.
- return extra.some(p=>p<base.lo||p>base.hi)?paddedRange([...prices,...extra]):base;
+ return extra.some(p=>p<base.lo||p>base.hi)?paddedRange([...prices,...extra],fine):base;
 }
 
 export type MarkReview={kind:'trend'|'brush'|'zone'}|{kind:'level'|'ray';firstTouch:string|null;firstTouchPrice:number|null;lastDate:string;lastLinePrice:number|null;lastClose:number;relation:'above'|'below'|'equal'|'outside'};

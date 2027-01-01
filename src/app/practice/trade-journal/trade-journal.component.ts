@@ -1,4 +1,5 @@
 import {Component, DOCUMENT, inject, input, output, signal, computed, afterNextRender, OnDestroy} from '@angular/core';
+import {INTRADAY_STORAGE_KEY} from '../free-analysis/intraday-history.model';
 import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,FREE_EQUITY,journalSymbol,parseJournal,journalStats,type FreeState,type JournalTrade} from '../free-analysis/free-analysis.model';
 import {JOURNAL_REVIEW_PREFIX as PREFIX,readJournalReviews,updateJournalReview,type JournalReview as Review} from './journal-review-storage';
 type Lang='ru'|'uk'|'en';
@@ -31,7 +32,7 @@ export class TradeJournalComponent implements OnDestroy {
  readonly shown=computed(()=>[...this.rows()].filter(r=>this.filter()==='all'||this.filter()==='win'&&r.net>0||this.filter()==='loss'&&r.net<0||this.filter()==='flat'&&r.net===0).reverse());
  readonly breakdown=computed(()=>{const r=this.reviews(),rows=this.rows();let followed=0,violation=0;for(const x of rows){const status=r[this.key(x)]?.status;if(status==='followed')followed++;else if(status==='violation')violation++;}return {followed,violation,unreviewed:rows.length-followed-violation};});
  readonly chart=computed(()=>{const rows=this.rows();if(!rows.length)return null;const values=[rows[0].balanceBefore,...rows.map(r=>r.balanceAfter)],min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.10,1),lo=min-pad,hi=max+pad;return {points:values.map((v,i)=>(12+i*576/(values.length-1)).toFixed(2)+','+(116-(v-lo)/(hi-lo)*104).toFixed(2)).join(' '),min,max};});
- private storageListener=(e:StorageEvent)=>{if(e.key===FREE_ANALYSIS_KEY||e.key===null||e.key.startsWith(PREFIX))this.load(e.key);};
+ private storageListener=(e:StorageEvent)=>{if(e.key===FREE_ANALYSIS_KEY||e.key===INTRADAY_STORAGE_KEY||e.key===null||e.key.startsWith(PREFIX))this.load(e.key);};
  constructor(){afterNextRender(()=>{this.load();this.doc.defaultView?.addEventListener('storage',this.storageListener);this.initialized.set(true);});}
  ngOnDestroy(){this.doc.defaultView?.removeEventListener('storage',this.storageListener);}
  private load(key:string|null=null){
@@ -39,8 +40,8 @@ export class TradeJournalComponent implements OnDestroy {
    const store=this.doc.defaultView?.localStorage;if(!store)return;
    // Initialization/clear refresh everything. A simulator event updates the
    // journal mirror only; a review event reads only its own changed record.
-   if(key===null||key===FREE_ANALYSIS_KEY){
-    const raw=JSON.parse(store.getItem(FREE_ANALYSIS_KEY)??store.getItem(LEGACY_FREE_ANALYSIS_KEY)??'{}');
+   if(key===null||key===FREE_ANALYSIS_KEY||key===INTRADAY_STORAGE_KEY){
+    const raw=JSON.parse(store.getItem(INTRADAY_STORAGE_KEY)??store.getItem(FREE_ANALYSIS_KEY)??store.getItem(LEGACY_FREE_ANALYSIS_KEY)??'{}');
     this.mirror.set({journal:parseJournal(raw.journal),journalSeries:typeof raw.journalSeries==='string'?raw.journalSeries:'initial',realizedNet:Number.isFinite(raw.realizedNet)?raw.realizedNet:0});
    }
    if(key===null)this.reviews.set(readJournalReviews(store));

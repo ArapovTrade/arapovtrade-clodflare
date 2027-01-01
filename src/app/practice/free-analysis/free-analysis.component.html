@@ -5,8 +5,10 @@
 @if(current(); as c){
 <p class="intro">{{t.intro}}</p>
 <div class="scenario">
+ <div class="timeframe-picker" role="group" [attr.aria-label]="timeframeText"><span>{{timeframeText}}</span>@for(tf of timeframes;track tf){<button type="button" [attr.data-timeframe]="tf" [attr.aria-pressed]="timeframe()===tf" [class.active]="timeframe()===tf" (click)="selectTimeframe(tf)">{{tf}}</button>}</div>
+ @if(timeframeError()){<p role="alert">{{timeframeFailedText}}</p>}
 
-<div class="scenario-date"><span>{{t.date}}</span><strong>{{rows()[rows().length-1][0]}}</strong></div>
+<div class="scenario-date"><span>{{t.date}}</span><strong>{{currentStamp}}</strong></div>
 </div>
 <div class="instruction-slot" aria-live="polite">
 <p class="hint" [class.error]="!!error()">{{error()?t[error()!]:hint}}</p>
@@ -31,7 +33,7 @@
 <button type="button" [disabled]="!attempt().marks.length&&!first()" [attr.aria-label]="t.clear" [title]="t.clear" (click)="clear()">×</button>
 </div>
 <div class="chart">
-<header><div class="chart-title"><strong>{{c.symbol}} · D1</strong><span>{{t.days}}: {{attempt().days}} / {{maxDays()}}</span></div><button type="button" class="fullscreen-toggle" [attr.aria-label]="fullscreen()?t.exitFullscreen:t.fullscreen" [title]="fullscreen()?t.exitFullscreen:t.fullscreen" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button><div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="!canZoomOut()" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="!canZoomIn()" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div></header>
+<header><div class="chart-title"><strong>{{c.symbol}} · {{timeframe()}}</strong><span>{{t.days}}: {{frameProgress()[0]}} / {{frameProgress()[1]}}</span></div><button type="button" class="fullscreen-toggle" [attr.aria-label]="fullscreen()?t.exitFullscreen:t.fullscreen" [title]="fullscreen()?t.exitFullscreen:t.fullscreen" [attr.aria-pressed]="fullscreen()" (click)="toggleFullscreen()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">@if(fullscreen()){<path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}@else{<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>}</svg></button><div class="zoom-controls"><span>{{t.visibleCandles}}: {{rows().length}}</span><button type="button" [disabled]="!canZoomOut()" (click)="zoomOut()" [attr.aria-label]="t.zoomOut" [title]="t.zoomOut">−</button><button type="button" [disabled]="!canZoomIn()" (click)="zoomIn()" [attr.aria-label]="t.zoomIn" [title]="t.zoomIn">+</button></div></header>
 <svg [attr.viewBox]="'0 0 '+svgWidth+' '+svgHeight" [attr.tabindex]="mode()==='trade'&&!activeBoundary()?-1:0" role="img" [attr.aria-label]="t.chart" (click)="tap($event)" (pointerdown)="brushDown($event)" (pointermove)="hover($event)" (pointerup)="brushUp($event)" (pointercancel)="brushCancel($event)" (lostpointercapture)="brushCancel($event)" [class.brush-active]="brushActive" (pointerleave)="pointerLeave($event)" (keydown)="key($event)" [class.interactive]="mode()==='analysis'||activeBoundary()">
 <defs><clipPath id="free-analysis-brush-plot"><rect x="12" y="12" [attr.width]="plotRight-12" [attr.height]="pricePlotHeight"/></clipPath></defs>
 <rect x="0" y="0" [attr.width]="svgWidth" [attr.height]="svgHeight" fill="var(--fa-chart)"/>
@@ -55,15 +57,15 @@
 }
 <line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="plotBottom+8" [attr.y2]="plotBottom+8"/>
 @for(m of attempt().marks;track $index){
-@if(m.kind==='level'){<line class="mark level" x1="12" [attr.x2]="plotRight" [attr.y1]="y(m.price)" [attr.y2]="y(m.price)"/>}
+@if(m.kind==='level'){<line clip-path="url(#free-analysis-brush-plot)" class="mark level" x1="12" [attr.x2]="plotRight" [attr.y1]="y(m.price)" [attr.y2]="y(m.price)"/>}
 @else if(m.kind==='zone'){<rect class="zone-mark" [attr.x]="zoneRect(m.a,m.b).x" [attr.y]="zoneRect(m.a,m.b).y" [attr.width]="zoneRect(m.a,m.b).width" [attr.height]="zoneRect(m.a,m.b).height" clip-path="url(#free-analysis-brush-plot)"/>}
 @else if(m.kind==='brush'){<path class="brush-stroke" [attr.d]="brushPath(m.points)" clip-path="url(#free-analysis-brush-plot)"/>}
 @else if(m.kind==='ray'){<line clip-path="url(#free-analysis-brush-plot)" class="mark ray" [attr.x1]="xIndex(m.a.index<m.b.index?m.a.index:m.b.index)" [attr.x2]="rayEnd(m.a,m.b).x" [attr.y1]="y(m.a.index<m.b.index?m.a.price:m.b.price)" [attr.y2]="rayEnd(m.a,m.b).y"/>}
 @else{<line clip-path="url(#free-analysis-brush-plot)" class="mark trend" [attr.x1]="xIndex(m.a.index)" [attr.x2]="xIndex(m.b.index)" [attr.y1]="y(m.a.price)" [attr.y2]="y(m.b.price)"/>}
 }
-@for(line of otherTradeLines();track line.id){<line class="trade-line entry other-position" [class.buy]="line.side==='long'" [class.sell]="line.side==='short'" [attr.data-position-line]="line.id" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>}
+@for(line of otherTradeLines();track line.id){<line clip-path="url(#free-analysis-brush-plot)" class="trade-line entry other-position" [class.buy]="line.side==='long'" [class.sell]="line.side==='short'" [attr.data-position-line]="line.id" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>}
 @for(line of tradeLines();track line.kind){
-<line class="trade-line" [attr.data-position-line]="line.kind==='entry'?attempt().tradeEpoch:null" [class.entry]="line.kind==='entry'" [class.buy]="line.kind==='entry'&&attempt().side==='long'" [class.sell]="line.kind==='entry'&&attempt().side==='short'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>
+<line clip-path="url(#free-analysis-brush-plot)" class="trade-line" [attr.data-position-line]="line.kind==='entry'?attempt().tradeEpoch:null" [class.entry]="line.kind==='entry'" [class.buy]="line.kind==='entry'&&attempt().side==='long'" [class.sell]="line.kind==='entry'&&attempt().side==='short'" [class.stop]="line.kind==='stop'" [class.target]="line.kind==='target'" x1="12" [attr.x2]="plotRight" [attr.y1]="y(line.price)" [attr.y2]="y(line.price)"/>
 }
 @for(label of graphLabels();track $index){
 <path class="label-connector" [attr.d]="'M 12 '+y(label.price)+' L 16 '+label.y+' L 23 '+label.y" [class.entry]="label.kind==='entry'" [class.stop]="label.kind==='stop'" [class.target]="label.kind==='target'" [class.trend]="label.kind==='trend'||label.kind==='ray'"/>
@@ -150,8 +152,8 @@
 
 </div></div>
 <div class="reveal">
-<button type="button" [disabled]="!revealAllowed()" (click)="reveal(1)">{{t.day}}</button>
-<button type="button" [disabled]="!revealAllowed()" (click)="reveal(7)">{{t.week}}</button>
+<button type="button" [disabled]="!revealAllowed()" (click)="reveal(1)">{{stepDay}}</button>
+<button type="button" [disabled]="!revealAllowed()" (click)="reveal(7)">{{stepWeek}}</button>
 
 
 </div>

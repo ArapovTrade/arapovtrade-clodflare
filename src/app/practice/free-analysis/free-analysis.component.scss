@@ -238,3 +238,5 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .chart .indicator-panel svg{display:block;width:100%;height:auto;max-height:140px;min-height:82px;touch-action:auto}
 .indicator-status{font-size:.75rem;color:var(--fa-text);padding:5px 8px;margin:0}
 @media(max-width:420px){.indicator-options{grid-template-columns:1fr}.indicator-choice{min-height:34px}.indicator-settings{padding:6px}.indicator-legend{font-size:.72rem}.chart .indicator-panel svg{min-height:100px}}
+
+.timeframe-picker{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.timeframe-picker span{font-size:12px;color:#476477}.timeframe-picker button{min-height:38px;min-width:42px;padding:6px 10px;border:1px solid #b2d3e7;border-radius:7px;background:#f8fcff;color:#275e88;font-weight:700}.timeframe-picker button.active{background:#2874a3;color:#fff;border-color:#2874a3}

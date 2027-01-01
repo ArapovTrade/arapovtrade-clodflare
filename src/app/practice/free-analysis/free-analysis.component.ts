@@ -1,6 +1,7 @@
 import {candleGlyph} from '../market-chart-core';
 import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
 import type * as IndicatorEngine from './terminal-indicators.model';
+import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,INTRADAY_URL,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
@@ -12,8 +13,6 @@ import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom
 import {preserveChartViewport} from '../chart-navigation-scroll';
 import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
-const OP_PREFIX=FREE_ANALYSIS_KEY+'::op:';
-const LOCK_KEY=FREE_ANALYSIS_KEY+'::lock';
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
 type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'journal-reset';series:string}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
 @Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
@@ -23,6 +22,17 @@ export class FreeAnalysisComponent implements OnDestroy {
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
  readonly cases=signal<readonly ReplayCase[]>([]);
+ readonly timeframes=TIMEFRAMES;readonly timeframe=signal<Timeframe>('D1');readonly intraday=signal<IntradayHistory|null>(null);
+ readonly timeframeError=signal(false);private dailyCase:ReplayCase|null=null;
+ private get storageKey(){return this.intraday()?INTRADAY_STORAGE_KEY:FREE_ANALYSIS_KEY;}
+ private get opPrefix(){return this.storageKey+'::op:';}private get lockKey(){return this.storageKey+'::lock';}
+ private get dbKey(){return this.intraday()?'state-v3':'state-v2';}
+ get timeframeText(){return this.lang==='ru'?'Таймфрейм':this.lang==='uk'?'Таймфрейм':'Timeframe';}
+ get timeframeFailedText(){return this.lang==='ru'?'Не удалось загрузить младшие таймфреймы. Попробуйте ещё раз.':this.lang==='uk'?'Не вдалося завантажити молодші таймфрейми. Спробуйте ще раз.':'Could not load intraday history. Try again.';}
+ get stepDay(){return this.timeframe()==='D1'?this.t.day:this.lang==='ru'?'+1 свеча':this.lang==='uk'?'+1 свічка':'+1 candle';}
+ get stepWeek(){return this.timeframe()==='D1'?this.t.week:this.lang==='ru'?'+7 свечей':this.lang==='uk'?'+7 свічок':'+7 candles';}
+ get currentStamp(){const c=this.current();const d=c?.candles[c.cutoffIndex+this.attempt().days]?.[0]??'';return this.timeframe()==='D1'?d.slice(0,10):d.replace('T',' ');}
+
  readonly loading=signal(false);readonly failed=signal(false);readonly ready=signal(false);
  readonly storageAvailable=signal(true);
  readonly state=signal<FreeState>({id:'',attempts:{}});
@@ -92,18 +102,22 @@ export class FreeAnalysisComponent implements OnDestroy {
  private operationSeq=0;private pendingOps:StorageOperation[]=[];private draining=false;private canonicalAvailable=false;private retryStorage:number|undefined;private storageChannel?:BroadcastChannel;
  private readonly storageListener=(event:StorageEvent)=>{
   if(this.disposed||!event.key)return;
-  if(event.key.startsWith(OP_PREFIX)&&event.newValue!==null){void this.drainStorage();return;}
-  if(event.key!==FREE_ANALYSIS_KEY||event.newValue===null)return;
+  if(event.key.startsWith(this.opPrefix)&&event.newValue!==null){void this.drainStorage();return;}
+  if(event.key!==this.storageKey||event.newValue===null)return;
   // The storage event is a wake-up only, never an authoritative snapshot.
   void this.drainStorage();
  };
- readonly allRows=computed(()=>{const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
- readonly rows=computed(()=>{const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
- readonly viewStart=computed(()=>{const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
- readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices()):{lo:0,hi:100,step:20});
+ readonly revealedIndex=computed(()=> (this.current()?.cutoffIndex??0)+this.attempt().days);
+ readonly frameBars=computed(()=>{const h=this.intraday();return h?framePrefix(h,this.timeframe(),this.revealedIndex()):null;});
+ readonly visibleFrame=computed(()=>{const bars=this.frameBars();if(!bars)return null;const n=chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),bars.length);return bars.slice(-Math.min(500,n));});
+ readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
+ readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
+ readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
+ readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1'):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
  readonly maxDays=computed(()=>{const c=this.current();return c?c.revealIndex-c.cutoffIndex:0});
+ readonly frameProgress=computed(()=>{const h=this.intraday();if(!h)return [this.attempt().days,this.maxDays()] as const;const b=h.frames[this.timeframe()],start=groupIndex(b,h.master.cutoffIndex),now=groupIndex(b,h.master.cutoffIndex+this.attempt().days);return [now-start,b.length-1-start] as const;});
  readonly result=computed(()=>{const c=this.current(),p=this.plan();return c&&p?evaluateFree(p,c,this.attempt().days,this.attempt().closedAtDay):null});
  readonly decisionMade=computed(()=>{const c=this.current();return !!c&&hasDecision(this.attempt(),c);});
  readonly revealAllowed=computed(()=>{const c=this.current();return !!c&&canReveal(this.attempt(),c)});
@@ -132,7 +146,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   const c=this.current();if(!c)return [];
   const positions=this.plottedPositions(),active=this.casePositions();
   const list=positions.map(v=>{const number=active.findIndex(p=>p.position.tradeEpoch===v.position.tradeEpoch)+1;return {id:v.position.tradeEpoch,kind:v.position.side==='long'?'buy':'sell',date:v.outcome.date,price:v.outcome.fill,number,text:(active.length>1?'#'+number+' ':'')+(v.position.side==='long'?'Buy':'Sell')};});
-  const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
+  const markers=list.map(m=>({...m,index:c.candles.findIndex(r=>r[0]===m.date)})).filter(m=>m.index>=0&&m.index>=this.viewStart()&&m.index<=c.cutoffIndex+this.attempt().days&&(this.timeframe()==='D1'||m.price>=this.range().lo&&m.price<=this.range().hi)).map(m=>{const x=this.xIndex(m.index),y=this.y(m.price);const label=m.text+' '+this.fmt(m.price),w=Math.min(140,Math.max(45,label.length*6.1+8));return {...m,x,y,label,w,lx:Math.max(12,Math.min(this.plotRight-w,x-w/2)),ly:Math.max(14,Math.min(this.plotBottom-14,y-18))};});
   markers.sort((a,b)=>a.ly-b.ly);let bottom=-4;for(const m of markers){m.ly=Math.max(m.ly,bottom+17);bottom=m.ly;}if(bottom>this.plotBottom-14){let ceiling=this.plotBottom-14;for(const m of [...markers].reverse()){m.ly=Math.min(m.ly,ceiling);ceiling=m.ly-17;}}
   return markers;
  });
@@ -160,6 +174,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly graphLabels=computed(()=>{
   const labels:Array<{kind:string;text:string;price:number;anchor:number;y:number}>=this.attempt().marks.flatMap((m,i)=>m.kind==='brush'?[]:[{kind:m.kind,text:this.width()<500||this.mode()==='trade'?'#'+(i+1):(i+1)+': '+this.fmt(m.kind==='level'?m.price:m.b.price),price:m.kind==='level'?m.price:m.b.price,anchor:m.kind==='level'?12:this.xIndex(m.b.index),y:0}]);
   for(const l of this.tradeLines()){if(l.kind==='entry'&&this.executionMarkers().some(m=>m.kind!=='exit'&&m.id===this.attempt().tradeEpoch))continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
+  if(this.timeframe()!=='D1'){const {lo,hi}=this.range();for(let i=labels.length-1;i>=0;i--)if(labels[i].price<lo||labels[i].price>hi)labels.splice(i,1);}
   labels.sort((a,b)=>b.price-a.price);const spacing=13;let last=-2;for(const l of labels){l.y=Math.max(10,this.y(l.price),last+spacing);last=l.y;}
   if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
  });
@@ -174,6 +189,25 @@ export class FreeAnalysisComponent implements OnDestroy {
   return {...glyph,stroke:this.candleStroke};
  }));
 
+ private async fetchIntraday(daily:ReplayCase){const response=await fetch(INTRADAY_URL);if(!response.ok)throw Error('History unavailable');return buildIntradayHistory(await response.json(),daily);}
+ private saveTimeframe(){try{this.doc.defaultView?.localStorage.setItem(TIMEFRAME_KEY,this.timeframe());}catch{}}
+ async selectTimeframe(tf:Timeframe){
+  if(this.loading()||tf===this.timeframe()||this.disposed)return;
+  this.timeframeError.set(false);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);
+  if(this.intraday()){this.timeframe.set(tf);this.saveTimeframe();return;}
+  const daily=this.dailyCase;if(!daily||tf==='D1')return;
+  this.loading.set(true);this.ready.set(false);
+  try{
+   const h=await this.fetchIntraday(daily);if(this.disposed)return;
+   await this.drainStorage();while(this.draining)await new Promise<void>(r=>setTimeout(r,10));
+   const migrated=migrateDailyToIntraday(this.state(),daily,h),store=this.doc.defaultView?.localStorage;
+   const existing=store?.getItem(INTRADAY_STORAGE_KEY);if(!existing&&store)store.setItem(INTRADAY_STORAGE_KEY,JSON.stringify(migrated));
+   this.storageChannel?.close();this.canonicalAvailable=false;this.intraday.set(h);this.cases.set([h.master]);this.state.set(this.readStored()??migrated);
+   this.timeframe.set(tf);this.saveTimeframe();
+   try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(this.lockKey);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}
+   await this.drainStorage();
+  }catch{this.timeframeError.set(true);}finally{if(!this.disposed){this.loading.set(false);this.ready.set(true);}}
+ }
  async open(){
   if(this.ready()||this.loading()||this.disposed)return;
   const viewport=this.doc.defaultView;
@@ -182,8 +216,13 @@ export class FreeAnalysisComponent implements OnDestroy {
   try{
    const {continuousCase}=await import('./continuous-history.data');
    if(this.disposed)return;
-   this.cases.set([continuousCase]);this.restoreIndicators();
-   this.state.set(this.readStored()??migrateLegacyFreeState(null,continuousCase.id));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(LOCK_KEY);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
+   this.dailyCase=continuousCase;this.cases.set([continuousCase]);
+   const store=this.doc.defaultView?.localStorage;
+   if(store?.getItem(INTRADAY_STORAGE_KEY)){
+    const h=await this.fetchIntraday(continuousCase);if(this.disposed)return;this.intraday.set(h);this.cases.set([h.master]);this.timeframe.set(normalizeTimeframe(store.getItem(TIMEFRAME_KEY)));
+   }
+   this.restoreIndicators();
+   this.state.set(this.readStored()??migrateLegacyFreeState(null,this.cases()[0].id));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(this.lockKey);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
    if(typeof ResizeObserver!=='undefined') {this.resize??=new ResizeObserver(e=>{const width=e[0]?.contentRect.width??0;if(width>100)this.width.set(Math.max(230,Math.round(width)));});
    this.resize.observe(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell')??this.host.nativeElement);}
    if(typeof IntersectionObserver!=='undefined'){this.dockObserver=new IntersectionObserver(([entry])=>{this.dockInView=!!entry?.isIntersecting&&this.host.nativeElement.closest('details')?.open!==false;this.syncDockVisibility();});this.dockObserver.observe(this.host.nativeElement);}
@@ -201,9 +240,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
- private readStored():FreeState|null{try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(FREE_ANALYSIS_KEY);if(raw)return restoreFreeState(raw,this.cases());const old=store?.getItem(LEGACY_FREE_ANALYSIS_KEY);return old?migrateLegacyFreeState(JSON.parse(old),this.cases()[0]?.id??''):null;}catch{this.storageAvailable.set(false);return null;}}
- private hasCurrentMirror():boolean{try{return this.doc.defaultView?.localStorage.getItem(FREE_ANALYSIS_KEY)!==null;}catch{return false;}}
- private writeStored(state:FreeState):boolean{try{this.doc.defaultView?.localStorage.setItem(FREE_ANALYSIS_KEY,JSON.stringify(state));return true;}catch{this.storageAvailable.set(false);return false;}}
+ private readStored():FreeState|null{try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(this.storageKey);if(raw)return restoreFreeState(raw,this.cases());const old=store?.getItem(LEGACY_FREE_ANALYSIS_KEY);return old?migrateLegacyFreeState(JSON.parse(old),this.cases()[0]?.id??''):null;}catch{this.storageAvailable.set(false);return null;}}
+ private hasCurrentMirror():boolean{try{return this.doc.defaultView?.localStorage.getItem(this.storageKey)!==null;}catch{return false;}}
+ private writeStored(state:FreeState):boolean{try{this.doc.defaultView?.localStorage.setItem(this.storageKey,JSON.stringify(state));return true;}catch{this.storageAvailable.set(false);return false;}}
  private opId(){return this.tabId+'-'+String(++this.operationSeq).padStart(8,'0');}
  private applyOperation(state:FreeState,op:StorageOperation):FreeState{
   const c=this.cases().find(c=>c.id===op.caseId);if(!c)return state;
@@ -228,7 +267,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   this.pendingOps.push(op);
   // Unique, transient operation records make rapid input durable even if a page reloads
   // before the cross-tab lock is acquired. They are removed after the committed state.
-  try{this.doc.defaultView?.localStorage.setItem(OP_PREFIX+op.id,JSON.stringify(op));}catch{this.storageAvailable.set(false);}
+  try{this.doc.defaultView?.localStorage.setItem(this.opPrefix+op.id,JSON.stringify(op));}catch{this.storageAvailable.set(false);}
   void this.drainStorage();
  }
  private readJournal():StorageOperation[]{
@@ -236,9 +275,9 @@ export class FreeAnalysisComponent implements OnDestroy {
    const store=this.doc.defaultView?.localStorage;if(!store)return [];
    const ops:StorageOperation[]=[];
    for(let i=0;i<store.length;i++){
-    const key=store.key(i);if(!key?.startsWith(OP_PREFIX))continue;
+    const key=store.key(i);if(!key?.startsWith(this.opPrefix))continue;
     try{
-     const raw=JSON.parse(store.getItem(key)??'null');if(!raw||typeof raw.id!=='string'||key!==OP_PREFIX+raw.id||raw.id.length>120||!Number.isFinite(raw.created)||!this.cases().some(c=>c.id===raw.caseId))continue;
+     const raw=JSON.parse(store.getItem(key)??'null');if(!raw||typeof raw.id!=='string'||key!==this.opPrefix+raw.id||raw.id.length>120||!Number.isFinite(raw.created)||!this.cases().some(c=>c.id===raw.caseId))continue;
      const barrier=typeof raw.barrier==='string'&&raw.barrier.length<=120?raw.barrier:'initial';
      if(raw.kind==='navigation'){ops.push({...raw,barrier,sourceId:typeof raw.sourceId==='string'?raw.sourceId:''});continue;}
      if(raw.kind==='account-reset'){ops.push({...raw,barrier});continue;}
@@ -256,14 +295,14 @@ export class FreeAnalysisComponent implements OnDestroy {
    const open=w.indexedDB.open('arapov-free-analysis-mutex',1);
    open.onupgradeneeded=()=>{if(!open.result.objectStoreNames.contains('lock'))open.result.createObjectStore('lock');};
    open.onerror=()=>reject(open.error);open.onblocked=()=>reject(new Error('lock unavailable'));
-   open.onsuccess=()=>{const db=open.result,tx=db.transaction('lock','readwrite'),store=tx.objectStore('lock'),request=store.get('state-v2');let value:StorageBatch;
-    const commit=(authority?:FreeState)=>{try{value=action(authority);store.put(value.state,'state-v2');}catch(e){tx.abort();reject(e);}};
+   open.onsuccess=()=>{const db=open.result,tx=db.transaction('lock','readwrite'),store=tx.objectStore('lock'),request=store.get(this.dbKey);let value:StorageBatch;
+    const commit=(authority?:FreeState)=>{try{value=action(authority);store.put(value.state,this.dbKey);}catch(e){tx.abort();reject(e);}};
     request.onsuccess=()=>{try{
      if(request.result){commit(restoreFreeState(JSON.stringify(request.result),this.cases()));return;}
      // Retain the old canonical record. If it exists, transfer only settled
      // journal and balance; v2 operations never touch the old generation.
-     let newMirror=false;try{newMirror=!!w.localStorage.getItem(FREE_ANALYSIS_KEY);}catch{}
-     if(newMirror){commit();return;}
+     let newMirror=false;try{newMirror=!!w.localStorage.getItem(this.storageKey);}catch{}
+     if(newMirror||this.intraday()){commit();return;}
      const legacy=store.get('state');
      legacy.onsuccess=()=>commit(legacy.result?migrateLegacyFreeState(legacy.result,this.cases()[0]?.id??''):undefined);
      legacy.onerror=()=>{tx.abort();reject(legacy.error);};
@@ -276,17 +315,17 @@ export class FreeAnalysisComponent implements OnDestroy {
   const w=this.doc.defaultView;if(!w)return action();
   // Both normal and fallback tabs share the same authoritative transaction database.
   // Web Locks additionally serializes the common case before database access.
-  if(w.navigator.locks?.request){try{return await w.navigator.locks.request(LOCK_KEY,{mode:'exclusive'},async()=>{if(w.indexedDB)try{return await this.databaseBatch(w,action);}catch(e){if(this.canonicalAvailable)throw e;}return action();});}catch(e){if(this.canonicalAvailable)throw e;}}
+  if(w.navigator.locks?.request){try{return await w.navigator.locks.request(this.lockKey,{mode:'exclusive'},async()=>{if(w.indexedDB)try{return await this.databaseBatch(w,action);}catch(e){if(this.canonicalAvailable)throw e;}return action();});}catch(e){if(this.canonicalAvailable)throw e;}}
   if(w.indexedDB){try{return await this.databaseBatch(w,action);}catch(e){if(this.canonicalAvailable)throw e;}}
   // Last-resort lease for restricted browsers; unique journal keys still reconcile.
   try{
    const store=w.localStorage,token=this.opId();
    for(let i=0;i<80;i++){
-    const raw=store.getItem(LOCK_KEY);let expires=0;try{expires=JSON.parse(raw??'null')?.expires??0;}catch{}
+    const raw=store.getItem(this.lockKey);let expires=0;try{expires=JSON.parse(raw??'null')?.expires??0;}catch{}
     if(expires<Date.now()){
-     store.setItem(LOCK_KEY,JSON.stringify({token,expires:Date.now()+2000}));
+     store.setItem(this.lockKey,JSON.stringify({token,expires:Date.now()+2000}));
      await new Promise<void>(r=>w.setTimeout(r,20+Math.random()*15));
-     if(JSON.parse(store.getItem(LOCK_KEY)??'null')?.token===token){try{return action();}finally{if(JSON.parse(store.getItem(LOCK_KEY)??'null')?.token===token)store.removeItem(LOCK_KEY);}}
+     if(JSON.parse(store.getItem(this.lockKey)??'null')?.token===token){try{return action();}finally{if(JSON.parse(store.getItem(this.lockKey)??'null')?.token===token)store.removeItem(this.lockKey);}}
     }
     await new Promise<void>(r=>w.setTimeout(r,20+Math.random()*30));
    }
@@ -315,8 +354,8 @@ export class FreeAnalysisComponent implements OnDestroy {
     if(!failed){
      try{
       const storage=this.doc.defaultView?.localStorage;
-      for(const id of ids)storage?.removeItem(OP_PREFIX+id);
-      if(!this.storageAvailable()&&storage?.getItem(FREE_ANALYSIS_KEY)===JSON.stringify(batch.state))this.storageAvailable.set(true);
+      for(const id of ids)storage?.removeItem(this.opPrefix+id);
+      if(!this.storageAvailable()&&storage?.getItem(this.storageKey)===JSON.stringify(batch.state))this.storageAvailable.set(true);
      }catch{this.storageAvailable.set(false);}
      this.syncStorage(batch.state,true);if(batch.changed)try{this.storageChannel?.postMessage(batch.state.revision??0);}catch{}
     }else if(batch.committedToIndexedDB){
@@ -381,44 +420,50 @@ export class FreeAnalysisComponent implements OnDestroy {
  private navigateSituation(c:ReplayCase|undefined){if(!c)return;this.navigationAlignment?.abort();this.navigationAlignment=preserveChartViewport(this.host.nativeElement,'.chart > svg',this.fullscreen()?'.analysis-shell':null,()=>this.selectCase(c.id));}
  nextSituation(){this.navigateSituation(this.nextCase());}
  previousSituation(){this.navigateSituation(this.previousCase());}
- reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c)this.update(advanceAttempt(this.attempt(),c,days));}
+ reveal(days:number){if(!this.revealAllowed())return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);const c=this.current();if(c){const h=this.intraday(),index=c.cutoffIndex+this.attempt().days;const step=h?frameAdvance(h,this.timeframe(),index,days)-index:days;this.update(advanceAttempt(this.attempt(),c,step));}}
  closePosition(){const r=this.result(),a=this.attempt();if(r?.status==='filled'&&!r.closed&&!r.entryBarUncertain&&a.days>=(this.plan()?.tradeStartDay??0)){this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.sltpOpen.set(null);this.update({...a,closedAtDay:a.days});}}
  reset(){this.sltpOpen.set(null);this.update(emptyAttempt(),true);this.resetAsk.set(false);this.changeMode('analysis');this.changeTool('crosshair');}
  x(i:number){return 12+(i+.5)*this.plotWidth/Math.max(1,this.rows().length);}
- rayEnd(a:Point,b:Point){const maxIndex=this.viewStart()+(this.plotRight-12)/this.plotWidth*this.rows().length-.5;const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
- xIndex(i:number){return this.x(i-this.viewStart());}
+ rayEnd(a:Point,b:Point){const maxIndex=this.canonicalIndex((this.plotRight-12)/this.plotWidth*this.rows().length-.5);const end=clippedRayEnd(a,b,maxIndex,this.range());return {x:this.xIndex(end.index),y:this.y(end.price)};}
+ private canonicalIndex(display:number){const b=this.visibleFrame();if(!b?.length)return this.viewStart()+display;
+  const i=Math.max(0,Math.min(b.length-1,Math.floor(display))),bar=b[i],next=b[Math.min(i+1,b.length-1)];return bar.end+(display-i)*(next===bar?Math.max(1,bar.end-bar.start+1):next.end-bar.end);}
+ private displayIndex(index:number){const b=this.visibleFrame();if(!b?.length)return index-this.viewStart();
+  if(index<=b[0].end)return (index-b[0].end)/Math.max(1,b[0].end-b[0].start+1);
+  const i=groupIndex(b,index);if(index>b.at(-1)!.end)return b.length-1+(index-b.at(-1)!.end)/Math.max(1,b.at(-1)!.end-b.at(-1)!.start+1);
+  const prev=b[i-1];return i-1+(index-prev.end)/Math.max(1,b[i].end-prev.end);}
+ xIndex(i:number){return this.x(this.displayIndex(i));}
  minPrice(a:number,b:number){return Math.min(a,b);}
  maxPrice(a:number,b:number){return Math.max(a,b);}
  zoneRect(a:Point,b:Point){return {x:Math.min(this.xIndex(a.index),this.xIndex(b.index)),y:Math.min(this.y(a.price),this.y(b.price)),width:Math.abs(this.xIndex(a.index)-this.xIndex(b.index)),height:Math.abs(this.y(a.price)-this.y(b.price))};}
  readonly canZoomIn=computed(()=>this.rows().length>15);
- readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),this.allRows().length)<this.allRows().length);
+ readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
- private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),this.allRows().length,direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
+ private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
- crosshairDate(){const p=this.cursor();return p?this.rows()[p.index-this.viewStart()]?.[0]??'':'';}
+ crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
- y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1,hi-lo)*this.pricePlotHeight;}
+ y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(this.timeframe()==='D1'?1:.01,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}
  fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
  money(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}
  signed(n:number){return (n>0?'+':'')+this.fmt(n);}
- shortDate(d:string){return this.lang==='en'?d.slice(5):d.slice(8)+'.'+d.slice(5,7);}
+ shortDate(d:string){const date=this.lang==='en'?d.slice(5,10):d.slice(8,10)+'.'+d.slice(5,7);return d.includes('T')?(this.svgWidth<350?d.slice(11,16):date+' '+d.slice(11,16)):date;}
  get geometricTool(){return this.mode()==='analysis'&&(this.tool()==='zone'||this.tool()==='trend');}
  private point(x:number,y:number,preview=false):Point|null{
   const c=this.current();if(!c||(this.mode()==='trade'&&!this.activeBoundary()))return null;
   const outside=x<12||x>this.plotRight||y<12||y>this.plotBottom;
-  if(this.geometricTool){if(outside&&!preview)return null;return brushPointFromPlot(x,y,this.svgWidth,this.rows().length,this.viewStart(),this.range(),this.plotBottom);}
+  if(this.geometricTool){if(outside&&!preview)return null;const p=brushPointFromPlot(x,y,this.svgWidth,this.rows().length,0,this.range(),this.plotBottom);return p?{...p,index:this.canonicalIndex(p.index)}:null;}
   if(outside)return null;
   if(x>this.candleRight&&this.mode()==='analysis'&&this.tool()!=='level')return null;
   const ix=Math.min(this.rows().length-1,Math.max(0,Math.floor((x-12)/this.plotWidth*this.rows().length)));
-  const {lo,hi}=this.range();const p=Math.max(1,Math.round(hi-(y-12)/this.pricePlotHeight*(hi-lo)));
-  return {index:this.viewStart()+ix,price:p};
+  const {lo,hi}=this.range();const scale=this.timeframe()==='D1'?1:100;const p=Math.max(.01,Math.round((hi-(y-12)/this.pricePlotHeight*(hi-lo))*scale)/scale);
+  return {index:Math.round(this.canonicalIndex(ix)),price:p};
  }
  get brushActive(){return this.mode()==='analysis'&&this.tool()==='brush';}
  brushPath(points:readonly Point[]){return points.map((p,i)=>(i?'L':'M')+this.xIndex(p.index)+' '+this.y(p.price)).join(' ');}
  private plotPoint(event:MouseEvent){const svg=event.currentTarget as SVGSVGElement;const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(m.inverse());}
- private getBrushPoint(event:PointerEvent){const c=this.current(),p=this.plotPoint(event);if(!c||!p)return null;return brushPointFromPlot(p.x,p.y,this.svgWidth,this.rows().length,this.viewStart(),this.range(),this.plotBottom);}
+ private getBrushPoint(event:PointerEvent){const c=this.current(),p=this.plotPoint(event);if(!c||!p)return null;const pt=brushPointFromPlot(p.x,p.y,this.svgWidth,this.rows().length,0,this.range(),this.plotBottom);return pt?{...pt,index:this.canonicalIndex(pt.index)}:null;}
  brushDown(event:PointerEvent){
   if(!this.brushActive||this.brushPointer!==null||!event.isPrimary||event.button!==0)return;
   const screen=this.plotPoint(event);if(!screen||screen.x<12||screen.x>this.plotRight||screen.y<12||screen.y>this.plotBottom)return;
@@ -456,10 +501,10 @@ export class FreeAnalysisComponent implements OnDestroy {
   const latest=c.cutoffIndex+this.attempt().days;let p=this.cursor()??{index:latest,price:c.candles[latest][4]};
   if(event.key==='Enter'||event.key===' '){if(!this.crosshairActive)this.place(p);return;}
   const {lo,hi,step}=this.range();
-  p={index:Math.min(latest,Math.max(this.viewStart(),p.index+(event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0))),price:Math.max(1,Math.min(hi,Math.max(lo,p.price+(event.key==='ArrowUp'?step/10:event.key==='ArrowDown'?-step/10:0))))};
+  p={index:Math.min(latest,Math.max(this.viewStart(),Math.round(this.canonicalIndex(Math.round(this.displayIndex(p.index))+(event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0))))),price:Math.max(1,Math.min(hi,Math.max(lo,p.price+(event.key==='ArrowUp'?step/10:event.key==='ArrowDown'?-step/10:0))))};
   this.cursor.set(p);
  }
- private finishDrawing(p:Point){this.cancelEdit();this.first.set(null);this.tool.set('crosshair');this.cursor.set({index:Math.max(this.viewStart(),Math.min(this.viewStart()+this.rows().length-1,Math.round(p.index))),price:p.price});}
+ private finishDrawing(p:Point){this.cancelEdit();this.first.set(null);this.tool.set('crosshair');this.cursor.set({index:Math.max(this.viewStart(),Math.min(this.current()!.cutoffIndex+this.attempt().days,Math.round(p.index))),price:p.price});}
  private place(p:Point){if(this.mode()==='trade'&&!this.activeBoundary())return;this.error.set(null);
   if(this.mode()==='trade'){this.tradePrice(p.price);return;}if(this.brushActive||this.crosshairActive)return;
   const a=this.attempt();const editing=this.editingMark();if(a.marks.length>=MAX_MARKS&&editing===null){this.error.set('maxMarks');return;}

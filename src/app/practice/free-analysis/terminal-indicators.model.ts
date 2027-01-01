@@ -1,13 +1,24 @@
 /** Only loaded after the learner selects an indicator in the terminal.
  * Inputs must contain exclusively already revealed OHLCV candles. */
 import type {MarketCandle} from '../market-chart-core';
-import {sma,ema,rsi,wilder,trueRange,type Values} from '../signal-lab/signal-lab.model';
+import {ema,rsi,wilder,trueRange,type Values} from '../signal-lab/signal-lab.model';
 import {TERMINAL_INDICATORS,INDICATOR_NAMES,type IndicatorSettings,type TerminalIndicator} from './terminal-indicators.config';
 export interface TerminalLine {id:string;label:string;color:string;values:Values;histogram?:true}
 export interface TerminalIndicatorResult {id:TerminalIndicator;name:string;overlay:boolean;lines:readonly TerminalLine[];levels:readonly number[];bounds?:readonly [number,number]}
 const color={ma:'#147ab8',ema:'#b66d23',bb:'#8c6bc0',rsi:'#187f9c',macd:'#2c75b1',signal:'#be8733',hist:'#378569',atr:'#995d9d'};
 // Use the same SMA/EMA/RSI/Wilder implementations as the existing educational
 // signal lab, but compute just the indicators selected by this learner.
+/** Linear rolling population variance for long intraday histories. Periodically
+ * rebase to the first price in the window to avoid cancellation on quiet bars. */
+function rolling(rows:readonly number[],n:number,variance=false):{mean:Values;sd:Values}{
+ const mean:(number|null)[]=Array(rows.length).fill(null),sd:(number|null)[]=Array(rows.length).fill(null);let origin=0,sum=0,squares=0;
+ for(let i=n-1;i<rows.length;i++){
+  if(i===n-1||(i-n+1)%256===0){origin=rows[i-n+1];sum=0;squares=0;for(let j=i-n+1;j<=i;j++){const d=rows[j]-origin;sum+=d;if(variance)squares+=d*d;}}
+  else{const add=rows[i]-origin,remove=rows[i-n]-origin;sum+=add-remove;if(variance)squares+=add*add-remove*remove;}
+  mean[i]=origin+sum/n;if(variance)sd[i]=Math.sqrt(Math.max(0,squares/n-(sum/n)**2));
+ }
+ return {mean,sd};
+}
 export function terminalIndicators(rows:readonly MarketCandle[],settings:IndicatorSettings):TerminalIndicatorResult[]{
  const enabled=TERMINAL_INDICATORS.filter(id=>settings[id].enabled);
  if(!enabled.length||!rows.length)return [];
@@ -18,10 +29,9 @@ export function terminalIndicators(rows:readonly MarketCandle[],settings:Indicat
   const p=settings[id],name=INDICATOR_NAMES[id];
   let lines:TerminalLine[]=[],overlay=false,levels:number[]=[],bounds:readonly [number,number]|undefined;
   if(id==='ma'||id==='ema'){
-   overlay=true;lines=[line(id,name+' '+p.period,id==='ma'?sma(cl,p.period):ema(cl,p.period),color[id])];
+   overlay=true;lines=[line(id,name+' '+p.period,id==='ma'?rolling(cl,p.period).mean:ema(cl,p.period),color[id])];
   }else if(id==='bb'){
-   overlay=true;const mid=sma(cl,p.period);
-   const sd=mid.map((m,i)=>m===null?null:Math.sqrt(cl.slice(i-p.period+1,i+1).reduce((sum,x)=>sum+(x-m)**2,0)/p.period));
+   overlay=true;const {mean:mid,sd}=rolling(cl,p.period,true);
    lines=[line('bb-upper','BB +',mid.map((m,i)=>m===null?null:m+p.deviation*sd[i]!),color.bb),
      line('bb-mid','BB '+p.period,mid,color.bb),line('bb-lower','BB −',mid.map((m,i)=>m===null?null:m-p.deviation*sd[i]!),color.bb)];
   }else if(id==='rsi'){

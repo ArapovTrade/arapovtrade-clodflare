@@ -2,7 +2,7 @@
  <div class="deal-title">{{ t.title }}</div>
  <p class="deal-intro">{{ t.intro }}</p>
  <div class="deal-head">
-  <div class="deal-date-nav"><button type="button" data-control="previous-date" [disabled]="index()===firstIndex" (click)="shiftDate(-1)" [attr.aria-label]="t.previousDate">‹</button><label>{{t.date}} <input class="deal-scenario" type="date" data-control="scenario" [attr.aria-label]="t.date" [min]="minDate" [max]="maxDate" [value]="startDate()" (change)="selectDate($event)"></label><button type="button" data-control="next-date" [disabled]="index()===lastIndex" (click)="shiftDate(1)" [attr.aria-label]="t.nextDate">›</button></div>
+  <div class="deal-date-nav"><button type="button" data-control="previous-date" [disabled]="index()===firstIndex" (click)="shiftDate(-1)" [attr.aria-label]="t.previousDate">‹</button><label>{{t.date}} <span class="deal-date-field"><span class="deal-date-display" aria-hidden="true">{{displayStartDate}}</span><input class="deal-scenario" type="date" data-control="scenario" [attr.aria-label]="t.date" [min]="minDate" [max]="maxDate" [value]="startDate()" (change)="selectDate($event)"></span></label><button type="button" data-control="next-date" [disabled]="index()===lastIndex" (click)="shiftDate(1)" [attr.aria-label]="t.nextDate">›</button></div>
   <span class="deal-tag">{{ t.step }} {{ p().step }} {{ t.of }} 6</span>
  </div>
  <div class="deal-steps" [attr.aria-label]="t.step">
@@ -44,6 +44,15 @@
      <text [attr.x]="left+5" [attr.y]="m.labelY">{{ m.label }} {{ formatPrice(m.price) }}</text>
     </g>
    }
+   @for (m of marks;track m.kind){
+    @if(canDrag(m.kind)){
+     <g class="price-handle" [class]="'price-handle '+m.kind" role="slider" tabindex="0" [attr.aria-label]="dragLabel+' '+m.label" [attr.aria-valuenow]="m.price" [attr.data-price-handle]="m.kind" (pointerdown)="beginDrag($event,m.kind)" (pointermove)="moveDrag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event,true)" (lostpointercapture)="endDrag($event,true)" (click)="$event.stopPropagation()" (keydown)="handleKey($event,m.kind)">
+      <circle class="handle-hit" [attr.cx]="left+plotW-13" [attr.cy]="y(m.price)" r="19"/>
+      <circle class="handle-dot" [attr.cx]="left+plotW-13" [attr.cy]="y(m.price)" r="8"/>
+      <path class="handle-arrows" [attr.d]="'M'+(left+plotW-17)+' '+(y(m.price)-2)+'l4 -3 4 3 M'+(left+plotW-17)+' '+(y(m.price)+2)+'l4 3 4 -3'"/>
+     </g>
+    }
+   }
    @if (fill(); as execution) {
     @if(execution.kind==='filled'&&eventX(execution.candle)>=0){<circle class="entry-dot" [attr.cx]="x(eventX(execution.candle))" [attr.cy]="y(execution.price)" r="5" [attr.aria-label]="t.actualEntry"/>}
    }
@@ -67,7 +76,7 @@
    <button type="button" data-control="skip" [class.selected]="p().side==='skip'" [attr.aria-pressed]="p().side==='skip'" (click)="chooseDirection('skip')">{{ t.skip }}</button>
   </div>
  } @else if(p().step===2){
-  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().level??''" (input)="field($event,'level')"></label></div>
+  <div class="deal-fields"><label>{{ t.level }}, USD<span class="price-stepper"><button type="button" [attr.aria-label]="nudgeDown" (click)="adjustPrice('level',-.10)" data-price-minus="level">−</button><input data-field="level" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().level??''" (input)="field($event,'level')"><button type="button" [attr.aria-label]="nudgeUp" (click)="adjustPrice('level',.10)" data-price-plus="level">+</button></span></label></div>
  } @else if(p().step===3){
   <div class="deal-choices reasons">
    @for(reason of t.reasons;track $index){ <button type="button" [attr.data-reason]="$index" [class.selected]="p().reason===$index" [attr.aria-pressed]="p().reason===$index" (click)="chooseReason($index)">{{ reason }}</button> }
@@ -82,8 +91,8 @@
    <button type="button" data-control="set-target" class="buy" [class.selected]="tool()==='target'" [attr.aria-pressed]="tool()==='target'" (click)="setTool('target')">{{ t.setTarget }}</button>
   </div>
   <div class="deal-fields">
-   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().stop??''" (input)="field($event,'stop')"></label>
-   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().target??''" (input)="field($event,'target')"></label>
+   <label>{{ t.stop }}, USD<span class="price-stepper"><button type="button" [attr.aria-label]="nudgeDown" (click)="adjustPrice('stop',-.10)" data-price-minus="stop">−</button><input data-field="stop" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().stop??''" (input)="field($event,'stop')"><button type="button" [attr.aria-label]="nudgeUp" (click)="adjustPrice('stop',.10)" data-price-plus="stop">+</button></span></label>
+   <label>{{ t.target }}, USD<span class="price-stepper"><button type="button" [attr.aria-label]="nudgeDown" (click)="adjustPrice('target',-.10)" data-price-minus="target">−</button><input data-field="target" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().target??''" (input)="field($event,'target')"><button type="button" [attr.aria-label]="nudgeUp" (click)="adjustPrice('target',.10)" data-price-plus="target">+</button></span></label>
    @if(ratio!==null){<small>{{ t.ratio }}: {{ format(ratio!) }}:1</small>}
   </div>
   @if(!canNext){<p class="deal-error" role="alert">{{ t.invalidStops }}</p>}
