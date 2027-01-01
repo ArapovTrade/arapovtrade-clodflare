@@ -39,7 +39,7 @@ export function migrateLegacyFreeState(data:unknown,caseId:string):FreeState {
  return {id:caseId,attempts:{},realizedNet:typeof old.realizedNet==='number'&&Number.isFinite(old.realizedNet)?old.realizedNet:0,
   journal:parseJournal(old.journal),journalSeries:CONTINUOUS_SERIES,tradeBarrier:'iex-history-2027'};
 }
-export function journalSymbol(caseId:string){return caseId.startsWith('iex-spy-')?'SPY':'BTC/USD';}
+export function journalSymbol(caseId:string){const m=/^iex-([a-z]+)-(?:d1|m5)-/.exec(caseId);return m?m[1].toUpperCase():'BTC/USD';}
 export function journalStats(rows:readonly JournalTrade[]){
  const start=rows[0]?.balanceBefore??FREE_EQUITY, end=rows.at(-1)?.balanceAfter??start;
  let peak=start,drawdown=0,win=0,loss=0,gains=0,losses=0;
@@ -69,8 +69,8 @@ export function extendFreeCase(c:ReplayCase,market:readonly ReplayCandle[]):Free
 }
 export function priceValid(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=1e9;}
 // Negative chart-local positions denote older real candles in the added prefix.
-export function startIndex(c:ReplayCase){if(c.id==='iex-spy-m5-2017-2025')return 0;return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
-export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...revealedSlice(c.candles,c.id==='iex-spy-m5-2017-2025'?0:Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
+export function startIndex(c:ReplayCase){if(/^iex-[a-z]+-m5-/.test(c.id))return 0;return Math.max(0,c.cutoffIndex+1-HISTORY_DAYS)-(c.historyBefore?.length??0);}
+export function visibleRows(c:ReplayCase,days:number):readonly ReplayCandle[]{return [...(c.historyBefore??[]),...revealedSlice(c.candles,/^iex-[a-z]+-m5-/.test(c.id)?0:Math.max(0,c.cutoffIndex+1-HISTORY_DAYS),c.cutoffIndex+Math.min(c.revealIndex-c.cutoffIndex,Math.max(0,Math.floor(days)))+1)];}
 function validBounds(side:TradeSide,reference:number,stop:number|null,target:number|null){
  const long=side==='long';
  return (stop===null||priceValid(stop)&&(long?stop<reference:stop>reference))&&(target===null||priceValid(target)&&(long?target>reference:target<reference));
@@ -184,7 +184,7 @@ export function openMarketTrade(a:FreeAttempt,c:ReplayCase,side:TradeSide,epoch:
  return withPrice({...noTrade(a),side,tradeEpoch:epoch,decisionChecked:hasDecision(a,c)},price,'entry');
 }
 function isPoint(v:any,c:ReplayCase,days:number):v is Point{return v&&Number.isInteger(v.index)&&v.index>=startIndex(c)&&v.index<=c.cutoffIndex+days&&priceValid(v.price);}
-export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):FreeState{
+export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[],retainedCaseIds:readonly string[]=[]):FreeState{
  const first=cases[0]?.id??'';const fallback={id:first,attempts:{}};
  if(!raw)return fallback;
  try {
@@ -242,6 +242,12 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[]):Fr
   }
   a.decisionChecked=hasDecision(a,c);a.completed=a.completed||(a.days===c.revealIndex-c.cutoffIndex&&a.decisionChecked);
   attempts[c.id]=a;
+ }
+ // A lazy, known inactive market keeps chart-only progress until its real
+ // candles are loaded and the normal validation above can run. Never restore
+ // an unknown market's positions without its actual history.
+ for(const id of retainedCaseIds){if(id===data.id||cases.some(c=>c.id===id))continue;const r=data.attempts[id];if(!r||typeof r!=='object')continue;
+  attempts[id]={...emptyAttempt(),days:Number.isInteger(r.days)&&r.days>=0?r.days:0,marks:Array.isArray(r.marks)?r.marks.slice(0,MAX_MARKS):[],viewWindow:r.viewWindow==='auto'||r.viewWindow===undefined?'auto':parseChartWindow(r.viewWindow),resetEpoch:typeof r.resetEpoch==='string'?r.resetEpoch:undefined,compared:r.compared===true,decisionChecked:r.decisionChecked===true,completed:r.completed===true};
  }
  const appliedOps=Array.isArray(data.appliedOps)?data.appliedOps.filter((id:unknown):id is string=>typeof id==='string'&&id.length<=120).slice(-128):[];
  const realizedNet=typeof data.realizedNet==='number'&&Number.isFinite(data.realizedNet)?data.realizedNet:0;

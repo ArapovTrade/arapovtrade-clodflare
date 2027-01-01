@@ -40,3 +40,21 @@ The same daily query above was restricted to SPY and grouped by `formatDateTime(
 - spy-m5-2023.csv: cefbeb1309802c75c3ea41ef484aacff0d3de130823565eb7cdccf9af1339d86
 - spy-m5-2024.csv: c49e6e2b0b8dd42a7d44b08c78d0f58fbbe115a9d33cfcb33f05ae42cb969a35
 - spy-m5-2025.csv: 3a29330a87e39828f79c405feac5f2ebda1730ec3f29d6688bbeaf7ceefe692d
+
+## Selectable instruments
+
+Additional IEX M5 trade aggregates use the same regular-session query above, 2022–2025, grouped by symbol and five-minute bar. NVDA starts 10 June 2024 and TSLA 25 August 2022 to avoid discontinuities from their documented stock splits (NVIDIA 10:1 and Tesla 3:1). No prices or volumes are synthesized or split-adjusted. The volume is IEX share volume, not market-wide volume; data is for educational simulations only.
+
+| Symbol | First | Last | Daily sessions | M5 bars | SHA-256 |
+|---|---|---|---:|---:|---|
+| QQQ | 2022-01-03 | 2025-12-31 | 1003 | 77874 | `60159568c535b98f110cd3d93ff018fefd38339300d8a17c765c934f2ccfa52c` |
+| AAPL | 2022-01-03 | 2025-12-31 | 1003 | 77860 | `0367df980284c6dc704dca83134c4ae25f574de0e49488ba7db18498cd18441c` |
+| NVDA | 2024-06-10 | 2025-12-31 | 392 | 30313 | `6f16c1529fcef63d1c8bed3c3402049b7f677a9bab18fbb64a19331ec76767c0` |
+| TSLA | 2022-08-25 | 2025-12-31 | 841 | 65239 | `1dd97b2fa0064a0739483287795427560914abcabaef6a714c4fbd60de7aa860` |
+| GLD | 2022-01-03 | 2025-12-31 | 1003 | 73474 | `828d83539ff0da9cf00e04736adfa99d90fe868e851a62d1a990212420568cef` |
+| USO | 2022-01-03 | 2025-12-31 | 1003 | 66605 | `a1405aba1856f2ebfb5c42b0bf2afcb0a75e1c0e19e390795baf7648fa6d2c55` |
+
+- m5-2022.csv: `a5f2c51543c7050efd890137791a51006ce1a80e59d91d9a6e397375d79463af`
+- m5-2023.csv: `77be7f0f3c7b04bbfb83be8fa47b508209da397b9a1f7386287870c2a66d43a5`
+- m5-2024.csv: `7b06c4b38d000d563f06642ea8a4e35b1fc84a8a9fbc7c0661a88c12d221d58d`
+- m5-2025.csv: `047ddf33aea5bdfe1bbf6987d9801889d4da3c5d3c9e192ccb226251212ea45b`

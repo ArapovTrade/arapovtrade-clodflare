@@ -92,6 +92,7 @@
 @media(min-width:1201px){
  .trainer-home-layout .author-page_main-block_text-block{justify-content:space-between;gap:16px;padding-top:12px}
  .trainer-home-layout .trainer-heading-group{margin:0}
+ .trainer-home-layout .trainer-heading-group .author-page_main-block_title-block{position:relative;top:clamp(14px,2.6vh,22px)}
  .trainer-home-layout .author-page_main-block_description{margin:0}
  .trainer-home-layout .author-page_main-block_description-text{color:#35586a!important;font-size:17px;line-height:1.55}
  .trainer-home-layout .trainer-copy-lead{display:block;font-size:19px;line-height:1.35;font-weight:600;color:#0c263a;margin-bottom:6px}

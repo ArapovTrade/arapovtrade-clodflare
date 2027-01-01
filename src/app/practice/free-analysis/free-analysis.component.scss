@@ -411,3 +411,85 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .mark-delete:hover .mark-delete-hit,.mark-delete:focus-visible .mark-delete-hit{fill:#fff0ed;stroke:#b53d38;stroke-width:.65}
 .drawing-tools .drawing-undo{font-weight:700}
 .drawing-tools .drawing-undo:not(:disabled){color:#b53d38}
+
+/* A compact native instrument selector, available on desktop and touch screens. */
+.chart-title .instrument-select{font-weight:700;font-family:inherit;font-size:inherit;line-height:1.2;color:var(--fa-ink);background:#fff;border:1px solid #a8cfe5;border-radius:5px;max-width:100%;padding:3px 2px;min-height:25px}
+.chart-title .active-timeframe{display:none}
+:host-context(.home-trainer-frame) .chart-title .instrument-select{font-size:12px;min-height:24px;max-width:70px}
+@media(max-width:650px){:host-context(.home-trainer-frame) .chart-title .instrument-select{font-size:11px;max-width:60px;padding:2px 0}}
+
+/* Fullscreen: primary plot uses the remaining viewport after all trading controls.
+ * Detailed explanations remain available in a disclosure instead of pushing
+ * playback and the account below the fold. At exceptionally small heights
+ * allow scrolling rather than clipping controls. */
+.terminal-details:not(.fullscreen-details){display:contents}
+.terminal-details:not(.fullscreen-details)>summary{display:none}
+.account-position{grid-template-columns:minmax(0,1fr) auto auto}
+.account-position .account-position-close{color:#b02f2b;min-width:28px;padding-inline:6px;font-size:18px;line-height:1}
+.account-position .account-position-close:hover{background:#fff0ed}
+.analysis-shell.fullscreen{display:flex;flex-direction:column;gap:5px;align-items:stretch;align-content:normal;overflow-y:auto;--fa-panel:#fff}
+.analysis-shell.fullscreen>*{flex:none}
+.analysis-shell.fullscreen .scenario-date{display:flex;justify-content:space-between;align-items:center;min-height:24px;font-size:.8rem}
+.analysis-shell.fullscreen .trade-controls,.analysis-shell.fullscreen .trade-row{height:36px;min-height:36px;grid-template-rows:36px}
+.analysis-shell.fullscreen .trade-row button{height:36px;min-height:36px;padding:3px 8px}
+.analysis-shell.fullscreen .chart-area.with-tools{flex:1 1 0;min-height:190px;align-items:stretch;grid-template-columns:42px minmax(0,1fr)}
+.analysis-shell.fullscreen .drawing-tools{height:min(100%,295px);grid-auto-rows:minmax(25px,1fr);gap:3px;align-self:start;padding:3px 0}
+.analysis-shell.fullscreen .drawing-tools button{width:40px;min-width:40px;height:auto;min-height:0;padding:0}
+.analysis-shell.fullscreen .drawing-tools .brush-icon{width:20px;height:20px}
+.analysis-shell.fullscreen .chart{display:flex;flex-direction:column;height:100%;min-height:0}
+.analysis-shell.fullscreen .chart>header,.analysis-shell.fullscreen .chart-price,.analysis-shell.fullscreen .indicator-legend{flex:none}
+.analysis-shell.fullscreen .chart>header{padding:3px 6px;min-height:36px}
+.analysis-shell.fullscreen .chart header .timeframe-toolbar .timeframe-button,.analysis-shell.fullscreen .chart header .zoom-controls button{width:32px;min-width:32px;height:32px;min-height:32px;padding:3px}
+.analysis-shell.fullscreen .chart header .zoom-controls{min-height:32px}
+.analysis-shell.fullscreen .chart header .fullscreen-toggle{position:static;min-height:32px;height:32px;min-width:32px;width:32px;box-shadow:none}
+.analysis-shell.fullscreen .chart>svg{flex:1 0 105px;min-height:105px;max-height:none;height:100%;width:100%;overflow:hidden}
+.analysis-shell.fullscreen .indicator-panel{flex:0 1 80px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.analysis-shell.fullscreen .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex-basis:66px}
+.analysis-shell.fullscreen .indicator-panel>header{flex:none;padding:2px 5px;min-height:0}
+.analysis-shell.fullscreen .indicator-panel>svg{flex:1 1 0;width:100%;height:100%;min-height:0}
+.analysis-shell.fullscreen .chart-price,.analysis-shell.fullscreen .indicator-legend{padding:2px 6px;font-size:12px;line-height:1.2}
+.analysis-shell.fullscreen .reveal>button{height:36px;min-height:36px;padding:4px 8px}
+.analysis-shell.fullscreen .demo-account{padding:5px 8px;gap:4px}
+.analysis-shell.fullscreen .account-header{min-height:24px;padding-bottom:3px}
+.analysis-shell.fullscreen .account-header-actions summary,.analysis-shell.fullscreen .account-header-actions .account-reset{min-height:25px!important;padding:3px 6px!important}
+.analysis-shell.fullscreen .account-totals>div{padding:1px 8px;gap:1px}
+.analysis-shell.fullscreen .account-positions{gap:2px}
+.analysis-shell.fullscreen .account-position button{min-height:29px;height:29px;padding:2px 6px}
+.analysis-shell.fullscreen .account-position .account-position-close{font-size:16px}
+.analysis-shell.fullscreen .fullscreen-details{border:1px solid #d9e7ef;border-radius:6px;padding:2px 6px;max-height:24vh;overflow:auto}
+.analysis-shell.fullscreen .fullscreen-details>summary{font-size:12px;color:var(--fa-blue);cursor:pointer;line-height:1.4}
+.analysis-shell.fullscreen .fullscreen-details[open]>*:not(summary){margin-top:4px}
+.analysis-shell.fullscreen .analysis-footer{gap:2px 6px;padding-top:2px;grid-template-columns:minmax(0,1fr) auto}
+.analysis-shell.fullscreen .analysis-footer>span[lang=en]{font-size:10px;line-height:1.2}
+.analysis-shell.fullscreen .analysis-footer .saving-note{font-size:10px}
+.analysis-shell.fullscreen .analysis-footer .reset{min-height:24px;padding:2px 6px;font-size:11px}
+@media(max-width:650px){
+ .analysis-shell.fullscreen .chart-area.with-tools{grid-template-columns:34px minmax(0,1fr)}
+ .analysis-shell.fullscreen .drawing-tools button{width:32px;min-width:32px}
+ .analysis-shell.fullscreen .chart header .timeframe-toolbar .timeframe-button{width:27px;min-width:27px;padding:0;font-size:11px}
+ .analysis-shell.fullscreen .chart header .chart-title{order:1;flex:1 1 56px}
+ .analysis-shell.fullscreen .chart header .fullscreen-toggle{order:2;margin-left:0}
+ .analysis-shell.fullscreen .chart header .zoom-controls{order:3;flex-basis:100%}
+ .analysis-shell.fullscreen .scenario{padding-right:0}
+ .analysis-shell.fullscreen .account-header-actions{width:auto}
+ .analysis-shell.fullscreen .account-totals{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .analysis-shell.fullscreen .account-totals>div{padding:1px 3px}
+ .analysis-shell.fullscreen .account-totals span{font-size:10px}
+ .analysis-shell.fullscreen .account-totals strong{font-size:12px}
+ .analysis-shell.fullscreen .analysis-footer .reset{grid-column:2;grid-row:1}
+}
+/* The account already lists every position: suppress the duplicate row
+ * under the plot only in fullscreen, and use two short columns on desktop. */
+.analysis-shell.fullscreen .marker-positions{display:none}
+.analysis-shell.fullscreen .scenario{padding-right:0}
+.analysis-shell.fullscreen .account-limit{font-size:11px;line-height:1.15}
+.analysis-shell.fullscreen .account-position-heading{font-size:11px;line-height:1.15}
+@media(min-width:800px){
+ .analysis-shell.fullscreen .account-positions{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 7px}
+ .analysis-shell.fullscreen .account-position-heading{grid-column:1/-1}
+}
+@media(max-width:799px){
+ .analysis-shell.fullscreen .account-header{gap:3px;min-height:22px}
+ .analysis-shell.fullscreen .account-totals span{font-size:10px}
+ .analysis-shell.fullscreen .account-position button{height:25px;min-height:25px}
+}

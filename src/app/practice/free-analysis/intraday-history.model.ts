@@ -1,8 +1,9 @@
 import type {ReplayCase,ReplayCandle} from '../replay/historical-replay.data';
+import {SPY_INTRADAY_ID,type MarketInstrument} from './market-instruments.config';
 import type {FreeState,FreeAttempt,FreeTrade,Mark,Point} from './free-analysis.model';
 export const TIMEFRAMES=['D1','H1','M15','M5'] as const;
 export type Timeframe=typeof TIMEFRAMES[number];
-export const INTRADAY_CASE_ID='iex-spy-m5-2017-2025';
+export const INTRADAY_CASE_ID=SPY_INTRADAY_ID;
 export const INTRADAY_STORAGE_KEY='arapov-free-analysis-v3';
 export const TIMEFRAME_KEY='arapov-terminal-timeframe-v1';
 export const INTRADAY_URL='/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json';
@@ -27,17 +28,32 @@ export function groupFrames(rows:readonly ReplayCandle[],tf:Timeframe):FrameBar[
  for(let i=1;i<=rows.length;i++)if(i===rows.length||key(rows[start][0],tf)!==key(rows[i][0],tf)){result.push({row:aggregate(rows,start,i-1,tf),start,end:i-1});start=i;}
  return result;
 }
-export function buildIntradayHistory(pack:unknown,daily:ReplayCase):IntradayHistory{
+function decodeMarketRows(pack:unknown,symbol:string,count:number):ReplayCandle[]{
  const p=pack as {schema:number;symbol:string;timezone:string;resolution:number;priceScale:number;rows:number[][]};
- if(p?.schema!==1||p.symbol!=='SPY'||p.timezone!=='America/New_York'||p.resolution!==5||p.priceScale!==10000||!Array.isArray(p.rows)||p.rows.length!==175682)throw Error('Invalid historical data');
- let previous=-1;const rows:ReplayCandle[]=p.rows.map(r=>{
+ if(p?.schema!==1||p.symbol!==symbol||p.timezone!=='America/New_York'||p.resolution!==5||p.priceScale!==10000||!Array.isArray(p.rows)||p.rows.length!==count)throw Error('Invalid historical data');
+ let previous=-1;return p.rows.map(r=>{
   if(!Array.isArray(r)||r.length!==6||!r.every(Number.isSafeInteger)||r[0]<=previous||r[0]%5||r[3]<=0||r[3]>Math.min(r[1],r[4])||r[2]<Math.max(r[1],r[4])||r[5]<=0)throw Error('Invalid historical candle');previous=r[0];
   const t=stamp(r[0]),time=Number(t.slice(11,13))*60+Number(t.slice(14,16));if(time<570||time>955)throw Error('Invalid market session');
   return [t,r[1]/10000,r[2]/10000,r[3]/10000,r[4]/10000,r[5]];
  });
- const d=groupFrames(rows,'D1');if(d.length!==daily.candles.length||d.some((b,i)=>b.row.some((v,j)=>v!==daily.candles[i][j])))throw Error('Intraday history does not reproduce daily data');
+}
+function historyFromRows(rows:readonly ReplayCandle[],daily:ReplayCase,id:string,d=groupFrames(rows,'D1')):IntradayHistory{
  const cutoffIndex=d[daily.cutoffIndex].end,revealIndex=rows.length-1;
- return {master:{...daily,id:INTRADAY_CASE_ID,candles:rows,cutoffIndex,revealIndex,publishedAt:rows[cutoffIndex][0]},frames:{D1:d,H1:groupFrames(rows,'H1'),M15:groupFrames(rows,'M15'),M5:groupFrames(rows,'M5')}};
+ return {master:{...daily,id,candles:rows,cutoffIndex,revealIndex,publishedAt:rows[cutoffIndex][0]},frames:{D1:d,H1:groupFrames(rows,'H1'),M15:groupFrames(rows,'M15'),M5:groupFrames(rows,'M5')}};
+}
+export function buildIntradayHistory(pack:unknown,daily:ReplayCase):IntradayHistory{
+ const rows=decodeMarketRows(pack,'SPY',175682),d=groupFrames(rows,'D1');
+ if(d.length!==daily.candles.length||d.some((b,i)=>b.row.some((v,j)=>v!==daily.candles[i][j])))throw Error('Intraday history does not reproduce daily data');
+ return historyFromRows(rows,daily,INTRADAY_CASE_ID,d);
+}
+export function buildInstrumentHistory(pack:unknown,instrument:MarketInstrument,template:ReplayCase):IntradayHistory{
+ const rows=decodeMarketRows(pack,instrument.symbol,instrument.count),d=groupFrames(rows,'D1'),candles=d.map(x=>x.row);
+ if(d.length!==instrument.days||candles[0]?.[0]!==instrument.start||candles.at(-1)?.[0]!==instrument.end||d.length<=100)throw Error('Incorrect instrument coverage');
+ const cutoffIndex=99,first=candles[cutoffIndex],future=candles.slice(cutoffIndex+1),end=future.at(-1)!;
+ const low=future.reduce((a,b)=>b[3]<a[3]?b:a),high=future.reduce((a,b)=>b[2]>a[2]?b:a);
+ const title={ru:instrument.symbol,uk:instrument.symbol,en:instrument.symbol};
+ const daily:ReplayCase={...template,id:instrument.id,symbol:instrument.symbol,sourceSymbol:instrument.symbol,title,originalTitle:title,candles,cutoffIndex,revealIndex:candles.length-1,publishedAt:first[0],outcome:{...template.outcome,id:instrument.id,publishedAt:end[0]},stats:{initialClose:first[4],firstStepClose:future[0][4],endClose:end[4],windowLow:low[3],windowHigh:high[2],changePct:(end[4]/first[4]-1)*100,lowDate:low[0],highDate:high[0]}};
+ return historyFromRows(rows,daily,instrument.id,d);
 }
 export function groupIndex(bars:readonly FrameBar[],index:number){let lo=0,hi=bars.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(bars[mid].end<index)lo=mid+1;else hi=mid;}return lo;}
 /** The currently open coarse candle is built from revealed M5 candles only. */

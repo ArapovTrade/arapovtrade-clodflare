@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {buildSync} from 'esbuild';
-const code=buildSync({stdin:{contents:"export * from './intraday-history.model';export * from './free-analysis.model';export * from './continuous-history.data';export * from './terminal-indicators.model';export * from './terminal-indicators.config';",resolveDir:process.cwd()+'/src/app/practice/free-analysis',loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
+const code=buildSync({stdin:{contents:"export * from './intraday-history.model';export * from './market-instruments.config';export * from './free-analysis.model';export * from './continuous-history.data';export * from './terminal-indicators.model';export * from './terminal-indicators.config';",resolveDir:process.cwd()+'/src/app/practice/free-analysis',loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const m={exports:{}};new Function('module','exports',code)(m,m.exports);const {buildIntradayHistory,continuousCase,groupIndex,framePrefix,frameAdvance,migrateDailyToIntraday,emptyAttempt,restoreFreeState,openDemoTrade,evaluateFree,planFor,withPrice,parseJournal,terminalIndicators,defaultIndicatorSettings,TERMINAL_INDICATORS,INTRADAY_URL}=m.exports;
 const bytes=readFileSync('public'+INTRADAY_URL);const h=buildIntradayHistory(JSON.parse(bytes),continuousCase);
 test('actual M5 data exactly reproduces all daily OHLC and volume; no gaps are synthesized',()=>{
@@ -15,3 +15,24 @@ test('daily position, balance, mark and exact visible price migrate without chan
 test('all intraday journal timestamps survive serialization and indicators stay causal',()=>{
  const row={id:'1',series:'1',caseId:h.master.id,side:'long',entryDate:'2022-06-15T10:00',exitDate:'2022-06-15T10:05',entry:100,exit:102,net:2,fees:0,balanceBefore:10000,balanceAfter:10002,reason:'manual'};assert.deepEqual(parseJournal([row]),[row]);const s=defaultIndicatorSettings();for(const id of TERMINAL_INDICATORS)s[id].enabled=true;const a=terminalIndicators(h.master.candles.slice(0,10000),s),b=terminalIndicators(h.master.candles.slice(0,10001),s);for(let i=0;i<a.length;i++)for(let j=0;j<a[i].lines.length;j++)assert.deepEqual(a[i].lines[j].values,b[i].lines[j].values.slice(0,10000));
 });
+
+ test('six additional markets use verified real M5 data, synchronized timeframes, and lazy chart rehydration',()=>{
+ const {MARKET_INSTRUMENTS,buildInstrumentHistory,MARKET_CASE_IDS,journalSymbol,switchDemoCase}=m.exports;
+ for(const instrument of MARKET_INSTRUMENTS.slice(1)){
+  const raw=readFileSync('public'+instrument.url),pack=JSON.parse(raw);
+  assert.equal(createHash('sha256').update(raw).digest('hex').slice(0,15),instrument.url.match(/-([a-f0-9]{15})\.json$/)[1]);
+  const history=buildInstrumentHistory(pack,instrument,continuousCase);
+  assert.equal(history.master.symbol,instrument.symbol);assert.equal(history.master.candles.length,instrument.count);
+  assert.equal(history.frames.D1.length,instrument.days);assert.equal(history.frames.D1[0].row[0],instrument.start);assert.equal(history.frames.D1.at(-1).row[0],instrument.end);
+  assert.equal(journalSymbol(history.master.id),instrument.symbol);
+  const total=history.master.candles.reduce((s,r)=>s+r[5],0);
+  for(const tf of ['D1','H1','M15','M5'])assert.equal(history.frames[tf].reduce((s,r)=>s+r.row[5],0),total);
+  const s={id:h.master.id,attempts:{[h.master.id]:openDemoTrade(emptyAttempt(),h.master,'long','spy-position'),[history.master.id]:{...emptyAttempt(),days:1,marks:[{kind:'level',price:history.master.candles[history.master.cutoffIndex][4],createdDays:0}]}},tradeBarrier:'start',realizedNet:10};
+  const switched=switchDemoCase(s,[h.master,history.master],history.master.id,'next','start');
+  assert.equal(switched.id,history.master.id);assert.equal(switched.attempts[h.master.id].side,null);assert.equal(switched.journal?.[0]?.caseId,h.master.id);
+  const lazy=restoreFreeState(JSON.stringify(switched),[history.master],MARKET_CASE_IDS);
+  assert.equal(lazy.attempts[h.master.id].side,null);assert.equal(lazy.realizedNet,switched.realizedNet);
+  const restored=restoreFreeState(JSON.stringify(lazy),[history.master,h.master],MARKET_CASE_IDS);
+  assert.equal(restored.attempts[history.master.id].marks.length,1);assert.deepEqual(restored.journal,switched.journal);
+ }
+ });
