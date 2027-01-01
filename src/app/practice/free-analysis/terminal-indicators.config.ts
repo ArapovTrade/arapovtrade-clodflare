@@ -1,14 +1,16 @@
 export const TERMINAL_INDICATORS=['ma','ema','bb','rsi','macd','atr'] as const;
 export type TerminalIndicator=typeof TERMINAL_INDICATORS[number];
+export const TERMINAL_OSCILLATORS=['rsi','macd','atr'] as const;
+export const MAX_OSCILLATORS=2;
 export type IndicatorParam='period'|'deviation'|'fast'|'slow'|'signal';
 export interface IndicatorSetting {enabled:boolean;period:number;deviation:number;fast:number;slow:number;signal:number}
 export type IndicatorSettings=Record<TerminalIndicator,IndicatorSetting>;
 export const INDICATOR_KEY='arapov-terminal-indicators-v1';
 export const INDICATOR_NAMES:Record<TerminalIndicator,string>={ma:'MA',ema:'EMA',bb:'Bollinger Bands',rsi:'RSI',macd:'MACD',atr:'ATR'};
 export const INDICATOR_COPY={
- ru:{title:'Индикаторы',period:'Период',deviation:'Отклонение',fast:'Быстрая',slow:'Медленная',signal:'Сигнальная',loading:'Загрузка индикаторов…',retry:'Повторить',noData:'Недостаточно открытых свечей',clear:'Отключить все',add:'Добавить'},
- uk:{title:'Індикатори',period:'Період',deviation:'Відхилення',fast:'Швидка',slow:'Повільна',signal:'Сигнальна',loading:'Завантаження індикаторів…',retry:'Повторити',noData:'Недостатньо відкритих свічок',clear:'Вимкнути всі',add:'Додати'},
- en:{title:'Indicators',period:'Period',deviation:'Deviation',fast:'Fast',slow:'Slow',signal:'Signal',loading:'Loading indicators…',retry:'Retry',noData:'Not enough revealed candles',clear:'Disable all',add:'Add'}
+ ru:{title:'Индикаторы',period:'Период',deviation:'Отклонение',fast:'Быстрая',slow:'Медленная',signal:'Сигнальная',loading:'Загрузка индикаторов…',retry:'Повторить',noData:'Недостаточно открытых свечей',clear:'Отключить все',add:'Добавить',oscillatorLimit:'Не более двух осцилляторов одновременно'},
+ uk:{title:'Індикатори',period:'Період',deviation:'Відхилення',fast:'Швидка',slow:'Повільна',signal:'Сигнальна',loading:'Завантаження індикаторів…',retry:'Повторити',noData:'Недостатньо відкритих свічок',clear:'Вимкнути всі',add:'Додати',oscillatorLimit:'Не більше двох осциляторів одночасно'},
+ en:{title:'Indicators',period:'Period',deviation:'Deviation',fast:'Fast',slow:'Slow',signal:'Signal',loading:'Loading indicators…',retry:'Retry',noData:'Not enough revealed candles',clear:'Disable all',add:'Add',oscillatorLimit:'Up to two oscillators at once'}
 } as const;
 export function defaultIndicatorSettings():IndicatorSettings{
  return Object.fromEntries(TERMINAL_INDICATORS.map(id=>[id,{enabled:false,period:id==='rsi'||id==='atr'?14:20,deviation:2,fast:12,slow:26,signal:9}])) as IndicatorSettings;
@@ -23,8 +25,11 @@ export function normalizeIndicatorSettings(raw:unknown):IndicatorSettings{
   d.deviation=bounded(r.deviation,2,.1,5,false);d.fast=bounded(r.fast,12,2,249);d.slow=bounded(r.slow,26,3,250);
   if(d.fast>=d.slow)d.fast=d.slow-1;d.signal=bounded(r.signal,9,2,100);
  }
+ let count=0;for(const id of TERMINAL_OSCILLATORS){if(defaults[id].enabled&&++count>MAX_OSCILLATORS)defaults[id].enabled=false;}
  return defaults;
 }
+export function oscillatorCount(settings:IndicatorSettings):number{return TERMINAL_OSCILLATORS.filter(id=>settings[id].enabled).length;}
+export function canEnableIndicator(settings:IndicatorSettings,id:TerminalIndicator):boolean{return settings[id].enabled||!TERMINAL_OSCILLATORS.some(o=>o===id)||oscillatorCount(settings)<MAX_OSCILLATORS;}
 export function changeIndicatorParam(settings:IndicatorSettings,id:TerminalIndicator,param:IndicatorParam,value:number):IndicatorSettings{
  const d={...settings[id]};
  if(param==='period')d.period=bounded(value,d.period,2,250);

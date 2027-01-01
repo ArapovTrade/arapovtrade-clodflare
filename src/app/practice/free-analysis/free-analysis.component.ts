@@ -1,9 +1,9 @@
 import {candleGlyph} from '../market-chart-core';
-import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
+import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,canEnableIndicator,oscillatorCount,MAX_OSCILLATORS,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
 import type * as IndicatorEngine from './terminal-indicators.model';
 import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,INTRADAY_URL,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
-import {Component,Input,ElementRef,ViewChild,inject,signal,computed,OnDestroy} from '@angular/core';
+import {Component,Input,ElementRef,ViewChild,viewChildren,effect,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
@@ -47,6 +47,8 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly indicatorLoading=signal(false);readonly indicatorFailed=signal(false);
  get indicatorCopy(){return INDICATOR_COPY[this.lang];}
  readonly activeIndicatorCount=computed(()=>this.indicatorIds.filter(id=>this.indicatorSettings()[id].enabled).length);
+ readonly oscillatorLimitReached=computed(()=>oscillatorCount(this.indicatorSettings())>=MAX_OSCILLATORS);
+ indicatorCanToggle(id:TerminalIndicator){return canEnableIndicator(this.indicatorSettings(),id); }
  private async loadIndicatorEngine(){
   if(this.indicatorEngine()||this.indicatorLoading()||this.disposed)return;
   this.indicatorLoading.set(true);this.indicatorFailed.set(false);
@@ -56,6 +58,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  retryIndicators(){void this.loadIndicatorEngine();}
  toggleIndicatorMenu(){this.indicatorMenu.update(v=>!v);}
  toggleIndicator(id:TerminalIndicator){
+  if(!this.indicatorCanToggle(id))return;
   this.indicatorSettings.update(s=>({...s,[id]:{...s[id],enabled:!s[id].enabled}}));this.saveIndicators();
   if(this.activeIndicatorCount())void this.loadIndicatorEngine();
  }
@@ -73,10 +76,26 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly visibleIndicators=computed(()=>{const m=this.indicatorEngine(),r=this.indicatorResults();return m&&r.length?m.indicatorVisible(r,this.rows().length):[];});
  readonly overlayPrices=computed(()=>this.visibleIndicators().filter(r=>r.overlay).flatMap(r=>r.lines.flatMap(l=>l.values.filter((v):v is number=>v!==null))));
  readonly indicatorOverlays=computed(()=>{const m=this.indicatorEngine();return m?this.visibleIndicators().filter(r=>r.overlay).map(r=>({...r,lines:r.lines.map(l=>({...l,path:m.indicatorPath(l.values,i=>this.x(i),v=>this.y(v)),last:l.values.at(-1)??null}))})):[];});
+ // The oscillator SVG receives the actual allocated height, while sharing the
+ // price chart's x-coordinates. Labels are rendered without letterbox shrinkage.
+ private readonly indicatorPlotRefs=viewChildren<ElementRef<SVGSVGElement>>('indicatorPlot');
+ private readonly indicatorPlotHeights=signal<Record<string,number>>({});
+ private readonly observeIndicatorPlots=effect(onCleanup=>{
+  const refs=this.indicatorPlotRefs();if(!refs.length||typeof ResizeObserver==='undefined')return;
+  const observer=new ResizeObserver(entries=>{
+   if(this.disposed)return;
+   const current=this.indicatorPlotHeights();let next=current;
+   for(const entry of entries){const id=entry.target.getAttribute('data-panel-id'),height=Math.round(entry.contentRect.height);if(id&&height>12&&current[id]!==height){if(next===current)next={...current};next[id]=height;}}
+   if(next!==current)this.indicatorPlotHeights.set(next);
+  });
+  refs.forEach(ref=>observer.observe(ref.nativeElement));onCleanup(()=>observer.disconnect());
+ });
  readonly indicatorPanels=computed(()=>{const m=this.indicatorEngine();if(!m)return [];
   return this.visibleIndicators().filter(r=>!r.overlay).map(r=>{
-   const [lo,hi]=m.indicatorPanelRange(r),y=(v:number)=>9+(hi-v)/Math.max(1e-12,hi-lo)*90;
-   return {...r,noData:r.lines.every(l=>(l.values.at(-1)??null)===null),ticks:[...new Set([hi,...r.levels.filter(v=>v>lo&&v<hi),lo])].map(value=>({value,y:y(value)})),
+   const height=this.indicatorPlotHeights()[r.id]??110,pad=Math.min(10,Math.max(3,height*.09)),axisFontSize=height<35?8.5:10;
+   const [lo,hi]=m.indicatorPanelRange(r),y=(v:number)=>pad+(hi-v)/Math.max(1e-12,hi-lo)*Math.max(1,height-2*pad);
+   const innerLevels=r.levels.filter(v=>v>lo&&v<hi),levels=r.id==='rsi'&&height<50&&innerLevels.length?innerLevels:[...new Set([hi,...innerLevels,lo])];
+   return {...r,height,axisFontSize,noData:r.lines.every(l=>(l.values.at(-1)??null)===null),ticks:levels.map(value=>({value,y:y(value),labelY:Math.max(axisFontSize,Math.min(height-1,y(value)+axisFontSize*.35))})),
     lines:r.lines.map(l=>({...l,last:l.values.at(-1)??null,path:l.histogram?'':m.indicatorPath(l.values,i=>this.x(i),y),
      positive:l.histogram?m.histogramPath(l.values,true,i=>this.x(i),y):'',negative:l.histogram?m.histogramPath(l.values,false,i=>this.x(i),y):''}))};
   });

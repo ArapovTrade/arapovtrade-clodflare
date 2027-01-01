@@ -18,7 +18,7 @@
 
 <div class="chart-area with-tools">
 <div class="drawing-tools" role="group" [attr.aria-label]="t.analysis">
-<button type="button" class="indicator-toggle" [class.active]="indicatorMenu()" [class.indicators-on]="activeIndicatorCount()>0" [attr.aria-expanded]="indicatorMenu()" [attr.aria-label]="indicatorCopy.title" [title]="indicatorCopy.title" aria-controls="free-analysis-indicator-settings" (click)="toggleIndicatorMenu()"><span aria-hidden="true">ƒx</span>@if(activeIndicatorCount()){<sup>{{activeIndicatorCount()}}</sup>}</button>
+<button type="button" class="indicator-toggle" [class.active]="indicatorMenu()" [class.indicators-on]="activeIndicatorCount()>0" [attr.aria-expanded]="indicatorMenu()" [attr.aria-label]="indicatorCopy.title" [title]="indicatorCopy.title" aria-controls="free-analysis-indicator-settings" (click)="toggleIndicatorMenu()"><span aria-hidden="true">ƒx</span></button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='level'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='level'" [attr.aria-label]="t.level" [title]="t.level" (click)="changeTool('level')">━</button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='trend'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='trend'" [attr.aria-label]="t.trend" [title]="t.trend" (click)="changeTool('trend')">╱</button>
 <button type="button" [class.active]="mode()==='analysis'&&tool()==='zone'" [attr.aria-pressed]="mode()==='analysis'&&tool()==='zone'" [attr.aria-label]="t.zone" [title]="t.zone" (click)="changeTool('zone')"><svg class="brush-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6h3M4 6v3m16 9h-3m3 0v-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -105,10 +105,11 @@
 @if(indicatorMenu()){
  <div class="indicator-settings" id="free-analysis-indicator-settings">
   <div class="indicator-settings-head"><strong>{{indicatorCopy.title}}</strong><div class="indicator-actions"><button type="button" class="indicator-clear" (click)="disableIndicators()" [disabled]="activeIndicatorCount()===0">{{indicatorCopy.clear}}</button><button type="button" class="indicator-add" (click)="indicatorMenu.set(false)">{{indicatorCopy.add}}</button></div></div>
+  @if(oscillatorLimitReached()){<p class="indicator-status" role="status">{{indicatorCopy.oscillatorLimit}}</p>}
   <div class="indicator-options">
    @for(id of indicatorIds;track id){
     <div class="indicator-option" [class.selected]="indicatorSettings()[id].enabled">
-     <label class="indicator-choice"><input type="checkbox" [checked]="indicatorSettings()[id].enabled" (change)="toggleIndicator(id)" [attr.data-indicator-toggle]="id"><b>{{indicatorNames[id]}}</b></label>
+     <label class="indicator-choice"><input type="checkbox" [checked]="indicatorSettings()[id].enabled" [disabled]="!indicatorCanToggle(id)" (change)="toggleIndicator(id)" [attr.data-indicator-toggle]="id"><b>{{indicatorNames[id]}}</b></label>
      @if(indicatorSettings()[id].enabled){
       @if(id==='macd'){
        <div class="indicator-parameters">
@@ -135,8 +136,9 @@
   <header class="indicator-panel-header"><strong>{{panel.name}}</strong><div class="indicator-legend">
    @for(line of panel.lines;track line.id){<span [style.color]="line.color">{{line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
   </div></header>
-  <svg [attr.viewBox]="'0 0 '+svgWidth+' 110'" role="img" [attr.aria-label]="panel.name">
-   @for(tick of panel.ticks;track $index){<line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/><text class="axis" [attr.x]="plotRight+5" [attr.y]="tick.y+4">{{fmt(tick.value)}}</text>}
+  <svg #indicatorPlot [attr.data-panel-id]="panel.id" [attr.viewBox]="'0 0 '+svgWidth+' '+panel.height" preserveAspectRatio="none" role="img" [attr.aria-label]="panel.name">
+   @for(i of dateTicks();track i){<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="0" [attr.y2]="panel.height"/>}
+   @for(tick of panel.ticks;track $index){<line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/><text class="axis" [attr.x]="plotRight+5" [attr.y]="tick.labelY" [style.font-size.px]="panel.axisFontSize">{{fmt(tick.value)}}</text>}
    @for(line of panel.lines;track line.id){
     @if(line.histogram){<path class="indicator-hist positive-hist" [attr.d]="line.positive" [attr.stroke-width]="candleWidth*.7"/><path class="indicator-hist negative-hist" [attr.d]="line.negative" [attr.stroke-width]="candleWidth*.7"/>}
     @else{<path class="indicator-line" [attr.stroke]="line.color" [attr.d]="line.path" [attr.data-indicator-line]="line.id"/>}

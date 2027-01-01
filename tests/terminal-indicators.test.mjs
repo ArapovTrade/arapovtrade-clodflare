@@ -5,7 +5,7 @@ import path from 'node:path';
 const dir=path.resolve('src/app/practice/free-analysis');
 const code=buildSync({stdin:{contents:"export * from './terminal-indicators.model';export * from './terminal-indicators.config';export * from './continuous-history.data';",resolveDir:dir,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const m={exports:{}};new Function('module','exports',code)(m,m.exports);
-const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,continuousCandles,TERMINAL_INDICATORS}=m.exports;
+const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,continuousCandles,TERMINAL_INDICATORS,canEnableIndicator,oscillatorCount}=m.exports;
 function all(){const s=defaultIndicatorSettings();for(const id of TERMINAL_INDICATORS)s[id].enabled=true;return s}
 function close(a,b){assert.ok(Math.abs(a-b)<1e-9, a+' != '+b)}
 test('disabled by default, independently selectable six indicators, malformed preferences normalized',()=>{
@@ -45,4 +45,10 @@ test('SVG paths resume at gaps and draw positive and negative histogram bars ind
  assert.equal(indicatorPath([null,1,2,null,3],i=>i,v=>v),'M1.00 1.00 L2.00 2.00 M4.00 3.00');
  assert.equal(histogramPath([1,-2,0,null],true,i=>i,v=>v),'M0.00 0.00V1.00');
  assert.equal(histogramPath([1,-2,0,null],false,i=>i,v=>v),'M1.00 0.00V-2.00');
+});
+
+test('at most two oscillators can be enabled while overlays remain available',()=>{
+ const initial=defaultIndicatorSettings();initial.rsi.enabled=true;initial.macd.enabled=true;
+ assert.equal(oscillatorCount(initial),2);assert.equal(canEnableIndicator(initial,'atr'),false);assert.equal(canEnableIndicator(initial,'rsi'),true);assert.equal(canEnableIndicator(initial,'bb'),true);
+ initial.atr.enabled=true;initial.ma.enabled=true;const restored=normalizeIndicatorSettings(initial);assert.equal(oscillatorCount(restored),2);assert.equal(restored.atr.enabled,false);assert.equal(restored.ma.enabled,true);restored.rsi.enabled=false;assert.equal(canEnableIndicator(restored,'atr'),true);
 });

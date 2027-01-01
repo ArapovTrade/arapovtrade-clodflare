@@ -214,8 +214,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 
 /* Indicator panes belong to the replay chart, never to the page outside it. */
 .drawing-tools .indicator-toggle{position:relative;font:700 italic 1.12rem system-ui,sans-serif;color:#1b6e9f}
-.indicator-toggle sup{position:absolute;top:3px;right:3px;font:700 9px system-ui,sans-serif;color:#176ea8;background:#e3f3fb;border-radius:50%;min-width:12px;height:12px}
-.indicator-toggle.active sup{color:#004b76;background:#fff}.indicator-toggle.indicators-on:not(.active){background:#e3f3fb;border-color:#8ec2e3}
+.indicator-toggle.indicators-on:not(.active){background:#e3f3fb;border-color:#8ec2e3}
 .indicator-line{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;vector-effect:non-scaling-stroke}
 .indicator-overlay-line[data-indicator-line="bb-mid"]{stroke-dasharray:3 3}
 .indicator-hist{fill:none;pointer-events:none;opacity:.70}.positive-hist{stroke:var(--fa-up)}.negative-hist{stroke:var(--fa-down)}
@@ -235,7 +234,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .indicator-panel{border-top:1px solid var(--fa-border);min-width:0;background:var(--fa-chart)}
 .chart .indicator-panel-header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 8px;background:var(--fa-panel);font-size:.75rem}
 .chart .indicator-panel-header strong{font-size:.80rem}.indicator-panel-header .indicator-legend{padding:0;background:transparent;justify-content:flex-end}
-.chart .indicator-panel svg{display:block;width:100%;height:auto;max-height:140px;min-height:82px;touch-action:auto}
+.chart .indicator-panel svg{display:block;width:100%;height:110px;max-height:140px;min-height:82px;touch-action:auto}.chart .indicator-panel svg .axis{font-size:10px}
 .indicator-status{font-size:.75rem;color:var(--fa-text);padding:5px 8px;margin:0}
 @media(max-width:420px){.indicator-options{grid-template-columns:1fr}.indicator-choice{min-height:34px}.indicator-settings{padding:6px}.indicator-legend{font-size:.72rem}.chart .indicator-panel svg{min-height:100px}}
 
@@ -317,7 +316,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 /* Homepage: fixed-height live panel, no internal scrolling. The complete
  * account, individual SL/TP controls and detailed trade review remain in fullscreen. */
 :host-context(.home-trainer-frame){height:100%;display:block;--fa-panel:#fff}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen){height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;position:relative}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen){height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;position:relative}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen)>.scenario,
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen)>.instruction-slot,
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen)>.trade-controls,
@@ -335,17 +334,21 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header,
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart-price,
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-legend{flex:none}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>svg{flex:1 1 0;min-height:0;max-height:none;height:100%;width:100%;overflow:hidden}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>svg{flex:1 0 100px;min-height:100px;max-height:none;height:100%;width:100%;overflow:hidden}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel{flex:0 1 76px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel>header{flex:none;padding:2px 5px;gap:2px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel>header{flex:none;padding:2px 4px;gap:2px;line-height:1.15;min-height:0}.chart .indicator-panel-header strong{line-height:1.15}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel>svg{flex:1 1 0;min-height:0;width:100%;height:100%}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex-basis:64px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header .indicator-legend{gap:2px 5px;font-size:10px;line-height:1.15}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header .indicator-legend span{white-space:nowrap;line-height:1.15}
+
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-settings{position:absolute;z-index:4;inset:0;background:#f8fbfd;overflow:auto;border:1px solid #fff;border-radius:6px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-status{font-size:10px;padding:0 4px;margin:0}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid #fff;border-radius:7px;background:#fff;border-top:1px solid #e3e9ee;padding:7px 8px;min-height:48px;box-sizing:border-box}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div{display:grid;min-width:0;gap:3px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid #fff;border-radius:7px;background:#fff;border-top:1px solid #e3e9ee;padding:3px 5px;min-height:0;line-height:1.2;align-content:start;box-sizing:border-box}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div{display:grid;min-width:0;gap:2px;align-content:start;line-height:1.2}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div:last-child{text-align:right}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{color:var(--fa-text);font-size:11px}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account strong{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fa-ink)}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{color:var(--fa-text);font-size:11px;line-height:1.2;margin:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account strong{font-size:12px;line-height:1.2;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fa-ink)}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account select{padding:1px 2px;font-size:11px;min-width:0;height:22px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .analysis-footer{display:block;padding:1px 3px 0;border:0;line-height:1.25}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .analysis-footer .saving-note,
@@ -353,7 +356,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .analysis-footer>span[lang=en]{display:block;font-size:10px;line-height:1.25}
 @media(max-width:650px){
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .drawing-tools{height:min(100%,224px)}
- :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{padding:5px 4px;gap:3px}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{padding:3px 4px;gap:3px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account strong{font-size:10px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{font-size:10px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{flex-basis:64px}
@@ -376,3 +379,8 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 
 .zoom-controls button{display:grid;place-items:center}.zoom-controls .zoom-lens{display:block;width:21px;height:21px;flex:none}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .zoom-controls .zoom-lens{width:18px;height:18px}
+
+.indicator-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
+
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>.indicator-legend{padding:2px 4px;gap:2px 5px;font-size:10px;line-height:1.15}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart-price{padding:1px 5px;min-height:0;line-height:1.2}
