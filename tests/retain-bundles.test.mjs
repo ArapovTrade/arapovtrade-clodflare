@@ -179,7 +179,12 @@ test('large release bursts fit the approved bounded Workers Paid budget', () => 
   assert.throws(() => validateRetentionCapacity(76501, 13500, 100, 76501), /Retention file limit/);
   assert.throws(() => validateRetentionCapacity(500, 13500, 100, 76500), /safe Cloudflare limit/);
   assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 2200 * 1024 * 1024, 9397));
-  assert.throws(() => validateRetentionCapacity(374, 2904, 2200 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 2200 * 1024 * 1024 + 1, 9397));
+  // 2027-01-01: all 31,152 retained entries and 1,247 active entries are
+  // unexpired. Even retiring every active bundle fits the new byte guard.
+  assert.doesNotThrow(() => validateRetentionCapacity(1247, 32399, 2374516916, 20000));
+  assert.doesNotThrow(() => validateRetentionCapacity(374, 2904, 3000 * 1024 * 1024, 9397));
+  assert.throws(() => validateRetentionCapacity(374, 2904, 3000 * 1024 * 1024 + 1, 9397), /Retention byte limit/);
   assert.throws(() => validateRetentionCapacity(374, 2904, 100, 87096), /safe Cloudflare limit/);
 });
 

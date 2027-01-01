@@ -22,9 +22,10 @@ const TRANSIENT_HTTP = new Set([408, 429, 500, 502, 503, 504]);
 const retryableNetworkError = error => error?.name === 'TimeoutError' || error?.name === 'AbortError' || (error instanceof TypeError && error.message === 'fetch failed');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
-// A burst of closely spaced content releases exceeded the old 512 MiB
-// budget while remaining below the static file cap. Keep all 30-day assets.
-const MAX_RETAINED_BYTES = 2200 * 1024 * 1024;
+// The 2027-01-01 live manifest reached 2,199.866 MiB of unexpired assets.
+// Allow room for subsequent releases without expiring the 30-day import graphs.
+// This internal byte guard remains independent of the 90,000 static-file cap.
+const MAX_RETAINED_BYTES = 3000 * 1024 * 1024;
 // A 90,000-entry manifest fits within 16 MiB, below the platform asset size limit.
 const MAX_MANIFEST_BYTES = 16 * 1024 * 1024;
 const LIVE = 'https://arapovtrade.com';
