@@ -36,6 +36,11 @@ export class CoverComponent implements OnInit, OnDestroy {
     private metaTegServ: MetaservService,
   ) {}
 
+  get terminalFooter():boolean {
+    const path=this.router.url.split(/[?#]/,1)[0].replace(/\/$/,'');
+    return path==='/uk/freestudying'||path==='/uk/freestudying/trading-practice';
+  }
+
   languageFragment(lang: string): string | undefined {
     const fragment = currentLibraryFragment(this.document.location, this.route.snapshot.fragment);
     return translatedFragment(fragment, 'uk', lang);

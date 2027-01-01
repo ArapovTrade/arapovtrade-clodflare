@@ -1,17 +1,17 @@
-<section class="home-trainer-frame" [attr.aria-label]="t.title" [class.open]="active()" id="home-trainer">
- <div class="home-trainer-heading"><strong>{{t.title}}</strong>@if(!active()){<span>{{t.preview}}</span>}@else{<a [href]="journalHref">{{t.journal}} →</a>}</div>
+<section class="home-trainer-frame" [attr.aria-label]="t.title" [class.open]="active()" [class.fullscreen-active]="isFullscreen()" [style.height.px]="frameHeight()" id="home-trainer">
+ <div class="home-trainer-heading"><strong>{{t.title}}</strong>@if(!active()){<span>{{t.preview}}</span>}@else{<a [href]="journalHref" (click)="openJournal($event)">{{t.journal}} →</a>}</div>
  @if(!active()){
- <button type="button" class="home-trainer-preview" [attr.aria-label]="t.activate" [attr.aria-busy]="loading()" [disabled]="loading()" (click)="activate()">
+ <button type="button" class="home-trainer-preview" [attr.aria-label]="t.activate" [attr.aria-busy]="loading()" [disabled]="loading()" (click)="previewClick($event)">
   <span class="preview-trades" aria-hidden="true"><span class="long">Buy</span><span class="short">Sell</span><span>{{t.close}}</span></span>
   <span class="preview-chart" aria-hidden="true">
    <span class="preview-tools"><span>ƒx</span><span>━</span><span class="selected">┼</span><span>×</span></span>
    <span class="preview-plot">
     <span class="preview-toolbar"><span>M5</span><span>M15</span><span>H1</span><span class="selected">D1</span><strong>SPY · D1</strong><span class="preview-zoom">−</span><span class="preview-zoom">+</span><span class="preview-zoom">⛶</span></span>
-    <img src="/assets/img/content/spy-history-preview.svg" width="600" height="300" alt="" decoding="async" fetchpriority="high">
+    <img src="/assets/img/content/spy-history-preview-white.svg" width="600" height="300" alt="" decoding="async" fetchpriority="high">
     <span class="preview-price"><span>{{t.price}}: <b>{{lang==='en'?'241.71':'241,71'}}</b></span><span>{{t.volume}}</span></span>
    </span>
   </span>
-  <span class="preview-reveal" aria-hidden="true"><span>{{t.one}}</span><span>{{t.seven}}</span></span>
+  <span class="preview-reveal" aria-hidden="true"><span data-preview-step="1">{{t.one}}</span><span data-preview-step="7">{{t.seven}}</span></span>
   <span class="preview-note" aria-hidden="true">{{t.future}}</span>
   <span class="preview-account"><span>{{t.balance}}</span><b>10 000 USD</b></span>
  </button>
@@ -19,5 +19,5 @@
  @if(failed()){<p class="preview-status" role="alert">{{t.error}}</p>}
  <small class="preview-terms" lang="en">Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms">IEX Historical Data Terms of Use</a>.</small>
  }
- <ng-template #outlet></ng-template>
+ <div class="live-trainer-viewport" [class.visible]="active()"><ng-template #outlet></ng-template></div>
 </section>

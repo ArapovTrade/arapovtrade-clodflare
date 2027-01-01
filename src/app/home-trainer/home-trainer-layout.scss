@@ -43,3 +43,7 @@
  .author-page_section-one:has(>.trainer-home-layout){padding-top:26px;padding-bottom:30px}
  .trainer-home-layout .author-page_main-block_title-block{font-size:clamp(40px,3.7vw,58px)}
 }
+
+/* Safari may clip fixed descendants of an embedded scroll container. */
+.trainer-home-layout:has(app-home-trainer.trainer-fullscreen){z-index:2147483000}
+.trainer-home-layout .home-trainer-slot:has(app-home-trainer.trainer-fullscreen){position:relative;z-index:2147483000}

@@ -1,5 +1,5 @@
 :host{display:block;width:100%;min-width:0;color:#17364a;font-family:Lato,Arial,sans-serif;scroll-margin-top:88px}
-.home-trainer-frame{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #9aaeb9;border-radius:14px;background:linear-gradient(145deg,#f8fbfd,#dfedf7);box-shadow:0 4px 0 #17374a20,0 12px 24px #16364a1d}
+.home-trainer-frame{width:100%;min-width:0;box-sizing:border-box;padding:8px;border:1px solid #fff;border-radius:14px;background:linear-gradient(145deg,#f8fbfd,#dfedf7);box-shadow:0 3px 0 #17374a10,0 12px 24px #16364a1a}
 .home-trainer-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 5px 7px;color:#1e4d66;font-size:12px;line-height:1.3}
 .home-trainer-heading>span,.home-trainer-heading>a{font-size:11px;color:#577789;text-decoration:none}
 .home-trainer-heading>a{color:#006ba2;text-decoration:underline}
@@ -9,7 +9,7 @@
 .preview-trades,.preview-reveal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:#f5f9fb;width:100%;box-sizing:border-box}
 .preview-trades>span,.preview-reveal>span{display:flex;align-items:center;justify-content:center;min-height:30px;text-align:center;border:1px solid #bad6e9;border-radius:6px;background:white;font-size:12px;font-weight:700;color:#17364a;padding:3px 5px}
 .preview-trades .long{background:#327c62;color:white;border-color:#327c62}.preview-trades .short{background:#a34d3c;color:white;border-color:#a34d3c}
-.preview-chart{display:grid;grid-template-columns:33px minmax(0,1fr);width:100%;background:#f4f7f9}
+.preview-chart{display:grid;grid-template-columns:33px minmax(0,1fr);width:100%;background:#fff}
 .preview-tools{display:flex;flex-direction:column;gap:3px;padding:4px;background:#e7eef3;border-right:1px solid #c4d8e6}
 .preview-tools>span{display:grid;place-items:center;min-height:29px;background:linear-gradient(#f9fbfc,#dce4eb);border:1px solid #aebfcd;border-radius:5px;color:#31536c;font-size:14px;font-weight:700}
 .preview-tools .selected{background:#236f9d;color:white}
@@ -18,7 +18,7 @@
 .preview-toolbar>span{display:grid;place-items:center;min-width:26px;min-height:29px;padding:0 3px;border:1px solid transparent;border-radius:4px}
 .preview-toolbar .selected{background:#d6ebf6;border-color:#b4d7eb}.preview-toolbar strong{font-style:italic;color:#17364a;margin-right:auto;white-space:nowrap;font-size:12px}
 .preview-toolbar .preview-zoom{background:#fff;border-color:#b6d4e9;font-size:15px}
-.preview-plot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#f4f7f9}
+.preview-plot img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#fff}
 .preview-price{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;background:#eaf4fa;font-size:12px;color:#4d697d}.preview-price b{color:#2458a6}
 .preview-reveal{grid-template-columns:1fr 1fr}.preview-reveal>span{background:linear-gradient(#eef8ff,#d8edf9);color:#24618a}
 .preview-note{padding:4px 7px;font-size:11px}.preview-account{display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px;padding:8px;background:#f7fafc;border-top:1px solid #c8dceb;font-size:11px;color:#506f81}.preview-account b{font-size:13px;color:#213e50}
@@ -26,3 +26,10 @@
 .preview-status{font-size:13px;margin:6px}
 @media(max-width:650px){.preview-toolbar{flex-wrap:wrap}.preview-toolbar>span{min-width:24px}.preview-toolbar strong{margin-right:auto}.preview-plot img{aspect-ratio:1.55;object-fit:fill}.home-trainer-preview{min-height:280px}.preview-account{flex-wrap:wrap}.preview-trades>span,.preview-reveal>span{min-height:36px}}
 @media(min-width:1201px){.preview-plot img{height:clamp(190px,28vh,225px);aspect-ratio:auto;object-fit:fill}.preview-note{padding:3px 7px}}
+
+/* Activation changes the contents, never the outer dimensions of the hero. */
+.home-trainer-frame.open{display:flex;flex-direction:column;min-height:0}
+.home-trainer-frame.open .home-trainer-heading{flex:none}
+.live-trainer-viewport{display:none;min-width:0;min-height:0}
+.live-trainer-viewport.visible{display:block;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c0ced7 transparent}
+.home-trainer-frame.fullscreen-active .live-trainer-viewport{overflow:visible;overscroll-behavior:auto}

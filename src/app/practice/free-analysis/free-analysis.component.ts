@@ -18,6 +18,7 @@ type StorageOperation={id:string;created:number;caseId:string;barrier:string;kin
 @Component({selector:'app-free-analysis',standalone:true,imports:[FormsModule],templateUrl:'./free-analysis.component.html',styleUrl:'./free-analysis.component.scss'})
 export class FreeAnalysisComponent implements OnDestroy {
  @Input() lang:ReplayLanguage='ru';
+ @Input() compact=false;
  @Input({required:true}) labels!:FreeAnalysisLabels;
  private readonly doc=inject(DOCUMENT);
  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
@@ -162,7 +163,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  get t(){return this.labels;}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
  get svgWidth(){return Math.max(205,this.width()-57);}
- get svgHeight(){if(!this.fullscreen())return 300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}
+ get svgHeight(){if(!this.fullscreen())return this.compact?220:300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}
  get plotBottom(){return this.svgHeight-74;}
  get volumeBase(){return this.svgHeight-14;}
  get dateY(){return this.svgHeight-2;}

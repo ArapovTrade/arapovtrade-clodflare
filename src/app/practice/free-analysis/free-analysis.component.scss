@@ -1,4 +1,4 @@
-:host{display:block;min-width:0;--fa-ink:#17364a;--fa-blue:#006e9d;--fa-border:#b2d9f1;--fa-panel:#ecf6fc;--fa-chart:#f5f8fa;--fa-grid:#d3e1e9;--fa-up:#378569;--fa-down:#b34f42;--fa-text:#476679;color:var(--fa-ink)}
+:host{display:block;min-width:0;--fa-ink:#17364a;--fa-blue:#006e9d;--fa-border:#b2d9f1;--fa-panel:#ecf6fc;--fa-chart:#fff;--fa-grid:#d3e1e9;--fa-up:#378569;--fa-down:#b34f42;--fa-text:#476679;color:var(--fa-ink)}
 .analysis-shell{display:grid;gap:12px;min-width:0;overflow-anchor:none}
 p{margin:0;line-height:1.45}.intro{font-size:1rem}
 .scenario{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.scenario label,.scenario div{display:grid;gap:4px;min-width:0}.scenario div{text-align:right}.scenario span,.scenario label{font-size:.85rem;color:var(--fa-text)}.scenario strong{color:var(--fa-ink)}
@@ -276,3 +276,40 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals>div:nth-child(2){border-right:0}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals>div:nth-child(3){padding-left:0}
+
+/* Compact live terminal for the fixed-size homepage panel only. */
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen){gap:5px;font-size:12px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .scenario-date{font-size:11px;line-height:1.2}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .hint{padding:4px 6px;font-size:11px;min-height:0;line-height:1.25}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .trade-row>button,
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .reveal>button{min-height:32px;height:32px;padding:4px 6px;font-size:12px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart-area.with-tools{grid-template-columns:32px minmax(0,1fr);gap:4px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .drawing-tools{gap:2px;padding:2px 0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .drawing-tools button{min-width:28px;width:28px;height:26px;min-height:26px;padding:0;font-size:16px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .drawing-tools button svg{width:18px;height:18px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header{gap:3px;padding:3px 4px;align-items:center}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .timeframe-toolbar{gap:0;padding:0;border:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .timeframe-button{width:28px;min-width:28px;max-width:28px;height:26px;min-height:26px;font-size:11px;padding:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{flex:1 1 80px;font-size:10px;column-gap:3px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title strong{font-size:12px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls{gap:3px;min-height:26px;font-size:10px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls button,
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle{min-width:27px;width:27px;min-height:26px;height:26px;padding:3px;font-size:12px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .fullscreen-toggle svg{width:17px;height:17px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>svg{max-height:210px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart-price{padding:3px 6px;font-size:11px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .demo-account{padding:5px 7px;gap:4px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-header{min-height:27px;padding-bottom:3px;gap:3px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-header>strong{font-size:12px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-header-actions summary,
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-header-actions .account-reset{min-height:25px!important;padding:3px 5px!important;font-size:10px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals>div{padding:2px 4px;gap:1px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals span{font-size:10px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals strong{font-size:11px}
+@media(max-width:650px){
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .trade-row>button,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .reveal>button{min-height:40px;height:auto}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .drawing-tools button{min-height:30px;height:30px}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

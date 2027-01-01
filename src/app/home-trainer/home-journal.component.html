@@ -1,0 +1,13 @@
+<details #panel id="home-journal" (toggle)="onToggle()">
+ <summary>
+  <img src="/assets/img/content/course-module-book.svg" width="56" height="56" loading="lazy" alt="">
+  <span class="journal-copy"><strong>{{t.title}}</strong><span>{{t.description}}</span></span>
+  <span class="journal-count">{{t.count}}</span>
+  <span class="journal-chevron" aria-hidden="true"></span>
+ </summary>
+ <div class="journal-body">
+  @if(loading()){<p role="status">{{status.loading}}</p>}
+  @if(failed()){<button type="button" (click)="load()">{{status.error}}</button>}
+  <ng-template #outlet></ng-template>
+ </div>
+</details>

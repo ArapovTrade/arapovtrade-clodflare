@@ -307,6 +307,11 @@
           </div>
         </div>
         <div class="menu">
+          @if (terminalFooter) {
+          <span class="menu-title">Ссылки</span>
+          <a routerLink="/ru/privacy-policy" (click)="closeNavigation()" class="menu-title-block menu-title_text">Политика конфиденциальности</a>
+          <a routerLink="/ru/disclaimer" (click)="closeNavigation()" class="menu-title-block menu-title_text">Отказ от ответственности</a>
+          } @else {
           <!-- <span class="menu-title">Ссылки</span> -->
 
           <a
@@ -333,6 +338,7 @@
             class="menu-title-block menu-title_text"
             >Вопросы и ответы</a
           >
+        }
         </div>
 
         <div class="menu">

@@ -11,7 +11,18 @@ test('library landing keeps only the lightweight localized simulator preview in 
  for(const lang of ['ru','uk','en']){
   const html=read(dist+lang+'/freestudying/index.html');
   assert.match(html,/<app-home-trainer\b/);
-  assert.match(html,/spy-history-preview\.svg/);
+  assert.match(html,/<app-home-journal\b/);
+  assert.doesNotMatch(html,/<app-trade-journal\b/);
+  assert.ok(html.indexOf('id="home-journal"')<html.indexOf('class="up-block"'));
+  const footer=html.slice(html.lastIndexOf('<footer'),html.lastIndexOf('</footer>'));
+  assert.ok(footer.includes('href="/'+lang+'/privacy-policy"'),lang);
+  assert.ok(footer.includes('href="/'+lang+'/disclaimer"'),lang);
+  assert.ok(!footer.includes('/freestudying/wyckoff-method'),lang);
+  const practice=read(dist+lang+'/freestudying/trading-practice/index.html');
+  const practiceFooter=practice.slice(practice.lastIndexOf('<footer'),practice.lastIndexOf('</footer>'));
+  assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
+  assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
+  assert.match(html,/spy-history-preview-white\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-free-analysis'));
@@ -20,12 +31,17 @@ test('library landing keeps only the lightweight localized simulator preview in 
  const controller=read('src/app/home-trainer/home-trainer.component.ts');
  assert.match(controller,/import\('\.\.\/practice\/free-analysis\/free-analysis\.component'\)/);
  assert.match(controller,/ref\.instance\.open\(\)/);
+ const journal=read('src/app/home-trainer/home-journal.component.ts');
+ assert.match(journal,/import\('\.\.\/practice\/trade-journal\/trade-journal\.component'\)/);
+ assert.match(journal,/trainer\.journalState\(\)/);
+ assert.match(journal,/trainer\.startJournalSeries/);
 });
 
 test('preview is a small real chart and uses historical candles only through the default cutoff',()=>{
  const data=JSON.parse(read('src/app/practice/free-analysis/continuous-history.data.ts').match(/continuousCandles:readonly ReplayCandle\[\]=(\[.*?\]);/s)[1]);
- const preview=read('public/assets/img/content/spy-history-preview.svg');
+ const preview=read('public/assets/img/content/spy-history-preview-white.svg');
  assert.ok(Buffer.byteLength(preview)<15000);
+ assert.match(preview,/<rect width="600" height="300" fill="#fff"/);
  assert.equal(data[99][0],'2017-05-25');
  assert.equal(data[99][4],241.71);
  assert.match(preview,/>05-25<\/text>/);

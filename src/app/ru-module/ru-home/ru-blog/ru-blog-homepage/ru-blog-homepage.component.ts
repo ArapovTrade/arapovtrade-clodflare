@@ -1,3 +1,4 @@
+import {HomeJournalComponent} from '../../../../home-trainer/home-journal.component';
 import {HomeTrainerComponent} from '../../../../home-trainer/home-trainer.component';
 import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
@@ -18,7 +19,7 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 
 @Component({
-    imports: [HomeTrainerComponent, CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
+    imports: [HomeJournalComponent, HomeTrainerComponent, CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
     providers: [LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-ru-blog-homepage',
     templateUrl: './ru-blog-homepage.component.html',
