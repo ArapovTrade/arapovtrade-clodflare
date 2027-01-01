@@ -11,7 +11,7 @@ import type {TradeSide} from '../replay/replay-position';
 import type {FreeAnalysisLabels} from '../practice-localized-content';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,chartCandleSlot,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,closeDemoPosition,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,chartCandleSlot,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
 type StorageOperation={id:string;created:number;caseId:string;barrier:string;kind:'navigation';sourceId:string}|{id:string;created:number;caseId:string;barrier:string;kind:'account-reset'}|{id:string;created:number;caseId:string;barrier:string;kind:'journal-reset';series:string}|{id:string;created:number;caseId:string;barrier:string;kind:'attempt';base:FreeAttempt;next:FreeAttempt;reset:boolean};
@@ -181,8 +181,9 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly compactPositionChoices=computed(()=>this.compactExecutionMarkers().length?[...this.executionMarkers()].sort((a,b)=>a.number-b.number):[]);
  get t(){return this.labels;}
  labelWidth(text:string){return Math.min(130,Math.max(19,text.length*6.1+8));}
- get compactPositionId(){const rows=this.account().positions;return (rows.find(x=>x.selected)??rows[0])?.position.tradeEpoch??'';}
- selectCompactPosition(event:Event){const id=(event.target as HTMLSelectElement).value;const row=this.account().positions.find(x=>x.position.tradeEpoch===id);if(row)this.selectPosition(row.caseId,id);}
+ canCloseCompactPosition(id:string){return this.plottedPositions().some(p=>p.position.tradeEpoch===id);}
+ closeCompactPosition(id:string){const c=this.current();if(!c||!id)return;const next=closeDemoPosition(this.attempt(),c,id);if(!next)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);this.sltpOpen.set(null);this.update(next);}
+ get compactTotalText(){return this.lang==='ru'?'Итого':this.lang==='uk'?'Разом':'Total';}
  get compactResult(){const account=this.account();if(account.positions.length)return account.openNet;const r=this.result();return r?.status==='filled'&&r.closed?r.result.net:0;}
  private compactPlotResize?:ResizeObserver;
  private readonly compactPlotSize=signal<{width:number;height:number}|null>(null);
@@ -210,10 +211,23 @@ export class FreeAnalysisComponent implements OnDestroy {
  get candleRight(){return this.geometry.candleRight;}
  readonly graphLabels=computed(()=>{
   const labels:Array<{kind:string;text:string;price:number;anchor:number;y:number}>=this.attempt().marks.flatMap((m,i)=>m.kind==='brush'?[]:[{kind:m.kind,text:this.width()<500||this.mode()==='trade'?'#'+(i+1):(i+1)+': '+this.fmt(m.kind==='level'?m.price:m.b.price),price:m.kind==='level'?m.price:m.b.price,anchor:m.kind==='level'?12:this.xIndex(m.b.index),y:0}]);
-  for(const l of this.tradeLines()){if(l.kind==='entry'&&this.executionMarkers().some(m=>m.kind!=='exit'&&m.id===this.attempt().tradeEpoch))continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
+  for(const l of this.tradeLines()){if(l.kind==='entry')continue;labels.push({kind:l.kind,text:this.width()<500?this.lineLabel(l.kind):this.lineLabel(l.kind)+' '+this.fmt(l.price),price:l.price,anchor:12,y:0});}
   if(this.timeframe()!=='D1'){const {lo,hi}=this.range();for(let i=labels.length-1;i>=0;i--)if(labels[i].price<lo||labels[i].price>hi)labels.splice(i,1);}
   labels.sort((a,b)=>b.price-a.price);const spacing=13;let last=-2;for(const l of labels){l.y=Math.max(10,this.y(l.price),last+spacing);last=l.y;}
   if(last>this.plotBottom){let ceiling=this.plotBottom;for(const l of [...labels].reverse()){l.y=Math.min(l.y,ceiling);ceiling=l.y-spacing;}}return labels;
+ });
+ /** An entry whose candle is no longer in view still has a named price line. */
+ readonly positionLineLabels=computed(()=>{
+  const visible=new Set(this.executionMarkers().map(m=>m.id)),grouped=this.compactExecutionMarkers().length>0,active=this.casePositions(),{lo,hi}=this.range();
+  const top=12,bottom=Math.max(top+14,this.plotBottom-8),labels=this.plottedPositions().filter(p=>grouped||!visible.has(p.position.tradeEpoch)).map(p=>{
+   const id=p.position.tradeEpoch,price=p.outcome.fill,side=p.position.side,number=active.findIndex(x=>x.position.tradeEpoch===id)+1;
+   const arrow=price>hi?'▲ ':price<lo?'▼ ':'',text=arrow+(active.length>1?'#'+number+' ':'')+(side==='long'?'Buy':'Sell')+' '+this.fmt(price);
+   const w=Math.min(this.plotRight-12,Math.max(48,text.length*6.1+8)),lineY=Math.max(top,Math.min(bottom,this.y(price)));
+   return {id,side,price,text,w,x:Math.max(12,this.plotRight-w-2),y:lineY,lineY};
+  }).sort((a,b)=>a.y-b.y);
+  const spacing=17;let last=top-spacing;for(const b of labels){b.y=Math.max(b.y,last+spacing);last=b.y;}
+  if(last>bottom){let ceiling=bottom;for(const b of [...labels].reverse()){b.y=Math.min(b.y,ceiling);ceiling=b.y-spacing;}}
+  return labels;
  });
  get plotWidth(){return this.geometry.candleWidth;}
  get candleSlot(){return chartCandleSlot(this.svgWidth,this.rows().length);}

@@ -664,3 +664,15 @@ test('legacy BTC positions are not mixed with SPY; closed records and realized b
  assert.equal(migrated.realizedNet,8);assert.deepEqual(migrated.journal,journal);assert.deepEqual(migrated.attempts,{});assert.equal(migrated.id,continuousCase.id);assert.notEqual(migrated.journalSeries,'initial');
  assert.equal(m.journalSymbol(journal[0].caseId),'BTC/USD');assert.equal(m.journalSymbol(continuousCase.id),'SPY');assert.ok(old.attempts['btc-old'].side);
 });
+
+test('compact close settles the exact non-selected open position once and preserves the other',()=>{
+ const c=cases[0],cs=[c],id=c.id;let s={id,attempts:{},tradeBarrier:'initial'};
+ const apply=n=>{const a=s.attempts[id]??m.emptyAttempt();s=m.applyDemoAttempt(s,cs,id,a,n);};
+ apply(m.openDemoTrade(m.emptyAttempt(),c,'long','A'));
+ apply(m.openDemoTrade(s.attempts[id],c,'short','B'));
+ const base=s.attempts[id];assert.equal(base.tradeEpoch,'B');assert.equal(m.demoAccount(s,cs).positions.length,2);
+ const close=m.closeDemoPosition(base,c,'A');assert.ok(close);assert.equal(close.tradeEpoch,'A');
+ apply(close);assert.deepEqual(m.demoAccount(s,cs).positions.map(p=>p.position.tradeEpoch),['B']);assert.equal(s.journal.length,1);assert.equal(s.journal[0].side,'long');
+ const retry=m.applyDemoAttempt(s,cs,id,base,close);assert.deepEqual(retry.journal,s.journal);assert.equal(m.closeDemoPosition(s.attempts[id],c,'A'),null);
+ apply(m.closeDemoPosition(s.attempts[id],c,'B'));assert.equal(m.demoAccount(s,cs).positions.length,0);assert.equal(s.journal.length,2);
+});

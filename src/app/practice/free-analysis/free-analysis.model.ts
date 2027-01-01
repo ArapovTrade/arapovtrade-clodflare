@@ -414,6 +414,11 @@ function packPositions(a:FreeAttempt,c:ReplayCase,map:Map<string,FreeTrade>,sele
  return {...packed,otherPositions:others.length?others:undefined};
 }
 export function selectDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{const map=positionMap(a,c);return map.has(id)?packPositions(a,c,map,id):null;}
+/** Close only the requested open, fully determined position, even if another is selected. */
+export function closeDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{
+ if(!plottedCasePositions(a,c).some(p=>p.position.tradeEpoch===id))return null;
+ const selected=selectDemoPosition(a,c,id);return selected&&a.days>=(selected.tradeStartDay??0)?{...selected,closedAtDay:a.days}:null;
+}
 export function openDemoTrade(a:FreeAttempt,c:ReplayCase,side:TradeSide,epoch:string):FreeAttempt|null{
  if(!canReveal(a,c)||!epoch||epoch.length>120)return null;const price=c.candles[c.cutoffIndex+a.days]?.[4];if(!priceValid(price))return null;
  const map=positionMap(a,c);if(map.has(epoch))return null;
@@ -449,7 +454,13 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
  const map=new Map(before);let selected=latestTrade?.tradeEpoch;
  if(newTrade&&newTrade.tradeEpoch!==baseTrade?.tradeEpoch){
   if(baseMap.has(newTrade.tradeEpoch)){
-   if(map.has(newTrade.tradeEpoch))selected=newTrade.tradeEpoch;
+   const original=baseMap.get(newTrade.tradeEpoch)!,existing=map.get(newTrade.tradeEpoch);
+   if(existing){selected=newTrade.tradeEpoch;
+    // A compact close can select and settle another position in a single
+    // operation. Only accept that precise closure against the unchanged base.
+    const old=outcomeFor(positionAttempt(latest,existing),c);
+    if(latest.days===base.days&&sameValue(existing,original)&&newTrade.closedAtDay===latest.days&&sameValue({...newTrade,closedAtDay:original.closedAtDay},original)&&old?.status==='filled'&&!old.closed&&!old.entryBarUncertain)map.set(newTrade.tradeEpoch,newTrade);
+   }
   }else if(!map.has(newTrade.tradeEpoch)&&!retired.has(newTrade.tradeEpoch)&&latest.days===base.days&&chart.days===base.days&&canOpenDemoTrade(state,cases)&&newTrade.tradeStartDay===latest.days&&newTrade.entry===c.candles[c.cutoffIndex+latest.days][4]){
    map.set(newTrade.tradeEpoch,newTrade);selected=newTrade.tradeEpoch;
   }

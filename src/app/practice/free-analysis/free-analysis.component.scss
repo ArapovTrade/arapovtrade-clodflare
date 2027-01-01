@@ -345,7 +345,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-settings{position:absolute;z-index:4;inset:0;background:#f8fbfd;overflow:auto;border:1px solid #fff;border-radius:6px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-status{font-size:10px;padding:0 4px;margin:0}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:1px solid #fff;border-radius:7px;background:#fff;border-top:1px solid #e3e9ee;padding:3px 5px;min-height:0;line-height:1.2;align-content:start;box-sizing:border-box}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div{display:grid;min-width:0;gap:2px;align-content:start;line-height:1.2}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div{display:grid;grid-template-rows:auto;grid-auto-rows:minmax(19px,auto);align-items:center;min-width:0;gap:1px;align-content:start;line-height:1.2}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div:last-child{text-align:right}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{color:var(--fa-text);font-size:11px;line-height:1.2;margin:0}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account strong{font-size:12px;line-height:1.2;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fa-ink)}
@@ -384,3 +384,22 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>.indicator-legend{padding:2px 4px;gap:2px 5px;font-size:10px;line-height:1.15}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart-price{padding:1px 5px;min-height:0;line-height:1.2}
+
+/* A price-line badge identifies an open position even after its entry candle rolls out. */
+.position-line-badge{pointer-events:none;color:#327b57}.position-line-badge.sell{color:#aa443d}.position-line-badge rect{fill:currentColor}.position-line-badge line{stroke:currentColor;stroke-width:1}.position-line-badge text{fill:#fff;font:600 10px system-ui,sans-serif}
+/* The compact account can close the chosen position without finding its entry on the chart. */
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-action{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:3px;height:19px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-select{min-height:19px;height:19px;min-width:0;padding:0;border:0;background:transparent;text-align:left;flex:1 1 auto;color:inherit;line-height:1.2}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-close{display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;min-width:19px;min-height:19px;padding:0;border:0;border-radius:4px;background:transparent;color:#b02f2b;font:700 15px/1 Lato,Arial,sans-serif}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-close:hover{background:#fff0ed}
+
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-result{display:flex;align-items:center;min-height:19px;line-height:1.2}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div:last-child .compact-position-result{justify-content:flex-end}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-total{font-size:10px;line-height:1.2;color:var(--fa-text);margin:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-select[aria-pressed=true] strong{color:#176991}
+
+@media(max-width:360px){
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header{flex-wrap:nowrap;gap:2px}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header .indicator-legend{flex-wrap:nowrap;gap:2px;font-size:9px;min-width:0}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel-header strong{font-size:11px}
+}

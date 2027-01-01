@@ -90,8 +90,8 @@
 /* Desktop hierarchy: the title, lead, instructions and actions form one group;
  * the secondary reading card and social links sit together towards the bottom. */
 @media(min-width:1201px){
- .trainer-home-layout .author-page_main-block_text-block{justify-content:flex-start;gap:0}
- .trainer-home-layout .trainer-heading-group{margin-bottom:20px}
+ .trainer-home-layout .author-page_main-block_text-block{justify-content:flex-start;gap:0;padding-top:12px}
+ .trainer-home-layout .trainer-heading-group{margin-bottom:22px}
  .trainer-home-layout .author-page_main-block_description{margin:0 0 22px}
  .trainer-home-layout .author-page_main-block_description-text{color:#35586a!important;font-size:17px;line-height:1.55}
  .trainer-home-layout .trainer-copy-lead{display:block;font-size:19px;line-height:1.35;font-weight:600;color:#0c263a;margin-bottom:6px}

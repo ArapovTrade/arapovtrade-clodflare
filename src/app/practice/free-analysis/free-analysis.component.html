@@ -83,6 +83,13 @@
 <rect [attr.x]="m.lx" [attr.y]="m.ly" [attr.width]="m.w" height="15" rx="3"/>
 <text [attr.x]="m.lx+m.w/2" [attr.y]="m.ly+10.8" text-anchor="middle">{{m.label}}</text>
 </g>}}
+@for(badge of positionLineLabels();track badge.id){
+ <g class="position-line-badge" [class.buy]="badge.side==='long'" [class.sell]="badge.side==='short'" [attr.data-position-entry-label]="badge.id">
+  <title>{{badge.text}}</title><line [attr.x1]="badge.x+badge.w-2" [attr.x2]="badge.x+badge.w-2" [attr.y1]="badge.lineY" [attr.y2]="badge.y"/>
+  <rect [attr.x]="badge.x" [attr.y]="badge.y-7" [attr.width]="badge.w" height="14" rx="3"/>
+  <text [attr.x]="badge.x+badge.w/2" [attr.y]="badge.y+3.5" text-anchor="middle">{{badge.text}}</text>
+ </g>
+}
 @if(brushDraft().length>1){<path class="brush-stroke brush-draft" [attr.d]="brushPath(brushDraft())" clip-path="url(#free-analysis-brush-plot)"/>}
 @if(first();as p){
 @if(cursor();as end){@if(tool()==='zone'){<rect class="zone-mark zone-preview" [attr.x]="zoneRect(p,end).x" [attr.y]="zoneRect(p,end).y" [attr.width]="zoneRect(p,end).width" [attr.height]="zoneRect(p,end).height" clip-path="url(#free-analysis-brush-plot)"/>}@else{<line class="trend-preview" [attr.x1]="xIndex(p.index)" [attr.y1]="y(p.price)" [attr.x2]="xIndex(end.index)" [attr.y2]="y(end.price)"/>}}
@@ -134,7 +141,7 @@
 @for(panel of indicatorPanels();track panel.id){
  <section class="indicator-panel" [attr.data-indicator-panel]="panel.id" [attr.aria-label]="panel.name">
   <header class="indicator-panel-header"><strong>{{panel.name}}</strong><div class="indicator-legend">
-   @for(line of panel.lines;track line.id){<span [style.color]="line.color">{{line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
+   @for(line of panel.lines;track line.id){<span [style.color]="line.color">{{line.id==='hist'&&svgWidth<260?'Hist':line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
   </div></header>
   <svg #indicatorPlot [attr.data-panel-id]="panel.id" [attr.viewBox]="'0 0 '+svgWidth+' '+panel.height" preserveAspectRatio="none" role="img" [attr.aria-label]="panel.name">
    @for(i of dateTicks();track i){<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="0" [attr.y2]="panel.height"/>}
@@ -157,13 +164,21 @@
 </div>
 @if(compact&&!fullscreen()){
 <section class="compact-account" [attr.aria-label]="t.accountTitle">
- <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}} USD</strong></div>
+ <div><span>{{t.accountBalance}}</span><strong [attr.data-account-balance]="account().balance">{{money(account().balance)}} USD</strong>
+ @if(account().positions.length>1){<small class="compact-total" [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{compactTotalText}}: {{signed(compactResult)}} USD</small>}</div>
  <div><span>{{lang==='ru'?'Сделка':lang==='uk'?'Угода':'Trade'}}</span>
- @if(account().positions.length===0){<strong>{{lang==='ru'?'Нет':lang==='uk'?'Немає':'None'}}</strong>}
- @else if(account().positions.length===1){<strong [attr.data-account-position]="account().positions[0].position.tradeEpoch">{{account().positions[0].position.side==='long'?'Buy':'Sell'}}</strong>}
- @else{<select [attr.aria-label]="t.accountPositions" [value]="compactPositionId" (change)="selectCompactPosition($event)">@for(item of account().positions;track item.position.tradeEpoch){<option [value]="item.position.tradeEpoch" [attr.data-account-position]="item.position.tradeEpoch">#{{item.positionNumber}} {{item.position.side==='long'?'Buy':'Sell'}}</option>}</select>}
+ @if(account().positions.length===0){<strong class="compact-position-result">{{lang==='ru'?'Нет':lang==='uk'?'Немає':'None'}}</strong>}
+ @for(item of account().positions;track item.position.tradeEpoch){
+  <div class="compact-position-action">
+   <button type="button" class="compact-position-select" [attr.data-account-position]="item.position.tradeEpoch" [attr.aria-pressed]="item.selected" (click)="selectPosition(item.caseId,item.position.tradeEpoch)"><strong>{{account().positions.length>1?'#'+item.positionNumber+' ':''}}{{item.position.side==='long'?'Buy':'Sell'}}</strong></button>
+   <button type="button" class="compact-position-close" [attr.data-close-position]="item.position.tradeEpoch" [disabled]="!canCloseCompactPosition(item.position.tradeEpoch)" [attr.aria-label]="t.closePosition+' #'+item.positionNumber" [title]="t.closePosition" (click)="closeCompactPosition(item.position.tradeEpoch)">×</button>
+  </div>
+ }
  </div>
- <div><span>{{lang==='ru'?'Результат':lang==='uk'?'Результат':'Result'}}</span><strong [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{signed(compactResult)}} USD</strong></div>
+ <div><span>{{lang==='ru'?'Результат':lang==='uk'?'Результат':'Result'}}</span>
+ @if(!account().positions.length){<strong class="compact-position-result" [class.positive]="compactResult>0" [class.negative]="compactResult<0">{{signed(compactResult)}} USD</strong>}
+ @for(item of account().positions;track item.position.tradeEpoch){<strong class="compact-position-result" [attr.data-position-result-id]="item.position.tradeEpoch" [attr.data-account-position-pnl]="positionNet(item.outcome)" [class.positive]="(positionNet(item.outcome)??0)>0" [class.negative]="(positionNet(item.outcome)??0)<0">{{positionNet(item.outcome)===null?'—':signed(positionNet(item.outcome)!)+ ' USD'}}</strong>}
+ </div>
 </section>
 } @else {
 <section class="demo-account" [attr.aria-label]="t.accountTitle">
