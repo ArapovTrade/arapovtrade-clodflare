@@ -1,3 +1,4 @@
+import {HomeTrainerComponent} from '../../../../home-trainer/home-trainer.component';
 import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
@@ -17,11 +18,11 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 
 @Component({
-    imports: [CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
+    imports: [HomeTrainerComponent, CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
     providers: [LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-ru-blog-homepage',
     templateUrl: './ru-blog-homepage.component.html',
-    styleUrl: './ru-blog-homepage.component.scss'
+    styleUrls: ['./ru-blog-homepage.component.scss', '../../../../home-trainer/home-trainer-layout.scss']
 })
 export class RuBlogHomepageComponent implements OnInit {
   private readonly libraryFilter = injectLibraryFilter('ru');

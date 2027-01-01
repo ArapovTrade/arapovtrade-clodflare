@@ -266,3 +266,13 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .analysis-shell .analysis-footer>span[lang=en]{grid-column:1/-1;grid-row:2;font:400 .69rem/1.4 Lato,Arial,sans-serif;color:#547386}
 .analysis-shell .analysis-footer>span[lang=en] a{font:inherit}
 @media(max-width:650px){.analysis-shell .demo-account{padding:9px 10px;gap:8px}.analysis-shell .account-header>strong{font-size:.92rem}.analysis-shell .account-header-actions{width:100%;justify-content:flex-start}.analysis-shell .account-header-actions summary,.analysis-shell .account-header-actions .account-reset{min-height:44px!important}.analysis-shell .account-totals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:9px}.analysis-shell .account-totals>div:nth-child(2){border-right:0}.analysis-shell .account-totals>div:nth-child(3){padding-left:0}.analysis-shell .analysis-footer{grid-template-columns:1fr}.analysis-shell .analysis-footer .reset{grid-column:1;grid-row:2;justify-self:start;min-height:44px}.analysis-shell .analysis-footer>span[lang=en]{grid-row:3}}
+
+/* The same simulator runs in a narrower library hero; retain all trading functions. */
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen){gap:7px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .intro{display:none}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .scenario-date{display:flex;align-items:center;justify-content:space-between;text-align:left}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .trade-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);height:auto;min-height:40px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .trade-row .close-position{width:100%;max-width:none}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:7px}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals>div:nth-child(2){border-right:0}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .account-totals>div:nth-child(3){padding-left:0}

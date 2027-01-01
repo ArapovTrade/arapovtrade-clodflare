@@ -139,22 +139,21 @@
 // as the course and route cards.
 .practice-trainer-alias{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-margin-top:95px}
 
-// Four equal practice cards and a full-width trade builder; the journal follows the open trainer.
+// Four equal practice cards and a full-width journal following the trainer.
 .practice-module-dashboard .course-module-grid{grid-auto-rows:1fr}
-.practice-module-dashboard #practice-deal-builder{grid-column:1/-1}
-.practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open])>#practice-trade-journal{grid-column:1/-1}
+.practice-module-dashboard #practice-trade-journal{grid-column:1/-1}
 @media(min-width:601px){
  .practice-module-dashboard .course-module-grid:has(>#practice-material-catalog[open]){grid-template-rows:auto repeat(3,1fr)}
- .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]),.practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:1fr auto repeat(2,1fr)}
- .practice-module-dashboard .course-module-grid:has(>#practice-trade-journal[open]){grid-template-rows:repeat(2,1fr) auto 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:repeat(2,1fr) auto}
+ .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]),.practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:1fr auto repeat(2,1fr)}
+ .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:repeat(2,1fr) auto 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-trade-journal[open]){grid-template-rows:repeat(2,1fr) auto}
 }
 @media(max-width:600px){
  .practice-module-dashboard .course-module-grid:has(>#practice-material-catalog[open]){grid-template-rows:auto repeat(4,1fr)}
  .practice-module-dashboard .course-module-grid:has(>#practice-route-workshop[open]){grid-template-rows:1fr auto repeat(3,1fr)}
- .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:repeat(2,1fr) auto repeat(2,1fr)}
- .practice-module-dashboard .course-module-grid:has(>#practice-trade-journal[open]){grid-template-rows:repeat(3,1fr) auto 1fr}
- .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:repeat(4,1fr) auto}
+ .practice-module-dashboard .course-module-grid:has(>#practice-deal-builder[open]){grid-template-rows:repeat(2,1fr) auto repeat(2,1fr)}
+ .practice-module-dashboard .course-module-grid:has(>#practice-free-analysis[open]){grid-template-rows:repeat(3,1fr) auto 1fr}
+ .practice-module-dashboard .course-module-grid:has(>#practice-trade-journal[open]){grid-template-rows:repeat(4,1fr) auto}
 }
 .practice-manual{margin:32px 0;color:var(--pp-text)}
 .practice-manual li{margin:0 0 10px;line-height:1.5}

@@ -1,7 +1,7 @@
 // A reload uses tab-local state. A return from a study link uses only its own history entry.
 // Direct links still open at the requested fragment.
 const WORKSHOP = /^\/(ru|uk|en)\/freestudying\/trading-practice\/?$/;
-export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-trade-journal','practice-deal-builder'] as const;
+export const PRACTICE_TILE_IDS = ['practice-material-catalog','practice-route-workshop','practice-deal-builder','practice-free-analysis','practice-trade-journal'] as const;
 export type PracticeTileId = typeof PRACTICE_TILE_IDS[number];
 export interface PracticeViewState {
   hash: string; y: number; tile: PracticeTileId|null; group: string|null;

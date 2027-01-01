@@ -1,57 +1,17 @@
 <main>
 <div class="author-page_section-one">
-  <div class="author-page_main-block">
+  <div class="author-page_main-block trainer-home-layout">
     <div class="author-page_main-block_text-block">
+      <p class="trainer-eyebrow">Обучение трейдингу на практике</p>
       <h1 class="author-page_main-block_title-block">
-        <span class=" " style="color: #0C263A;"
-          >Обучение трейдингу </span
-        ><span
-          class="gradient-blue_author-page"
-
-          >бесплатно</span
-        >
+        <span style="color:#0c263a">Торговый </span><span class="gradient-blue_author-page">тренажёр</span>
       </h1>
       <div class="author-page_main-block_description">
-        <span
-          class="author-page_main-block_description-text"
-          style="color: #0C263A;"
-          >Вся теория трейдинга бесплатно и без ограничений: пошаговый курс из
-          32 разделов от основ рынка до практики на демосчёте, статьи с
-          реальными примерами и видеоуроки. Учитесь в своём темпе, без дедлайнов
-          и скрытых платежей.<br />
-          <br />
-          Это опыт более 13 лет торговли, который Игорь Арапов собрал в
-          структурированный курс, статьи и серию книг по трейдингу.
-        </span>
+        <span class="author-page_main-block_description-text" style="color:#0c263a">Учитесь читать рынок на реальных графиках.<br />Открывайте учебные сделки и анализируйте свои результаты в&nbsp;торговом журнале.</span>
       </div>
-
       <div class="authot_button_block">
-        <div
-          class="btn-section-one gradient-block-blue"
-        >
-          <a
-            routerLink="/ru/freestudying/freeeducation"
-            (click)="closeNavigation()"
-            ><span
-              class="author-page_main-block_btn-text"
-              style="color: #ffffff;"
-              >Начать обучение</span
-            ></a
-          >
-        </div>
-
-        <div
-          class="podrobnee phone podrobnee-light"
-
-        >
-          <span class="text-p"
-            ><a
-              routerLink="/ru/books"
-              (click)="closeNavigation()"
-              >Книги по трейдингу</a
-            >
-          </span>
-        </div>
+        <a class="trainer-start" href="/ru/freestudying/trading-practice#practice-free-analysis" (click)="homeTrainer.start($event)">Начать практику →</a>
+        <a class="trainer-course" routerLink="/ru/freestudying/freeeducation" (click)="closeNavigation()">Начать обучение</a>
       </div>
       <div class="follow-us-block follow-pad" >
         <span
@@ -210,17 +170,7 @@
         </div>
       </div>
     </div>
-    <div class="author-page_main-block_image-block">
-      <picture>
-        <source media="(min-width: 1201px)" type="image/webp" srcset="/assets/redesignArapovTrade/img/free_courses_img.webp" />
-        <!-- The decorative hero is hidden up to 1200px. Avoid fetching its fallback even without JS. -->
-        <source media="(max-width: 1200px)" type="image/gif" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-        <img
-          src="/assets/redesignArapovTrade/img/free_courses_img.png"
-          width="554" height="496"
-          alt="" loading="eager" fetchpriority="high" decoding="async"
-        />
-      </picture>
+    <div class="author-page_main-block_image-block home-trainer-slot"><app-home-trainer #homeTrainer lang="ru"></app-home-trainer>
     </div>
   </div>
   <div class="coins"></div>

@@ -211,7 +211,7 @@ test('retained answer indices still credit the same 47 exercises from 46c680b0',
 
 test('workshop has five localized collapsed tools in matching native cards',()=>{
  if(!existsSync(new URL(dist,root)))return;
- const ids=['practice-material-catalog','practice-route-workshop','practice-free-analysis','practice-trade-journal','practice-deal-builder'];
+ const ids=['practice-material-catalog','practice-route-workshop','practice-deal-builder','practice-free-analysis','practice-trade-journal'];
  const names={ru:'Конструктор сделки',uk:'Конструктор угоди',en:'Trade builder'};
  const {DEAL_BUILDER_PREVIEW}=values('src/app/deal-builder/deal-builder-preview.copy.ts');
  const {JOURNAL_CARD_COPY}=values('src/app/practice/trade-journal/trade-journal.copy.ts');
