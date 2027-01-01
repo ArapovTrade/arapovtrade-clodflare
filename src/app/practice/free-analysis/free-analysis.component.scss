@@ -624,3 +624,9 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  .analysis-shell.fullscreen.short-viewport .indicator-panel-header .indicator-legend{padding:0;font-size:10px;line-height:1.15;gap:2px 4px;min-width:0}
  .analysis-shell.fullscreen.short-viewport .indicator-panel-header .indicator-legend span{white-space:nowrap;line-height:1.15}
 }
+
+/* A real vector undo arrow stays legible on retina displays and does not
+ * depend on the platform's thin Unicode glyph. */
+.drawing-tools .drawing-undo .undo-icon{display:block;width:22px;height:22px;margin:auto;pointer-events:none}
+.drawing-tools .drawing-undo:not(:disabled){color:#bd302d}
+@media(max-width:650px){.drawing-tools .drawing-undo .undo-icon{width:20px;height:20px}}

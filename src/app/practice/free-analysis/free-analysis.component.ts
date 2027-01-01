@@ -123,6 +123,10 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly editingMark=signal<number|null>(null);readonly editingTrade=signal<'entry'|'stop'|'target'|null>(null);
  readonly width=signal(600);
  private readonly defaultWindow=signal<ChartWindow>('30');
+ // A desktop fullscreen session owns its zoom. Enter at 85; changes never
+ // leak into the compact/mobile view or overwrite its saved chart preference.
+ private readonly desktopFullscreenWindow=signal<ChartWindow|null>(null);
+ private readonly viewAttempt=computed(()=>{const a=this.attempt(),fullscreen=this.desktopFullscreenWindow();return fullscreen===null?a:{...a,viewWindow:fullscreen};});
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);readonly viewportTop=signal(0);
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
@@ -167,10 +171,10 @@ export class FreeAnalysisComponent implements OnDestroy {
  };
  readonly revealedIndex=computed(()=> (this.current()?.cutoffIndex??0)+this.attempt().days);
  readonly frameBars=computed(()=>{const h=this.intraday();return h?framePrefix(h,this.timeframe(),this.revealedIndex()):null;});
- readonly visibleFrame=computed(()=>{const bars=this.frameBars();if(!bars)return null;const n=chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),bars.length);return bars.slice(-Math.min(500,n));});
+ readonly visibleFrame=computed(()=>{const bars=this.frameBars();if(!bars)return null;const n=chartWindowCount(effectiveWindow(this.viewAttempt(),this.defaultWindow()),bars.length);return bars.slice(-Math.min(500,n));});
  readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
- readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
- readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
+ readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.viewAttempt(),this.defaultWindow()):[]});
+ readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.viewAttempt(),this.defaultWindow()):0;});
  readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1',true):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
@@ -533,10 +537,10 @@ export class FreeAnalysisComponent implements OnDestroy {
   this.scrollLock={x:w.scrollX,y:w.scrollY,body:save(body,['position','top','left','right','width','overflow']),html:save(html,['overflow']),focus:this.doc.activeElement instanceof HTMLElement?this.doc.activeElement:null,details:this.host.nativeElement.closest('details'),dockWasVisible:this.dockInView};
   body.style.setProperty('position','fixed','important');body.style.setProperty('top',-this.scrollLock.y+'px','important');body.style.setProperty('left',-this.scrollLock.x+'px','important');body.style.setProperty('right','0','important');body.style.setProperty('width','100%','important');body.style.setProperty('overflow','hidden','important');html.style.setProperty('overflow','hidden','important');
   this.onViewportResize();w.addEventListener('resize',this.refreshFullscreenViewport);w.visualViewport?.addEventListener('resize',this.refreshFullscreenViewport);w.visualViewport?.addEventListener('scroll',this.refreshFullscreenViewport);this.doc.addEventListener('keydown',this.fullscreenKey);this.scrollLock.details?.addEventListener('toggle',this.fullscreenDetails);
-  this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-free-analysis-fullscreen','');this.syncDockVisibility();w.requestAnimationFrame(()=>{const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(shell&&this.fullscreen()){this.enterFullscreenLayer(shell);shell.scrollTop=0;this.refreshFullscreenViewport();if(!w.matchMedia('(pointer:coarse)').matches)shell.querySelector<HTMLElement>('.fullscreen-toggle')?.focus({preventScroll:true});}});
+  this.desktopFullscreenWindow.set(w.matchMedia('(min-width:800px) and (pointer:fine)').matches?'85':null);this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-free-analysis-fullscreen','');this.syncDockVisibility();w.requestAnimationFrame(()=>{const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(shell&&this.fullscreen()){this.enterFullscreenLayer(shell);shell.scrollTop=0;this.refreshFullscreenViewport();if(!w.matchMedia('(pointer:coarse)').matches)shell.querySelector<HTMLElement>('.fullscreen-toggle')?.focus({preventScroll:true});}});
  }
  exitFullscreen(restoreScroll=true){this.navigationAlignment?.abort();const lock=this.scrollLock;if(!lock)return;this.scrollLock=null;const w=this.doc.defaultView;
-  this.leaveFullscreenLayer(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell'));if(w&&this.fullscreenFrame!==null)w.cancelAnimationFrame(this.fullscreenFrame);this.fullscreenFrame=null;this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('scroll',this.refreshFullscreenViewport);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
+  this.leaveFullscreenLayer(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell'));if(w&&this.fullscreenFrame!==null)w.cancelAnimationFrame(this.fullscreenFrame);this.fullscreenFrame=null;this.desktopFullscreenWindow.set(null);this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('scroll',this.refreshFullscreenViewport);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
   const restore=(el:HTMLElement,values:Array<[string,string,string]>)=>values.forEach(([name,value,priority])=>value?el.style.setProperty(name,value,priority):el.style.removeProperty(name));
   restore(this.doc.body,lock.body);restore(this.doc.documentElement,lock.html);
   if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});});
@@ -585,11 +589,11 @@ export class FreeAnalysisComponent implements OnDestroy {
  maxPrice(a:number,b:number){return Math.max(a,b);}
  zoneRect(a:Point,b:Point){return {x:Math.min(this.xIndex(a.index),this.xIndex(b.index)),y:Math.min(this.y(a.price),this.y(b.price)),width:Math.abs(this.xIndex(a.index)-this.xIndex(b.index)),height:Math.abs(this.y(a.price)-this.y(b.price))};}
  readonly canZoomIn=computed(()=>this.rows().length>15);
- readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
+ readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.viewAttempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
- private resetChartZoom(){const a=this.attempt();if(a.viewWindow!=='30'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'30'});}
- private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction,true);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
+ private resetChartZoom(){if(this.desktopFullscreenWindow()!==null)this.desktopFullscreenWindow.set('85');const a=this.attempt();if(a.viewWindow!=='30'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'30'});}
+ private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),current=this.viewAttempt(),viewWindow=nextChartWindow(effectiveWindow(current,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction,true);if(viewWindow===current.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);if(this.desktopFullscreenWindow()!==null)this.desktopFullscreenWindow.set(viewWindow);else this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
