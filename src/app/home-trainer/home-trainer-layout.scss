@@ -6,7 +6,7 @@
 .trainer-eyebrow::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#0082cc;margin-right:8px}
 .trainer-home-layout .author-page_main-block_title-block{font-size:clamp(43px,4vw,63px);line-height:1.12;margin:0}
 .trainer-home-layout .author-page_main-block_description{margin:24px 0 26px}
-.trainer-home-layout .author-page_main-block_description-text{font-size:clamp(17px,1.35vw,21px);line-height:1.6}
+.trainer-home-layout .author-page_main-block_description-text{font:400 18px/1.5 Lato,Arial,sans-serif}
 .trainer-home-layout .authot_button_block{display:flex;gap:15px;flex-wrap:wrap;margin:0 0 26px;align-items:center}
 .trainer-home-layout .authot_button_block>a{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;border-radius:12px;min-height:54px;padding:12px 22px;font:700 17px/1.3 Lato,Arial,sans-serif;box-sizing:border-box}
 .trainer-home-layout .trainer-start{background:linear-gradient(100deg,#03314b,#0086c8);color:#fff;border:1px solid #0373a9}
@@ -66,6 +66,7 @@
  .trainer-home-layout .author-page_main-block_title-block{font-size:clamp(27px,8.3vw,40px);line-height:1.13;margin:0;letter-spacing:-.45px;white-space:nowrap}
  .trainer-home-layout .author-page_main-block_description-text{font-size:15px;line-height:1.45}
  .trainer-home-layout .author-page_main-block_description-text br{display:none}
+ .trainer-home-layout .home-trainer-slot{margin-top:4px}
  .trainer-home-layout .authot_button_block{display:flex!important;justify-content:center}
  .trainer-home-layout .authot_button_block>a{width:100%;min-height:44px;padding:9px 14px;font-size:15px}
 }
@@ -78,3 +79,10 @@
 /* Keep the eyebrow and title together, rather than distributing a large gap between them. */
 .trainer-heading-group{display:flex;flex-direction:column;gap:12px}
 @media(max-width:1200px){.trainer-heading-group{display:contents}}
+
+/* Desktop uses the same calm continuous copy as the mobile layout. */
+@media(min-width:1201px){
+ .trainer-home-layout .author-page_main-block_description-text{display:block;font-size:18px;line-height:1.5;font-weight:400;max-width:100%}
+ .trainer-home-layout .author-page_main-block_description-text br{display:none}
+ .trainer-home-layout .author-page_main-block_description{margin:0;max-width:600px}
+}

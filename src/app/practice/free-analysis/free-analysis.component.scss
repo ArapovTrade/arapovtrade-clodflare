@@ -360,8 +360,8 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 }
 
 @media(max-width:650px){
- :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title span,
- :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls span{display:none}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title span{display:none}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls span{display:inline;font-size:11px;margin-right:auto;white-space:nowrap}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{flex:1 1 52px;white-space:nowrap}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls{margin:0;justify-content:flex-end}
 }

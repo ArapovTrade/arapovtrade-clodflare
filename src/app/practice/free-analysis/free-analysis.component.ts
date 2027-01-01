@@ -212,7 +212,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  async selectTimeframe(tf:Timeframe){
   if(this.loading()||tf===this.timeframe()||this.disposed)return;
   this.timeframeError.set(false);this.cancelEdit();this.first.set(null);this.cursor.set(null);this.error.set(null);
-  if(this.intraday()){this.timeframe.set(tf);this.saveTimeframe();return;}
+  if(this.intraday()){this.timeframe.set(tf);this.saveTimeframe();this.resetChartZoom();return;}
   const daily=this.dailyCase;if(!daily||tf==='D1')return;
   this.loading.set(true);this.ready.set(false);
   try{
@@ -223,7 +223,7 @@ export class FreeAnalysisComponent implements OnDestroy {
    this.storageChannel?.close();this.canonicalAvailable=false;this.intraday.set(h);this.cases.set([h.master]);this.state.set(this.readStored()??migrated);
    this.timeframe.set(tf);this.saveTimeframe();
    try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(this.lockKey);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}
-   await this.drainStorage();
+   await this.drainStorage();if(!this.disposed)this.resetChartZoom();
   }catch{this.timeframeError.set(true);}finally{if(!this.disposed){this.loading.set(false);this.ready.set(true);}}
  }
  async open(){
@@ -238,7 +238,7 @@ export class FreeAnalysisComponent implements OnDestroy {
     const h=await this.fetchIntraday(continuousCase);if(this.disposed)return;this.intraday.set(h);this.cases.set([h.master]);this.timeframe.set(normalizeTimeframe(store.getItem(TIMEFRAME_KEY)));
    }
    this.restoreIndicators();
-   this.state.set(this.readStored()??migrateLegacyFreeState(null,this.cases()[0].id));await this.drainStorage();if(this.disposed)return;this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(this.lockKey);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
+   this.state.set(this.readStored()??migrateLegacyFreeState(null,this.cases()[0].id));await this.drainStorage();if(this.disposed)return;this.resetChartZoom();this.doc.defaultView?.addEventListener('storage',this.storageListener);try{if(typeof BroadcastChannel!=='undefined'){this.storageChannel=new BroadcastChannel(this.lockKey);this.storageChannel.onmessage=()=>void this.drainStorage();}}catch{}this.ready.set(true);
    if(typeof ResizeObserver!=='undefined') {this.resize??=new ResizeObserver(e=>{const width=e[0]?.contentRect.width??0;if(width>100)this.width.set(Math.max(230,Math.round(width)));});
    this.resize.observe(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell')??this.host.nativeElement);}
    if(typeof IntersectionObserver!=='undefined'){this.dockObserver=new IntersectionObserver(([entry])=>{this.dockInView=!!entry?.isIntersecting&&this.host.nativeElement.closest('details')?.open!==false;this.syncDockVisibility();});this.dockObserver.observe(this.host.nativeElement);}
@@ -455,6 +455,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.attempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
+ private resetChartZoom(){const a=this.attempt();if(a.viewWindow!=='85'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'85'});}
  private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),viewWindow=nextChartWindow(effectiveWindow(a,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction);if(viewWindow===a.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}

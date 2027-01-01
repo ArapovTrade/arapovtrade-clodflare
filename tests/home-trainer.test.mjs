@@ -29,6 +29,7 @@ test('library landing keeps only the lightweight localized simulator preview in 
   assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
   assert.match(html,/spy-history-preview-85\.svg/);
+  assert.match(html,/spy-history-preview-85-readable\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));
@@ -56,3 +57,9 @@ test('preview is a small real chart and uses historical candles only through the
  assert.match(preview,/>05-25<\/text>/);
  assert.doesNotMatch(preview,/>05-26<\/text>/);
 });
+
+ test('preview uses the same 85 candles with legible desktop labels',()=>{
+ const original=read('public/assets/img/content/spy-history-preview-85.svg');
+ const readable=read('public/assets/img/content/spy-history-preview-85-readable.svg');
+ assert.equal(readable,original.replace('viewBox="0 0 600 300"','viewBox="0 0 600 300" preserveAspectRatio="none"').replace('font-size="11"','font-size="16"'));
+ });

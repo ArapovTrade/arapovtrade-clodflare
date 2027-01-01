@@ -36,6 +36,8 @@ export class HomeTrainerComponent implements OnDestroy {
  start(event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();void this.activate();}
  async previewClick(event:MouseEvent){
   const step=(event.target as HTMLElement|null)?.closest<HTMLElement>('[data-preview-step]')?.dataset['previewStep'];
+  // Keep focus on an element that survives replacing the preview.
+  this.host.nativeElement.querySelector<HTMLElement>('.home-trainer-frame')?.focus({preventScroll:true});
   await this.activate(false);
   const instance=this.instance();
   if(instance?.ready()&&(step==='1'||step==='7'))instance.reveal(Number(step));
