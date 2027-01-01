@@ -95,3 +95,27 @@ test('RSI preview legend clearly separates the period and the localized bold val
   assert.ok(svg.includes('RSI (14) <tspan font-weight="bold">'+(suffix?'63,90':'63.90')+'</tspan>'));
  }
 });
+
+test('preview controls dispatch their own intent instead of only activating the simulator',()=>{
+ const html=read('src/app/home-trainer/home-trainer.component.html');
+ for(const action of ['buy','sell','close','M5','M15','H1','D1','zoomIn','zoomOut','fullscreen','indicator','level','crosshair','clear','step1','step7']){
+  assert.match(html,new RegExp('<button[^>]*data-preview-action="'+action+'"[^>]*\\(click\\)="previewAction\\(\''+action+'\'\\)"'),action);
+ }
+ const controller=read('src/app/home-trainer/home-trainer.component.ts');
+ assert.match(controller,/if\(this\.previewIntentPending\|\|this\.disposed\)return/);
+ assert.match(controller,/await this\.activate\(false\);const instance=this\.instance\(\);if\(instance\?\.ready\(\)&&!this\.disposed\)await action\(instance\)/);
+ assert.match(controller,/case 'buy':return instance\.side\('long'\)/);
+ assert.match(controller,/case 'sell':return instance\.side\('short'\)/);
+ assert.match(controller,/case 'fullscreen':return instance\.toggleFullscreen\(\)/);
+ assert.match(controller,/finally\{this\.previewIntentPending=false;\}/);
+ const css=read('src/app/home-trainer/home-trainer.component.scss');
+ assert.match(css,/button\[data-preview-action\]\{position:relative;z-index:2/);
+});
+
+test('fullscreen settings overlay leaves price and oscillator flex geometry intact',()=>{
+ const css=read('src/app/practice/free-analysis/free-analysis.component.scss');
+ assert.match(css,/\.analysis-shell\.fullscreen \.indicator-settings\{\s*position:absolute/);
+ assert.match(css,/box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain/);
+ assert.match(css,/\.analysis-shell\.fullscreen\.short-viewport \.account-position-list\{block-size:64px\}/);
+ assert.match(css,/\.analysis-shell\.fullscreen\.short-viewport \.chart>svg\{flex-basis:200px;min-height:200px\}/);
+});

@@ -675,3 +675,35 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  .analysis-shell:not(.fullscreen) .chart>header,
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header{grid-template-columns:minmax(0,1fr) 41px 36px}
 }
+
+/* The indicator editor is a temporary overlay, not another flex row.
+ * It must never consume the candle or oscillator viewport. */
+.analysis-shell.fullscreen .indicator-settings{
+ position:absolute;z-index:9;inset:40px 0 auto auto;
+ width:min(100%,680px);max-height:calc(100% - 40px);
+ box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+ border:1px solid var(--fa-border);border-radius:7px;background:#f8fbfd;
+ box-shadow:0 4px 14px #16364a26;
+}
+@media(max-width:650px){
+ .analysis-shell.fullscreen .indicator-settings{
+  inset:76px 0 auto 0;width:100%;max-height:calc(100% - 76px)
+ }
+ /* Keep a fixed, scrollable two-row account viewport at every phone height.
+    At low heights let the whole terminal scroll rather than crush the plot. */
+ .analysis-shell.fullscreen .account-position-list,
+ .analysis-shell.fullscreen.short-viewport .account-position-list{block-size:64px}
+ .analysis-shell.fullscreen .chart-area.with-tools,
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools{min-height:320px}
+ .analysis-shell.fullscreen .chart-area.with-tools:has(.indicator-panel),
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools:has(.indicator-panel){min-height:405px}
+ .analysis-shell.fullscreen .chart-area.with-tools:has(.indicator-panel~.indicator-panel),
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools:has(.indicator-panel~.indicator-panel){min-height:485px}
+ .analysis-shell.fullscreen .chart>svg,
+ .analysis-shell.fullscreen.short-viewport .chart>svg{flex-basis:200px;min-height:200px}
+ .analysis-shell.fullscreen .indicator-panel,
+ .analysis-shell.fullscreen.short-viewport .indicator-panel,
+ .analysis-shell.fullscreen .chart:has(.indicator-panel~.indicator-panel) .indicator-panel,
+ .analysis-shell.fullscreen.short-viewport .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex:0 0 78px;min-height:78px}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel>svg{min-height:40px}
+}
