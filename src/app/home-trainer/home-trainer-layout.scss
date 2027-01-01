@@ -80,9 +80,9 @@
 .trainer-heading-group{display:flex;flex-direction:column;gap:12px}
 @media(max-width:1200px){.trainer-heading-group{display:contents}}
 
-/* Desktop uses the same calm continuous copy as the mobile layout. */
+/* Four short instruction lines on desktop; mobile remains natural-flowing. */
 @media(min-width:1201px){
  .trainer-home-layout .author-page_main-block_description-text{display:block;font-size:18px;line-height:1.5;font-weight:400;max-width:100%}
- .trainer-home-layout .author-page_main-block_description-text br{display:none}
+ .trainer-home-layout .author-page_main-block_description-text br{display:inline}
  .trainer-home-layout .author-page_main-block_description{margin:0;max-width:600px}
 }
