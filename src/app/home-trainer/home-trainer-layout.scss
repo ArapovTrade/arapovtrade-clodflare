@@ -99,3 +99,8 @@
  .trainer-home-layout .authot_button_block{margin:0 0 40px}
  .trainer-home-layout .follow-us-block{margin-top:auto;min-height:48px}
 }
+
+/* A short, scannable guide to the library rather than a wall of instructions. */
+.library-overview-copy{display:grid;gap:8px;line-height:1.45}
+.library-overview-line{display:block}
+@media(max-width:650px){.library-overview-copy{gap:8px;line-height:1.45}}
