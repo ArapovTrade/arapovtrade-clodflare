@@ -1,5 +1,5 @@
 import {candleGlyph} from '../market-chart-core';
-import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,canEnableIndicator,oscillatorCount,MAX_OSCILLATORS,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
+import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,LEGACY_INDICATOR_KEY,defaultIndicatorSettings,restoreIndicatorPreferences,changeIndicatorParam,canEnableIndicator,oscillatorCount,MAX_OSCILLATORS,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
 import type * as IndicatorEngine from './terminal-indicators.model';
 import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,buildInstrumentHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {MARKET_INSTRUMENTS,MARKET_CASE_IDS,SPY_INTRADAY_ID,instrumentById,instrumentBySymbol} from './market-instruments.config';
@@ -80,7 +80,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private saveIndicators(){try{this.doc.defaultView?.localStorage.setItem(INDICATOR_KEY,JSON.stringify(this.indicatorSettings()));}catch{}}
  private restoreIndicators(){
   this.indicatorSettings.set(defaultIndicatorSettings(true));
-  try{const s=this.doc.defaultView?.localStorage.getItem(INDICATOR_KEY);if(s)this.indicatorSettings.set(normalizeIndicatorSettings(JSON.parse(s)));}catch{}
+  try{const store=this.doc.defaultView?.localStorage;const parse=(key:string)=>{try{return JSON.parse(store?.getItem(key)??'null');}catch{return null;}};this.indicatorSettings.set(restoreIndicatorPreferences(parse(INDICATOR_KEY),parse(LEGACY_INDICATOR_KEY)));this.saveIndicators();}catch{}
   if(this.activeIndicatorCount())void this.loadIndicatorEngine();
  }
  readonly indicatorResults=computed(()=>{const m=this.indicatorEngine();return m&&this.activeIndicatorCount()?m.terminalIndicators(this.allRows(),this.indicatorSettings()):[];});

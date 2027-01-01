@@ -5,7 +5,7 @@ import path from 'node:path';
 const dir=path.resolve('src/app/practice/free-analysis');
 const code=buildSync({stdin:{contents:"export * from './terminal-indicators.model';export * from './terminal-indicators.config';export * from './continuous-history.data';",resolveDir:dir,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const m={exports:{}};new Function('module','exports',code)(m,m.exports);
-const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,indicatorPanelTicks,continuousCandles,TERMINAL_INDICATORS,canEnableIndicator,oscillatorCount}=m.exports;
+const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,indicatorPanelTicks,restoreIndicatorPreferences,continuousCandles,TERMINAL_INDICATORS,canEnableIndicator,oscillatorCount}=m.exports;
 function all(){const s=defaultIndicatorSettings();for(const id of TERMINAL_INDICATORS)s[id].enabled=true;return s}
 function close(a,b){assert.ok(Math.abs(a-b)<1e-9, a+' != '+b)}
 test('disabled by default, independently selectable six indicators, malformed preferences normalized',()=>{
@@ -69,4 +69,13 @@ test('adaptive RSI scale is factual, clamps to 0–100 and expands narrow moveme
   if(values[0]===34){assert.ok(hi-lo<=40);assert.ok(indicatorPanelTicks(r,lo,hi,100).includes(30));}
   for(const height of [25,40,60,100]){const ticks=indicatorPanelTicks(r,lo,hi,height);assert.ok(ticks.every(v=>v>=lo&&v<=hi));assert.ok(ticks.every((v,i)=>i===0||v<ticks[i-1]));}
  }
+});
+
+test('legacy all-disabled indicator settings migrate once, new deliberate choices persist',()=>{
+ const legacy=defaultIndicatorSettings(false);const migrated=restoreIndicatorPreferences(null,legacy);
+ assert.equal(migrated.ma.enabled,true);assert.equal(migrated.rsi.enabled,true);
+ const explicit=defaultIndicatorSettings(false);assert.deepEqual(restoreIndicatorPreferences(explicit,legacy),explicit);
+ const custom=defaultIndicatorSettings(false);custom.macd.enabled=true;custom.ma.enabled=true;custom.ma.period=50;
+ assert.deepEqual(restoreIndicatorPreferences(null,custom),custom);
+ assert.deepEqual(restoreIndicatorPreferences({},null),defaultIndicatorSettings(true));
 });

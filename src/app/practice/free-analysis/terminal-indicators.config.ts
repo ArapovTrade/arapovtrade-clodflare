@@ -5,7 +5,8 @@ export const MAX_OSCILLATORS=2;
 export type IndicatorParam='period'|'deviation'|'fast'|'slow'|'signal';
 export interface IndicatorSetting {enabled:boolean;period:number;deviation:number;fast:number;slow:number;signal:number}
 export type IndicatorSettings=Record<TerminalIndicator,IndicatorSetting>;
-export const INDICATOR_KEY='arapov-terminal-indicators-v1';
+export const INDICATOR_KEY='arapov-terminal-indicators-v2';
+export const LEGACY_INDICATOR_KEY='arapov-terminal-indicators-v1';
 export const INDICATOR_NAMES:Record<TerminalIndicator,string>={ma:'MA',ema:'EMA',bb:'Bollinger Bands',rsi:'RSI',macd:'MACD',atr:'ATR'};
 export const INDICATOR_COPY={
  ru:{title:'Индикаторы',period:'Период',deviation:'Отклонение',fast:'Быстрая',slow:'Медленная',signal:'Сигнальная',loading:'Загрузка индикаторов…',retry:'Повторить',noData:'Недостаточно открытых свечей',clear:'Отключить все',add:'Добавить',oscillatorLimit:'Не более двух осцилляторов одновременно'},
@@ -38,4 +39,18 @@ export function changeIndicatorParam(settings:IndicatorSettings,id:TerminalIndic
  if(param==='slow')d.slow=bounded(value,d.slow,d.fast+1,250);
  if(param==='signal')d.signal=bounded(value,d.signal,2,100);
  return {...settings,[id]:d};
+}
+
+/** Older terminal versions could store an empty indicator profile even before
+ * the default MA/RSI preview was introduced. Migrate just that legacy state;
+ * deliberately disabling indicators in the current version is respected. */
+export function restoreIndicatorPreferences(current:unknown,legacy:unknown):IndicatorSettings{
+ const valid=(v:unknown)=>!!v&&typeof v==='object'&&TERMINAL_INDICATORS.some(id=>typeof (v as any)[id]?.enabled==='boolean');
+ if(valid(current))return normalizeIndicatorSettings(current);
+ if(!valid(legacy))return defaultIndicatorSettings(true);
+ const migrated=normalizeIndicatorSettings(legacy);
+ if(!TERMINAL_INDICATORS.some(id=>migrated[id].enabled)){
+  migrated.ma.enabled=true;migrated.rsi.enabled=true;
+ }
+ return migrated;
 }

@@ -14,3 +14,15 @@ details[open] .journal-chevron{transform:rotate(225deg);margin:6px 6px 0}
 @media(max-width:650px){details{width:calc(100% - 32px);margin:18px auto 22px}summary{gap:10px;padding:14px}summary img{width:42px;height:42px}.journal-copy>strong{font-size:20px}.journal-copy>span{font-size:14px}.journal-count{display:none}.journal-body{padding:10px 12px}}
 
 details:not([open]){display:none}
+
+.journal-copy .journal-mobile-copy{display:none}
+@media(max-width:650px){
+ summary{gap:8px;padding:9px 10px}
+ summary img{width:34px;height:34px}
+ .journal-copy{gap:2px}
+ .journal-copy>strong{font-size:17px;line-height:1.2}
+ .journal-copy>span{font-size:12px;line-height:1.3}
+ .journal-copy .journal-desktop-copy{display:none}
+ .journal-copy .journal-mobile-copy{display:inline}
+ .journal-body{padding:8px 10px}
+}
