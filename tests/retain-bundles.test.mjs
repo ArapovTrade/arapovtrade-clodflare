@@ -325,3 +325,41 @@ test('verified old local builds and content-addressed cache remove redundant req
 });
 
  test("production workers independently retain the prior release on their own public origin",()=>{assert.equal(retentionOrigin("arapovtrade-com"),"https://arapovtrade.com");assert.equal(retentionOrigin("arapovtrade-clodflare"),"https://arapov.trade");});
+
+test('a generated filename collision is isolated to a new transitive import graph without changing old bytes', async t => {
+  const dir = await fixture(t);
+  const middle='chunk-HHHHHHHH.js', middleBytes='export {n} from "./'+shared+'";';
+  const newMainBytes='import "./'+middle+'";';
+  const newSharedBytes='export const n = 7;';
+  await writeFile(join(dir,currentMain),newMainBytes);
+  await writeFile(join(dir,middle),middleBytes);
+  await writeFile(join(dir,shared),newSharedBytes);
+  await mkdir(join(dir,'uk','freestudying'),{recursive:true});
+  await writeFile(join(dir,'uk','freestudying','index.html'),definePage(currentMain));
+  const previous={schema:1,active:[meta(currentMain,newMainBytes),meta(middle,middleBytes),meta(shared,sharedBytes),meta(style,styleBytes)],retained:[]};
+  const {fetcher}=mock({
+    [MANIFEST]:()=>response(JSON.stringify(previous),'application/json'),
+    ['/'+currentMain]:()=>response(newMainBytes),
+    ['/'+middle]:()=>response(middleBytes),
+    ['/'+shared]:()=>response(sharedBytes)
+  });
+  const result=await retainBundles({directory:dir,origin:'https://example.test',fetcher,now:time,log(){}});
+  assert.equal(result.active.length,4);
+  assert.deepEqual(result.retained.map(e=>e.name).sort(),[currentMain,middle,shared].sort());
+  assert.equal(await readFile(join(dir,currentMain),'utf8'),newMainBytes);
+  assert.equal(await readFile(join(dir,middle),'utf8'),middleBytes);
+  assert.equal(await readFile(join(dir,shared),'utf8'),sharedBytes);
+  let html=await readFile(join(dir,'index.html'),'utf8');
+  assert.equal(await readFile(join(dir,'uk','freestudying','index.html'),'utf8'),html);
+  const main=html.match(/main-[A-Z0-9]{8}\.js/)[0];
+  assert.notEqual(main,currentMain);
+  let newMiddle=(await readFile(join(dir,main),'utf8')).match(/chunk-[A-Z0-9]{8}\.js/)[0];
+  assert.notEqual(newMiddle,middle);
+  let newShared=(await readFile(join(dir,newMiddle),'utf8')).match(/chunk-[A-Z0-9]{8}\.js/)[0];
+  assert.notEqual(newShared,shared);
+  assert.equal(await readFile(join(dir,newShared),'utf8'),newSharedBytes);
+  for(const entry of [...result.active,...result.retained]) {
+    const bytes=await readFile(join(dir,entry.name));
+    assert.equal(meta(entry.name,bytes).sha256,entry.sha256);
+  }
+});

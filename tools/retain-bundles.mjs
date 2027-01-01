@@ -70,6 +70,83 @@ async function bytesOf(response, limit, label) {
   return bytes;
 }
 
+// esbuild's generated chunk identifier is not a guarantee of identical final
+// bytes across different builds. If it collides with a live name, assign new
+// content-derived names to that chunk and to every importing chunk, preserving
+// the entire previous import graph. Only the new, undeployed build is rewritten.
+async function resolveCurrentCollisions(dir, current, previous, log) {
+  const oldByName = new Map([...previous.active, ...previous.retained].map(e => [e.name,e]));
+  const collisions = [...current.keys()].filter(name => oldByName.has(name) && oldByName.get(name).sha256 !== current.get(name).sha256);
+  if (!collisions.length) return;
+  const parents = new Map();
+  const source = new Map();
+  for (const name of current.keys()) {
+    const bytes = await readFile(join(dir,name));
+    const dependencies = refs(bytes.toString('utf8')).filter(dep => dep !== name && current.has(dep));
+    for (const child of dependencies) {
+      if (!parents.has(child)) parents.set(child,new Set());
+      parents.get(child).add(name);
+    }
+  }
+  const affected = new Set(collisions), queue = [...collisions];
+  while (queue.length) for (const parent of parents.get(queue.pop()) ?? []) {
+    if (!affected.has(parent)) { affected.add(parent); queue.push(parent); }
+  }
+  const names = [...affected].sort();
+  for (const name of names) source.set(name,(await readFile(join(dir,name))).toString('utf8'));
+  const seed = hash(names.map(name => name+':'+current.get(name).sha256).join('\n'));
+  const replace = (text, mapping) => text.replace(/(?:chunk|main|polyfills|styles)-[A-Z0-9]{8}\.(?:js|css)/g,name=>mapping.get(name)??name);
+  let mapping, rewritten;
+  // Reserve the existing current namespace and reject any candidate that
+  // would overwrite older bytes; an identical previously published candidate
+  // is safe to reuse on a repeated build.
+  for (let salt=0;salt<100;salt++) {
+    mapping = new Map(); const occupied = new Set([...current.keys(), ...REVOKED_BUNDLES]);
+    for (const name of names) {
+      // Use the original base and extension explicitly, regardless of chunk type.
+      const parts = /^(chunk|main|polyfills|styles)-[A-Z0-9]{8}(\.js|\.css)$/.exec(name);
+      requireValid(parts, 'Unrecognized current bundle: '+name);
+      let candidate, nonce=0;
+      do { candidate = parts[1]+'-'+hash(seed+'|'+salt+'|'+name+'|'+nonce++).slice(0,8).toUpperCase()+parts[2]; }
+      while(occupied.has(candidate));
+      occupied.add(candidate); mapping.set(name,candidate);
+    }
+    rewritten = new Map(names.map(name=>[mapping.get(name),Buffer.from(replace(source.get(name),mapping))]));
+    if ([...rewritten].every(([name,bytes])=>!oldByName.has(name)||oldByName.get(name).sha256===hash(bytes))) break;
+    mapping=null;
+  }
+  requireValid(mapping, 'Cannot allocate compatible bundle paths');
+  // Validate references before publishing anything. All changed references
+  // must resolve in the new graph; the original graph will be retained below.
+  const nextNames = new Set([...current.keys()].filter(n=>!affected.has(n)).concat([...rewritten.keys()]));
+  for (const [name,bytes] of rewritten) {
+    requireValid(bytes.length > 0 && bytes.length <= MAX_FILE_BYTES, 'Unexpected rewritten asset size: '+name);
+    for (const ref of refs(bytes.toString('utf8'))) {
+      if (current.has(ref)||rewritten.has(ref)) requireValid(nextNames.has(ref),'Unrewritten bundle reference: '+name+' → '+ref);
+    }
+  }
+  const htmlFiles = [];
+  async function collect(folder) {
+    for (const entry of await readdir(folder,{withFileTypes:true})) {
+      const path = join(folder,entry.name);
+      if (entry.isDirectory() && entry.name !== 'assets') await collect(path);
+      else if (entry.isFile() && entry.name.endsWith('.html')) {
+        const text = await readFile(path,'utf8');
+        const patched = replace(text,mapping);
+        if (text !== patched) htmlFiles.push([path,patched]);
+      }
+    }
+  }
+  await collect(dir);
+  // New names must not overwrite files. Modify a disposable, freshly built
+  // directory only; an unsuccessful build never changes a live deployment.
+  for (const [name,bytes] of rewritten) await writeFile(join(dir,name),bytes,{flag:'wx'});
+  for (const [path,html] of htmlFiles) await writeFile(path,html);
+  for (const name of names) {await unlink(join(dir,name));current.delete(name);}
+  for (const [name,bytes] of rewritten) current.set(name,metadata(name,bytes));
+  log('Bundle retention resolved '+collisions.length+' conflicting paths; '+names.length+' new import paths, '+htmlFiles.length+' HTML files updated. Old paths preserved.');
+}
+
 export async function retainBundles({
   directory,
   origin = LIVE,
@@ -224,6 +301,7 @@ export async function retainBundles({
       previous = validateManifest(JSON.parse(bytes.toString('utf8')));
     }
 
+    await resolveCurrentCollisions(dir,current,previous,log);
     const retired = [];
     const expires = new Date(now.getTime() + RETENTION_MS).toISOString();
     for (const old of [...previous.active.map(e => ({ ...e, expiresAt: expires })), ...previous.retained]) {
