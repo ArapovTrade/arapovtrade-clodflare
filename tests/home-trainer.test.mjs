@@ -30,6 +30,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
   assert.match(html,/spy-history-preview-30-mobile-spaced-ma-rsi\.svg/);
   assert.match(html,/spy-history-preview-30-desktop-spaced-ma-rsi\.svg/);
+  assert.match(html,/class="preview-instrument-select"/);
+  for(const ticker of ["SPY","QQQ","AAPL","NVDA","TSLA","GLD","USO"])assert.ok(html.includes('value="'+ticker+'"'),ticker);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));

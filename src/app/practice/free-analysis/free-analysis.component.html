@@ -1,4 +1,4 @@
-<section class="analysis-shell" [class.fullscreen]="fullscreen()" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
+<section class="analysis-shell" [class.fullscreen]="fullscreen()" [style.--terminal-height]="fullscreen()?viewportHeight()+'px':null" [style.--terminal-top]="fullscreen()?viewportTop()+'px':null" [attr.role]="fullscreen()?'dialog':null" [attr.aria-modal]="fullscreen()?'true':null" [attr.aria-label]="fullscreen()?t.fullscreen:null">
 @if(loading()){<p role="status">{{t.load}}</p>}
 @if(failed()){<button type="button" (click)="retryLoad()">{{t.retry}}</button>}
 @if(ready()){

@@ -1,6 +1,7 @@
 import {Component, Input, ViewChild, ViewContainerRef, ElementRef, inject, signal, computed, afterNextRender, OnDestroy, ComponentRef} from '@angular/core';
 import type {FreeAnalysisComponent} from '../practice/free-analysis/free-analysis.component';
 
+import {MARKET_INSTRUMENTS} from '../practice/free-analysis/market-instruments.config';
 import type {FreeState} from '../practice/free-analysis/free-analysis.model';
 type Lang='ru'|'uk'|'en';
 const emptyState:FreeState={id:'',attempts:{}};
@@ -23,6 +24,7 @@ export class HomeTrainerComponent implements OnDestroy {
  readonly journalReady=computed(()=>this.instance()?.ready()??false);
  readonly isFullscreen=computed(()=>this.instance()?.fullscreen()??false);
  readonly startJournalSeries=async():Promise<boolean>=>{await this.activate(false);return await this.instance()?.startJournalSeries()??false;};
+ readonly instruments=MARKET_INSTRUMENTS;
  readonly active=signal(false);
  readonly hydrated=signal(false);
  constructor(){afterNextRender(()=>this.hydrated.set(true));}
@@ -30,6 +32,9 @@ export class HomeTrainerComponent implements OnDestroy {
  readonly loading=signal(false);
  readonly failed=signal(false);
  get t(){return copy[this.lang];}
+ get instrumentLabel(){return this.lang==='ru'?'Инструмент':this.lang==='uk'?'Інструмент':'Instrument';}
+ get previewCandleCount(){return this.lang==='ru'?'Свечей: 30':this.lang==='uk'?'Свічок: 30':'Candles: 30';}
+ async previewInstrument(event:Event){const symbol=(event.target as HTMLSelectElement).value;this.host.nativeElement.querySelector<HTMLElement>('.home-trainer-frame')?.focus({preventScroll:true});await this.activate(false);await this.instance()?.selectInstrument(symbol);}
  get journalHref(){return '#home-journal';}
  openJournal(event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const journal=this.host.nativeElement.ownerDocument.querySelector<HTMLDetailsElement>('#home-journal');if(journal){event.preventDefault();journal.open=true;journal.scrollIntoView({block:'start',behavior:'smooth'});}}
  fromJournal(event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();void this.activate(false).then(()=>this.host.nativeElement.scrollIntoView({block:'start',behavior:'smooth'}));}
