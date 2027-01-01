@@ -316,7 +316,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 
 /* Homepage: fixed-height live panel, no internal scrolling. The complete
  * account, individual SL/TP controls and detailed trade review remain in fullscreen. */
-:host-context(.home-trainer-frame){height:100%;display:block}
+:host-context(.home-trainer-frame){height:100%;display:block;--fa-panel:#fff}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen){height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;position:relative}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen)>.scenario,
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen)>.instruction-slot,
@@ -341,7 +341,7 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-panel>svg{flex:1 1 0;min-height:0;width:100%;height:100%}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-settings{position:absolute;z-index:4;inset:0;background:#f8fbfd;overflow:auto;border:1px solid #fff;border-radius:6px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .indicator-status{font-size:10px;padding:0 4px;margin:0}
-:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid #fff;border-radius:7px;background:#f6fafc;padding:7px 8px;min-height:48px;box-sizing:border-box}
+:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid #fff;border-radius:7px;background:#fff;border-top:1px solid #e3e9ee;padding:7px 8px;min-height:48px;box-sizing:border-box}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div{display:grid;min-width:0;gap:3px}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account>div:last-child{text-align:right}
 :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{color:var(--fa-text);font-size:11px}
@@ -357,4 +357,11 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account strong{font-size:10px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account span{font-size:10px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{flex-basis:64px}
+}
+
+@media(max-width:650px){
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title span,
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls span{display:none}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .chart-title{flex:1 1 52px;white-space:nowrap}
+ :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header .zoom-controls{margin:0;justify-content:flex-end}
 }

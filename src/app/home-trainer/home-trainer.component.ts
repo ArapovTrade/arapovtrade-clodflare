@@ -1,4 +1,4 @@
-import {Component, Input, ViewChild, ViewContainerRef, ElementRef, inject, signal, computed, OnDestroy, ComponentRef} from '@angular/core';
+import {Component, Input, ViewChild, ViewContainerRef, ElementRef, inject, signal, computed, afterNextRender, OnDestroy, ComponentRef} from '@angular/core';
 import type {FreeAnalysisComponent} from '../practice/free-analysis/free-analysis.component';
 
 import type {FreeState} from '../practice/free-analysis/free-analysis.model';
@@ -24,6 +24,8 @@ export class HomeTrainerComponent implements OnDestroy {
  readonly isFullscreen=computed(()=>this.instance()?.fullscreen()??false);
  readonly startJournalSeries=async():Promise<boolean>=>{await this.activate(false);return await this.instance()?.startJournalSeries()??false;};
  readonly active=signal(false);
+ readonly hydrated=signal(false);
+ constructor(){afterNextRender(()=>this.hydrated.set(true));}
  readonly frameHeight=signal<number|null>(null);
  readonly loading=signal(false);
  readonly failed=signal(false);
@@ -34,22 +36,22 @@ export class HomeTrainerComponent implements OnDestroy {
  start(event:MouseEvent){if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();void this.activate();}
  async previewClick(event:MouseEvent){
   const step=(event.target as HTMLElement|null)?.closest<HTMLElement>('[data-preview-step]')?.dataset['previewStep'];
-  await this.activate();
+  await this.activate(false);
   const instance=this.instance();
   if(instance?.ready()&&(step==='1'||step==='7'))instance.reveal(Number(step));
  }
- activate(scroll=true):Promise<void>{
+ activate(scroll=false):Promise<void>{
   if(this.disposed)return Promise.resolve();
   if(this.pending)return this.pending;
   if(!this.ref&&!this.frameHeight()){
    const height=this.host.nativeElement.querySelector<HTMLElement>('.home-trainer-frame')?.getBoundingClientRect().height;
    if(height&&height>0)this.frameHeight.set(height);
   }
-  this.pending=this.loadTrainer(scroll).finally(()=>{this.pending=null;});
+  this.pending=this.loadTrainer().finally(()=>{this.pending=null;});
   return this.pending;
  }
- private async loadTrainer(scroll:boolean){
-  if(this.ref){await this.ref.instance.open();if(scroll)this.host.nativeElement.scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+ private async loadTrainer(){
+  if(this.ref){await this.ref.instance.open();return;}
   this.loading.set(true);this.failed.set(false);
   try{
    const [{FreeAnalysisComponent},{freeLabels}]=await Promise.all([import('../practice/free-analysis/free-analysis.component'),import('../practice/free-analysis/free-analysis.labels')]);
@@ -58,7 +60,6 @@ export class HomeTrainerComponent implements OnDestroy {
    this.ref=ref;this.instance.set(ref.instance);ref.setInput('compact',true);ref.setInput('lang',this.lang);ref.setInput('labels',freeLabels[this.lang]);
    ref.changeDetectorRef.detectChanges();this.active.set(true);
    await ref.instance.open();
-   if(scroll&&!this.disposed&&this.host.nativeElement.ownerDocument.defaultView?.matchMedia('(max-width: 1000px)').matches)this.host.nativeElement.scrollIntoView({block:'start',behavior:'smooth'});
   }catch{if(!this.disposed){this.outlet.clear();this.ref=null;this.instance.set(null);this.active.set(false);this.frameHeight.set(null);this.failed.set(true);}}
   finally{if(!this.disposed)this.loading.set(false);}
  }

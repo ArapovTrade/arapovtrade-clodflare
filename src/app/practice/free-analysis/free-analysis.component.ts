@@ -3,7 +3,7 @@ import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,default
 import type * as IndicatorEngine from './terminal-indicators.model';
 import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,INTRADAY_URL,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
-import {Component,Input,ElementRef,inject,signal,computed,OnDestroy} from '@angular/core';
+import {Component,Input,ElementRef,ViewChild,inject,signal,computed,OnDestroy} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import type {ReplayCase,ReplayLanguage} from '../replay/historical-replay.data';
@@ -165,9 +165,23 @@ export class FreeAnalysisComponent implements OnDestroy {
  get compactPositionId(){const rows=this.account().positions;return (rows.find(x=>x.selected)??rows[0])?.position.tradeEpoch??'';}
  selectCompactPosition(event:Event){const id=(event.target as HTMLSelectElement).value;const row=this.account().positions.find(x=>x.position.tradeEpoch===id);if(row)this.selectPosition(row.caseId,id);}
  get compactResult(){const account=this.account();if(account.positions.length)return account.openNet;const r=this.result();return r?.status==='filled'&&r.closed?r.result.net:0;}
- get svgWidth(){return Math.max(205,this.width()-57);}
- get svgHeight(){if(!this.fullscreen())return this.compact?220:300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}
- get plotBottom(){return this.svgHeight-74;}
+ private compactPlotResize?:ResizeObserver;
+ private readonly compactPlotSize=signal<{width:number;height:number}|null>(null);
+ @ViewChild('mainPlot') set observeMainPlot(ref:ElementRef<SVGSVGElement>|undefined){
+  this.compactPlotResize?.disconnect();
+  if(!this.compact||!ref||typeof ResizeObserver==='undefined')return;
+  this.compactPlotResize=new ResizeObserver(([entry])=>{
+   if(this.disposed||this.fullscreen()||!entry)return;
+   const {width,height}=entry.contentRect;
+   if(width<90||height<45)return;
+   const next={width:Math.round(width),height:Math.round(height)},old=this.compactPlotSize();
+   if(!old||old.width!==next.width||old.height!==next.height)this.compactPlotSize.set(next);
+  });
+  this.compactPlotResize.observe(ref.nativeElement);
+ }
+ get svgWidth(){return this.compact&&!this.fullscreen()?Math.max(180,this.compactPlotSize()?.width??this.width()-36):Math.max(205,this.width()-57);}
+ get svgHeight(){if(!this.fullscreen())return this.compact?Math.max(96,this.compactPlotSize()?.height??220):300;const portrait=this.width()<650&&this.viewportHeight()>this.width();return Math.max(320,Math.min(620,Math.round(this.viewportHeight()*.60)-(portrait?48:0)));}
+ get plotBottom(){return this.svgHeight-(this.compact&&!this.fullscreen()?Math.min(74,Math.max(34,Math.round(this.svgHeight*.29))):74);}
  get volumeBase(){return this.svgHeight-14;}
  get dateY(){return this.svgHeight-2;}
  get pricePlotHeight(){return this.plotBottom-12;}
@@ -242,7 +256,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   try{w.history.replaceState(w.history.state,'',w.location.pathname+w.location.search+'#practice-free-analysis');}catch{/* the saved open tile still restores on reload */}
   w.location.reload();
  }
- ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
+ ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.compactPlotResize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
  private readStored():FreeState|null{try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(this.storageKey);if(raw)return restoreFreeState(raw,this.cases());const old=store?.getItem(LEGACY_FREE_ANALYSIS_KEY);return old?migrateLegacyFreeState(JSON.parse(old),this.cases()[0]?.id??''):null;}catch{this.storageAvailable.set(false);return null;}}
  private hasCurrentMirror():boolean{try{return this.doc.defaultView?.localStorage.getItem(this.storageKey)!==null;}catch{return false;}}

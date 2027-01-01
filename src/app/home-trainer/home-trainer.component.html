@@ -1,7 +1,7 @@
 <section class="home-trainer-frame" [attr.aria-label]="t.title" [class.open]="active()" [class.fullscreen-active]="isFullscreen()" [style.height.px]="frameHeight()" id="home-trainer">
  <div class="home-trainer-heading"><strong>{{t.title}}</strong>@if(!active()){<span>{{t.preview}}</span>}@else{<a [href]="journalHref" (click)="openJournal($event)">{{t.journal}} →</a>}</div>
  @if(!active()){
- <button type="button" class="home-trainer-preview" [attr.aria-label]="t.activate" [attr.aria-busy]="loading()" [disabled]="loading()" (click)="previewClick($event)">
+ <button type="button" class="home-trainer-preview" [attr.aria-label]="t.activate" [attr.aria-busy]="loading()" [disabled]="loading()||!hydrated()" (click)="previewClick($event)">
   <span class="preview-trades" aria-hidden="true"><span class="long">Buy</span><span class="short">Sell</span><span>{{t.close}}</span></span>
   <span class="preview-chart" aria-hidden="true">
    <span class="preview-tools"><span>ƒx</span><span>━</span><span class="selected">┼</span><span>×</span></span>
