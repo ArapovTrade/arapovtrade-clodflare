@@ -13,8 +13,8 @@ export const MANIFEST = '/assets/build-retention.json';
 // These two historic bundles must not be publicly reintroduced by retention.
 const REVOKED_BUNDLES = new Set(['chunk-SJ4HYAET.js', 'chunk-KAJCIF54.js']);
 const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-const MAX_FILES = 30240; // still independently bounded by MAX_STATIC_FILES and manifest size
-const MAX_STATIC_FILES = 46000; // bounded internal budget approved for Workers Paid
+const MAX_STATIC_FILES = 90000; // owner-approved headroom below Workers Paid 100,000-file limit
+const MAX_FILES = MAX_STATIC_FILES; // total static count independently includes non-bundle assets
 // Keep request pressure low, particularly after closely spaced releases.
 const FETCH_CONCURRENCY = 4;
 const FETCH_ATTEMPTS = 3;
@@ -25,7 +25,8 @@ const MAX_FILE_BYTES = 8 * 1024 * 1024;
 // A burst of closely spaced content releases exceeded the old 512 MiB
 // budget while remaining below the static file cap. Keep all 30-day assets.
 const MAX_RETAINED_BYTES = 2200 * 1024 * 1024;
-const MAX_MANIFEST_BYTES = 6 * 1024 * 1024;
+// A 90,000-entry manifest fits within 16 MiB, below the platform asset size limit.
+const MAX_MANIFEST_BYTES = 16 * 1024 * 1024;
 const LIVE = 'https://arapovtrade.com';
 const MIRROR = 'https://arapov.trade';
 export function retentionOrigin(workerName) {
