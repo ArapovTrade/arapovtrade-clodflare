@@ -630,3 +630,23 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 .drawing-tools .drawing-undo .undo-icon{display:block;width:22px;height:22px;margin:auto;pointer-events:none}
 .drawing-tools .drawing-undo:not(:disabled){color:#bd302d}
 @media(max-width:650px){.drawing-tools .drawing-undo .undo-icon{width:20px;height:20px}}
+
+/* Feedback belongs to the chart, but is not part of its flex/grid sizing.
+ * A wrong stop/target or drawing must not move the candle under the pointer. */
+.chart{position:relative}
+.analysis-shell .chart>.instruction-slot{
+ position:absolute;z-index:8;top:48px;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:calc(100% - 18px);height:auto!important;min-height:0!important;
+ display:block;pointer-events:none;box-sizing:border-box
+}
+.analysis-shell .chart>.instruction-slot>.hint.error{
+ display:block;background:#fff9f8;color:#9c3027;border:1px solid #d3918b;
+ box-shadow:0 2px 8px #6d3c3018;border-radius:7px;padding:6px 9px;
+ height:auto!important;min-height:0!important;width:auto;line-height:1.25;font-size:12px
+}
+@media(max-width:650px){
+ .analysis-shell .chart>.instruction-slot{top:84px;max-width:calc(100% - 12px)}
+ .analysis-shell .chart>.instruction-slot>.hint.error{font-size:11px;padding:5px 7px}
+}
+/* Drawing on the SVG must never select chart labels in mobile Safari. */
+.chart>svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
