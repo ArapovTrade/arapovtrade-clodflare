@@ -97,9 +97,10 @@ test('legacy empty reveals remain viewable but do not count; reserved space geom
  const c=cases[0],empty={...m.emptyAttempt(),days:1};assert.equal(m.canReveal(empty,c),true);
  const state={id:c.id,attempts:{[c.id]:{...empty,days:c.revealIndex-c.cutoffIndex}}};
  assert.equal(m.completedCases(state,cases),0);assert.equal(m.nextIncompleteCase(state,cases).id,cases[1].id);
- for(const width of [205,260,320,600,780]){
-  const g=m.chartGeometry(width);const padding=g.right-g.candleRight;
-  assert.ok(padding>=18);assert.ok(Math.abs(padding/(g.right-g.left)-(width<360?.18:.26))<1e-9);assert.equal(g.candleWidth,g.candleRight-g.left);
+ for(const width of [205,260,320,360,600,780,1024,1280,1512,1900]){
+  const g=m.chartGeometry(width);const padding=g.right-g.candleRight,plotWidth=g.right-g.left;
+  assert.ok(padding>=18);assert.ok(Math.abs(padding-(width<360?plotWidth*.18:Math.min(110,plotWidth*.12)))<1e-9);assert.equal(g.candleWidth,g.candleRight-g.left);
+  if(width>=1024)assert.ok(g.candleWidth/plotWidth>=.88);
   for(const count of [15,45,85,160,240,500]){const lastX=g.left+(count-.5)*m.chartCandleSlot(width,count);assert.ok(Math.abs(lastX-(g.candleRight-4))<1e-8);assert.ok(lastX<g.candleRight&&g.candleRight<g.right);}
  }
 });

@@ -325,7 +325,7 @@ export function nextIncompleteCase(state:FreeState,cases:readonly ReplayCase[]):
 /** Leave terminal-style breathing space to the right without adding synthetic candles. */
 export function chartGeometry(svgWidth:number){
  const left=12,right=svgWidth-59,plotWidth=Math.max(1,right-left);
- const padding=plotWidth*(svgWidth<360?.18:.26);
+ const padding=svgWidth<360?plotWidth*.18:Math.min(110,plotWidth*.12);
  return {left,right,candleRight:right-padding,candleWidth:plotWidth-padding};
 }
 
