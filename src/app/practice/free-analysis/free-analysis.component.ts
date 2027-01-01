@@ -126,7 +126,33 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly fullscreen=signal(false);readonly viewportHeight=signal(800);readonly viewportTop=signal(0);
  private scrollLock:{x:number;y:number;body:Array<[string,string,string]>;html:Array<[string,string,string]>;focus:HTMLElement|null;details:HTMLDetailsElement|null;dockWasVisible:boolean}|null=null;
  private readonly fullscreenDetails=()=>{if(this.scrollLock?.details&&!this.scrollLock.details.open)this.exitFullscreen();};
- private readonly onViewportResize=()=>{const w=this.doc.defaultView;if(w){this.viewportHeight.set(Math.round(w.visualViewport?.height??w.innerHeight));this.viewportTop.set(Math.round(w.visualViewport?.offsetTop??0));}};
+ private readonly onViewportResize=()=>{
+  const w=this.doc.defaultView;if(!w)return;
+  const visual=w.visualViewport,height=visual?.height??w.innerHeight;
+  this.viewportHeight.set(Math.max(1,Math.floor(Math.min(height,w.innerHeight))));
+  this.viewportTop.set(Math.max(0,Math.round(visual?.offsetTop??0)));
+ };
+ private fullscreenFrame:number|null=null;
+ private refreshFullscreenViewport=()=>{
+  const w=this.doc.defaultView;if(!w||!this.fullscreen())return;
+  this.onViewportResize();
+  if(this.fullscreenFrame!==null)w.cancelAnimationFrame(this.fullscreenFrame);
+  this.fullscreenFrame=w.requestAnimationFrame(()=>{this.fullscreenFrame=null;this.onViewportResize();});
+ };
+ private enterFullscreenLayer(shell:HTMLElement){
+  // The native top layer bypasses overflow/stacking contexts that otherwise
+  // clip fixed descendants on mobile Safari (notably the compact home card).
+  if(typeof shell.showPopover==='function'){
+   try{shell.setAttribute('popover','manual');shell.showPopover();}
+   catch{shell.removeAttribute('popover');}
+  }
+ }
+ private leaveFullscreenLayer(shell:HTMLElement|null){
+  if(shell?.hasAttribute('popover')){
+   try{if(shell.matches(':popover-open'))shell.hidePopover();}catch{}
+   shell.removeAttribute('popover');
+  }
+ }
  private readonly fullscreenKey=(event:KeyboardEvent)=>{if(!this.fullscreen())return;if(event.key==='Escape'){event.preventDefault();this.exitFullscreen();return;}if(event.key!=='Tab')return;const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(!shell)return;const focusable=Array.from(shell.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),select,summary,a[href],svg[tabindex="0"]')).filter(e=>e.getClientRects().length>0);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1)!;if(!shell.contains(this.doc.activeElement)||event.shiftKey&&this.doc.activeElement===first||!event.shiftKey&&this.doc.activeElement===last){event.preventDefault();(event.shiftKey?last:first).focus({preventScroll:true});}};
  private navigationAlignment?:AbortController;private resize?:ResizeObserver;private dockObserver?:IntersectionObserver;private dockInView=false;private disposed=false;
  private readonly tabId=Math.random().toString(36).slice(2)+Date.now().toString(36);
@@ -243,7 +269,12 @@ export class FreeAnalysisComponent implements OnDestroy {
  });
  get plotWidth(){return this.geometry.candleWidth;}
  get candleSlot(){return chartCandleSlot(this.svgWidth,this.rows().length);}
- get candleWidth(){return Math.max(.15,Math.min(this.svgWidth<500?11:40,this.candleSlot*.65));}
+ get candleWidth(){
+  // Zoom controls describe the number of candles, not a stretching of their
+  // bodies. On an ultrawide, shallow plot keep bodies proportionate to height.
+  const cap=this.svgWidth<500?11:Math.min(18,Math.max(9,this.pricePlotHeight*.085));
+  return Math.max(.15,Math.min(cap,this.candleSlot*.65));
+ }
  get candleStroke(){return Math.max(.12,Math.min(1,this.candleSlot*.35));}
  // Cursor movement and draft drawing do not change candle geometry. Cache the
  // exact SVG values until candle data, axis range, zoom or viewport changes.
@@ -501,11 +532,11 @@ export class FreeAnalysisComponent implements OnDestroy {
   const save=(el:HTMLElement,names:string[])=>names.map(name=>[name,el.style.getPropertyValue(name),el.style.getPropertyPriority(name)] as [string,string,string]);
   this.scrollLock={x:w.scrollX,y:w.scrollY,body:save(body,['position','top','left','right','width','overflow']),html:save(html,['overflow']),focus:this.doc.activeElement instanceof HTMLElement?this.doc.activeElement:null,details:this.host.nativeElement.closest('details'),dockWasVisible:this.dockInView};
   body.style.setProperty('position','fixed','important');body.style.setProperty('top',-this.scrollLock.y+'px','important');body.style.setProperty('left',-this.scrollLock.x+'px','important');body.style.setProperty('right','0','important');body.style.setProperty('width','100%','important');body.style.setProperty('overflow','hidden','important');html.style.setProperty('overflow','hidden','important');
-  this.onViewportResize();w.addEventListener('resize',this.onViewportResize);w.visualViewport?.addEventListener('resize',this.onViewportResize);w.visualViewport?.addEventListener('scroll',this.onViewportResize);this.doc.addEventListener('keydown',this.fullscreenKey);this.scrollLock.details?.addEventListener('toggle',this.fullscreenDetails);
-  this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-free-analysis-fullscreen','');this.syncDockVisibility();w.requestAnimationFrame(()=>{const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(shell){shell.scrollTop=0;shell.querySelector<HTMLElement>('.fullscreen-toggle')?.focus({preventScroll:true});}});
+  this.onViewportResize();w.addEventListener('resize',this.refreshFullscreenViewport);w.visualViewport?.addEventListener('resize',this.refreshFullscreenViewport);w.visualViewport?.addEventListener('scroll',this.refreshFullscreenViewport);this.doc.addEventListener('keydown',this.fullscreenKey);this.scrollLock.details?.addEventListener('toggle',this.fullscreenDetails);
+  this.fullscreen.set(true);this.host.nativeElement.setAttribute('data-free-analysis-fullscreen','');this.syncDockVisibility();w.requestAnimationFrame(()=>{const shell=this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell');if(shell&&this.fullscreen()){this.enterFullscreenLayer(shell);shell.scrollTop=0;this.refreshFullscreenViewport();if(!w.matchMedia('(pointer:coarse)').matches)shell.querySelector<HTMLElement>('.fullscreen-toggle')?.focus({preventScroll:true});}});
  }
  exitFullscreen(restoreScroll=true){this.navigationAlignment?.abort();const lock=this.scrollLock;if(!lock)return;this.scrollLock=null;const w=this.doc.defaultView;
-  this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.onViewportResize);w?.visualViewport?.removeEventListener('resize',this.onViewportResize);w?.visualViewport?.removeEventListener('scroll',this.onViewportResize);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
+  this.leaveFullscreenLayer(this.host.nativeElement.querySelector<HTMLElement>('.analysis-shell'));if(w&&this.fullscreenFrame!==null)w.cancelAnimationFrame(this.fullscreenFrame);this.fullscreenFrame=null;this.fullscreen.set(false);this.host.nativeElement.removeAttribute('data-free-analysis-fullscreen');this.dockInView=lock.dockWasVisible;this.syncDockVisibility();w?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('resize',this.refreshFullscreenViewport);w?.visualViewport?.removeEventListener('scroll',this.refreshFullscreenViewport);this.doc.removeEventListener('keydown',this.fullscreenKey);lock.details?.removeEventListener('toggle',this.fullscreenDetails);
   const restore=(el:HTMLElement,values:Array<[string,string,string]>)=>values.forEach(([name,value,priority])=>value?el.style.setProperty(name,value,priority):el.style.removeProperty(name));
   restore(this.doc.body,lock.body);restore(this.doc.documentElement,lock.html);
   if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});});

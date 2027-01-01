@@ -568,3 +568,59 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-account{gap:1px 3px}
  :host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .compact-position-row{gap:3px}
 }
+
+
+/* The top-layer terminal is independent of the enclosing card and Safari's
+ * changing browser toolbar. Keep a scrollable, actually visible viewport. */
+.analysis-shell.fullscreen{
+ margin:0;border:0;border-radius:0;inset:auto 0 auto 0;
+ top:var(--terminal-top,0px);width:100%;
+ height:min(var(--terminal-height,100dvh),100dvh);
+ max-height:min(var(--terminal-height,100dvh),100dvh);
+ overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+.analysis-shell.fullscreen::backdrop{background:#fff}
+@media(min-width:1150px){
+ .analysis-shell.fullscreen .account-position-list{grid-template-columns:repeat(4,minmax(0,1fr));block-size:34px}
+}
+@media(max-width:650px){
+ .analysis-shell.fullscreen{
+  padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  gap:3px;
+ }
+ .analysis-shell.fullscreen .account-position-list{block-size:120px}
+ .analysis-shell.fullscreen.short-viewport .account-position-list{block-size:29px}
+ /* Layout viewport media queries may not follow the Safari address bar.
+    Apply compact controls using the measured visual viewport as well. */
+ .analysis-shell.fullscreen.short-viewport .scenario-date{min-height:20px}
+ .analysis-shell.fullscreen.short-viewport .trade-controls,
+ .analysis-shell.fullscreen.short-viewport .trade-row,
+ .analysis-shell.fullscreen.short-viewport .trade-row button,
+ .analysis-shell.fullscreen.short-viewport .reveal>button{height:32px;min-height:32px;grid-template-rows:32px}
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools{min-height:165px}
+ .analysis-shell.fullscreen.short-viewport .chart>svg{flex-basis:90px;min-height:90px}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel{flex-basis:56px}
+ .analysis-shell.fullscreen.short-viewport .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{flex-basis:44px}
+ .analysis-shell.fullscreen.short-viewport .demo-account{padding:3px 5px;gap:2px}
+ .analysis-shell.fullscreen.short-viewport .account-header>strong{font-size:13px}
+ .analysis-shell.fullscreen.short-viewport .account-header-actions summary,
+ .analysis-shell.fullscreen.short-viewport .account-header-actions .account-reset{min-height:22px!important;font-size:10px}
+ .analysis-shell.fullscreen.short-viewport .account-position button{height:24px;min-height:24px}
+ .analysis-shell.fullscreen.short-viewport .analysis-footer a{min-height:0}
+}
+/* On the shortest phone screens the informational footer may scroll, but the
+ * price plot and each active oscillator must retain a drawable area. */
+@media(max-width:650px){
+ .analysis-shell.fullscreen.short-viewport .chart>svg{flex-basis:110px;min-height:110px}
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools:has(.indicator-panel){min-height:250px}
+ .analysis-shell.fullscreen.short-viewport .chart-area.with-tools:has(.indicator-panel~.indicator-panel){min-height:348px}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel{min-height:55px;flex-basis:55px}
+ .analysis-shell.fullscreen.short-viewport .chart:has(.indicator-panel~.indicator-panel) .indicator-panel{min-height:55px;flex-basis:55px}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel>svg{min-height:27px}
+}
+@media(max-width:650px){
+ .analysis-shell.fullscreen.short-viewport .chart .indicator-panel-header{gap:2px;padding:2px 4px;font-size:10px;line-height:1.15}
+ .analysis-shell.fullscreen.short-viewport .chart .indicator-panel-header strong{font-size:11px;line-height:1.15}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel-header .indicator-legend{padding:0;font-size:10px;line-height:1.15;gap:2px 4px;min-width:0}
+ .analysis-shell.fullscreen.short-viewport .indicator-panel-header .indicator-legend span{white-space:nowrap;line-height:1.15}
+}
