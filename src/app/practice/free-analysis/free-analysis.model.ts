@@ -240,6 +240,7 @@ export function restoreFreeState(raw:string|null,cases:readonly ReplayCase[],ret
    }
    if(positions.length)a.otherPositions=positions;
   }
+  a=selectRemainingDemoPosition(a,c);
   a.decisionChecked=hasDecision(a,c);a.completed=a.completed||(a.days===c.revealIndex-c.cutoffIndex&&a.decisionChecked);
   attempts[c.id]=a;
  }
@@ -431,6 +432,17 @@ function packPositions(a:FreeAttempt,c:ReplayCase,map:Map<string,FreeTrade>,sele
  return {...packed,otherPositions:others.length?others:undefined};
 }
 export function selectDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{const map=positionMap(a,c);return map.has(id)?packPositions(a,c,map,id):null;}
+/** After a selected position closes (or an old saved state is restored), keep
+ * a still-open, determinate position selected. The account journal retains
+ * the actual closed trade; the top Close button must not point to it. */
+export function selectRemainingDemoPosition(a:FreeAttempt,c:ReplayCase):FreeAttempt{
+ if(!a.otherPositions?.length)return a;
+ const active=activeCasePositions(a,c),selected=tradeSnapshot(a,c.id)?.tradeEpoch;
+ if(active.some(p=>p.position.tradeEpoch===selected))return a;
+ const next=active.filter(p=>p.outcome.status==='filled'&&!p.outcome.closed&&!p.outcome.entryBarUncertain).at(-1);
+ return next?packPositions(a,c,positionMap(a,c),next.position.tradeEpoch):a;
+}
+
 /** Close only the requested open, fully determined position, even if another is selected. */
 export function closeDemoPosition(a:FreeAttempt,c:ReplayCase,id:string):FreeAttempt|null{
  if(!plottedCasePositions(a,c).some(p=>p.position.tradeEpoch===id))return null;
@@ -497,7 +509,7 @@ export function applyDemoAttempt(state:FreeState,cases:readonly ReplayCase[],cas
  closed.sort((a,b)=>a.outcome.result.date.localeCompare(b.outcome.result.date)||
   (a.position.tradeStartDay??0)-(b.position.tradeStartDay??0)||a.position.tradeEpoch.localeCompare(b.position.tradeEpoch));
  for(const {position,outcome} of closed){addJournal(state,journal,caseId,position,outcome,realizedNet);realizedNet+=outcome.result.net;}
- const attempt=packPositions(chart,c,map,selected);
+ const attempt=selectRemainingDemoPosition(packPositions(chart,c,map,selected),c);
  return {...state,realizedNet,...(journal.length?{journal}:{}),retiredTradeIds:[...retired],attempts:{...state.attempts,[caseId]:attempt}};
 }
 

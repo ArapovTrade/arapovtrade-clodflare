@@ -544,9 +544,9 @@ test('chart projection removes manually and automatically closed positions and t
  const attempt=()=>s.attempts[c.id]??m.emptyAttempt();const update=n=>{s=m.applyDemoAttempt(s,cs,c.id,attempt(),n);};
  update(m.openDemoTrade(attempt(),c,'short','keep'));update(m.openDemoTrade(attempt(),c,'long','manual'));
  update(m.withPrice(attempt(),e*10,'target',e));let a=attempt(),rows=m.visibleWindow(c,a),base=m.chartRange(rows,[],m.emptyAttempt(),c);assert.ok(m.chartRange(rows,[],a,c).hi>base.hi);assert.equal(m.plottedCasePositions(a,c).length,2);
- update({...a,closedAtDay:0});a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.deepEqual(m.chartRange(rows,[],a,c),base);assert.equal(m.demoAccount(s,cs).balance,9998);assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,true);
+ update({...a,closedAtDay:0});a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.deepEqual(m.chartRange(rows,[],a,c),base);assert.equal(m.demoAccount(s,cs).balance,9998);assert.equal(a.tradeEpoch,'keep');assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,false);
  const side=next[3]<e?'long':'short',stop=side==='long'?(next[3]+e)/2:(next[2]+e)/2;
- assert.ok(side==='long'?stop<e:stop>e);update(m.openDemoTrade(attempt(),c,side,'auto'));update(m.withPrice(attempt(),stop,'stop',e));assert.equal(m.plottedCasePositions(attempt(),c).length,2);update(m.advanceAttempt(attempt(),c,1));a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,true);assert.equal(m.demoAccount(s,cs).positions.length,1);
+ assert.ok(side==='long'?stop<e:stop>e);update(m.openDemoTrade(attempt(),c,side,'auto'));update(m.withPrice(attempt(),stop,'stop',e));assert.equal(m.plottedCasePositions(attempt(),c).length,2);update(m.advanceAttempt(attempt(),c,1));a=attempt();assert.deepEqual(m.plottedCasePositions(a,c).map(v=>v.position.tradeEpoch),['keep']);assert.equal(a.tradeEpoch,'keep');assert.equal(m.evaluateFree(m.planFor(a,c),c,a.days,a.closedAtDay).closed,false);assert.equal(m.demoAccount(s,cs).positions.length,1);
  const restored=m.restoreFreeState(JSON.stringify(s),cs).attempts[c.id];assert.deepEqual(m.plottedCasePositions(restored,c).map(v=>v.position.tradeEpoch),['keep']);
 });
 
@@ -682,4 +682,26 @@ test('fit-visible terminal scale ignores distant trading prices and drawings wit
  const c=cases[0],rows=m.visibleRows(c,0),a=m.emptyAttempt(),base=m.chartRange(rows,[],a,c,[],false,true);
  const distant=base.hi*3,mark={kind:'level',price:distant,createdDays:0},entry={...a,side:'long',entry:base.lo/2,tradeStartDay:0,target:distant};
  assert.deepEqual(m.chartRange(rows,[mark],entry,undefined,[],false,true),base);assert.ok(m.chartRange(rows,[mark],entry).hi>base.hi);assert.equal(mark.price,distant);assert.equal(entry.entry,base.lo/2);
+});
+
+
+test('close button selection survives manual and automatic closure and an old saved unselected open position',()=>{
+ const c={id:'close-selection-regression',cutoffIndex:0,revealIndex:3,candles:[row('2026-01-01',100,100,100,100),row('2026-01-02',100,104,95,102),row('2026-01-03',102,106,101,105),row('2026-01-04',105,108,103,104)]},cs=[c];
+ let s={id:c.id,attempts:{[c.id]:m.emptyAttempt()}},at=()=>s.attempts[c.id],apply=n=>{assert.ok(n);s=m.applyDemoAttempt(s,cs,c.id,at(),n);};
+ const selected=()=>m.demoAccount(s,cs).positions.filter(p=>p.selected).map(p=>p.position.tradeEpoch);
+ for(const [side,id] of [['long','A'],['short','B'],['long','C']])apply(m.openDemoTrade(at(),c,side,id));
+ assert.deepEqual(selected(),['C']);
+ apply(m.closeDemoPosition(at(),c,'C'));assert.deepEqual(selected(),['B']);
+ apply(m.closeDemoPosition(at(),c,'B'));assert.deepEqual(selected(),['A']);
+ // Old storage can contain a closed selected trade and the sole remaining
+ // valid position in otherPositions. Restore should select, not settle it.
+ const liveA=at(),old={...s,attempts:{[c.id]:{...liveA,tradeEpoch:'B',side:'short',entry:100,tradeStartDay:0,closedAtDay:0,otherPositions:[m.tradeSnapshot(liveA,c.id)]}}};
+ const oldNet=old.realizedNet,oldJournal=old.journal;
+ s=m.restoreFreeState(JSON.stringify(old),cs);assert.deepEqual(selected(),['A']);assert.equal(s.realizedNet,oldNet);assert.deepEqual(s.journal,oldJournal);
+ apply(m.closeDemoPosition(at(),c,'A'));assert.equal(m.demoAccount(s,cs).positions.length,0);assert.deepEqual(s.journal.map(r=>r.id),['C','B','A']);
+ s=m.restoreFreeState(JSON.stringify(s),cs);assert.deepEqual(s.journal.map(r=>r.id),['C','B','A']);assert.equal(m.demoAccount(s,cs).balance,9994);
+ s={id:c.id,attempts:{[c.id]:m.emptyAttempt()}};
+ apply(m.openDemoTrade(at(),c,'long','keep'));apply(m.openDemoTrade(at(),c,'long','stop'));
+ apply(m.withPrice(at(),97,'stop',100));apply(m.advanceAttempt(at(),c,1));
+ assert.deepEqual(selected(),['keep']);assert.deepEqual(s.journal.map(r=>[r.id,r.reason]),[['stop','stop']]);
 });
