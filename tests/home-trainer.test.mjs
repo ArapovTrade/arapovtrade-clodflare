@@ -13,6 +13,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   assert.match(html,/<app-home-trainer\b/);
   assert.match(html,/<app-home-journal\b/);
   assert.match(html,/class="home-journal-card"/);
+  assert.doesNotMatch(html,/class="(?:coins|cube)"/);
+  assert.doesNotMatch(html,/class="trainer-start"/);
   assert.doesNotMatch(html,/class="reading-resume-card"/);
   assert.doesNotMatch(html,/<app-trade-journal\b/);
   assert.ok(html.indexOf('id="home-journal"')<html.indexOf('class="up-block"'));
@@ -27,7 +29,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   assert.match(html,/spy-history-preview-white\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
-  assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-free-analysis'));
+  assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));
+  assert.ok(html.includes('/'+lang+'/freestudying/freeeducation'));
   assert.ok(html.includes('IEX Historical Data Terms of Use'));
  }
  const controller=read('src/app/home-trainer/home-trainer.component.ts');
