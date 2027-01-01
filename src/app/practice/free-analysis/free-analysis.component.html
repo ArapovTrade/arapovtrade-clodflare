@@ -7,9 +7,7 @@
 <div class="scenario">
 <div class="scenario-date"><span>{{t.date}}</span><strong>{{currentStamp}}</strong></div>
 </div>
-<div class="instruction-slot" aria-live="polite">
-<p class="hint" [class.error]="!!error()">{{error()?t[error()!]:hint}}</p>
-</div>
+@if(error();as message){<div class="instruction-slot" role="alert"><p class="hint error">{{t[message]}}</p></div>}
 <div class="trade-controls">
 <div class="tools trade-row">
 <button type="button" class="long" [disabled]="!canOpenTrade()" [attr.aria-label]="t.long+' Buy'" (click)="side('long')">Buy</button>
@@ -106,7 +104,7 @@
 }
 @if(indicatorMenu()){
  <div class="indicator-settings" id="free-analysis-indicator-settings">
-  <div class="indicator-settings-head"><strong>{{indicatorCopy.title}}</strong><button type="button" class="indicator-clear" (click)="disableIndicators()" [disabled]="activeIndicatorCount()===0">{{indicatorCopy.clear}}</button></div>
+  <div class="indicator-settings-head"><strong>{{indicatorCopy.title}}</strong><div class="indicator-actions"><button type="button" class="indicator-clear" (click)="disableIndicators()" [disabled]="activeIndicatorCount()===0">{{indicatorCopy.clear}}</button><button type="button" class="indicator-add" (click)="indicatorMenu.set(false)">{{indicatorCopy.add}}</button></div></div>
   <div class="indicator-options">
    @for(id of indicatorIds;track id){
     <div class="indicator-option" [class.selected]="indicatorSettings()[id].enabled">

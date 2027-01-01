@@ -6,9 +6,9 @@ export type IndicatorSettings=Record<TerminalIndicator,IndicatorSetting>;
 export const INDICATOR_KEY='arapov-terminal-indicators-v1';
 export const INDICATOR_NAMES:Record<TerminalIndicator,string>={ma:'MA',ema:'EMA',bb:'Bollinger Bands',rsi:'RSI',macd:'MACD',atr:'ATR'};
 export const INDICATOR_COPY={
- ru:{title:'Индикаторы',period:'Период',deviation:'Отклонение',fast:'Быстрая',slow:'Медленная',signal:'Сигнальная',loading:'Загрузка индикаторов…',retry:'Повторить',noData:'Недостаточно открытых свечей',clear:'Отключить все'},
- uk:{title:'Індикатори',period:'Період',deviation:'Відхилення',fast:'Швидка',slow:'Повільна',signal:'Сигнальна',loading:'Завантаження індикаторів…',retry:'Повторити',noData:'Недостатньо відкритих свічок',clear:'Вимкнути всі'},
- en:{title:'Indicators',period:'Period',deviation:'Deviation',fast:'Fast',slow:'Slow',signal:'Signal',loading:'Loading indicators…',retry:'Retry',noData:'Not enough revealed candles',clear:'Disable all'}
+ ru:{title:'Индикаторы',period:'Период',deviation:'Отклонение',fast:'Быстрая',slow:'Медленная',signal:'Сигнальная',loading:'Загрузка индикаторов…',retry:'Повторить',noData:'Недостаточно открытых свечей',clear:'Отключить все',add:'Добавить'},
+ uk:{title:'Індикатори',period:'Період',deviation:'Відхилення',fast:'Швидка',slow:'Повільна',signal:'Сигнальна',loading:'Завантаження індикаторів…',retry:'Повторити',noData:'Недостатньо відкритих свічок',clear:'Вимкнути всі',add:'Додати'},
+ en:{title:'Indicators',period:'Period',deviation:'Deviation',fast:'Fast',slow:'Slow',signal:'Signal',loading:'Loading indicators…',retry:'Retry',noData:'Not enough revealed candles',clear:'Disable all',add:'Add'}
 } as const;
 export function defaultIndicatorSettings():IndicatorSettings{
  return Object.fromEntries(TERMINAL_INDICATORS.map(id=>[id,{enabled:false,period:id==='rsi'||id==='atr'?14:20,deviation:2,fast:12,slow:26,signal:9}])) as IndicatorSettings;
