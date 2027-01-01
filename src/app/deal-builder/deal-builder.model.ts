@@ -109,7 +109,7 @@ export function advance(scene:Scene,p:Plan):Plan{
 export function revealAll(scene:Scene,p:Plan):Plan {
  let next=p;while(next.reveal<scene.future.length){const n=advance(scene,next);if(n===next)break;next=n;}return next;
 }
-function normalizedPlan(raw:unknown,scene:Scene,oldVersion:boolean):Plan {
+function normalizedPlan(raw:unknown,scene:Scene,oldVersion:boolean,historical=false):Plan {
  if(!raw||typeof raw!=='object')return initialPlan();
  const v=raw as Record<keyof Plan,unknown>;
  if(!['','buy','sell','skip'].includes(String(v.side)))return initialPlan();
@@ -118,7 +118,7 @@ function normalizedPlan(raw:unknown,scene:Scene,oldVersion:boolean):Plan {
  stop:validPrice(v.stop)?v.stop:null,target:validPrice(v.target)?v.target:null,capital:validPrice(v.capital)?v.capital:null,risk:validRisk(v.risk)?v.risk:null,reveal:0};
  // Repair only an unfinished level step created by the old empty input's 0.01 spinner.
  // Keep previously chosen meaningful levels and all confirmed trades unchanged.
- if(p.step===2&&(p.side==='buy'||p.side==='sell'))p.level=startLevel(scene,p.level);
+ if(p.step===2&&(p.side==='buy'||p.side==='sell')&&!historical)p.level=startLevel(scene,p.level);
  if(p.side==='skip'){if(p.step!==1&&p.step!==6)return initialPlan();}
  else {
   if((p.step>=2&&!p.side)||(p.step>=3&&p.level===null)||(p.step>=4&&p.reason===null))return initialPlan();
@@ -139,3 +139,5 @@ export function restoreProgress(raw:unknown):Progress{
  const plans=v.plans;
  return {version:2,index:typeof v.index==='number'&&Number.isInteger(v.index)&&v.index>=0&&v.index<SCENES.length?v.index:0,plans:SCENES.map((scene,i)=>normalizedPlan(plans[i],scene,v.version!==2))};
 }
+
+export function normalizeHistoricalPlan(raw:unknown,scene:Scene):Plan{return normalizedPlan(raw,scene,false,true);}

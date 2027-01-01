@@ -6,6 +6,8 @@ Source: IEX HIST trade records decoded by the public ClickHouse dataset, https:/
 
 The independent simulator uses the same source: 2,262 weekday SPY daily candles from 2017-01-03 to 2025-12-31. It starts with 100 visible candles and advances through 2,162 actual subsequent sessions, not calendar days. IEX venue volume is reported share volume, not consolidated volume. Prices are unadjusted; simulated P/L does not include ETF distributions. Two anomalous weekend reports (2018-03-24 and 2020-09-19) are excluded. The original BTC state is retained in the previous browser generation; closed journal records and realized balance migrate, but legacy open BTC positions are never repriced as SPY.
 
+The trade builder shares this same dataset, with a rolling 45-session display, a start date selected by the learner, and one- or seven-session reveals stopping immediately at the first determinable exit. The prior synthetic plans are stored under their original keys and are never reinterpreted as historical quotes. Historical plans are independently saved by date in this browser.
+
 ## Source queries and checksums
 
 ```sql

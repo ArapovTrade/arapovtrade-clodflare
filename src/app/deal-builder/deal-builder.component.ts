@@ -2,9 +2,9 @@ import {cachedNumberFormat} from '../servises/cached-number-format';
 import {ChangeDetectionStrategy,Component,ElementRef,Input,OnDestroy,ViewChild,afterNextRender,computed,inject,signal} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
 import {DEAL_COPY} from './deal-builder.copy';
-import {Candle,Direction,Plan,Progress,SCENES,Tool,advance,entry,entryKind,entryCompatible,entryFill,plannedEntry,evaluate,initialPlan,initialProgress,revealAll,sizing,startLevel,validPrice,validRisk,validStops} from './deal-builder.model';
+import {Candle,Direction,Plan,Tool,entry,entryKind,entryCompatible,entryFill,plannedEntry,evaluate,initialPlan,sizing,validPrice,validRisk,validStops} from './deal-builder.model';
 
-import {DEAL_SCENE_PREFIX,DEAL_STORAGE_KEY,mergeDealProgress,readDealProgress,writeDealProgress} from './deal-builder.storage';
+import {FIRST_INDEX,LAST_INDEX,HISTORY_WINDOW,dateAt,indexForDate,historyScene,visibleHistory,advanceHistory,readHistoryIndex,readHistoryPlan,saveHistoryPlan,saveHistoryIndex,nextHistoryIndex} from './deal-history.model';
 type Lang='ru'|'uk'|'en';
 type PriceField='level'|'stop'|'target'|'capital'|'risk';
 
@@ -22,16 +22,19 @@ export class DealBuilderComponent implements OnDestroy{
  private doc=inject(DOCUMENT);
  private observer?:ResizeObserver;
  private loaded=false;
- private dirtyScenes=new Set<number>();
+ private dirtyPlans=new Map<number,Plan>();
  private dirtyIndex=false;
- private storageListener?:(event:StorageEvent)=>void;
- readonly progress=signal<Progress>(initialProgress());
+ readonly progress=signal({index:FIRST_INDEX,plan:initialPlan()});
  readonly storageAvailable=signal(true);
  readonly width=signal(760);
  readonly tool=signal<Tool>('level');
- readonly scenes=SCENES;
- readonly p=computed(()=>this.progress().plans[this.progress().index]);
- readonly scene=computed(()=>SCENES[this.progress().index]);
+ readonly firstIndex=FIRST_INDEX;readonly lastIndex=LAST_INDEX;
+ readonly index=computed(()=>this.progress().index);
+ readonly p=computed(()=>this.progress().plan);
+ readonly scene=computed(()=>historyScene(this.index()));
+ readonly minDate=dateAt(FIRST_INDEX);readonly maxDate=dateAt(LAST_INDEX);
+ readonly startDate=computed(()=>dateAt(this.index()));
+ readonly visibleDate=computed(()=>dateAt(this.index()+this.p().reveal));
  readonly marketPrice=computed(()=>entry(this.scene()));
  readonly entry=computed(()=>plannedEntry(this.scene(),this.p()));
  readonly entryMode=computed(()=>entryKind(this.p()));
@@ -39,8 +42,8 @@ export class DealBuilderComponent implements OnDestroy{
  readonly calculation=computed(()=>sizing(this.scene(),this.p()));
  readonly exit=computed(()=>evaluate(this.scene(),this.p()));
  private readonly visibleFuture=computed(()=>this.p().reveal);
- readonly rows=computed(()=>this.scene().past.concat(this.scene().future.slice(0,this.visibleFuture())));
- readonly completed=computed(()=>this.p().step===6&&(!!this.exit()||this.p().reveal>=this.scene().future.length));
+ readonly rows=computed(()=>visibleHistory(this.scene(),this.visibleFuture()));
+ readonly completed=computed(()=>this.p().step===6&&(this.p().side==='skip'||!!this.exit()||this.p().reveal>=this.scene().future.length));
  readonly currentPrice=computed(()=>this.rows().at(-1)![3]);
  readonly activePnl=computed(()=>{
   const fill=this.fill();if(!fill||fill.kind!=='filled')return 0;
@@ -50,13 +53,7 @@ export class DealBuilderComponent implements OnDestroy{
   afterNextRender(()=>{
    const w=this.doc.defaultView;
    if(!w)return;
-   try{this.progress.set(readDealProgress(w.localStorage));}catch{this.storageAvailable.set(false);}
-   this.storageListener=e=>{
-    if(e.key===null||e.key===DEAL_STORAGE_KEY||e.key.startsWith(DEAL_SCENE_PREFIX)){
-     try{this.mergeExternal(w.localStorage,true);}catch{/* a failed read must not replace the local plan */}
-    }
-   };
-   w.addEventListener('storage',this.storageListener);
+   try{const index=readHistoryIndex(w.localStorage);this.progress.set({index,plan:readHistoryPlan(w.localStorage,index)});}catch{this.storageAvailable.set(false);}
    this.loaded=true;this.syncTool();
    const el=this.plot?.nativeElement;
    if(el&&typeof ResizeObserver!=='undefined'){
@@ -67,54 +64,49 @@ export class DealBuilderComponent implements OnDestroy{
    }
   });
  }
- ngOnDestroy(){this.observer?.disconnect();if(this.storageListener)this.doc.defaultView?.removeEventListener('storage',this.storageListener);}
+ ngOnDestroy(){this.observer?.disconnect();}
  get t(){return DEAL_COPY[this.language]??DEAL_COPY.ru;}
  get locale(){return this.language==='uk'?'uk-UA':this.language==='en'?'en-US':'ru-RU';}
  format(v:number,digits=2){return cachedNumberFormat(this.locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(Math.abs(v)<.5*10**(-digits)?0:v);}
  formatPrice(v:number){return cachedNumberFormat(this.locale,{maximumFractionDigits:2}).format(v);}
  signed(v:number){return (v>0?'+':'')+this.format(v);}
- private mergeExternal(storage:Storage,preserveActive:boolean){
-  const remote=readDealProgress(storage);
-  this.progress.update(local=>mergeDealProgress(local,remote,this.dirtyScenes,preserveActive));
- }
  private save(){
   if(!this.loaded)return;
   try{
    const storage=this.doc.defaultView?.localStorage;if(!storage){this.storageAvailable.set(false);return;}
-   this.mergeExternal(storage,true);
-   const merged=writeDealProgress(storage,this.progress(),this.dirtyScenes,this.dirtyIndex);
-   this.dirtyScenes.clear();this.dirtyIndex=false;
-   this.progress.update(local=>mergeDealProgress(local,merged,this.dirtyScenes,true));
+   for(const [index,plan] of this.dirtyPlans){saveHistoryPlan(storage,index,plan);this.dirtyPlans.delete(index);}
+   if(this.dirtyIndex){saveHistoryIndex(storage,this.index());this.dirtyIndex=false;}
    this.storageAvailable.set(true);
   }catch{this.storageAvailable.set(false);}
  }
- private update(p:Plan){
-  this.dirtyScenes.add(this.progress().index);this.dirtyIndex=true;
-  this.progress.update(v=>({...v,plans:v.plans.map((x,i)=>i===v.index?p:x)}));this.save();
+ private update(plan:Plan){
+  this.dirtyPlans.set(this.index(),plan);this.dirtyIndex=true;
+  this.progress.update(v=>({...v,plan}));this.save();
  }
  private syncTool(){this.tool.set(this.p().step===2?'level':this.p().step===4?'stop':null);}
- selectScenario(event:Event){
-  const index=Number((event.target as HTMLSelectElement).value);
-  if(Number.isInteger(index)&&index>=0&&index<SCENES.length)this.go(index);
+ selectDate(event:Event){
+  const input=event.target as HTMLInputElement,index=indexForDate(input.value);
+  if(index!==null)this.go(index);input.value=this.startDate();
  }
+ shiftDate(days:number){this.go(Math.max(FIRST_INDEX,Math.min(LAST_INDEX,this.index()+days)));}
  private go(index:number){
-  if(index===this.progress().index){this.dirtyIndex=true;this.syncTool();this.save();return;}
-  // Explicit navigation may refresh the scene being opened, but a remote
-  // storage event must never replace this tab's currently edited form.
-  try{const storage=this.doc.defaultView?.localStorage;if(storage)this.mergeExternal(storage,false);}catch{}
-  this.progress.update(v=>({...v,index}));this.dirtyIndex=true;this.syncTool();this.save();
+  if(index===this.index()){this.dirtyIndex=true;this.save();return;}
+  let plan=this.dirtyPlans.get(index)??initialPlan();
+  if(!this.dirtyPlans.has(index))try{const storage=this.doc.defaultView?.localStorage;if(storage)plan=readHistoryPlan(storage,index);}catch{this.storageAvailable.set(false);}
+  this.progress.set({index,plan});this.dirtyIndex=true;this.syncTool();this.save();
  }
+ private roundPrice(price:number){return Math.round(price*100)/100;}
+ private bracket(price:number,side:Direction){const d=Math.max(.01,this.roundPrice(price*.02));return {stop:this.roundPrice(price+(side==='sell'?d:-d)),target:this.roundPrice(price+(side==='sell'?-2*d:2*d))};}
  chooseDirection(side:Direction){
   if(this.p().step!==1)return;
   const e=this.marketPrice();
-  this.update({...this.p(),side,...(side==='skip'?{level:null,reason:null}:{}),stop:side==='sell'?e+4:e-4,target:side==='sell'?e-8:e+8});
+  this.update({...this.p(),side,...(side==='skip'?{level:null,reason:null}:{}),...this.bracket(e,side)});
  }
  chooseReason(reason:number){
   if(this.p().step!==3)return;const old=this.p(),p={...old,reason,legacyMarket:false};
   const e=plannedEntry(this.scene(),p),before=plannedEntry(this.scene(),old);
-  if(old.reason!==reason||old.stop===before+(old.side==='sell'?4:-4)&&old.target===before+(old.side==='sell'?-8:8)){
-   p.stop=e+(p.side==='sell'?4:-4);p.target=e+(p.side==='sell'?-8:8);
-  }
+  const bracket=this.bracket(before,old.side);
+  if(old.reason!==reason||old.stop===bracket.stop&&old.target===bracket.target)Object.assign(p,this.bracket(e,p.side));
   this.update(p);
  }
  get conditionAbove(){return this.entryMode()==='breakout'?this.p().side==='buy':this.p().side==='sell';}
@@ -129,7 +121,7 @@ export class DealBuilderComponent implements OnDestroy{
   if((key==='level'&&step!==2)||((key==='stop'||key==='target')&&step!==4)||((key==='capital'||key==='risk')&&step!==5))return;
   const input=event.target as HTMLInputElement;
   const v=input.valueAsNumber;
-  const value=(key==='risk'?validRisk(v):validPrice(v)&&(key==='capital'||v>=1))?v:null;
+  const value=(key==='risk'?validRisk(v):validPrice(v))?v:null;
   this.update({...this.p(),[key]:value});
  }
  get canNext(){
@@ -147,14 +139,14 @@ export class DealBuilderComponent implements OnDestroy{
   const p=this.p();if(!this.canNext)return;
   if(p.step===1&&p.side==='skip'){this.update({...p,step:6});this.syncTool();return;}
   if(p.step<6){
-   let next={...p,step:p.step+1,...(p.step===1?{level:startLevel(this.scene(),p.level)}:{})};
-   if(p.step===3&&!validStops(this.scene(),p)){const e=this.entry();next={...next,stop:e+(p.side==='sell'?4:-4),target:e+(p.side==='sell'?-8:8)};}
+   let next={...p,step:p.step+1,...(p.step===1?{level:validPrice(p.level)?p.level:this.roundPrice(this.marketPrice())}:{})};
+   if(p.step===3&&!validStops(this.scene(),p)){const e=this.entry();next={...next,...this.bracket(e,p.side)};}
    this.update(next);this.syncTool();return;}
-  if(this.completed()){this.go((this.progress().index+1)%SCENES.length);return;}
-  this.update(advance(this.scene(),p));
+  if(this.completed()){const next=nextHistoryIndex(this.index(),p);if(next!==this.index())this.go(next);return;}
+  this.reveal(1);
  }
  previous(){if(this.p().step>1&&this.p().step<6){this.update({...this.p(),step:this.p().step-1});this.syncTool();}}
- revealAll(){this.update(revealAll(this.scene(),this.p()));}
+ reveal(days:number){if(this.p().step===6&&!this.completed())this.update(advanceHistory(this.scene(),this.p(),days));}
  repeat(){this.update(initialPlan());this.syncTool();}
  get ratio(){
   const p=this.p();return validStops(this.scene(),p)?Math.abs(p.target!-this.entry())/Math.abs(this.entry()-p.stop!):null;
@@ -169,8 +161,8 @@ export class DealBuilderComponent implements OnDestroy{
  get plotH(){return this.H-this.top-this.bottom;}
  // Reserve five empty candle slots to the right, including after the final reveal.
  readonly rightPaddingSlots=5;
- get spacing(){return this.plotW/(this.scene().past.length+this.scene().future.length+this.rightPaddingSlots);}
- get candleW(){return Math.max(4,Math.min(12,this.spacing*.58));}
+ get spacing(){return this.plotW/(HISTORY_WINDOW+this.rightPaddingSlots);}
+ get candleW(){return Math.max(1.5,Math.min(12,this.spacing*.58));}
  x(i:number){return this.left+this.spacing*(i+.5);}
  y(price:number){const s=this.scale();return this.top+(s.hi-price)/(s.hi-s.lo)*this.plotH;}
  bodyY(c:Candle){return Math.min(this.y(c[0]),this.y(c[3]));}
@@ -193,7 +185,7 @@ export class DealBuilderComponent implements OnDestroy{
   const min=Math.min(...vals),max=Math.max(...vals),pad=Math.max(1,(max-min)*.08);
   const raw=(max-min+2*pad)/5,base=10**Math.floor(Math.log10(raw));
   const interval=[1,2,2.5,5,10].map(n=>n*base).find(n=>n>=raw)??base*10;
-  const lo=Math.floor((min-pad)/interval)*interval,hi=Math.ceil((max+pad)/interval)*interval;
+  const lo=Math.max(0,Math.floor((min-pad)/interval)*interval),hi=Math.ceil((max+pad)/interval)*interval;
   const ticks=Array.from({length:Math.round((hi-lo)/interval)+1},(_,i)=>lo+i*interval);
   return {lo,hi,ticks};
  },{equal:(a,b)=>a.lo===b.lo&&a.hi===b.hi&&a.ticks.length===b.ticks.length&&a.ticks.every((v,i)=>v===b.ticks[i])});
@@ -202,9 +194,11 @@ export class DealBuilderComponent implements OnDestroy{
   const x=this.x(i),open=this.y(c[0]),close=this.y(c[3]),width=this.candleW;
   return {up:c[3]>=c[0],x,left:x-width/2,high:this.y(c[1]),low:this.y(c[2]),top:Math.min(open,close),height:Math.max(1.8,Math.abs(open-close)),width};
  }));
- readonly dayTicks=[0,6,12,18,24];
+ readonly dayTicks=[0,11,22,33,44];
+ labelDate(tick:number){return dateAt(this.index()+this.p().reveal-HISTORY_WINDOW+1+tick).slice(5);}
+ eventX(candle:number){return HISTORY_WINDOW-1+candle-this.p().reveal;}
  get shadeStart(){return this.left+this.rows().length*this.spacing;}
- get shadeWidth(){return Math.max(0,(this.scene().past.length+this.scene().future.length-this.rows().length)*this.spacing);}
+ get shadeWidth(){return this.rightPaddingSlots*this.spacing;}
  get chartActive(){return this.p().step===2||(this.p().step===4&&this.tool()!==null);}
  get markLabels(){
   // Keep adjacent price labels legible, even if levels nearly overlap.
@@ -221,8 +215,8 @@ export class DealBuilderComponent implements OnDestroy{
   const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
   const p=point.matrixTransform(matrix.inverse());
   if(p.x<this.left||p.x>this.left+this.plotW||p.y<this.top||p.y>this.top+this.plotH)return;
-  const s=this.scale(),price=Math.round(s.hi-(p.y-this.top)/this.plotH*(s.hi-s.lo));
-  if(!validPrice(price)||price<1)return;
+  const s=this.scale(),price=this.roundPrice(s.hi-(p.y-this.top)/this.plotH*(s.hi-s.lo));
+  if(!validPrice(price))return;
   const key=this.p().step===2?'level':this.tool();
   if(key)this.update({...this.p(),[key]:price});
  }

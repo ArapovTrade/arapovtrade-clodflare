@@ -91,7 +91,7 @@ test('price step starts at current visible whole-dollar quote and preserves mean
  v.plans[0]=plan({step:2,level:99.7});assert.equal(restoreProgress(v).plans[0].level,99.7);
  v.plans[0]=plan({step:6,level:.01,reveal:6});assert.equal(restoreProgress(v).plans[0].level,.01);
  const html=readFileSync(new URL('../src/app/deal-builder/deal-builder.component.html',import.meta.url),'utf8');
- for(const key of ['level','stop','target'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*min="1"[^>]*step="1"'));
+ for(const key of ['level','stop','target'])assert.match(html,new RegExp('data-field="'+key+'"[^>]*min="0.01"[^>]*step="0.01"'));
 });
 
 test('entry condition and direction govern the planned entry and sizing',()=>{

@@ -2,9 +2,7 @@
  <div class="deal-title">{{ t.title }}</div>
  <p class="deal-intro">{{ t.intro }}</p>
  <div class="deal-head">
-  <select class="deal-scenario" data-control="scenario" [attr.aria-label]="t.scenario" [value]="progress().index" (change)="selectScenario($event)">
-   @for (item of scenes; track $index) { <option [value]="$index">{{ t.scenario }} {{ $index+1 }} {{ t.of }} {{ scenes.length }}</option> }
-  </select>
+  <div class="deal-date-nav"><button type="button" data-control="previous-date" [disabled]="index()===firstIndex" (click)="shiftDate(-1)" [attr.aria-label]="t.previousDate">‹</button><label>{{t.date}} <input class="deal-scenario" type="date" data-control="scenario" [attr.aria-label]="t.date" [min]="minDate" [max]="maxDate" [value]="startDate()" (change)="selectDate($event)"></label><button type="button" data-control="next-date" [disabled]="index()===lastIndex" (click)="shiftDate(1)" [attr.aria-label]="t.nextDate">›</button></div>
   <span class="deal-tag">{{ t.step }} {{ p().step }} {{ t.of }} 6</span>
  </div>
  <div class="deal-steps" [attr.aria-label]="t.step">
@@ -17,7 +15,7 @@
   <h3>{{ t.questions[p().step-1] }}</h3><p>{{ t.descriptions[p().step-1] }}</p>
  </div>
  <figure class="deal-chart" [class.chart-active]="chartActive">
-  <figcaption><b>{{ t.chart }}</b><small>{{ p().step===6?t.revealed+' '+p().reveal+' '+t.of+' '+scene().future.length+' '+t.candles:t.hidden }}</small></figcaption>
+  <figcaption><b>{{ t.chart }}</b><small>{{ p().step===6?t.revealed+' '+p().reveal+' '+t.candles:t.hidden }}</small></figcaption>
   <svg #plot class="deal-plot" data-control="plot" [attr.viewBox]="'0 0 '+W+' '+H" role="img" [attr.aria-label]="t.chart" (click)="clickChart($event)">
    @for (tick of scale().ticks; track tick) {
     <line class="gridline" [attr.x1]="left" [attr.x2]="left+plotW" [attr.y1]="y(tick)" [attr.y2]="y(tick)"/>
@@ -25,11 +23,11 @@
    }
    @for (tick of dayTicks; track tick) {
     <line class="gridline vertical" [attr.x1]="x(tick)" [attr.x2]="x(tick)" [attr.y1]="top" [attr.y2]="top+plotH"/>
-    <text class="tick" [attr.x]="x(tick)" [attr.y]="top+plotH+17" text-anchor="middle">{{ tick+1 }}</text>
+    <text class="tick" [attr.x]="x(tick)" [attr.y]="top+plotH+17" text-anchor="middle">{{ labelDate(tick) }}</text>
    }
    @if (shadeWidth>0) {
     <rect class="future-shade" [attr.x]="shadeStart" [attr.y]="top" [attr.width]="shadeWidth" [attr.height]="plotH"/>
-    @if (p().reveal===0) { <text class="future-label" [attr.x]="(shadeStart+left+plotW)/2" [attr.y]="top+20" text-anchor="middle">{{ t.future }}</text> }
+    @if (p().reveal===0&&W>=700) { <text class="future-label" [attr.x]="(shadeStart+left+plotW)/2" [attr.y]="top+20" text-anchor="middle">{{ t.future }}</text> }
    }
    @for (c of candleRenderRows(); track $index) {
     <g [class.up]="c.up" [class.down]="!c.up">
@@ -47,13 +45,13 @@
     </g>
    }
    @if (fill(); as execution) {
-    @if(execution.kind==='filled'&&execution.candle>0){<circle class="entry-dot" [attr.cx]="x(scene().past.length+execution.candle-1)" [attr.cy]="y(execution.price)" r="5" [attr.aria-label]="t.actualEntry"/>}
+    @if(execution.kind==='filled'&&eventX(execution.candle)>=0){<circle class="entry-dot" [attr.cx]="x(eventX(execution.candle))" [attr.cy]="y(execution.price)" r="5" [attr.aria-label]="t.actualEntry"/>}
    }
    @if (exit(); as outcome) {
-    @if(outcome.price!==null){ <circle class="exit-dot" [class.loss]="(outcome.pnl??0)<0" [attr.cx]="x(scene().past.length+outcome.candle-1)" [attr.cy]="y(outcome.price)" r="5"/> }
+    @if(outcome.price!==null){ <circle class="exit-dot" [class.loss]="(outcome.pnl??0)<0" [attr.cx]="x(eventX(outcome.candle))" [attr.cy]="y(outcome.price)" r="5"/> }
    }
   </svg>
-  <div class="deal-chart-foot"><span>{{ t.price }}: <b>{{ formatPrice(currentPrice()) }}</b></span><span>{{ t.synthetic }}</span></div>
+  <div class="deal-chart-foot"><span>{{ visibleDate() }} · {{ t.price }}: <b>{{ formatPrice(currentPrice()) }}</b></span><span>{{ t.synthetic }}</span></div>
  </figure>
  @if(p().step>=4&&p().side!=='skip'){
   <div class="deal-metrics">
@@ -69,7 +67,7 @@
    <button type="button" data-control="skip" [class.selected]="p().side==='skip'" [attr.aria-pressed]="p().side==='skip'" (click)="chooseDirection('skip')">{{ t.skip }}</button>
   </div>
  } @else if(p().step===2){
-  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().level??''" (input)="field($event,'level')"></label></div>
+  <div class="deal-fields"><label>{{ t.level }}, USD<input data-field="level" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().level??''" (input)="field($event,'level')"></label></div>
  } @else if(p().step===3){
   <div class="deal-choices reasons">
    @for(reason of t.reasons;track $index){ <button type="button" [attr.data-reason]="$index" [class.selected]="p().reason===$index" [attr.aria-pressed]="p().reason===$index" (click)="chooseReason($index)">{{ reason }}</button> }
@@ -84,8 +82,8 @@
    <button type="button" data-control="set-target" class="buy" [class.selected]="tool()==='target'" [attr.aria-pressed]="tool()==='target'" (click)="setTool('target')">{{ t.setTarget }}</button>
   </div>
   <div class="deal-fields">
-   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().stop??''" (input)="field($event,'stop')"></label>
-   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" placeholder="0.00" min="1" max="10000000" step="1" [value]="p().target??''" (input)="field($event,'target')"></label>
+   <label>{{ t.stop }}, USD<input data-field="stop" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().stop??''" (input)="field($event,'stop')"></label>
+   <label>{{ t.target }}, USD<input data-field="target" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="10000000" step="0.01" [value]="p().target??''" (input)="field($event,'target')"></label>
    @if(ratio!==null){<small>{{ t.ratio }}: {{ format(ratio!) }}:1</small>}
   </div>
   @if(!canNext){<p class="deal-error" role="alert">{{ t.invalidStops }}</p>}
@@ -127,16 +125,25 @@
   @if(p().side!=='skip'){
    <p class="deal-plan">{{ t.planned }}: {{ p().side==='buy'?t.buy:t.sell }} · {{ t.reasons[p().reason!] }} · {{ t.levelShort }} {{ formatPrice(p().level!) }} · {{ t.quantity }} {{ format(calculation()!.units,4) }} {{ t.units }}.</p>
   }
-  <div class="deal-choices">
-   @if(completed()){<button type="button" class="deal-repeat" data-control="repeat" (click)="repeat()">{{ t.repeat }}</button>}
-   @else{<button type="button" class="deal-reveal-all" data-control="reveal-all" (click)="revealAll()">{{ t.all }}</button>}
+ }
+ @if(p().step===6){
+  <div class="deal-actions result-actions">
+   @if(completed()){
+    <button type="button" class="deal-repeat" data-control="repeat" (click)="repeat()">{{ t.repeat }}</button>
+    <button class="deal-next" data-control="next" type="button" [disabled]="index()===lastIndex" (click)="next()">{{ t.next }}</button>
+   } @else {
+    <button class="deal-day" data-control="next" type="button" (click)="next()">{{ t.labels[5] }}</button>
+    <button type="button" class="deal-reveal-week" data-control="reveal-week" (click)="reveal(7)">{{ t.week }}</button>
+   }
+  </div>
+ } @else {
+  <div class="deal-actions">
+   <button class="deal-back" data-control="back" type="button" [disabled]="p().step===1" (click)="previous()">{{ t.back }}</button>
+   <button class="deal-next" data-control="next" type="button" [disabled]="!canNext" (click)="next()">{{ t.labels[p().step-1] }}</button>
   </div>
  }
- <div class="deal-actions">
-  <button class="deal-back" data-control="back" type="button" [disabled]="p().step===1||p().step===6" (click)="previous()">{{ t.back }}</button>
-  <button class="deal-next" data-control="next" type="button" [disabled]="!canNext" (click)="next()">{{ completed()?t.next:t.labels[p().step-1] }}</button>
- </div>
  <p class="deal-hint">{{ p().step===6?t.lockedHint:t.confirmHint }}</p>
  <p class="deal-hint">{{ t.note }}</p>
+ <p class="deal-hint" lang="en">Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms">IEX Historical Data Terms of Use</a>.</p>
  <p class="deal-hint" aria-live="polite">{{ storageAvailable()?t.save:t.noStorage }}</p>
 </section>

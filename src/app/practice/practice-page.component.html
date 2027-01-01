@@ -92,7 +92,7 @@
       <span class="course-module-top"><span class="course-module-icon"><img src="/assets/img/content/course-module-sliders.svg" width="100" height="100" alt="" decoding="async"></span><span class="course-module-index">04</span><span class="course-module-chevron" aria-hidden="true"></span></span>
       <h2 class="course-module-title">{{tiles.dealTitle}}</h2>
       <p class="course-module-description">{{tiles.dealDescription}}</p>
-      <span class="course-module-footer"><span>5 {{tiles.dealScenarios}}</span></span>
+      <span class="course-module-footer"><span>SPY · D1 · 2017–2025</span></span>
     </summary>
     <div class="course-module-body">
       @defer (when dealOpened()) { <app-deal-builder [language]="lang"></app-deal-builder> } @placeholder { <div class="deal-title">{{dealPreview.title}}</div><p>{{dealPreview.intro}}</p><h3>{{dealPreview.question}}</h3><p>{{dealPreview.description}}</p><p>{{dealPreview.chart}} · {{dealPreview.hidden}} · {{dealPreview.synthetic}}</p><p>{{dealPreview.confirmHint}} {{dealPreview.note}}</p> } @loading (after 100ms) { <p role="status">{{toolStatus.loading}}</p> } @error { <p role="status">{{toolStatus.error}}</p> }
