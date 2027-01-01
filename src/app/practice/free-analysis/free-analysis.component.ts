@@ -69,6 +69,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  private saveIndicators(){try{this.doc.defaultView?.localStorage.setItem(INDICATOR_KEY,JSON.stringify(this.indicatorSettings()));}catch{}}
  private restoreIndicators(){
+  this.indicatorSettings.set(defaultIndicatorSettings(this.compact));
   try{const s=this.doc.defaultView?.localStorage.getItem(INDICATOR_KEY);if(s)this.indicatorSettings.set(normalizeIndicatorSettings(JSON.parse(s)));}catch{}
   if(this.activeIndicatorCount())void this.loadIndicatorEngine();
  }

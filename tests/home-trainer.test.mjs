@@ -28,8 +28,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const practiceFooter=practice.slice(practice.lastIndexOf('<footer'),practice.lastIndexOf('</footer>'));
   assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
-  assert.match(html,/spy-history-preview-30-mobile\.svg/);
-  assert.match(html,/spy-history-preview-30-desktop\.svg/);
+  assert.match(html,/spy-history-preview-30-mobile-ma-rsi\.svg/);
+  assert.match(html,/spy-history-preview-30-desktop-ma-rsi\.svg/);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
   assert.doesNotMatch(html,/free_courses_img\.(png|webp)/);
   assert.ok(html.includes('/'+lang+'/freestudying/trading-practice#practice-trade-journal'));
@@ -65,8 +65,10 @@ test('preview is a small real chart and uses historical candles only through the
  });
 
 test('desktop and mobile previews render exactly the last 30 real candles before the cutoff',()=>{
- for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'.svg');
+ for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-ma-rsi.svg');
  const wicks=[...preview.matchAll(/<path d="([^"]+)" fill="none" stroke="#[0-9a-f]+" stroke-width="\.75"/g)];
  assert.equal(wicks.reduce((n,x)=>n+(x[1].match(/M/g)?.length??0),0),30);
- assert.match(preview,/>05-25<\/text>/);assert.doesNotMatch(preview,/>05-26<\/text>/);}
+ assert.match(preview,/>05-25<\/text>/);assert.doesNotMatch(preview,/>05-26<\/text>/);
+ assert.match(preview,/data-preview-indicator="ma"/);assert.match(preview,/data-preview-indicator="rsi"/);}
+
 });

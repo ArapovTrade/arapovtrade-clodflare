@@ -52,3 +52,11 @@ test('at most two oscillators can be enabled while overlays remain available',()
  assert.equal(oscillatorCount(initial),2);assert.equal(canEnableIndicator(initial,'atr'),false);assert.equal(canEnableIndicator(initial,'rsi'),true);assert.equal(canEnableIndicator(initial,'bb'),true);
  initial.atr.enabled=true;initial.ma.enabled=true;const restored=normalizeIndicatorSettings(initial);assert.equal(oscillatorCount(restored),2);assert.equal(restored.atr.enabled,false);assert.equal(restored.ma.enabled,true);restored.rsi.enabled=false;assert.equal(canEnableIndicator(restored,'atr'),true);
 });
+
+test('home terminal starts with MA 20 and RSI 14, other trainers and saved preferences remain unchanged',()=>{
+ const s=defaultIndicatorSettings(true);
+ assert.deepEqual(terminalIndicators(continuousCandles.slice(0,100),s).map(x=>x.id),['ma','rsi']);
+ assert.equal(s.ma.period,20);assert.equal(s.rsi.period,14);assert.equal(oscillatorCount(s),1);
+ for(const id of TERMINAL_INDICATORS)s[id].enabled=false;
+ assert.equal(terminalIndicators(continuousCandles,normalizeIndicatorSettings(s)).length,0);
+});

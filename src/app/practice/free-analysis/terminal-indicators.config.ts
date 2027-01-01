@@ -12,8 +12,8 @@ export const INDICATOR_COPY={
  uk:{title:'Індикатори',period:'Період',deviation:'Відхилення',fast:'Швидка',slow:'Повільна',signal:'Сигнальна',loading:'Завантаження індикаторів…',retry:'Повторити',noData:'Недостатньо відкритих свічок',clear:'Вимкнути всі',add:'Додати',oscillatorLimit:'Не більше двох осциляторів одночасно'},
  en:{title:'Indicators',period:'Period',deviation:'Deviation',fast:'Fast',slow:'Slow',signal:'Signal',loading:'Loading indicators…',retry:'Retry',noData:'Not enough revealed candles',clear:'Disable all',add:'Add',oscillatorLimit:'Up to two oscillators at once'}
 } as const;
-export function defaultIndicatorSettings():IndicatorSettings{
- return Object.fromEntries(TERMINAL_INDICATORS.map(id=>[id,{enabled:false,period:id==='rsi'||id==='atr'?14:20,deviation:2,fast:12,slow:26,signal:9}])) as IndicatorSettings;
+export function defaultIndicatorSettings(homeDefaults=false):IndicatorSettings{
+ return Object.fromEntries(TERMINAL_INDICATORS.map(id=>[id,{enabled:homeDefaults&&(id==='ma'||id==='rsi'),period:id==='rsi'||id==='atr'?14:20,deviation:2,fast:12,slow:26,signal:9}])) as IndicatorSettings;
 }
 function bounded(value:unknown,fallback:number,min:number,max:number,integer=true){if(typeof value!=='number'||!Number.isFinite(value))return fallback;return Math.max(min,Math.min(max,integer?Math.round(value):Math.round(value*10)/10))}
 export function normalizeIndicatorSettings(raw:unknown):IndicatorSettings{

@@ -1,4 +1,4 @@
-/** Only loaded after the learner selects an indicator in the terminal.
+/** Only loaded when the learner opens a terminal with enabled indicators.
  * Inputs must contain exclusively already revealed OHLCV candles. */
 import type {MarketCandle} from '../market-chart-core';
 import {ema,rsi,wilder,trueRange,type Values} from '../signal-lab/signal-lab.model';
