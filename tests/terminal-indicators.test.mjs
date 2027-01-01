@@ -5,7 +5,7 @@ import path from 'node:path';
 const dir=path.resolve('src/app/practice/free-analysis');
 const code=buildSync({stdin:{contents:"export * from './terminal-indicators.model';export * from './terminal-indicators.config';export * from './continuous-history.data';",resolveDir:dir,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node'}).outputFiles[0].text;
 const m={exports:{}};new Function('module','exports',code)(m,m.exports);
-const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,continuousCandles,TERMINAL_INDICATORS,canEnableIndicator,oscillatorCount}=m.exports;
+const {terminalIndicators,defaultIndicatorSettings,normalizeIndicatorSettings,changeIndicatorParam,indicatorVisible,indicatorPath,histogramPath,indicatorPanelRange,indicatorPanelTicks,continuousCandles,TERMINAL_INDICATORS,canEnableIndicator,oscillatorCount}=m.exports;
 function all(){const s=defaultIndicatorSettings();for(const id of TERMINAL_INDICATORS)s[id].enabled=true;return s}
 function close(a,b){assert.ok(Math.abs(a-b)<1e-9, a+' != '+b)}
 test('disabled by default, independently selectable six indicators, malformed preferences normalized',()=>{
@@ -59,4 +59,14 @@ test('home terminal starts with MA 20 and RSI 14, other trainers and saved prefe
  assert.equal(s.ma.period,20);assert.equal(s.rsi.period,14);assert.equal(oscillatorCount(s),1);
  for(const id of TERMINAL_INDICATORS)s[id].enabled=false;
  assert.equal(terminalIndicators(continuousCandles,normalizeIndicatorSettings(s)).length,0);
+});
+
+test('adaptive RSI scale is factual, clamps to 0–100 and expands narrow movement',()=>{
+ for(const values of [[34,35,38,40,33],[0,0,1],[99,100,100],[1,99],[null,null],[50,50,50]]){
+  const r={id:'rsi',levels:[30,70],bounds:[0,100],lines:[{values}]};
+  const [lo,hi]=indicatorPanelRange(r);assert.ok(lo>=0&&hi<=100&&hi-lo>=30);
+  for(const v of values.filter(v=>v!==null))assert.ok(v>=lo&&v<=hi);
+  if(values[0]===34){assert.ok(hi-lo<=40);assert.ok(indicatorPanelTicks(r,lo,hi,100).includes(30));}
+  for(const height of [25,40,60,100]){const ticks=indicatorPanelTicks(r,lo,hi,height);assert.ok(ticks.every(v=>v>=lo&&v<=hi));assert.ok(ticks.every((v,i)=>i===0||v<ticks[i-1]));}
+ }
 });

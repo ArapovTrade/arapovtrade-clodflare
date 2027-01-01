@@ -152,7 +152,7 @@
   </div></header>
   <svg #indicatorPlot [attr.data-panel-id]="panel.id" [attr.viewBox]="'0 0 '+svgWidth+' '+panel.height" preserveAspectRatio="none" role="img" [attr.aria-label]="panel.name">
    @for(i of dateTicks();track i){<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="0" [attr.y2]="panel.height"/>}
-   @for(tick of panel.ticks;track $index){<line class="grid" x1="12" [attr.x2]="plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/><text class="axis" [attr.x]="plotRight+5" [attr.y]="tick.labelY" [style.font-size.px]="panel.axisFontSize">{{fmt(tick.value)}}</text>}
+   @for(tick of panel.ticks;track $index){<line class="grid" [class.rsi-reference]="tick.reference" x1="12" [attr.x2]="plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/><text class="axis" [attr.x]="plotRight+5" [attr.y]="tick.labelY" [style.font-size.px]="panel.axisFontSize">{{fmt(tick.value)}}</text>}
    @for(line of panel.lines;track line.id){
     @if(line.histogram){<path class="indicator-hist positive-hist" [attr.d]="line.positive" [attr.stroke-width]="candleWidth*.7"/><path class="indicator-hist negative-hist" [attr.d]="line.negative" [attr.stroke-width]="candleWidth*.7"/>}
     @else{<path class="indicator-line" [attr.stroke]="line.color" [attr.d]="line.path" [attr.data-indicator-line]="line.id"/>}

@@ -36,3 +36,22 @@ test('all intraday journal timestamps survive serialization and indicators stay 
   assert.equal(restored.attempts[history.master.id].marks.length,1);assert.deepEqual(restored.journal,switched.journal);
  }
  });
+
+test('all 28 market/timeframe combinations: causal indicators, complete default window, truthful scales and 1/7 steps',()=>{
+ const {MARKET_INSTRUMENTS,buildInstrumentHistory,indicatorVisible,indicatorPanelRange,chartRange}=m.exports;
+ for(const instrument of MARKET_INSTRUMENTS){
+  const history=instrument.symbol==='SPY'?h:buildInstrumentHistory(JSON.parse(readFileSync('public'+instrument.url)),instrument,continuousCase);
+  for(const tf of ['D1','H1','M15','M5']){
+   const i=history.master.cutoffIndex,from=framePrefix(history,tf,i).map(x=>x.row),end=frameAdvance(history,tf,i,7),later=framePrefix(history,tf,end).map(x=>x.row);
+   let step=i;for(let j=0;j<7;j++)step=frameAdvance(history,tf,step,1);assert.equal(end,step);
+   const s=defaultIndicatorSettings(true);const defaults=indicatorVisible(terminalIndicators(from,s),30);
+   assert.equal(defaults.length,2);assert.ok(defaults.every(r=>r.lines.every(l=>l.values.length===30&&l.values.every(Number.isFinite))));
+   const a=terminalIndicators(from,s),b=terminalIndicators(later,s);for(let j=0;j<a.length;j++)assert.deepEqual(a[j].lines[0].values,b[j].lines[0].values.slice(0,from.length));
+   for(const n of [15,30,45,85,160,240,500]){
+    const rows=from.slice(-n),r=chartRange(rows,[],emptyAttempt(),undefined,[],tf!=='D1',true),prices=rows.flatMap(x=>[x[2],x[3]]);
+    assert.ok(r.lo<=Math.min(...prices)&&r.hi>=Math.max(...prices));assert.ok(r.hi>r.lo&&r.step>0);assert.ok(r.lo>0,instrument.symbol+' '+tf+' '+n);
+   }
+   const r=defaults.find(r=>r.id==='rsi'),[lo,hi]=indicatorPanelRange(r);assert.ok(lo>=0&&hi<=100&&r.lines[0].values.every(v=>v>=lo&&v<=hi));
+  }
+ }
+});

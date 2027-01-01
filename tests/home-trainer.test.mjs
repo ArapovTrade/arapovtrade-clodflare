@@ -28,8 +28,8 @@ test('library landing keeps only the lightweight localized simulator preview in 
   const practiceFooter=practice.slice(practice.lastIndexOf('<footer'),practice.lastIndexOf('</footer>'));
   assert.ok(practiceFooter.includes('href="/'+lang+'/privacy-policy"'),lang);
   assert.ok(practiceFooter.includes('href="/'+lang+'/disclaimer"'),lang);
-  assert.match(html,/spy-history-preview-30-mobile-spaced-ma-rsi\.svg/);
-  assert.match(html,/spy-history-preview-30-desktop-spaced-ma-rsi\.svg/);
+  assert.match(html,/spy-history-preview-30-mobile-adaptive-ma-rsi\.svg/);
+  assert.match(html,/spy-history-preview-30-desktop-adaptive-ma-rsi\.svg/);
   assert.match(html,/class="preview-instrument-select"/);
   for(const ticker of ["SPY","QQQ","AAPL","NVDA","TSLA","GLD","USO"])assert.ok(html.includes('value="'+ticker+'"'),ticker);
   assert.doesNotMatch(html,/<app-free-analysis\b/);
@@ -67,7 +67,7 @@ test('preview is a small real chart and uses historical candles only through the
  });
 
 test('desktop and mobile previews render exactly the last 30 real candles before the cutoff',()=>{
- for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-spaced-ma-rsi.svg');
+ for(const size of ['mobile','desktop']){const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-adaptive-ma-rsi.svg');
  const wicks=[...preview.matchAll(/<path d="([^"]+)" fill="none" stroke="#[0-9a-f]+" stroke-width="\.75"/g)];
  assert.equal(wicks.reduce((n,x)=>n+(x[1].match(/M/g)?.length??0),0),30);
  assert.match(preview,/>05-25<\/text>/);assert.doesNotMatch(preview,/>05-26<\/text>/);
@@ -77,7 +77,7 @@ test('desktop and mobile previews render exactly the last 30 real candles before
 
 test('preview MA legend, divider, RSI heading and grid have separate vertical space',()=>{
  for(const size of ['mobile','desktop']){
-  const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-spaced-ma-rsi.svg');
+  const preview=read('public/assets/img/content/spy-history-preview-30-'+size+'-adaptive-ma-rsi.svg');
   const legend=Number(preview.match(/<text x="[^"]+" y="([^"]+)" fill="#147ab8">MA 20/)[1]);
   const divider=Number(preview.match(/<path d="M12 ([^H]+)H[^"]+" stroke="#b7d5e5"/)[1]);
   const rsi=Number(preview.match(/<text x="[^"]+" y="([^"]+)" fill="#17364a" font-weight="bold">RSI/)[1]);

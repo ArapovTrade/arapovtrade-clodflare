@@ -79,7 +79,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  private saveIndicators(){try{this.doc.defaultView?.localStorage.setItem(INDICATOR_KEY,JSON.stringify(this.indicatorSettings()));}catch{}}
  private restoreIndicators(){
-  this.indicatorSettings.set(defaultIndicatorSettings(this.compact));
+  this.indicatorSettings.set(defaultIndicatorSettings(true));
   try{const s=this.doc.defaultView?.localStorage.getItem(INDICATOR_KEY);if(s)this.indicatorSettings.set(normalizeIndicatorSettings(JSON.parse(s)));}catch{}
   if(this.activeIndicatorCount())void this.loadIndicatorEngine();
  }
@@ -105,8 +105,8 @@ export class FreeAnalysisComponent implements OnDestroy {
   return this.visibleIndicators().filter(r=>!r.overlay).map(r=>{
    const height=this.indicatorPlotHeights()[r.id]??110,pad=Math.min(10,Math.max(3,height*.09)),axisFontSize=height<35?8.5:10;
    const [lo,hi]=m.indicatorPanelRange(r),y=(v:number)=>pad+(hi-v)/Math.max(1e-12,hi-lo)*Math.max(1,height-2*pad);
-   const innerLevels=r.levels.filter(v=>v>lo&&v<hi),levels=r.id==='rsi'&&height<50&&innerLevels.length?innerLevels:[...new Set([hi,...innerLevels,lo])];
-   return {...r,height,axisFontSize,noData:r.lines.every(l=>(l.values.at(-1)??null)===null),ticks:levels.map(value=>({value,y:y(value),labelY:Math.max(axisFontSize,Math.min(height-1,y(value)+axisFontSize*.35))})),
+   const levels=m.indicatorPanelTicks(r,lo,hi,height);
+   return {...r,height,axisFontSize,noData:r.lines.every(l=>(l.values.at(-1)??null)===null),ticks:levels.map(value=>({value,reference:r.id==='rsi'&&r.levels.includes(value),y:y(value),labelY:Math.max(axisFontSize,Math.min(height-1,y(value)+axisFontSize*.35))})),
     lines:r.lines.map(l=>({...l,last:l.values.at(-1)??null,path:l.histogram?'':m.indicatorPath(l.values,i=>this.x(i),y),
      positive:l.histogram?m.histogramPath(l.values,true,i=>this.x(i),y):'',negative:l.histogram?m.histogramPath(l.values,false,i=>this.x(i),y):''}))};
   });
@@ -145,7 +145,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
  readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.attempt(),this.defaultWindow()):[]});
  readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.attempt(),this.defaultWindow()):0;});
- readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1',this.compact):{lo:0,hi:100,step:20});
+ readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1',true):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
  readonly maxDays=computed(()=>{const c=this.current();return c?c.revealIndex-c.cutoffIndex:0});
@@ -168,7 +168,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly canEditBoundary=computed(()=>{const r=this.result();return this.attempt().days<this.maxDays()&&r?.status==='filled'&&!r.closed&&!r.entryBarUncertain;});
  readonly activeBoundary=computed(()=>this.editingTrade()==='stop'||this.editingTrade()==='target');
  readonly caseNumber=computed(()=>this.cases().findIndex(c=>c.id===this.state().id)+1);
- readonly ticks=computed(()=>{const {lo,hi,step}=this.range();return Array.from({length:Math.min(12,Math.floor((hi-lo)/step+1e-8)+1)},(_,i)=>lo+i*step);});
+ readonly ticks=computed(()=>{const {lo,hi,step}=this.range(),first=Math.ceil(lo/step-1e-8)*step;return Array.from({length:Math.max(0,Math.min(12,Math.floor((hi-first)/step+1e-8)+1))},(_,i)=>first+i*step);});
  readonly dateTicks=computed(()=>{const n=this.rows().length;return [...new Set(this.timeframe()!=='D1'&&this.svgWidth<420?[0,n-1]:this.svgWidth<350?[0,Math.floor((n-1)/2),n-1]:[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1])];});
  readonly volumeMax=computed(()=>Math.max(1,...this.rows().map(r=>r[5])));
  readonly tradeLines=computed(()=>{const a=this.attempt(),p=this.plottedPositions().find(v=>v.position.tradeEpoch===a.tradeEpoch);if(!p)return [];return [{kind:'entry',price:p.outcome.fill},{kind:'stop',price:a.stop},{kind:'target',price:a.target}].filter((v):v is {kind:string;price:number}=>v.price!==null);});
@@ -310,6 +310,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  }
  async selectInstrument(symbol:string){
   const instrument=instrumentBySymbol(symbol);if(!instrument||this.current()?.symbol===symbol||this.loading()||this.disposed)return;
+  this.saveIndicators();
   this.timeframeError.set(false);this.loading.set(true);this.ready.set(false);
   try{
    // Fetch the destination first: a failed download must not close any trades.
@@ -561,7 +562,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}
  pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
- y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(this.timeframe()==='D1'?1:.01,hi-lo)*this.pricePlotHeight;}
+ y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1e-8,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}
  fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
  money(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);}

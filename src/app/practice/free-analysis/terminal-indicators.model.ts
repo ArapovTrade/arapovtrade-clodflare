@@ -60,9 +60,33 @@ export function histogramPath(values:Values,positive:boolean,x:(i:number)=>numbe
  return out.trim();
 }
 export function indicatorPanelRange(r:TerminalIndicatorResult):readonly [number,number]{
- if(r.bounds)return r.bounds;
  const values=r.lines.flatMap(l=>l.values.filter((v):v is number=>v!==null&&Number.isFinite(v)));
+ if(r.id==='rsi'){
+  if(!values.length)return [0,100];
+  const min=Math.min(...values),max=Math.max(...values),span=Math.max(30,(max-min)*1.26);
+  const middle=(min+max)/2,lo=Math.max(0,Math.min(100-span,middle-span/2)),hi=Math.min(100,lo+span);
+  return [Math.max(0,Math.floor(lo/5)*5),Math.min(100,Math.ceil(hi/5)*5)];
+ }
+ if(r.bounds)return r.bounds;
  if(!values.length)return r.id==='macd'?[-1,1]:[0,1];
  if(r.id==='macd'){const max=Math.max(1e-8,...values.map(Math.abs))*1.12;return [-max,max];}
  return [0,Math.max(1e-8,...values)*1.12];
+}
+
+/** Use a legible numeric RSI axis; 30/70 retain their true positions whenever
+ * visible, never stretch the line or invent values to fill a panel. */
+export function indicatorPanelTicks(r:TerminalIndicatorResult,lo:number,hi:number,height:number):number[]{
+ const inner=r.levels.filter(v=>v>lo&&v<hi);
+ if(r.id!=='rsi')return [...new Set([hi,...inner,lo])];
+ const candidates=height<40?[hi,lo]:[hi,...inner,lo];
+ if(height>=60){
+  const step=hi-lo>50?20:10;
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)candidates.push(v);
+ }
+ const accepted:number[]=[];
+ for(const v of [...new Set([...inner,...candidates])]){
+  if(v<lo||v>hi)continue;
+  if(accepted.every(a=>Math.abs(a-v)/(hi-lo)*Math.max(1,height-18)>=15))accepted.push(v);
+ }
+ return accepted.sort((a,b)=>b-a);
 }

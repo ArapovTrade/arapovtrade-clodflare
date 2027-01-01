@@ -46,3 +46,25 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px sol
 @container (max-width:540px){.journal .panel{padding:8px 9px}.progress{grid-template-columns:1fr;gap:6px}.metrics:not(.review-count){grid-template-columns:repeat(2,minmax(0,1fr))}.metrics:not(.review-count)>.panel{border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-height:48px;padding:7px 9px}.metrics:not(.review-count)>.panel:nth-child(2n){border-right:0}.metrics:not(.review-count)>.panel:nth-last-child(-n+2){border-bottom:0}.metrics strong{font-size:15px}.review-count>.panel{flex-direction:column;align-items:flex-start;gap:2px}.chart-grid svg{height:120px}.chart-axis{min-width:78px;font-size:10px}.chart-heading h3{font-size:14px!important}.toolbar label{font-size:13px}.journal-actions{gap:5px}.journal-actions button{font-size:13px}.review textarea,.review select{font-size:16px}.trade-head strong{font-size:15px}}
 
 .progress{display:block}.progress>div:first-child{justify-content:space-between}
+
+/* Keep the summary and the history within easy reach on narrow screens. */
+.journal-sr-title{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.journal-top{justify-content:flex-start;gap:10px}
+.journal-top .journal-actions{margin-left:auto}
+.journal-top .progress{padding:3px 9px;border:1px solid var(--border);border-radius:6px;background:#f7fafc}
+.journal-top .progress>div{gap:9px}
+.journal-top .progress b{font-weight:700}
+.chart-grid svg{height:116px}
+.history-toolbar{margin:9px 0 5px}
+.history-count{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px;white-space:nowrap}
+.history-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.history-filters select{min-height:33px}
+@container (max-width:540px){
+ .journal-top{gap:7px}
+ .journal-top .journal-actions{margin-left:0;width:100%;justify-content:space-between}
+ .journal-top .progress{margin-left:auto}
+ .chart-grid svg{height:94px}
+ .history-filters{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .history-filters select{width:100%;font-size:16px}
+ .history-filters label{min-width:0}
+}
