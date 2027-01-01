@@ -87,17 +87,17 @@
  .trainer-home-layout .author-page_main-block_description{margin:0;max-width:600px}
 }
 
-/* Desktop hierarchy: the title, lead, instructions and actions form one group;
- * the secondary reading card and social links sit together towards the bottom. */
+/* Desktop hierarchy: keep the eyebrow and title together, and distribute
+ * the five content groups evenly across the height of the terminal. */
 @media(min-width:1201px){
- .trainer-home-layout .author-page_main-block_text-block{justify-content:flex-start;gap:0;padding-top:12px}
- .trainer-home-layout .trainer-heading-group{margin-bottom:22px}
- .trainer-home-layout .author-page_main-block_description{margin:0 0 22px}
+ .trainer-home-layout .author-page_main-block_text-block{justify-content:space-between;gap:16px;padding-top:12px}
+ .trainer-home-layout .trainer-heading-group{margin:0}
+ .trainer-home-layout .author-page_main-block_description{margin:0}
  .trainer-home-layout .author-page_main-block_description-text{color:#35586a!important;font-size:17px;line-height:1.55}
  .trainer-home-layout .trainer-copy-lead{display:block;font-size:19px;line-height:1.35;font-weight:600;color:#0c263a;margin-bottom:6px}
  .trainer-home-layout .trainer-copy-lead+br{display:none}
- .trainer-home-layout .authot_button_block{margin:0 0 40px}
- .trainer-home-layout .follow-us-block{margin-top:auto;min-height:48px}
+ .trainer-home-layout .authot_button_block{margin:0}
+ .trainer-home-layout .follow-us-block{margin:0;min-height:48px}
 }
 
 /* A short, scannable guide to the library rather than a wall of instructions. */
