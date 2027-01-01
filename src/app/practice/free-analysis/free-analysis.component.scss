@@ -538,3 +538,5 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg.interactive{curs
 @media(max-width:350px){.analysis-shell .chart>header,:host-context(.home-trainer-frame) .analysis-shell:not(.fullscreen) .chart>header{grid-template-columns:minmax(0,1fr) auto 80px}}
 
 .indicator-panel .rsi-reference{stroke:#91b4c8;stroke-dasharray:4 3}
+
+.indicator-panel-header .rsi-reading{font-weight:400;white-space:nowrap}.indicator-panel-header .rsi-reading b{font-weight:800!important;margin-left:3px;font-style:normal!important}

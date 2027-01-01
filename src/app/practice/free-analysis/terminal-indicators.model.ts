@@ -35,7 +35,7 @@ export function terminalIndicators(rows:readonly MarketCandle[],settings:Indicat
    lines=[line('bb-upper','BB +',mid.map((m,i)=>m===null?null:m+p.deviation*sd[i]!),color.bb),
      line('bb-mid','BB '+p.period,mid,color.bb),line('bb-lower','BB −',mid.map((m,i)=>m===null?null:m-p.deviation*sd[i]!),color.bb)];
   }else if(id==='rsi'){
-   levels=[30,70];bounds=[0,100];lines=[line('rsi','RSI '+p.period,rsi(cl,p.period),color.rsi)];
+   levels=[30,70];bounds=[0,100];lines=[line('rsi','RSI ('+p.period+')',rsi(cl,p.period),color.rsi)];
   }else if(id==='macd'){
    const mac=diff(ema(cl,p.fast),ema(cl,p.slow)),sig=ema(mac,p.signal);
    levels=[0];lines=[line('macd','MACD',mac,color.macd),line('signal','Signal',sig,color.signal),line('hist','Histogram',diff(mac,sig),color.hist,true)];

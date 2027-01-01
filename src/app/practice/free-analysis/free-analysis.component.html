@@ -148,7 +148,7 @@
 @for(panel of indicatorPanels();track panel.id){
  <section class="indicator-panel" [attr.data-indicator-panel]="panel.id" [attr.aria-label]="panel.name">
   <header class="indicator-panel-header"><strong>{{panel.name}}</strong><div class="indicator-legend">
-   @for(line of panel.lines;track line.id){<span [style.color]="line.color">{{line.id==='hist'&&svgWidth<260?'Hist':line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
+   @for(line of panel.lines;track line.id){<span [class.rsi-reading]="line.id==='rsi'" [style.color]="line.color">{{line.id==='hist'&&svgWidth<260?'Hist':line.label}} <b>{{line.last===null?'—':fmt(line.last)}}</b></span>}
   </div></header>
   <svg #indicatorPlot [attr.data-panel-id]="panel.id" [attr.viewBox]="'0 0 '+svgWidth+' '+panel.height" preserveAspectRatio="none" role="img" [attr.aria-label]="panel.name">
    @for(i of dateTicks();track i){<line class="grid" [attr.x1]="x(i)" [attr.x2]="x(i)" y1="0" [attr.y2]="panel.height"/>}
