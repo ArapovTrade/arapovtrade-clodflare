@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
-import { retainBundles, validateRetentionCapacity, MANIFEST } from '../tools/retain-bundles.mjs';
+import { retainBundles, validateRetentionCapacity, retentionOrigin, MANIFEST } from '../tools/retain-bundles.mjs';
 
 const time = new Date('2026-12-24T06:40:00Z');
 const currentMain = 'main-AAAAAAAA.js';
@@ -307,3 +307,21 @@ test('staging retains no partial files and never overwrites a concurrent path', 
   assert.deepEqual(await readdir(parent),['browser']);
   await assert.rejects(readFile(join(dir,'assets','build-retention.json')), {code:'ENOENT'});
 });
+
+test('verified old local builds and content-addressed cache remove redundant requests without weakening checksum rules',async t=>{
+ const dir=await fixture(t),source=await mkdtemp(join(tmpdir(),'arapov-retention-source-')),cache=await mkdtemp(join(tmpdir(),'arapov-retention-cache-'));
+ t.after(()=>Promise.all([rm(source,{recursive:true,force:true}),rm(cache,{recursive:true,force:true})]));
+ const m=makeManifest(),manifest=JSON.stringify(m),expected=m.retained[0];
+ await writeFile(join(source,oldMain),oldBytes);await writeFile(join(source,oldChunk),'corrupted');
+ await writeFile(join(cache,expected.sha256+'-'+expected.name),'older-but-valid');
+ const {fetcher,calls}=mock({[MANIFEST]:()=>response(manifest,'application/json'),['/'+oldChunk]:()=>response(olderBytes)});
+ const result=await retainBundles({directory:dir,origin:'https://example.test',fetcher,now:time,log(){},cacheDirectory:cache,localSources:[source]});
+ assert.equal(result.retained.length,3);assert.equal(await readFile(join(dir,oldMain),'utf8'),oldBytes);
+ assert(calls.includes('/'+oldChunk));assert(!calls.includes('/'+oldMain));assert(!calls.includes('/'+retainedChunk));
+ assert.equal((await readdir(cache)).length,6);
+ const second=await fixture(t),secondMock=mock({[MANIFEST]:()=>response(manifest,'application/json')});
+ await retainBundles({directory:second,origin:'https://example.test',fetcher:secondMock.fetcher,now:time,log(){},cacheDirectory:cache});
+ assert.deepEqual(secondMock.calls,[MANIFEST,MANIFEST]);
+});
+
+ test("production workers independently retain the prior release on their own public origin",()=>{assert.equal(retentionOrigin("arapovtrade-com"),"https://arapovtrade.com");assert.equal(retentionOrigin("arapovtrade-clodflare"),"https://arapov.trade");});
