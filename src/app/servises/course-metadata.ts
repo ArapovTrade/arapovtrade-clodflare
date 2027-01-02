@@ -1,14 +1,14 @@
 export const courseMetadata = {
   uk: {
-    title: 'Безкоштовний курс з трейдингу для початківців | ArapovTrade',
-    description: 'У 32 розділах курсу ви навчитеся читати графіки, аналізувати обсяги за методом Вайкоффа й перевіряти торговий план на деморахунку.',
+    title: 'Безкоштовний інтерактивний курс трейдингу для початківців | ArapovTrade',
+    description: '53 інтерактивні завдання на реальних графіках: свічки, структура, обсяг, угоди, ризик і журнал. 32 розділи авторської теорії, без реєстрації.',
   },
   ru: {
-    title: 'Бесплатный курс по трейдингу для начинающих | ArapovTrade',
-    description: 'В 32 главах курса вы научитесь читать графики, анализировать объёмы по методу Вайкоффа и проверять торговый план на демосчёте.',
+    title: 'Бесплатный интерактивный курс по трейдингу для начинающих | ArapovTrade',
+    description: '53 интерактивных задания на реальных графиках: свечи, структура, объём, сделки, риск и журнал. 32 главы авторской теории, без регистрации.',
   },
   en: {
-    title: 'Free Trading Course for Beginners | ArapovTrade',
-    description: 'Learn to read charts, analyse volume using the Wyckoff method and test a trading plan on a demo account in 32 chapters with practical examples.',
+    title: 'Free Interactive Trading Course for Beginners | ArapovTrade',
+    description: '53 interactive steps on real historical charts: candles, market structure, volume, trades, risk and journal. 32 theory chapters, no registration.',
   },
 } as const;

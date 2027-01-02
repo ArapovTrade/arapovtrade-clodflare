@@ -94,3 +94,29 @@
 /assets/market-history/*.json
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=2592000, immutable
+
+# Interactive course shells and immutable, content-addressed assets.
+/assets/interactive-course/*.html
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/interactive-course/ru
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/interactive-course/uk
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/interactive-course/en
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/interactive-course/*.js
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable
+/assets/interactive-course/*.css
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable
+/assets/interactive-course/img/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=2592000, immutable
+/assets/interactive-course/preview-*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

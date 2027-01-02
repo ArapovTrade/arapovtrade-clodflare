@@ -3266,6 +3266,24 @@ html:has(app-free-analysis[data-free-analysis-fullscreen], app-historical-replay
   pointer-events: none !important;
 }
 
+// The interactive course uses the same fullscreen isolation as the practice terminal.
+html:has(app-interactive-course-launch .course-window.expanded) :is(.contact-dock, .contact-dock *, .header-new_block, .header-new_block *, .author-page_section-one, .author-page_section-one *, .free-courses_main-container, .free-courses_main-container *, footer.footer, footer.footer *, .next-page-block, .next-page-block *) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+// A lightweight, server-rendered outline of the new interactive tasks.
+.interactive-course-outline{width:min(1170px,calc(100% - 40px));margin:0 auto 28px;border:1px solid #a8d6ef;border-radius:10px;box-sizing:border-box;background:#f7fbfd;color:#183b51}
+.interactive-course-outline summary{cursor:pointer;padding:13px 17px;font-weight:700;list-style-position:inside;background:linear-gradient(110deg,#f7fbfd,#e9f5fb);border-radius:10px}
+.interactive-course-outline-body{padding:0 17px 15px}
+.interactive-course-outline-body section{padding:12px 0;border-top:1px solid #d3e6f1}
+.interactive-course-outline-body h3{font-size:19px;margin:0 0 5px;color:#185779}
+.interactive-course-outline-body p{font-size:15px;line-height:1.5;margin:0 0 7px}
+.interactive-course-outline-body ol{font-size:15px;line-height:1.6;margin:0;padding-inline-start:24px;list-style-type:decimal}
+@media(max-width:999px){.interactive-course-outline{width:calc(100% - 28px);margin-bottom:22px}.interactive-course-outline summary{padding:12px}.interactive-course-outline-body{padding-inline:12px}}
+html:has(app-interactive-course-launch .course-window.expanded) .interactive-course-outline{visibility:hidden!important;pointer-events:none!important}
+
 // The sidebar follows ordinary document scrolling: no nested desktop scrollbar.
 // All categories and popular links remain reachable by scrolling the page.
 @media (min-width: 1201px) {

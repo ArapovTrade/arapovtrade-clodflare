@@ -1,0 +1,30 @@
+<section class="course-primary" id="interactive-course" aria-labelledby="interactive-course-title">
+  <h1 id="interactive-course-title">{{copy.title}}</h1>
+  <p class="course-primary-lead">{{copy.lead}}</p>
+  <div class="course-window" [class.expanded]="expanded" [attr.role]="expanded?'dialog':null" [attr.aria-modal]="expanded?'true':null" [attr.aria-label]="copy.terminal">
+    <div class="course-window-toolbar">
+      <strong>{{copy.terminal}}</strong>
+      @if(expanded){
+        <button type="button" class="course-window-action" #collapse (click)="close()">× {{copy.close}}</button>
+      }@else{
+        <button type="button" class="course-window-action" #primary (click)="loaded&&!compact?expand():start()">
+          @if(loaded&&!compact){<span aria-hidden="true">⛶</span> {{copy.full}}}
+          @else{ {{started?copy.resume:copy.start}} <span aria-hidden="true">→</span> }
+        </button>
+      }
+    </div>
+    @if(!loaded||(compact&&!expanded)){
+      <button type="button" class="course-preview" (click)="start()" [attr.aria-label]="started?copy.resume:copy.start">
+        <picture><source media="(max-width: 766px)" width="390" height="760" [attr.srcset]="preview+'-mobile.webp'"><img [src]="preview+'-desktop.webp'" width="1180" height="720" [alt]="copy.preview" decoding="async" loading="lazy"></picture>
+        <span class="course-preview-cta">{{started?copy.resume:copy.start}} →</span>
+      </button>
+    }
+    @if(loaded){
+      <div class="course-frame-wrap" [class.frame-hidden]="compact&&!expanded">
+        @if(!ready){<div class="course-loading" role="status">{{copy.loading}}…</div>}
+        <iframe #frame [src]="frameUrl" [title]="copy.title" allow="fullscreen" referrerpolicy="no-referrer" (load)="onFrameLoad()"></iframe>
+      </div>
+    }
+  </div>
+  @if(loaded){<a class="course-direct" [href]="url" target="_blank" rel="noopener nofollow">{{copy.direct}} ↗</a>}
+</section>

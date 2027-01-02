@@ -1,3 +1,4 @@
+import { InteractiveCourseLaunchComponent } from '../../../../../course/interactive-course-launch.component';
 import { ResearchLearningListComponent } from '../../../../../learning/research-learning-list.component';
 import { PendingPracticeComponent } from '../../../../../course-pending-practice/pending-practice.component';
 import { JournalPracticeComponent } from '../../../../../course-journal-practice/journal-practice.component';
@@ -41,7 +42,7 @@ import { Router } from '@angular/router';
     styleUrl: './home-ru-fourty-five.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule, RouterModule]
+    imports: [InteractiveCourseLaunchComponent, ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule, RouterModule]
 })
 export class HomeRuFourtyFiveComponent implements OnInit, AfterViewInit {
   readonly navigation = injectArticleNavigation();

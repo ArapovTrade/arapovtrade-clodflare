@@ -1,0 +1,112 @@
+{
+  "history": {
+    "market": {
+      "file": "history-market-644cfd03eda5bee7fba4.js",
+      "hash": "644cfd03eda5bee7fba4150a4f3186dc968a671d623611b589cccc3cbe9c7992",
+      "bytes": 8521701
+    },
+    "TSLA_PACK": {
+      "file": "history-tsla_pack-5d6265216a278d4544e3.js",
+      "hash": "5d6265216a278d4544e3b588f88ba960a484abf347de874e97fc1028742e1931",
+      "bytes": 3157109
+    }
+  },
+  "locales": {
+    "ru": {
+      "source": "ArapovTrade-V12.5-ru.html",
+      "sourceSha": "d94cd776e4a698eb11d3d657d5b6cb7b4e6c20232ea9c8ed4d257d812fedb345",
+      "shellBytes": 17704,
+      "references": {
+        "img/img-d335ee4e7a4be9278fb9.png": 1122,
+        "img/img-fc360327421a27ebbdab.png": 38103,
+        "img/img-ad98392cb67b7e84c182.png": 33971,
+        "img/img-2c85037f3715d4292272.png": 29781,
+        "img/img-5d86595a9cf6bb271422.webp": 81962,
+        "img/img-ca080f0566a97cfdcc7f.png": 37369,
+        "img/img-9c10537f3c816e25eb9c.png": 191688,
+        "img/img-c73ea8793f9dbfea3ced.png": 53298,
+        "img/img-545bc10cf7cab3049371.webp": 29848,
+        "img/img-f966f44645abdefc1812.webp": 58024,
+        "img/img-caac591c47f041f53068.png": 148047,
+        "img/img-8382795e16608dfc21f3.webp": 66304,
+        "img/img-0967a09d0d2b577d1a3a.png": 70290,
+        "img/img-de6e3eac8c3c16c3097d.webp": 47318,
+        "img/img-7a7505087588fb8dcf61.webp": 60752,
+        "img/img-99be3be3b66812d7aa9e.webp": 217458,
+        "runtime-ru-e273f601b0e190a6ec85.js": 157071,
+        "runtime-ru-85beacbe49995cea9211.js": 361545,
+        "runtime-ru-dd654a023e5d6c57e9b6.js": 141273,
+        "runtime-ru-f23dcccd95f4232cfbe1.js": 41632,
+        "runtime-ru-df20a395e12a40340c8b.js": 177580,
+        "style-b6f57bae00cd6402b97c.css": 209577,
+        "style-e7ca767280fa06d68d0d.css": 752,
+        "style-88d1b4486deee4e62bf5.css": 314
+      },
+      "uniqueBytes": 2255079
+    },
+    "uk": {
+      "source": "ArapovTrade-V12.5-uk.html",
+      "sourceSha": "dcf9ac30a4cf60f246404c8c0f90b6899283cc3415b9a6cdc548d3a478109c4f",
+      "shellBytes": 17683,
+      "references": {
+        "img/img-d335ee4e7a4be9278fb9.png": 1122,
+        "img/img-1fba64a0cd30714e2ef7.webp": 44504,
+        "img/img-8844f8a157f94f836e15.webp": 32642,
+        "img/img-e3c3d778395305578b63.webp": 35070,
+        "img/img-cb02d39a27197daf66ad.webp": 60234,
+        "img/img-cb2eb724e2da1b4312e8.webp": 60966,
+        "img/img-614c54357f458d3fb70a.webp": 109450,
+        "img/img-ce011c2cbcec4cccd309.webp": 31728,
+        "img/img-3513f1eede1d4d4bdc33.webp": 27694,
+        "img/img-b1a664b66ac696dda429.webp": 55780,
+        "img/img-14346725c2befcc1fa08.webp": 25970,
+        "img/img-6fa24692346334d03c86.webp": 49892,
+        "img/img-c7826e052709d31c7d0e.webp": 38600,
+        "img/img-81ac33c36ca188e4c7cd.webp": 44420,
+        "img/img-ff5094c77cf08750a535.webp": 47612,
+        "img/img-40d921661fd144cc4a0e.webp": 113400,
+        "runtime-uk-5591072dafee25e2e602.js": 156358,
+        "runtime-uk-4ec7e829091ca0021b1c.js": 361098,
+        "runtime-uk-72ec0cd81faa6e44e412.js": 141859,
+        "runtime-uk-d82bb60d60cf1b0795a7.js": 41937,
+        "runtime-uk-1d553ba61007ba3a503b.js": 178159,
+        "style-73e7bc9a489b3d70b6a9.css": 209571,
+        "style-e7ca767280fa06d68d0d.css": 752,
+        "style-88d1b4486deee4e62bf5.css": 314
+      },
+      "uniqueBytes": 1869132
+    },
+    "en": {
+      "source": "ArapovTrade-V12.5-en.html",
+      "sourceSha": "06f16016e1df4ff55aa41bbb8099899c144deae0b7955d9c4986a86e283ae908",
+      "shellBytes": 16673,
+      "references": {
+        "img/img-d335ee4e7a4be9278fb9.png": 1122,
+        "img/img-cb4a867b2e6e177f3487.webp": 50852,
+        "img/img-e837c5c1bc4063a64536.webp": 43066,
+        "img/img-f14977eeaf7fd8c74deb.webp": 40014,
+        "img/img-626f8ecec34bd07247b5.webp": 232488,
+        "img/img-19da74d76bcf1b4aed85.png": 207239,
+        "img/img-b0b18f295b6e43662ba9.webp": 109014,
+        "img/img-d2e7e99f0b2a811fbb88.webp": 35190,
+        "img/img-610ff8b2582e5d4b4225.webp": 24602,
+        "img/img-5580051549c4b4b85c14.webp": 60672,
+        "img/img-71e7e3cbc370fc269360.webp": 25862,
+        "img/img-1a68ae18f7adb32adc86.webp": 55812,
+        "img/img-914bda7a9023545abad3.webp": 42266,
+        "img/img-efe5bf7fab66bf580ddf.webp": 44944,
+        "img/img-b22832a0a81e93d40f52.webp": 50204,
+        "img/img-7ac1467ab147f00a53a7.webp": 80142,
+        "runtime-en-1502ce5409dce5563450.js": 156167,
+        "runtime-en-800a702b2dc794fd1d98.js": 320544,
+        "runtime-en-429adabf33e624e9069b.js": 113896,
+        "runtime-en-477f65c19d81b58243ae.js": 39263,
+        "runtime-en-e6d5f3b652c6783f8116.js": 170307,
+        "style-b6a78cb90e846d49abb2.css": 209540,
+        "style-e7ca767280fa06d68d0d.css": 752,
+        "style-88d1b4486deee4e62bf5.css": 314
+      },
+      "uniqueBytes": 2114272
+    }
+  }
+}

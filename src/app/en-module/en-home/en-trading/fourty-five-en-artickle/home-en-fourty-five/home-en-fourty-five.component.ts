@@ -1,3 +1,4 @@
+import { InteractiveCourseLaunchComponent } from '../../../../../course/interactive-course-launch.component';
 import { ResearchLearningListComponent } from '../../../../../learning/research-learning-list.component';
 import { PendingPracticeComponent } from '../../../../../course-pending-practice/pending-practice.component';
 import { JournalPracticeComponent } from '../../../../../course-journal-practice/journal-practice.component';
@@ -39,7 +40,7 @@ import { ArticleSidebarService } from '../../../../../servises/article-sidebar.s
     templateUrl: './home-en-fourty-five.component.render.html',
     styleUrl: './home-en-fourty-five.component.scss',
     standalone: true,
-    imports: [ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule, RouterModule]
+    imports: [InteractiveCourseLaunchComponent, ResearchLearningListComponent, PendingPracticeComponent, JournalPracticeComponent, DemoPracticeComponent, VolumePracticeComponent, DisciplinePracticeComponent, TrendPracticeComponent, EntryPracticeComponent, SmaPracticeComponent, MarketPracticeComponent, MicroPracticeComponent, ChartReadingTrainerComponent, ChartExerciseComponent, CommonModule, RouterModule]
 })
 export class HomeEnFourtyFiveComponent implements OnInit {
   readonly navigation = injectArticleNavigation();

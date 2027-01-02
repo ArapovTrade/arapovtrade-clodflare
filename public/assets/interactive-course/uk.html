@@ -1,0 +1,108 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArapovTrade • Інтерактивний курс</title><link rel="stylesheet" href="./style-73e7bc9a489b3d70b6a9.css"><link rel="stylesheet" href="./style-e7ca767280fa06d68d0d.css"><!-- ASTRA_MIDDLE_VISUAL_V1 -->
+<style id="verified-quiz-select">
+/* Use a normalized native select box (not a custom widget); remove platform-internal appearance padding. */
+#terminalMain #task select[data-micro-field]{
+ -webkit-appearance:none;appearance:none;box-sizing:border-box;
+ height:32px;min-height:32px;font-family:inherit;font-size:13px;line-height:18px;
+ padding:0 25px 0 8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%231a526e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 6px center;background-size:15px 15px;
+}
+@media(max-width:999px){
+ #terminalMain #microInput label{display:flex;flex-direction:column;align-items:stretch;gap:3px;}
+ #terminalMain #task select[data-micro-field]{width:100%;min-width:0;}
+}
+</style><style id="verified-question-height">
+@media(max-width:999px){
+.workspace[data-intro=false] #workCenter #terminalMain #taskPanel:has(#task select[data-micro-field]){
+ height:auto!important;min-height:162px!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;
+}
+}
+@media(max-width:350px){
+.workspace[data-intro=false] #workCenter #terminalMain #taskPanel:has(#task select[data-micro-field]){min-height:182px!important;}
+}
+/* Price-first workspace */
+.workspace .courseHeading,#terminalMain>h3,#terminalMain #taskPanel h2,#terminalMain #positions .position.empty{display:none!important}
+#terminalMain #positions{min-height:0!important;height:auto!important;grid-template-columns:1fr!important;grid-auto-rows:auto!important}
+#terminalMain #positions:empty,#terminalMain #positions:not(:has(.position:not(.empty))){display:none!important}
+#terminalMain .position-entry{display:inline!important}
+.workspace #workCenter #terminalMain:not([data-trade]) .tradebar,.workspace #workCenter #terminalMain:not([data-forward]) .footerActions{display:none!important}
+.workspace #workCenter #terminalMain #taskPanel#taskPanel#taskPanel{height:auto!important;max-height:none!important;flex:0 0 auto!important;padding:6px 9px!important;min-height:68px!important;overflow:visible!important;display:block!important}
+#terminalMain #taskPanel .taskGuide,#terminalMain #taskPanel #task{padding:0!important;margin:0!important;gap:3px!important;max-height:none!important;overflow:visible!important}
+.workspace #terminalMain #taskPanel .guideHint{line-height:1.24!important;font-size:14px!important}
+.workspace #terminalMain #taskPanel .guidePrompt{font-size:18px!important;line-height:1.14!important}
+@media(min-width:1000px){
+html body .page{padding:4px 9px!important}
+.page .layout{gap:7px}
+.page .header{min-height:26px;margin:0 0 3px}
+.header .brand{font-size:23px}
+.page .layout .workspace{padding:5px!important;gap:3px!important}
+.workspace .courseControls.phaseReadOnly{margin:0 0 3px!important;min-height:0!important;padding:0!important}
+.workspace #phaseLabel{padding:3px 7px!important;font-size:14px!important;line-height:1.2!important;min-height:0!important}
+.workspace #workCenter #terminalMain{gap:3px!important;padding:5px!important}
+.workspace #workCenter #terminalMain .accountStrip{display:flex!important;align-items:center;min-height:0!important;padding:2px 0!important;height:auto!important;gap:4px}
+.workspace #workCenter #terminalMain .account{display:grid!important;flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0}
+#terminalMain .account>div{display:block!important;line-height:1.1;font-size:11px}
+#terminalMain .account strong{display:inline-block;padding-left:3px;font-size:12px}
+#terminalMain #positions:not(:empty){flex:0 1 250px}
+#terminalMain .terminalFoot{min-height:20px!important}
+#terminalMain .lesson-next-slot{min-height:30px!important;height:auto!important}
+.workspace[data-intro=true][data-intro-detail=true] #rightTheory #introDetailMobile{position:static!important;width:100%!important;height:auto!important;max-height:245px;margin-top:12px}
+.workspace #workCenter #terminalMain #taskPanel .taskGuide{align-items:center}
+#terminalMain .drawing button{height:30px}
+#terminalMain .chartbox{grid-template-columns:28px minmax(0,1fr)}
+}
+@media(max-width:999px){
+.workspace #workCenter #terminalMain #taskPanel#taskPanel#taskPanel{min-height:74px!important}
+.workspace #workCenter #terminalMain .chartbox{height:clamp(305px,55dvh,490px)!important;flex:none!important}
+.workspace[data-intro=true][data-intro-detail=true] #workCenter #terminalMain .chartbox{height:clamp(232px,43dvh,375px)!important}
+.workspace #workCenter #terminalMain #introDetailMobile{height:145px!important}
+.workspace #workCenter #terminalMain .accountStrip{min-height:0!important;height:auto!important;padding:2px!important}
+.workspace #workCenter #terminalMain #positions{margin-top:3px!important}
+.workspace #workCenter #terminalMain .toolbar{gap:3px!important}
+.workspace #terminalMain #taskPanel .guidePrompt{font-size:17px!important}
+.workspace #terminalMain #taskPanel .guideHint{font-size:13px!important}
+}
+#terminalMain #lessonNextSlot:not([data-skip-visible=true]):has(#next:disabled:not([hidden])){display:none!important}
+@media(max-width:999px){
+.workspace #terminalMain #taskPanel .taskGuide>small:first-child{display:none}
+.workspace #workCenter #terminalMain .chartbox:has(#chart[data-dates]){min-width:0}
+}
+@media(max-width:999px){
+.workspace[data-tsla-visual=true] #workCenter #terminalMain .chartbox{height:clamp(360px,61dvh,520px)!important}
+.workspace[data-intro=true][data-intro-detail=true] #workCenter #terminalMain .chartbox{height:clamp(250px,47dvh,396px)!important}
+}
+
+</style><style id="course-unified-mobile">
+@media(max-width:999px){
+ .workspace #workCenter #terminalMain .chartbox,.workspace[data-tsla-visual=true] #workCenter #terminalMain .chartbox,.workspace[data-intro=true][data-intro-detail=true] #workCenter #terminalMain .chartbox{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:24px minmax(0,1fr)!important;gap:3px!important;height:calc(clamp(286px,48dvh,405px) + 27px)!important;min-height:calc(clamp(286px,48dvh,405px) + 27px)!important;max-height:calc(clamp(286px,48dvh,405px) + 27px)!important}
+ .workspace #workCenter #terminalMain .drawing{grid-column:1;grid-row:1;flex-direction:row;gap:4px;align-items:center;justify-content:flex-start}
+ .workspace #workCenter #terminalMain .drawing button{width:27px;min-height:24px;height:24px;padding:0;font-size:14px}
+ .workspace #workCenter #terminalMain .chartbox svg{grid-column:1;grid-row:2;width:100%;height:100%;min-height:0}
+}
+</style><style id="course-polish">.progressWrap #stepTotal:empty{display:none!important} .chartbox .drawing button svg.course-crosshair{width:19px!important;height:19px!important;min-height:0!important;max-height:19px!important;display:block!important;margin:auto!important;pointer-events:none!important;grid-area:auto!important;overflow:visible!important}</style><style id="course-global-navigation">
+.courseNavigation{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;min-width:0;position:relative}
+.courseNavigation>button{min-width:0;min-height:30px;font-size:12px;line-height:1.15;padding:5px 9px;border:1px solid #a8cce2;background:#f6fbff;color:#175479;font-weight:700;white-space:nowrap;border-radius:5px;cursor:pointer}
+.courseNavigation>button[data-course-nav="next"]{background:#dcecf7;border-color:#7fb7d8}
+.courseNavigation>button[data-course-nav="skip"]{background:#fff7e8;border-color:#e0b76c;color:#78500e}
+.courseNavigation>button:disabled{background:#edf3f6!important;border-color:#d2e2eb!important;color:#8ea6b4!important;opacity:.8;cursor:default}.courseNavigation>button:focus-visible{outline:2px solid #176f91;outline-offset:2px}
+.courseNavStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#modal .courseModalNav{position:sticky;bottom:0;margin-top:12px;padding:7px 0 0;background:white;border-top:1px solid #d5e4ec;z-index:3}
+.courseDemoNote{font-size:12px;color:#76500e;margin:5px 0;padding:5px 7px;border-left:3px solid #d99f44;background:#fff7e8;line-height:1.35}
+@media(max-width:999px){.header{flex-wrap:wrap!important;gap:4px 6px!important}.header #courseNav{order:3;width:100%;flex:0 0 100%;justify-content:stretch}.courseNavigation>button{flex:1;font-size:12px;padding:4px 3px;min-height:34px}.header .progressWrap{margin-left:auto}}
+</style><link rel="stylesheet" href="./style-88d1b4486deee4e62bf5.css"><meta name="robots" content="noindex, follow"></head><body><main class="page"><header class="header"><div><div class="brand"><img src="./img/img-d335ee4e7a4be9278fb9.png" alt=""> ArapovTrade</div><small>Інтерактивна академія трейдингу · локальний прототип</small></div><nav id="courseNav" class="courseNavigation" aria-label="Навігація завданнями"><button id="courseBack" data-course-nav="back" type="button">← Назад</button><button id="courseSkip" data-course-nav="skip" type="button">Пропустити</button><button id="courseForward" data-course-nav="next" type="button">Далі →</button><span id="courseNavStatus" class="courseNavStatus" aria-live="polite"></span></nav><div class="progressWrap"><strong id="overall">0 / 53 кроків</strong><span id="stepTotal"></span><div class="track"><i id="overallBar"></i></div></div></header><button class="mobileToggle" id="menu">☰ Програма курсу</button><div class="layout"><aside class="side" id="sidebar"><h3>Ваш шлях навчання</h3><button id="roadmap" style="width:100%;margin-bottom:8px">Вступ · дорожня карта</button><div id="modules"></div><p class="pathHint">Переходьте між завданнями кнопками «Назад», «Пропустити» та «Далі». Виконані дії зберігаються. Пропуски не збільшують прогрес.</p><button id="trainerExtra" style="width:100%;margin-bottom:4px">Торговий тренажер</button><button id="finalTask" style="width:100%;margin-bottom:8px">Підсумкове завдання</button><button id="resetProgress" class="danger">Скинути навчальний прогрес</button></aside><section class="workspace"><div class="courseHeading"><div class="crumb" id="crumb"></div><h1 id="title"></h1></div><div class="steps" id="steps"></div><div class="courseControls phaseReadOnly" aria-live="polite"><div class="phaseLabel" id="phaseLabel"></div></div><div id="mainCols" class="cols"><div id="workCenter"><div id="practicePanel"><div class="terminal" id="terminalMain"><h3>Торговий термінал · навчальний рахунок</h3><section class="task" id="taskPanel"><h2>Практичне завдання</h2><div id="task"></div><div id="feedback" aria-live="polite"></div></section><section id="answerDock" hidden><header><strong>Робоча картка</strong><button id="dockClose" aria-label="Закрити картку">×</button></header><div id="pinReadout"></div><div id="taskForm"></div></section><div class="tradebar"><button class="buy" id="buy">Buy</button><button class="sell" id="sell">Sell</button><button id="close">Закрити угоду</button></div><div class="toolbar"><div class="group" id="frames"></div><div class="group"><button id="candles">Свічки</button><button id="bars">Бари</button><button id="zoom15" title="15 свічок">15</button><button id="zoom30" title="30 свічок">30</button><button id="zoomOriginal" title="Повернути початкове вікно завдання">↺</button><button id="zoomIn" title="Збільшити">＋</button><button id="zoomOut" title="Зменшити">−</button></div><span style="font-size:12px;font-weight:bold;align-self:center" id="symbol">SPY · D1 · IEX</span></div><div class="ohlc" id="ohlc"></div><div class="chartbox"><div class="drawing"><button id="fx" title="Індикатори">ƒx</button><button data-mark="level" title="Горизонтальний рівень">─</button><button data-mark="trend" title="Трендова лінія">╱</button><button data-mark="zone" title="Зона">▭</button><button data-mark="cross" title="Перехрестя" aria-label="Перехрестя"><svg class="course-crosshair" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="3.4"/></svg></button><button id="undo" title="Видалити останню розмітку" class="danger">↶</button><button id="exactMark" title="Точна розмітка за часом і ціною">∠</button></div><svg id="chart" viewBox="0 0 640 420" preserveAspectRatio="none" role="img" aria-label="Історичний графік SPY з обсягом"></svg></div><div class="footerActions"><button id="next1">+1 день</button><button id="next7">+7 днів</button></div><div class="lesson-next-slot" id="lessonNextSlot"><button id="skipQuestion" hidden disabled>Розібрати запитання</button><button id="next" class="primary">Далі →</button><a id="practiceLink" class="practice-complete-link" href="https://arapovtrade.com/uk/freestudying/trading-practice?terminal=fullscreen#practice-free-analysis" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" title="Вільний тренажер і рахунок окремі від курсу; відкриється нова вкладка">Перейти до самостійної практики →</a></div><div class="accountStrip"><div class="account" id="account"></div><div id="positions"></div></div><div class="terminalFoot"><button id="journalBtn">Навчальний журнал →</button><p class="attribution">Дані IEX · SPY 2017–2025 · TSLA 2022–2025. Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the <a href="https://www.iex.io/legal/hist-data-terms" target="_blank" rel="noopener">IEX Historical Data Terms of Use</a>. Обсяг відображає лише угоди IEX, а не всіх бірж. Тільки навчальне виконання; майбутні свічки приховані.</p></div></div></div></div><aside id="rightTheory"><article id="theoryPanel" class="theory"><h2 id="subtitle"></h2><div id="theoryBody" class="content"></div></article><div id="contextPanel"><button id="originalTheory">Авторські матеріали</button><p>У робочому вікні лише історичний SPY IEX.</p></div></aside></div></section></div></main><div class="modal" id="modal" hidden><div><button id="modalClose" style="float:right">✕</button><div id="modalBody"></div><nav class="courseNavigation courseModalNav" aria-label="Навігація завданнями"><button data-course-nav="back" type="button">← Назад</button><button data-course-nav="skip" type="button">Пропустити</button><button data-course-nav="next" type="button">Далі →</button></nav></div></div><script src="./runtime-uk-5591072dafee25e2e602.js"></script><script src="./history-market-644cfd03eda5bee7fba4.js"></script><script src="./runtime-uk-4ec7e829091ca0021b1c.js"></script><script src="./runtime-uk-72ec0cd81faa6e44e412.js"></script><script src="./runtime-uk-d82bb60d60cf1b0795a7.js"></script><script src="./history-tsla_pack-5d6265216a278d4544e3.js"></script><script src="./runtime-uk-1d553ba61007ba3a503b.js"></script><style id="verified-mobile-summary">
+@media(max-width:600px){
+ #modal>div:has(#practiceModalLink),#modal>div:has(.journal) {padding:14px;max-height:calc(100dvh - 26px)}
+ #modalBody:has(#practiceModalLink) h2,#modalBody:has(.journal) h2{font-size:21px;line-height:1.2;margin:10px 0 12px;padding-right:36px}
+ #modalBody:has(#practiceModalLink) p,#modalBody:has(.journal) p{font-size:14px;line-height:1.4;margin:8px 0}
+ #modalBody:has(#practiceModalLink) #practiceModalLink {position:sticky;bottom:0;z-index:1;margin-top:8px;line-height:1.25;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center}
+ #modalBody:has(.journal) #microModalGuide{font-size:13px;line-height:1.32;margin-bottom:6px!important;padding:7px!important;padding-right:44px!important}
+ #modalBody:has(.journal) .journal tr{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:0;margin:5px 0;}
+ #modalBody:has(.journal) .journal td{font-size:12px;line-height:1.19;padding:3px!important;overflow-wrap:normal;}
+ #modalBody:has(.journal) .journal td:first-child{font-size:11px;line-height:1.2;grid-column:1/-1;display:grid;grid-template-columns:58px 1fr;align-items:center;column-gap:5px;}
+ #modalBody:has(.journal) .journal td:first-child br{display:none}
+ #modalBody:has(.journal) .journal td:first-child .journal-dates{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+ #modalBody:has(.journal) .journal td:first-child .journal-dates span{display:block}
+ #modalBody:has(.journal) .journal [data-log-id]{min-height:36px;padding:5px 6px;white-space:nowrap;}
+ #modalBody:has(.journal) .journal td:not(:first-child):before{font-size:10px;line-height:1.1}
+}
+</style></body></html>
