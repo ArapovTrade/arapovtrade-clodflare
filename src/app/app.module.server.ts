@@ -62,8 +62,13 @@ function preloadCoursePreview(doc: Document) {
     link.setAttribute('as', 'image');
     link.setAttribute('media', media);
     link.setAttribute('imagesrcset', candidates);
-    // No href fallback: browsers without responsive preload simply load the
-    // picture normally, rather than fetching a second, incorrect density.
+    const sizes = source?.getAttribute('sizes');
+    if (sizes) link.setAttribute('imagesizes', sizes);
+    const type = source?.getAttribute('type');
+    if (type) link.setAttribute('type', type);
+    // Preload only the first, typed source. Browsers without AVIF support
+    // skip this preload and load the original eager WebP fallback normally.
+    // Do not preload both formats or set href: that can duplicate downloads.
     link.setAttribute('fetchpriority', 'high');
     doc.head.insertBefore(link, viewport.nextSibling);
   };

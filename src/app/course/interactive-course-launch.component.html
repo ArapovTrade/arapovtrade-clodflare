@@ -15,7 +15,7 @@
     </div>
     @if(!loaded||(compact&&!expanded)){
       <button type="button" class="course-preview" (click)="previewClick($event)" [attr.aria-label]="started?copy.resume:copy.start">
-        <picture><source media="(max-width: 766px)" width="390" height="760" [attr.srcset]="preview+'-mobile.webp 1x, '+preview+'-mobile-2x.webp 2x, '+preview+'-mobile-3x.webp 3x'"><img [src]="preview+'-desktop.webp'" [attr.srcset]="preview+'-desktop.webp 1x, '+preview+'-desktop-2x.webp 2x'" width="1180" height="720" [alt]="copy.preview" decoding="async" loading="eager" fetchpriority="high"></picture>
+        <picture><source type="image/avif" media="(max-width: 766px)" sizes="calc(100vw - 62px)" width="390" height="760" [attr.srcset]="preview+'-mobile-390w.avif 390w, '+preview+'-mobile-624w.avif 624w, '+preview+'-mobile-780w.avif 780w, '+preview+'-mobile-1170w.avif 1170w'"><source media="(max-width: 766px)" width="390" height="760" [attr.srcset]="preview+'-mobile.webp 1x, '+preview+'-mobile-2x.webp 2x, '+preview+'-mobile-3x.webp 3x'"><img [src]="preview+'-desktop.webp'" [attr.srcset]="preview+'-desktop.webp 1x, '+preview+'-desktop-2x.webp 2x'" width="1180" height="720" [alt]="copy.preview" decoding="async" loading="eager" fetchpriority="high"></picture>
         <span class="course-preview-cta">{{started?copy.resume:copy.start}} →</span>
       </button>
     }
