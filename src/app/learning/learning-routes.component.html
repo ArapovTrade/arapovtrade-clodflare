@@ -82,8 +82,8 @@
           <a class="learning-button learning-practice-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-route-'+route.id">{{ labels.workshop }} →</a>
           <a class="learning-button learning-replay-button" [attr.href]="'/'+lang+'/freestudying/trading-practice#practice-free-analysis'">{{ labels.replay }} →</a>
         </div>
-        <div class="learning-support"><a [routerLink]="['/',lang,'freestudying','trading-faq']" [queryParams]="{topic:route.faq.replace('trading-faq-','')}">{{ labels.faq }}</a>
-          @if (route.id === 'crypto') { <a [routerLink]="['/',lang,'freestudying','trading-faq']" [queryParams]="{topic:'bitcoin-altcoins'}">Bitcoin &amp; altcoins · FAQ</a> }
+        <div class="learning-support"><a [routerLink]="['/',lang,'freestudying','trading-faq']" [fragment]="'library-search?topic='+route.faq.replace('trading-faq-','')">{{ labels.faq }}</a>
+          @if (route.id === 'crypto') { <a [routerLink]="['/',lang,'freestudying','trading-faq']" [fragment]="'library-search?topic=bitcoin-altcoins'">Bitcoin &amp; altcoins · FAQ</a> }
           @if (route.id === 'volume' || route.id === 'system' || route.id === 'price') { <a [routerLink]="['/',lang,'freestudying','arapov-tradingview-ideas-6-years']">{{ labels.practice }}</a> }
         </div>
       </div>

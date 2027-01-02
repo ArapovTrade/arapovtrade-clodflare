@@ -8,6 +8,10 @@ describe('entry into an educational route article', () => {
     }
     expect(routeEntryMaterial('/ru/freestudying/how-to-place-stop-loss','?learningRoute=risk&learningFrom=route-research','')?.slug).toBe('how-to-place-stop-loss');
     expect(routeEntryMaterial('/ru/freestudying/how-to-place-stop-loss','?learningRoute=risk&learningFrom=practice','')?.slug).toBe('how-to-place-stop-loss');
+    for(const lang of ['ru','uk','en']){
+      expect(routeEntryMaterial('/'+lang+'/freestudying/how-to-place-stop-loss','','#learning-context?learningRoute=risk&learningFrom=route-research')).toEqual({lang,slug:'how-to-place-stop-loss'});
+      expect(routeEntryMaterial('/'+lang+'/freestudying/how-to-place-stop-loss','','#learning-context?learningRoute=risk&learningFrom=practice')).toEqual({lang,slug:'how-to-place-stop-loss'});
+    }
   });
   it('does not move an ordinary article, an explicit subsection, catalogue or course chapter', () => {
     for (const [path,query,hash] of [

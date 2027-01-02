@@ -16,3 +16,12 @@ describe('catalogue deep links',()=>{
   expect(practiceToolIntent('','#practice-bot-backtest')).toBeNull();
  });
 });
+
+describe('Crawl-safe strategy links',()=>{
+ it('selects the same instrument from a fragment and rejects duplicate values',()=>{
+ expect(practiceToolIntent('','#practice-signal-lab?rule=sma')).toEqual({tile:'practice-signal-lab',attr:'data-rule',value:'sma'});
+ expect(practiceToolIntent('','#practice-averaging-backtest?view=grid-limited')?.value).toBe('grid-limited');
+ expect(practiceToolIntent('','#practice-bot-backtest?view=ai')?.value).toBe('ai');
+ expect(practiceToolIntent('','#practice-signal-lab?rule=sma&rule=rsi')).toBeNull();
+ });
+});

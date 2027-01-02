@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input, afterNextRender, inject } from '@angular/core';
+import { clientLinkFragment } from '../servises/client-link-state';
 import { LearningProgressService } from './learning-progress.service';
 import { LearningLanguage, unitKey } from './learning-routes.data';
 import { researchForChapter, researchForRoute, ResearchLearningTopic } from './research-learning.data';
@@ -56,7 +57,9 @@ export class ResearchLearningListComponent {
     const active=this.progress.active();
     const candidate=this.routeId??active;
     const route=topic.routes.includes(candidate)?candidate:topic.routes[0];
-    const query='?learningRoute='+encodeURIComponent(route)+(this.context==='practice'?'&learningFrom=practice':this.context==='route'?'&learningFrom=route-research':'');
-    return '/'+this.lang+'/freestudying/'+topic.slug+query;
+    const values:Record<string,string>={learningRoute:route};
+    if(this.context==='practice')values['learningFrom']='practice';
+    else if(this.context==='route')values['learningFrom']='route-research';
+    return '/'+this.lang+'/freestudying/'+topic.slug+clientLinkFragment('learning-context',values);
   }
 }

@@ -44,7 +44,7 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   constructor(@Inject(DOCUMENT) private document:Document,@Inject(PLATFORM_ID) private platformId:object,private sanitizer:DomSanitizer,private changeDetector:ChangeDetectorRef){}
   get copy(){return COPY[this.lang]??COPY.ru}
   get url(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/'+lang+'.html'}
-  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-'+lang}
+  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-v2-'+lang}
   ngAfterViewInit(){if(!isPlatformBrowser(this.platformId))return;const w=this.document.defaultView;if(!w)return;
     // Do not touch storage or fetch course assets during SSR.
     w.queueMicrotask(()=>{try{this.started=!!(w.localStorage.getItem('arapov-v11-1-intro-ru')||w.localStorage.getItem('arapov-terminal-course-v11-1-ru'))}catch{}

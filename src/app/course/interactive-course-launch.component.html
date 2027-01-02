@@ -15,7 +15,7 @@
     </div>
     @if(!loaded||(compact&&!expanded)){
       <button type="button" class="course-preview" (click)="start()" [attr.aria-label]="started?copy.resume:copy.start">
-        <picture><source media="(max-width: 766px)" width="390" height="760" [attr.srcset]="preview+'-mobile.webp'"><img [src]="preview+'-desktop.webp'" width="1180" height="720" [alt]="copy.preview" decoding="async" loading="lazy"></picture>
+        <picture><source media="(max-width: 766px)" width="390" height="760" [attr.srcset]="preview+'-mobile.webp 1x, '+preview+'-mobile-3x.webp 3x'"><img [src]="preview+'-desktop.webp'" [attr.srcset]="preview+'-desktop.webp 1x, '+preview+'-desktop-2x.webp 2x'" width="1180" height="720" [alt]="copy.preview" decoding="async" loading="lazy"></picture>
         <span class="course-preview-cta">{{started?copy.resume:copy.start}} →</span>
       </button>
     }

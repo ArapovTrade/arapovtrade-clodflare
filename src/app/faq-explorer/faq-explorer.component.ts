@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, inject, input, signal} from '@angular/core';
+import {readClientLinkState} from '../servises/client-link-state';
 import {FAQ_CATALOG} from './faq-catalog';
 import {FAQ_INDEX_ASSETS} from './faq-index-assets';
 import {FaqEntry, LibrarySearchEntry, formatFaqCount, searchFaq, searchLibrary, decodeLibrarySearch} from './faq-search.model';
@@ -42,7 +43,7 @@ export class FaqExplorerComponent {
  categoryTitle(id:string){return this.catalog().find(c=>c.id===id)?.title??id;}
  constructor(){afterNextRender(()=>{
   const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;
-  const url=new URL(view.location.href),category=url.searchParams.get('topic')||'',key=url.hash.slice(1),q=(url.searchParams.get('q')||'').slice(0,160);
+  const url=new URL(view.location.href),state=readClientLinkState(url.search,url.hash),category=state.params.get('topic')||'',key=state.anchor,q=(state.params.get('q')||'').slice(0,160);
   if(q||category||key.startsWith('question-')||key.startsWith('topic-')){
    this.category.set(this.catalog().some(c=>c.id===category)?category:'');this.query.set(q);
    this.requested.set(!q&&(key.startsWith('question-')||key.startsWith('topic-'))?key:'');this.browsing.set(!q);void this.load();
@@ -52,6 +53,7 @@ export class FaqExplorerComponent {
  private rememberSearch(){
   const view:Window|null=this.host.nativeElement.ownerDocument.defaultView;if(!view)return;
   const url=new URL(view.location.href),q=this.query().trim(),category=this.category();
+  const anchor=readClientLinkState(url.search,url.hash).anchor;if(url.hash.includes('?'))url.hash=anchor;
   if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');
   if(category)url.searchParams.set('topic',category);else url.searchParams.delete('topic');
   if(!this.requested()&&(url.hash.startsWith('#question-')||url.hash.startsWith('#topic-')))url.hash='library-search';

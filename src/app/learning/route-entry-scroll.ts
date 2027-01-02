@@ -1,3 +1,4 @@
+import { readClientLinkState } from '../servises/client-link-state';
 import { NavigationEnd, Router } from '@angular/router';
 import { articleUnitSlugs, learningRoutes, researchTopicSlugs } from './learning-runtime-index.data';
 
@@ -6,12 +7,13 @@ const routeIds = new Set(learningRoutes.map(route => route.id));
 /** Only unfragmented entry into an actual lesson from a selected route.
  * Explicit section anchors and ordinary browsing keep their existing behavior. */
 export function routeEntryMaterial(path: string, search: string, hash: string): { lang: string; slug: string } | null {
-  if (hash) return null;
+  const state=readClientLinkState(search,hash);
+  if (hash && state.anchor!=='learning-context') return null;
   const match = /^\/(ru|uk|en)\/freestudying\/([a-z0-9-]+)\/?$/.exec(path);
   if (!match) return null;
   const [, lang, slug] = match;
   if (!articleUnitSlugs.has(slug) && !researchTopicSlugs.has(slug)) return null;
-  const params = new URLSearchParams(search);
+  const params = state.params;
   const from = params.get('learningFrom');
   if (!routeIds.has(params.get('learningRoute') ?? '') ||
       (from !== 'route' && from !== 'route-research' && from !== 'practice')) return null;
@@ -50,7 +52,7 @@ export function installRouteEntryScroll(document: Document, router: Router): () 
       view.addEventListener(type, stop, { passive: true, signal: signal.signal });
     }
     const stillHere = () => !signal.signal.aborted && view.location.pathname === pathname &&
-      view.location.search === search && !view.location.hash;
+      view.location.search === search && view.location.hash === hash;
     frame = view.requestAnimationFrame(() => {
       frame = view.requestAnimationFrame(() => {
         frame = 0;

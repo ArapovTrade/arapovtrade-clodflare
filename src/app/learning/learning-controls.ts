@@ -1,3 +1,4 @@
+import { clientLinkFragment, readClientLinkState } from '../servises/client-link-state';
 import { Router, NavigationEnd } from '@angular/router';
 import { appliedStudySlug, LearningProgressService } from './learning-progress.service';
 import { allRouteTokens, articleUnitSlugs, courseChapterIds, learningUnitIds, learningRoutes, routeTokens, unitKey, unitTarget, researchLearningTopics, researchTopicSlugs, researchForRoute } from './learning-runtime-index.data';
@@ -72,6 +73,7 @@ export function learningContinueLink(lang: LearningLanguage, key: string, origin
   if (index === undefined) return null;
   if(index === sequence.tokens.length-1) return {href:course+'library-knowledge-map#learning-route-'+origin,last:true};
   const target = unitTarget(sequence.tokens[index+1]);
+  if(from==='route-research'&&!target.fragment)return {href:course+target.slug+clientLinkFragment('learning-context',{learningRoute:origin,learningFrom:from}),last:false};
   const query = new URLSearchParams({learningRoute:origin,learningFrom:from});
   return {href:course+target.slug+'?'+query.toString()+(target.fragment?'#'+encodeURIComponent(target.fragment):''),last:false};
 }
@@ -126,9 +128,10 @@ export function installLearningControls(document: Document, router: Router, prog
     const courseDone = whole || controls.some(control => control.chapter)
       ? [...courseChapterIds].filter(id => completed.has('course:' + id)).length : 0;
     const active = progress.active();
-    const search = view.location.search;
+    const hash=view.location.hash??'';
+    const search = view.location.search+(hash.startsWith('#learning-context?')?hash:'');
     const navigationChanged = search !== lastNavSearch || active !== lastNavActive;
-    const params = controls.length && navigationChanged ? new URLSearchParams(search) : null;
+    const params = controls.length && navigationChanged ? readClientLinkState(view.location.search,hash.startsWith('#learning-context?')?hash:'').params : null;
     const origin = params?.get('learningRoute'), from = params?.get('learningFrom');
     for (const control of controls) {
       const {button,key,lang,chapter,applied,total,map,next,note}=control;

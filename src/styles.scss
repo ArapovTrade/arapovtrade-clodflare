@@ -3292,6 +3292,11 @@ html:has(app-interactive-course-launch .course-window.expanded) :is(.contact-doc
 
 html:has(app-interactive-course-launch .course-window.expanded) .interactive-course-outline{visibility:hidden!important;pointer-events:none!important}
 
+// The first theory heading shares the top inset of the adjacent category card.
+@media(min-width:1201px){
+  #hero .free-courses_main-container main article:is(.course-ru-style-001,.course-uk-style-001,.course-en-style-001) > h2:first-child{margin-top:20px!important}
+}
+
 // The sidebar follows ordinary document scrolling: no nested desktop scrollbar.
 // All categories and popular links remain reachable by scrolling the page.
 @media (min-width: 1201px) {
