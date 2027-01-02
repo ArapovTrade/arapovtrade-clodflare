@@ -3,6 +3,27 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 type CourseLanguage = 'ru' | 'uk' | 'en';
+type PreviewIntent = 'candle' | 'skip' | 'author';
+type Hit = readonly [number,number,number,number];
+// Native CSS pixel coordinates of the actual V12.5 Retina preview screenshots.
+// We replay semantic actions, not absolute coordinates in the differently sized iframe.
+const PREVIEW_DESKTOP:Record<CourseLanguage,{skip:Hit;detail:Hit;author:Hit}> = {
+  ru:{skip:[528,4,86,30],detail:[959,336,190,107],author:[955,237,198,25]},
+  uk:{skip:[537,4,87,30],detail:[959,316,190,107],author:[955,218,198,25]},
+  en:{skip:[555,4,42,30],detail:[959,296,190,107],author:[955,198,198,25]}
+};
+const hit=(x:number,y:number,r:Hit)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
+export function coursePreviewIntent(lang:CourseLanguage,mobile:boolean,x:number,y:number):PreviewIntent|undefined {
+  if(mobile){
+    if(hit(x,y,[190,460,30,97])||hit(x,y,[220,495,65,27])||hit(x,y,[93,175,205,117]))return 'candle';
+    return undefined;
+  }
+  const h=PREVIEW_DESKTOP[lang]??PREVIEW_DESKTOP.ru;
+  if(hit(x,y,[695,294,30,77])||hit(x,y,[726,320,65,24])||hit(x,y,h.detail))return 'candle';
+  if(hit(x,y,h.skip))return 'skip';
+  if(hit(x,y,h.author))return 'author';
+  return undefined;
+}
 const COPY = {
   ru: {
     title:'Бесплатный интерактивный курс по трейдингу для начинающих',
@@ -40,6 +61,7 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   private oldOverflow?:{html:string;body:string};
   private beforeScroll=0;
   private frameDocument?:Document;
+  private firstIntent?:Exclude<PreviewIntent,'author'>;
   private readonly frameKey=(e:KeyboardEvent)=>{if(e.key==='Escape'&&this.expanded)this.close()};
   constructor(@Inject(DOCUMENT) private document:Document,@Inject(PLATFORM_ID) private platformId:object,private sanitizer:DomSanitizer,private changeDetector:ChangeDetectorRef){}
   get copy(){return COPY[this.lang]??COPY.ru}
@@ -49,6 +71,26 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
     // Do not touch storage or fetch course assets during SSR.
     w.queueMicrotask(()=>{try{this.started=!!(w.localStorage.getItem('arapov-v11-1-intro-ru')||w.localStorage.getItem('arapov-terminal-course-v11-1-ru'))}catch{}
       this.compact=w.matchMedia('(max-width:999px)').matches;this.changeDetector.markForCheck();});
+  }
+  previewClick(event:MouseEvent){
+    const w=this.document.defaultView;
+    if(!w)return;
+    // A resumed lesson may no longer match the static first-lesson image.
+    // Never apply a stale screenshot action to saved progress or a keyboard/CTA launch.
+    if(!this.loaded&&!this.started&&event.detail!==0&&!(event.target as Element|null)?.closest('.course-preview-cta')){
+      let fresh=false;try{fresh=!['arapov-v11-1-intro-ru','arapov-terminal-course-v11-1-ru','arapov-v11-1-navigation-ru'].some(k=>w.localStorage.getItem(k))}catch{}
+      const img=(event.currentTarget as HTMLElement)?.querySelector('img');
+      const r=img?.getBoundingClientRect();
+      if(fresh&&r&&r.width&&r.height){
+        const mobile=w.matchMedia('(max-width:766px)').matches;
+        const intent=coursePreviewIntent(this.lang,mobile,(event.clientX-r.left)/r.width*(mobile?390:1180),(event.clientY-r.top)/r.height*(mobile?760:720));
+        if(intent==='author'){
+          // Open while the real click still grants browser popup permission.
+          w.open('/'+this.lang+'/freestudying/freeeducation#terminal','_blank','noopener,noreferrer');
+        }else this.firstIntent=intent;
+      }
+    }
+    this.start();
   }
   start(){const w=this.document.defaultView;if(!w)return;
     this.compact=w.matchMedia('(max-width:999px)').matches;
@@ -75,7 +117,24 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   }
   onFrameLoad(){this.ready=true;
     this.frameDocument?.removeEventListener('keydown',this.frameKey);
-    try{this.frameDocument=this.frame?.nativeElement.contentDocument??undefined;this.frameDocument?.addEventListener('keydown',this.frameKey)}catch{}
+    try{
+      this.frameDocument=this.frame?.nativeElement.contentDocument??undefined;
+      const doc=this.frameDocument;
+      doc?.addEventListener('keydown',this.frameKey);
+      if(this.firstIntent&&doc?.querySelector('.guidePrompt')){
+        const intent=this.firstIntent;this.firstIntent=undefined;
+        const workspace=doc.querySelector<HTMLElement>('.workspace');
+        const firstLabel={ru:'Свеча',uk:'Свічка',en:'Candle'}[this.lang];
+        const target=doc.getElementById('teachTarget');
+        // Consume once, only when the actual first lesson is live and still unfinished.
+        if(workspace?.dataset['intro']==='true'&&workspace.dataset['lessonDone']==='false'&&target?.getAttribute('aria-label')===firstLabel){
+          if(intent==='skip'){
+            const button=doc.querySelector<HTMLButtonElement>('#courseSkip');
+            if(button&&!button.disabled)button.click();
+          }else target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+        }
+      }
+    }catch{}
   }
   @HostListener('document:keydown.escape') escape(){this.close()}
   @HostListener('window:resize') resize(){const w=this.document.defaultView;if(w)this.compact=w.matchMedia('(max-width:999px)').matches}
