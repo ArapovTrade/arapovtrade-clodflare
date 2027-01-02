@@ -78,3 +78,7 @@
 .home-trainer-preview-content button[data-preview-action]:disabled{cursor:wait}
 .preview-toolbar button[data-preview-action]{background:#fff;color:inherit;font-size:inherit;line-height:1.2}
 .preview-toolbar .preview-timeframes>button.selected{background:#d6ebf6}
+
+/* The single ƒ glyph otherwise requests the 213 KB complete Lato weight. */
+.home-trainer-preview-content button[data-preview-action='indicator']{font-family:Arial,sans-serif}
+.home-trainer-preview-content button[aria-busy='true']{cursor:progress}

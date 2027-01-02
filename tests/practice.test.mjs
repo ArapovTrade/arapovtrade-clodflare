@@ -226,7 +226,8 @@ test('workshop has five localized collapsed tools in matching native cards',()=>
   assert.equal(p.filter(n=>n.tagName==='app-deal-builder').length,0,lang);
   assert.ok(text(cards.find(n=>n.attrs.id==='practice-deal-builder')).includes(DEAL_BUILDER_PREVIEW[lang].intro),lang);
   assert.ok(html.includes(names[lang]),lang);
-  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,lang);
+  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,0,lang);
+  assert.equal(p.filter(n=>Object.hasOwn(n.attrs,'data-practice-trainer-placeholder')).length,1);
   assert.equal(p.filter(n=>n.tagName==='app-bot-backtest').length,0,lang);
   assert.ok(!html.includes('13,97%')&&!html.includes('13.97%'),lang);
   assert.equal(p.filter(n=>n.tagName==='app-trade-journal').length,0,lang);

@@ -1,7 +1,7 @@
 import { ResearchLearningListComponent } from '../learning/research-learning-list.component';
 import { LibraryArticleComponent } from '../library-article/library-article.component';
 import { CommonModule } from '@angular/common';
-import { Component, Inject, NgZone, OnDestroy, ViewChild, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
+import { Component, Inject, NgZone, OnDestroy, ViewChild, ViewContainerRef, ComponentRef, afterNextRender, computed, signal, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LearningLanguage, learningRoutes, LearningRoute, routeTokens, unitKey, courseChapterTitles } from '../learning/learning-routes.data';
 import { LearningProgressService } from '../learning/learning-progress.service';
@@ -11,7 +11,8 @@ import type { PracticeContent } from './practice-localized-content';
 import { practiceValidation, selfValidation } from './practice-validation.data';
 import { DealBuilderComponent } from '../deal-builder/deal-builder.component';
 import { DEAL_BUILDER_PREVIEW } from '../deal-builder/deal-builder-preview.copy';
-import { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
+import type { FreeAnalysisComponent } from './free-analysis/free-analysis.component';
+import type { FreeState } from './free-analysis/free-analysis.model';
 import { practiceVisuals } from './practice-visuals.data';
 import { materialPracticeGroups, type MaterialPracticeGroup, type MaterialPracticeLink } from './material-practice-catalog.data';
 import {TradeJournalComponent} from './trade-journal/trade-journal.component';
@@ -104,7 +105,7 @@ function selfCheckSource(task: SelfCheck): string {
 }
 
 @Component({
-    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, FreeAnalysisComponent, DealBuilderComponent, TradeJournalComponent, ResearchLearningListComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
+    selector: 'app-practice-page', imports: [CommonModule, RouterLink, LibraryArticleComponent, DealBuilderComponent, TradeJournalComponent, ResearchLearningListComponent], templateUrl: './practice-page.component.html', styleUrl: './practice-page.component.scss'
 })
 export class PracticePageComponent implements OnDestroy {
   get strategyLink(){return {ru:{prefix:'Правила входа и выхода разных торговых систем собраны в разделе ',title:'«Торговые стратегии в трейдинге»'},uk:{prefix:'Правила входу й виходу різних торгових систем зібрані в розділі ',title:'«Торгові стратегії в трейдингу»'},en:{prefix:'Entry and exit rules for different trading systems are collected in ',title:'Trading strategies'}}[this.lang];}
@@ -137,7 +138,21 @@ export class PracticePageComponent implements OnDestroy {
  private readonly pendingFields=new Map<string,string>();
  private stopViewState?:()=>void;
  private trainerAlignment?:AbortController;
- @ViewChild('freeAnalysis') private freeAnalysis?:FreeAnalysisComponent;
+ @ViewChild('freeAnalysisOutlet',{read:ViewContainerRef,static:true}) private freeAnalysisOutlet!:ViewContainerRef;
+ readonly analysisInstance=signal<FreeAnalysisComponent|null>(null);
+ readonly analysisLoading=signal(false);
+ readonly analysisFailed=signal(false);
+ private analysisRef:ComponentRef<FreeAnalysisComponent>|null=null;
+ private analysisPending:Promise<void>|null=null;
+ private analysisDisposed=false;
+ private analysisFullscreenRequested=false;
+ private analysisJournalRequested=false;
+ private readonly emptyAnalysisState:FreeState={id:'',attempts:{}};
+ readonly journalState=computed(()=>this.analysisInstance()?.state()??this.emptyAnalysisState);
+ readonly journalReady=computed(()=>this.analysisInstance()?.ready()??false);
+ readonly startJournalSeries=async():Promise<boolean>=>{
+   await this.requestFreeAnalysis(false,true);return await this.analysisInstance()?.startJournalSeries()??false;
+ };
  constructor(route:ActivatedRoute,@Inject(DOCUMENT) private document:Document,private zone:NgZone,private learning:LearningProgressService){
    this.lang=route.snapshot.data['practiceLang'] as LearningLanguage;
    const content=route.snapshot.data['practiceContent'] as PracticeContent;
@@ -174,15 +189,7 @@ export class PracticePageComponent implements OnDestroy {
      this.installViewState();
      // A restored terminal can be open before its toggle is delivered.
      const trainer=this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null;
-     if(trainer?.open){
-       if(directTerminal&&this.freeAnalysis){
-         // Scroll the underlying page to the terminal first, so closing it
-         // returns to the same open tile instead of the top of the article.
-         view.scrollTo({top:Math.max(0,view.scrollY+trainer.getBoundingClientRect().top-95),behavior:'instant'});
-         if(!this.freeAnalysis.fullscreen())this.freeAnalysis.toggleFullscreen();
-       }
-       void this.freeAnalysis?.open();
-     }
+     if(trainer?.open)void this.requestFreeAnalysis(directTerminal);
      if((this.document.getElementById('practice-deal-builder') as HTMLDetailsElement|null)?.open)this.dealOpened.set(true);
      if((this.document.getElementById('practice-trade-journal') as HTMLDetailsElement|null)?.open)this.journalOpened.set(true);
    });
@@ -272,7 +279,50 @@ export class PracticePageComponent implements OnDestroy {
    this.syncHash();
    if(id==='practice-material-catalog'||id==='practice-route-workshop')view.requestAnimationFrame(()=>this.document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'}));
  }
- openFreeAnalysisTile(event:Event,analysis:FreeAnalysisComponent){if((event.currentTarget as HTMLDetailsElement|null)?.open)analysis.open();}
+ openFreeAnalysisTile(event:Event){
+   if(this.ready()&&(event.currentTarget as HTMLDetailsElement|null)?.open)void this.requestFreeAnalysis(this.isDirectTerminalLink());
+ }
+ private analysisTile(){return this.document.getElementById('practice-free-analysis') as HTMLDetailsElement|null;}
+ private requestFreeAnalysis(fullscreen=false,journal=false):Promise<void>{
+   if(this.analysisDisposed)return Promise.resolve();
+   this.analysisFullscreenRequested ||= fullscreen;
+   this.analysisJournalRequested ||= journal;
+   if(this.analysisPending)return this.analysisPending;
+   this.analysisPending=this.loadFreeAnalysis().finally(()=>{this.analysisPending=null;this.analysisFullscreenRequested=false;this.analysisJournalRequested=false;});
+   return this.analysisPending;
+ }
+ private async loadFreeAnalysis(){
+   this.analysisLoading.set(true);this.analysisFailed.set(false);
+   try{
+     if(!this.analysisRef){
+       const {FreeAnalysisComponent}=await import('./free-analysis/free-analysis.component');
+       if(this.analysisDisposed||(!this.analysisTile()?.open&&!this.analysisJournalRequested))return;
+       const ref=this.freeAnalysisOutlet.createComponent(FreeAnalysisComponent);
+       this.analysisRef=ref;
+       ref.setInput('lang',this.lang);ref.setInput('labels',this.freeAnalysisLabels);
+       ref.instance.fullscreenExited.subscribe(()=>this.onTrainerFullscreenExited());
+       ref.changeDetectorRef.detectChanges();this.analysisInstance.set(ref.instance);
+     }
+     const instance=this.analysisRef.instance,tile=this.analysisTile(),view=this.document.defaultView;
+     if(this.analysisFullscreenRequested&&tile?.open&&view&&!instance.fullscreen()){
+       // Align before fullscreen locks the document, preserving the return point.
+       view.scrollTo({top:Math.max(0,view.scrollY+tile.getBoundingClientRect().top-95),behavior:'instant'});
+       instance.toggleFullscreen();
+     }
+     if(tile?.open||this.analysisJournalRequested)await instance.open();
+   }catch{
+     if(!this.analysisDisposed){this.freeAnalysisOutlet.clear();this.analysisRef=null;this.analysisInstance.set(null);this.analysisFailed.set(true);}
+   }finally{if(!this.analysisDisposed)this.analysisLoading.set(false);}
+ }
+ async retryFreeAnalysis(){
+   await this.requestFreeAnalysis(this.isDirectTerminalLink());
+   const view=this.document.defaultView;
+   if(this.analysisFailed()&&view&&view.navigator.onLine!==false&&this.analysisTile()?.open){
+     // WebKit can keep a rejected module in its module map until reload.
+     try{view.history.replaceState(view.history.state,'',view.location.pathname+view.location.search+'#practice-free-analysis');}catch{}
+     view.location.reload();
+   }
+ }
  openToolTile(event:Event,tool:'deal'|'journal'){if((event.currentTarget as HTMLDetailsElement|null)?.open)(tool==='deal'?this.dealOpened:this.journalOpened).set(true);}
  private expandTile(id:string){const el=this.document.getElementById(id) as HTMLDetailsElement|null;if(el)el.open=true;}
  materialHref(link: MaterialPracticeLink){return '/'+this.lang+'/freestudying/'+link.slug+'#'+link.fragment;}
@@ -429,5 +479,5 @@ export class PracticePageComponent implements OnDestroy {
  }
  timestamp(sec:number){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
  videoTimestamp(url:string){const seconds=Number(new URL(url).searchParams.get('t')?.replace(/s$/,''));return this.timestamp(seconds);}
- ngOnDestroy(){this.trainerAlignment?.abort();this.stopViewState?.();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}
+ ngOnDestroy(){this.analysisDisposed=true;this.trainerAlignment?.abort();this.stopViewState?.();const view=this.document.defaultView;if(this.hashListener)view?.removeEventListener('hashchange',this.hashListener);if(this.storageListener)view?.removeEventListener('storage',this.storageListener);}
 }

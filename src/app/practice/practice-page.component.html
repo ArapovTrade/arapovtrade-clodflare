@@ -85,7 +85,7 @@
       @defer (when dealOpened()) { <app-deal-builder [language]="lang"></app-deal-builder> } @placeholder { <div class="deal-title">{{dealPreview.title}}</div><p>{{dealPreview.intro}}</p><h3>{{dealPreview.question}}</h3><p>{{dealPreview.description}}</p><p>{{dealPreview.chart}} · {{dealPreview.hidden}} · {{dealPreview.synthetic}}</p><p>{{dealPreview.confirmHint}} {{dealPreview.note}}</p> } @loading (after 100ms) { <p role="status">{{toolStatus.loading}}</p> } @error { <p role="status">{{toolStatus.error}}</p> }
     </div>
   </details>
-  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event,freeAnalysis)">
+  <details class="course-module practice-free-module" id="practice-free-analysis" name="practice-main-module" (toggle)="openFreeAnalysisTile($event)">
     <summary class="practice-module-summary">
       <span class="practice-trainer-alias" id="historical-replay" aria-hidden="true"></span><span class="practice-trainer-alias" id="practice-replay-workshop" aria-hidden="true"></span>
       @for(route of routes;track route.id){<span class="practice-trainer-alias" [attr.id]="'replay-route-'+route.id" aria-hidden="true"></span>}
@@ -95,7 +95,14 @@
       <span class="course-module-footer"><span>D1 · H1 · M15 · M5</span></span>
     </summary>
     <div class="course-module-body">
-      <app-free-analysis #freeAnalysis [lang]="lang" [labels]="freeAnalysisLabels" (fullscreenExited)="onTrainerFullscreenExited()"></app-free-analysis>
+      @if(!analysisInstance()){
+        <div data-practice-trainer-placeholder>
+          <p>{{freeAnalysisLabels.intro}}</p>
+          @if(analysisLoading()){<p role="status">{{toolStatus.loading}}</p>}
+          @if(analysisFailed()){<button class="practice-primary" type="button" (click)="retryFreeAnalysis()">{{lang==='ru'?'Повторить загрузку':lang==='uk'?'Повторити завантаження':'Retry loading'}}</button>}
+        </div>
+      }
+      <ng-template #freeAnalysisOutlet></ng-template>
     </div>
   </details>
   <details class="course-module practice-journal-module" id="practice-trade-journal" name="practice-main-module" (toggle)="openToolTile($event,'journal')">
@@ -105,7 +112,7 @@
       <p class="course-module-description">{{journalCopy.description}}</p>
       <span class="course-module-footer"><span>{{journalCopy.count}}</span></span>
     </summary>
-    <div class="course-module-body">@defer (when journalOpened()) { <app-trade-journal [lang]="lang" [state]="freeAnalysis.state()" [ready]="freeAnalysis.ready()" [startSeries]="freeAnalysis.startJournalSeries" (openTrainer)="goToPractice('practice-free-analysis',$event)"></app-trade-journal> } @placeholder { <section aria-labelledby="journal-title"><h2 id="journal-title">{{journalCopy.title}}</h2><p>{{journalCopy.intro}}</p><p>{{journalCopy.local}}</p></section> } @loading (after 100ms) { <p role="status">{{toolStatus.loading}}</p> } @error { <p role="status">{{toolStatus.error}}</p> }</div>
+    <div class="course-module-body">@defer (when journalOpened()) { <app-trade-journal [lang]="lang" [state]="journalState()" [ready]="journalReady()" [startSeries]="startJournalSeries" (openTrainer)="goToPractice('practice-free-analysis',$event)"></app-trade-journal> } @placeholder { <section aria-labelledby="journal-title"><h2 id="journal-title">{{journalCopy.title}}</h2><p>{{journalCopy.intro}}</p><p>{{journalCopy.local}}</p></section> } @loading (after 100ms) { <p role="status">{{toolStatus.loading}}</p> } @error { <p role="status">{{toolStatus.error}}</p> }</div>
   </details>
   </div>
   </section>

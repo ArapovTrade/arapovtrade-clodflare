@@ -23,3 +23,5 @@
 .course-window.expanded .course-frame-wrap{height:auto;flex:1 1 0;min-height:0}
 @media(max-width:999px){.course-primary{width:calc(100% - 28px);margin:24px auto 14px}.course-primary h1{font-size:clamp(25px,5.5vw,35px)}.course-primary-lead{font-size:15px;line-height:1.5}.course-window-toolbar{padding:6px 8px;font-size:13px}.course-window-action{font-size:12px;padding:6px 8px}.course-preview-cta{position:static;display:flex;width:calc(100% - 20px);box-sizing:border-box;margin:10px;min-height:44px;box-shadow:none}}
 @media(max-width:600px){.course-preview img{aspect-ratio:auto}.course-primary-lead{margin-bottom:13px}.course-window.expanded .course-window-toolbar{min-height:44px}}
+
+.course-preview[aria-busy="true"],.course-window-action[aria-busy="true"]{cursor:progress}

@@ -62,3 +62,37 @@ test('old laboratory fragment redirects to strategies which owns the lazy resear
  assert.ok(practice.includes("id:'practice-signal-lab'"));assert.ok(practice.includes("view.location.replace('/'+this.lang+'/freestudying/trading-strategies'"));
  assert.ok(!practice.includes('arapov-practice-lab-view-v1:'));assert.ok(strategy.includes('private mountSignalLab'));assert.ok(strategy.includes("'#practice-signal-lab'"));
 });
+
+test('early terminal actions preserve the first click, screenshot position and instrument selection',()=>{
+  const {scripts,compact}=getBootstrapScripts(readFileSync(new URL('../src/index.html',import.meta.url),'utf8'));
+  for(const script of [scripts[1],compact[1]]){
+    const document=new class extends EventTarget{removeEventListener(name,handler,capture){super.removeEventListener(name,handler,{capture})}}();
+    class Mouse extends Event { constructor(name,options){super(name,options);Object.assign(this,{clientX:options.clientX,clientY:options.clientY,detail:options.detail})} }
+    runInNewContext(script,{document,Event,MouseEvent:Mouse});
+    function fixture(mode){
+      const host={},attrs=new Map(),events=[];
+      let rect={left:100,top:200,width:400,height:800};
+      const control={isConnected:true,value:'SPY',closest:s=>s.startsWith('app-home-trainer,')?host:null,
+        matches:s=>mode==='course'&&s==='.course-preview',
+        querySelector:s=>s==='img'?{getBoundingClientRect:()=>rect}:null,
+        setAttribute:(k,v)=>attrs.set(k,v),removeAttribute:k=>attrs.delete(k),
+        click:()=>events.push('click'),dispatchEvent:e=>events.push(e)};
+      const target={closest:s=>s.includes('app-home-trainer')?control:null};
+      function fire(type,x=200,y=400){
+        const e=new Mouse(type,{cancelable:true,clientX:x,clientY:y,detail:1});
+        Object.defineProperty(e,'target',{value:target});
+        document.dispatchEvent(e);return e;
+      }
+      return {control,attrs,events,fire,setRect:r=>rect=r};
+    }
+    const home=fixture('home'),course=fixture('course'),select=fixture('select');
+    assert(home.fire('click').defaultPrevented);home.fire('click');
+    course.fire('click');course.setRect({left:20,top:50,width:200,height:400});
+    select.control.value='TSLA';select.fire('change');select.control.value='SPY';
+    assert.equal(home.attrs.get('aria-busy'),'true');assert.equal(home.events.length,0);
+    document.dispatchEvent(new Event('arapov:ready'));
+    assert.deepEqual(home.events,['click']);assert.equal(home.attrs.has('aria-busy'),false);
+    assert.equal(course.events.length,1);assert.equal(course.events[0].clientX,70);assert.equal(course.events[0].clientY,150);
+    assert.equal(select.control.value,'TSLA');assert.equal(select.events[0].type,'change');
+  }
+});

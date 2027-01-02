@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-test('home primary button opens the library terminal and the routes card opens routes; the lower CTA links directly to the localized stop-loss study', () => {
+test('home primary button opens the interactive course and the routes card opens routes; the lower CTA links directly to the localized stop-loss study', () => {
  const locales = [
   ['ru','src/app/ru-module/ru-home/ru-crypto/ru-crypto-homepage/ru-crypto-homepage.component.html','Как ставить стоп-лосс'],
   ['uk','src/app/mainpage/mainpage.component.html','Як ставити стоп-лос'],
@@ -12,7 +12,7 @@ test('home primary button opens the library terminal and the routes card opens r
  for (const [lang,file,label] of locales) {
   const html=readFileSync(file,'utf8'), lower=html.slice(html.indexOf('id="choseTheWay"'));
   const primary=html.match(/<a\s+style="cursor: pointer;"\s+routerLink="([^"]+)"\s*>\s*<span\s+class="pochaty-navchannya"/)?.[1];
-  assert.equal(primary,'/'+lang+'/freestudying',lang);
+  assert.equal(primary,'/'+lang+'/freestudying/freeeducation',lang);
   const cards=html.slice(html.indexOf('class="open-ecosystem_cards"'),html.indexOf('id="choseTheWay"'));
   assert.ok(cards.includes('href="/'+lang+'/freestudying/library-knowledge-map#learning-routes"'),lang);
   assert.doesNotMatch(cards,/youtube\.com\/@ArapovTrade/,lang);

@@ -97,13 +97,14 @@ test('all locales expose one trading simulator, canonical links and legacy entry
   const p=nodes(read(dist+practice+'/index.html')),m=nodes(read(dist+map+'/index.html'));
   assert.equal(p.filter(n=>n.attrs.id==='historical-replay').length,1,l+' legacy alias');
   assert.equal(p.filter(n=>n.attrs.id==='practice-free-analysis').length,1,l+' canonical');
-  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,1,l+' single trainer');
+  assert.equal(p.filter(n=>n.tagName==='app-free-analysis').length,0,l+' single trainer');
+  assert.equal(p.filter(n=>Object.hasOwn(n.attrs,'data-practice-trainer-placeholder')).length,1);
   assert.equal(p.filter(n=>n.tagName==='app-historical-replay').length,0,l+' retired author trainer');
   for(const r of routes)assert.equal(p.filter(n=>n.attrs.id==='replay-route-'+r.id).length,1,l+r.id);
   assert.equal(m.filter(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'&&n.attrs.class?.includes('learning-replay-button')).length,routes.length,l+' route links');
   for(const c of historicalReplay.cases)assert.ok(existsSync(new URL(dist+l+'/freestudying/'+c.theorySlug+'/index.html',root)),l+c.theorySlug);
   const homepage=read(dist+(l==='uk'?'index.html':l+'/main/index.html'));
-  const labels={ru:'девять лет исторических данных SPY',uk:'дев’ять років історичних даних SPY',en:'nine years of SPY price history'};
+  const labels={ru:'на реальных исторических данных',uk:'на реальних історичних даних',en:'using real historical data'};
   assert.ok(homepage.includes(labels[l]),l+' homepage continuous history');
   const home=nodes(homepage);assert.ok(home.some(n=>n.attrs.href==='/'+practice+'#practice-free-analysis'),l);
  }
