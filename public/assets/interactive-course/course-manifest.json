@@ -15,7 +15,7 @@
     "ru": {
       "source": "ArapovTrade-V12.5-ru.html",
       "sourceSha": "802b116e3e67078a3711e2f060869f68623699907eef516b5d08e4bcd8de7375",
-      "shellBytes": 23243,
+      "shellBytes": 23373,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-fc360327421a27ebbdab.png": 38103,
@@ -39,16 +39,16 @@
         "runtime-ru-e273f601b0e190a6ec85.js": 157071,
         "runtime-ru-df38e0589069e403fc9d.js": 361556,
         "runtime-ru-fec3a7dcf881fbe44d4f.js": 141508,
-        "runtime-ru-5806988ca615ded16a05.js": 177727,
-        "runtime-ru-2f78b8fb73bc945f6285.js": 42537,
-        "course-start-ebe22c283f396fe6414b.js": 4729
+        "course-start-ebe22c283f396fe6414b.js": 4729,
+        "runtime-ru-98efcf1f24a356a4847d.js": 44058,
+        "runtime-ru-b88428fe9e5af787c6da.js": 177856
       },
       "uniqueBytes": 2260582
     },
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
       "sourceSha": "317c369efeb700926910654629254c21890eb3f39cd41e99cf0950613788b55a",
-      "shellBytes": 23207,
+      "shellBytes": 23337,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-1fba64a0cd30714e2ef7.webp": 44504,
@@ -72,16 +72,16 @@
         "runtime-uk-5591072dafee25e2e602.js": 156358,
         "runtime-uk-095cad638fd5b0b0ae16.js": 361111,
         "runtime-uk-96c95346d3eb1f1db7dc.js": 142086,
-        "runtime-uk-7ac953144b91bc7dac8b.js": 178308,
-        "runtime-uk-a051c75cf037891c2796.js": 42842,
-        "course-start-ebe22c283f396fe6414b.js": 4729
+        "course-start-ebe22c283f396fe6414b.js": 4729,
+        "runtime-uk-839e8386307fa039ba4d.js": 44363,
+        "runtime-uk-3e838a6dc0c8198f28b5.js": 178437
       },
       "uniqueBytes": 1874631
     },
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
       "sourceSha": "ff572f322958c74bdf313be54636b750c322e19f02a536acd49c438325c4b85d",
-      "shellBytes": 22294,
+      "shellBytes": 22424,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-cb4a867b2e6e177f3487.webp": 50852,
@@ -105,9 +105,9 @@
         "runtime-en-1502ce5409dce5563450.js": 156167,
         "runtime-en-3135572d8f03bcc561ec.js": 320546,
         "runtime-en-67786b83d72de2bdd818.js": 113994,
-        "runtime-en-f5b01f3ea066d4ba9c8c.js": 170493,
-        "runtime-en-3220bdebc297a35a2ffe.js": 40168,
-        "course-start-ebe22c283f396fe6414b.js": 4729
+        "course-start-ebe22c283f396fe6414b.js": 4729,
+        "runtime-en-51662333a7133a16e7f1.js": 41689,
+        "runtime-en-f9529acf00a6e56e1a91.js": 170622
       },
       "uniqueBytes": 2119668
     }
@@ -127,9 +127,10 @@
     "contentEdits": 32
   },
   "mobileLayout": {
-    "revision": "readable-task-source-only-footer",
+    "revision": "stable-task-position-source-footer",
     "navigation": "below chart on all viewports",
     "readout": "visible for data lessons and active readout targets",
-    "attribution": "only mandatory IEX source text and link; compact journal button"
+    "attribution": "only mandatory IEX source text and link; compact journal button",
+    "positioning": "preserve visible chart anchor during synchronous redraw; skip positioning when target visible; cancel on manual scroll"
   }
 }
