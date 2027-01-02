@@ -48,6 +48,27 @@ function preloadMobileImage(doc: Document) {
   };
 }
 
+// The course preview is the mobile LCP element. Discover its density-matched
+// source immediately while preserving the desktop hero's existing preload.
+function preloadCoursePreview(doc: Document) {
+  return () => {
+    const source = doc.querySelector('app-interactive-course-launch .course-preview source[media][srcset]');
+    const viewport = doc.head.querySelector('meta[name="viewport"]');
+    const candidates = source?.getAttribute('srcset')?.trim();
+    const media = source?.getAttribute('media');
+    if (!viewport || !candidates || !media) return;
+    const link = doc.createElement('link');
+    link.setAttribute('rel', 'preload');
+    link.setAttribute('as', 'image');
+    link.setAttribute('media', media);
+    link.setAttribute('imagesrcset', candidates);
+    // No href fallback: browsers without responsive preload simply load the
+    // picture normally, rather than fetching a second, incorrect density.
+    link.setAttribute('fetchpriority', 'high');
+    doc.head.insertBefore(link, viewport.nextSibling);
+  };
+}
+
 // Insert the article after Angular has serialized its hydration instructions.
 // Only the three TradingView routes need the archive data.
 function prerenderArchive(doc: Document) {
@@ -115,6 +136,7 @@ function prerenderCourse(doc: Document) {
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderArchive, deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: prerenderCourse, deps: [DOCUMENT] },
     { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadMobileImage, deps: [DOCUMENT] },
+    { provide: BEFORE_APP_SERIALIZED, multi: true, useFactory: preloadCoursePreview, deps: [DOCUMENT] },
   ],
   bootstrap: [AppComponent],
 })

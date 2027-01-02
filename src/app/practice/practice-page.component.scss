@@ -184,3 +184,22 @@
 .practice-module-dashboard #practice-free-analysis > summary {
   background: radial-gradient(ellipse at 45% 46%, #f5faff 36%, #e7f0fc 63%, #b5cdf3 100%);
 }
+
+/* Reserve a stable breadcrumb line even before the webfont is available.
+   The page title is already above it; on a narrow screen only that repeated
+   last crumb may truncate, never the two navigation links. */
+.practice-page .practice-crumb{
+  font-family:Lato,"Lato Article Fallback",Arial,sans-serif;
+  flex-wrap:nowrap;
+  white-space:nowrap;
+  min-width:0;
+  line-height:1.5;
+}
+.practice-page .practice-crumb>a,.practice-page .practice-crumb>span:not(:last-child){flex:0 0 auto}
+.practice-page .practice-crumb>span:last-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.practice-page .practice-module-dashboard{
+  font-family:Lato,"Lato Article Fallback",Arial,sans-serif;
+}
+.practice-page .practice-module-dashboard .course-module h2.course-module-title{
+  font-family:Lato,"Lato Article Fallback",Arial,sans-serif!important;
+}
