@@ -3,24 +3,32 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 type CourseLanguage = 'ru' | 'uk' | 'en';
-type PreviewIntent = 'candle' | 'skip' | 'author';
+type PreviewIntent = 'candle' | 'skip' | 'author' | 'menu';
 type Hit = readonly [number,number,number,number];
-// Native CSS pixel coordinates of the actual V12.5 Retina preview screenshots.
-// We replay semantic actions, not absolute coordinates in the differently sized iframe.
-const PREVIEW_DESKTOP:Record<CourseLanguage,{skip:Hit;detail:Hit;author:Hit}> = {
-  ru:{skip:[528,4,86,30],detail:[959,336,190,107],author:[955,237,198,25]},
-  uk:{skip:[537,4,87,30],detail:[959,316,190,107],author:[955,218,198,25]},
-  en:{skip:[555,4,42,30],detail:[959,296,190,107],author:[955,198,198,25]}
+// Coordinates of the actual compact Retina screenshots (CSS pixels).
+// Replay semantic actions, never the screenshot's raw coordinates in the iframe.
+const PREVIEW_DESKTOP:Record<CourseLanguage,{detail:Hit;author:Hit}> = {
+  ru:{detail:[960,331,189,107],author:[955,233,198,25]},
+  uk:{detail:[960,312,189,107],author:[955,214,198,25]},
+  en:{detail:[960,292,189,107],author:[955,194,198,25]}
+};
+const PREVIEW_MOBILE:Record<CourseLanguage,{candle:Hit;label:Hit;detail:Hit;skip:Hit;menu:Hit}> = {
+  ru:{candle:[192,472,30,63],label:[222,492,65,24],detail:[82,291,259,68],skip:[137,632,116,34],menu:[301,4,83,30]},
+  uk:{candle:[192,456,30,63],label:[222,476,65,24],detail:[82,275,259,68],skip:[137,617,116,34],menu:[309,4,75,30]},
+  en:{candle:[192,456,30,63],label:[222,476,65,24],detail:[82,275,259,68],skip:[137,617,116,34],menu:[325,4,59,30]}
 };
 const hit=(x:number,y:number,r:Hit)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 export function coursePreviewIntent(lang:CourseLanguage,mobile:boolean,x:number,y:number):PreviewIntent|undefined {
   if(mobile){
-    if(hit(x,y,[190,460,30,97])||hit(x,y,[220,495,65,27])||hit(x,y,[93,175,205,117]))return 'candle';
+    const h=PREVIEW_MOBILE[lang]??PREVIEW_MOBILE.ru;
+    if(hit(x,y,h.candle)||hit(x,y,h.label)||hit(x,y,h.detail))return 'candle';
+    if(hit(x,y,h.skip))return 'skip';
+    if(hit(x,y,h.menu))return 'menu';
     return undefined;
   }
   const h=PREVIEW_DESKTOP[lang]??PREVIEW_DESKTOP.ru;
-  if(hit(x,y,[695,294,30,77])||hit(x,y,[726,320,65,24])||hit(x,y,h.detail))return 'candle';
-  if(hit(x,y,h.skip))return 'skip';
+  if(hit(x,y,[695,272,30,77])||hit(x,y,[726,299,65,24])||hit(x,y,h.detail))return 'candle';
+  if(hit(x,y,[484,554,150,30]))return 'skip';
   if(hit(x,y,h.author))return 'author';
   return undefined;
 }
@@ -69,7 +77,7 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   constructor(@Inject(DOCUMENT) private document:Document,@Inject(PLATFORM_ID) private platformId:object,private sanitizer:DomSanitizer,private changeDetector:ChangeDetectorRef){}
   get copy(){return COPY[this.lang]??COPY.ru}
   get url(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/'+lang+'.html'}
-  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-v2-'+lang}
+  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-v3-'+lang}
   ngAfterViewInit(){if(!isPlatformBrowser(this.platformId))return;const w=this.document.defaultView;if(!w)return;
     // Do not touch storage or fetch course assets during SSR.
     w.queueMicrotask(()=>{try{this.started=!!(w.localStorage.getItem('arapov-v11-1-intro-ru')||w.localStorage.getItem('arapov-terminal-course-v11-1-ru'))}catch{}
@@ -161,8 +169,8 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
         const target=doc.getElementById('teachTarget');
         // Consume once, only when the actual first lesson is live and still unfinished.
         if(workspace?.dataset['intro']==='true'&&workspace.dataset['lessonDone']==='false'&&target?.getAttribute('aria-label')===firstLabel){
-          if(intent==='skip'){
-            const button=doc.querySelector<HTMLButtonElement>('#courseSkip');
+          if(intent==='skip'||intent==='menu'){
+            const button=doc.querySelector<HTMLButtonElement>(intent==='skip'?'#courseSkip':'#menu');
             if(button&&!button.disabled)button.click();
           }else target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
         }
