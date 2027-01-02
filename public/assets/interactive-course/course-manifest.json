@@ -15,7 +15,7 @@
     "ru": {
       "source": "ArapovTrade-V12.5-ru.html",
       "sourceSha": "802b116e3e67078a3711e2f060869f68623699907eef516b5d08e4bcd8de7375",
-      "shellBytes": 24198,
+      "shellBytes": 24662,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-fc360327421a27ebbdab.png": 38103,
@@ -48,7 +48,7 @@
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
       "sourceSha": "317c369efeb700926910654629254c21890eb3f39cd41e99cf0950613788b55a",
-      "shellBytes": 24162,
+      "shellBytes": 24626,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-1fba64a0cd30714e2ef7.webp": 44504,
@@ -81,7 +81,7 @@
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
       "sourceSha": "ff572f322958c74bdf313be54636b750c322e19f02a536acd49c438325c4b85d",
-      "shellBytes": 23249,
+      "shellBytes": 23713,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-cb4a867b2e6e177f3487.webp": 50852,
@@ -143,7 +143,8 @@
       "bars": 60,
       "exact": true,
       "fullArchive": "after intro ready or on resume"
-    }
+    },
+    "parserRuntimePreload": true
   },
   "auditRevision": {
     "name": "V12.5-common",

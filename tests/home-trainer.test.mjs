@@ -128,3 +128,17 @@ test('compact desktop preserves readable price plot and both oscillator heights'
  assert.match(compact,/\.chart>svg\{flex-basis:200px;min-height:200px\}/);
  assert.match(compact,/\.indicator-panel>svg\{min-height:45px\}/);
 });
+
+test('daily history import starts only on simulator activation, alongside component and labels',()=>{
+ const controller=read('src/app/home-trainer/home-trainer.component.ts');
+ const start=controller.indexOf('private async loadTrainer(){');
+ const end=controller.indexOf('ngOnDestroy(){',start);
+ const method=controller.slice(start,end);
+ const daily="import('../practice/free-analysis/continuous-history.data')";
+ assert.equal(controller.split(daily).length,2);
+ assert.ok(method.indexOf(daily)>method.indexOf('if(this.ref)'));
+ assert.ok(method.indexOf(daily)<method.indexOf('await Promise.all('));
+ assert.ok(method.includes(daily+'.catch(()=>{})'));
+ assert.ok(method.includes('await ref.instance.open()'));
+ assert.doesNotMatch(controller.slice(0,start),/import\([^)]*continuous-history/);
+});

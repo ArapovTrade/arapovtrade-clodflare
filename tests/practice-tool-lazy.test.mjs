@@ -27,3 +27,15 @@ test('dormant tool placeholders preserve the exact original educational introduc
   for(const key of ['title','description','count','intro','local'])assert.equal(card[lang][key],full[lang][key]);
  }
 });
+
+test('practice history parallel loading is gated by the learner opening the terminal',()=>{
+ const controller=read('practice/practice-page.component.ts'),component=read('practice/free-analysis/free-analysis.component.ts');
+ const start=controller.indexOf('private async loadFreeAnalysis()'),end=controller.indexOf('async retryFreeAnalysis()',start);
+ assert.ok(start>=0&&end>start);const segment=controller.slice(start,end);
+ const preload="void import('./free-analysis/continuous-history.data').catch(()=>{});";
+ assert.equal(controller.split(preload).length,2);
+ assert.ok(segment.indexOf('if(!this.analysisRef){')<segment.indexOf(preload));
+ assert.ok(segment.indexOf(preload)<segment.indexOf("await import('./free-analysis/free-analysis.component')"));
+ assert.ok(segment.includes('await instance.open()'));
+ assert.ok(component.includes("await import('./continuous-history.data')"));
+});

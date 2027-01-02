@@ -86,6 +86,10 @@ export class HomeTrainerComponent implements OnDestroy {
   if(this.ref){await this.ref.instance.open();return;}
   this.loading.set(true);this.failed.set(false);
   try{
+   // open() always needs the daily case. Start its module request alongside
+   // component loading, only after activation. open() reuses the same ESM
+   // request and remains responsible for state restoration and load errors.
+   void import('../practice/free-analysis/continuous-history.data').catch(()=>{});
    const [{FreeAnalysisComponent},{freeLabels}]=await Promise.all([import('../practice/free-analysis/free-analysis.component'),import('../practice/free-analysis/free-analysis.labels')]);
    if(this.disposed)return;
    const ref=this.outlet.createComponent(FreeAnalysisComponent);

@@ -295,6 +295,9 @@ export class PracticePageComponent implements OnDestroy {
    this.analysisLoading.set(true);this.analysisFailed.set(false);
    try{
      if(!this.analysisRef){
+       // The learner has opened the trainer. Fetch the required D1 data in
+       // parallel with its UI; open() reuses the same module and handles failures.
+       void import('./free-analysis/continuous-history.data').catch(()=>{});
        const {FreeAnalysisComponent}=await import('./free-analysis/free-analysis.component');
        if(this.analysisDisposed||(!this.analysisTile()?.open&&!this.analysisJournalRequested))return;
        const ref=this.freeAnalysisOutlet.createComponent(FreeAnalysisComponent);
