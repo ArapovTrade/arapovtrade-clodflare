@@ -20,9 +20,15 @@
       </button>
     }
     @if(loaded){
-      <div class="course-frame-wrap" [class.frame-hidden]="compact&&!expanded">
-        @if(!ready){<div class="course-loading" role="status">{{copy.loading}}…</div>}
-        <iframe #frame [src]="frameUrl" [title]="copy.title" allow="fullscreen" referrerpolicy="no-referrer" (load)="onFrameLoad()"></iframe>
+      <div class="course-frame-wrap" [class.frame-hidden]="compact&&!expanded" [attr.aria-busy]="!ready">
+        @if(!ready){
+          <div class="course-loading" role="status">
+            <span class="course-loading-spinner" aria-hidden="true"></span>
+            <strong>{{slow?copy.slow:copy.loading}}…</strong>
+            @if(slow){<button type="button" class="course-window-action" (click)="retry()">{{copy.retry}}</button>}
+          </div>
+        }
+        <iframe #frame [class.course-frame-pending]="!ready" [attr.aria-hidden]="!ready?'true':null" [src]="frameUrl" [title]="copy.title" allow="fullscreen" referrerpolicy="no-referrer" (load)="onFrameLoad()"></iframe>
       </div>
     }
   </div>
