@@ -3273,18 +3273,22 @@ html:has(app-interactive-course-launch .course-window.expanded) :is(.contact-doc
 }
 
 
-// A lightweight, server-rendered outline of the new interactive tasks.
-// Scope to the course page so its article typography cannot override the outline.
+// Native, nested accordions keep all course topics in server HTML.
 #hero .hero-content > .interactive-course-outline{display:block;width:min(1170px,calc(100% - 40px));margin:0 auto 28px!important;border:1px solid #a8d6ef;border-radius:10px;box-sizing:border-box;background:#f7fbfd;color:#183b51;overflow-wrap:anywhere}
 #hero .hero-content > .interactive-course-outline > summary{cursor:pointer;padding:13px 17px!important;font-weight:700;list-style-position:inside;background:linear-gradient(110deg,#f7fbfd,#e9f5fb);border-radius:10px}
-#hero .hero-content .interactive-course-outline > .interactive-course-outline-body{box-sizing:border-box;padding:0 18px 12px!important;margin:0!important}
-#hero .hero-content .interactive-course-outline-body > section{padding:12px 0!important;margin:0!important;border-top:1px solid #d3e6f1}
-#hero .hero-content .interactive-course-outline-body h3{font-size:19px!important;line-height:1.35!important;margin:0 0 5px!important;color:#185779}
-#hero .hero-content .interactive-course-outline-body p{font-size:15px!important;line-height:1.5!important;margin:0 0 8px!important}
-#hero .hero-content .interactive-course-outline-body ol{font-size:15px!important;line-height:1.5!important;margin:0!important;padding:0 0 0 2.15em!important;list-style-type:decimal;list-style-position:outside}
-#hero .hero-content .interactive-course-outline-body ol > li{font-size:15px!important;line-height:1.45!important;margin:0 0 5px!important;padding:0 0 0 2px!important;overflow-wrap:anywhere}
-#hero .hero-content .interactive-course-outline-body ol > li:last-child{margin-bottom:0!important}
-@media(max-width:999px){#hero .hero-content > .interactive-course-outline{width:calc(100% - 28px);margin:0 auto 22px!important}#hero .hero-content > .interactive-course-outline > summary{padding:12px 14px!important}#hero .hero-content .interactive-course-outline > .interactive-course-outline-body{padding:0 14px 10px!important}#hero .hero-content .interactive-course-outline-body h3{font-size:17px!important}#hero .hero-content .interactive-course-outline-body ol{padding-left:2.2em!important}}
+#hero .hero-content .interactive-course-outline > .interactive-course-outline-body{box-sizing:border-box;padding:12px 16px 14px!important;margin:0!important;display:grid;gap:8px}
+#hero .hero-content .interactive-course-outline-body > details.interactive-course-group{box-sizing:border-box;min-width:0;border:1px solid #c6deed;border-radius:8px;margin:0!important;padding:0!important;background:#fff}
+#hero .hero-content .interactive-course-group > summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:9px;cursor:pointer;padding:11px 13px!important;margin:0!important;list-style:none;font-size:15px!important;line-height:1.4!important;color:#185779;font-weight:700}
+#hero .hero-content .interactive-course-group > summary::-webkit-details-marker{display:none}
+#hero .hero-content .interactive-course-group > summary::after{content:"";width:7px;height:7px;justify-self:center;border-right:2px solid #2379a8;border-bottom:2px solid #2379a8;transform:rotate(45deg);margin-top:-3px}
+#hero .hero-content .interactive-course-group[open] > summary::after{transform:rotate(225deg);margin-top:3px}
+#hero .hero-content .interactive-course-group-count{min-width:28px;color:#22678b;font-size:13px;font-weight:700;text-align:center;line-height:1.5;font-variant-numeric:tabular-nums;background:#e8f4fb;border-radius:5px;padding:2px 4px}
+#hero .hero-content .interactive-course-group > .interactive-course-group-body{box-sizing:border-box;padding:10px 14px 12px!important;margin:0!important;border-top:1px solid #d6e7ef}
+#hero .hero-content .interactive-course-group-body p{font-size:15px!important;line-height:1.5!important;margin:0 0 8px!important}
+#hero .hero-content .interactive-course-group-body ol{font-size:15px!important;line-height:1.5!important;margin:0!important;padding:0 0 0 2.15em!important;list-style-type:decimal;list-style-position:outside}
+#hero .hero-content .interactive-course-group-body ol > li{font-size:15px!important;line-height:1.45!important;margin:0 0 5px!important;padding:0 0 0 2px!important;overflow-wrap:anywhere}
+#hero .hero-content .interactive-course-group-body ol > li:last-child{margin-bottom:0!important}
+@media(max-width:999px){#hero .hero-content > .interactive-course-outline{width:calc(100% - 28px);margin:0 auto 22px!important}#hero .hero-content > .interactive-course-outline > summary{padding:12px 14px!important}#hero .hero-content .interactive-course-outline > .interactive-course-outline-body{padding:10px!important}#hero .hero-content .interactive-course-group > summary{padding:11px 10px!important}#hero .hero-content .interactive-course-group > .interactive-course-group-body{padding:10px 12px 12px!important}#hero .hero-content .interactive-course-group-body ol{padding-left:2.2em!important}}
 
 html:has(app-interactive-course-launch .course-window.expanded) .interactive-course-outline{visibility:hidden!important;pointer-events:none!important}
 
