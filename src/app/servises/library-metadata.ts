@@ -1,19 +1,19 @@
 export const library = {
   uk: {
-    title: 'Безкоштовна бібліотека з трейдингу | ArapovTrade',
-    description: 'Виберіть тему або почніть із безкоштовного курсу. У бібліотеці є статті про роботу біржі, аналіз графіків та обсягів, ризики й криптовалюти.',
+    title: 'Безкоштовна бібліотека з трейдингу й торговий тренажер | ArapovTrade',
+    description: 'Безкоштовні статті й дослідження з трейдингу. Аналізуйте реальні історичні графіки, відкривайте навчальні угоди та перевіряйте результати в торговому журналі.',
     field: 'titleUkr',
     locale: 'uk_UA',
   },
   ru: {
-    title: 'Бесплатная библиотека по трейдингу | ArapovTrade',
-    description: 'Выберите тему или начните с бесплатного курса. В библиотеке есть статьи о работе биржи, анализе графиков и объёмов, рисках и криптовалютах.',
+    title: 'Бесплатная библиотека по трейдингу и торговый тренажёр | ArapovTrade',
+    description: 'Бесплатные статьи и исследования по трейдингу. Анализируйте реальные исторические графики, открывайте учебные сделки и проверяйте результаты в торговом журнале.',
     field: 'titleRus',
     locale: 'ru_RU',
   },
   en: {
-    title: 'Free Trading Education Library | ArapovTrade',
-    description: 'Browse articles on how exchanges work, chart and volume analysis, risk management and cryptocurrencies, or start the free trading course for beginners.',
+    title: 'Free Trading Library and Trading Simulator | ArapovTrade',
+    description: 'Free trading articles and research. Analyse real historical charts, open practice trades and review results in your trading journal.',
     field: 'titleEn',
     locale: 'en_US',
   },

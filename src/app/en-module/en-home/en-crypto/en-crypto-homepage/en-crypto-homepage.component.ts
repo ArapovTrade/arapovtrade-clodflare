@@ -43,7 +43,7 @@ export class EnCryptoHomepageComponent
     this.meta.updateTag({
       name: 'description',
       content:
-        'Learn to trade from scratch with Igor Arapov’s free course. Its 32 sections explain how exchanges work, how to read charts and how to plan a trade.',
+        'Igor Arapov’s free trading education platform: 53 interactive steps, 32 theory chapters, a historical-chart trading simulator and 10 learning paths.',
     });
 
     this.meta.updateTag({
@@ -67,7 +67,7 @@ const ogTitle =
   'Free Trading Education and Financial Markets | ArapovTrade';
 
 const ogDescription =
-  'Explore free trading courses, articles, videos and books on market analysis, risk management and psychology. Choose a learning path for your level.';
+  'Igor Arapov’s free trading education platform: 53 interactive steps, 32 theory chapters, a historical-chart trading simulator and 10 learning paths.';
 
 const ogImageAlt =
   'ArapovTrade — Free trading education platform';
@@ -261,7 +261,7 @@ this.meta.updateTag({
       name: 'ArapovTrade',
       alternateName: 'Trading Education',
       description:
-        'Free trading education by Igor Arapov. 51+ articles, 78+ video lessons.',
+        'Igor Arapov’s free trading education platform: 53 interactive steps, 32 theory chapters, a historical-chart trading simulator and 10 learning paths.',
       inLanguage: 'en-US',
       publisher: {
        '@id': 'https://arapovtrade.com/#organization'

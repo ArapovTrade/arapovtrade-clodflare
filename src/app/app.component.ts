@@ -231,7 +231,13 @@ export class AppComponent implements OnInit, OnDestroy {
           description = article[titleDescr];
         } else if (segments[0] == '') {
           description =
-            'Почніть навчання трейдингу з нуля. Ігор Арапов пояснює, як працює біржа та як планувати угоди. Безкоштовний курс із 32 розділів, статті, відео й книги.';
+            'Безкоштовна освітня платформа Ігоря Арапова: 53 інтерактивні кроки, 32 розділи теорії, торговий тренажер на історичних графіках і 10 навчальних маршрутів.';
+        } else if (segments[1] === 'main' && segments[0] === 'ru') {
+          description =
+            'Бесплатная образовательная платформа Игоря Арапова: 53 интерактивных шага, 32 главы теории, торговый тренажёр на исторических графиках и 10 учебных маршрутов.';
+        } else if (segments[1] === 'main' && segments[0] === 'en') {
+          description =
+            'Igor Arapov’s free trading education platform: 53 interactive steps, 32 theory chapters, a historical-chart trading simulator and 10 learning paths.';
         } else if (segments[1] === 'studying' && segments[0] === 'ru') {
           description =
             'Персональное обучение трейдингу с практикующим наставником: анализ рынка, торговая система, риск-менеджмент и практика под руководством трейдера.';
