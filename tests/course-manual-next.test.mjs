@@ -14,9 +14,12 @@ for(const lang of ['ru','uk','en'])test(lang+' uses explicit learner navigation 
  assert.match(main,/function scheduleAdvance\(\).*micro\.pending\(\).*micro\.skipPending\(\).*validationTried=s;validate\(\)/);
  assert.doesNotMatch(main,/if\(phase==='micro'\)|phase==='topic'\)\{if\(store\.done/);
  assert.match(main,/&&CourseNav\.end,link=/);
- assert.match(intro,/const H=window\.getCourseSPYHistory\(\)/);
+ assert.match(intro,/const H=window\.getCourseIntroHistory\(\)/);
  assert.match(main,/SPY_HISTORY=window\.getCourseSPYHistory\(\)/);
  assert.match(startup,/link\.rel="preload";link\.as="script"/);
  assert.match(startup,/list\.slice\(1\)\.reduce/);
  assert.equal(m.startup.parallelRuntime,true);
+ assert.match(main,/window\.courseInitialRender=window\.ensureCourseSPY\(\)\.then\(startFull\)/);
+ assert.match(intro,/window\.loadCourseSPYForNavigation\(\)/);
+ assert.match(startup,/if\(!spyReady\)window\.ensureCourseSPY\(\)\.catch/);
 });
