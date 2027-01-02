@@ -25,7 +25,7 @@
           <div class="course-loading" role="status">
             <span class="course-loading-spinner" aria-hidden="true"></span>
             <strong>{{slow?copy.slow:copy.loading}}…</strong>
-            @if(slow){<button type="button" class="course-window-action" (click)="retry()">{{copy.retry}}</button>}
+            @if(slow){<button type="button" class="course-window-action" (click)="retry()">{{copy.retry}}</button><a class="course-direct" [href]="url" target="_blank" rel="noopener nofollow">{{copy.direct}} ↗</a>}
           </div>
         }
         <iframe #frame [class.course-frame-pending]="!ready" [attr.aria-hidden]="!ready?'true':null" [src]="frameUrl" [title]="copy.title" allow="fullscreen" referrerpolicy="no-referrer" (load)="onFrameLoad()"></iframe>

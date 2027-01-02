@@ -15,7 +15,7 @@
     "ru": {
       "source": "ArapovTrade-V12.5-ru.html",
       "sourceSha": "d94cd776e4a698eb11d3d657d5b6cb7b4e6c20232ea9c8ed4d257d812fedb345",
-      "shellBytes": 17704,
+      "shellBytes": 18064,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-fc360327421a27ebbdab.png": 38103,
@@ -40,14 +40,15 @@
         "runtime-ru-df20a395e12a40340c8b.js": 177580,
         "style-b6f57bae00cd6402b97c.css": 209577,
         "style-e7ca767280fa06d68d0d.css": 752,
-        "style-88d1b4486deee4e62bf5.css": 314
+        "style-88d1b4486deee4e62bf5.css": 314,
+        "course-start-f64f98ef9a01e1b96735.js": 3300
       },
-      "uniqueBytes": 2255079
+      "uniqueBytes": 2258379
     },
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
       "sourceSha": "dcf9ac30a4cf60f246404c8c0f90b6899283cc3415b9a6cdc548d3a478109c4f",
-      "shellBytes": 17683,
+      "shellBytes": 18043,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-1fba64a0cd30714e2ef7.webp": 44504,
@@ -72,14 +73,15 @@
         "runtime-uk-1d553ba61007ba3a503b.js": 178159,
         "style-73e7bc9a489b3d70b6a9.css": 209571,
         "style-e7ca767280fa06d68d0d.css": 752,
-        "style-88d1b4486deee4e62bf5.css": 314
+        "style-88d1b4486deee4e62bf5.css": 314,
+        "course-start-f64f98ef9a01e1b96735.js": 3300
       },
-      "uniqueBytes": 1869132
+      "uniqueBytes": 1872432
     },
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
       "sourceSha": "06f16016e1df4ff55aa41bbb8099899c144deae0b7955d9c4986a86e283ae908",
-      "shellBytes": 16673,
+      "shellBytes": 17033,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-cb4a867b2e6e177f3487.webp": 50852,
@@ -104,9 +106,19 @@
         "runtime-en-e6d5f3b652c6783f8116.js": 170307,
         "style-b6a78cb90e846d49abb2.css": 209540,
         "style-e7ca767280fa06d68d0d.css": 752,
-        "style-88d1b4486deee4e62bf5.css": 314
+        "style-88d1b4486deee4e62bf5.css": 314,
+        "course-start-f64f98ef9a01e1b96735.js": 3300
       },
-      "uniqueBytes": 2114272
+      "uniqueBytes": 2117572
     }
+  },
+  "startup": {
+    "file": "course-start-f64f98ef9a01e1b96735.js",
+    "sha256": "f64f98ef9a01e1b967359c4ed0d51b9be25db25bf5c2c790b36721ba51ab98d8",
+    "sharedHistory": {
+      "market": "/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json",
+      "TSLA_PACK": "/assets/market-history/tsla-m5-1dd97b2fa0064a0.json"
+    },
+    "legacyFallback": true
   }
 }

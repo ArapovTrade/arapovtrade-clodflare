@@ -1,0 +1,40 @@
+(function(){
+  "use strict";
+  var tag=document.currentScript,lang=document.documentElement.lang,root=document.documentElement;
+  var copy={
+    ru:["Загружаем учебный терминал","Не удалось загрузить терминал. Попробуйте ещё раз.","Повторить загрузку"],
+    uk:["Завантажуємо навчальний термінал","Не вдалося завантажити термінал. Спробуйте ще раз.","Повторити завантаження"],
+    en:["Loading the practice terminal","The terminal could not load. Try again.","Retry loading"]
+  }[lang]||["Loading the practice terminal","The terminal could not load. Try again.","Retry loading"];
+  var list=tag.getAttribute("data-runtime").split(","),stage="initial",error=null;
+  var box=document.createElement("div");
+  box.id="course-boot-status";box.setAttribute("role","status");
+  var label=document.createElement("p");label.textContent=copy[0]+"…";box.appendChild(label);
+  var retry=document.createElement("button");retry.type="button";retry.hidden=true;retry.textContent=copy[2];retry.onclick=function(){location.reload()};box.appendChild(retry);
+  document.body.appendChild(box);
+  root.dataset.courseBoot="loading";
+  function message(type,code){if(parent!==window)parent.postMessage({type:type,code:code||""},location.origin)}
+  function listener(e){if(e.error||e.message)error=Error(String(e.message||e.error))}
+  window.addEventListener("error",listener);
+  function loadScript(file){return new Promise(function(resolve,reject){var s=document.createElement("script");s.src=file;s.async=false;s.onload=function(){if(error)reject(error);else resolve()};s.onerror=function(){reject(Error("SCRIPT"))};document.head.appendChild(s)})}
+  function resource(name,jsonUrl,legacy){
+    return fetch(jsonUrl,{cache:"force-cache",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("HTTP "+r.status);return r.json()})
+      .then(function(data){if(!data||!Array.isArray(data.rows))throw Error("DATA");window[name]=data})
+      .catch(function(){return loadScript(legacy)});
+  }
+  Promise.all([
+    resource("market","/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json","./history-market-644cfd03eda5bee7fba4.js"),
+    resource("TSLA_PACK","/assets/market-history/tsla-m5-1dd97b2fa0064a0.json","./history-tsla_pack-5d6265216a278d4544e3.js"),
+    loadScript(list[0])
+  ]).then(function(){
+    stage="runtime";return list.slice(1).reduce(function(prev,file){return prev.then(function(){return loadScript(file)})},Promise.resolve());
+  }).then(function(){
+    stage="render";var phase=document.getElementById("phaseLabel"),task=document.getElementById("task"),modal=document.getElementById("modalBody");
+    if(!phase||!phase.textContent.trim()||!((task&&task.textContent.trim())||(modal&&modal.textContent.trim())))throw Error("EMPTY");
+    window.removeEventListener("error",listener);root.dataset.courseBoot="ready";box.remove();message("arapov-course-ready");
+  }).catch(function(e){
+    root.dataset.courseBoot="error";root.dataset.courseBootError=stage;
+    label.textContent=copy[1];retry.hidden=false;message("arapov-course-error",stage);
+    console.error("Course startup failed ["+stage+"]",e);
+  });
+})();

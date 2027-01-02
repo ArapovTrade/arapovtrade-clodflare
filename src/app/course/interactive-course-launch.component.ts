@@ -57,6 +57,7 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   ready=false;
   slow=false;
   private loadingTimer?:number;
+  private readinessTimer?:number;
   started=false;
   compact=false;
   frameUrl?:SafeResourceUrl;
@@ -121,14 +122,23 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
     const w=this.document.defaultView;if(!w)return;
     this.ready=false;this.slow=false;
     if(this.loadingTimer!==undefined)w.clearTimeout(this.loadingTimer);
-    this.loadingTimer=w.setTimeout(()=>{if(!this.ready){this.slow=true;this.changeDetector.markForCheck()}},30000);
+    this.loadingTimer=w.setTimeout(()=>{if(!this.ready){this.slow=true;this.changeDetector.markForCheck()}},12000);
+    if(this.readinessTimer!==undefined)w.clearInterval(this.readinessTimer);
+    this.readinessTimer=w.setInterval(()=>this.checkFrameReady(),250);
   }
   retry(){
     this.beginLoading();
     const f=this.frame?.nativeElement;if(!f)return;
     try{f.contentWindow?.location.reload()}catch{f.src=this.url}
   }
-  onFrameLoad(){
+  onFrameLoad(){this.checkFrameReady()}
+  @HostListener('window:message',['$event']) onCourseMessage(event:MessageEvent){
+    if(event.origin!==this.document.defaultView?.location.origin||event.source!==this.frame?.nativeElement.contentWindow)return;
+    if(event.data?.type==='arapov-course-ready')this.checkFrameReady();
+    if(event.data?.type==='arapov-course-error'&&!this.ready){this.slow=true;this.changeDetector.markForCheck()}
+  }
+  private checkFrameReady(){
+    if(this.ready)return;
     this.frameDocument?.removeEventListener('keydown',this.frameKey);
     try{
       this.frameDocument=this.frame?.nativeElement.contentDocument??undefined;
@@ -139,9 +149,10 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
       const phase=doc?.getElementById('phaseLabel')?.textContent?.trim();
       const task=doc?.getElementById('task')?.textContent?.trim();
       const modal=doc?.getElementById('modalBody')?.textContent?.trim();
-      if(!phase||(!task&&!modal))return;
+      if(!phase||(!task&&!modal)||doc?.documentElement.dataset['courseBoot']==='error'||doc?.documentElement.dataset['courseBoot']==='loading')return;
       this.ready=true;this.slow=false;
       if(this.loadingTimer!==undefined){this.document.defaultView?.clearTimeout(this.loadingTimer);this.loadingTimer=undefined}
+      if(this.readinessTimer!==undefined){this.document.defaultView?.clearInterval(this.readinessTimer);this.readinessTimer=undefined}
       this.changeDetector.markForCheck();
       if(this.firstIntent&&doc?.querySelector('.guidePrompt')){
         const intent=this.firstIntent;this.firstIntent=undefined;
@@ -160,5 +171,5 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   }
   @HostListener('document:keydown.escape') escape(){this.close()}
   @HostListener('window:resize') resize(){const w=this.document.defaultView;if(w)this.compact=w.matchMedia('(max-width:999px)').matches}
-  ngOnDestroy(){if(this.loadingTimer!==undefined)this.document.defaultView?.clearTimeout(this.loadingTimer);this.frameDocument?.removeEventListener('keydown',this.frameKey);if(this.oldOverflow){this.document.documentElement.style.overflow=this.oldOverflow.html;this.document.body.style.overflow=this.oldOverflow.body;this.oldOverflow=undefined}}
+  ngOnDestroy(){if(this.readinessTimer!==undefined)this.document.defaultView?.clearInterval(this.readinessTimer);if(this.loadingTimer!==undefined)this.document.defaultView?.clearTimeout(this.loadingTimer);this.frameDocument?.removeEventListener('keydown',this.frameKey);if(this.oldOverflow){this.document.documentElement.style.overflow=this.oldOverflow.html;this.document.body.style.overflow=this.oldOverflow.body;this.oldOverflow=undefined}}
 }
