@@ -1,7 +1,7 @@
 import {candleGlyph} from '../market-chart-core';
 import {TERMINAL_INDICATORS,INDICATOR_NAMES,INDICATOR_COPY,INDICATOR_KEY,LEGACY_INDICATOR_KEY,defaultIndicatorSettings,restoreIndicatorPreferences,changeIndicatorParam,canEnableIndicator,oscillatorCount,MAX_OSCILLATORS,type TerminalIndicator,type IndicatorParam,type IndicatorSettings} from './terminal-indicators.config';
 import type * as IndicatorEngine from './terminal-indicators.model';
-import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,normalizeTimeframe,framePrefix,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,buildInstrumentHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
+import {TIMEFRAMES,INTRADAY_STORAGE_KEY,TIMEFRAME_KEY,normalizeTimeframe,framePrefix,framePrefixWindow,frameAdvance,groupIndex,migrateDailyToIntraday,buildIntradayHistory,buildInstrumentHistory,type Timeframe,type IntradayHistory} from './intraday-history.model';
 import {MARKET_INSTRUMENTS,MARKET_CASE_IDS,SPY_INTRADAY_ID,instrumentById,instrumentBySymbol} from './market-instruments.config';
 import {cachedNumberFormat} from '../../servises/cached-number-format';
 import {Component,Input,ElementRef,ViewChild,viewChildren,effect,inject,signal,computed,OnDestroy,output} from '@angular/core';
@@ -12,7 +12,7 @@ import type {TradeSide} from '../replay/replay-position';
 import type {FreeAnalysisLabels} from '../practice-localized-content';
 import { chartWindowCount,nextChartWindow,type ChartWindow } from '../chart-zoom';
 import {preserveChartViewport} from '../chart-navigation-scroll';
-import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,closeDemoPosition,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,chartCandleSlot,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,visibleWindow,windowStart,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
+import {FREE_ANALYSIS_KEY,LEGACY_FREE_ANALYSIS_KEY,migrateLegacyFreeState,MAX_MARKS,appendBrushSample,emptyAttempt,restoreFreeState,randomCasePool,randomCaseId,applyDemoAttempt,demoBarrier,migrateDemoContext,switchDemoCase,resetDemoAccount,resetJournalSeries,mergeObsoleteChartEdit,demoAccount,hasDemoFunds,canOpenDemoTrade,openDemoTrade,selectDemoPosition,activeCasePositions,plottedCasePositions,closeDemoPosition,clippedRayEnd,planFor,canOpenPosition,openMarketTrade,stepFor,withPrice,removeBoundary,undoTrade,canReveal,hasDecision,advanceAttempt,chartGeometry,chartCandleSlot,brushPointFromPlot,evaluateFree,completedCases,adjacentCase,nextIncompleteCase,startIndex,visibleRows,effectiveWindow,chartRange,type FreeState,type FreeAttempt,type Point} from './free-analysis.model';
 
 class HistoryRequired extends Error {constructor(readonly caseId:string){super('History required: '+caseId);}}
 type StorageBatch={state:FreeState;ids:string[];more:boolean;failed:boolean;changed:boolean;committedToIndexedDB?:true};
@@ -115,7 +115,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  readonly tool=signal<'level'|'trend'|'brush'|'zone'|'crosshair'>('crosshair');
  readonly first=signal<Point|null>(null);
  readonly cursor=signal<Point|null>(null);
- readonly brushDraft=signal<Point[]>([]);private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
+ readonly brushDraft=signal<Point[]>([]);private hoverFrame:number|null=null;private hoverPoint:{svg:SVGSVGElement;x:number;y:number}|null=null;private brushPointer:number|null=null;private brushLastScreen:{x:number;y:number}|null=null;
  readonly error=signal<keyof FreeAnalysisLabels|null>(null);
  readonly resetAsk=signal(false);
  readonly accountResetAsk=signal(false);
@@ -170,12 +170,15 @@ export class FreeAnalysisComponent implements OnDestroy {
   // The storage event is a wake-up only, never an authoritative snapshot.
   void this.drainStorage();
  };
- readonly revealedIndex=computed(()=> (this.current()?.cutoffIndex??0)+this.attempt().days);
+ readonly revealedDays=computed(()=>this.attempt().days);
+ readonly selectedWindow=computed(()=>effectiveWindow(this.viewAttempt(),this.defaultWindow()));
+ readonly revealedIndex=computed(()=> (this.current()?.cutoffIndex??0)+this.revealedDays());
  readonly frameBars=computed(()=>{const h=this.intraday();return h?framePrefix(h,this.timeframe(),this.revealedIndex()):null;});
- readonly visibleFrame=computed(()=>{const bars=this.frameBars();if(!bars)return null;const n=chartWindowCount(effectiveWindow(this.viewAttempt(),this.defaultWindow()),bars.length);return bars.slice(-Math.min(500,n));});
- readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.attempt().days):[]});
- readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleWindow(c,this.viewAttempt(),this.defaultWindow()):[]});
- readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?windowStart(c,this.viewAttempt(),this.defaultWindow()):0;});
+ readonly revealedFrameCount=computed(()=>{const h=this.intraday();return h?groupIndex(h.frames[this.timeframe()],this.revealedIndex())+1:this.allRows().length;});
+ readonly visibleFrame=computed(()=>{const h=this.intraday();if(!h)return null;const n=chartWindowCount(this.selectedWindow(),this.revealedFrameCount());return framePrefixWindow(h,this.timeframe(),this.revealedIndex(),Math.min(500,n));});
+ readonly allRows=computed(()=>{const b=this.frameBars();if(b)return b.map(x=>x.row);const c=this.current();return c?visibleRows(c,this.revealedDays()):[]});
+ readonly rows=computed(()=>{const b=this.visibleFrame();if(b)return b.map(x=>x.row);const rows=this.allRows(),count=chartWindowCount(this.selectedWindow(),rows.length);return rows.slice(-count)});
+ readonly viewStart=computed(()=>{const b=this.visibleFrame();if(b)return b[0]?.start??0;const c=this.current();return c?startIndex(c)+this.allRows().length-this.rows().length:0;});
  readonly range=computed(()=>this.rows().length?chartRange(this.rows(),this.attempt().marks,this.attempt(),this.current(),this.overlayPrices(),this.timeframe()!=='D1',true):{lo:0,hi:100,step:20});
  readonly plan=computed(()=>{const c=this.current();return c?planFor(this.attempt(),c):null});
  readonly step=computed(()=>stepFor(this.attempt()));
@@ -387,7 +390,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   try{w.history.replaceState(w.history.state,'',w.location.pathname+w.location.search+'#practice-free-analysis');}catch{/* the saved open tile still restores on reload */}
   w.location.reload();
  }
- ngOnDestroy(){this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.compactPlotResize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
+ ngOnDestroy(){this.cancelHoverFrame();this.navigationAlignment?.abort();this.disposed=true;this.storageChannel?.close();if(this.retryStorage!==undefined)this.doc.defaultView?.clearTimeout(this.retryStorage);this.exitFullscreen(false);this.doc.defaultView?.removeEventListener('storage',this.storageListener);this.resize?.disconnect();this.compactPlotResize?.disconnect();this.dockObserver?.disconnect();this.host.nativeElement.removeAttribute('data-free-analysis-visible');}
  private syncDockVisibility(){this.host.nativeElement.toggleAttribute('data-free-analysis-visible',this.fullscreen()||this.dockInView);}
  private readStored():FreeState|null{try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(this.storageKey);if(raw)return this.decodeState(raw);const old=store?.getItem(LEGACY_FREE_ANALYSIS_KEY);return old?migrateLegacyFreeState(JSON.parse(old),this.cases()[0]?.id??''):null;}catch(e){if(e instanceof HistoryRequired)throw e;this.storageAvailable.set(false);return null;}}
  private hasCurrentMirror():boolean{try{return this.doc.defaultView?.localStorage.getItem(this.storageKey)!==null;}catch{return false;}}
@@ -549,7 +552,7 @@ export class FreeAnalysisComponent implements OnDestroy {
   if(w&&restoreScroll)w.requestAnimationFrame(()=>{w.scrollTo({left:lock.x,top:lock.y,behavior:'instant'});lock.focus?.focus({preventScroll:true});this.fullscreenExited.emit();});
  }
  changeMode(mode:'analysis'|'trade'){this.cancelEdit();this.mode.set(mode);this.first.set(null);this.cursor.set(null);this.error.set(null);}
- changeTool(tool:'level'|'trend'|'brush'|'zone'|'crosshair'){if(this.mode()!=='analysis')this.changeMode('analysis');this.cancelEdit();this.tool.set(tool);this.first.set(null);this.cursor.set(null);this.error.set(null);}
+ changeTool(tool:'level'|'trend'|'brush'|'zone'|'crosshair'){this.cancelHoverFrame();if(this.mode()!=='analysis')this.changeMode('analysis');this.cancelEdit();this.tool.set(tool);this.first.set(null);this.cursor.set(null);this.error.set(null);}
  private accountContextCurrent(){
   if(this.loading()||!this.ready())return false;
   try{const store=this.doc.defaultView?.localStorage,raw=store?.getItem(INTRADAY_STORAGE_KEY);if(raw){if(!this.intradayMode()){void this.joinIntraday();return false;}const latest=JSON.parse(raw);if(latest.id!==this.state().id&&MARKET_CASE_IDS.includes(latest.id)){void this.drainStorage();return false;}}}catch{}
@@ -592,14 +595,14 @@ export class FreeAnalysisComponent implements OnDestroy {
  maxPrice(a:number,b:number){return Math.max(a,b);}
  zoneRect(a:Point,b:Point){return {x:Math.min(this.xIndex(a.index),this.xIndex(b.index)),y:Math.min(this.y(a.price),this.y(b.price)),width:Math.abs(this.xIndex(a.index)-this.xIndex(b.index)),height:Math.abs(this.y(a.price)-this.y(b.price))};}
  readonly canZoomIn=computed(()=>this.rows().length>15);
- readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.viewAttempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length))<Math.min(this.intraday()?500:Infinity,this.allRows().length));
+ readonly canZoomOut=computed(()=>chartWindowCount(effectiveWindow(this.viewAttempt(),this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.revealedFrameCount()))<Math.min(this.intraday()?500:Infinity,this.revealedFrameCount()));
  zoomIn(){this.changeZoom('in');}
  zoomOut(){this.changeZoom('out');}
  private resetChartZoom(){if(this.desktopFullscreenWindow()!==null)this.desktopFullscreenWindow.set('85');const a=this.attempt();if(a.viewWindow!=='30'&&a.viewWindow!=='auto')this.update({...a,viewWindow:'30'});}
- private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),current=this.viewAttempt(),viewWindow=nextChartWindow(effectiveWindow(current,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.allRows().length),direction,true);if(viewWindow===current.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);if(this.desktopFullscreenWindow()!==null)this.desktopFullscreenWindow.set(viewWindow);else this.update({...a,viewWindow});}
+ private changeZoom(direction:'in'|'out'){if(direction==='in'?!this.canZoomIn():!this.canZoomOut())return;const a=this.attempt(),current=this.viewAttempt(),viewWindow=nextChartWindow(effectiveWindow(current,this.defaultWindow()),Math.min(this.intraday()?500:Infinity,this.revealedFrameCount()),direction,true);if(viewWindow===current.viewWindow)return;this.cancelEdit();this.first.set(null);this.cursor.set(null);if(this.desktopFullscreenWindow()!==null)this.desktopFullscreenWindow.set(viewWindow);else this.update({...a,viewWindow});}
  get crosshairActive(){return this.mode()==='analysis'&&this.tool()==='crosshair';}
  crosshairDate(){const p=this.cursor();if(!p)return '';const row=this.current()?.candles[Math.round(p.index)];return row?.[0].replace('T',' ')??'';}
- pointerLeave(event:PointerEvent){if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
+ pointerLeave(event:PointerEvent){this.cancelHoverFrame();if(this.first()&&this.geometricTool&&event.pointerType==='mouse'){this.cursor.set(this.screenPoint(event,true));return;}if(event.pointerType==='mouse'||!this.crosshairActive)this.cursor.set(null);}
  y(price:number){const {lo,hi}=this.range();return 12+(hi-price)/Math.max(1e-8,hi-lo)*this.pricePlotHeight;}
  bar(v:number){return 43*v/this.volumeMax();}
  fmt(n:number){return cachedNumberFormat(this.lang==='en'?'en-US':this.lang==='uk'?'uk-UA':'ru-RU',{maximumFractionDigits:2}).format(n);}
@@ -633,6 +636,7 @@ export class FreeAnalysisComponent implements OnDestroy {
  private plotPoint(event:MouseEvent){const svg=event.currentTarget as SVGSVGElement;const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;return p.matrixTransform(m.inverse());}
  private getBrushPoint(event:PointerEvent){const c=this.current(),p=this.plotPoint(event);if(!c||!p)return null;const pt=brushPointFromPlot(p.x,p.y,this.svgWidth,this.rows().length,0,this.range(),this.plotBottom);return pt?{...pt,index:this.canonicalIndex(pt.index)}:null;}
  brushDown(event:PointerEvent){
+  this.cancelHoverFrame();
   if(!this.brushActive||this.brushPointer!==null||!event.isPrimary||event.button!==0)return;
   const screen=this.plotPoint(event);if(!screen||screen.x<12||screen.x>this.plotRight||screen.y<12||screen.y>this.plotBottom)return;
   if(this.attempt().marks.length>=MAX_MARKS&&this.editingMark()===null){this.error.set('maxMarks');return;}
@@ -647,7 +651,19 @@ export class FreeAnalysisComponent implements OnDestroy {
    const p=this.getBrushPoint(event);if(!p)return;this.brushLastScreen={x:event.clientX,y:event.clientY};
    this.brushDraft.update(points=>appendBrushSample(points,p));return;
   }
-  if(event.pointerType==='mouse'&&(this.mode()==='analysis'||this.activeBoundary())&&!this.brushActive)this.cursor.set(this.screenPoint(event,!!this.first()&&this.geometricTool));
+  if(event.pointerType==='mouse'&&(this.mode()==='analysis'||this.activeBoundary())&&!this.brushActive){
+   const w=this.doc.defaultView,svg=event.currentTarget as SVGSVGElement;
+   if(!w||typeof w.requestAnimationFrame!=='function'){this.cursor.set(this.screenPoint(event,!!this.first()&&this.geometricTool));return;}
+   // Paint only the latest mouse coordinate in each display frame. Freehand
+   // brush samples above, clicks and keyboard actions remain synchronous.
+   this.hoverPoint={svg,x:event.clientX,y:event.clientY};
+   if(this.hoverFrame!==null)return;
+   this.hoverFrame=w.requestAnimationFrame(()=>{
+    const p=this.hoverPoint;this.hoverFrame=null;this.hoverPoint=null;
+    if(p&&!this.disposed&&p.svg.isConnected&&!this.brushActive&&(this.mode()==='analysis'||this.activeBoundary()))
+     this.cursor.set(this.screenPointAt(p.svg,p.x,p.y,!!this.first()&&this.geometricTool));
+   });
+  }
  }
  brushUp(event:PointerEvent){
   if(this.brushPointer!==event.pointerId)return;event.preventDefault();
@@ -661,9 +677,12 @@ export class FreeAnalysisComponent implements OnDestroy {
  brushCancel(event:PointerEvent){if(this.brushPointer===event.pointerId)this.abortBrush();}
  private abortBrush(){this.brushPointer=null;this.brushLastScreen=null;this.brushDraft.set([]);}
 
- screenPoint(event:MouseEvent,preview=false){const svg=event.currentTarget as SVGSVGElement;const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;const at=p.matrixTransform(m.inverse());return this.point(at.x,at.y,preview);}
- tap(event:MouseEvent){if(this.brushActive)return;const point=this.screenPoint(event);if(point){this.cursor.set(point);if(!this.crosshairActive)this.place(point);}}
+ private cancelHoverFrame(){if(this.hoverFrame!==null)this.doc.defaultView?.cancelAnimationFrame(this.hoverFrame);this.hoverFrame=null;this.hoverPoint=null;}
+ private screenPointAt(svg:SVGSVGElement,x:number,y:number,preview=false){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=x;p.y=y;const at=p.matrixTransform(m.inverse());return this.point(at.x,at.y,preview);}
+ screenPoint(event:MouseEvent,preview=false){return this.screenPointAt(event.currentTarget as SVGSVGElement,event.clientX,event.clientY,preview);}
+ tap(event:MouseEvent){this.cancelHoverFrame();if(this.brushActive)return;const point=this.screenPoint(event);if(point){this.cursor.set(point);if(!this.crosshairActive)this.place(point);}}
  key(event:KeyboardEvent){
+  this.cancelHoverFrame();
   if(this.brushActive||(this.mode()==='trade'&&!this.activeBoundary())||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(event.key))return;
   const c=this.current();if(!c)return;event.preventDefault();
   const latest=c.cutoffIndex+this.attempt().days;let p=this.cursor()??{index:latest,price:c.candles[latest][4]};

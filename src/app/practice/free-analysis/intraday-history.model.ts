@@ -29,6 +29,30 @@ export function groupFrames(rows:readonly ReplayCandle[],tf:Timeframe):FrameBar[
  for(let i=1;i<=rows.length;i++)if(i===rows.length||key(rows[start][0],tf)!==key(rows[i][0],tf)){result.push({row:aggregate(rows,start,i-1,tf),start,end:i-1});start=i;}
  return result;
 }
+/** Construct all four timeframes in a single boundary scan. Every candle
+ * is still aggregated from the original, chronological M5 rows; in particular
+ * session and partial-bar boundaries are identical to groupFrames. */
+export function groupAllFrames(rows:readonly ReplayCandle[]):Record<Timeframe,FrameBar[]>{
+ const frames:Record<Timeframe,FrameBar[]>={D1:[],H1:[],M15:[],M5:[]};
+ if(!rows.length)return frames;
+ let day='',hour=-1,quarter=-1,dStart=0,hStart=0,qStart=0;
+ const push=(tf:'D1'|'H1'|'M15',start:number,end:number)=>frames[tf].push({row:aggregate(rows,start,end,tf),start,end});
+ for(let i=0;i<rows.length;i++){
+  const row=rows[i],stamp=row[0],nextDay=stamp.slice(0,10);
+  const minute=(stamp.charCodeAt(11)-48)*600+(stamp.charCodeAt(12)-48)*60+(stamp.charCodeAt(14)-48)*10+stamp.charCodeAt(15)-48;
+  const nextHour=Math.floor((minute-570)/60),nextQuarter=Math.floor((minute-570)/15);
+  const newDay=nextDay!==day;
+  if(i){
+   if(newDay){push('D1',dStart,i-1);dStart=i;}
+   if(newDay||nextHour!==hour){push('H1',hStart,i-1);hStart=i;}
+   if(newDay||nextQuarter!==quarter){push('M15',qStart,i-1);qStart=i;}
+  }
+  frames.M5.push({row,start:i,end:i});
+  day=nextDay;hour=nextHour;quarter=nextQuarter;
+ }
+ push('D1',dStart,rows.length-1);push('H1',hStart,rows.length-1);push('M15',qStart,rows.length-1);
+ return frames;
+}
 function decodeMarketRows(pack:unknown,symbol:string,count:number):ReplayCandle[]{
  const p=unpackMarketPack(pack) as {schema:number;symbol:string;timezone:string;resolution:number;priceScale:number;rows:number[][]};
  if(p?.schema!==1||p.symbol!==symbol||p.timezone!=='America/New_York'||p.resolution!==5||p.priceScale!==10000||!Array.isArray(p.rows)||p.rows.length!==count)throw Error('Invalid historical data');
@@ -38,31 +62,35 @@ function decodeMarketRows(pack:unknown,symbol:string,count:number):ReplayCandle[
   return [t,r[1]/10000,r[2]/10000,r[3]/10000,r[4]/10000,r[5]];
  });
 }
-function historyFromRows(rows:readonly ReplayCandle[],daily:ReplayCase,id:string,d=groupFrames(rows,'D1')):IntradayHistory{
- const cutoffIndex=d[daily.cutoffIndex].end,revealIndex=rows.length-1;
- return {master:{...daily,id,candles:rows,cutoffIndex,revealIndex,publishedAt:rows[cutoffIndex][0]},frames:{D1:d,H1:groupFrames(rows,'H1'),M15:groupFrames(rows,'M15'),M5:groupFrames(rows,'M5')}};
+function historyFromRows(rows:readonly ReplayCandle[],daily:ReplayCase,id:string,frames=groupAllFrames(rows)):IntradayHistory{
+ const cutoffIndex=frames.D1[daily.cutoffIndex].end,revealIndex=rows.length-1;
+ return {master:{...daily,id,candles:rows,cutoffIndex,revealIndex,publishedAt:rows[cutoffIndex][0]},frames};
 }
 export function buildIntradayHistory(pack:unknown,daily:ReplayCase):IntradayHistory{
- const rows=decodeMarketRows(pack,'SPY',175682),d=groupFrames(rows,'D1');
+ const rows=decodeMarketRows(pack,'SPY',175682),frames=groupAllFrames(rows),d=frames.D1;
  if(d.length!==daily.candles.length||d.some((b,i)=>b.row.some((v,j)=>v!==daily.candles[i][j])))throw Error('Intraday history does not reproduce daily data');
- return historyFromRows(rows,daily,INTRADAY_CASE_ID,d);
+ return historyFromRows(rows,daily,INTRADAY_CASE_ID,frames);
 }
 export function buildInstrumentHistory(pack:unknown,instrument:MarketInstrument,template:ReplayCase):IntradayHistory{
- const rows=decodeMarketRows(pack,instrument.symbol,instrument.count),d=groupFrames(rows,'D1'),candles=d.map(x=>x.row);
+ const rows=decodeMarketRows(pack,instrument.symbol,instrument.count),frames=groupAllFrames(rows),d=frames.D1,candles=d.map(x=>x.row);
  if(d.length!==instrument.days||candles[0]?.[0]!==instrument.start||candles.at(-1)?.[0]!==instrument.end||d.length<=100)throw Error('Incorrect instrument coverage');
  const cutoffIndex=99,first=candles[cutoffIndex],future=candles.slice(cutoffIndex+1),end=future.at(-1)!;
  const low=future.reduce((a,b)=>b[3]<a[3]?b:a),high=future.reduce((a,b)=>b[2]>a[2]?b:a);
  const title={ru:instrument.symbol,uk:instrument.symbol,en:instrument.symbol};
  const daily:ReplayCase={...template,id:instrument.id,symbol:instrument.symbol,sourceSymbol:instrument.symbol,title,originalTitle:title,candles,cutoffIndex,revealIndex:candles.length-1,publishedAt:first[0],outcome:{...template.outcome,id:instrument.id,publishedAt:end[0]},stats:{initialClose:first[4],firstStepClose:future[0][4],endClose:end[4],windowLow:low[3],windowHigh:high[2],changePct:(end[4]/first[4]-1)*100,lowDate:low[0],highDate:high[0]}};
- return historyFromRows(rows,daily,instrument.id,d);
+ return historyFromRows(rows,daily,instrument.id,frames);
 }
 export function groupIndex(bars:readonly FrameBar[],index:number){let lo=0,hi=bars.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(bars[mid].end<index)lo=mid+1;else hi=mid;}return lo;}
 /** The currently open coarse candle is built from revealed M5 candles only. */
-export function framePrefix(h:IntradayHistory,tf:Timeframe,index:number):readonly FrameBar[]{
- const frames=h.frames[tf],i=groupIndex(frames,index),bar=frames[i];
- if(bar.end<=index)return frames.slice(0,i+1);
- return [...frames.slice(0,i),{row:aggregate(h.master.candles,bar.start,index,tf),start:bar.start,end:index}];
+/** Return only the last requested visible bars without allocating the entire
+ * revealed history. The partial candle remains aggregated from revealed M5 only. */
+export function framePrefixWindow(h:IntradayHistory,tf:Timeframe,index:number,count=Infinity):readonly FrameBar[]{
+ if(count<=0)return [];
+ const frames=h.frames[tf],i=groupIndex(frames,index),bar=frames[i],start=Math.max(0,i+1-count);
+ if(bar.end<=index)return frames.slice(start,i+1);
+ return [...frames.slice(start,i),{row:aggregate(h.master.candles,bar.start,index,tf),start:bar.start,end:index}];
 }
+export function framePrefix(h:IntradayHistory,tf:Timeframe,index:number):readonly FrameBar[]{return framePrefixWindow(h,tf,index);}
 /** Advance to completed candles in the selected period; finish a partial first. */
 export function frameAdvance(h:IntradayHistory,tf:Timeframe,index:number,count:number){
  const b=h.frames[tf],i=groupIndex(b,index);if(count<=0)return index;
