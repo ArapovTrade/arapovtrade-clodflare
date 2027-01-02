@@ -244,8 +244,9 @@
           placeholder="Введіть запит"
           (focus)="onFocus()"
           (click)="isFocused = true"
-          [(ngModel)]="searchQuery"
-          (input)="onSearchChange()"
+          [value]="searchQuery"
+          (input)="onSearchInput($event)"
+          (compositionend)="onSearchInput($event)"
         />
         <span class="search-icon"
           ><img
@@ -487,8 +488,9 @@
                 placeholder="Введіть запит"
                 (focus)="onFocus()"
                 (click)="isFocused = true"
-                [(ngModel)]="searchQuery"
-                (input)="onSearchChange()"
+                [value]="searchQuery"
+                (input)="onSearchInput($event)"
+                (compositionend)="onSearchInput($event)"
               />
               <span class="search-icon"
                 ><img

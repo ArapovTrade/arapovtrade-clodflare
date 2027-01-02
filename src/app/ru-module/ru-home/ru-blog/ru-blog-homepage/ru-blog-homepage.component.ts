@@ -3,7 +3,6 @@ import {HomeTrainerComponent} from '../../../../home-trainer/home-trainer.compon
 import { libraryProjects } from '../../../../servises/library-projects';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { LibraryPaginatorComponent, LibraryPageEvent } from '../../../../library-paginator/library-paginator.component';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CATALOGUE_DATA, LocalCatalogue, CatalogueEntry } from '../../../../servises/local-catalogue';
@@ -19,7 +18,7 @@ import { injectTargetScroll } from '../../../../servises/target-scroll';
 
 
 @Component({
-    imports: [HomeJournalComponent, HomeTrainerComponent, CommonModule, RouterModule, FormsModule, LibraryPaginatorComponent, LibrarySidebarDirective],
+    imports: [HomeJournalComponent, HomeTrainerComponent, CommonModule, RouterModule, LibraryPaginatorComponent, LibrarySidebarDirective],
     providers: [LocalCatalogue, {provide:CATALOGUE_DATA,useValue:catalogueData}],
     selector: 'app-ru-blog-homepage',
     templateUrl: './ru-blog-homepage.component.html',
@@ -166,6 +165,14 @@ export class RuBlogHomepageComponent implements OnInit {
     const container = event.currentTarget as HTMLElement;
     container.querySelector('input')?.focus();
     this.isFocused = false;
+  }
+
+  // Search is a plain text filter, not a submitted Angular form. Keep both
+  // responsive inputs synchronized without loading the forms package.
+  onSearchInput(event: Event) {
+    if ((event as InputEvent).isComposing) return;
+    this.searchQuery = (event.target as HTMLInputElement).value;
+    this.onSearchChange();
   }
 
   onSearchChange() {

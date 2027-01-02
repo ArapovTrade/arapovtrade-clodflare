@@ -241,8 +241,9 @@
           placeholder="Enter query"
           (focus)="onFocus()"
           (click)="isFocused = true"
-          [(ngModel)]="searchQuery"
-          (input)="onSearchChange()"
+          [value]="searchQuery"
+          (input)="onSearchInput($event)"
+          (compositionend)="onSearchInput($event)"
         />
         <span class="search-icon"
           ><img
@@ -482,8 +483,9 @@
                 placeholder="Enter query"
                 (focus)="onFocus()"
                 (click)="isFocused = true"
-                [(ngModel)]="searchQuery"
-                (input)="onSearchChange()"
+                [value]="searchQuery"
+                (input)="onSearchInput($event)"
+                (compositionend)="onSearchInput($event)"
               />
               <span class="search-icon"
                 ><img

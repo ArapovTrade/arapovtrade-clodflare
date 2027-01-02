@@ -32,8 +32,8 @@ test('route titles are exact source titles for every locale and slug',()=>{
 test('only catalogue homepages retain the local search UI',()=>{
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
  const files=walk('src/app').filter(x=>x.endsWith('.component.html'));
- const bindings=files.filter(f=>/\(input\)="onSearchChange\(\)"/.test(fs.readFileSync(f,'utf8')));
- assert.equal(bindings.length,3);for(const f of bindings)assert.match(f,/blog-homepage\.component\.html$/);
+ const bindings=files.filter(f=>/\(input\)="onSearch(?:Change\(\)|Input\(\$event\))"/.test(fs.readFileSync(f,'utf8')));
+ assert.equal(bindings.length,3);for(const f of bindings){assert.match(f,/blog-homepage\.component\.html$/);const html=fs.readFileSync(f,'utf8');assert.equal((html.match(/\[value\]="searchQuery"/g)||[]).length,2);assert.equal((html.match(/\(compositionend\)="onSearchInput\(\$event\)"/g)||[]).length,2);assert.doesNotMatch(fs.readFileSync(f.replace(/\.html$/,'.ts'),'utf8'),/FormsModule/);}
  const compact=files.map(f=>f.replace(/\.html$/,'.ts')).filter(f=>fs.existsSync(f)).filter(f=>/this\.artickleServ\.getArticleCounts\(/.test(fs.readFileSync(f,'utf8')));
  assert.equal(compact.length,198);
 });

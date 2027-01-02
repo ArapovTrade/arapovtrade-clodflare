@@ -15,7 +15,7 @@
     "ru": {
       "source": "ArapovTrade-V12.5-ru.html",
       "sourceSha": "802b116e3e67078a3711e2f060869f68623699907eef516b5d08e4bcd8de7375",
-      "shellBytes": 23963,
+      "shellBytes": 24198,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-fc360327421a27ebbdab.png": 38103,
@@ -39,16 +39,16 @@
         "runtime-ru-a79bd8dfe8fc29e2331a.js": 361623,
         "runtime-ru-76eca08c8521a10d149d.js": 141516,
         "runtime-ru-35e2433fb32cdaf7ea0c.js": 158172,
-        "runtime-ru-04be540fbdf316d084a1.js": 45493,
         "runtime-ru-17c1a218935793983c36.js": 179432,
-        "course-start-a381fa9f060c37bf815f.js": 21198
+        "course-start-a381fa9f060c37bf815f.js": 21198,
+        "runtime-ru-eee9b3b4c3a97eb6bd45.js": 46568
       },
-      "uniqueBytes": 2281802
+      "uniqueBytes": 2282877
     },
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
       "sourceSha": "317c369efeb700926910654629254c21890eb3f39cd41e99cf0950613788b55a",
-      "shellBytes": 23927,
+      "shellBytes": 24162,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-1fba64a0cd30714e2ef7.webp": 44504,
@@ -72,16 +72,16 @@
         "runtime-uk-f0c7e9d2b8ffa39eeaa2.js": 361178,
         "runtime-uk-790f2a65ffb790767dbb.js": 142090,
         "runtime-uk-854c3068ac3ba25539bd.js": 157459,
-        "runtime-uk-ac287b9190f1c8f795f2.js": 45771,
         "runtime-uk-28fde0d616a03cfd9bed.js": 180023,
-        "course-start-a381fa9f060c37bf815f.js": 21198
+        "course-start-a381fa9f060c37bf815f.js": 21198,
+        "runtime-uk-36a2f6032cc6a6b32f0e.js": 46839
       },
-      "uniqueBytes": 1895830
+      "uniqueBytes": 1896898
     },
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
       "sourceSha": "ff572f322958c74bdf313be54636b750c322e19f02a536acd49c438325c4b85d",
-      "shellBytes": 23014,
+      "shellBytes": 23249,
       "references": {
         "img/img-d335ee4e7a4be9278fb9.png": 1122,
         "img/img-cb4a867b2e6e177f3487.webp": 50852,
@@ -105,11 +105,11 @@
         "runtime-en-7d28240e8d891b188bb6.js": 320613,
         "runtime-en-3dc702c600665e603036.js": 114016,
         "runtime-en-2906c11d92f35ad54002.js": 157268,
-        "runtime-en-c6c297c3497f86d4afbb.js": 43140,
         "runtime-en-9eb8d5b42f99ad3f992b.js": 172241,
-        "course-start-a381fa9f060c37bf815f.js": 21198
+        "course-start-a381fa9f060c37bf815f.js": 21198,
+        "runtime-en-cef7595ff49cb68d1b01.js": 44215
       },
-      "uniqueBytes": 2140961
+      "uniqueBytes": 2142036
     }
   },
   "startup": {
@@ -151,12 +151,13 @@
     "contentEdits": 32
   },
   "mobileLayout": {
-    "revision": "manual-next-blue-intro-snapshot",
+    "revision": "manual-next-blue-intro-snapshot-clear-comparison",
     "navigation": "below chart on all viewports",
     "readout": "visible for data lessons and active readout targets",
     "attribution": "only mandatory IEX source text and link; compact journal button",
     "positioning": "preserve visible chart anchor during synchronous redraw; skip positioning when target visible; cancel on manual scroll",
     "feedback": "correct answer and review remain until explicit Next; no auto-advance; completed credit saved",
-    "nextButton": "saturated blue and white text when enabled; unchanged disabled style"
+    "nextButton": "saturated blue and white text when enabled; unchanged disabled style",
+    "cleanComparisonLabels": "separate top lane; no labels over candles; 15 language/viewport checks"
   }
 }
