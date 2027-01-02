@@ -37,13 +37,13 @@
         "style-e7ca767280fa06d68d0d.css": 752,
         "style-88d1b4486deee4e62bf5.css": 314,
         "runtime-ru-e273f601b0e190a6ec85.js": 157071,
-        "runtime-ru-fec3a7dcf881fbe44d4f.js": 141508,
-        "runtime-ru-a0c3846ae3d66c3cac16.js": 45471,
         "runtime-ru-a79bd8dfe8fc29e2331a.js": 361623,
-        "runtime-ru-99eb1ab92260e77b8d5a.js": 179741,
-        "course-start-90f09f510ca1ac48c4c7.js": 8864
+        "course-start-2d78faa271674d9f323e.js": 9490,
+        "runtime-ru-eaa2d7ff808b0750cea6.js": 45217,
+        "runtime-ru-76eca08c8521a10d149d.js": 141516,
+        "runtime-ru-710eaf013d923f831b6e.js": 179412
       },
-      "uniqueBytes": 2268646
+      "uniqueBytes": 2268697
     },
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
@@ -70,13 +70,13 @@
         "style-e7ca767280fa06d68d0d.css": 752,
         "style-88d1b4486deee4e62bf5.css": 314,
         "runtime-uk-5591072dafee25e2e602.js": 156358,
-        "runtime-uk-96c95346d3eb1f1db7dc.js": 142086,
-        "runtime-uk-1301d6d04416f5365f81.js": 45776,
         "runtime-uk-f0c7e9d2b8ffa39eeaa2.js": 361178,
-        "runtime-uk-06f19cef23805adde26e.js": 180322,
-        "course-start-90f09f510ca1ac48c4c7.js": 8864
+        "course-start-2d78faa271674d9f323e.js": 9490,
+        "runtime-uk-7c661e31d38164c7d719.js": 45495,
+        "runtime-uk-790f2a65ffb790767dbb.js": 142090,
+        "runtime-uk-c6a2c1418bd9b1fbef59.js": 180003
       },
-      "uniqueBytes": 1882695
+      "uniqueBytes": 1882725
     },
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
@@ -103,18 +103,18 @@
         "style-e7ca767280fa06d68d0d.css": 752,
         "style-88d1b4486deee4e62bf5.css": 314,
         "runtime-en-1502ce5409dce5563450.js": 156167,
-        "runtime-en-67786b83d72de2bdd818.js": 113994,
-        "runtime-en-ad73c08e1dbeb5f263bc.js": 43102,
         "runtime-en-7d28240e8d891b188bb6.js": 320613,
-        "runtime-en-84c1f4e6b7a830188f12.js": 172503,
-        "course-start-90f09f510ca1ac48c4c7.js": 8864
+        "course-start-2d78faa271674d9f323e.js": 9490,
+        "runtime-en-61ff546ba331806cf2c9.js": 42864,
+        "runtime-en-3dc702c600665e603036.js": 114016,
+        "runtime-en-a41b03c9da9d933383e5.js": 172221
       },
-      "uniqueBytes": 2127728
+      "uniqueBytes": 2127856
     }
   },
   "startup": {
-    "file": "course-start-90f09f510ca1ac48c4c7.js",
-    "sha256": "90f09f510ca1ac48c4c702a09bde4ae406acbac65e05d6764993db8d21085f8d",
+    "file": "course-start-2d78faa271674d9f323e.js",
+    "sha256": "2d78faa271674d9f323e800c07b527640805092d5669f074c64f3f413b26c68d",
     "sharedHistory": {
       "market": "/assets/market-history/spy-m5-2017-2025-packed-v2-c6be4e4d2e3b42e7.json",
       "TSLA_PACK": "/assets/market-history/tsla-m5-packed-v2-d71326684368f091.json"
@@ -128,7 +128,9 @@
       "market": "/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json",
       "TSLA_PACK": "/assets/market-history/tsla-m5-1dd97b2fa0064a0.json"
     },
-    "encoding": "lossless integer delta columns, schema 2; exact schema 1 fallback"
+    "encoding": "lossless integer delta columns, schema 2; exact schema 1 fallback",
+    "parallelRuntime": true,
+    "memoizedSPYHistory": true
   },
   "auditRevision": {
     "name": "V12.5-common",
@@ -136,10 +138,11 @@
     "contentEdits": 32
   },
   "mobileLayout": {
-    "revision": "stable-feedback-packed-history",
+    "revision": "parallel-runtime-manual-next",
     "navigation": "below chart on all viewports",
     "readout": "visible for data lessons and active readout targets",
     "attribution": "only mandatory IEX source text and link; compact journal button",
-    "positioning": "preserve visible chart anchor during synchronous redraw; skip positioning when target visible; cancel on manual scroll"
+    "positioning": "preserve visible chart anchor during synchronous redraw; skip positioning when target visible; cancel on manual scroll",
+    "feedback": "correct answer and review remain until explicit Next; no auto-advance; completed credit saved"
   }
 }
