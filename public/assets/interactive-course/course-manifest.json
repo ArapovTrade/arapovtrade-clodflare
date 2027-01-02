@@ -40,10 +40,10 @@
         "runtime-ru-fec3a7dcf881fbe44d4f.js": 141508,
         "runtime-ru-a0c3846ae3d66c3cac16.js": 45471,
         "runtime-ru-a79bd8dfe8fc29e2331a.js": 361623,
-        "course-start-70679f89f51b5c40fe46.js": 7077,
-        "runtime-ru-99eb1ab92260e77b8d5a.js": 179741
+        "runtime-ru-99eb1ab92260e77b8d5a.js": 179741,
+        "course-start-90f09f510ca1ac48c4c7.js": 8864
       },
-      "uniqueBytes": 2266859
+      "uniqueBytes": 2268646
     },
     "uk": {
       "source": "ArapovTrade-V12.5-uk.html",
@@ -73,10 +73,10 @@
         "runtime-uk-96c95346d3eb1f1db7dc.js": 142086,
         "runtime-uk-1301d6d04416f5365f81.js": 45776,
         "runtime-uk-f0c7e9d2b8ffa39eeaa2.js": 361178,
-        "course-start-70679f89f51b5c40fe46.js": 7077,
-        "runtime-uk-06f19cef23805adde26e.js": 180322
+        "runtime-uk-06f19cef23805adde26e.js": 180322,
+        "course-start-90f09f510ca1ac48c4c7.js": 8864
       },
-      "uniqueBytes": 1880908
+      "uniqueBytes": 1882695
     },
     "en": {
       "source": "ArapovTrade-V12.5-en.html",
@@ -106,24 +106,29 @@
         "runtime-en-67786b83d72de2bdd818.js": 113994,
         "runtime-en-ad73c08e1dbeb5f263bc.js": 43102,
         "runtime-en-7d28240e8d891b188bb6.js": 320613,
-        "course-start-70679f89f51b5c40fe46.js": 7077,
-        "runtime-en-84c1f4e6b7a830188f12.js": 172503
+        "runtime-en-84c1f4e6b7a830188f12.js": 172503,
+        "course-start-90f09f510ca1ac48c4c7.js": 8864
       },
-      "uniqueBytes": 2125941
+      "uniqueBytes": 2127728
     }
   },
   "startup": {
-    "file": "course-start-70679f89f51b5c40fe46.js",
-    "sha256": "70679f89f51b5c40fe4602424da4341f231b8b73b71a75ed8d95fe8efab3c3dc",
+    "file": "course-start-90f09f510ca1ac48c4c7.js",
+    "sha256": "90f09f510ca1ac48c4c702a09bde4ae406acbac65e05d6764993db8d21085f8d",
     "sharedHistory": {
-      "market": "/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json",
-      "TSLA_PACK": "/assets/market-history/tsla-m5-1dd97b2fa0064a0.json"
+      "market": "/assets/market-history/spy-m5-2017-2025-packed-v2-c6be4e4d2e3b42e7.json",
+      "TSLA_PACK": "/assets/market-history/tsla-m5-packed-v2-d71326684368f091.json"
     },
     "legacyFallback": true,
     "lazyHistory": {
       "TSLA_PACK": "on navigation to TSLA topic, or on resume in that topic",
       "retry": "error overlay; legacy fallback retained"
-    }
+    },
+    "originalJsonFallback": {
+      "market": "/assets/market-history/spy-m5-2017-2025-c61d9b45668d504f.json",
+      "TSLA_PACK": "/assets/market-history/tsla-m5-1dd97b2fa0064a0.json"
+    },
+    "encoding": "lossless integer delta columns, schema 2; exact schema 1 fallback"
   },
   "auditRevision": {
     "name": "V12.5-common",
@@ -131,7 +136,7 @@
     "contentEdits": 32
   },
   "mobileLayout": {
-    "revision": "stable-feedback-lazy-tsla",
+    "revision": "stable-feedback-packed-history",
     "navigation": "below chart on all viewports",
     "readout": "visible for data lessons and active readout targets",
     "attribution": "only mandatory IEX source text and link; compact journal button",

@@ -292,8 +292,10 @@ export class FreeAnalysisComponent implements OnDestroy {
   const cached=this.marketHistories()[id];if(cached)return cached;
   const pending=this.marketLoads.get(id);if(pending)return pending;
   const instrument=instrumentById(id),daily=this.dailyCase;if(!instrument||!daily)throw Error('Unknown instrument');
-  const promise=(async()=>{const response=await fetch(instrument.url);if(!response.ok)throw Error('History unavailable');const pack=await response.json();
-   const h=id===SPY_INTRADAY_ID?buildIntradayHistory(pack,daily):buildInstrumentHistory(pack,instrument,daily);
+  const promise=(async()=>{
+   const load=async(url:string)=>{const response=await fetch(url);if(!response.ok)throw Error('History unavailable');const pack=await response.json();return id===SPY_INTRADAY_ID?buildIntradayHistory(pack,daily):buildInstrumentHistory(pack,instrument,daily);};
+   // The original immutable JSON remains available if a packed download fails.
+   let h:IntradayHistory;try{h=await load(instrument.packedUrl);}catch{if(this.disposed)throw Error('Disposed');h=await load(instrument.url);}
    if(!this.disposed){this.marketHistories.update(m=>({...m,[id]:h}));this.cases.update(c=>[...c.filter(x=>x.id!==id),h.master]);}
    return h;
   })().finally(()=>this.marketLoads.delete(id));

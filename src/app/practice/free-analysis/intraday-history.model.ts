@@ -1,3 +1,4 @@
+import {unpackMarketPack} from './market-pack';
 import type {ReplayCase,ReplayCandle} from '../replay/historical-replay.data';
 import {SPY_INTRADAY_ID,type MarketInstrument} from './market-instruments.config';
 import type {FreeState,FreeAttempt,FreeTrade,Mark,Point} from './free-analysis.model';
@@ -29,7 +30,7 @@ export function groupFrames(rows:readonly ReplayCandle[],tf:Timeframe):FrameBar[
  return result;
 }
 function decodeMarketRows(pack:unknown,symbol:string,count:number):ReplayCandle[]{
- const p=pack as {schema:number;symbol:string;timezone:string;resolution:number;priceScale:number;rows:number[][]};
+ const p=unpackMarketPack(pack) as {schema:number;symbol:string;timezone:string;resolution:number;priceScale:number;rows:number[][]};
  if(p?.schema!==1||p.symbol!==symbol||p.timezone!=='America/New_York'||p.resolution!==5||p.priceScale!==10000||!Array.isArray(p.rows)||p.rows.length!==count)throw Error('Invalid historical data');
  let previous=-1;return p.rows.map(r=>{
   if(!Array.isArray(r)||r.length!==6||!r.every(Number.isSafeInteger)||r[0]<=previous||r[0]%5||r[3]<=0||r[3]>Math.min(r[1],r[4])||r[2]<Math.max(r[1],r[4])||r[5]<=0)throw Error('Invalid historical candle');previous=r[0];
