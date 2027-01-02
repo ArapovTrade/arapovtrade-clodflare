@@ -14,7 +14,7 @@ describe('interactive course preview intent', () => {
     expect(coursePreviewIntent('uk',false,580,570)).toBe('skip');
     expect(coursePreviewIntent('en',false,576,570)).toBe('skip');
     expect(coursePreviewIntent('ru',true,195,648)).toBe('skip');
-    expect(coursePreviewIntent('uk',true,195,632)).toBe('skip');
+    expect(coursePreviewIntent('uk',true,195,655)).toBe('skip');
     expect(coursePreviewIntent('en',true,350,19)).toBe('menu');
     expect(coursePreviewIntent('ru',false,1050,245)).toBe('author');
     expect(coursePreviewIntent('uk',false,1050,225)).toBe('author');

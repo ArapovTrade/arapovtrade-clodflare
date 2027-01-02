@@ -1,5 +1,5 @@
 :host{display:block;min-width:0;width:100%;color:#0c263a}
-.course-primary{width:min(1170px,calc(100% - 40px));margin:42px auto 32px;box-sizing:border-box;min-width:0}
+.course-primary{width:min(1170px,calc(100% - 40px));margin:42px auto 18px;box-sizing:border-box;min-width:0}
 .course-primary h1{font-family:Advent Pro,Arial,sans-serif;font-size:clamp(26px,3.5vw,44px);line-height:1.16;margin:0 0 15px;color:#08517a;font-weight:800;letter-spacing:-.02em}
 .course-primary-lead{font:400 17px/1.55 Lato,Arial,sans-serif;margin:0 0 17px;max-width:1000px}
 .course-window{border:1px solid #9bcdec;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 3px 0 #d9eaf4;box-sizing:border-box}
@@ -21,5 +21,5 @@
 .course-window.expanded{position:fixed;inset:0;z-index:2147483000;border:0;border-radius:0;box-shadow:none;display:flex;flex-direction:column;overscroll-behavior:contain}
 .course-window.expanded .course-window-toolbar{flex:0 0 auto;padding-top:max(8px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 .course-window.expanded .course-frame-wrap{height:auto;flex:1 1 0;min-height:0}
-@media(max-width:999px){.course-primary{width:calc(100% - 28px);margin:24px auto 26px}.course-primary h1{font-size:clamp(25px,5.5vw,35px)}.course-primary-lead{font-size:15px;line-height:1.5}.course-window-toolbar{padding:6px 8px;font-size:13px}.course-window-action{font-size:12px;padding:6px 8px}.course-preview-cta{position:static;display:flex;width:calc(100% - 20px);box-sizing:border-box;margin:10px;min-height:44px;box-shadow:none}}
+@media(max-width:999px){.course-primary{width:calc(100% - 28px);margin:24px auto 14px}.course-primary h1{font-size:clamp(25px,5.5vw,35px)}.course-primary-lead{font-size:15px;line-height:1.5}.course-window-toolbar{padding:6px 8px;font-size:13px}.course-window-action{font-size:12px;padding:6px 8px}.course-preview-cta{position:static;display:flex;width:calc(100% - 20px);box-sizing:border-box;margin:10px;min-height:44px;box-shadow:none}}
 @media(max-width:600px){.course-preview img{aspect-ratio:auto}.course-primary-lead{margin-bottom:13px}.course-window.expanded .course-window-toolbar{min-height:44px}}

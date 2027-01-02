@@ -13,9 +13,9 @@ const PREVIEW_DESKTOP:Record<CourseLanguage,{detail:Hit;author:Hit}> = {
   en:{detail:[960,292,189,107],author:[955,194,198,25]}
 };
 const PREVIEW_MOBILE:Record<CourseLanguage,{candle:Hit;label:Hit;detail:Hit;skip:Hit;menu:Hit}> = {
-  ru:{candle:[192,472,30,63],label:[222,492,65,24],detail:[82,291,259,68],skip:[137,632,116,34],menu:[301,4,83,30]},
-  uk:{candle:[192,456,30,63],label:[222,476,65,24],detail:[82,275,259,68],skip:[137,617,116,34],menu:[309,4,75,30]},
-  en:{candle:[192,456,30,63],label:[222,476,65,24],detail:[82,275,259,68],skip:[137,617,116,34],menu:[325,4,59,30]}
+  ru:{candle:[192,481,30,63],label:[222,501,65,24],detail:[82,300,259,68],skip:[137,641,116,34],menu:[301,4,83,30]},
+  uk:{candle:[192,481,30,63],label:[222,501,65,24],detail:[82,300,259,68],skip:[137,641,116,34],menu:[309,4,75,30]},
+  en:{candle:[192,461,30,63],label:[222,481,65,24],detail:[82,280,259,68],skip:[137,621,116,34],menu:[325,4,59,30]}
 };
 const hit=(x:number,y:number,r:Hit)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
 export function coursePreviewIntent(lang:CourseLanguage,mobile:boolean,x:number,y:number):PreviewIntent|undefined {
@@ -77,7 +77,7 @@ export class InteractiveCourseLaunchComponent implements AfterViewInit, OnDestro
   constructor(@Inject(DOCUMENT) private document:Document,@Inject(PLATFORM_ID) private platformId:object,private sanitizer:DomSanitizer,private changeDetector:ChangeDetectorRef){}
   get copy(){return COPY[this.lang]??COPY.ru}
   get url(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/'+lang+'.html'}
-  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-v3-'+lang}
+  get preview(){const lang=Object.hasOwn(COPY,this.lang)?this.lang:'ru';return '/assets/interactive-course/preview-v4-'+lang}
   ngAfterViewInit(){if(!isPlatformBrowser(this.platformId))return;const w=this.document.defaultView;if(!w)return;
     // Do not touch storage or fetch course assets during SSR.
     w.queueMicrotask(()=>{try{this.started=!!(w.localStorage.getItem('arapov-v11-1-intro-ru')||w.localStorage.getItem('arapov-terminal-course-v11-1-ru'))}catch{}
